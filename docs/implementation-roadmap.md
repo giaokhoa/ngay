@@ -100,6 +100,10 @@ canonical upload và Hán bản pin, không copy từ đối thủ.
 
 **TIẾN ĐỘ D1.3 (29/11/2026):** [Ma trận 31 khoản Phô chú Q10 và 15 liên hệ Q11](research/d1-q10-pho-chu-clause-matrix.md) đã được đóng thành **source-backed inventory**, chưa có phép runtime. Đã mở trực tiếp Việt Tập I tr. in 835–837 và Hán pin WYG_010-73b..77a. D1.3 vẫn **PARTIAL**, cần identity/operations/precedence/oracle trước khi bật evaluator.
 
+**TIẾN ĐỘ D1.5–D1.6 (29/11/2026):** [Hồ sơ ngữ cảnh và hợp đồng outcome ba chiều](research/d1-context-outcome-contract.md) đã có type/schema, validation và tests; chưa kết nối evaluator production. Lịch thường không DOB, Q33 tương chủ hỏi đúng năm sinh/vai trò, chuyên sâu còn chặn nguồn; `KHONG_CHU` khác `CHUA_KET_LUAN`.
+
+**TIẾN ĐỘ D1.7 (29/11/2026):** [Cổng kiểm tra rule trước khi kích hoạt](research/d1-rule-admission-gate.md) nối 36 quyển/Q10/Q36, yêu cầu oracle độc lập và chặn claim bị Q36 bác; đã test nhưng **chưa được gọi bởi runtime compiler/evaluator**. D1.7 vẫn **PARTIAL**, không báo D1 hoàn thành.
+
 **Mẫu cơ chế nạp:** tác giả **không** chép cả PDF vào mã nguồn hoặc
 tự OCR toàn bộ rồi coi là luật; mỗi mục nguồn có ID, bản Việt/Hán,
 trang, thuật ngữ, statement có thể kiểm chứng, scope, ngày/giờ/phương

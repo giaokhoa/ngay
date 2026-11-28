@@ -1,5 +1,11 @@
 # Research Index
 
+> **D1.7 đang xây:** [Cổng rule admission chung của 36 quyển, Q10 và Q36](research/d1-rule-admission-gate.md).
+> Có test, chưa nối compiler/evaluator production.
+
+> **D1.5–D1.6:** [Hồ sơ ngữ cảnh và outcome ba chiều có kiểm chứng nguồn](research/d1-context-outcome-contract.md).
+> Cấp contract, chưa thay kết quả chạy.
+
 > **D1.4 đang triển khai:** [Q36 Biện ngụy — 27 headings/26 mục Việt và kiểm soát mệnh đề bị bác](research/d1-q36-negative-evidence-guard.md).
 > Không biến heading Biện ngụy thành thần sát production.
 
