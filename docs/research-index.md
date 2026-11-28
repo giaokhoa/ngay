@@ -1,5 +1,8 @@
 # Research Index
 
+> **D4 shadow proof:** [Phép xử lý Phô chú Q10 liên thông (giữ nguyên Kị gốc, không cho suy vòng)](research/d4-q10-annotation-relation-proof.md).
+> Chỉ có test synthetic, chưa vào kết quả sản xuất.
+
 > **D1.3b:** [Q10–Q11 canonical link subgraph (9 Q11 IDs, 12 hướng)](research/d1-q10-q11-canonical-links.md).
 > Chưa bật liên kết vào kết quả đánh giá ngày.
 
