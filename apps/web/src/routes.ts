@@ -13,6 +13,7 @@ export const DUONG_DAN = {
   GIAI_TRU: '/giai-tru',
   CHINH_DUNG_CAT_TOC: '/chinh-dung-cat-toc',
   TAM_GOI: '/tam-goi',
+  CHUA_MAT: '/chua-mat',
   CAU_Y_TRI_BENH: '/cau-y-tri-benh',
   SUA_MONG_TAY_CHAN: '/sua-mong-tay-chan',
   MAY_DO: '/may-do',

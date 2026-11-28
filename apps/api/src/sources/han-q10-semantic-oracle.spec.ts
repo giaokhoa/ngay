@@ -31,6 +31,7 @@ import { QUY_TAC_SUA_BUONG_SAN_PHU } from '../activities/sua-buong-san-phu-rules
 import { QUY_TAC_SUA_MONG_TAY_CHAN } from '../activities/sua-mong-tay-chan-rules';
 import { QUY_TAC_SUA_SANG_DUONG_SA } from '../activities/sua-sang-duong-sa-rules';
 import { QUY_TAC_TAM_GOI } from '../activities/tam-goi-rules';
+import { QUY_TAC_CHUA_MAT } from '../activities/chua-mat-rules';
 import { QUY_TAC_TE_TU } from '../activities/te-tu-rules';
 import { QUY_TAC_TRANG_TRI_TUONG } from '../activities/trang-tri-tuong-rules';
 import { QUY_TAC_TROC_NA_BAT_BO } from '../activities/troc-na-bat-bo-rules';
@@ -79,6 +80,7 @@ const RULES: Readonly<Record<LoaiCongViec, readonly QuyTacDungSu[]>> = {
   [LoaiCongViec.GIAI_TRU]: QUY_TAC_GIAI_TRU,
   [LoaiCongViec.CHINH_DUNG_CAT_TOC]: QUY_TAC_CHINH_DUNG_CAT_TOC,
   [LoaiCongViec.TAM_GOI]: QUY_TAC_TAM_GOI,
+  [LoaiCongViec.CHUA_MAT]: QUY_TAC_CHUA_MAT,
   [LoaiCongViec.DONG_THO]: QUY_TAC_DONG_THO,
   [LoaiCongViec.SUA_CUNG_THAT]: QUY_TAC_SUA_CUNG_THAT,
   [LoaiCongViec.KHAI_TRUONG]: QUY_TAC_KHAI_TRUONG,
@@ -94,6 +96,7 @@ const ACTIVITIES_WITH_TU_PHE_KY = ALL_ACTIVITIES.filter(
     activity !== LoaiCongViec.NHAP_HOC &&
     activity !== LoaiCongViec.TE_TU &&
     activity !== LoaiCongViec.TAM_GOI &&
+    activity !== LoaiCongViec.CHUA_MAT &&
     activity !== LoaiCongViec.CHINH_DUNG_CAT_TOC &&
     activity !== LoaiCongViec.SUA_MONG_TAY_CHAN &&
     activity !== LoaiCongViec.QUET_DON_NHA_CUA &&
@@ -107,6 +110,7 @@ const ACTIVITIES_WITH_NGUYET_PHA_KY = ALL_ACTIVITIES.filter(
     activity !== LoaiCongViec.NHAP_HOC &&
     activity !== LoaiCongViec.TE_TU &&
     activity !== LoaiCongViec.TAM_GOI &&
+    activity !== LoaiCongViec.CHUA_MAT &&
     activity !== LoaiCongViec.GIAI_TRU &&
     activity !== LoaiCongViec.CAU_Y_TRI_BENH &&
     activity !== LoaiCongViec.QUET_DON_NHA_CUA &&
@@ -220,6 +224,7 @@ describe('independent Hán Q10 semantic oracle — WYG / Kanripo KR3g0051', () =
       [LoaiCongViec.GIAI_TRU]: false,
       [LoaiCongViec.CHINH_DUNG_CAT_TOC]: false,
       [LoaiCongViec.TAM_GOI]: false,
+      [LoaiCongViec.CHUA_MAT]: false,
       [LoaiCongViec.CAU_Y_TRI_BENH]: true,
       [LoaiCongViec.SUA_MONG_TAY_CHAN]: false,
       [LoaiCongViec.MAY_DO]: false,
@@ -595,6 +600,37 @@ describe('independent Hán Q10 semantic oracle — WYG / Kanripo KR3g0051', () =
       expect(result.coNen).toBe(true);
       expect(result.coKy).toBe(false);
     }
+  });
+
+  it('療目: 閉日 only; 四仲 meeting 德 removes Kị without Nên', () => {
+    const normal = danhGia(LoaiCongViec.CHUA_MAT, {
+      chiThang: DiaChi.MAO,
+      truc: ThapNhiTruc.BE,
+    });
+    const relieved = danhGia(LoaiCongViec.CHUA_MAT, {
+      chiThang: DiaChi.MAO,
+      truc: ThapNhiTruc.BE,
+      yeuTo: [MaYeuTo.THIEN_DUC],
+    });
+    expect(normal.coNen).toBe(false);
+    expect(normal.coKy).toBe(true);
+    expect(relieved.coNen).toBe(false);
+    expect(relieved.coKy).toBe(false);
+  });
+
+  it('療目: 四生 closure delegates to 月煞 and remains subject to global-hard Q10', () => {
+    const clear = danhGia(LoaiCongViec.CHUA_MAT, {
+      chiThang: DiaChi.DAN,
+      truc: ThapNhiTruc.BE,
+    });
+    const hard = danhGia(LoaiCongViec.CHUA_MAT, {
+      chiThang: DiaChi.DAN,
+      truc: ThapNhiTruc.BE,
+      yeuTo: [MaYeuTo.NGUYET_SAT],
+    });
+    expect(clear.coKy).toBe(false);
+    expect(hard.camMoiViec).toBe(true);
+    expect(hard.coKy).toBe(true);
   });
 
   it('掃舍宇: 除日/除神 are Nên while ordinary 月破/四廢 remain non-Kị', () => {

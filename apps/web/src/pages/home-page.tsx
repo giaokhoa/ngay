@@ -110,6 +110,12 @@ const CONG_VIEC: readonly {
     to: DUONG_DAN.TAM_GOI,
   },
   {
+    ma: 'CHUA_MAT',
+    ten: 'Chữa mắt',
+    moTa: 'Đối chiếu lịch thư: chỉ Kị Bế nhật, có nhánh giải theo tháng và Đức/Xá/Nguyện; Q11 không có Nên riêng.',
+    to: DUONG_DAN.CHUA_MAT,
+  },
+  {
     ma: 'CAU_Y_TRI_BENH',
     ten: 'Cầu y, trị bệnh',
     moTa: 'Chọn ngày cầu thầy hoặc trị bệnh theo Thiên Y, Thiên Hậu, Giải Thần và các điều kị đã đối chiếu.',
