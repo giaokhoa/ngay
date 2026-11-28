@@ -31,6 +31,7 @@ import { QUY_TAC_SUA_BUONG_SAN_PHU } from '../activities/sua-buong-san-phu-rules
 import { QUY_TAC_SUA_MONG_TAY_CHAN } from '../activities/sua-mong-tay-chan-rules';
 import { QUY_TAC_SUA_SANG_DUONG_SA } from '../activities/sua-sang-duong-sa-rules';
 import { QUY_TAC_TAM_GOI } from '../activities/tam-goi-rules';
+import { QUY_TAC_CHUA_MAT } from '../activities/chua-mat-rules';
 import { QUY_TAC_TE_TU } from '../activities/te-tu-rules';
 import { QUY_TAC_TROC_NA_BAT_BO } from '../activities/troc-na-bat-bo-rules';
 import { QUY_TAC_TRONG_TROT } from '../activities/trong-trot-rules';
@@ -507,6 +508,12 @@ const HAN_Q11: Readonly<Record<LoaiCongViec, HanQ11Fixture>> = {
       'NGAY_AM:15',
       'YEU_TO:SOC_HUYEN_VONG',
     ],
+  },
+  [LoaiCongViec.CHUA_MAT]: {
+    tieuDeHan: '療目',
+    anchor: 'KR3g0051_WYG_011-16b',
+    nen: [],
+    ky: ['TRUC:BE'],
   },
   [LoaiCongViec.TAM_GOI]: {
     tieuDeHan: '沐浴',
@@ -1083,6 +1090,7 @@ const PRODUCTION_Q11: Readonly<Record<LoaiCongViec, readonly QuyTacDungSu[]>> = 
   [LoaiCongViec.GIAI_TRU]: QUY_TAC_GIAI_TRU,
   [LoaiCongViec.CHINH_DUNG_CAT_TOC]: QUY_TAC_CHINH_DUNG_CAT_TOC,
   [LoaiCongViec.TAM_GOI]: QUY_TAC_TAM_GOI,
+  [LoaiCongViec.CHUA_MAT]: QUY_TAC_CHUA_MAT,
   [LoaiCongViec.DONG_THO]: QUY_TAC_DONG_THO,
   [LoaiCongViec.SUA_CUNG_THAT]: QUY_TAC_SUA_CUNG_THAT,
   [LoaiCongViec.KHAI_TRUONG]: QUY_TAC_KHAI_TRUONG,

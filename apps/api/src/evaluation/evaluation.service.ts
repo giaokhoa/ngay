@@ -44,6 +44,7 @@ import { QUY_TAC_Q10_PHA_VO_DAT } from './pha-vo-dat-conflict-rules';
 import { QUY_TAC_Q10_QUAN_DAI } from './quan-dai-conflict-rules';
 import { QUY_TAC_Q10_QUET_DON_NHA_CUA } from './quet-don-nha-cua-conflict-rules';
 import { QUY_TAC_Q10_TAM_GOI } from './tam-goi-conflict-rules';
+import { QUY_TAC_Q10_CHUA_MAT } from './chua-mat-conflict-rules';
 import { QUY_TAC_Q10_TE_TU } from './te-tu-conflict-rules';
 import { QUY_TAC_Q10_TROC_NA_BAT_BO } from './troc-na-bat-bo-conflict-rules';
 import { QUY_TAC_Q10_TRONG_TROT } from './trong-trot-conflict-rules';
@@ -116,6 +117,9 @@ export class DanhGiaNgayService {
     }
     if (congViec === LoaiCongViec.TAM_GOI) {
       return danhGiaTamGoi(dongGop, boiCanh);
+    }
+    if (congViec === LoaiCongViec.CHUA_MAT) {
+      return danhGiaChuaMat(dongGop, boiCanh);
     }
     if (congViec === LoaiCongViec.CAU_Y_TRI_BENH) {
       return danhGiaCauYTriBenh(dongGop, boiCanh);
@@ -1047,6 +1051,26 @@ function danhGiaTamGoi(dongGop: DongGopDanhGia[], boiCanh: BoiCanhDanhGiaNgay): 
   const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
   return {
     coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
+    coKy:
+      resolved.camMoiViec ||
+      resolved.coKyBoSung ||
+      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
+    camMoiViec: resolved.camMoiViec,
+    dongGop,
+    xungDotDaApDung: resolved.xungDotDaApDung,
+  };
+}
+
+function danhGiaChuaMat(dongGop: DongGopDanhGia[], boiCanh: BoiCanhDanhGiaNgay): KetQuaDanhGia {
+  const resolved = apDungResolverTheoCongViec(
+    LoaiCongViec.CHUA_MAT,
+    dongGop,
+    boiCanh,
+    QUY_TAC_Q10_CHUA_MAT,
+  );
+  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
+  return {
+    coNen: false,
     coKy:
       resolved.camMoiViec ||
       resolved.coKyBoSung ||

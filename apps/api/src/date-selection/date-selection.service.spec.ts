@@ -349,6 +349,65 @@ describe('XemNgayService TAM_GOI end-to-end', () => {
   });
 });
 
+describe('XemNgayService CHUA_MAT end-to-end', () => {
+  it('Q11 0 Nên / 1 Kị -> Q10 Bế monthly semantics and universal hard', () => {
+    const result = taoService().xemChuaMat(
+      new Date('2026-11-27T05:00:00.000Z'),
+      'Asia/Ho_Chi_Minh',
+    );
+    expect(result.ngayDanSu).toBe('2026-11-27');
+    expect(result.danhGia.coNen).toBe(false);
+    expect(result.danhGia.dongGop.every((item) => item.quyTac.congViec === 'CHUA_MAT')).toBe(true);
+  });
+
+  it('is deterministic for CHUA_MAT', () => {
+    const service = taoService();
+    const input = new Date('2026-06-15T03:00:00.000Z');
+    expect(service.xemChuaMat(input, 'Asia/Ho_Chi_Minh')).toEqual(
+      service.xemChuaMat(input, 'Asia/Ho_Chi_Minh'),
+    );
+  });
+
+  it('real 2026 calendar distinguishes Bế Kị, virtue relief, Tứ Sinh delegate and global hard', () => {
+    const service = taoService();
+    const ngay = (day: string) =>
+      service.xemChuaMat(new Date(day + 'T05:00:00.000Z'), 'Asia/Ho_Chi_Minh');
+
+    const beKy = ngay('2026-01-01');
+    const beDuc = ngay('2026-01-26');
+    const beTuSinh = ngay('2026-03-04');
+    const noKy = ngay('2026-01-03');
+    const hard = ngay('2026-01-02');
+
+    expect(beKy.truc).toBe(ThapNhiTruc.BE);
+    expect(beKy.danhGia.coNen).toBe(false);
+    expect(beKy.danhGia.coKy).toBe(true);
+    expect(beKy.giaiThich.ky.some((item) => item.startsWith('TRUC_BE'))).toBe(true);
+
+    expect(beDuc.truc).toBe(ThapNhiTruc.BE);
+    expect(beDuc.yeuTo.some((item) => item.ma === MaYeuTo.THIEN_DUC)).toBe(true);
+    expect(beDuc.danhGia.coNen).toBe(false);
+    expect(beDuc.danhGia.coKy).toBe(false);
+    expect(beDuc.giaiThich.biLoai.some((item) => item.startsWith('TRUC_BE'))).toBe(true);
+
+    expect(beTuSinh.truc).toBe(ThapNhiTruc.BE);
+    expect(beTuSinh.chiThang).toBe(DiaChi.DAN);
+    expect(beTuSinh.danhGia.coNen).toBe(false);
+    expect(beTuSinh.danhGia.coKy).toBe(false);
+    expect(beTuSinh.giaiThich.biLoai.some((item) => item.startsWith('TRUC_BE'))).toBe(true);
+    expect(beTuSinh.giaiThich.xungDot.some((item) => item.includes('theo Nguyệt Sát'))).toBe(true);
+    expect(beTuSinh.giaiThich.xungDot.some((item) => item.includes('NGUYET_SAT'))).toBe(false);
+
+    expect(noKy.truc).not.toBe(ThapNhiTruc.BE);
+    expect(noKy.danhGia.coNen).toBe(false);
+    expect(noKy.danhGia.coKy).toBe(false);
+
+    expect(hard.danhGia.camMoiViec).toBe(true);
+    expect(hard.danhGia.coNen).toBe(false);
+    expect(hard.danhGia.coKy).toBe(true);
+  });
+});
+
 describe('XemNgayService CHINH_DUNG_CAT_TOC end-to-end', () => {
   it('orchestrates astronomical lunar day -> typed Q11 conditions -> source-resolved Q10', () => {
     const result = taoService().xemChinhDungCatToc(
@@ -1742,7 +1801,7 @@ describe('XemNgayService tổng quan tháng không bắt chọn việc', () => {
         (ngay) => new Set(Object.values(ngay.theoCongViec).map((item) => item.xepLoai)).size > 1,
       ),
     ).toBe(true);
-    expect(result.ngay.every((ngay) => Object.keys(ngay.theoCongViec).length === 37)).toBe(true);
+    expect(result.ngay.every((ngay) => Object.keys(ngay.theoCongViec).length === 38)).toBe(true);
   });
 
   it('không lấy nhầm tuổi người đang xem để cá nhân hóa an táng', () => {
@@ -1808,6 +1867,7 @@ describe('Hoàng/Hắc đạo Q7 — cross-activity regression', () => {
       LoaiCongViec.GIAI_TRU,
       LoaiCongViec.CHINH_DUNG_CAT_TOC,
       LoaiCongViec.TAM_GOI,
+      LoaiCongViec.CHUA_MAT,
       LoaiCongViec.CAU_Y_TRI_BENH,
       LoaiCongViec.SUA_MONG_TAY_CHAN,
       LoaiCongViec.MAY_DO,

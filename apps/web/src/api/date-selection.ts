@@ -76,6 +76,7 @@ export type KetQuaXemNgayCauTuApi = KetQuaXemNgayApi;
 export type KetQuaXemNgayGiaiTruApi = KetQuaXemNgayApi;
 export type KetQuaXemNgayChinhDungCatTocApi = KetQuaXemNgayApi;
 export type KetQuaXemNgayTamGoiApi = KetQuaXemNgayApi;
+export type KetQuaXemNgayChuaMatApi = KetQuaXemNgayApi;
 export type KetQuaXemNgayCauYTriBenhApi = KetQuaXemNgayApi;
 export type KetQuaXemNgaySuaMongTayChanApi = KetQuaXemNgayApi;
 export type KetQuaXemNgayMayDoApi = KetQuaXemNgayApi;
@@ -176,6 +177,7 @@ export type MaCongViecApi =
   | 'GIAI_TRU'
   | 'CHINH_DUNG_CAT_TOC'
   | 'TAM_GOI'
+  | 'CHUA_MAT'
   | 'CAU_Y_TRI_BENH'
   | 'SUA_MONG_TAY_CHAN'
   | 'MAY_DO'
@@ -524,6 +526,10 @@ export function taoUrlXemTamGoi(thoiDiem: Date, muiGio: string): string {
   return taoUrlXemNgay('tam-goi', thoiDiem, muiGio);
 }
 
+export function taoUrlXemChuaMat(thoiDiem: Date, muiGio: string): string {
+  return taoUrlXemNgay('chua-mat', thoiDiem, muiGio);
+}
+
 export function taoUrlXemCauYTriBenh(thoiDiem: Date, muiGio: string): string {
   return taoUrlXemNgay('cau-y-tri-benh', thoiDiem, muiGio);
 }
@@ -714,6 +720,14 @@ export function xemNgayTamGoi(
   signal?: AbortSignal,
 ): Promise<KetQuaXemNgayTamGoiApi> {
   return xemNgay('tam-goi', thoiDiem, muiGio, signal);
+}
+
+export function xemNgayChuaMat(
+  thoiDiem: Date,
+  muiGio: string,
+  signal?: AbortSignal,
+): Promise<KetQuaXemNgayChuaMatApi> {
+  return xemNgay('chua-mat', thoiDiem, muiGio, signal);
 }
 
 export function xemNgayCauYTriBenh(

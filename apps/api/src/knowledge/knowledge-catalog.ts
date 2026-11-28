@@ -7,6 +7,7 @@ import { QUY_TAC_CAU_Y_TRI_BENH } from '../activities/cau-y-tri-benh-rules';
 import { QUY_TAC_CHAN_THA_GIA_SUC_GIA_CAM } from '../activities/chan-tha-gia-suc-gia-cam-rules';
 import { QUY_TAC_CHINH_DUNG_CAT_TOC } from '../activities/chinh-dung-cat-toc-rules';
 import { QUY_TAC_TAM_GOI } from '../activities/tam-goi-rules';
+import { QUY_TAC_CHUA_MAT } from '../activities/chua-mat-rules';
 import { QUY_TAC_CUOI_HOI } from '../activities/cuoi-hoi-rules';
 import { QUY_TAC_DAT_COI_XAY_GIA } from '../activities/dat-coi-xay-gia-rules';
 import { QUY_TAC_DI_CHUYEN } from '../activities/di-chuyen-rules';
@@ -56,6 +57,7 @@ import { QUY_TAC_Q10_GIAI_TRU } from '../evaluation/giai-tru-conflict-rules';
 import { QUY_TAC_Q10_CHAN_THA_GIA_SUC_GIA_CAM } from '../evaluation/chan-tha-gia-suc-gia-cam-conflict-rules';
 import { QUY_TAC_Q10_CHINH_DUNG_CAT_TOC } from '../evaluation/chinh-dung-cat-toc-conflict-rules';
 import { QUY_TAC_Q10_TAM_GOI } from '../evaluation/tam-goi-conflict-rules';
+import { QUY_TAC_Q10_CHUA_MAT } from '../evaluation/chua-mat-conflict-rules';
 import { QUY_TAC_Q10_CONG_VIEC_DAT } from '../evaluation/earthwork-conflict-rules';
 import { QUY_TAC_Q10_KHAI_TRUONG } from '../evaluation/khai-truong-conflict-rules';
 import { QUY_TAC_Q10_KHANH_THUONG } from '../evaluation/khanh-thuong-conflict-rules';
@@ -123,6 +125,7 @@ export const HOAT_DONG_TRI_THUC: readonly HoatDongTriThuc[] = [
   { code: LoaiCongViec.GIAI_TRU, tenViet: 'Giải trừ', tenHan: '解除' },
   { code: LoaiCongViec.CHINH_DUNG_CAT_TOC, tenViet: 'Chỉnh dung, cắt tóc', tenHan: '整容剃頭' },
   { code: LoaiCongViec.TAM_GOI, tenViet: 'Tắm gội', tenHan: '沐浴' },
+  { code: LoaiCongViec.CHUA_MAT, tenViet: 'Chữa mắt', tenHan: '療目' },
   { code: LoaiCongViec.CAU_Y_TRI_BENH, tenViet: 'Cầu y, trị bệnh', tenHan: '求醫療病' },
   { code: LoaiCongViec.SUA_MONG_TAY_CHAN, tenViet: 'Sửa móng tay chân', tenHan: '整手足甲' },
   { code: LoaiCongViec.MAY_DO, tenViet: 'May đo, cắt may quần áo', tenHan: '裁製' },
@@ -182,6 +185,7 @@ export function taoDanhMucTriThuc(): DanhMucTriThuc {
       ...activityRules(QUY_TAC_GIAI_TRU),
       ...activityRules(QUY_TAC_CHINH_DUNG_CAT_TOC),
       ...activityRules(QUY_TAC_TAM_GOI),
+      ...activityRules(QUY_TAC_CHUA_MAT),
       ...activityRules(QUY_TAC_CAU_Y_TRI_BENH),
       ...activityRules(QUY_TAC_SUA_MONG_TAY_CHAN),
       ...activityRules(QUY_TAC_MAY_DO),
@@ -221,6 +225,7 @@ export function taoDanhMucTriThuc(): DanhMucTriThuc {
       ...conflictRules(LoaiCongViec.GIAI_TRU, QUY_TAC_Q10_GIAI_TRU),
       ...conflictRules(LoaiCongViec.CHINH_DUNG_CAT_TOC, QUY_TAC_Q10_CHINH_DUNG_CAT_TOC),
       ...conflictRules(LoaiCongViec.TAM_GOI, QUY_TAC_Q10_TAM_GOI),
+      ...conflictRules(LoaiCongViec.CHUA_MAT, QUY_TAC_Q10_CHUA_MAT),
       ...conflictRules(LoaiCongViec.CAU_Y_TRI_BENH, QUY_TAC_Q10_CAU_Y_TRI_BENH),
       ...conflictRules(LoaiCongViec.SUA_MONG_TAY_CHAN, QUY_TAC_Q10_SUA_MONG_TAY_CHAN),
       ...conflictRules(LoaiCongViec.MAY_DO, QUY_TAC_Q10_MAY_DO),

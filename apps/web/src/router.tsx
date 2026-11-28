@@ -7,6 +7,7 @@ import { TrangCauPhuc } from './pages/cau-phuc-page';
 import { TrangCauTu } from './pages/cau-tu-page';
 import { TrangChinhDungCatToc } from './pages/chinh-dung-cat-toc-page';
 import { TrangTamGoi } from './pages/tam-goi-page';
+import { TrangChuaMat } from './pages/chua-mat-page';
 import { TrangCauYTriBenh } from './pages/cau-y-tri-benh-page';
 import { TrangSuaMongTayChan } from './pages/sua-mong-tay-chan-page';
 import { TrangMayDo } from './pages/may-do-page';
@@ -95,6 +96,10 @@ export const boDinhTuyen = createBrowserRouter([
   {
     path: DUONG_DAN.TAM_GOI,
     Component: TrangTamGoi,
+  },
+  {
+    path: DUONG_DAN.CHUA_MAT,
+    Component: TrangChuaMat,
   },
   {
     path: DUONG_DAN.CAU_Y_TRI_BENH,

@@ -54,6 +54,7 @@ export type KetQuaXemNgayCauTu = KetQuaXemNgay;
 export type KetQuaXemNgayGiaiTru = KetQuaXemNgay;
 export type KetQuaXemNgayChinhDungCatToc = KetQuaXemNgay;
 export type KetQuaXemNgayTamGoi = KetQuaXemNgay;
+export type KetQuaXemNgayChuaMat = KetQuaXemNgay;
 export type KetQuaXemNgayCauYTriBenh = KetQuaXemNgay;
 export type KetQuaXemNgaySuaMongTayChan = KetQuaXemNgay;
 export type KetQuaXemNgayMayDo = KetQuaXemNgay;
@@ -227,6 +228,10 @@ export class XemNgayService {
 
   xemTamGoi(thoiDiem: Date, muiGio: string): KetQuaXemNgayTamGoi {
     return this.xem(thoiDiem, muiGio, LoaiCongViec.TAM_GOI);
+  }
+
+  xemChuaMat(thoiDiem: Date, muiGio: string): KetQuaXemNgayChuaMat {
+    return this.xem(thoiDiem, muiGio, LoaiCongViec.CHUA_MAT);
   }
 
   xemCauYTriBenh(thoiDiem: Date, muiGio: string): KetQuaXemNgayCauYTriBenh {
