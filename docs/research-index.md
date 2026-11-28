@@ -1,5 +1,10 @@
 # Research Index
 
+> **Hệ thống Hiệp Kỷ thống nhất:** [blueprint](system-blueprint.md) ·
+> [ma trận 36 quyển](source-to-system-matrix.md) ·
+> [roadmap triển khai](implementation-roadmap.md).
+> Q11 chỉ là một nguồn trong hệ, không còn là trục phát triển.
+
 > Tham khảo thị trường (không phải nguồn oracle):
 > [Benchmark các website Hoàng lịch Trung Quốc 2026](research/chinese-almanac-sites-benchmark-2026.md).
 > Số liệu lưu lượng là ước tính toàn domain; phân biệt tự tuyên bố theo sách và

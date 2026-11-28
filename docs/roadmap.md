@@ -1,5 +1,13 @@
 # Roadmap
 
+> **ROADMAP ACTIVE (29/11/2026):** [implementation-roadmap.md](implementation-roadmap.md).
+> **SYSTEM BASELINE:** [system-blueprint.md](system-blueprint.md),
+> [ADR 0014 — chỉ một sách Hiệp Kỷ](decisions/0014-product-first-complete-system.md),
+> [ma trận 36 quyển](source-to-system-matrix.md).
+> Phần Phase 0–6 dưới đây là **lịch sử phát triển**, không dùng để
+> mở việc mới theo Q11. Giai đoạn ưu tiên hiện hành: D0 → D1 → D2/D3 →
+> D4 → D5 → D6 → D7/D8 → D9.
+
 > **Điều chỉnh ưu tiên ngày 2026-11-29:** Phase 5 (Activity Coverage) phía dưới
 > mô tả **lộ trình lịch sử** đã dùng để khởi tạo ứng dụng, **không còn là
 > thứ tự triển khai được duyệt**. Đóng băng việc nhân rộng các Dụng sự cho tới

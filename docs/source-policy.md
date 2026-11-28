@@ -1,5 +1,12 @@
 # Source Policy
 
+> **Scope cố định (ADR 0014):** dự án chỉ thực hiện **một tác phẩm**
+> _Hiệp Kỷ Biện Phương Thư_ 36 quyển; bản Việt và Hán là **hai chứng bản
+> đối chiếu** của cùng một nguồn tri thức. Không nhập thuật toán hoặc
+> Dụng sự từ bất kỳ bộ sách khác; không lập `SourcePack` đa sách.
+> [Thiết kế hệ thống](system-blueprint.md),
+> [Roadmap](implementation-roadmap.md).
+
 ## Mục tiêu
 
 Engine phải truy được từ kết quả về quy tắc và từ quy tắc về nguồn.
