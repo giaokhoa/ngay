@@ -132,6 +132,8 @@ cho 36 quyển. Mỗi task khai báo phụ thuộc và phạm vi source-verified
 | D2.4 | Q32 (subset)               | Date → hour facts, không phải tự động “giờ tốt”                                     | Các bảng có oracle, flag `DATE_ONLY` nếu giờ chưa đủ                                     |
 | D2.5 | Q2/Q3/Q8 (research/schema) | `SpatialContext`, `SpatialTarget`, nine-palace identity                             | Không bật chọn hướng khi chưa có source vectors                                          |
 
+**TIẾN ĐỘ D2.1 (29/11/2026):** [API lịch công khai không ngày sinh](research/d2-public-calendar-facts.md) trả Can Chi/ngày âm trong tháng/Trực/tiết khí và phạm vi `CHUA_PHO_CHU`. Chưa có oracle toàn quyển hoặc UI theo API này; D2.1 vẫn **PARTIAL**.
+
 **Gate D2:** có fixture đủ để lấy calendar + factors cho ngày cố định
 không phụ thuộc evaluator riêng; tính ở cùng TZ được reproducible;
 không còn module factor trả Kị việc thay cho Q10.
