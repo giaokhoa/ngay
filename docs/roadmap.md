@@ -1,5 +1,14 @@
 # Roadmap
 
+> **Điều chỉnh ưu tiên ngày 2026-11-29:** Phase 5 (Activity Coverage) phía dưới
+> mô tả **lộ trình lịch sử** đã dùng để khởi tạo ứng dụng, **không còn là
+> thứ tự triển khai được duyệt**. Đóng băng việc nhân rộng các Dụng sự cho tới
+> khi hoàn thành các cổng A–D trong
+> [book-led-migration-plan.md](book-led-migration-plan.md), theo
+> [ADR 0013](decisions/0013-book-led-core-flows.md).
+> Giữ nguyên nội dung lịch sử dưới đây để truy vết, không đọc như kế hoạch
+> phát triển tiếp theo.
+
 Roadmap ưu tiên vertical slice có thể kiểm chứng, không nhập toàn bộ sách trước khi engine chạy.
 
 ## Phase 0 - Foundation

@@ -1,5 +1,28 @@
 # Architecture
 
+> **Kiến trúc nghiệp vụ chốt theo nguồn (2026-11-29):** xem
+> [ADR 0013 — Book-led core flows](decisions/0013-book-led-core-flows.md),
+> [đối chiếu tổng luận Việt–Hán](research/t1-tong-luan-system-design.md)
+> và [kế hoạch migration](book-led-migration-plan.md).
+> Các module bên dưới là ranh giới kỹ thuật được **giữ lại**, không phải
+> các luồng sản phẩm. Bổ sung Q11 vertical riêng lẻ đang **tạm dừng**.
+
+## Luồng nghiệp vụ chính
+
+- **Xem lịch/phô chú:** ngày hoặc tháng → dữ kiện lịch và thần sát →
+  Q11 Nên/Kị theo từng việc → Q10 xét ngoại lệ/phô chú → Nên/Kị có nguồn.
+  Không bắt buộc cung cấp ngày sinh chỉ để xem lịch.
+- **Chọn ngày giờ:** việc định làm + khoảng thời gian → điều kiện đặc thù
+  theo nguồn → kiểm tra ứng viên qua **cùng kernel** Q10/Q11 → danh sách
+  thời điểm có giải thích, không chấm điểm tùy ý.
+- **Tuyển trạch chuyên sâu:** là **nhánh ngữ cảnh** của chọn ngày, chỉ khi
+  việc cần Q33–34, chủ sự, Long–Sơn–Hướng hoặc phép giờ tương ứng. Không
+  áp một form và một rule cho mọi việc.
+
+Danh mục Q11 là **dữ liệu tra cứu** không phải danh mục trang chính. Kết quả
+phải phân biệt _không chú do cân bằng_, _không thấy rule_ và _chưa xác minh_;
+không dùng số hoạt động được implement làm chỉ số chất lượng của ngày.
+
 ## Mục tiêu kiến trúc
 
 Tách rõ ba lớp:

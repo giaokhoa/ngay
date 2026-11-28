@@ -1,5 +1,13 @@
 # Domain Contracts
 
+> **Architectural amendment pending:** các type trong tài liệu này là
+> baseline lịch sử. ADR 0013 yêu cầu **kết luận hai chiều**
+> (độ xác minh/đủ dữ kiện + nội dung Nên/Kị/phô chú), profile nghiệp vụ,
+> quan hệ Dụng sự và ngữ cảnh có vai trò. Không dùng baseline này để suy
+> rằng `TRUNG_BINH` tương đương thiếu nguồn. Chỉ đổi type/code sau
+> khi cổng A khóa phép luận: xem
+> [ADR 0013](decisions/0013-book-led-core-flows.md).
+
 Tài liệu này khóa shape khái niệm ở mức kiến trúc để các Agent không tự tạo model khác nhau cho cùng một nghiệp vụ.
 
 Đây là contract định hướng. Khi implementation đầu tiên cần thay đổi contract, phải cập nhật tài liệu và tạo ADR nếu thay đổi có ảnh hưởng rộng.
