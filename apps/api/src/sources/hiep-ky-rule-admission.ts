@@ -1,4 +1,9 @@
 import { HAN_CORPUS_MANIFEST } from './han-source-manifest';
+import {
+  HO_SO_MUC_DUNG_SU_LIEN_KET,
+  MUC_DUNG_SU_LIEN_KET_Q10_Q11,
+  kiemTraLienKetPhoChuCanonical,
+} from './hiep-ky-q10-q11-canonical';
 import { kiemTraCauTrucHiepKy, traNguonHiepKy } from './hiep-ky-registry';
 import { MucNguonHiepKy } from './hiep-ky-section';
 import {
@@ -33,6 +38,7 @@ export interface KetQuaThamDinhRule {
 
 export const CAC_MUC_CO_HO_SO_MAY = [
   ...MUC_NGUON_PHO_CHU_Q10,
+  ...HO_SO_MUC_DUNG_SU_LIEN_KET,
   MUC_NGUON_BIEN_NGUY_01,
 ] as const satisfies readonly MucNguonHiepKy[];
 
@@ -76,6 +82,7 @@ export interface BaoCaoCauTrucHiepKy {
   soQuyenOracleMotPhan: number;
   soQuyenChuaImplement: number;
   soKhoanPhoChuDaDinhVi: number;
+  soMucDungSuLienKetQ11: number;
   soLinkLienThongChoRuntime: number;
   soHeadingBienNguyDaDinhVi: number;
   loi: readonly string[];
@@ -91,8 +98,14 @@ export function lapBaoCaoCauTrucHiepKy(): BaoCaoCauTrucHiepKy {
       (entry) => entry.trangThai === 'CHUA_IMPLEMENT',
     ).length,
     soKhoanPhoChuDaDinhVi: DIEU_LE_PHO_CHU_Q10.length,
+    soMucDungSuLienKetQ11: MUC_DUNG_SU_LIEN_KET_Q10_Q11.length,
     soLinkLienThongChoRuntime: LIEN_THONG_DUNG_SU_Q10.filter((link) => link.choPhepRuntime).length,
     soHeadingBienNguyDaDinhVi: DE_MUC_BIEN_NGUY_Q36.length,
-    loi: [...kiemTraCauTrucHiepKy(), ...kiemTraMaTranPhoChuQ10(), ...kiemTraDanhMucBienNguyQ36()],
+    loi: [
+      ...kiemTraCauTrucHiepKy(),
+      ...kiemTraMaTranPhoChuQ10(),
+      ...kiemTraLienKetPhoChuCanonical(),
+      ...kiemTraDanhMucBienNguyQ36(),
+    ],
   };
 }

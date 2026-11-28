@@ -9,10 +9,28 @@ describe('D1.7 — cổng nạp rule của một hệ thống Hiệp Kỷ', () =
       soQuyenOracleMotPhan: 23,
       soQuyenChuaImplement: 13,
       soKhoanPhoChuDaDinhVi: 31,
+      soMucDungSuLienKetQ11: 9,
       soLinkLienThongChoRuntime: 0,
       soHeadingBienNguyDaDinhVi: 27,
       loi: [],
     });
+  });
+
+  it('nhận diện mục Q11 canonical nhưng vẫn chặn kích hoạt khi chưa test Q10 chung', () => {
+    expect(
+      thamDinhRuleHiepKy({
+        ma: 'KHAI_THI_CHUA_KHOA',
+        maMucNguon: 'Q11:KHAI_THI',
+        mucDich: 'KICH_HOAT',
+      }).lyDoChan,
+    ).toContain('Mục Q11:KHAI_THI chưa có oracle độc lập cho phép bật quy tắc');
+    expect(
+      thamDinhRuleHiepKy({
+        ma: 'KHAI_THI_RESEARCH',
+        maMucNguon: 'Q11:KHAI_THI',
+        mucDich: 'NGHIEN_CUU',
+      }).lyDoChan,
+    ).toEqual([]);
   });
 
   it('không bật điều Q10 đã đối chiếu nhưng CHƯA có oracle và phép precedence', () => {
