@@ -1,5 +1,12 @@
 # Source Reference Contract
 
+> **Code sử dụng hiện hành:** `apps/api/src/sources/source-reference.ts`
+> vẫn là legacy shape; D1 dùng
+> `apps/api/src/sources/hiep-ky-registry.ts` để nối nó với **đúng một**
+> source catalog Việt/Hán và `hiep-ky-section.ts` để khóa ID/trạng thái
+> từng mục. Đọc [D1 research/limitations](research/d1-unified-source-registry.md).
+> Chưa thay đổi outcome hay provenance public API.
+
 Mục tiêu của source reference là để từ một kết quả nghiệp vụ có thể truy ngược về rule, rồi từ rule về đúng nguồn.
 
 Schema dưới đây là định hướng ban đầu, chưa phải database schema cố định.

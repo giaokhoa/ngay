@@ -1,5 +1,8 @@
 # Research Index
 
+> **Đã triển khai nền D1:** [Registry nguồn Hiệp Kỷ: 36 quyển, Việt/Hán, section ID và validation](research/d1-unified-source-registry.md).
+> Đây là cổng cấu trúc, **không** phải chứng nhận đã hoàn thiện Q10/Q11.
+
 > **Hệ thống Hiệp Kỷ thống nhất:** [blueprint](system-blueprint.md) ·
 > [ma trận 36 quyển](source-to-system-matrix.md) ·
 > [roadmap triển khai](implementation-roadmap.md).

@@ -1,5 +1,10 @@
 # Source Catalog
 
+> **Runtime bridge (D1.1):** `apps/api/src/sources/hiep-ky-registry.ts`
+> tái sử dụng Hán manifest và pin chính hai bản Việt ở đây;
+> [D1 status và giới hạn](research/d1-unified-source-registry.md).
+> Catalog này vẫn là danh mục nguồn; không đưa scan vào Git.
+
 Catalog này chỉ lưu fingerprint/provenance. Repository **không commit bản scan**.
 
 ## Bản Việt canonical do người dùng cung cấp
