@@ -1,5 +1,8 @@
 # Research Index
 
+> **D1.4 đang triển khai:** [Q36 Biện ngụy — 27 headings/26 mục Việt và kiểm soát mệnh đề bị bác](research/d1-q36-negative-evidence-guard.md).
+> Không biến heading Biện ngụy thành thần sát production.
+
 > **D1.3 đang triển khai:** [Ma trận Phô chú Q10 — 31 khoản/15 liên hệ Q11, giữ ngoại lệ và provenance](research/d1-q10-pho-chu-clause-matrix.md).
 > Đây chưa phải 31 phép luận đã được bật production.
 
