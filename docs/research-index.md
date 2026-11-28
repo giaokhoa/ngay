@@ -1,5 +1,10 @@
 # Research Index
 
+> Tham khảo thị trường (không phải nguồn oracle):
+> [Benchmark các website Hoàng lịch Trung Quốc 2026](research/chinese-almanac-sites-benchmark-2026.md).
+> Số liệu lưu lượng là ước tính toàn domain; phân biệt tự tuyên bố theo sách và
+> quy tắc đã đối chiếu độc lập.
+
 > Tổng luận dẫn đường cho toàn hệ thống (Tập I tr. 14–25; đối chiếu Hán Q10/Q11/Q33):
 > [t1-tong-luan-system-design.md](research/t1-tong-luan-system-design.md).
 > Cách chuyển từ danh mục Dụng sự sang engine sách: [ADR 0013](decisions/0013-book-led-core-flows.md).
