@@ -45,6 +45,26 @@ describe('Calendar public facts endpoint — chỉ dữ kiện, không chọn ng
     expect(spring.phamVi).toBe('DU_KIEN_LICH_PHAP_CHUA_PHO_CHU');
   });
 
+  it('một request tháng trả đủ 28/29/30/31 ngày mà không xếp tốt/xấu', () => {
+    expect(controller.xemThang('2026', '2').ngay).toHaveLength(28);
+    expect(controller.xemThang('2028', '02').ngay).toHaveLength(29);
+    expect(controller.xemThang('2026', '04').ngay).toHaveLength(30);
+    const march = controller.xemThang('2026', '03');
+    expect(march.ngay).toHaveLength(31);
+    expect(march.ngay[0]?.ngayDanSu).toBe('2026-03-01');
+    expect(march.ngay[30]?.ngayDanSu).toBe('2026-03-31');
+    expect(march.phamVi).toBe('DU_KIEN_LICH_PHAP_CHUA_PHO_CHU');
+    expect(march).not.toHaveProperty('thongKe');
+    expect(march.ngay[0]).not.toHaveProperty('nen');
+  });
+
+  it('không tạo tháng/khung số giả cho tháng ngoài phạm vi', () => {
+    expect(() => controller.xemThang('2026', '00')).toThrow();
+    expect(() => controller.xemThang('2026', '13')).toThrow();
+    expect(() => controller.xemThang('abc', '5')).toThrow();
+    expect(() => controller.xemThang('2026', '11', 'Asia/Invalid')).toThrow();
+  });
+
   it('múi giờ không có giá trị thì dùng Asia/Ho_Chi_Minh, ngày sai bị từ chối', () => {
     expect(controller.xemNgay('2026-11-29').muiGio).toBe('Asia/Ho_Chi_Minh');
     expect(() => controller.xemNgay('2026-02-30')).toThrow();
@@ -83,6 +103,12 @@ describe('HTTP /calendar/days/:date — không có DOB và không có Q11 verdic
     expect(invalidDate.status).toBe(400);
     const invalidZone = await fetch(url + '/calendar/days/2026-11-29?muiGio=Asia%2FInvalid');
     expect(invalidZone.status).toBe(400);
+    const month = await fetch(url + '/calendar/months/2026/11?muiGio=Asia%2FHo_Chi_Minh');
+    expect(month.status).toBe(200);
+    const monthData = (await month.json()) as { ngay: Array<{ ngayDanSu: string }> };
+    expect(monthData.ngay).toHaveLength(30);
+    expect(monthData.ngay[28]?.ngayDanSu).toBe('2026-11-29');
+    expect((await fetch(url + '/calendar/months/2026/13')).status).toBe(400);
     // Existing selection endpoints remain intact; this adds no Q11 route.
   });
 });

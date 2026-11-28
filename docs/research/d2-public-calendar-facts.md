@@ -13,9 +13,13 @@ Endpoint mới:
 ```text
 GET /calendar/days/2026-11-29?muiGio=Asia/Ho_Chi_Minh
 GET /calendar/days/2026-11-29
+GET /calendar/months/2026/11?muiGio=Asia/Ho_Chi_Minh
 ```
 
-Không có yêu cầu DOB, không liên quan bộ lọc 38 việc.
+Không có yêu cầu DOB, không liên quan bộ lọc 38 việc. Truy vấn tháng
+trả một danh sách **28–31 ngày trong một response** dùng cùng hàm dữ kiện
+ngày, tránh 30–31 HTTP calls từ giao diện. API tháng chỉ đưa dữ kiện lịch,
+không đưa bảng xếp loại Nên/Kị.
 
 ## Hợp đồng và độ chính xác
 
@@ -48,6 +52,8 @@ ngày không tồn tại hay múi giờ không hợp lệ trả HTTP 400.
   giữ `gioThamChieu = 12:00` và xuất `tietKhiTrongNgay`.
 - API HTTP: 200 không có ngày sinh, 400 với 2026-02-30 hoặc
   `Asia/Invalid`; không có `thongKe`, `xepLoai`, `nen` trong DTO.
+- Tháng: 28/29/30/31 ngày chính xác theo lịch dân sự; HTTP request tháng
+  trả cùng cấu trúc từng ngày, test leap year 2028, tháng 11/2026.
 - Full CI: lint/typecheck/unit/build toàn repo.
 
 **Giới hạn:** test trên gọi lại các calculator đã có để kiểm hợp đồng
