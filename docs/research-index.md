@@ -1,5 +1,7 @@
 # Research Index
 
+> **D2.1:** [API lịch thuần dữ kiện ngày, không cần DOB và chưa gắn phô chú](research/d2-public-calendar-facts.md).
+
 > **D1.7 đang xây:** [Cổng rule admission chung của 36 quyển, Q10 và Q36](research/d1-rule-admission-gate.md).
 > Có test, chưa nối compiler/evaluator production.
 
