@@ -1,0 +1,432 @@
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Link, useNavigate, useParams } from 'react-router';
+
+import { DuKienNgayLichApi, DuKienThangLichApi, layDuKienThang } from '../api/calendar';
+import { DUONG_DAN } from '../routes';
+
+const MUI_GIO = 'Asia/Ho_Chi_Minh';
+const THU_TU = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'] as const;
+const TEN_CAN: Record<string, string> = {
+  GIAP: 'Giáp',
+  AT: 'Ất',
+  BINH: 'Bính',
+  DINH: 'Đinh',
+  MAU: 'Mậu',
+  KY: 'Kỷ',
+  CANH: 'Canh',
+  TAN: 'Tân',
+  NHAM: 'Nhâm',
+  QUY: 'Quý',
+};
+const TEN_CHI: Record<string, string> = {
+  TY: 'Tý',
+  SUU: 'Sửu',
+  DAN: 'Dần',
+  MAO: 'Mão',
+  THIN: 'Thìn',
+  TI: 'Tỵ',
+  NGO: 'Ngọ',
+  MUI: 'Mùi',
+  THAN: 'Thân',
+  DAU: 'Dậu',
+  TUAT: 'Tuất',
+  HOI: 'Hợi',
+};
+const TEN_TRUC: Record<string, string> = {
+  KIEN: 'Kiến',
+  TRU: 'Trừ',
+  MAN: 'Mãn',
+  BINH: 'Bình',
+  DINH: 'Định',
+  CHAP: 'Chấp',
+  PHA: 'Phá',
+  NGUY: 'Nguy',
+  THANH: 'Thành',
+  THU: 'Thu',
+  KHAI: 'Khai',
+  BE: 'Bế',
+};
+const TEN_TIET: Record<string, string> = {
+  TIEU_HAN: 'Tiểu Hàn',
+  DAI_HAN: 'Đại Hàn',
+  LAP_XUAN: 'Lập Xuân',
+  VU_THUY: 'Vũ Thủy',
+  KINH_TRAP: 'Kinh Trập',
+  XUAN_PHAN: 'Xuân Phân',
+  THANH_MINH: 'Thanh Minh',
+  COC_VU: 'Cốc Vũ',
+  LAP_HA: 'Lập Hạ',
+  TIEU_MAN: 'Tiểu Mãn',
+  MANG_CHUNG: 'Mang Chủng',
+  HA_CHI: 'Hạ Chí',
+  TIEU_THU: 'Tiểu Thử',
+  DAI_THU: 'Đại Thử',
+  LAP_THU: 'Lập Thu',
+  XU_THU: 'Xử Thử',
+  BACH_LO: 'Bạch Lộ',
+  THU_PHAN: 'Thu Phân',
+  HAN_LO: 'Hàn Lộ',
+  SUONG_GIANG: 'Sương Giáng',
+  LAP_DONG: 'Lập Đông',
+  TIEU_TUYET: 'Tiểu Tuyết',
+  DAI_TUYET: 'Đại Tuyết',
+  DONG_CHI: 'Đông Chí',
+};
+
+function homNayVietNam(): string {
+  const phan = new Intl.DateTimeFormat('en-US', {
+    timeZone: MUI_GIO,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    calendar: 'gregory',
+    numberingSystem: 'latn',
+  }).formatToParts(new Date());
+  const giaTri = (loai: string) => phan.find((p) => p.type === loai)?.value ?? '';
+  return `${giaTri('year')}-${giaTri('month')}-${giaTri('day')}`;
+}
+
+function ngayHopLe(ngay: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ngay)) return false;
+  const utc = new Date(`${ngay}T12:00:00Z`);
+  return !Number.isNaN(utc.getTime()) && utc.toISOString().slice(0, 10) === ngay;
+}
+
+export function taoNgayTrongThang(nam: number, thang: number, ngay: number): string {
+  return `${String(nam).padStart(4, '0')}-${String(thang).padStart(2, '0')}-${String(ngay).padStart(2, '0')}`;
+}
+
+export function thangKeTiep(
+  nam: number,
+  thang: number,
+  huong: -1 | 1,
+): { nam: number; thang: number } {
+  if (thang === 1 && huong === -1) return { nam: nam - 1, thang: 12 };
+  if (thang === 12 && huong === 1) return { nam: nam + 1, thang: 1 };
+  return { nam, thang: thang + huong };
+}
+
+export function canChiVi(canChi: { can: string; chi: string }): string {
+  return `${TEN_CAN[canChi.can] ?? canChi.can} ${TEN_CHI[canChi.chi] ?? canChi.chi}`;
+}
+
+function ngayVi(ngay: string): string {
+  return new Intl.DateTimeFormat('vi-VN', {
+    timeZone: 'UTC',
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(new Date(`${ngay}T12:00:00Z`));
+}
+
+function BoDieuHuong({ dangO }: { dangO: 'LICH' | 'CHON_NGAY' | 'TRA_CUU' }) {
+  return (
+    <header className="lk-nav">
+      <Link className="lk-brand" to={DUONG_DAN.TRANG_CHU} aria-label="Ngày — xem lịch">
+        <span className="lk-brand-mark" aria-hidden="true">
+          日
+        </span>
+        <span>
+          <strong>Ngày</strong>
+          <small>Hiệp Kỷ Biện Phương Thư</small>
+        </span>
+      </Link>
+      <nav aria-label="Điều hướng chính" className="lk-nav-links">
+        <Link aria-current={dangO === 'LICH' ? 'page' : undefined} to={DUONG_DAN.LICH}>
+          Xem lịch
+        </Link>
+        <Link aria-current={dangO === 'CHON_NGAY' ? 'page' : undefined} to={DUONG_DAN.CHON_NGAY}>
+          Chọn ngày
+        </Link>
+        <Link aria-current={dangO === 'TRA_CUU' ? 'page' : undefined} to={DUONG_DAN.TRA_CUU}>
+          Tra cứu
+        </Link>
+      </nav>
+    </header>
+  );
+}
+
+function ChiTietNgay({ ngay }: { ngay: DuKienNgayLichApi }) {
+  return (
+    <section className="lk-detail" aria-labelledby="lk-ngay-title">
+      <div className="lk-detail-title">
+        <div>
+          <p className="lk-eyebrow">DỮ KIỆN NGÀY • GIỜ THAM CHIẾU 12:00</p>
+          <h2 id="lk-ngay-title">{ngayVi(ngay.ngayDanSu)}</h2>
+          <p>
+            Âm lịch: ngày {ngay.ngayAmTrongThang} trong tháng âm hiện tại · Trực{' '}
+            {TEN_TRUC[ngay.trucTaiGiuaNgay] ?? ngay.trucTaiGiuaNgay}
+          </p>
+        </div>
+        <Link className="lk-soft-link" to={DUONG_DAN.CHON_NGAY}>
+          Chọn ngày cho một việc
+        </Link>
+      </div>
+      <div className="lk-facts">
+        <div>
+          <span>Can Chi ngày</span>
+          <strong>{canChiVi(ngay.canChiNgay)}</strong>
+        </div>
+        <div>
+          <span>Can Chi tháng tại 12:00</span>
+          <strong>{canChiVi(ngay.canChiThangTaiGiuaNgay)}</strong>
+        </div>
+        <div>
+          <span>Can Chi năm tại 12:00</span>
+          <strong>{canChiVi(ngay.canChiNamTaiGiuaNgay)}</strong>
+        </div>
+        <div>
+          <span>Ngày âm / tháng</span>
+          <strong>{ngay.ngayAmTrongThang}</strong>
+        </div>
+      </div>
+      {ngay.tietKhiTrongNgay.length > 0 && (
+        <p className="lk-term-note">
+          <strong>Tiết khí trong ngày:</strong>{' '}
+          {ngay.tietKhiTrongNgay.map((t) => TEN_TIET[t] ?? t).join(', ')}. Năm/tháng Can Chi ở trên
+          được tính tại 12:00 địa phương.
+        </p>
+      )}
+      <div className="lk-scope">
+        <strong>Phần phô chú Nên / Kị chưa công bố</strong>
+        <p>
+          Các quy tắc Quyển 10–11 đang được đối chiếu và hợp nhất. Đây là thông tin lịch pháp, không
+          phải đánh giá ngày tốt hay xấu. Không có kết luận chưa kiểm chứng nào được suy ra từ Trực
+          hoặc Can Chi riêng lẻ.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+export function TrangLichCongKhai() {
+  const { date: paramNgay } = useParams<{ date?: string }>();
+  const navigate = useNavigate();
+  const homNay = useMemo(() => homNayVietNam(), []);
+  const ngayDangChon = paramNgay && ngayHopLe(paramNgay) ? paramNgay : homNay;
+  const nam = Number(ngayDangChon.slice(0, 4));
+  const thang = Number(ngayDangChon.slice(5, 7));
+  const khoa = `${nam}-${thang}`;
+  const [tai, setTai] = useState<{ khoa: string; data?: DuKienThangLichApi; loi?: string }>({
+    khoa: '',
+  });
+  const [lanTaiLai, setLanTaiLai] = useState(0);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    layDuKienThang(nam, thang, MUI_GIO, controller.signal)
+      .then((data) => {
+        if (!controller.signal.aborted) setTai({ khoa, data });
+      })
+      .catch((error) => {
+        if (!controller.signal.aborted) {
+          setTai({ khoa, loi: error instanceof Error ? error.message : 'Không tải được lịch' });
+        }
+      });
+    return () => controller.abort();
+  }, [nam, thang, khoa, lanTaiLai]);
+
+  const dangTai = tai.khoa !== khoa;
+  const data = !dangTai ? tai.data : undefined;
+  const loi = !dangTai ? tai.loi : undefined;
+  const ngayHienTai = data?.ngay.find((item) => item.ngayDanSu === ngayDangChon);
+  const ngayDauThang = new Date(Date.UTC(nam, thang - 1, 1, 12));
+  const oTrongDau = (ngayDauThang.getUTCDay() + 6) % 7;
+
+  function chuyenThang(huong: -1 | 1) {
+    const m = thangKeTiep(nam, thang, huong);
+    if (m.nam < 1 || m.nam > 9999) return;
+    navigate(`/lich/${taoNgayTrongThang(m.nam, m.thang, 1)}`);
+  }
+
+  return (
+    <div className="lk-app">
+      <BoDieuHuong dangO="LICH" />
+      <main>
+        <section className="lk-intro">
+          <div>
+            <p className="lk-eyebrow">LỊCH THƯ • MỘT TÁC PHẨM, 36 QUYỂN</p>
+            <h1>
+              Xem lịch <span>theo sách.</span>
+            </h1>
+            <p>
+              Mở một ngày để xem Can Chi, tiết khí và Trực. Chọn ngày cho việc cụ thể là luồng riêng
+              — không đánh đồng lịch pháp với ngày tốt/xấu.
+            </p>
+          </div>
+          <div className="lk-intro-actions">
+            <button onClick={() => navigate(`/lich/${homNay}`)} type="button">
+              Hôm nay
+            </button>
+            <Link to={DUONG_DAN.CHON_NGAY}>Tìm ngày theo việc</Link>
+          </div>
+        </section>
+
+        <section className="lk-calendar" aria-labelledby="lk-thang-title">
+          <div className="lk-calendar-head">
+            <div>
+              <p className="lk-eyebrow">LỊCH DƯƠNG · MÚI GIỜ VIỆT NAM</p>
+              <h2 id="lk-thang-title">
+                Tháng {thang} <span>/ {nam}</span>
+              </h2>
+            </div>
+            <div className="lk-calendar-buttons">
+              <button type="button" aria-label="Tháng trước" onClick={() => chuyenThang(-1)}>
+                ‹
+              </button>
+              <button type="button" aria-label="Tháng sau" onClick={() => chuyenThang(1)}>
+                ›
+              </button>
+            </div>
+          </div>
+          {loi ? (
+            <div className="lk-notice" role="alert">
+              <p>Không tải được dữ kiện lịch: {loi}</p>
+              <button type="button" onClick={() => setLanTaiLai((c) => c + 1)}>
+                Thử lại
+              </button>
+            </div>
+          ) : dangTai ? (
+            <div className="lk-loading" role="status">
+              Đang tải lịch tháng {thang}/{nam}…
+            </div>
+          ) : (
+            <>
+              <div className="lk-weekdays" aria-hidden="true">
+                {THU_TU.map((thu) => (
+                  <span key={thu}>{thu}</span>
+                ))}
+              </div>
+              <div className="lk-day-grid" aria-label={`Lịch tháng ${thang} năm ${nam}`}>
+                {Array.from({ length: oTrongDau }, (_, i) => (
+                  <span key={`empty-${i}`} className="lk-day-empty" aria-hidden="true" />
+                ))}
+                {data?.ngay.map((ngay) => {
+                  const duocChon = ngay.ngayDanSu === ngayDangChon;
+                  const homNayLa = ngay.ngayDanSu === homNay;
+                  const coTiet = ngay.tietKhiTrongNgay.length > 0;
+                  return (
+                    <button
+                      key={ngay.ngayDanSu}
+                      type="button"
+                      className={`lk-day${duocChon ? ' lk-day-selected' : ''}${homNayLa ? ' lk-day-today' : ''}`}
+                      aria-pressed={duocChon}
+                      aria-label={`${ngayVi(ngay.ngayDanSu)}, ngày âm ${ngay.ngayAmTrongThang}${coTiet ? ', ' + ngay.tietKhiTrongNgay.map((t) => TEN_TIET[t] ?? t).join(', ') : ''}`}
+                      onClick={() => navigate(`/lich/${ngay.ngayDanSu}`)}
+                    >
+                      <span className="lk-day-num">{Number(ngay.ngayDanSu.slice(-2))}</span>
+                      <span className="lk-day-lunar">Âm {ngay.ngayAmTrongThang}</span>
+                      {coTiet && (
+                        <span className="lk-day-term">
+                          {ngay.tietKhiTrongNgay.map((t) => TEN_TIET[t] ?? t).join(', ')}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </>
+          )}
+        </section>
+        {ngayHienTai && <ChiTietNgay ngay={ngayHienTai} />}
+        <p className="lk-source-footer">
+          Nguồn nghiên cứu: <em>Hiệp Kỷ Biện Phương Thư</em>, bản Việt hai tập đối chiếu Hán WYG.
+          Công cụ lịch pháp đang được kiểm chứng theo từng quyển, chưa đủ điều kiện công bố Nên/Kị
+          toàn thư.
+        </p>
+      </main>
+    </div>
+  );
+}
+
+const NHOM_SACH = [
+  ['Bản nguyên', 'Quyển 1–2', 'Căn bản Can Chi, không gian và học thuyết'],
+  ['Nghĩa lệ', 'Quyển 3–8', 'Danh nghĩa và phép xét các thần sát'],
+  ['Lập thành', 'Quyển 9', 'Bảng tra năm, tháng, ngày và giờ'],
+  ['Nghi kị', 'Quyển 10', 'Điều kiện, nặng nhẹ, ngoại lệ và phô chú'],
+  ['Dụng sự', 'Quyển 11', 'Những việc cần làm và Nên/Kị ban đầu'],
+  ['Công quy', 'Quyển 12–13', 'Quy tắc và dữ kiện lịch dùng chung'],
+  ['Niên biểu', 'Quyển 14–19', 'Tra các yếu tố của năm'],
+  ['Nguyệt biểu', 'Quyển 20–31', 'Bảng và điều kiện tháng'],
+  ['Nhật biểu', 'Quyển 32', 'Phép tra ngày và giờ'],
+  ['Lợi dụng', 'Quyển 33–34', 'Tuyển trạch, tương chủ, Long–Sơn–Hướng'],
+  ['Phụ lục', 'Quyển 35', 'Tài liệu bổ trợ, cần xét phạm vi áp dụng'],
+  ['Biện ngụy', 'Quyển 36', 'Đối chiếu và bác bỏ những cách luận sai'],
+] as const;
+
+export function TrangTraCuu() {
+  return (
+    <div className="lk-app">
+      <BoDieuHuong dangO="TRA_CUU" />
+      <main>
+        <section className="lk-intro">
+          <div>
+            <p className="lk-eyebrow">TRA CỨU NGUYÊN THƯ</p>
+            <h1>
+              36 quyển. <span>Một hệ thống.</span>
+            </h1>
+            <p>
+              Danh mục theo chức năng tri thức trong sách, không phải 36 công cụ độc lập. Trạng thái
+              nguồn và oracle còn được kiểm chứng theo từng mục.
+            </p>
+          </div>
+        </section>
+        <div className="lk-source-list">
+          {NHOM_SACH.map(([ten, quyen, moTa]) => (
+            <article key={quyen} className="lk-source-group">
+              <span>{quyen}</span>
+              <h2>{ten}</h2>
+              <p>{moTa}</p>
+            </article>
+          ))}
+        </div>
+        <section className="lk-source-foot-card">
+          <h2>Đối chiếu Việt – Hán</h2>
+          <p>
+            Phần tra cứu quy tắc chi tiết đang phát triển. Có thể xem các tài liệu đã kiểm tra về bố
+            cục 36 quyển, nguyên tắc luận và các khác biệt bản Việt–Hán.
+          </p>
+          <div className="lk-source-links">
+            <a
+              href="https://github.com/giaokhoa/ngay/blob/main/docs/source-to-system-matrix.md"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Ma trận 36 quyển
+            </a>
+            <a
+              href="https://github.com/giaokhoa/ngay/blob/main/docs/research/t1-tong-luan-system-design.md"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Tổng luận Tập I
+            </a>
+            <a
+              href="https://github.com/giaokhoa/ngay/blob/main/docs/research/d1-q10-pho-chu-clause-matrix.md"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Điều lệ Phô chú
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+}
+
+export function TrangChonNgayChuyenTiep({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <div className="lk-app">
+        <BoDieuHuong dangO="CHON_NGAY" />
+        <div className="lk-notice lk-transition-note" role="note">
+          Phần chọn ngày hiện còn sử dụng giao diện cũ theo từng công việc. Hệ thống đang chuyển
+          sang bộ luận chung Q10/Q11; không suy các xếp hạng tổng hợp thành mức tốt/xấu tuyệt đối.
+        </div>
+      </div>
+      {children}
+    </>
+  );
+}

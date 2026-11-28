@@ -1,5 +1,9 @@
 export const DUONG_DAN = {
   TRANG_CHU: '/',
+  LICH: '/lich',
+  LICH_NGAY: '/lich/:date',
+  CHON_NGAY: '/chon-ngay',
+  TRA_CUU: '/tra-cuu',
   CUOI_HOI: '/cuoi-hoi',
   DI_CHUYEN: '/di-chuyen',
   AN_GIUONG: '/an-giuong',

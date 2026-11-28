@@ -1,5 +1,7 @@
 # Ngày
 
+> **Giao diện đang chuyển đổi:** Trang chủ là lịch tháng/ngày không cần ngày sinh, có các tuyến Xem lịch, Chọn ngày (legacy chuyển tiếp) và Tra cứu. Phô chú Q10/Q11 chưa đủ oracle và chưa xuất hiện như kết luận. Xem [báo cáo D3](docs/research/d3-calendar-first-interface.md).
+
 > **Định hướng hệ thống đã chốt 29/11/2026:** chỉ dùng **một bộ sách
 > Hiệp Kỷ Biện Phương Thư (36 quyển)**. Học tổ chức trải nghiệm từ các
 > trang Vạn niên lịch Trung Quốc nhưng chỉ dùng Việt/Hán của _Hiệp Kỷ_
