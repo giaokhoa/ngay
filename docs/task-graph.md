@@ -1,5 +1,11 @@
 # Task Graph
 
+> **GRAPH ACTIVE:** [implementation-roadmap.md](implementation-roadmap.md)
+> D0 → D1 → D2/D3 → D4 → D5 → D6 → D7/D8 → D9;
+> kiến trúc [ADR 0014](decisions/0014-product-first-complete-system.md)
+> **một tác phẩm Hiệp Kỷ duy nhất**. Sơ đồ #issues/Phase 3–5 bên dưới
+> là **lịch sử**, không còn dùng để lập Q11 vertical mới.
+
 Đây là thứ tự phụ thuộc cấp cao để Agent không làm task về sau trước khi nền tảng đã được xác minh.
 
 ## Graph

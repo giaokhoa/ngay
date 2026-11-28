@@ -1,0 +1,322 @@
+# Roadmap triển khai Ngày — chuyển tri thức sách thành hệ thống hoàn chỉnh
+
+**Status: ACTIVE / docs-only decision — 2026-11-29.**
+**Architectural decision:** [ADR 0014](decisions/0014-product-first-complete-system.md)
+**System blueprint:** [system-blueprint.md](system-blueprint.md)
+**Mapping 36 quyển:** [source-to-system-matrix.md](source-to-system-matrix.md)
+**Current code dispositions:** [current-state-disposition.md](current-state-disposition.md)
+
+> **Không lấy số việc Q11 làm tiến độ.** Mỗi giai đoạn giải quyết một
+> năng lực dùng chung có nguồn; 36 quyển là **nguồn đầu vào liên quan
+> nhau**, không phải 36 website và cũng không phải 36 engines.
+> **Chỉ dùng một tác phẩm: _Hiệp Kỷ Biện Phương Thư_ (36 quyển).**
+> Bản Việt và Hán là hai chứng bản đối chiếu, không là hai engine.
+> Giao diện tổ chức theo luồng học từ các site lịch Trung Quốc;
+> phép tính, bảng và kết luận chỉ lấy từ tác phẩm này.
+
+## 0. Dependency graph và tiến độ thực tế
+
+```text
+D0  BLUEPRINT + SOURCE MAP + CONTRACT PROPOSAL    (đang chốt)
+ │
+ ▼
+D1  UNIFIED BOOK REGISTRY + RULE SEMANTICS          (P0)
+ │   Q10 鋪註條例, Q11 identities/links, Q36 guard
+ ├───────────────┐
+ ▼               ▼
+D2  VERIFIED     D3  PRODUCT IA + PROTOTYPE
+    COMPUTATION      static, no invented day labels
+    + TABLES      ─────┐
+ └───────────────┬──────┘
+                 ▼
+D4  SHARED RULESET + EVALUATOR
+    Q10/Q11, context requirements, full provenance
+                 │
+                 ▼
+D5  TWO USABLE FLOWS + PUBLIC CALENDAR
+    Xem lịch ngày/tháng không DOB ⇄ Chọn ngày theo việc
+                 │
+                 ▼
+D6  MIGRATE EXISTING 38 USES + DEPRECATE CLONE ROUTES
+                 │
+         ┌───────┴────────┐
+         ▼                ▼
+D7  SPECIALIZED        D8  RESEARCH / SOURCE EXPLORER
+    spatial, years,      glossary + Vietnamese/Han
+    hours, role          provenance + Q35/Q36
+    Q2/3/8/14–19/32–34
+         └───────┬────────┘
+                 ▼
+D9  COMPLETE QUALITY + EXTEND SOURCE COVERAGE
+```
+
+**Đây không phải một hàng dài task độc lập.** Các nhánh nghiên cứu có
+thể song song sau khi schema chốt; mỗi milestone có một gate kiểm
+chứng đủ điều kiện mới merge và mở bước tiếp. Mọi PR sau D0 phải
+đem lại một năng lực runtime hay một mảng source evidence cụ thể,
+không tăng số route Q11.
+
+**Mốc sản phẩm:** D5 là phiên bản dùng được **đúng giới hạn nguồn**;
+D7 mới là tuyển trạch chuyên sâu được phép quảng bá nếu đạt oracle.
+Không phải đợi số hóa 36 quyển rồi mới kiểm thử một kết quả thật.
+
+## D0 — Định hình sản phẩm + ràng buộc nguồn (docs; hiện tại)
+
+**Đầu ra:**
+
+1. [System blueprint](system-blueprint.md): 3 entrypoints, 4 user
+   journeys, screens/states, data boundaries, source policy.
+2. [Source matrix](source-to-system-matrix.md): 36 quyển → vai trò →
+   dependency → trạng thái hiện có → việc còn thiếu.
+3. [Existing code audit](current-state-disposition.md): keep /
+   adapt / replace / retire của từng phần chính.
+4. [ADR 0014](decisions/0014-product-first-complete-system.md):
+   **Một bộ sách/36 quyển**, registry nguồn Việt–Hán, một kernel và
+   thời điểm tích hợp có kiểm chứng.
+5. [Roadmap này](implementation-roadmap.md) + trang root tài liệu trỏ đúng.
+
+**Gate D0:** docs merged to main, PR Verify xanh; người vào repo
+thấy roadmap **ACTIVE**, đường nâng cấp rõ, issue Q11-by-route bị đóng
+băng; **chưa có code logic/UI mới**.
+
+## D1 — Nền móng chuyển nội dung sách thành dữ liệu/công thức (P0)
+
+Thực hiện bằng các PR nhỏ **theo thứ tự dưới đây**, nguồn là bản Việt
+canonical upload và Hán bản pin, không copy từ đối thủ.
+
+| Task | Input từ sách                           | Output phiên bản hóa                                                                                          | Exit criteria                                                                      |
+| ---- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| D1.1 | T1/T2 exact + Hán manifest/Q14 fallback | Một `HiepKySourceRevision` gồm fingerprints, `SourceRef`, discrepancy registry                                | Mỗi quote/rule trỏ nguồn thật, có `BLOCKED_SOURCE`                                 |
+| D1.2 | Bố cục 36 quyển; schema chung           | **Một** `HiepKyRegistry` gồm `Quyen/SectionId`, factor identities, terminology/alias                          | Không nhập trùng Q4 vs Q3, không map số file Hán sang số quyển sai                 |
+| D1.3 | Q10/Hán `鋪註條例`; Q11 dùng việc       | **Full clause inventory** Q10: điều kiện, nhóm việc, phép sửa, ưu tiên; Q11 canonical 73 + cross-action graph | Mọi rule chung production dùng đều có source lock; rule còn thiếu explicit blocked |
+| D1.4 | Q36 `辨訛`, Q35 `附錄`                  | Registry rejected/uncertain/reference-only claims                                                             | Không active mặc định những điều tác phẩm bác bỏ; không coi mọi phụ lục là rule    |
+| D1.5 | Q33–34 cho role/space/time              | `SelectionProfile` / `InputRequirements` với nguồn và scope                                                   | Không bắt ngày sinh mọi flow; không tự gộp Long/Sơn/Hướng                          |
+| D1.6 | Q10/Q11 + status trong sách             | `Evidence/Outcome/Annotation` 3 chiều + validation, typed contracts                                           | `NEN/KY/KHONG_CHU/BLOCKED` không bị gộp thành `TRUNG_BINH`                         |
+| D1.7 | Tables, definitions, formula snippets   | Validator cho **registry Hiệp Kỷ thống nhất** và bản build `ruleRevision`                                     | Fail loud khi rule conflict/unknown dependency; revision có dấu vết                |
+
+**Mẫu cơ chế nạp:** tác giả **không** chép cả PDF vào mã nguồn hoặc
+tự OCR toàn bộ rồi coi là luật; mỗi mục nguồn có ID, bản Việt/Hán,
+trang, thuật ngữ, statement có thể kiểm chứng, scope, ngày/giờ/phương
+nếu liên quan, test độc lập. Form code/data tùy tính chất: calendar
+arithmetic là code; bảng và rule là data; công thức không thuần data
+là callable có source ref.
+
+**Gate D1:** có mô hình từ một trang nguồn ra definitions, conditions,
+relationships, rule transformations, validation + oracle. Cặp
+`開市/立劵交易/納財`, `般移/安牀`, `牧養/納畜`,
+`安葬/啟攢` được hiểu như **mạng quan hệ**, không 4×N
+bộ if. Có fixtures cho 6 cấp trong **scope Q10 thực tế cho phép**,
+`遇德猶忌`, `專忌`, `諸事皆忌`, cân bằng/không chú,
+chưa có nguồn và thiếu ngữ cảnh. Không tự quy thành trọng số.
+
+## D2 — Chuyển phần tính và bảng sách theo năng lực dùng chung (P0)
+
+**Chỉ code phần cần thiết cho D5 trước**, nhưng thiết kế đủ mở
+cho 36 quyển. Mỗi task khai báo phụ thuộc và phạm vi source-verified.
+
+| Task | Quyển                      | Năng lực                                                                            | Gate                                                                                     |
+| ---- | -------------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| D2.1 | Q1/Q9/Q12–13               | Calendar engine, tiết khí, Can Chi, ranh ngày, âm lịch/timezone, giải thích quy ước | Regression độc lập ở tiết giao, TZ boundary; không gắn good-day label                    |
+| D2.2 | Q4–7                       | Registry thần sát/Trực/ngày đặc biệt theo niên/nguyệt/nhật                          | Oracle bảng Việt/Hán; mỗi factor kind/applicability rõ                                   |
+| D2.3 | Q9, Q20–31                 | Annual/monthly/day reference vectors cho phần đã dùng                               | Test từng tháng, tháng chuyển tiết, representative table cells; không claim 720-row full |
+| D2.4 | Q32 (subset)               | Date → hour facts, không phải tự động “giờ tốt”                                     | Các bảng có oracle, flag `DATE_ONLY` nếu giờ chưa đủ                                     |
+| D2.5 | Q2/Q3/Q8 (research/schema) | `SpatialContext`, `SpatialTarget`, nine-palace identity                             | Không bật chọn hướng khi chưa có source vectors                                          |
+
+**Gate D2:** có fixture đủ để lấy calendar + factors cho ngày cố định
+không phụ thuộc evaluator riêng; tính ở cùng TZ được reproducible;
+không còn module factor trả Kị việc thay cho Q10.
+
+## D3 — IA và prototype (có thể song song D2 sau D1)
+
+**Giao diện tham chiếu:** 2345/天气网 (lịch→ngày→chi tiết),
+卜易居 (mục phổ biến/search), 寿星 (nhóm thao tác), 正黄历
+(provenance). Chỉ học pattern sử dụng, không import output của họ.
+
+| Screen           | Bố cục và interaction được thiết kế                                     | Gate                                                         |
+| ---------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------ |
+| `/lich`          | tháng dương/âm, chọn hôm nay, chuyển tháng, nhìn thông tin không DOB    | Mobile/desktop keyboard, không có số đếm Q11                 |
+| `/lich/:date`    | facts → Nên/Kị partial → giải thích → nguồn                             | Có trạng thái thiếu nguồn/thiếu context, không invent status |
+| `/chon-ngay`     | mục đích search/quick actions → khoảng → yêu cầu theo profile → kết quả | Không cho mọi việc cùng một form; 73 việc ở catalog          |
+| `/tra-cuu`       | thuật ngữ, 36 quyển, xem factor/rule/source/discrepancies               | Canonical route, link source, coverage badge trung tính      |
+| Step chuyên biệt | vai trò người/giờ/hướng theo profile                                    | Không show field nếu rule chưa source-locked                 |
+
+**Gate D3:** user flow Figma/wireframe (hoặc repo design notes) đi qua
+4 journeys: (J1) xem lịch không DOB, (J2) chọn khai trương tháng tới,
+(J3) động thổ cần chủ sự và hướng → **blocked khi thiếu rule**,
+(J4) truy lý do Q10. Không có fake output hoặc CTA chưa hoạt động.
+Prototype không thay thế verification của engine.
+
+## D4 — Common kernel và phép ghép trong lõi (P0)
+
+1. Registry Hiệp Kỷ được kiểm và đóng `ruleRevision`;
+   `Q36` negative/exception checks trước production.
+2. Runtime `calendar/factors` tạo facts dùng chung,
+   `activities` cung cấp canonical Dụng sự và raw Q11 effects,
+   `evaluation` xử lý Q10 shared + specialized policy khi đúng scope.
+3. `annotateDay` và `evaluate(date,activity,context)` cùng
+   rule evaluator; `searchCandidates` chỉ orchestration ứng viên
+   theo context, không filter `coNen` để thay phép tuyển trạch.
+4. Result tách `verificationStatus` /
+   `annotationOutcome` / `selectionDisposition`, có trace
+   fact→Q11→Q10→điều lệ→nguồn, missing context, source revision.
+5. REST adapter versioned cho calendar, annotations, lookup, selection
+   search, source trace. API con cũ chưa xóa.
+
+**Gate D4:**
+
+- Cùng ngày/việc/ngữ cảnh/ruleset, lấy qua annotate vs selection vs
+  legacy adapter phải khớp verdict và source evidence.
+- Có test quan hệ Q10, Kị chuyên biệt, cân bằng phô chú, hard ban,
+  thiếu nguồn, thiếu context, timezone và source discrepancy.
+- Mỗi kết luận **verified** có test độc lập với runtime; không tự
+  tạo expected bằng chính ruleset đang test.
+- Không còn hard-code một sơ đồ Q10 riêng cho ba luồng.
+
+## D5 — Ra một sản phẩm dùng được, thay vì 38 trang rời (P0)
+
+**D5.1** Đưa calendar API và giao diện lịch tháng/ngày không DOB
+vào root. Người dùng mở được hôm nay/chọn ngày bất kỳ. Dữ kiện lịch
+vẫn có kể cả khi phần phô chú mới kiểm được một số việc.
+
+**D5.2** Đưa annotation với mức kiểm chứng thật lên trang ngày:
+Nên/Kị/không chú/unknown và nút xem nguồn. Không gắn ngày “tốt”
+vì nhiều việc Nên.
+
+**D5.3** Luồng Chọn ngày theo việc: canonical search → tháng/khoảng
+→ context → ngày ứng viên (explain), dùng **chung** D4.
+Nếu sách chưa hỗ trợ phép chọn giờ, ghi `DATE_ONLY`.
+
+**D5.4** Tra cứu ban đầu cho rule source-locked và giải thích
+được cách đọc lịch, dẫn về Q10/Q11; chưa tuyên bố toàn bộ 36 quyển.
+
+**Gate D5 (bản đầu đủ dùng):**
+
+- J1 xem lịch ngày/tháng không cần DOB, nhận Can Chi, tiết khí,
+  ngày dương/âm và provenance theo scope.
+- J2 tìm một việc đã kiểm chứng (vd. khai trương) theo khoảng,
+  click ngày được kết luận nhất quán với J1.
+- Người dùng đọc lý do, biết kết quả nào partial/blocked.
+- Performance/a11y/security/CI, deep links, no-DOB UX có test;
+  không yêu cầu công trình chuyên sâu đã sẵn sàng.
+- Không làm mất link trang Q11 hiện tại.
+
+## D6 — Chuẩn hóa 38 mục Q11 đang có thành dữ liệu chung (P1)
+
+Không sửa 38 mục cùng lúc. **Chuyển theo nhóm phụ thuộc Q10**:
+
+| Lô  | Nhóm                                         | Bài test khó                                         |
+| --- | -------------------------------------------- | ---------------------------------------------------- |
+| L1  | Ít quan hệ: nhập học, quét dọn, tắm gội…     | Ngày được Nên, chỉ Kị, không chú, source absent      |
+| L2  | Khai thị–khế ước–nạp tài, dời nhà–an giường  | Q10 cross-action transformations và ngoại lệ         |
+| L3  | Cưới hỏi, vai trò người, tang sự             | Role-specific input, không ép DOB hiện đại           |
+| L4  | Công trình, đất, phương và các mục liên quan | `DATE_ONLY` vs specialized blocked, không fake hướng |
+
+- Mapping **38 routes cũ** → canonical ID + shared screen, preserving
+  query parameters/deep links bằng adapters/redirects.
+- Dựng dual-run oracle cũ/mới; khác nhau phải kiểm bản Việt/Hán,
+  không mặc định output cũ đúng. Release note rõ nếu sửa kết luận.
+- Chỉ xóa cloned page/evaluator sau regression đầy đủ + CI pass;
+  không mất 38 section source-tested.
+- Lượt QA đếm theo **tính nhất quán, context và độ phủ source**,
+  không theo số trang/endpoint.
+
+**Gate D6:** tất cả canonical mục đang production accessible qua
+một catalog/search và shared backend; route cũ hoạt động/redirect;
+không có thêm 38 bộ logic riêng mới. Các hoạt động có nguồn chưa chắc
+được gắn partial/blocked, không ép passed.
+
+## D7 — Specialized selection theo sách (P1/P2 theo source readiness)
+
+D7 là **năng lực phức hợp**, không phải “Q11 động thổ + một field
+hướng”. Đi theo dependency thật:
+
+1. **Spatial primitives:** Q2 (24 sơn, địa lý) → Q3 (niên thần
+   định vị), Q8 (phi cung), source identity;
+2. **Annual/spatial oracle:** Q14–19, 60 bảng Can Chi năm,
+   fallback Q14 explicit; kết hợp các nguồn năm/tháng tương ứng;
+3. **Hour selection:** Q32 + Q34, phân biệt ngày/giờ dân sự,
+   giờ Can Chi, giờ hợp dùng và ranh tiết; `useHour` riêng;
+4. **Role compatibility:** Q33 `論相主` và chỗ áp dụng đúng
+   người: chủ nhà/người mất/người chủ sự; không mặc định lấy DOB
+   người mở app;
+5. **Integrated context plan:** luận long/sơn/hướng,
+   quy mô/công trình/âm trạch và việc cần làm theo Q33–34,
+   rồi ghép Q10/Q11 khi điều khoản có yêu cầu.
+
+**Gate D7:** có case độc lập từ cả hai nguồn với tọa-hướng, năm/tháng,
+ngày/giờ và đúng vai trò, giải thích được từng yếu tố; khi thiếu hướng
+không kết luận công trình. Chỉ công bố “tuyển trạch chuyên sâu” cho
+profile đạt gate, còn lại hiển thị nghiên cứu/chưa hỗ trợ.
+
+## D8 — Tra cứu nguồn, Phụ lục và Biện ngụy (P1/P2)
+
+- Q1–36 có reader/index thuật ngữ, provenance và disclosure, nhưng
+  không commit scan PDF có bản quyền vào public repo.
+- Q35 tagged **phụ lục**, phân biệt tham khảo vs hiệu lực khi source
+  xác nhận; Hán có `竒門三元` bản Việt bỏ nên phải hiển thị gap.
+- Q36 negative-source registry phân tích điều bị tác phẩm bác bỏ,
+  làm validation guard cho D1/D4 chứ không chỉ trang UI.
+- Công cụ audit dev: tra “vì sao hôm nay Nên mở hàng”, từ
+  `DungSu` → matching factors → raw effects → resolved Q10 →
+  nguồn Việt/Hán và conflict decision.
+- Bản Việt và Hán được hiển thị song song khi có discrepancy
+  về cùng điều khoản; **không có tính năng đổi bộ sách**.
+
+**Gate D8:** source deep link và discrepancy replay hoạt động,
+không có citation giả, source version/log. Không phát sinh quyền truy
+cập public tới internal knowledge DB hay thông tin cá nhân.
+
+## D9 — Production quality, mở rộng theo nhu cầu (P2)
+
+- p95/latency và concurrency đo thực tế; cache an toàn với source
+  revision+timezone+context fingerprint; rate limit truy vấn dài.
+- Contract/visual/a11y/security tests, telemetry anonymous theo
+  journeys, CI build và rollback. Không lưu DOB/địa chỉ trong log.
+- Book coverage dashboard **bốn trục độc lập**:
+  `inventoried`, `semantic source-locked`, `oracle-tested`,
+  `production-enabled`. Ghi từng quyển không ép thành 1 %.
+- Product acceptance: J1/J2/J3/J4, unknown rate, semantic consistency,
+  source coverage, chất lượng điều hướng, API compatibility.
+- Mở **thêm Q11 data** hoặc thêm quyển/Work mới **chỉ khi** dependency
+  đủ, có nhu cầu thật và một PR không tạo UI/backend clone.
+- Mở rộng **chỉ trong Hiệp Kỷ** ở quyển/mục chưa kiểm chứng;
+  không thêm sách khác, không lấy site Trung Quốc làm oracle.
+
+## 10. Nguyên tắc quản lý thay đổi và giao việc
+
+**Mỗi ticket bắt buộc:** `Capability`, `DependsOn`,
+`SourceScope`, `Inputs`, `Outputs`, `Fixtures`,
+`Acceptance`, `AffectedModules`, `Rollback`.
+
+**DoD áp dụng cho mọi PR logic:** source-lock exact Việt/Hán
+tại đúng trang/mục → typed semantics → independent oracle →
+code → API/UI contract tests → CI Verify xanh → provenance
+và documented unknowns. Không được sửa expected đơn thuần để
+làm CI xanh.
+
+**Được song song:** research Q2/Q3/Q8, công cụ validate,
+frontend shell sau khi schema/contract đóng; không được để hai
+agents phát minh một `RuleSet` hoặc `Outcome` khác nhau.
+
+**Cấm lập roadmap mới theo số Q11**. Phase 5 cũ trong
+[roadmap lịch sử](roadmap.md) bị thay bằng tài liệu này.
+Các nhánh Q11 WIP đang blocked-source (vd. `血忌` vs `續世`)
+không được merge trước source verification. Xem
+[ADR 0013](decisions/0013-book-led-core-flows.md)
+và [ADR 0014](decisions/0014-product-first-complete-system.md).
+
+## 11. Chuỗi PR đầu tiên sau khi M0 được chấp thuận
+
+| Thứ tự | PR/ticket đề xuất                                                                                  | Không làm trong ticket                 |
+| ------ | -------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| 1      | Khóa **một `HiepKyRegistry`**, `SourceRef`, `Quyen/Section` và revisions; migration docs/contracts | Không chuyển 38 rules, không UI        |
+| 2      | Q10 `鋪註條例` clause-by-clause inventory và linked Q11 graph + source fixtures                    | Không thêm vertical                    |
+| 3      | `Outcome` semantics 3 chiều + `ContextRequirements` schema + API contract                          | Không sửa một rule sai bằng workaround |
+| 4      | Calendar/day public API không DOB, independent oracle                                              | Không xếp hạng ngày tốt                |
+| 5      | Common kernel + annotate/select parity fixtures                                                    | Không build route theo Q11             |
+| 6      | Product IA + first 2 journeys + source drilldown                                                   | Không fake chuyên sâu                  |
+| 7      | Migration lô Q11 theo nhóm quan hệ; spatial research path khác                                     | Không chuyển all-at-once               |
+
+**Cổng quan trọng nhất của cả roadmap:** mỗi bước phải làm giảm
+khoảng cách giữa **đúng sách, đúng kiến trúc, dùng được**, thay vì
+chỉ tăng dòng code Q11.

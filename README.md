@@ -1,5 +1,14 @@
 # Ngày
 
+> **Định hướng hệ thống đã chốt 29/11/2026:** chỉ dùng **một bộ sách
+> Hiệp Kỷ Biện Phương Thư (36 quyển)**. Học tổ chức trải nghiệm từ các
+> trang Vạn niên lịch Trung Quốc nhưng chỉ dùng Việt/Hán của _Hiệp Kỷ_
+> cho mọi phép luận. Xem [thiết kế tổng thể](docs/system-blueprint.md),
+> [ADR 0014](docs/decisions/0014-product-first-complete-system.md),
+> [roadmap active](docs/implementation-roadmap.md) và
+> [ma trận nguồn 36 quyển](docs/source-to-system-matrix.md).
+> **Không mở thêm Q11 vertical/page/endpoint khi chưa có kernel chung.**
+
 Ứng dụng xem ngày tốt/xấu dựa trên hệ thống quy tắc được nghiên cứu và đối chiếu từ Hiệp Kỷ Biện Phương Thư bản Việt và Hán bản.
 
 ## Stack

@@ -1,5 +1,12 @@
 # Domain Contracts
 
+> **Bản chốt kiến trúc mới:**
+> [system-blueprint.md](system-blueprint.md),
+> [ADR 0014](decisions/0014-product-first-complete-system.md),
+> [roadmap](implementation-roadmap.md). Contract trong tài liệu này là
+> baseline lịch sử; D1 sẽ khóa typed schema cho **một** bộ Hiệp Kỷ,
+> với source revision, rule revision và các trạng thái kiểm chứng.
+
 > **Architectural amendment pending:** các type trong tài liệu này là
 > baseline lịch sử. ADR 0013 yêu cầu **kết luận hai chiều**
 > (độ xác minh/đủ dữ kiện + nội dung Nên/Kị/phô chú), profile nghiệp vụ,

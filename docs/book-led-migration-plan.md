@@ -1,5 +1,11 @@
 # Kế hoạch chuyển Ngày sang kiến trúc theo sách
 
+> **SUPERSEDED / lịch sử** (2026-11-29): bản roadmap triển khai **có hiệu lực**
+> là [implementation-roadmap.md](implementation-roadmap.md),
+> kèm [system-blueprint.md](system-blueprint.md) và
+> [ADR 0014](decisions/0014-product-first-complete-system.md).
+> Tài liệu này chỉ giữ để hiểu nguồn gốc quyết định D0.
+
 Status: **CHỐT THỨ TỰ THỰC HIỆN**, chưa sửa code (2026-11-29).
 
 Căn cứ: `docs/research/t1-tong-luan-system-design.md` và

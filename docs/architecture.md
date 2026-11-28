@@ -1,5 +1,12 @@
 # Architecture
 
+> **Tài liệu kiến trúc hệ thống thống nhất hiện hành:**
+> [system-blueprint.md](system-blueprint.md) +
+> [ADR 0014](decisions/0014-product-first-complete-system.md).
+> Một tác phẩm **Hiệp Kỷ 36 quyển**, một registry/kernel;
+> phần dưới đây giữ ranh giới module kỹ thuật, không phải phân engine
+> theo quyển hay theo Dụng sự Q11.
+
 > **Kiến trúc nghiệp vụ chốt theo nguồn (2026-11-29):** xem
 > [ADR 0013 — Book-led core flows](decisions/0013-book-led-core-flows.md),
 > [đối chiếu tổng luận Việt–Hán](research/t1-tong-luan-system-design.md)

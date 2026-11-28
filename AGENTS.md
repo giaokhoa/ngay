@@ -1,5 +1,15 @@
 # AGENTS.md
 
+> **QUYẾT ĐỊNH KIẾN TRÚC HIỆN HÀNH (2026-11-29):**
+> Chỉ **một** hệ thống dùng _Hiệp Kỷ Biện Phương Thư_, 36 quyển liên kết;
+> không thêm sách khác, không tạo một engine/page/API theo quyển hoặc
+> theo từng mục Q11. Roadmap thực thi bắt buộc:
+> [docs/implementation-roadmap.md](docs/implementation-roadmap.md).
+> Thiết kế [docs/system-blueprint.md](docs/system-blueprint.md),
+> quyết định [ADR 0014](docs/decisions/0014-product-first-complete-system.md).
+> **Đóng băng mở Q11 vertical mới**. Mọi PR nghiệp vụ phải nêu capability,
+> source scope, dependency, oracle và gate theo roadmap active.
+
 Tài liệu này là hướng dẫn bắt buộc cho mọi Agent làm việc trong repository này.
 
 ## Mục tiêu
