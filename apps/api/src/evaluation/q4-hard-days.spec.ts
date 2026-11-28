@@ -32,6 +32,7 @@ import { QUY_TAC_Q10_QUET_DON_NHA_CUA } from './quet-don-nha-cua-conflict-rules'
 import { QUY_TAC_Q10_SUA_BUONG_SAN_PHU } from './sua-buong-san-phu-conflict-rules';
 import { QUY_TAC_Q10_SUA_MONG_TAY_CHAN } from './sua-mong-tay-chan-conflict-rules';
 import { QUY_TAC_Q10_SUA_SANG_DUONG_SA } from './sua-sang-duong-sa-conflict-rules';
+import { QUY_TAC_Q10_TAM_GOI } from './tam-goi-conflict-rules';
 import { QUY_TAC_Q10_TE_TU } from './te-tu-conflict-rules';
 import { QUY_TAC_Q10_TROC_NA_BAT_BO } from './troc-na-bat-bo-conflict-rules';
 import { QUY_TAC_Q10_TRONG_TROT } from './trong-trot-conflict-rules';
@@ -110,6 +111,7 @@ describe('Q4/Q10 canonical hard days', () => {
     ['CAU_TU', QUY_TAC_Q10_CAU_TU],
     ['GIAI_TRU', QUY_TAC_Q10_GIAI_TRU],
     ['CHINH_DUNG_CAT_TOC', QUY_TAC_Q10_CHINH_DUNG_CAT_TOC],
+    ['TAM_GOI', QUY_TAC_Q10_TAM_GOI],
     ['CAU_Y_TRI_BENH', QUY_TAC_Q10_CAU_Y_TRI_BENH],
     ['SUA_MONG_TAY_CHAN', QUY_TAC_Q10_SUA_MONG_TAY_CHAN],
     ['MAY_DO', QUY_TAC_Q10_MAY_DO],

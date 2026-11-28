@@ -53,6 +53,7 @@ export type KetQuaXemNgayCauPhuc = KetQuaXemNgay;
 export type KetQuaXemNgayCauTu = KetQuaXemNgay;
 export type KetQuaXemNgayGiaiTru = KetQuaXemNgay;
 export type KetQuaXemNgayChinhDungCatToc = KetQuaXemNgay;
+export type KetQuaXemNgayTamGoi = KetQuaXemNgay;
 export type KetQuaXemNgayCauYTriBenh = KetQuaXemNgay;
 export type KetQuaXemNgaySuaMongTayChan = KetQuaXemNgay;
 export type KetQuaXemNgayMayDo = KetQuaXemNgay;
@@ -222,6 +223,10 @@ export class XemNgayService {
 
   xemChinhDungCatToc(thoiDiem: Date, muiGio: string): KetQuaXemNgayChinhDungCatToc {
     return this.xem(thoiDiem, muiGio, LoaiCongViec.CHINH_DUNG_CAT_TOC);
+  }
+
+  xemTamGoi(thoiDiem: Date, muiGio: string): KetQuaXemNgayTamGoi {
+    return this.xem(thoiDiem, muiGio, LoaiCongViec.TAM_GOI);
   }
 
   xemCauYTriBenh(thoiDiem: Date, muiGio: string): KetQuaXemNgayCauYTriBenh {
@@ -601,6 +606,7 @@ export class XemNgayService {
     const ngayTuLy = this.lich.laNgayTuLy(ngayDanSu, muiGio);
     const ngayTuTuyet = this.lich.laNgayTuTuyet(ngayDanSu, muiGio);
     const ngaySocHuyenVong = this.lich.laNgaySocHuyenVong(ngayDanSu, muiGio);
+    const ngayPhucXa = this.lich.laNgayPhucXa(ngayDanSu, muiGio);
     const thongTinNgayAm = this.lich.tinhThongTinNgayAm(ngayDanSu, muiGio);
     const truc = this.lich.tinhTruc(chiThang, canChiNgay.chi);
     const thanHoangHac = tinhThanNgay(chiThang, canChiNgay.chi);
@@ -616,6 +622,7 @@ export class XemNgayService {
       ngayTuLy,
       ngayTuTuyet,
       ngaySocHuyenVong,
+      ngayPhucXa,
       ngayHoi: thongTinNgayAm.laHoiNhat,
       ngayAmTrongThang: thongTinNgayAm.ngayTrongThang,
       canChiNgaySoc: thongTinNgayAm.canChiNgaySoc,

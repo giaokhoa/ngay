@@ -150,6 +150,7 @@ Chi tiết: `docs/research/q8-full-inventory.md`.
 | CAU_PHUC / 祈福                      | activities | T1 Q11 p844 + Hán Q5/Q6/Q10/Q11 | ORACLE_TESTED | cau-phuc-rules.ts + source-resolved Q10                   | cau-phuc-rules.spec.ts / cau-phuc-conflict.spec.ts                                 | 上朔等日 expanded by Q10; docs/research/activity-cau-phuc.md                                                 |
 | CAU_TU / 求嗣                        | activities | T1 Q11 p845 + Hán Q10/Q11       | ORACLE_TESTED | cau-tu-rules.ts + shared Q10 semantics                    | cau-tu-rules.spec.ts / cau-tu-conflict.spec.ts                                     | 12 Nên; 14 Kị direct + 5 inherited via 餘倣此; docs/research/activity-cau-tu.md                              |
 | GIAI_TRU / 解除                      | activities | T1 Q11 p852 + Hán Q5/Q10/Q11    | ORACLE_TESTED | giai-tru-rules.ts + source-resolved Q10                   | giai-tru-rules.spec.ts / giai-tru-conflict.spec.ts                                 | Việt thêm 天願; Nguyệt Phá ordinary exempt; docs/research/activity-giai-tru.md                               |
+| TAM_GOI / 沐浴                       | activities | T1 Q11 p853 + Hán Q10/Q11       | ORACLE_TESTED | tam-goi-rules.ts + typed 伏社 + global-hard Q10           | tam-goi-rules.spec.ts / fu-she-day.spec.ts / tam-goi-conflict.spec.ts              | 5 Nên / 1 Kị; Phục Xã năm ngày mốc; docs/research/activity-tam-goi.md                                        |
 | CHINH_DUNG_CAT_TOC / 整容剃頭        | activities | T1 Q11 p853 + Hán Q10/Q11       | ORACLE_TESTED | chinh-dung-cat-toc-rules.ts + source-resolved Q10         | chinh-dung-cat-toc-rules.spec.ts / chinh-dung-cat-toc-conflict.spec.ts             | typed ngày Đinh + lunar 12/15; docs/research/activity-chinh-dung-cat-toc.md                                  |
 | CAU_Y_TRI_BENH / 求醫療病            | activities | T1 Q11 p853 + Hán Q10/Q11       | ORACLE_TESTED | cau-y-tri-benh-rules.ts + medical Q10 resolver            | cau-y-tri-benh-rules.spec.ts / cau-y-tri-benh-conflict.spec.ts                     | 15 Nên / 22 Kị; phase 朔弦望; docs/research/activity-cau-y-tri-benh.md                                       |
 | SUA_MONG_TAY_CHAN / 整手足甲         | activities | T1 Q11 p853 + Hán Q10/Q11       | ORACLE_TESTED | sua-mong-tay-chan-rules.ts + grooming Q10 resolver        | sua-mong-tay-chan-rules.spec.ts / sua-mong-tay-chan-conflict.spec.ts               | six typed lunar days; docs/research/activity-sua-mong-tay-chan.md                                            |
@@ -201,8 +202,8 @@ Chi tiết: `docs/research/q35-full-inventory.md`, `docs/research/q36-full-inven
 
 |      Quyển | Structural inventory                    | Product/oracle                                                                                            |
 | ---------: | --------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| 10 Nghi kị | 51/51 mục Việt = 99/99 Hán TOC headings | exact semantic oracle cho 36 current vertical; remaining groups explicit source-only/blocked/out-of-scope |
-| 11 Dụng sự | 73/73 canonical activity sections       | 36 ORACLE_TESTED; 37 OUT_OF_SCOPE_CURRENT_VERTICALS; source catalogs 67/37/60 overlap                     |
+| 10 Nghi kị | 51/51 mục Việt = 99/99 Hán TOC headings | exact semantic oracle cho 37 current vertical; remaining groups explicit source-only/blocked/out-of-scope |
+| 11 Dụng sự | 73/73 canonical activity sections       | 37 ORACLE_TESTED; 36 OUT_OF_SCOPE_CURRENT_VERTICALS; source catalogs 67/37/60 overlap                     |
 
 Chi tiết: `docs/research/q10-full-inventory.md`, `docs/research/q11-full-inventory.md`.
 
@@ -232,8 +233,8 @@ Bảng này là lớp bổ sung cho `ORACLE_TESTED`. Nó chỉ đánh dấu scop
 | Q5 30/30 section inventory      | KR3g0051 WYG Q5                    | HAN_ORACLE_TESTED_PARTIAL | han-q5-oracle.spec.ts                         |
 | Q7 13/13 mục đã inventory       | KR3g0051 WYG Q7 / Q32              | HAN_ORACLE_TESTED_PARTIAL | hoang-hac-dao.spec.ts / selected-hour.spec.ts |
 | Q6 40/40 mục đã inventory       | KR3g0051 WYG Q6                    | HAN_ORACLE_TESTED_PARTIAL | han-q6-oracle.spec.ts                         |
-| Q10 semantics của 36 vertical   | KR3g0051 WYG Q10                   | HAN_ORACLE_TESTED_PARTIAL | han-q10-semantic-oracle.spec.ts               |
-| Q11 exact 宜/忌 của 36 vertical | KR3g0051 WYG Q11                   | HAN_ORACLE_TESTED         | han-q11-oracle.spec.ts                        |
+| Q10 semantics của 37 vertical   | KR3g0051 WYG Q10                   | HAN_ORACLE_TESTED_PARTIAL | han-q10-semantic-oracle.spec.ts               |
+| Q11 exact 宜/忌 của 37 vertical | KR3g0051 WYG Q11                   | HAN_ORACLE_TESTED         | han-q11-oracle.spec.ts                        |
 | 36-volume corpus inventory      | KR3g0051 + Wikisource Q14 fallback | INVENTORIED               | han-source-manifest.spec.ts                   |
 
 Full-volume status: **0/36**.

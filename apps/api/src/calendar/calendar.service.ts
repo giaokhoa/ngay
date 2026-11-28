@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 
 import { NgayDanSu } from './civil-date';
+import { CacNgayPhucXa, laNgayPhucXa, tinhCacNgayPhucXa } from './fu-she-day';
 import { KhoangThoVuong, TinhThoVuongService } from './earth-reign.service';
 import { DiaChi } from './domain/earthly-branch';
 import { CanChi } from './domain/sexagenary-cycle';
@@ -75,5 +76,13 @@ export class TinhLichService {
 
   dangThoVuong(ngayDanSu: NgayDanSu, muiGio: string): boolean {
     return this.tinhThoVuongService.dangThoVuong(ngayDanSu, muiGio);
+  }
+
+  tinhCacNgayPhucXa(nam: number, muiGio: string): CacNgayPhucXa {
+    return tinhCacNgayPhucXa(nam, muiGio, this.tinhTietKhiService);
+  }
+
+  laNgayPhucXa(ngayDanSu: NgayDanSu, muiGio: string): boolean {
+    return laNgayPhucXa(ngayDanSu, muiGio, this.tinhTietKhiService);
   }
 }

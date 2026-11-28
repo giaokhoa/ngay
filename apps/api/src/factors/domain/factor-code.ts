@@ -104,4 +104,5 @@ export enum MaYeuTo {
   THUONG_SOC = 'THUONG_SOC',
   PHAN_CHI = 'PHAN_CHI',
   NGUYET_KY = 'NGUYET_KY',
+  PHUC_XA = 'PHUC_XA',
 }

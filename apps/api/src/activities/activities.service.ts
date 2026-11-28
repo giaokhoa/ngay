@@ -30,6 +30,7 @@ import { QUY_TAC_QUET_DON_NHA_CUA } from './quet-don-nha-cua-rules';
 import { QUY_TAC_SUA_BUONG_SAN_PHU } from './sua-buong-san-phu-rules';
 import { QUY_TAC_SUA_MONG_TAY_CHAN } from './sua-mong-tay-chan-rules';
 import { QUY_TAC_SUA_SANG_DUONG_SA } from './sua-sang-duong-sa-rules';
+import { QUY_TAC_TAM_GOI } from './tam-goi-rules';
 import { QUY_TAC_TE_TU } from './te-tu-rules';
 import { QUY_TAC_TROC_NA_BAT_BO } from './troc-na-bat-bo-rules';
 import { QUY_TAC_TRONG_TROT } from './trong-trot-rules';
@@ -65,6 +66,8 @@ export class DungSuService {
         return QUY_TAC_GIAI_TRU;
       case LoaiCongViec.CHINH_DUNG_CAT_TOC:
         return QUY_TAC_CHINH_DUNG_CAT_TOC;
+      case LoaiCongViec.TAM_GOI:
+        return QUY_TAC_TAM_GOI;
       case LoaiCongViec.CAU_Y_TRI_BENH:
         return QUY_TAC_CAU_Y_TRI_BENH;
       case LoaiCongViec.SUA_MONG_TAY_CHAN:

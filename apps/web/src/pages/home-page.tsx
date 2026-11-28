@@ -104,6 +104,12 @@ const CONG_VIEC: readonly {
     to: DUONG_DAN.CHINH_DUNG_CAT_TOC,
   },
   {
+    ma: 'TAM_GOI',
+    ten: 'Tắm gội',
+    moTa: 'Nên ngày Trừ, Giải Thần, Trừ Thần, ngày Hợi hoặc Tý; tránh năm ngày Phục Xã trong năm.',
+    to: DUONG_DAN.TAM_GOI,
+  },
+  {
     ma: 'CAU_Y_TRI_BENH',
     ten: 'Cầu y, trị bệnh',
     moTa: 'Chọn ngày cầu thầy hoặc trị bệnh theo Thiên Y, Thiên Hậu, Giải Thần và các điều kị đã đối chiếu.',
@@ -316,6 +322,7 @@ const NHAN_YEU_TO: Readonly<Record<string, string>> = {
   O_PHE: 'Ô Phệ',
   O_PHE_DOI: 'Ô Phệ Đối',
   PHUC_NHAT: 'Phục Nhật',
+  PHUC_XA: 'Phục Xã',
   TRONG_NHAT: 'Trọng Nhật',
 };
 

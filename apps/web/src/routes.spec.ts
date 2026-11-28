@@ -17,6 +17,7 @@ describe('DUONG_DAN', () => {
     expect(DUONG_DAN.CAU_TU).toBe('/cau-tu');
     expect(DUONG_DAN.GIAI_TRU).toBe('/giai-tru');
     expect(DUONG_DAN.CHINH_DUNG_CAT_TOC).toBe('/chinh-dung-cat-toc');
+    expect(DUONG_DAN.TAM_GOI).toBe('/tam-goi');
     expect(DUONG_DAN.CAU_Y_TRI_BENH).toBe('/cau-y-tri-benh');
     expect(DUONG_DAN.SUA_MONG_TAY_CHAN).toBe('/sua-mong-tay-chan');
     expect(DUONG_DAN.MAY_DO).toBe('/may-do');

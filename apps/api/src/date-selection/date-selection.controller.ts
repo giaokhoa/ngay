@@ -118,6 +118,15 @@ export class XemNgayController {
     );
   }
 
+  @Get('tam-goi')
+  xemTamGoi(
+    @Query('thoiDiem') thoiDiemText: string | undefined,
+    @Query('muiGio') muiGio: string | undefined,
+  ) {
+    const { thoiDiem, muiGioHopLe } = docInput(thoiDiemText, muiGio);
+    return this.goi(() => taoKetQuaCongKhai(this.xemNgay.xemTamGoi(thoiDiem, muiGioHopLe)));
+  }
+
   @Get('cau-y-tri-benh')
   xemCauYTriBenh(
     @Query('thoiDiem') thoiDiemText: string | undefined,
