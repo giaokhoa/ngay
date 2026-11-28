@@ -94,6 +94,8 @@ canonical upload và Hán bản pin, không copy từ đối thủ.
 | D1.6 | Q10/Q11 + status trong sách             | `Evidence/Outcome/Annotation` 3 chiều + validation, typed contracts                                           | `NEN/KY/KHONG_CHU/BLOCKED` không bị gộp thành `TRUNG_BINH`                         |
 | D1.7 | Tables, definitions, formula snippets   | Validator cho **registry Hiệp Kỷ thống nhất** và bản build `ruleRevision`                                     | Fail loud khi rule conflict/unknown dependency; revision có dấu vết                |
 
+**TIẾN ĐỘ D1 THỰC TẾ (2026-11-29):** [D1.1 registry nguồn & D1.2 schema mục — kết quả triển khai](research/d1-unified-source-registry.md). Đã có mapping 36 quyển, fingerprints, Hán Q14 fallback, validator tham chiếu và mục, kiểm tra nguồn các rule Q11 đang production. D1.2 vẫn **partial** (chưa tạo section catalog thật/alias); D1.3–D1.7 **chưa hoàn thành**. Không nâng trạng thái một quyển từ partial lên full.
+
 **Mẫu cơ chế nạp:** tác giả **không** chép cả PDF vào mã nguồn hoặc
 tự OCR toàn bộ rồi coi là luật; mỗi mục nguồn có ID, bản Việt/Hán,
 trang, thuật ngữ, statement có thể kiểm chứng, scope, ngày/giờ/phương
