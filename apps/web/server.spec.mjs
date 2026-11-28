@@ -75,6 +75,12 @@ describe('production web server', () => {
       url: '/date-selection/an-tang?demo=1',
       requestId: 'demo-request-123',
     });
+
+    const calendar = await fetch(baseUrl + '/calendar/months/2026/11?muiGio=Asia%2FHo_Chi_Minh');
+    expect(calendar.status).toBe(200);
+    expect(await calendar.json()).toMatchObject({
+      url: '/calendar/months/2026/11?muiGio=Asia%2FHo_Chi_Minh',
+    });
   });
 
   it('returns 404 for the internal knowledge API on the public web edge', async () => {

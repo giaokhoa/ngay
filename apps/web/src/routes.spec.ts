@@ -5,6 +5,10 @@ import { DUONG_DAN } from './routes';
 describe('DUONG_DAN', () => {
   it('có route cho các vertical đã implement', () => {
     expect(DUONG_DAN.TRANG_CHU).toBe('/');
+    expect(DUONG_DAN.LICH).toBe('/lich');
+    expect(DUONG_DAN.LICH_NGAY).toBe('/lich/:date');
+    expect(DUONG_DAN.CHON_NGAY).toBe('/chon-ngay');
+    expect(DUONG_DAN.TRA_CUU).toBe('/tra-cuu');
     expect(DUONG_DAN.CUOI_HOI).toBe('/cuoi-hoi');
     expect(DUONG_DAN.DI_CHUYEN).toBe('/di-chuyen');
     expect(DUONG_DAN.AN_GIUONG).toBe('/an-giuong');

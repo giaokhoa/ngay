@@ -30,6 +30,11 @@ import { TrangGiaiTru } from './pages/giai-tru-page';
 import { TrangDiChuyen } from './pages/moving-page';
 import { TrangDongTho, TrangSuaCungThat } from './pages/earthwork-pages';
 import { TrangChu } from './pages/home-page';
+import {
+  TrangChonNgayChuyenTiep,
+  TrangLichCongKhai,
+  TrangTraCuu,
+} from './pages/public-calendar-page';
 import { TrangKhaiTruong } from './pages/khai-truong-page';
 import { TrangKhanhThuong } from './pages/khanh-thuong-page';
 import { TrangNhapHoc } from './pages/nhap-hoc-page';
@@ -43,7 +48,27 @@ import { DUONG_DAN } from './routes';
 export const boDinhTuyen = createBrowserRouter([
   {
     path: DUONG_DAN.TRANG_CHU,
-    Component: TrangChu,
+    Component: TrangLichCongKhai,
+  },
+  {
+    path: DUONG_DAN.LICH,
+    Component: TrangLichCongKhai,
+  },
+  {
+    path: DUONG_DAN.LICH_NGAY,
+    Component: TrangLichCongKhai,
+  },
+  {
+    path: DUONG_DAN.CHON_NGAY,
+    element: (
+      <TrangChonNgayChuyenTiep>
+        <TrangChu />
+      </TrangChonNgayChuyenTiep>
+    ),
+  },
+  {
+    path: DUONG_DAN.TRA_CUU,
+    Component: TrangTraCuu,
   },
   {
     path: DUONG_DAN.CUOI_HOI,

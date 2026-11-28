@@ -152,6 +152,8 @@ không còn module factor trả Kị việc thay cho Q10.
 | `/tra-cuu`       | thuật ngữ, 36 quyển, xem factor/rule/source/discrepancies               | Canonical route, link source, coverage badge trung tính      |
 | Step chuyên biệt | vai trò người/giờ/hướng theo profile                                    | Không show field nếu rule chưa source-locked                 |
 
+**TIẾN ĐỘ D3/D5.1 (29/11/2026):** [Calendar-first UI](research/d3-calendar-first-interface.md) đã dùng API tháng, root là lịch công khai không DOB, có chi tiết ngày và tra cứu nhóm sách. Luồng chọn ngày và reader vẫn là **chuyển tiếp**, D4 core evaluator chưa xong; không tuyên bố hoàn thành D3/D5.
+
 **Gate D3:** user flow Figma/wireframe (hoặc repo design notes) đi qua
 4 journeys: (J1) xem lịch không DOB, (J2) chọn khai trương tháng tới,
 (J3) động thổ cần chủ sự và hướng → **blocked khi thiếu rule**,
