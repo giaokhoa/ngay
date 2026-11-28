@@ -1,5 +1,8 @@
 # Research Index
 
+> **D1.3b:** [Q10–Q11 canonical link subgraph (9 Q11 IDs, 12 hướng)](research/d1-q10-q11-canonical-links.md).
+> Chưa bật liên kết vào kết quả đánh giá ngày.
+
 > **D3/D5.1:** [Calendar-first UX — lịch tháng/ngày không DOB, ba điểm vào và proxy](research/d3-calendar-first-interface.md).
 
 > **D2.1:** [API lịch thuần dữ kiện ngày, không cần DOB và chưa gắn phô chú](research/d2-public-calendar-facts.md).
