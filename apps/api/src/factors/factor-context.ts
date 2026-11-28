@@ -15,6 +15,7 @@ export interface BoiCanhTinhYeuToNgay {
   ngayTuTuyet?: boolean;
   ngayHoi?: boolean;
   ngaySocHuyenVong?: boolean;
+  ngayPhucXa?: boolean;
   ngayAmTrongThang?: number;
   canChiNgaySoc?: CanChi;
 }

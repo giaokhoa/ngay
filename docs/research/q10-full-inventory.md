@@ -15,7 +15,7 @@ Q10 cung cấp **semantic conflict/exception layer**: một thần cát/hung có
 
 - không biến Q10 thành một bảng điểm chung;
 - identity/factor calculator vẫn lấy từ Q4–Q7;
-- exact semantics hiện machine-oracle cho 36 vertical đang production;
+- exact semantics hiện machine-oracle cho 37 vertical đang production;
 - các mục còn lại được inventory rõ để không bị hiểu là “chưa đọc”.
 
 ## Inventory 51/51 mục Việt = 99 heading Hán
@@ -67,14 +67,14 @@ Q10 cung cấp **semantic conflict/exception layer**: một thần cát/hung có
 |  43 | 反支                                   | IMPLEMENTED_FACTOR             | sóc/new-moon context production; semantics activity vẫn source-driven                             |
 |  44 | 上朔・四離・四絶・晦日                 | ORACLE_TESTED                  | shared Q10 annotation: 上朔/四離/四絶 supplemental Kị ngoài nhóm miễn; 晦日 chỉ bỏ Nên            |
 |  45 | 冬至・夏至・春分・秋分                 | CALENDAR_REFERENCE             | solar-term calendar primitive, not standalone score factor                                        |
-|  46 | 土王用事・伏社・朔弦望                 | PARTIAL_IMPLEMENTED            | Thổ Vượng + Sóc-Huyền-Vọng production; Phục Xã remains source-only                                |
+|  46 | 土王用事・伏社・朔弦望                 | PARTIAL_IMPLEMENTED            | Thổ Vượng + Sóc-Huyền-Vọng + Phục Xã production (Tam Phục/Xuân Thu Xã)                            |
 |  47 | 月忌日・十五日                         | PARTIAL_IMPLEMENTED            | 月忌日 5/14/23 production; 十五日 remains source-only                                             |
 |  48 | 人神所在日                             | OUT_OF_SCOPE_CURRENT_VERTICALS | located; body-location tradition not current product                                              |
 |  49 | 長星・短星                             | IMPLEMENTED_FACTOR_SET         | production theo Q9 `WYG_009-33b` + Q19–30; Q10 dùng làm Kị 裁製等                                 |
 |  50 | 表例附                                 | META                           | appendix/table examples, not factor identity                                                      |
 |  51 | 百忌日                                 | REFERENCE_APPENDIX             | located; not current production rule                                                              |
 
-## Coverage của 36 vertical
+## Coverage của 37 vertical
 
 Current Q10 resolver/source vectors khóa exact semantics cho:
 
@@ -89,6 +89,7 @@ Current Q10 resolver/source vectors khóa exact semantics cho:
 - Cầu phúc;
 - Cầu tự;
 - Giải trừ;
+- Tắm gội;
 - Chỉnh dung, cắt tóc;
 - Cầu y, trị bệnh;
 - Sửa móng tay chân;
@@ -119,4 +120,4 @@ Current Q10 resolver/source vectors khóa exact semantics cho:
 
 ## Kết luận
 
-**Q10 đã inventory đủ 51/51 mục Việt, tương ứng 99/99 heading TOC Hán.** Oracle runtime vẫn partial theo 36 vertical; inventory đầy đủ không được dùng để claim mọi activity/rule Q10 đã encode.
+**Q10 đã inventory đủ 51/51 mục Việt, tương ứng 99/99 heading TOC Hán.** Oracle runtime vẫn partial theo 37 vertical; inventory đầy đủ không được dùng để claim mọi activity/rule Q10 đã encode.

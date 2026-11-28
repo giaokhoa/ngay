@@ -7,6 +7,7 @@ const CONG_VIEC_DUOC_MIEN = new Set<LoaiCongViec>([
   LoaiCongViec.TE_TU,
   LoaiCongViec.GIAI_TRU,
   LoaiCongViec.CHINH_DUNG_CAT_TOC,
+  LoaiCongViec.TAM_GOI,
   LoaiCongViec.SUA_MONG_TAY_CHAN,
   LoaiCongViec.QUET_DON_NHA_CUA,
   LoaiCongViec.TRANG_TRI_TUONG,

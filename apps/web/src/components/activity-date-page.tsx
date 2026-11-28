@@ -93,6 +93,7 @@ const NHAN_YEU_TO: Readonly<Record<string, string>> = {
   O_PHE: 'Ô Phệ',
   O_PHE_DOI: 'Ô Phệ Đối',
   PHUC_NHAT: 'Phục Nhật',
+  PHUC_XA: 'Phục Xã',
   TRONG_NHAT: 'Trọng Nhật',
 };
 

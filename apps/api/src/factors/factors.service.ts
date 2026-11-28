@@ -34,6 +34,7 @@ import {
 import { DINH_NGHIA_CAC_THAN_TE_TU_QUYEN_6 } from './q6-ritual-factor-definitions';
 import { DINH_NGHIA_DU_HOA } from './q6-du-hoa-definition';
 import { DINH_NGHIA_GIAI_THAN } from './q5-giai-than-definition';
+import { DINH_NGHIA_PHUC_XA } from './fu-she-factor-definition';
 import { DINH_NGHIA_VO_LOC, laVoLoc } from './vo-loc-definition';
 import {
   DINH_NGHIA_HOI_NHAT,
@@ -270,6 +271,7 @@ export class TinhYeuToNgayService {
     if (laTuTuyet(boiCanh)) ketQua.push(DINH_NGHIA_TU_TUYET);
     if (laHoiNhat(boiCanh)) ketQua.push(DINH_NGHIA_HOI_NHAT);
     if (laSocHuyenVong(boiCanh)) ketQua.push(DINH_NGHIA_SOC_HUYEN_VONG);
+    if (boiCanh.ngayPhucXa) ketQua.push(DINH_NGHIA_PHUC_XA);
     if (laTruongTinh(boiCanh)) ketQua.push(DINH_NGHIA_TRUONG_TINH);
     if (laDoanTinh(boiCanh)) ketQua.push(DINH_NGHIA_DOAN_TINH);
 

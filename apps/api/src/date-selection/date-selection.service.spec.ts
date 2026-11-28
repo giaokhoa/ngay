@@ -289,6 +289,66 @@ describe('XemNgayService GIAI_TRU end-to-end', () => {
   });
 });
 
+describe('XemNgayService TAM_GOI end-to-end', () => {
+  it('orchestrates calendar/factors -> exact Q11 -> Phục Xã/global-hard Q10 semantics', () => {
+    const result = taoService().xemTamGoi(new Date('2026-11-27T05:00:00.000Z'), 'Asia/Ho_Chi_Minh');
+    expect(result.ngayDanSu).toBe('2026-11-27');
+    expect(result.danhGia.dongGop.every((item) => item.quyTac.congViec === 'TAM_GOI')).toBe(true);
+  });
+
+  it('is deterministic for TAM_GOI', () => {
+    const service = taoService();
+    const input = new Date('2026-06-15T03:00:00.000Z');
+    expect(service.xemTamGoi(input, 'Asia/Ho_Chi_Minh')).toEqual(
+      service.xemTamGoi(input, 'Asia/Ho_Chi_Minh'),
+    );
+  });
+
+  it('real 2026 calendar marks exactly five Phục/Xã milestones as activity Kị', () => {
+    const service = taoService();
+    for (const day of ['2026-03-25', '2026-07-15', '2026-07-25', '2026-08-14', '2026-09-21']) {
+      const result = service.xemTamGoi(new Date(day + 'T05:00:00.000Z'), 'Asia/Ho_Chi_Minh');
+      expect(result.ngayDanSu).toBe(day);
+      expect(result.yeuTo.some((item) => item.ma === MaYeuTo.PHUC_XA)).toBe(true);
+      expect(result.danhGia.coKy).toBe(true);
+      expect(
+        result.danhGia.dongGop.some(
+          (item) =>
+            item.quyTac.dieuKien.loai === 'YEU_TO' &&
+            item.quyTac.dieuKien.ma === MaYeuTo.PHUC_XA &&
+            item.trangThai === 'HIEU_LUC',
+        ),
+      ).toBe(true);
+    }
+  });
+
+  it('Phục Xã does not spill into adjacent days; Hợi/Trừ can remain Nên', () => {
+    const service = taoService();
+    for (const day of ['2026-03-26', '2026-07-16', '2026-07-20', '2026-08-15', '2026-09-22']) {
+      const result = service.xemTamGoi(new Date(day + 'T05:00:00.000Z'), 'Asia/Ho_Chi_Minh');
+      expect(result.yeuTo.some((item) => item.ma === MaYeuTo.PHUC_XA)).toBe(false);
+      expect(
+        result.danhGia.dongGop.some(
+          (item) =>
+            item.quyTac.dieuKien.loai === 'YEU_TO' && item.quyTac.dieuKien.ma === MaYeuTo.PHUC_XA,
+        ),
+      ).toBe(false);
+    }
+    const afterSpring = service.xemTamGoi(new Date('2026-03-26T05:00:00.000Z'), 'Asia/Ho_Chi_Minh');
+    expect(afterSpring.danhGia.coNen).toBe(true);
+    expect(afterSpring.danhGia.coKy).toBe(false);
+  });
+
+  it('both Nên and Phục Xã Kị remain traceable when they coincide', () => {
+    const result = taoService().xemTamGoi(new Date('2026-09-21T05:00:00.000Z'), 'Asia/Ho_Chi_Minh');
+    expect(result.truc).toBe(ThapNhiTruc.TRU);
+    expect(result.danhGia.coNen).toBe(true);
+    expect(result.danhGia.coKy).toBe(true);
+    expect(result.giaiThich.nen.some((item) => item.startsWith('TRUC_TRU'))).toBe(true);
+    expect(result.giaiThich.ky.some((item) => item.startsWith('PHUC_XA'))).toBe(true);
+  });
+});
+
 describe('XemNgayService CHINH_DUNG_CAT_TOC end-to-end', () => {
   it('orchestrates astronomical lunar day -> typed Q11 conditions -> source-resolved Q10', () => {
     const result = taoService().xemChinhDungCatToc(
@@ -1682,7 +1742,7 @@ describe('XemNgayService tổng quan tháng không bắt chọn việc', () => {
         (ngay) => new Set(Object.values(ngay.theoCongViec).map((item) => item.xepLoai)).size > 1,
       ),
     ).toBe(true);
-    expect(result.ngay.every((ngay) => Object.keys(ngay.theoCongViec).length === 36)).toBe(true);
+    expect(result.ngay.every((ngay) => Object.keys(ngay.theoCongViec).length === 37)).toBe(true);
   });
 
   it('không lấy nhầm tuổi người đang xem để cá nhân hóa an táng', () => {
@@ -1747,6 +1807,7 @@ describe('Hoàng/Hắc đạo Q7 — cross-activity regression', () => {
       LoaiCongViec.CAU_TU,
       LoaiCongViec.GIAI_TRU,
       LoaiCongViec.CHINH_DUNG_CAT_TOC,
+      LoaiCongViec.TAM_GOI,
       LoaiCongViec.CAU_Y_TRI_BENH,
       LoaiCongViec.SUA_MONG_TAY_CHAN,
       LoaiCongViec.MAY_DO,
