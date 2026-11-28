@@ -1,5 +1,9 @@
 # Research Index
 
+> Tổng luận dẫn đường cho toàn hệ thống (Tập I tr. 14–25; đối chiếu Hán Q10/Q11/Q33):
+> [t1-tong-luan-system-design.md](research/t1-tong-luan-system-design.md).
+> Cách chuyển từ danh mục Dụng sự sang engine sách: [ADR 0013](decisions/0013-book-led-core-flows.md).
+
 Đây là bảng theo dõi tri thức đã được xác minh. Không đánh dấu VERIFIED nếu chưa đối chiếu đủ nguồn cần thiết.
 
 | Chủ đề                    | Module   | Nguồn chính                             | Trạng thái    | Implementation                   | Oracle test                                | Ghi chú                                          |
