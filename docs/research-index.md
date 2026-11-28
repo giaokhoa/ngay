@@ -1,5 +1,8 @@
 # Research Index
 
+> **D1.3 đang triển khai:** [Ma trận Phô chú Q10 — 31 khoản/15 liên hệ Q11, giữ ngoại lệ và provenance](research/d1-q10-pho-chu-clause-matrix.md).
+> Đây chưa phải 31 phép luận đã được bật production.
+
 > **Đã triển khai nền D1:** [Registry nguồn Hiệp Kỷ: 36 quyển, Việt/Hán, section ID và validation](research/d1-unified-source-registry.md).
 > Đây là cổng cấu trúc, **không** phải chứng nhận đã hoàn thiện Q10/Q11.
 

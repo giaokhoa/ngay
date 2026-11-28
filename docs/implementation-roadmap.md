@@ -96,6 +96,8 @@ canonical upload và Hán bản pin, không copy từ đối thủ.
 
 **TIẾN ĐỘ D1 THỰC TẾ (2026-11-29):** [D1.1 registry nguồn & D1.2 schema mục — kết quả triển khai](research/d1-unified-source-registry.md). Đã có mapping 36 quyển, fingerprints, Hán Q14 fallback, validator tham chiếu và mục, kiểm tra nguồn các rule Q11 đang production. D1.2 vẫn **partial** (chưa tạo section catalog thật/alias); D1.3–D1.7 **chưa hoàn thành**. Không nâng trạng thái một quyển từ partial lên full.
 
+**TIẾN ĐỘ D1.3 (29/11/2026):** [Ma trận 31 khoản Phô chú Q10 và 15 liên hệ Q11](research/d1-q10-pho-chu-clause-matrix.md) đã được đóng thành **source-backed inventory**, chưa có phép runtime. Đã mở trực tiếp Việt Tập I tr. in 835–837 và Hán pin WYG_010-73b..77a. D1.3 vẫn **PARTIAL**, cần identity/operations/precedence/oracle trước khi bật evaluator.
+
 **Mẫu cơ chế nạp:** tác giả **không** chép cả PDF vào mã nguồn hoặc
 tự OCR toàn bộ rồi coi là luật; mỗi mục nguồn có ID, bản Việt/Hán,
 trang, thuật ngữ, statement có thể kiểm chứng, scope, ngày/giờ/phương
