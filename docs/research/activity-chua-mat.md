@@ -48,3 +48,7 @@ Chức năng đối chiếu văn bản lịch thư, không thay thế việc kh�
 - `han-q11-oracle.spec.ts`: independent `療目` fixture;
 - `han-q10-semantic-oracle.spec.ts`: independent Bế monthly/hard cases;
 - service/controller regression: 38 hoạt động trong tổng quan tháng.
+
+## D4 — Chứng nhận trọn văn bản nguồn không có Nên
+
+[Chứng nhận nguồn §37 療目](d4-q11-negative-only-section-37.md) đã xác nhận **null Nên, duy nhất Kị 閉日** từ Việt Tập I tr.854/Hán WYG_011-16b và lời kết 療目針刺無宜日. Đây là **mệnh đề Q11 nguồn-only**; source kernel vẫn khóa Q10 final oracle, không đồng nhất kết quả đánh giá legacy chuyên việc Chữa mắt với lời khuyên chọn ngày đủ Hiệp Kỷ.

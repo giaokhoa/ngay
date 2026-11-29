@@ -293,7 +293,7 @@ export interface ChungNhanTronMenhDeNguonQ11Api {
   tenHan: string;
   trangHanMoDau: string;
   trangViet: number;
-  chuHanNen: string;
+  chuHanNen: string | null;
   chuHanKy: string;
   cacMenhDeNen: readonly MenhDeNguonDaKhoaQ11Api[];
   cacMenhDeKy: readonly MenhDeNguonDaKhoaQ11Api[];
@@ -419,7 +419,7 @@ const originalNguonTronMucQ11: Readonly<
       name: string;
       hanPage: string;
       vietPage: number;
-      nen: string;
+      nen: string | null;
       ky: string;
       yi: readonly { chuHan: string; loai: 'TRUC' | 'YEU_TO'; ma: string }[];
       ji: readonly { chuHan: string; loai: 'TRUC' | 'YEU_TO'; ma: string }[];
@@ -437,6 +437,15 @@ const originalNguonTronMucQ11: Readonly<
       { chuHan: '開日', loai: 'TRUC', ma: 'KHAI' },
     ],
     ji: [],
+  },
+  'Q11:SECTION_37': {
+    name: '療目',
+    hanPage: '16b',
+    vietPage: 854,
+    nen: null,
+    ky: '忌閉日',
+    yi: [],
+    ji: [{ chuHan: '閉日', loai: 'TRUC', ma: 'BE' }],
   },
   'Q11:SECTION_59': {
     name: '掃舍宇',
@@ -629,7 +638,7 @@ export async function layChungCuNguonQ11TheoNgay(
     !Array.isArray(result.mucCoChungCuTungRule) ||
     !Array.isArray(result.mucCoCauPhamVi) ||
     !Array.isArray(result.mucDaKhoaTronNguonQ11) ||
-    result.mucDaKhoaTronNguonQ11.length > 3 ||
+    result.mucDaKhoaTronNguonQ11.length > 4 ||
     new Set(result.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).size !==
       result.mucDaKhoaTronNguonQ11.length ||
     result.mucDaKhoaTronNguonQ11.some(

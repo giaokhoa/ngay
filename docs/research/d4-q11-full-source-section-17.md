@@ -49,3 +49,5 @@ Sự kiện **§17 là ca đầu tiên trong 3/73 mục hiện đã chứng nh�
 Tham chiếu [Nguồn Nhập học](activity-nhap-hoc.md), [Kiến trúc một lõi](../system-blueprint.md), [Đại số Q10/Q11 dùng chung](d4-q10-pc08-q11-56-source-condition-link.md), [Chứng cứ source-only 73 mục](d4-q11-one-book-index.md), [Cổng Q10/Q11](d4-q10-q11-source-readiness-gate.md).
 
 **Mở rộng ngay trong cùng lõi:** [§59 Quét dọn nhà cửa / §64 Tróc nã](d4-q11-full-source-mixed-59-64.md) đưa Q5 除神 và Q6 往亡 vào hai phía Nên/Kị, giữ nguyên Q10 chưa đủ.
+
+**Cú pháp tiếp theo:** [§37 không có Nên, chỉ một Kị Bế](d4-q11-negative-only-section-37.md) giúp compiler có thêm nhánh Hán 無宜日, tổng cộng nay **4/73 mục nguyên thư** đã khóa nguồn trọn câu.

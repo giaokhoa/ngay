@@ -45,3 +45,5 @@ API **đang tồn tại** `/book/volumes/11/day-source-evidence` trả đúng c�
 **3/73 nguyên mục Q11** là tỷ lệ _chứng nhận đầy đủ toàn câu nguồn_; **70/73 còn chưa khóa**, khác hoàn toàn 614/624 rule code đã có method. **0/31 khoản Q10 đã đạt full original source day-oracle** nên chưa có **một ngày nào** được phép khuyên chọn theo cả sách. PC23 Việt bị lược, Q12 Phục/Xã bất đồng và các chuyên khảo người/phương/giờ vẫn phải giải đúng chứng bản. Tiếp theo cần biên dịch những dạng **ghép `又…與…併`**, **khoảng tiết khí**, **phạm vi việc con `止`** rồi cho qua Q10; không tạo 70 calculator mới.
 
 Xem [ca đầu §17](d4-q11-full-source-section-17.md), [một đại số nguồn](d4-q10-pc08-q11-56-source-condition-link.md), [thiết kế chung](../system-blueprint.md), [cổng readiness](d4-q10-q11-source-readiness-gate.md).
+
+**Mốc sau:** [§37 療目 không có dòng Nên, chỉ Kị Bế](d4-q11-negative-only-section-37.md) được thêm vào **cùng bộ biên dịch**, nâng từ 3 lên **4/73 mục**; nội dung 3/73 bên trên là số liệu ở thời điểm hoàn thành §59/64.
