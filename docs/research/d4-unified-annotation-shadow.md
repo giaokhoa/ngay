@@ -46,7 +46,10 @@ Mọi chứng cứ phụ thuộc ngày/thần sát được truyền bằng **m�
    gồm ba trạng thái UNKNOWN/VERIFIED_NO/VERIFIED_YES để chặn chú Nên
    ở bốn nhóm công vụ và đổi chữ **Tuyên** thành **Bố** nếu đủ Nên.
    Cả hai là projection chú lịch, không tạo Nên gốc.
-7. PC27 hạn chế chú Nên Phá thổ/An táng/Khải toản khi ngày Khai
+7. Chứng cứ PC27 từ ngày dân sự dùng cùng \`TinhLichService\`
+   và kiểm ngày giao tiết đổi Chi tháng trước khi gắn trạng thái
+   Khai/không Khai; xem [adapter ngày thực](d4-q10-pc27-real-day-evidence.md).
+   PC27 hạn chế chú Nên Phá thổ/An táng/Khải toản khi ngày Khai
    đã xác minh; **không xóa Kị** vì ngoại lệ 遇忌 chưa được khóa.
 8. PC28 khi **toàn bộ tổ hợp** Tứ kị/Tứ cùng gặp Minh phệ/đối
    đã có proof mới không chú Nên Phá thổ/Khải toản; vế giới hạn Kị An táng

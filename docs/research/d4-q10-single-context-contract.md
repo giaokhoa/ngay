@@ -59,6 +59,7 @@ mới được cung cấp chứng cứ verified cho engine.
 thiếu—PC08/09/11, phạm vi đầy đủ PC14/18/21/23/26/29–31, nửa phần Kị PC27/28—
 giữ nguyên cổng chặn.
 
-Xem [Q10 unified shadow](d4-unified-annotation-shadow.md),
+Xem [nguồn thực tế ngày Khai PC27](d4-q10-pc27-real-day-evidence.md),
+[Q10 unified shadow](d4-unified-annotation-shadow.md),
 [Q10 Nguyệt yếm PC16](d4-q10-pc16-nguyet-yem.md),
 [Q10 ngày Khai PC27](d4-q10-pc27-open-day-partial.md).
