@@ -31,7 +31,7 @@ Các bất biến:
 
 ## Cập nhật theo các registry đã có oracle (29/11/2026)
 
-Sau 11 bảng Q6, 22 factor Q4, Q5 Giải Thần/Ngũ Ly/5 họ Can Chi, Nguyệt Phá liên quyển, **Q6 Đại Thời và Thiên Lại** mở tiếp phương pháp, tổng hiện là **551/624 rule có nguồn Q11 trong code**, còn **73** rule code chưa có method sau khi thêm 10 yếu tố Q5 theo Can, Can Chi, mùa và quẻ, **141** rule code không chứng minh được nguồn gốc nguyên bản Q11. Mọi mục vẫn **chưa được chứng nhận đủ nguyên văn**, và không phát hành ngày tốt. [Nguyệt Phá liên quyển](d4-q11-q20-nguyet-pha-cross-volume.md), [Q5 Can Chi 5 họ](d4-q11-q5-can-chi-families.md), [Chi tiết Q5](d4-q5-shared-witness.md), [chi tiết Q6](d4-q11-q6-monthly-registry-witness.md).
+Sau 11 bảng Q6, 22 factor Q4, Q5 Giải Thần/Ngũ Ly/5 họ Can Chi, Nguyệt Phá liên quyển, **Q6 Đại Thời và Thiên Lại** mở tiếp phương pháp, tổng hiện là **573/624 rule có nguồn Q11 trong code**, còn **51** rule code chưa có method sau khi thêm 10 yếu tố Q5 và 7 bảng Q6 Phổ Hộ/Phúc Sinh/Thánh Tâm/Ích Hậu/Tục Thế/Du Họa/Thổ Phù, **141** rule code không chứng minh được nguồn gốc nguyên bản Q11. Mọi mục vẫn **chưa được chứng nhận đủ nguyên văn**, và không phát hành ngày tốt. [Nguyệt Phá liên quyển](d4-q11-q20-nguyet-pha-cross-volume.md), [Q5 Can Chi 5 họ](d4-q11-q5-can-chi-families.md), [Chi tiết Q5](d4-q5-shared-witness.md), [chi tiết Q6](d4-q11-q6-monthly-registry-witness.md).
 
 ## Kiểm thử và bước kế tiếp
 

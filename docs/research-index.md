@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 7 bảng Chi tháng Q6:** [Phổ Hộ, Phúc Sinh, Thánh Tâm, Ích Hậu, Tục Thế, Du Họa và Thổ Phù theo oracle Việt/Hán](research/d4-q6-ritual-branch-monthly.md), chung 1 phép đọc Q11; 551→573 quy tắc code có phương pháp, không đồng nhất alias sai.
+
 > **D4 10 phương pháp Q5 dùng chung:** [Thiên Đức, Nguyệt Đức/Hợp, Nguyệt Ân, Thiên Nguyện/Xá/Ân, Tứ Tướng, Thời Đức; phân biệt ngày với quẻ](research/d4-q5-multiformula-provenance.md). 441→551 quy tắc code Q11 có phương pháp đọc, không giả bốn quẻ thành ngày.
 
 > **D4 Q6 hai vòng Tứ Trọng:** [Đại Thời/Hàm Trì và Thiên Lại/Trí Tử theo Hán Q6 và Việt Tập I trang 496/500](research/d4-q6-four-middle-branches.md), thêm 33 phương pháp đọc Q11 trong code 408→441/624; không biến witness thành phô chú.

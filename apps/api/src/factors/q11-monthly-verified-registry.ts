@@ -5,6 +5,9 @@ import { DINH_NGHIA_YEU_TO_THEO_CHI_THANG } from './factor-definitions';
 import { DinhNghiaYeuToTheoChiThang, DinhNghiaYeuToChiNgayCoDinh } from './factor-definition';
 import { DINH_NGHIA_YEU_TO_QUAN_HE_THANG_QUYEN_4 } from './q4-shared-position-definitions';
 import { DINH_NGHIA_BLOCKER_CUOI_HOI_QUYEN_6 } from './q6-wedding-blocker-definitions';
+import { DINH_NGHIA_CAC_THAN_TE_TU_QUYEN_6 } from './q6-ritual-factor-definitions';
+import { DINH_NGHIA_DU_HOA } from './q6-du-hoa-definition';
+import { DINH_NGHIA_THO_PHU_TIN } from './earthwork-factor-definitions';
 
 /**
  * A SINGLE-BOOK allowlist for Q11 witnesses that can be verified against
@@ -30,6 +33,35 @@ const Q6_11_HAN_IDENTITIES: Readonly<Partial<Record<MaYeuTo, string>>> = {
   [MaYeuTo.THIEN_THUONG]: '天倉',
   [MaYeuTo.THIEN_TAC]: '天賊',
 };
+
+/**
+ * Original Q6 moon-table identities independently tested in han-q6-oracle.spec.ts.
+ * Do not equate Tục Thế 續世 to 血忌 or Thổ Phù 土符 to Thổ Phủ 土府.
+ * Every registry item is a source method, not another Dụng sự evaluator.
+ */
+const CAC_NGUON_Q6_THEO_CHI_THANG_BO_SUNG: Readonly<
+  Partial<
+    Record<
+      MaYeuTo,
+      {
+        han: string;
+        danhMuc: readonly DinhNghiaYeuToTheoChiThang[];
+      }
+    >
+  >
+> = {
+  [MaYeuTo.PHO_HO]: { han: '普䕶', danhMuc: DINH_NGHIA_CAC_THAN_TE_TU_QUYEN_6 },
+  [MaYeuTo.PHUC_SINH]: { han: '福生', danhMuc: DINH_NGHIA_CAC_THAN_TE_TU_QUYEN_6 },
+  [MaYeuTo.THANH_TAM]: { han: '聖心', danhMuc: DINH_NGHIA_CAC_THAN_TE_TU_QUYEN_6 },
+  [MaYeuTo.ICH_HAU]: { han: '益後', danhMuc: DINH_NGHIA_CAC_THAN_TE_TU_QUYEN_6 },
+  [MaYeuTo.TUC_THE]: { han: '續世', danhMuc: DINH_NGHIA_CAC_THAN_TE_TU_QUYEN_6 },
+  [MaYeuTo.DU_HOA]: { han: '遊禍', danhMuc: [DINH_NGHIA_DU_HOA] },
+  [MaYeuTo.THO_PHU_TIN]: { han: '土符', danhMuc: [DINH_NGHIA_THO_PHU_TIN] },
+};
+
+export const MA_7_Q6_THEO_CHI_THANG_BO_SUNG_DA_CO_ORACLE: readonly MaYeuTo[] = Object.freeze(
+  Object.keys(CAC_NGUON_Q6_THEO_CHI_THANG_BO_SUNG) as MaYeuTo[],
+);
 
 export interface DacTaNguonYeuToTheoChiThangQ11 {
   ma: MaYeuTo;
@@ -81,6 +113,16 @@ export function layDacTaYeuToThangDaKhoaQ11(ma: MaYeuTo): DacTaNguonYeuToTheoChi
       quyen: 6,
       tenHan: ma === MaYeuTo.DAI_THOI ? '大時' : '天吏',
       danhMuc: DINH_NGHIA_BLOCKER_CUOI_HOI_QUYEN_6,
+    };
+  }
+  const themNguonQ6 = CAC_NGUON_Q6_THEO_CHI_THANG_BO_SUNG[ma];
+  if (themNguonQ6) {
+    return {
+      ma,
+      ten: ma,
+      quyen: 6,
+      tenHan: themNguonQ6.han,
+      danhMuc: themNguonQ6.danhMuc,
     };
   }
   const tenHan = Q6_11_HAN_IDENTITIES[ma];
