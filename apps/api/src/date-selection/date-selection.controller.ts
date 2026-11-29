@@ -3,6 +3,7 @@ import { BadRequestException, Controller, Get, Query } from '@nestjs/common';
 import { LoaiCongViec } from '../activities/activity-rule';
 import { ThamChieuNguon } from '../sources/source-reference';
 import { KetQuaXemNgay, NguoiLienQuanXemNgay, XemNgayService } from './date-selection.service';
+import { GIOI_HAN_DANH_GIA_LEGACY } from './legacy-evaluation-scope';
 
 @Controller('date-selection')
 export class XemNgayController {
@@ -361,6 +362,7 @@ export class XemNgayController {
 
       return {
         ...result,
+        gioiHanNguon: GIOI_HAN_DANH_GIA_LEGACY,
         ngay: result.ngay.map((ngay) => ({
           ...ngay,
           theoCongViec: Object.fromEntries(
@@ -397,13 +399,17 @@ export class XemNgayController {
 
     const ngaySinh = docNgaySinhLienQuan(congViec, ngaySinhQuery);
     if (ngaySinh.length > 0) {
-      return this.goi(() =>
-        this.xemNgay.xemThangTheoNgaySinh(nam, thang, muiGio, congViec, ngaySinh),
-      );
+      return this.goi(() => ({
+        ...this.xemNgay.xemThangTheoNgaySinh(nam, thang, muiGio, congViec, ngaySinh),
+        gioiHanNguon: GIOI_HAN_DANH_GIA_LEGACY,
+      }));
     }
 
     const nguoiLienQuan = docNguoiLienQuan(congViec, namSinhQuery, truocLapXuanQuery);
-    return this.goi(() => this.xemNgay.xemThang(nam, thang, muiGio, congViec, nguoiLienQuan));
+    return this.goi(() => ({
+      ...this.xemNgay.xemThang(nam, thang, muiGio, congViec, nguoiLienQuan),
+      gioiHanNguon: GIOI_HAN_DANH_GIA_LEGACY,
+    }));
   }
 
   @Get('chi-tiet')
@@ -430,6 +436,7 @@ export class XemNgayController {
       return {
         ketQuaNgay: taoKetQuaCongKhai(result.ketQuaNgay),
         gio: result.gio,
+        gioiHanNguon: GIOI_HAN_DANH_GIA_LEGACY,
       };
     });
   }
@@ -471,6 +478,7 @@ type ThamChieuNguonCongKhai = Pick<ThamChieuNguon, 'loaiNguon' | 'daXacMinh'>;
 function taoKetQuaCongKhai(ketQua: KetQuaXemNgay) {
   return {
     ...ketQua,
+    gioiHanNguon: GIOI_HAN_DANH_GIA_LEGACY,
     yeuTo: ketQua.yeuTo.map((item) => ({
       ...item,
       nguon: item.nguon.map(taoNguonCongKhai),

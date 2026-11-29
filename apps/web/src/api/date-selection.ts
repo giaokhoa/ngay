@@ -1,3 +1,12 @@
+export interface GioiHanDanhGiaLegacyApi {
+  phamVi: 'LEGACY_RULES_NOT_FULL_HIEP_KY_PHO_CHU';
+  trangThaiKetLuanSach: 'CHUA_DU_CHUNG_CU_Q10_Q11';
+  hoanTatPhoChuQ10: false;
+  hoanTatDungSuQ11: false;
+  coDuCoSoDeChonNgay: false;
+  moTa: string;
+}
+
 export interface ThamChieuNguonApi {
   loaiNguon: 'BAN_VIET' | 'HAN_BAN';
   daXacMinh: boolean;
@@ -31,6 +40,7 @@ export interface ThanHoangHacApi {
 }
 
 export interface KetQuaXemNgayApi {
+  gioiHanNguon: GioiHanDanhGiaLegacyApi;
   ngayDanSu: string;
   canChiNgay: { can: string; chi: string };
   chiThang: string;
@@ -159,6 +169,7 @@ export interface GioThucHienApi {
 }
 
 export interface KetQuaChiTietNgayApi {
+  gioiHanNguon: GioiHanDanhGiaLegacyApi;
   ketQuaNgay: KetQuaXemNgayApi;
   gio: readonly GioThucHienApi[];
 }
@@ -236,6 +247,7 @@ export interface NgayTongQuanApi {
 }
 
 export interface KetQuaTongQuanThangApi {
+  gioiHanNguon: GioiHanDanhGiaLegacyApi;
   nam: number;
   thang: number;
   muiGio: string;
@@ -248,6 +260,7 @@ export interface KetQuaTongQuanThangApi {
 }
 
 export interface KetQuaXemThangApi {
+  gioiHanNguon: GioiHanDanhGiaLegacyApi;
   congViec: string;
   nam: number;
   thang: number;
