@@ -1,4 +1,5 @@
 import { CanChi } from '../calendar/domain/sexagenary-cycle';
+import { QUY_TAC_NHAP_HOC } from '../activities/nhap-hoc-rules';
 import { ThapNhiTruc } from '../calendar/domain/twelve-officer';
 import { MaYeuTo } from '../factors/domain/factor-code';
 import {
@@ -26,6 +27,7 @@ import { layNguyenVanHanMucQ11 } from '../sources/hiep-ky-q11-han-clause-ledger'
 import { timLyDoChuaDuNguPhapNguonQ11 } from './q11-source-grammar-boundary';
 import type { BoChungCuQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
 import { danhGiaCauNguonCoPhamViQ11 } from './q11-source-proposition';
+import { chungNhanTronMenhDeNguonQ11 } from './q11-original-section-closure';
 import { doiChieuQuanHePhamViQ10Q11 } from './q10-q11-scoped-clause-crosswalk';
 
 /**
@@ -98,6 +100,32 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
 
   for (const [i, row] of q11.theoMuc.entries()) {
     const original = DANH_MUC_73_DUNG_SU_Q11[i]!;
+    // Only explicitly and independently certified original-source headings
+    // can carry full-clause proof; all other Q11 headings MUST remain null.
+    const expectedWholeSource =
+      row.maMucNguon === 'Q11:SECTION_17'
+        ? chungNhanTronMenhDeNguonQ11(original, QUY_TAC_NHAP_HOC, {
+            chiThangTheoTiet: q10.ngay.chiThangTaiGiuaNgay,
+            tietKhiDoiChiThangTrongNgay: q10.ngay.tietKhiDoiChiThangTrongNgay,
+            canChiNgay,
+          })
+        : null;
+    if (JSON.stringify(row.chungNhanTronMenhDeNguon) !== JSON.stringify(expectedWholeSource)) {
+      throw new Error('Q11 có chứng nhận toàn mệnh đề giả hoặc mất chứng cứ hai bản');
+    }
+    if (expectedWholeSource) {
+      const expectedOfficers = expectedWholeSource.cacMenhDeNen
+        .filter((item) => item.ketQuaDieuKien === 'KHOP_DIEU_KIEN')
+        .map((item) => item.truc)
+        .sort();
+      const foundOfficers = row.nenCoChungCu.map((item) => item.maTruc).sort();
+      if (
+        row.kyCoChungCu.length ||
+        JSON.stringify(expectedOfficers) !== JSON.stringify(foundOfficers)
+      ) {
+        throw new Error('Q11 chứng nhận toàn mục lệch chứng cứ Trực Nên/Kị cùng ngày');
+      }
+    }
     const expectedScopes = danhGiaCauNguonCoPhamViQ11(row.maMucNguon, { canChiNgay });
     if (JSON.stringify(row.menhDeCoPhamVi) !== JSON.stringify(expectedScopes)) {
       throw new Error('Q11 bị giả mệnh đề có phạm vi trong nguyên thư');

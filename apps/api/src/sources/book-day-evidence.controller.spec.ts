@@ -9,6 +9,8 @@ import { ThienCan } from '../calendar/domain/heavenly-stem';
 import { DiaChi } from '../calendar/domain/earthly-branch';
 import { TinhThoVuongService } from '../calendar/earth-reign.service';
 import { TinhTietKhiService } from '../calendar/solar-term.service';
+import { TietKhi } from '../calendar/domain/solar-term';
+import { tinhNgayDanSuTaiMuiGio } from '../calendar/civil-date-timezone';
 import { TinhYeuToNgayService } from '../factors/factors.service';
 import { ChungCuNguonQ11CongKhaiController } from './book-day-evidence.controller';
 import { layNguyenVanHanMucQ11 } from './hiep-ky-q11-han-clause-ledger';
@@ -48,6 +50,70 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     expect(result).not.toHaveProperty('ngayXau');
     expect(result).not.toHaveProperty('xepLoai');
     expect(result).not.toHaveProperty('ngayCoTheChon');
+  });
+
+  it('§17 入學 certifies BOTH original Hán/Viet Q11 conditions without issuing Q10 verdict', () => {
+    const data = ctrl().xemChungCuNgay('2026-11-29', tz, 'Q11:SECTION_17');
+    const proof = data.chiTietMucDaChon!;
+    expect(data.mucDaKhoaTronNguonQ11).toEqual([
+      {
+        maMucNguon: 'Q11:SECTION_17',
+        tenHan: '入學',
+        daKhoaTronNguonQ11: true,
+        duocKetLuanNgay: false,
+      },
+    ]);
+    expect(proof.chungNhanTronMenhDeNguon).toMatchObject({
+      maMucNguon: 'Q11:SECTION_17',
+      trangViet: 848,
+      trangHanMoDau: '10b',
+      chuHanNen: '宜成日開日',
+      chuHanKy: '忌無',
+      daKhoaVanBanHaiChungBan: true,
+      soMenhDeKyGoc: 0,
+      daKhoaToanBoMucQ11TrongNgay: true,
+      duocKetLuanNgay: false,
+    });
+    expect(proof.chungNhanTronMenhDeNguon?.cacMenhDeNen.map((x) => x.chuHan)).toEqual([
+      '成日',
+      '開日',
+    ]);
+    expect(proof.kyNguonTungRule).toEqual([]);
+    expect(proof.lyDoChuaDuKetLuan).not.toContain('Q11_CHUA_KHOA_TOAN_BO_MENH_DE');
+    expect(proof.lyDoChuaDuKetLuan).toContain('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE');
+    expect(proof.duocKetLuanNgay).toBe(false);
+    expect(data.duocKetLuanNgay).toBe(false);
+    expect(data).not.toHaveProperty('ngayTot');
+
+    const unrelated = ctrl().xemChungCuNgay('2026-11-29', tz, 'Q11:SECTION_72');
+    expect(unrelated.chiTietMucDaChon?.chungNhanTronMenhDeNguon).toBeNull();
+    expect(unrelated.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
+      'Q11_CHUA_KHOA_TOAN_BO_MENH_DE',
+    );
+  });
+
+  it('§17 source text is complete but a month-changing Jie day cannot prove a full civil day', () => {
+    for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {
+      const date = tinhNgayDanSuTaiMuiGio(terms.tinhThoiDiemTietKhi(2026, TietKhi.LAP_XUAN), zone);
+      const out = ctrl().xemChungCuNgay(date, zone, 'Q11:SECTION_17');
+      expect(out.mucDaKhoaTronNguonQ11).toEqual([]);
+      expect(out.chiTietMucDaChon?.chungNhanTronMenhDeNguon).toMatchObject({
+        trangThai: 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET',
+        daKhoaVanBanHaiChungBan: true,
+        daKhoaToanBoMucQ11TrongNgay: false,
+        duocKetLuanNgay: false,
+      });
+      expect(
+        out.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.cacMenhDeNen.every(
+          (x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU',
+        ),
+      ).toBe(true);
+      expect(out.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
+        'GIAO_TIET_CHUA_THE_XAC_NHAN_CA_NGAY',
+      );
+      expect(out.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain('Q11_CHUA_KHOA_TOAN_BO_MENH_DE');
+      expect(out.duocKetLuanNgay).toBe(false);
+    }
   });
 
   it('§72 安葬 original source traces with actual rule IDs and Việt–Hán references, no verdict', () => {
@@ -330,6 +396,21 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
       expect(detail).not.toHaveProperty('ngayTot');
     }
 
+    const full = await fetch(
+      base +
+        '/book/volumes/11/day-source-evidence?ngayDanSu=2026-11-29&maMucNguon=Q11%3ASECTION_17',
+    );
+    expect(full.status).toBe(200);
+    const fullResponse = (await full.json()) as ReturnType<
+      ChungCuNguonQ11CongKhaiController['xemChungCuNgay']
+    >;
+    expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanNen).toBe('宜成日開日');
+    expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanKy).toBe('忌無');
+    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(1);
+    expect(fullResponse.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
+      'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
+    );
+    expect(fullResponse.duocKetLuanNgay).toBe(false);
     expect(JSON.stringify(data)).not.toContain('ngayTot');
     expect(JSON.stringify(data)).not.toContain('ngaySinh');
     const invalid = await fetch(base + '/book/volumes/11/day-source-evidence?ngayDanSu=2026-11-31');

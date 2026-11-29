@@ -10,7 +10,7 @@ import { canhBaoNguPhapNguonQ11 } from './q11-original-grammar-ledger';
 /**
  * The Q11 individual-rule proof and the Q10 clause inventory are necessary,
  * not sufficient, for a day annotation/selection. There is no Q11
- * full-section source oracle or complete Q10 balance oracle today.
+ * full-section source oracle outside explicitly certified cases, nor complete Q10 balance oracle.
  * These CLOSED types intentionally contain no successful branch.
  */
 export type LyDoChanPhepKetLuanQ10Q11 =
@@ -115,8 +115,13 @@ export function lapCongNguonKetLuanQ10Q11(
         throw new Error('Dấu vết Q11 không có nguồn nguyên bản Việt–Hán hợp lệ');
       }
     }
+    const daKhoaMenhDeNguonQ11TrongNgay =
+      witness.chungNhanTronMenhDeNguon?.daKhoaToanBoMucQ11TrongNgay === true;
+    // Q11-only source certification does NOT unlock Q10 final annotation.
+    // For a whole source-certified heading, no longer claim its source text
+    // is incomplete; explicitly preserve Q10 balance and exception blocker.
     const lyDoChan: LyDoChanPhepKetLuanQ10Q11[] = [
-      'Q11_CHUA_KHOA_TOAN_BO_MENH_DE',
+      ...(daKhoaMenhDeNguonQ11TrongNgay ? [] : ['Q11_CHUA_KHOA_TOAN_BO_MENH_DE' as const]),
       'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
     ];
     if (!coverage.maVerticalHienTai) lyDoChan.push('Q11_CHUA_CO_CROSSWALK');

@@ -47,6 +47,10 @@ import {
   danhGiaCauNguonCoPhamViQ11,
 } from './q11-source-proposition';
 import { timLyDoChuaDuNguPhapChoRuleNguonQ11 } from './q11-source-grammar-boundary';
+import {
+  chungNhanTronMenhDeNguonQ11,
+  ChungNhanTronMenhDeNguonQ11,
+} from './q11-original-section-closure';
 
 /**
  * Month branch witness MUST be supplied by a source-locked solar-term
@@ -112,6 +116,8 @@ export interface ChungCuTungRuleQ11 {
   tenHan: string;
   /** Source text *with subactivity scopes*; not promoted to raw Yi/Ji. */
   menhDeCoPhamVi: readonly ChungCuMenhDeCoPhamViNguonQ11[];
+  /** Whole ORIGINAL Q11 source section when independently certified; Q10 NOT yet annotated. */
+  chungNhanTronMenhDeNguon: ChungNhanTronMenhDeNguonQ11 | null;
   /** Proof of individual positive Q11 rule matches ONLY. No full-day yes/no. */
   nenCoChungCu: readonly DauVetYeuToNguonQ11[];
   kyCoChungCu: readonly DauVetYeuToNguonQ11[];
@@ -480,9 +486,34 @@ export function layChungCuTungRuleNguonQ11(
     else if (rule.tacDong === TacDongDungSu.KY) ky.push(trace);
   }
 
+  const chungNhanTronMenhDeNguon = chungNhanTronMenhDeNguonQ11(muc, quyTac, {
+    chiThangTheoTiet: chiThang?.chiThangTheoTiet ?? canChiNgay.chi,
+    tietKhiDoiChiThangTrongNgay: chiThang?.tietKhiDoiChiThangTrongNgay ?? ['THIEU_NGUON_CHI_THANG'],
+    canChiNgay,
+  });
+  if (chungNhanTronMenhDeNguon) {
+    // Completeness is a FULL original-source claim: compare EACH admitted
+    // raw Yi/Ji witness to the independent clause predicate for this day.
+    // No factor name match may create an extra (or missing) Yi/Ji clause.
+    const expected = chungNhanTronMenhDeNguon.cacMenhDeNen
+      .filter((row) => row.ketQuaDieuKien === 'KHOP_DIEU_KIEN')
+      .map((row) => row.truc)
+      .sort();
+    const actual = nen.map((row) => row.maTruc).sort();
+    if (
+      JSON.stringify(actual) !== JSON.stringify(expected) ||
+      ky.length !== 0 ||
+      soRuleChuaDuNguon !== 0 ||
+      (chungNhanTronMenhDeNguon.daKhoaToanBoMucQ11TrongNgay && soRuleChuaDuPhuongPhap !== 0)
+    ) {
+      throw new Error('Nguồn Q11 đã khóa toàn mục khác dấu vết Nên/Kị và oracle Trực cùng ngày');
+    }
+  }
+
   return {
     maMucNguon: muc.maMucNguon,
     tenHan: muc.tenHan,
+    chungNhanTronMenhDeNguon,
     menhDeCoPhamVi: danhGiaCauNguonCoPhamViQ11(muc.maMucNguon, { canChiNgay }),
     nenCoChungCu: nen,
     kyCoChungCu: ky,

@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 1/73 MỤC Q11 CHỨNG NHẬN TRỌN NGUYÊN MỆNH ĐỀ:** [Nhập học 入學, bản Việt T1 tr.848 và Hán WYG_011-10b, hai Trực 成/開, 忌無; cùng AST Q10/Q11, 720 case 12×60 và 365 ngày thực, giữ UNKNOWN khi giao tiết](research/d4-q11-full-source-section-17.md). Chứng nhận đủ nguồn Q11 riêng mục, **không** phô chú hay khuyên chọn ngày khi Q10 chưa đủ.
+
 > **D4 gác nguồn Hán đúng thao tác Q10:** [PC25 không có ngoại lệ Đức vẫn Kị, giữ UNKNOWN thay vì giả mượn PC04/05; cổng bắt buộc mỗi thao tác mô phỏng có chữ Hán đúng khoản và offset](research/d4-q10-annotation-action-source-proof.md). PC06 cần trigger riêng, không phát trace ngoại lệ từ cờ Theo Kị đơn lẻ.
 
 > **D4 PC08 Q10 ↔ §56 Q11 một source kernel:** [Hai câu Hán không ghi Nên Q10 nối đúng Kị có phạm vi Q11, cùng Can Chi và bộ điều kiện ba trạng thái, giữ dị thể 夘/卯, không cho phô chú](research/d4-q10-pc08-q11-56-source-condition-link.md). Không nhân bản 31 engine.
