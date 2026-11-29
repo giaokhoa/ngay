@@ -1,5 +1,8 @@
 import { MaYeuTo } from './domain/factor-code';
 import { DINH_NGHIA_GIAI_THAN } from './q5-giai-than-definition';
+import { DINH_NGHIA_CUU_KHONG } from './khai-truong-factor-definitions';
+import { DINH_NGHIA_TRONG_NHAT } from './an-tang-factor-definitions';
+import { DINH_NGHIA_NGU_HOP } from './q5-fixed-branch-factor-definitions';
 import { DINH_NGHIA_NGU_LY } from './q5-fixed-branch-factor-definitions';
 import { DINH_NGHIA_YEU_TO_THEO_CHI_THANG } from './factor-definitions';
 import { DinhNghiaYeuToTheoChiThang, DinhNghiaYeuToChiNgayCoDinh } from './factor-definition';
@@ -95,6 +98,15 @@ export function layDacTaYeuToThangDaKhoaQ11(ma: MaYeuTo): DacTaNguonYeuToTheoChi
       danhMuc: [DINH_NGHIA_GIAI_THAN],
     };
   }
+  if (ma === MaYeuTo.CUU_KHONG) {
+    return {
+      ma,
+      ten: 'Cửu Không',
+      quyen: 5,
+      tenHan: '九空',
+      danhMuc: [DINH_NGHIA_CUU_KHONG],
+    };
+  }
   if (ma === MaYeuTo.VANG_VONG) {
     return {
       ma,
@@ -143,7 +155,16 @@ export const MA_11_YEU_TO_THANG_QUYEN_6_DA_CO_ORACLE: readonly MaYeuTo[] = Objec
 
 /** Q5 五離, alias 除神, is fixed to 申酉 day branches (not month based). */
 export function layDinhNghiaChiNgayQ5DaKhoaQ11(ma: MaYeuTo): DinhNghiaYeuToChiNgayCoDinh | null {
-  return ma === MaYeuTo.NGU_LY ? DINH_NGHIA_NGU_LY : null;
+  switch (ma) {
+    case MaYeuTo.NGU_LY:
+      return DINH_NGHIA_NGU_LY;
+    case MaYeuTo.TRONG_NHAT:
+      return DINH_NGHIA_TRONG_NHAT;
+    case MaYeuTo.NGU_HOP:
+      return DINH_NGHIA_NGU_HOP;
+    default:
+      return null;
+  }
 }
 
 /** Q6 source identity separate from the 11 original month-table categories. */

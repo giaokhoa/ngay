@@ -21,6 +21,9 @@ import {
 } from './fixed-seasonal-factor-definitions';
 import { DinhNghiaThienDuc, DINH_NGHIA_THIEN_DUC } from './heavenly-virtue-definition';
 import { DINH_NGHIA_YEU_TO_THEO_CAN_NGAY } from './monthly-stem-factor-definitions';
+import { DINH_NGHIA_DAN_NHAT, DINH_NGHIA_VUONG_NHAT } from './moving-factor-definitions';
+import { DINH_NGHIA_TU_HAO } from './khai-truong-factor-definitions';
+import { DINH_NGHIA_PHUC_NHAT } from './an-tang-factor-definitions';
 
 /**
  * Ten Q5 definitions from FIVE different source-data shapes share the same
@@ -37,7 +40,12 @@ export type DacTaNguonQ5MoRong =
       dinhNghia: DinhNghiaThienDuc;
     }
   | {
-      ma: MaYeuTo.NGUYET_DUC | MaYeuTo.THIEN_DUC_HOP | MaYeuTo.NGUYET_DUC_HOP | MaYeuTo.NGUYET_AN;
+      ma:
+        | MaYeuTo.NGUYET_DUC
+        | MaYeuTo.THIEN_DUC_HOP
+        | MaYeuTo.NGUYET_DUC_HOP
+        | MaYeuTo.NGUYET_AN
+        | MaYeuTo.PHUC_NHAT;
       tenHan: string;
       phuongPhap: 'CAN_NGAY_THEO_CHI_THANG';
       canChiThangRequired: true;
@@ -51,8 +59,8 @@ export type DacTaNguonQ5MoRong =
       dinhNghia: DinhNghiaYeuToCanChiTheoChiThang;
     }
   | {
-      ma: MaYeuTo.THIEN_XA;
-      tenHan: '天赦';
+      ma: MaYeuTo.THIEN_XA | MaYeuTo.TU_HAO;
+      tenHan: '天赦' | '四耗';
       phuongPhap: 'CAN_CHI_THEO_MUA';
       canChiThangRequired: true;
       dinhNghia: DinhNghiaYeuToCanChiTheoMua;
@@ -65,8 +73,8 @@ export type DacTaNguonQ5MoRong =
       dinhNghia: DinhNghiaYeuToCanNgayTheoMua;
     }
   | {
-      ma: MaYeuTo.THOI_DUC;
-      tenHan: '時德';
+      ma: MaYeuTo.THOI_DUC | MaYeuTo.DAN_NHAT | MaYeuTo.VUONG_NHAT;
+      tenHan: '時德' | '民日' | '王日';
       phuongPhap: 'CHI_NGAY_THEO_MUA';
       canChiThangRequired: true;
       dinhNghia: DinhNghiaYeuToChiNgayTheoMua;
@@ -96,6 +104,14 @@ export const MA_Q5_MO_RONG_DA_CO_ORACLE: readonly MaYeuTo[] = Object.freeze([
   MaYeuTo.THIEN_AN,
 ]);
 
+/** Four additional source-verified formula identities; not a second evaluator. */
+export const MA_Q5_BON_BANG_DA_CO_ORACLE: readonly MaYeuTo[] = Object.freeze([
+  MaYeuTo.DAN_NHAT,
+  MaYeuTo.VUONG_NHAT,
+  MaYeuTo.PHUC_NHAT,
+  MaYeuTo.TU_HAO,
+]);
+
 /** Exact original-book identities, not a blanket admission of the factor service. */
 export function layDacTaNguonQ5MoRong(ma: MaYeuTo): DacTaNguonQ5MoRong | null {
   if (ma === MaYeuTo.THIEN_DUC) {
@@ -121,6 +137,39 @@ export function layDacTaNguonQ5MoRong(ma: MaYeuTo): DacTaNguonQ5MoRong | null {
     };
   }
   switch (ma) {
+    case MaYeuTo.PHUC_NHAT:
+      return {
+        ma,
+        tenHan: '復日',
+        phuongPhap: 'CAN_NGAY_THEO_CHI_THANG',
+        canChiThangRequired: true,
+        dinhNghia: DINH_NGHIA_PHUC_NHAT,
+      };
+    case MaYeuTo.TU_HAO:
+      return {
+        ma,
+        tenHan: '四耗',
+        phuongPhap: 'CAN_CHI_THEO_MUA',
+        canChiThangRequired: true,
+        dinhNghia: DINH_NGHIA_TU_HAO,
+      };
+    case MaYeuTo.DAN_NHAT:
+      return {
+        ma,
+        tenHan: '民日',
+        phuongPhap: 'CHI_NGAY_THEO_MUA',
+        canChiThangRequired: true,
+        dinhNghia: DINH_NGHIA_DAN_NHAT,
+      };
+    case MaYeuTo.VUONG_NHAT:
+      return {
+        ma,
+        tenHan: '王日',
+        phuongPhap: 'CHI_NGAY_THEO_MUA',
+        canChiThangRequired: true,
+        dinhNghia: DINH_NGHIA_VUONG_NHAT,
+      };
+
     case MaYeuTo.THIEN_NGUYEN:
       return {
         ma,

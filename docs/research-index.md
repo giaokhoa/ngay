@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 7 công thức Q5 cuối:** [Dân/Vương Nhật, Phục Nhật, Tứ Hao, Cửu Không, Trọng Nhật, Ngũ Hợp dùng đúng bảng/luật mùa và Chi cố định](research/d4-q5-seven-formulas-source.md). Thêm 24 rule code có phương pháp Q11 580→604/624; không cấp kết luận ngày.
+
 > **D4 Q6 Địa Nang đính chính:** [Chọn đúng bảng 按 (48 chữ có 23 chữ sai trong bảng Lịch lệ lưu truyền), 12 tháng × 2 Can Chi](research/d4-q6-dianang-corrected-monthly.md), kiểm riêng nguồn Việt/Hán; 573→580 rule code đọc được, không phô chú.
 
 > **D4 7 bảng Chi tháng Q6:** [Phổ Hộ, Phúc Sinh, Thánh Tâm, Ích Hậu, Tục Thế, Du Họa và Thổ Phù theo oracle Việt/Hán](research/d4-q6-ritual-branch-monthly.md), chung 1 phép đọc Q11; 551→573 quy tắc code có phương pháp, không đồng nhất alias sai.
