@@ -173,3 +173,58 @@ export function lapChungCuKhoangTietNguonQ11(
     };
   });
 }
+
+/** Structural verifier used even when a caller of the Q10/Q11 consistency
+ * gate does not supply an ephemeris. The PRODUCTION bundle additionally
+ * recalculates all term dates with the exact shared calendar. */
+export function kiemTraHinhThucKhoangTietNguonQ11(
+  ngayDanSu: NgayDanSu,
+  clauses: readonly ChungCuKhoangTietNguonQ11[],
+): boolean {
+  const { nam } = phanTichNgayDanSu(ngayDanSu);
+  if (!Array.isArray(clauses) || clauses.length !== MAU_KHOANG.length) return false;
+  return MAU_KHOANG.every((source, index) => {
+    const item = clauses[index];
+    if (!item || !Array.isArray(item.cuaSoTheoMuiGio)) return false;
+    const boundaryYear = nam <= 1 || nam >= 9999;
+    const requiredYears = boundaryYear ? [] : source.quaNam ? [nam - 1, nam] : [nam];
+    if (
+      item.maMucNguon !== source.maMucNguon ||
+      item.tenHan !== source.tenHan ||
+      item.trangViet !== 860 ||
+      item.trangHanMoDau !== source.trangHanMoDau ||
+      item.phiaVanBanHan !== 'YI' ||
+      item.chuHanKhoang !== source.chuHanKhoang ||
+      item.viTriTrongDoanNen !== 1 ||
+      item.sauTiet !== source.sauTiet ||
+      item.truocTiet !== source.truocTiet ||
+      JSON.stringify(item.cacNgayNguonHan) !== JSON.stringify(source.cacNgayNguonHan) ||
+      item.cuaSoTheoMuiGio.length !== requiredYears.length ||
+      item.cuaSoTheoMuiGio.some(
+        (window: CuaSoTietKhiNguonQ11, i: number) =>
+          window.namMocDau !== requiredYears[i] ||
+          !/^\d{4}-\d{2}-\d{2}$/.test(window.ngayDau) ||
+          !/^\d{4}-\d{2}-\d{2}$/.test(window.ngayCuoi) ||
+          window.ngayDau >= window.ngayCuoi,
+      ) ||
+      item.ketQuaToanMenhDe !== 'CHUA_DU_CHUNG_CU' ||
+      item.phamVi !== 'CHUNG_CU_KHOANG_TIET_KHI_Q11_CHUA_KHOA_DIEU_KIEN_NGAY' ||
+      item.duocKetLuanNgay !== false
+    )
+      return false;
+    const boundary = item.cuaSoTheoMuiGio.some(
+      (window: CuaSoTietKhiNguonQ11) =>
+        ngayDanSu === window.ngayDau || ngayDanSu === window.ngayCuoi,
+    );
+    const inside = item.cuaSoTheoMuiGio.some(
+      (window: CuaSoTietKhiNguonQ11) => window.ngayDau < ngayDanSu && ngayDanSu < window.ngayCuoi,
+    );
+    const expected =
+      boundaryYear || boundary
+        ? 'CHUA_DU_CHUNG_CU'
+        : inside
+          ? 'KHOP_DIEU_KIEN'
+          : 'KHONG_KHOP_DIEU_KIEN';
+    return item.ketQuaKhoang === expected;
+  });
+}

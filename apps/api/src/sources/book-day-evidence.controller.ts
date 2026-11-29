@@ -7,6 +7,7 @@ import { taoThoiDiemGiuaNgayTaiMuiGio } from '../calendar/civil-date-timezone';
 import { TinhYeuToNgayService } from '../factors/factors.service';
 import { DauVetDieuKienNguonQ11 } from '../evaluation/q11-native-fact-witness';
 import { CauGhepNguonQ11 } from '../evaluation/q11-compound-source-proposition';
+import { ChungCuKhoangTietNguonQ11 } from '../evaluation/q11-seasonal-source-interval';
 import { ChungCuMenhDeCoPhamViNguonQ11 } from '../evaluation/q11-source-proposition';
 import { QuanHeNguonCoPhamViQ10Q11 } from '../evaluation/q10-q11-scoped-clause-crosswalk';
 import { QuanHeNgayKhongChuNenQ10Q11 } from '../evaluation/q10-q11-pc09-pc11-source-day-clauses';
@@ -29,6 +30,8 @@ export interface ChiTietChungCuMucCongKhaiQ11 extends MucChungCuNguonCongKhaiQ11
   kyNguonTungRule: readonly DauVetDieuKienNguonQ11[];
   menhDeCoPhamVi: readonly ChungCuMenhDeCoPhamViNguonQ11[];
   menhDeToHop: readonly CauGhepNguonQ11[];
+  /** Temporal operand only; never admitted original Yi. */
+  khoangTietNguonQ11: ChungCuKhoangTietNguonQ11 | null;
   lienHeNguonQ10TheoViecCon: readonly QuanHeNguonCoPhamViQ10Q11[];
   lienHeKhongChuNenPC09PC11: readonly QuanHeNgayKhongChuNenQ10Q11[];
   chungNhanTronMenhDeNguon: ChungNhanTronMenhDeNguonQ11 | null;
@@ -57,6 +60,14 @@ export interface ChungCuNgayNguonQ11CongKhai {
   /** Source clauses for subactivities, even when zero Yi/Ji witnesses match. */
   mucCoCauPhamVi: readonly MucNguonCoCauPhamViQ11[];
   /** Exact Hán YI grouped expressions, still UNKNOWN and NOT source-complete. */
+  /** Three Hán §63/65/66 seasonal source windows; NEVER number of Yi matches. */
+  mucCoKhoangTiet: readonly {
+    maMucNguon: string;
+    tenHan: string;
+    ketQuaKhoang: 'KHOP_DIEU_KIEN' | 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
+    trangThai: 'CHUNG_CU_KHOANG_CHUA_KHOA_TOAN_MENH_DE';
+    duocKetLuanNgay: false;
+  }[];
   mucCoCauGhep: readonly {
     maMucNguon: string;
     tenHan: string;
@@ -134,6 +145,13 @@ export class ChungCuNguonQ11CongKhaiController {
       trangThai: 'CO_CAU_DIEU_KIEN_CON_CHUA_KHOA_NGU_NGHIA',
       duocKetLuanNgay: false,
     }));
+    const mucCoKhoangTiet = entry.chiTietKhoangTietNguon.map((row) => ({
+      maMucNguon: row.maMucNguon,
+      tenHan: row.tenHan,
+      ketQuaKhoang: row.ketQuaKhoang,
+      trangThai: 'CHUNG_CU_KHOANG_CHUA_KHOA_TOAN_MENH_DE' as const,
+      duocKetLuanNgay: false as const,
+    }));
     const mucCoCauGhep = entry.chiTietMucCoCauGhep.map((row) => ({
       maMucNguon: row.maMucNguon,
       tenHan: row.tenHan,
@@ -164,6 +182,7 @@ export class ChungCuNguonQ11CongKhaiController {
         kyNguonTungRule: detail.kyCoChungCu,
         menhDeCoPhamVi: detail.menhDeCoPhamVi,
         menhDeToHop: detail.menhDeToHop,
+        khoangTietNguonQ11: data.theoViec.khoangTietNguonTheoNgay[0]!.chungCu,
         lienHeNguonQ10TheoViecCon: data.theoViec.lienHeNguonQ10TheoNgay[0]!.lienHeNguonQ10,
         lienHeKhongChuNenPC09PC11: data.theoViec.lienHePC09PC11TheoNgay[0]!.lienHe,
         chungNhanTronMenhDeNguon: detail.chungNhanTronMenhDeNguon,
@@ -183,6 +202,7 @@ export class ChungCuNguonQ11CongKhaiController {
       mucCoCauPhamVi,
       mucCoCauGhep,
       lienHeNgayCanChiQ10Q11: entry.lienHeNgayCanChiQ10Q11,
+      mucCoKhoangTiet,
       mucDaKhoaTronNguonQ11,
       soMucChuaCoCrosswalk: entry.soMucChuaCoQuyTacNguon,
       chiTietMucDaChon,

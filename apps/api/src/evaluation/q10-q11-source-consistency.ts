@@ -1,4 +1,5 @@
 import { CanChi } from '../calendar/domain/sexagenary-cycle';
+import { TinhLichService } from '../calendar/calendar.service';
 import { QUY_TAC_NHAP_HOC } from '../activities/nhap-hoc-rules';
 import { QUY_TAC_CHUA_MAT } from '../activities/chua-mat-rules';
 import { QUY_TAC_QUET_DON_NHA_CUA } from '../activities/quet-don-nha-cua-rules';
@@ -31,6 +32,10 @@ import { layNguyenVanHanMucQ11 } from '../sources/hiep-ky-q11-han-clause-ledger'
 import { timLyDoChuaDuNguPhapNguonQ11 } from './q11-source-grammar-boundary';
 import type { BoChungCuQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
 import { layCauGhepNguonQ11 } from './q11-compound-source-proposition';
+import {
+  kiemTraHinhThucKhoangTietNguonQ11,
+  lapChungCuKhoangTietNguonQ11,
+} from './q11-seasonal-source-interval';
 import { danhGiaCauNguonCoPhamViQ11 } from './q11-source-proposition';
 import { chungNhanTronMenhDeNguonQ11 } from './q11-original-section-closure';
 import { doiChieuQuanHePhamViQ10Q11 } from './q10-q11-scoped-clause-crosswalk';
@@ -47,6 +52,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
   bundle: Readonly<BoChungCuQ10Q11TheoNgay>,
   canChiNgay: Readonly<CanChi>,
   factors: readonly YeuToNgay[],
+  lich?: Pick<TinhLichService, 'tinhThoiDiemTietKhi'>,
 ): void {
   const { q10, q11, ngayAm, thoVuong } = bundle;
   if (
@@ -66,6 +72,16 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
     throw new Error('Ngày/múi giờ nguồn Q10/Q11 mâu thuẫn');
   }
 
+  if (!kiemTraHinhThucKhoangTietNguonQ11(q10.ngay.ngayDanSu, bundle.khoangTietNguonQ11)) {
+    throw new Error('Q11 bị giả khoảng tiết khí nguồn hoặc kết quả thời gian');
+  }
+  if (
+    lich &&
+    JSON.stringify(bundle.khoangTietNguonQ11) !==
+      JSON.stringify(lapChungCuKhoangTietNguonQ11(q10.ngay.ngayDanSu, q10.ngay.muiGio, lich))
+  ) {
+    throw new Error('Q11 khoảng tiết khí nguồn không khớp lịch dùng chung');
+  }
   const giaoTiet = q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0;
   const sourceMa = new Set(factors.map((factor) => factor.ma));
   const vangVong = q10.vangVong.tinhTrang === 'DA_XAC_MINH_VANG_VONG';

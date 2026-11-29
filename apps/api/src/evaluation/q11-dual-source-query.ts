@@ -3,6 +3,7 @@ import { DANH_MUC_73_DUNG_SU_Q11 } from '../sources/hiep-ky-q11-73-sections';
 import { lapBoChungCuNguonQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
 import { QuanHeNguonCoPhamViQ10Q11 } from './q10-q11-scoped-clause-crosswalk';
 import { QuanHeNgayKhongChuNenQ10Q11 } from './q10-q11-pc09-pc11-source-day-clauses';
+import { ChungCuKhoangTietNguonQ11 } from './q11-seasonal-source-interval';
 import { ChungCuTungRuleQ11 } from './q11-native-fact-witness';
 import { ChungNhanTronMenhDeNguonQ11 } from './q11-original-section-closure';
 import { lapCongNguonKetLuanQ10Q11, TinhTrangDuNguonTheoMucQ10Q11 } from './q10-q11-readiness-gate';
@@ -29,6 +30,8 @@ export interface ChungCuNguonTheoNgayQ11 {
   chiTietMucCoMenhDePhamVi: readonly ChungCuTungRuleQ11[];
   /** Four source-only grouped Yi clauses; no inferred positive Yi. */
   chiTietMucCoCauGhep: readonly ChungCuTungRuleQ11[];
+  /** Q11 §63/65/66 source-only temporal operands, not Yi/Ji matches. */
+  chiTietKhoangTietNguon: readonly ChungCuKhoangTietNguonQ11[];
   /** Whole original Q11 section source certificates; Q10 remains UNVERIFIED. */
   mucDaKhoaTronNguonQ11: readonly ChungCuTungRuleQ11[];
   /** PC08 original Hán Q10→Q11 §56 link, never applied as an annotation. */
@@ -70,6 +73,11 @@ export interface ChungCuNguonTheoViecQ11 {
     lienHeNguonQ10: readonly QuanHeNguonCoPhamViQ10Q11[];
   }[];
   /** Exact same Q11 full-source certificates as date→activity view. */
+  /** Same temporal operands as date→source, no second calendar or factor computation. */
+  khoangTietNguonTheoNgay: readonly {
+    ngayDanSu: NgayDanSu;
+    chungCu: ChungCuKhoangTietNguonQ11 | null;
+  }[];
   chungNhanNguonQ11TheoNgay: readonly {
     ngayDanSu: NgayDanSu;
     chungNhan: ChungNhanTronMenhDeNguonQ11 | null;
@@ -144,6 +152,7 @@ export function traChungCuHaiChieuQ11(
     ),
     chiTietMucCoMenhDePhamVi: bundle.q11.theoMuc.filter((row) => row.menhDeCoPhamVi.length > 0),
     chiTietMucCoCauGhep: bundle.q11.theoMuc.filter((row) => row.menhDeToHop.length > 0),
+    chiTietKhoangTietNguon: bundle.khoangTietNguonQ11,
     mucDaKhoaTronNguonQ11: bundle.q11.theoMuc.filter(
       (row) => row.chungNhanTronMenhDeNguon?.daKhoaToanBoMucQ11TrongNgay === true,
     ),
@@ -176,6 +185,11 @@ export function traChungCuHaiChieuQ11(
           if (!congNguon) throw new Error('Mục Q11 mất cổng kiểm chứng nguồn');
           return { ngayDanSu: ngayDanSu[i]!, congNguon };
         }),
+        khoangTietNguonTheoNgay: bundles.map((bundle, i) => ({
+          ngayDanSu: ngayDanSu[i]!,
+          chungCu:
+            bundle.khoangTietNguonQ11.find((row) => row.maMucNguon === muc.maMucNguon) ?? null,
+        })),
         chungNhanNguonQ11TheoNgay: bundles.map((bundle, i) => ({
           ngayDanSu: ngayDanSu[i]!,
           chungNhan:

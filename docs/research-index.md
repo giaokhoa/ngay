@@ -1,6 +1,7 @@
 # Research Index
 
 > **D4 PHÔ CHÚ Q10 PC09/PC11 THEO ĐIỀU KIỆN CAN CHI VÀ VIỆC CON:** [Ngày Tỵ: Kị 出行, không chú Nên 出師/遣使; ngày Đinh: Kị 剃頭, không chú Nên 整容, trang Việt T1 835/Hán WYG_010-74a/b, giữ 3 liên hệ 2 khoản và 3 mục Q11 §19/22/34](research/d4-q10-pc09-pc11-source-day-scope.md). Chỉ là nguồn ngày/phạm vi, **chưa** được phép thực hiện Phô chú hay chọn ngày.
+> **D4 KHOẢNG TIẾT ĐÃ NỐI CÙNG BUNDLE Q10/Q11:** [§63/65/66 có kết quả điều kiện thời gian trên ngày IANA qua một factor pass, hai chiều và API tra nguồn đang có, web fail-closed](research/d4-q11-seasonal-bundle-integration.md). Khớp khoảng **không** suy thành Nên; giao tiết UNKNOWN, Q10 vẫn chặn.
 
 > **D4 KHOẢNG TIẾT KHÍ Q11 (SOURCE-ONLY):** [§63/65/66, Việt Tập I tr.860 và Hán WYG_011-23b/24a: chứng minh sau/trước tiết khí, kiểm ngày ranh theo múi giờ, giữ UNKNOWN khi giao tiết](research/d4-q11-seasonal-source-intervals.md). Chưa sinh Nên từ token ngày, chưa nối vào bundle/API, không nâng độ phủ mục trọn nguồn.
 
