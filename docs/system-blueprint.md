@@ -58,6 +58,13 @@ và pattern UI** bên dưới là thiết kế hiện đại, **không phải l�
    source**; không ép ngày sinh ở màn hình xem lịch.
 5. Q11 là **ontology + raw 宜/忌**, Q10 là **phép luận + điều lệ phô chú**.
    Có thể dùng chúng cùng nhau nhưng **không** biến Q11 thành 73 engine.
+   **Mọi câu nguồn có điều kiện phải giữ**: danh tính mục sách → phạm vi
+   việc/con/người/phương/thời gian → biểu thức điều kiện có thể UNKNOWN
+   → tác động gốc Nên/Kị → phép cân, ưu tiên và ngoại lệ Q10. Phép
+   `VA/HOAC` phải là logic ba trạng thái, không phải điểm số;
+   `KHONG_KHOP_DIEU_KIEN` chỉ phủ nhận **một điều kiện nguồn**, không
+   suy ra ngày tốt/không Kị của toàn việc. Bốn câu `止宜/止忌` trong
+   §8/56/58 là [case-study đã kiểm](research/d4-q11-scoped-source-propositions.md).
 6. Rule bị bác trong Q36 không được lọt vào production thông qua
    nguồn bên ngoài; bản Việt/Hán khác nhau phải hiện discrepancy.
 7. Các trường phái/phiên bản khác là **nghiên cứu so sánh**, không trộn

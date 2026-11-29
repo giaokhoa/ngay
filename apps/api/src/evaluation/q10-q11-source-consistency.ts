@@ -25,6 +25,7 @@ import { DANH_MUC_73_DUNG_SU_Q11 } from '../sources/hiep-ky-q11-73-sections';
 import { layNguyenVanHanMucQ11 } from '../sources/hiep-ky-q11-han-clause-ledger';
 import { timLyDoChuaDuNguPhapNguonQ11 } from './q11-source-grammar-boundary';
 import type { BoChungCuQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
+import { danhGiaCauNguonCoPhamViQ11 } from './q11-source-proposition';
 
 /**
  * Verifies that a single-day source bundle cannot contradict itself across
@@ -96,6 +97,10 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
 
   for (const [i, row] of q11.theoMuc.entries()) {
     const original = DANH_MUC_73_DUNG_SU_Q11[i]!;
+    const expectedScopes = danhGiaCauNguonCoPhamViQ11(row.maMucNguon, { canChiNgay });
+    if (JSON.stringify(row.menhDeCoPhamVi) !== JSON.stringify(expectedScopes)) {
+      throw new Error('Q11 bị giả mệnh đề có phạm vi trong nguyên thư');
+    }
     if (
       row.maMucNguon !== original.maMucNguon ||
       row.tenHan !== original.tenHan ||
