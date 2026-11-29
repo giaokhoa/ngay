@@ -106,7 +106,10 @@ describe('D4: ONE oracle-locked Q6 monthly factor registry → all 73 original Q
     for (const ma of [MaYeuTo.KIEP_SAT, MaYeuTo.TAI_SAT, MaYeuTo.NGUYET_SAT, MaYeuTo.NGUYET_HINH]) {
       expect(coPhepDocTungDieuKienNguonQ11(ruleCode(ma))).toBe(true);
     }
-    expect(coPhepDocTungDieuKienNguonQ11(ruleCode(MaYeuTo.TU_PHE))).toBe(false);
+    // Q5 四廢 is independently Hán-oracled as a seasonal Can-Chi source family;
+    // this remains outside the Q6 MONTHLY registry but is admitted by the unified Q11 reader.
+    expect(layDacTaYeuToThangDaKhoaQ11(MaYeuTo.TU_PHE)).toBeNull();
+    expect(coPhepDocTungDieuKienNguonQ11(ruleCode(MaYeuTo.TU_PHE))).toBe(true);
   });
 
   it('real November days: Kiếp/Tai/Nguyệt sát/Nguyệt hình Q6 cause Q11 original Ji traces only on source dates', () => {
