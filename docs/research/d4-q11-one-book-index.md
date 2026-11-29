@@ -76,7 +76,8 @@ theo người/hướng khi sách thực sự yêu cầu. Chỉ mục
 này vẫn **SHADOW**, không nối API production hoặc
 tự sinh khuyến nghị lịch.
 
-Xem [kiểm nhất quán nguồn một ngày Q10/Q11](d4-q10-q11-source-consistency-gate.md),
+Xem [hai phép chiếu ngày→việc và việc→ngày trên cùng chỉ mục](d4-q11-dual-source-views.md),
+[kiểm nhất quán nguồn một ngày Q10/Q11](d4-q10-q11-source-consistency-gate.md),
 [Thổ Vượng nguồn Q11 theo Tứ Lập](d4-q11-earth-reign-witness.md),
 [ngày âm Q11 từ lịch Sóc theo múi giờ](d4-q11-lunar-day-witness.md),
 [Can Chi ngày nguồn Q11 từ lịch chung](d4-q11-day-stem-branch-witness.md),
