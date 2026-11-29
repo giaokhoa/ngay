@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q4/Q5 8 thần sát cùng phương pháp:** [Thiên Cẩu, Địa Hỏa, Yếm Đối/Chiêu Diêu, Cửu Khảm, Bát Phong, Xúc Thủy Long, Ngũ Hư](research/d4-q4-q5-month-season-families.md). Phép đọc code Q11 từ 604→613/624, không phô chú.
+
 > **D8 tra chứng cứ gốc Q11 theo ngày:** [Một ngày/múi giờ, đúng 73 mục nguyên thư, trace Hán–Việt từng rule và lý do chưa đủ phép Q10](research/d8-q11-one-day-original-source-explorer.md); một API + một form nguồn trong trang tra cứu, không tạo ứng viên ngày tốt.
 
 > **D4 7 công thức Q5 cuối:** [Dân/Vương Nhật, Phục Nhật, Tứ Hao, Cửu Không, Trọng Nhật, Ngũ Hợp dùng đúng bảng/luật mùa và Chi cố định](research/d4-q5-seven-formulas-source.md). Thêm 24 rule code có phương pháp Q11 580→604/624; không cấp kết luận ngày.

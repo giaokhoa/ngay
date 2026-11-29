@@ -1,6 +1,7 @@
 import { MaYeuTo } from './domain/factor-code';
 import { DINH_NGHIA_GIAI_THAN } from './q5-giai-than-definition';
 import { DINH_NGHIA_CUU_KHONG } from './khai-truong-factor-definitions';
+import { DINH_NGHIA_CUU_KHAM } from './q5-water-travel-factor-definitions';
 import { DINH_NGHIA_TRONG_NHAT } from './an-tang-factor-definitions';
 import { DINH_NGHIA_NGU_HOP } from './q5-fixed-branch-factor-definitions';
 import { DINH_NGHIA_NGU_LY } from './q5-fixed-branch-factor-definitions';
@@ -80,6 +81,25 @@ export interface DacTaNguonYeuToTheoChiThangQ11 {
  * factor service currently reports them.
  */
 export function layDacTaYeuToThangDaKhoaQ11(ma: MaYeuTo): DacTaNguonYeuToTheoChiThangQ11 | null {
+  // Q4 origin: 天狗 is ONLY 申建's 戌 day (not every 滿 day).
+  // 地火 is the same POSITION as 月厭; 厭對/招搖 the opposing position,
+  // but each retains distinct original Q11 function and Q4 Han identity.
+  const q4HanNames: Readonly<Partial<Record<MaYeuTo, string>>> = {
+    [MaYeuTo.THIEN_CAU]: '天狗',
+    [MaYeuTo.DIA_HOA]: '地火',
+    [MaYeuTo.YEM_DOI]: '厭對',
+    [MaYeuTo.CHIEU_DIEU]: '招搖',
+  };
+  const q4Name = q4HanNames[ma];
+  if (q4Name) {
+    return {
+      ma,
+      ten: ma,
+      quyen: 4,
+      tenHan: q4Name,
+      danhMuc: DINH_NGHIA_YEU_TO_QUAN_HE_THANG_QUYEN_4,
+    };
+  }
   if (ma === MaYeuTo.NGUYET_YEM) {
     return {
       ma,
@@ -96,6 +116,15 @@ export function layDacTaYeuToThangDaKhoaQ11(ma: MaYeuTo): DacTaNguonYeuToTheoChi
       quyen: 5,
       tenHan: '解神',
       danhMuc: [DINH_NGHIA_GIAI_THAN],
+    };
+  }
+  if (ma === MaYeuTo.CUU_KHAM) {
+    return {
+      ma,
+      ten: 'Cửu Khảm (Cửu Tiêu)',
+      quyen: 5,
+      tenHan: '九坎',
+      danhMuc: [DINH_NGHIA_CUU_KHAM],
     };
   }
   if (ma === MaYeuTo.CUU_KHONG) {
@@ -147,6 +176,14 @@ export function layDacTaYeuToThangDaKhoaQ11(ma: MaYeuTo): DacTaNguonYeuToTheoChi
     danhMuc: DINH_NGHIA_YEU_TO_THEO_CHI_THANG,
   };
 }
+
+export const MA_Q4_VA_Q5_THANG_MO_RONG_DA_CO_ORACLE: readonly MaYeuTo[] = Object.freeze([
+  MaYeuTo.THIEN_CAU,
+  MaYeuTo.DIA_HOA,
+  MaYeuTo.YEM_DOI,
+  MaYeuTo.CHIEU_DIEU,
+  MaYeuTo.CUU_KHAM,
+]);
 
 /** For inventory and regression tests; always original-book identities. */
 export const MA_11_YEU_TO_THANG_QUYEN_6_DA_CO_ORACLE: readonly MaYeuTo[] = Object.freeze(

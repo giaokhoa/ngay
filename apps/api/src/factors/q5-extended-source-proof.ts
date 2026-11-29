@@ -23,6 +23,12 @@ import { DinhNghiaThienDuc, DINH_NGHIA_THIEN_DUC } from './heavenly-virtue-defin
 import { DINH_NGHIA_YEU_TO_THEO_CAN_NGAY } from './monthly-stem-factor-definitions';
 import { DINH_NGHIA_DAN_NHAT, DINH_NGHIA_VUONG_NHAT } from './moving-factor-definitions';
 import { DINH_NGHIA_TU_HAO } from './khai-truong-factor-definitions';
+import { DINH_NGHIA_NGU_HU } from './q5-ngu-hu-definition';
+import {
+  DINH_NGHIA_BAT_PHONG,
+  DINH_NGHIA_XUC_THUY_LONG,
+  DinhNghiaYeuToTapCanChiTheoMua,
+} from './q5-water-travel-factor-definitions';
 import { DINH_NGHIA_PHUC_NHAT } from './an-tang-factor-definitions';
 
 /**
@@ -80,11 +86,25 @@ export type DacTaNguonQ5MoRong =
       dinhNghia: DinhNghiaYeuToChiNgayTheoMua;
     }
   | {
-      ma: MaYeuTo.THIEN_AN;
-      tenHan: '天恩';
+      ma: MaYeuTo.THIEN_AN | MaYeuTo.XUC_THUY_LONG;
+      tenHan: '天恩' | '觸水龍';
       phuongPhap: 'CAN_CHI_CO_DINH';
       canChiThangRequired: false;
       dinhNghia: DinhNghiaYeuToCanChiCoDinh;
+    }
+  | {
+      ma: MaYeuTo.BAT_PHONG;
+      tenHan: '八風';
+      phuongPhap: 'TAP_CAN_CHI_THEO_MUA';
+      canChiThangRequired: true;
+      dinhNghia: DinhNghiaYeuToTapCanChiTheoMua;
+    }
+  | {
+      ma: MaYeuTo.NGU_HU;
+      tenHan: '五虚';
+      phuongPhap: 'TAP_CHI_NGAY_THEO_MUA';
+      canChiThangRequired: true;
+      dinhNghia: typeof DINH_NGHIA_NGU_HU;
     };
 
 const FOUR_MONTH_STEMS = [
@@ -112,6 +132,13 @@ export const MA_Q5_BON_BANG_DA_CO_ORACLE: readonly MaYeuTo[] = Object.freeze([
   MaYeuTo.TU_HAO,
 ]);
 
+export const MA_Q5_DUONG_THUY_DA_CO_ORACLE: readonly MaYeuTo[] = Object.freeze([
+  MaYeuTo.CUU_KHAM,
+  MaYeuTo.BAT_PHONG,
+  MaYeuTo.XUC_THUY_LONG,
+  MaYeuTo.NGU_HU,
+]);
+
 /** Exact original-book identities, not a blanket admission of the factor service. */
 export function layDacTaNguonQ5MoRong(ma: MaYeuTo): DacTaNguonQ5MoRong | null {
   if (ma === MaYeuTo.THIEN_DUC) {
@@ -137,6 +164,31 @@ export function layDacTaNguonQ5MoRong(ma: MaYeuTo): DacTaNguonQ5MoRong | null {
     };
   }
   switch (ma) {
+    case MaYeuTo.BAT_PHONG:
+      return {
+        ma,
+        tenHan: '八風',
+        phuongPhap: 'TAP_CAN_CHI_THEO_MUA',
+        canChiThangRequired: true,
+        dinhNghia: DINH_NGHIA_BAT_PHONG,
+      };
+    case MaYeuTo.NGU_HU:
+      return {
+        ma,
+        tenHan: '五虚',
+        phuongPhap: 'TAP_CHI_NGAY_THEO_MUA',
+        canChiThangRequired: true,
+        dinhNghia: DINH_NGHIA_NGU_HU,
+      };
+    case MaYeuTo.XUC_THUY_LONG:
+      return {
+        ma,
+        tenHan: '觸水龍',
+        phuongPhap: 'CAN_CHI_CO_DINH',
+        canChiThangRequired: false,
+        dinhNghia: DINH_NGHIA_XUC_THUY_LONG,
+      };
+
     case MaYeuTo.PHUC_NHAT:
       return {
         ma,
@@ -273,6 +325,12 @@ export function kiemTraNguonQ5MoRong(
       break;
     case 'CAN_CHI_CO_DINH':
       coYeuTo = spec.dinhNghia.canChiNgay.some((value) => khopCanChi(value, day));
+      break;
+    case 'TAP_CAN_CHI_THEO_MUA':
+      coYeuTo = spec.dinhNghia.tapCanChiNgayTheoMua[mua!].some((value) => khopCanChi(value, day));
+      break;
+    case 'TAP_CHI_NGAY_THEO_MUA':
+      coYeuTo = spec.dinhNghia.chiNgayTheoMua[mua!].includes(day.chi);
       break;
   }
   if (Boolean(found[0]) !== coYeuTo) {
