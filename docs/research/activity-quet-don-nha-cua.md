@@ -91,3 +91,7 @@ Không gộp `補垣塞穴` thành một vertical hiện tại. Q11 ghi `土王�
 `凡土府土符地囊止註忌補垣亦不註宜塞穴`
 
 Tức là Thổ Phủ/Thổ Phù/Địa Nang chỉ **Kị vá tường**, nhưng đối với **lấp hố/hang** cũng không được ghi Nên. Contract hiện chỉ có activity-level verdict, không có subtype để biểu diễn đúng hai outcome này. Cần tách `補垣` / `塞穴` hoặc thêm subtype trước khi productionize.
+
+## Chứng nhận toàn nguyên bản Q11 trong lõi chung (D4)
+
+Đã đối chiếu toàn văn bản Việt Tập I và Hán Quyển 11, [xem bộ compiler nguồn 3 mục](d4-q11-full-source-mixed-59-64.md). Quy tắc Trực và thần sát của mục này được đọc từ **cùng lượt chứng cứ ngày, cùng AST ba trạng thái**, tách nguồn Nên và Kị, ngày giao tiết có UNKNOWN. Không thêm engine riêng cho công việc, không mở kết luận Q10 cuối/ngày tốt xấu; production legacy vẫn có trạng thái riêng.

@@ -1,5 +1,8 @@
 import { CanChi } from '../calendar/domain/sexagenary-cycle';
 import { QUY_TAC_NHAP_HOC } from '../activities/nhap-hoc-rules';
+import { QUY_TAC_QUET_DON_NHA_CUA } from '../activities/quet-don-nha-cua-rules';
+import { QUY_TAC_TROC_NA_BAT_BO } from '../activities/troc-na-bat-bo-rules';
+import { QuyTacDungSu } from '../activities/activity-rule';
 import { ThapNhiTruc } from '../calendar/domain/twelve-officer';
 import { MaYeuTo } from '../factors/domain/factor-code';
 import {
@@ -100,32 +103,6 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
 
   for (const [i, row] of q11.theoMuc.entries()) {
     const original = DANH_MUC_73_DUNG_SU_Q11[i]!;
-    // Only explicitly and independently certified original-source headings
-    // can carry full-clause proof; all other Q11 headings MUST remain null.
-    const expectedWholeSource =
-      row.maMucNguon === 'Q11:SECTION_17'
-        ? chungNhanTronMenhDeNguonQ11(original, QUY_TAC_NHAP_HOC, {
-            chiThangTheoTiet: q10.ngay.chiThangTaiGiuaNgay,
-            tietKhiDoiChiThangTrongNgay: q10.ngay.tietKhiDoiChiThangTrongNgay,
-            canChiNgay,
-          })
-        : null;
-    if (JSON.stringify(row.chungNhanTronMenhDeNguon) !== JSON.stringify(expectedWholeSource)) {
-      throw new Error('Q11 có chứng nhận toàn mệnh đề giả hoặc mất chứng cứ hai bản');
-    }
-    if (expectedWholeSource) {
-      const expectedOfficers = expectedWholeSource.cacMenhDeNen
-        .filter((item) => item.ketQuaDieuKien === 'KHOP_DIEU_KIEN')
-        .map((item) => item.truc)
-        .sort();
-      const foundOfficers = row.nenCoChungCu.map((item) => item.maTruc).sort();
-      if (
-        row.kyCoChungCu.length ||
-        JSON.stringify(expectedOfficers) !== JSON.stringify(foundOfficers)
-      ) {
-        throw new Error('Q11 chứng nhận toàn mục lệch chứng cứ Trực Nên/Kị cùng ngày');
-      }
-    }
     const expectedScopes = danhGiaCauNguonCoPhamViQ11(row.maMucNguon, { canChiNgay });
     if (JSON.stringify(row.menhDeCoPhamVi) !== JSON.stringify(expectedScopes)) {
       throw new Error('Q11 bị giả mệnh đề có phạm vi trong nguyên thư');
@@ -296,6 +273,52 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
           break;
         default:
           throw new Error('Q11 có loại chứng cứ chưa khóa');
+      }
+    }
+    // Only explicitly and independently certified original-source headings
+    // can carry full-clause proof; all other Q11 headings MUST remain null.
+    const bookContracts: Readonly<Record<string, readonly QuyTacDungSu[]>> = {
+      'Q11:SECTION_17': QUY_TAC_NHAP_HOC,
+      'Q11:SECTION_59': QUY_TAC_QUET_DON_NHA_CUA,
+      'Q11:SECTION_64': QUY_TAC_TROC_NA_BAT_BO,
+    };
+    const bookRules = bookContracts[row.maMucNguon];
+    const expectedWholeSource = bookRules
+      ? chungNhanTronMenhDeNguonQ11(original, bookRules, {
+          chiThangTheoTiet: q10.ngay.chiThangTaiGiuaNgay,
+          tietKhiDoiChiThangTrongNgay: q10.ngay.tietKhiDoiChiThangTrongNgay,
+          canChiNgay,
+          yeuTo: factors,
+        })
+      : null;
+    if (JSON.stringify(row.chungNhanTronMenhDeNguon) !== JSON.stringify(expectedWholeSource)) {
+      throw new Error('Q11 có chứng nhận toàn mệnh đề giả hoặc mất chứng cứ hai bản');
+    }
+    if (expectedWholeSource) {
+      const expected = (
+        clauses: readonly import('./q11-original-section-closure').MenhDeDaDoiChieuGocQ11[],
+      ) =>
+        clauses
+          .filter((c) => c.ketQuaDieuKien === 'KHOP_DIEU_KIEN')
+          .map((c) => (c.loai === 'TRUC' ? 'TRUC:' + c.truc : 'YEU_TO:' + c.maYeuTo))
+          .sort();
+      const actual = (traces: readonly (typeof row.nenCoChungCu)[number][]) =>
+        traces
+          .map((c) =>
+            c.loaiDieuKien === 'TRUC'
+              ? 'TRUC:' + c.maTruc
+              : c.loaiDieuKien === 'YEU_TO'
+                ? 'YEU_TO:' + c.maYeuTo
+                : 'OTHER:' + c.maRule,
+          )
+          .sort();
+      if (
+        JSON.stringify(expected(expectedWholeSource.cacMenhDeNen)) !==
+          JSON.stringify(actual(row.nenCoChungCu)) ||
+        JSON.stringify(expected(expectedWholeSource.cacMenhDeKy)) !==
+          JSON.stringify(actual(row.kyCoChungCu))
+      ) {
+        throw new Error('Q11 chứng nhận toàn mục lệch chứng cứ Nên/Kị cùng ngày');
       }
     }
   }

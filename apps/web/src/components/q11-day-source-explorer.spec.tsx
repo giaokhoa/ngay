@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
 import { layChungCuNguonQ11TheoNgay } from '../api/book';
+import type { ChungNhanTronMenhDeNguonQ11Api } from '../api/book';
 import {
   TraChungCuNguonQ11TheoNgay,
   ChungCuCauNguonCoPhamViQ11,
@@ -193,6 +194,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
         { chuHan: '成日', loai: 'TRUC', truc: 'THANH', ketQuaDieuKien: 'KHONG_KHOP_DIEU_KIEN' },
         { chuHan: '開日', loai: 'TRUC', truc: 'KHAI', ketQuaDieuKien: 'KHONG_KHOP_DIEU_KIEN' },
       ],
+      cacMenhDeKy: [],
       soMenhDeKyGoc: 0,
       daKhoaVanBanHaiChungBan: true,
       trangThai: 'DA_KHOA_MENH_DE_TRONG_NGAY',
@@ -316,6 +318,193 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
       'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET',
     );
     expect(incomplete.duocKetLuanNgay).toBe(false);
+  });
+
+  it('renders §59 除神 and §64 往亡 as separate original Yi / Ji predicates, NEVER as final chosen-day verdict', async () => {
+    const subjects = [
+      {
+        id: 'Q11:SECTION_59',
+        han: '掃舍宇',
+        hanPage: '22b',
+        viet: 859,
+        nen: '宜除日除神',
+        ky: '忌無',
+        yi: [
+          {
+            chuHan: '除日',
+            loai: 'TRUC' as const,
+            truc: 'TRU',
+            ketQuaDieuKien: 'KHONG_KHOP_DIEU_KIEN' as const,
+          },
+          {
+            chuHan: '除神',
+            loai: 'YEU_TO' as const,
+            maYeuTo: 'NGU_LY',
+            ketQuaDieuKien: 'KHONG_KHOP_DIEU_KIEN' as const,
+          },
+        ],
+        ji: [],
+      },
+      {
+        id: 'Q11:SECTION_64',
+        han: '捕捉',
+        hanPage: '23b',
+        viet: 860,
+        nen: '宜執日收日',
+        ky: '忌往亡',
+        yi: [
+          {
+            chuHan: '執日',
+            loai: 'TRUC' as const,
+            truc: 'CHAP',
+            ketQuaDieuKien: 'KHONG_KHOP_DIEU_KIEN' as const,
+          },
+          {
+            chuHan: '收日',
+            loai: 'TRUC' as const,
+            truc: 'THU',
+            ketQuaDieuKien: 'KHONG_KHOP_DIEU_KIEN' as const,
+          },
+        ],
+        ji: [
+          {
+            chuHan: '往亡',
+            loai: 'YEU_TO' as const,
+            maYeuTo: 'VANG_VONG',
+            ketQuaDieuKien: 'KHONG_KHOP_DIEU_KIEN' as const,
+          },
+        ],
+      },
+    ];
+    for (const subject of subjects) {
+      const certificate: ChungNhanTronMenhDeNguonQ11Api = {
+        maMucNguon: subject.id,
+        tenHan: subject.han,
+        trangHanMoDau: subject.hanPage,
+        trangViet: subject.viet,
+        chuHanNen: subject.nen,
+        chuHanKy: subject.ky,
+        cacMenhDeNen: subject.yi,
+        cacMenhDeKy: subject.ji,
+        soMenhDeKyGoc: subject.ji.length,
+        daKhoaVanBanHaiChungBan: true,
+        trangThai: 'DA_KHOA_MENH_DE_TRONG_NGAY',
+        daKhoaToanBoMucQ11TrongNgay: true,
+        duocKetLuanNgay: false,
+      };
+      const markup = renderToStaticMarkup(<ChungNhanNguonTronMucQ11 chungNhan={certificate} />);
+      expect(markup).toContain(subject.nen);
+      expect(markup).toContain(subject.ky);
+      expect(markup).toContain('Điều kiện Nên gốc Quyển 11');
+      expect(markup).toContain('Điều kiện Kị gốc Quyển 11');
+      expect(markup).toContain('Quyển 10');
+      expect(markup).toContain('không được kết luận ngày tốt');
+      expect(markup).not.toContain('Nên chọn ngày');
+      const payload = {
+        ngayDanSu: '2026-11-29',
+        muiGio: 'Asia/Ho_Chi_Minh',
+        phamVi: 'CHUNG_CU_NGUON_GOC_Q11_CHUA_PHO_CHU_Q10',
+        trangThaiKetLuan: 'CHUA_DU_CHUNG_CU_KET_LUAN_THEO_SACH',
+        duocKetLuanNgay: false,
+        mucCoChungCuTungRule: [],
+        mucCoCauPhamVi: [],
+        mucDaKhoaTronNguonQ11: [
+          {
+            maMucNguon: subject.id,
+            tenHan: subject.han,
+            daKhoaTronNguonQ11: true,
+            duocKetLuanNgay: false,
+          },
+        ],
+        soMucChuaCoCrosswalk: 35,
+        maKhoanQ10BiChanNguon: ['Q10:PHO_CHU_23'],
+        chiTietMucDaChon: {
+          maMucNguon: subject.id,
+          tenHan: subject.han,
+          nenNguonTungRule: [],
+          kyNguonTungRule: [],
+          soDieuKienNenNguon: 0,
+          soDieuKienKyNguon: 0,
+          duocKetLuanNgay: false,
+          menhDeCoPhamVi: [],
+          lienHeNguonQ10TheoViecCon: [],
+          chungNhanTronMenhDeNguon: certificate,
+          soRuleChuaDuNguon: 0,
+          soRuleChuaDuPhuongPhap: 0,
+          lyDoChuaDuKetLuan: ['Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE'],
+        },
+      };
+      const fetcher = vi.fn().mockResolvedValue({ ok: true, json: async () => payload });
+      vi.stubGlobal('fetch', fetcher);
+      const valid = await layChungCuNguonQ11TheoNgay('2026-11-29', subject.id);
+      expect(valid.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanKy).toBe(subject.ky);
+      expect(valid.duocKetLuanNgay).toBe(false);
+      const attacks = [
+        { cert: { ...certificate, chuHanNen: '宜偽' } },
+        { cert: { ...certificate, chuHanKy: '忌月破' } },
+        { cert: { ...certificate, soMenhDeKyGoc: 7 } },
+        { cert: { ...certificate, duocKetLuanNgay: true } },
+        { cert: { ...certificate, cacMenhDeNen: certificate.cacMenhDeNen.slice(0, 1) } },
+        {
+          cert: {
+            ...certificate,
+            cacMenhDeKy: [
+              ...certificate.cacMenhDeKy,
+              {
+                chuHan: '偽',
+                loai: 'YEU_TO',
+                maYeuTo: 'VANG_VONG',
+                ketQuaDieuKien: 'KHOP_DIEU_KIEN',
+              },
+            ],
+          },
+        },
+        { root: [] },
+      ];
+      for (const attack of attacks) {
+        fetcher.mockResolvedValueOnce({
+          ok: true,
+          json: async () => ({
+            ...payload,
+            mucDaKhoaTronNguonQ11: 'root' in attack ? attack.root : payload.mucDaKhoaTronNguonQ11,
+            chiTietMucDaChon: {
+              ...payload.chiTietMucDaChon,
+              chungNhanTronMenhDeNguon: 'cert' in attack ? attack.cert : certificate,
+            },
+          }),
+        });
+        await expect(layChungCuNguonQ11TheoNgay('2026-11-29', subject.id)).rejects.toThrow(
+          'chưa đủ kết luận',
+        );
+      }
+      // Month-changing Jie: Q11 source text stays verified, but the whole
+      // day certificate is UNKNOWN and must not appear in complete index.
+      const uncertain = {
+        ...certificate,
+        trangThai: 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET',
+        daKhoaToanBoMucQ11TrongNgay: false,
+        cacMenhDeNen: certificate.cacMenhDeNen.map((c) => ({
+          ...c,
+          ketQuaDieuKien: 'CHUA_DU_CHUNG_CU',
+        })),
+        cacMenhDeKy: certificate.cacMenhDeKy.map((c) => ({
+          ...c,
+          ketQuaDieuKien: 'CHUA_DU_CHUNG_CU',
+        })),
+      };
+      fetcher.mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          ...payload,
+          mucDaKhoaTronNguonQ11: [],
+          chiTietMucDaChon: { ...payload.chiTietMucDaChon, chungNhanTronMenhDeNguon: uncertain },
+        }),
+      });
+      const result = await layChungCuNguonQ11TheoNgay('2026-11-29', subject.id);
+      expect(result.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.daKhoaToanBoMucQ11TrongNgay).toBe(
+        false,
+      );
+    }
   });
 
   it('client refuses fake subactivity, missing source pair or a claimed Ji/day verdict', async () => {

@@ -3,6 +3,13 @@ import { CanChi } from '../calendar/domain/sexagenary-cycle';
 import { DiaChi } from '../calendar/domain/earthly-branch';
 import { ThapNhiTruc } from '../calendar/domain/twelve-officer';
 import { tinhThapNhiTruc } from '../calendar/twelve-officer';
+import { YeuToNgay } from '../factors/domain/day-factor';
+import { MaYeuTo } from '../factors/domain/factor-code';
+import {
+  layDinhNghiaChiNgayQ5DaKhoaQ11,
+  layDacTaYeuToThangDaKhoaQ11,
+} from '../factors/q11-monthly-verified-registry';
+import { kiemTraYeuToTheoChiThangDaKhoa } from '../factors/monthly-source-proof';
 import { MucNguonDungSuQ11 } from '../sources/hiep-ky-q11-73-sections';
 import { layNguyenVanHanMucQ11 } from '../sources/hiep-ky-q11-han-clause-ledger';
 import { LoaiNguon } from '../sources/source-reference';
@@ -11,34 +18,32 @@ import { canhBaoNguPhapNguonQ11 } from './q11-original-grammar-ledger';
 import { docBieuThucDieuKienNguon, KetQuaDieuKienNguon } from './source-condition';
 
 /**
- * A source certification of ALL ORIGINAL clauses of ONE Q11 heading.
- *
- * This is a generic proof over the existing activity-rule adapter, not a
- * new activity evaluator. It can be extended ONLY when another section's
- * full original Hán/Vietnamese text, grammar and independent rule oracle
- * have been separately verified.
- *
- * Source completion is narrower than a complete DATE recommendation:
- * Q10's 31 balance/exception clauses are still unproved for real dates.
+ * ONE generic whole-section compiler for the original Q11 source clauses.
+ * The section contracts below are explicit bilingual evidence, NOT 73
+ * independently implemented selectors. Absence of a contract is UNKNOWN.
  */
+export type MenhDeGocQ11 =
+  | { chuHan: string; loai: 'TRUC'; truc: ThapNhiTruc }
+  | { chuHan: string; loai: 'YEU_TO'; maYeuTo: MaYeuTo };
+
 interface MucNguonDaKhoaBienDichQ11 {
   maMucNguon: string;
   tieuDeHan: string;
   trangHanMoDau: string;
   trangViet: number;
   nenHan: string;
-  kyHan: '忌無';
-  /** List of all original 宜 predicates, not just one positive rule hit. */
-  dieuKienNen: readonly {
-    chuHan: string;
-    loai: 'TRUC';
-    truc: ThapNhiTruc;
-  }[];
+  kyHan: string;
+  dieuKienNen: readonly MenhDeGocQ11[];
+  dieuKienKy: readonly MenhDeGocQ11[];
 }
 
 /**
- * All full-section certificates must be enumerated here, NEVER inferred by
- * counting rules in the legacy code. 1/73 source sections, not 38/73.
+ * Exact WHOLE original Hán/Vietnamese source text, independently checked:
+ * - §17 Việt I p848, Hán WYG_011-10b (成日/開日; 忌無)
+ * - §59 Việt I p859, Hán WYG_011-22b (除日/除神; 忌無)
+ * - §64 Việt I p860, Hán WYG_011-23b (執日/收日; 忌往亡)
+ * Every other section must explicitly be null, not silently "complete"
+ * merely because the existing 614 coded rules have a factor method.
  */
 const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.freeze([
   {
@@ -52,18 +57,42 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
       { chuHan: '成日', loai: 'TRUC', truc: ThapNhiTruc.THANH },
       { chuHan: '開日', loai: 'TRUC', truc: ThapNhiTruc.KHAI },
     ],
+    dieuKienKy: [],
+  },
+  {
+    maMucNguon: 'Q11:SECTION_59',
+    tieuDeHan: '掃舍宇',
+    trangHanMoDau: '22b',
+    trangViet: 859,
+    nenHan: '宜除日除神',
+    kyHan: '忌無',
+    dieuKienNen: [
+      { chuHan: '除日', loai: 'TRUC', truc: ThapNhiTruc.TRU },
+      { chuHan: '除神', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_LY },
+    ],
+    dieuKienKy: [],
+  },
+  {
+    maMucNguon: 'Q11:SECTION_64',
+    tieuDeHan: '捕捉',
+    trangHanMoDau: '23b',
+    trangViet: 860,
+    nenHan: '宜執日收日',
+    kyHan: '忌往亡',
+    dieuKienNen: [
+      { chuHan: '執日', loai: 'TRUC', truc: ThapNhiTruc.CHAP },
+      { chuHan: '收日', loai: 'TRUC', truc: ThapNhiTruc.THU },
+    ],
+    dieuKienKy: [{ chuHan: '往亡', loai: 'YEU_TO', maYeuTo: MaYeuTo.VANG_VONG }],
   },
 ]);
 
 export type TrangThaiMenhDeNguonQ11 =
   'DA_KHOA_MENH_DE_TRONG_NGAY' | 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET';
 
-export interface MenhDeDaDoiChieuGocQ11 {
-  chuHan: string;
-  loai: 'TRUC';
-  truc: ThapNhiTruc;
+export type MenhDeDaDoiChieuGocQ11 = MenhDeGocQ11 & {
   ketQuaDieuKien: KetQuaDieuKienNguon;
-}
+};
 
 export interface ChungNhanTronMenhDeNguonQ11 {
   maMucNguon: string;
@@ -71,34 +100,118 @@ export interface ChungNhanTronMenhDeNguonQ11 {
   trangHanMoDau: string;
   trangViet: number;
   chuHanNen: string;
-  chuHanKy: '忌無';
+  chuHanKy: string;
   cacMenhDeNen: readonly MenhDeDaDoiChieuGocQ11[];
-  soMenhDeKyGoc: 0;
-  /** Exact Vietnamese/Hán original clauses verified, never a day verdict. */
+  cacMenhDeKy: readonly MenhDeDaDoiChieuGocQ11[];
+  soMenhDeKyGoc: number;
   daKhoaVanBanHaiChungBan: true;
+  /** True means original Q11 source conditions evaluated for entire civil day.
+   *  It NEVER means Q10 annotated Yi/Ji or a safe/selectable day. */
   trangThai: TrangThaiMenhDeNguonQ11;
   daKhoaToanBoMucQ11TrongNgay: boolean;
   duocKetLuanNgay: false;
 }
 
+export interface BoiCanhChungNhanGocQ11 {
+  chiThangTheoTiet: DiaChi;
+  tietKhiDoiChiThangTrongNgay: readonly unknown[];
+  canChiNgay: Readonly<CanChi>;
+  /** Canonical ONE factor pass reused from the same Q10/Q11 day bundle. */
+  yeuTo?: readonly YeuToNgay[];
+}
+
+/** Verify both a positive and a NEGATIVE factor predicate from source
+ * tables, never by assuming a missing factor means false. */
+function chungNhanDungYeuToNguon(
+  code: MaYeuTo,
+  context: BoiCanhChungNhanGocQ11 | undefined,
+): boolean | undefined {
+  if (!context?.yeuTo) return undefined;
+  const { chiThangTheoTiet, canChiNgay, yeuTo } = context;
+  const found = yeuTo.filter((x) => x.ma === code);
+  if (found.length > 1) throw new Error('Q11 trùng yếu tố khi chứng nhận toàn mệnh đề nguồn');
+
+  if (code === MaYeuTo.NGU_LY) {
+    // Q5 五離 alias 除神: precisely the two 申酉 days, independent
+    // of the solar-term month, Vietnamese I p460 / Hán WYG_005-58a.
+    const original = layDinhNghiaChiNgayQ5DaKhoaQ11(code);
+    if (
+      !original ||
+      original.chiNgay.length !== 2 ||
+      !original.chiNgay.includes(DiaChi.THAN) ||
+      !original.chiNgay.includes(DiaChi.DAU) ||
+      original.nguon.length < 2 ||
+      !original.nguon.every((ref) => ref.daXacMinh && ref.quyen === 5 && ref.tenGoc === '五離') ||
+      !original.nguon.some((ref) => ref.loaiNguon === LoaiNguon.BAN_VIET && ref.trang === 460) ||
+      !original.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.HAN_BAN && ref.ghiChu?.includes('WYG_005-58a'),
+      )
+    ) {
+      throw new Error('Q11 §59 không đủ nguồn Q5 五離/除神 để luận Trừ Thần');
+    }
+    const coNguon = original.chiNgay.includes(canChiNgay.chi);
+    if (
+      Boolean(found.length) !== coNguon ||
+      (found[0] && JSON.stringify(found[0].nguon) !== JSON.stringify(original.nguon))
+    ) {
+      throw new Error('Q11 §59 Trừ Thần sai bảng Q5 đã đối chiếu');
+    }
+    return coNguon;
+  }
+
+  if (code === MaYeuTo.VANG_VONG) {
+    // Q6 往亡 is a month→day-branch TABLE, not the distinct 氣往亡
+    // after-four-Lap offset. A local day with a changing month is UNKNOWN.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const source = layDacTaYeuToThangDaKhoaQ11(code);
+    if (!source || source.quyen !== 6 || source.tenHan !== '往亡') {
+      throw new Error('Q11 §64 không có bảng nguồn Q6 往亡');
+    }
+    const proof = kiemTraYeuToTheoChiThangDaKhoa(source, yeuTo, chiThangTheoTiet, canChiNgay.chi);
+    if (!proof.daKhoaNguon) throw new Error('Q11 §64 thiếu nguồn song bản Q6 往亡');
+    return proof.coYeuTo;
+  }
+  throw new Error('Q11 chưa có phép đọc yếu tố gốc trong chứng nhận trọn mục');
+}
+
+function chungNhanDieuKien(
+  item: MenhDeGocQ11,
+  context: BoiCanhChungNhanGocQ11 | undefined,
+  trucNgay: ThapNhiTruc | undefined,
+): MenhDeDaDoiChieuGocQ11 {
+  if (item.loai === 'TRUC') {
+    return {
+      ...item,
+      ketQuaDieuKien: docBieuThucDieuKienNguon(
+        { loai: 'TRUC', truc: item.truc },
+        { canChiNgay: context?.canChiNgay, trucNgay },
+      ),
+    };
+  }
+  const known = chungNhanDungYeuToNguon(item.maYeuTo, context);
+  return {
+    ...item,
+    ketQuaDieuKien: docBieuThucDieuKienNguon(
+      { loai: 'YEU_TO', ma: item.maYeuTo },
+      {
+        canChiNgay: context?.canChiNgay,
+        daKhoaYeuTo: known === undefined ? undefined : { [item.maYeuTo]: known },
+      },
+    ),
+  };
+}
+
 /**
- * Null = the original section is not certified. Do NOT turn a null into
- * all-negative Yi or the statement that Ji never applies to any date.
- * The original "忌無" means no *listed Ji clause*, not a Q10 verdict.
- *
- * Malformed or changed RULES for a certified source section THROW,
- * rather than silently withdrawing one predicate and appearing complete.
+ * Null means the ORIGINAL section is not certified. Do not infer completion
+ * from the legacy code count. A certified source section with an UNKNOWN
+ * seasonal or factor leaf remains incomplete FOR THE WHOLE CIVIL DAY.
  */
 export function chungNhanTronMenhDeNguonQ11(
   muc: Readonly<MucNguonDungSuQ11>,
   rules: readonly QuyTacDungSu[],
-  context?: {
-    chiThangTheoTiet: DiaChi;
-    tietKhiDoiChiThangTrongNgay: readonly unknown[];
-    canChiNgay: Readonly<CanChi>;
-  },
+  context?: BoiCanhChungNhanGocQ11,
 ): ChungNhanTronMenhDeNguonQ11 | null {
-  const contract = MUC_DA_DOI_CHIEU_VAN_BAN.find((entry) => entry.maMucNguon === muc.maMucNguon);
+  const contract = MUC_DA_DOI_CHIEU_VAN_BAN.find((x) => x.maMucNguon === muc.maMucNguon);
   if (!contract) return null;
   const han = layNguyenVanHanMucQ11(muc.maMucNguon);
   if (
@@ -110,27 +223,44 @@ export function chungNhanTronMenhDeNguonQ11(
     han.trangHanMoDau !== contract.trangHanMoDau ||
     han.nenHan !== contract.nenHan ||
     han.kyHan !== contract.kyHan ||
-    canhBaoNguPhapNguonQ11(muc.maMucNguon).some((code) => code !== 'KHONG_CO_DONG_KI_RIENG') ||
-    rules.length !== contract.dieuKienNen.length ||
+    canhBaoNguPhapNguonQ11(muc.maMucNguon).some((x) => x !== 'KHONG_CO_DONG_KI_RIENG') ||
+    rules.length !== contract.dieuKienNen.length + contract.dieuKienKy.length ||
     !muc.maVerticalHienTai
   ) {
     throw new Error('Mục Q11 đã khóa không còn đúng toàn văn Hán–Việt và bộ rule gốc');
   }
 
   const seen = new Set<string>();
+  const seenOriginalClauses = new Set<string>();
+  const clauses = [
+    ...contract.dieuKienNen.map((c) => ({ ...c, tacDong: TacDongDungSu.NEN })),
+    ...contract.dieuKienKy.map((c) => ({ ...c, tacDong: TacDongDungSu.KY })),
+  ];
   for (const rule of rules) {
-    if (
-      seen.has(rule.ma) ||
-      rule.congViec !== muc.maVerticalHienTai ||
-      rule.tacDong !== TacDongDungSu.NEN ||
-      rule.dieuKien.loai !== 'TRUC'
-    ) {
-      throw new Error('Quy tắc Q11 toàn mục trùng hoặc khác Nên/Trực nguyên thư');
+    if (seen.has(rule.ma) || rule.congViec !== muc.maVerticalHienTai) {
+      throw new Error('Mục Q11 có rule trùng hoặc sai vertical của nguyên thư');
     }
     seen.add(rule.ma);
-    const expected = contract.dieuKienNen.find(
-      (item) => rule.dieuKien.loai === 'TRUC' && item.truc === rule.dieuKien.truc,
+    const expected = clauses.find(
+      (c) =>
+        c.tacDong === rule.tacDong &&
+        rule.dieuKien.loai === c.loai &&
+        (c.loai === 'TRUC'
+          ? rule.dieuKien.loai === 'TRUC' && rule.dieuKien.truc === c.truc
+          : rule.dieuKien.loai === 'YEU_TO' && rule.dieuKien.ma === c.maYeuTo),
     );
+    if (expected) {
+      const identity =
+        expected.tacDong +
+        ':' +
+        expected.loai +
+        ':' +
+        (expected.loai === 'TRUC' ? expected.truc : expected.maYeuTo);
+      if (seenOriginalClauses.has(identity)) {
+        throw new Error('Q11 trùng mệnh đề nguyên thư và bỏ sót mệnh đề khác');
+      }
+      seenOriginalClauses.add(identity);
+    }
     const matched = timChuHanChoRuleNguonQ11(muc.maMucNguon, rule);
     if (
       !expected ||
@@ -150,13 +280,21 @@ export function chungNhanTronMenhDeNguonQ11(
           ref.ghiChu?.includes('WYG_011-' + contract.trangHanMoDau),
       )
     ) {
-      throw new Error('Q11 toàn mục không chứng minh đúng một mệnh đề Trực với song bản gốc');
+      throw new Error('Q11 toàn mục không chứng minh mệnh đề gốc với song bản Việt–Hán');
     }
   }
+  if (seenOriginalClauses.size !== clauses.length) {
+    throw new Error('Q11 thiếu một mệnh đề nguồn gốc dù đủ số rule');
+  }
   const stable = Boolean(context && context.tietKhiDoiChiThangTrongNgay.length === 0);
-  const todayOfficer = stable
+  const trucNgay = stable
     ? tinhThapNhiTruc(context!.chiThangTheoTiet, context!.canChiNgay.chi)
-    : null;
+    : undefined;
+  const cacMenhDeNen = contract.dieuKienNen.map((c) => chungNhanDieuKien(c, context, trucNgay));
+  const cacMenhDeKy = contract.dieuKienKy.map((c) => chungNhanDieuKien(c, context, trucNgay));
+  const daKhoaToanBoMucQ11TrongNgay = [...cacMenhDeNen, ...cacMenhDeKy].every(
+    (c) => c.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU',
+  );
 
   return {
     maMucNguon: muc.maMucNguon,
@@ -165,17 +303,14 @@ export function chungNhanTronMenhDeNguonQ11(
     trangViet: contract.trangViet,
     chuHanNen: contract.nenHan,
     chuHanKy: contract.kyHan,
-    cacMenhDeNen: contract.dieuKienNen.map((item) => ({
-      ...item,
-      ketQuaDieuKien: docBieuThucDieuKienNguon(
-        { loai: 'TRUC', truc: item.truc },
-        { canChiNgay: context?.canChiNgay, trucNgay: todayOfficer ?? undefined },
-      ),
-    })),
-    soMenhDeKyGoc: 0,
+    cacMenhDeNen,
+    cacMenhDeKy,
+    soMenhDeKyGoc: contract.dieuKienKy.length,
     daKhoaVanBanHaiChungBan: true,
-    trangThai: stable ? 'DA_KHOA_MENH_DE_TRONG_NGAY' : 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET',
-    daKhoaToanBoMucQ11TrongNgay: stable,
+    trangThai: daKhoaToanBoMucQ11TrongNgay
+      ? 'DA_KHOA_MENH_DE_TRONG_NGAY'
+      : 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET',
+    daKhoaToanBoMucQ11TrongNgay,
     duocKetLuanNgay: false,
   };
 }

@@ -90,3 +90,7 @@ Hoàng/Hắc đạo supplementary; `捕捉` không nằm trong five-activity H�
 `宜立冬後立春前危日午日申日`
 
 Nghĩa là **sau Lập Đông, trước Lập Xuân AND (Trực Nguy OR ngày Ngọ OR ngày Thân)**. `DieuKienDungSu` hiện chỉ biểu diễn một điều kiện đơn và chưa có composite AND / seasonal range. Tách thành ba rule Nên độc lập sẽ cho Nên sai ngoài mùa, nên section này giữ `OUT_OF_SCOPE_CURRENT_VERTICALS` với blocker modeling explicit.
+
+## Chứng nhận toàn nguyên bản Q11 trong lõi chung (D4)
+
+Đã đối chiếu toàn văn bản Việt Tập I và Hán Quyển 11, [xem bộ compiler nguồn 3 mục](d4-q11-full-source-mixed-59-64.md). Quy tắc Trực và thần sát của mục này được đọc từ **cùng lượt chứng cứ ngày, cùng AST ba trạng thái**, tách nguồn Nên và Kị, ngày giao tiết có UNKNOWN. Không thêm engine riêng cho công việc, không mở kết luận Q10 cuối/ngày tốt xấu; production legacy vẫn có trạng thái riêng.

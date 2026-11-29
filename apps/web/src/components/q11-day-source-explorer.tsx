@@ -32,21 +32,43 @@ export function ChungNhanNguonTronMucQ11({
         <span lang="zh-Hant">{chungNhan.chuHanKy}</span>
         {' · Việt Tập I tr. ' + chungNhan.trangViet + ', Hán WYG_011-' + chungNhan.trangHanMoDau}
       </p>
+      <strong>Điều kiện Nên gốc Quyển 11:</strong>
       <ul>
         {chungNhan.cacMenhDeNen.map((row) => (
           <li key={row.chuHan}>
             <span lang="zh-Hant">{row.chuHan}</span>
-            {' · Trực ' + row.truc + ': ' + meaning[row.ketQuaDieuKien]}
+            {' · ' +
+              (row.loai === 'TRUC' ? 'Trực ' + row.truc : 'Yếu tố ' + row.maYeuTo) +
+              ': ' +
+              meaning[row.ketQuaDieuKien]}
           </li>
         ))}
       </ul>
+      <strong>Điều kiện Kị gốc Quyển 11:</strong>
+      {chungNhan.cacMenhDeKy.length === 0 ? (
+        <p>
+          Không có dòng Kị riêng trong mục nguồn này (<span lang="zh-Hant">忌無</span>).
+        </p>
+      ) : (
+        <ul>
+          {chungNhan.cacMenhDeKy.map((row) => (
+            <li key={row.chuHan}>
+              <span lang="zh-Hant">{row.chuHan}</span>
+              {' · ' +
+                (row.loai === 'TRUC' ? 'Trực ' + row.truc : 'Yếu tố ' + row.maYeuTo) +
+                ': ' +
+                meaning[row.ketQuaDieuKien]}
+            </li>
+          ))}
+        </ul>
+      )}
       <p>
         {chungNhan.daKhoaToanBoMucQ11TrongNgay
-          ? 'Đã kiểm đầy đủ hai điều kiện của riêng mục này trên ngày dân sự.'
-          : 'Ngày giao tiết hoặc thiếu ngữ cảnh tháng: chưa đủ chứng cứ cho cả ngày.'}{' '}
+          ? 'Đã kiểm đủ mệnh đề nguồn Nên và Kị riêng mục này trên ngày dân sự.'
+          : 'Ngày giao tiết hoặc thiếu nguồn yếu tố: chưa đủ điều kiện cho cả ngày.'}{' '}
         <strong>
-          Chữ “Vô kị” chỉ nói về Quyển 11; chưa cân Phô chú và ngoại lệ Quyển 10, không được kết
-          luận ngày tốt hoặc xấu.
+          Chỉ là chứng cứ của nguyên văn Quyển 11; chưa cân Phô chú và ngoại lệ Quyển 10, không được
+          kết luận ngày tốt hoặc xấu.
         </strong>
       </p>
     </div>
@@ -262,9 +284,15 @@ export function TraChungCuNguonQ11TheoNgay({ muc }: { muc: readonly MucNguonQ11[
             )}
             {ketQua.mucDaKhoaTronNguonQ11.length > 0 && (
               <p>
-                {ketQua.mucDaKhoaTronNguonQ11.length} mục đã chứng minh trọn điều kiện nguồn gốc
-                Quyển 11 trong ngày (hiện có mục <span lang="zh-Hant">入學</span>). Đây không phải
-                danh sách ngày tốt: Quyển 10 vẫn chưa đủ chứng cứ.
+                {ketQua.mucDaKhoaTronNguonQ11.length} mục đã chứng minh trọn điều kiện Nên/Kị nguồn
+                gốc Quyển 11 trong ngày:{' '}
+                {ketQua.mucDaKhoaTronNguonQ11.map((row, i) => (
+                  <span key={row.maMucNguon}>
+                    {i ? ', ' : ''}
+                    <span lang="zh-Hant">{row.tenHan}</span>
+                  </span>
+                ))}
+                . Đây không phải danh sách ngày tốt: phép cân và ngoại lệ Quyển 10 chưa đủ nguồn.
               </p>
             )}
             {ketQua.mucCoCauPhamVi.length > 0 && (

@@ -13,7 +13,7 @@
 
 ## 2. Không dùng một engine thứ 39
 
-`evaluation/q11-original-section-closure.ts` là **cơ chế chứng nhận nguồn trọn mục** có hợp đồng nguyên văn, từ hai bản và hai rule hiện có. Mọi mục được cấp chứng nhận phải **được liệt kê rõ bằng toàn văn**, không suy từ 614/624 rule có method. §17 là mục **duy nhất (1/73)** đủ hợp đồng trọn mệnh đề nguồn Q11 ở bước này.
+`evaluation/q11-original-section-closure.ts` là **cơ chế chứng nhận nguồn trọn mục** có hợp đồng nguyên văn, từ hai bản và hai rule hiện có. Mọi mục được cấp chứng nhận phải **được liệt kê rõ bằng toàn văn**, không suy từ 614/624 rule có method. §17 là **mục đầu tiên**, không còn là mục duy nhất: [cùng compiler hiện đã mở §59 và §64](d4-q11-full-source-mixed-59-64.md), thành **3/73 mục đủ nguồn gốc Q11**.
 
 `source-condition.ts`, đại số điều kiện chung Q10/Q11 đã có, được mở thêm một leaf **`TRUC`** dùng **Trực từ cùng Chi tháng theo tiết và Chi ngày**. Ba kết quả vẫn là `KHOP_DIEU_KIEN`, `KHONG_KHOP_DIEU_KIEN`, `CHUA_DU_CHUNG_CU`. Khi **ngày dân sự có tiết khí đổi Chi tháng**, cả hai điều kiện Trực bị giữ **UNKNOWN**; **không** dùng Trực giữa trưa để xác nhận cả ngày.
 
@@ -44,6 +44,8 @@ Cờ `duocKetLuanNgay=false` **luôn hằng**. Cờ legacy `daKhoaToanBoMucQ11=f
 
 ## 5. Giới hạn không được xóa
 
-Sự kiện **1/73 mục Q11 đã chứng nhận nguồn trọn mệnh đề** hoàn toàn **không có nghĩa là 1/73 ngày hoặc việc được lựa chọn theo sách**. Còn **72/73 mục** chưa đủ biên dịch toàn mệnh đề, **31 khoản Q10 chưa có full-day balance/exception oracle**, PC23 thiếu ở bản Việt, Q12 Phục/Xã còn bất đồng, các chuyên khảo người/hướng/giờ chưa được khóa. **Không** lấy `忌無` làm lời khuyên an toàn hoặc ngày có thể chọn.
+Sự kiện **§17 là ca đầu tiên trong 3/73 mục hiện đã chứng nhận nguồn trọn mệnh đề** hoàn toàn **không có nghĩa là 1/73 ngày hoặc việc được lựa chọn theo sách**. Còn **70/73 mục** chưa đủ biên dịch toàn mệnh đề, **31 khoản Q10 chưa có full-day balance/exception oracle**, PC23 thiếu ở bản Việt, Q12 Phục/Xã còn bất đồng, các chuyên khảo người/hướng/giờ chưa được khóa. **Không** lấy `忌無` làm lời khuyên an toàn hoặc ngày có thể chọn.
 
 Tham chiếu [Nguồn Nhập học](activity-nhap-hoc.md), [Kiến trúc một lõi](../system-blueprint.md), [Đại số Q10/Q11 dùng chung](d4-q10-pc08-q11-56-source-condition-link.md), [Chứng cứ source-only 73 mục](d4-q11-one-book-index.md), [Cổng Q10/Q11](d4-q10-q11-source-readiness-gate.md).
+
+**Mở rộng ngay trong cùng lõi:** [§59 Quét dọn nhà cửa / §64 Tróc nã](d4-q11-full-source-mixed-59-64.md) đưa Q5 除神 và Q6 往亡 vào hai phía Nên/Kị, giữ nguyên Q10 chưa đủ.

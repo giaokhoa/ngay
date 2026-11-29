@@ -135,11 +135,13 @@ describe('D4 Q11: Kiến trừ Q4 (Thập nhị Trực) là chứng cứ source-
       .layQuyTac(LoaiCongViec.TROC_NA_BAT_BO)
       .find((rule) => rule.dieuKien.loai === 'TRUC' && rule.dieuKien.truc === ThapNhiTruc.CHAP)!;
     const mixed = { ...original, nguon: [...original.nguon, { ...original.nguon[0]!, quyen: 10 }] };
-    const result = layChungCuTungRuleNguonQ11(muc(64), [mixed], [], lich.tinhCanChiNgay(date), {
-      chiThangTheoTiet: index.q10.ngay.chiThangTaiGiuaNgay,
-      tietKhiDoiChiThangTrongNgay: [],
-    });
-    expect(theoTruc(result.nenCoChungCu)).toEqual([]);
-    expect(result.soRuleChuaDuNguon).toBe(1);
+    // Once the whole original §64 has been independently source-certified,
+    // a substituted Q10 ref or missing two original clauses must HARD FAIL.
+    expect(() =>
+      layChungCuTungRuleNguonQ11(muc(64), [mixed], [], lich.tinhCanChiNgay(date), {
+        chiThangTheoTiet: index.q10.ngay.chiThangTaiGiuaNgay,
+        tietKhiDoiChiThangTrongNgay: [],
+      }),
+    ).toThrow(/Q11/);
   });
 });

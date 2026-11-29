@@ -55,14 +55,14 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
   it('§17 入學 certifies BOTH original Hán/Viet Q11 conditions without issuing Q10 verdict', () => {
     const data = ctrl().xemChungCuNgay('2026-11-29', tz, 'Q11:SECTION_17');
     const proof = data.chiTietMucDaChon!;
-    expect(data.mucDaKhoaTronNguonQ11).toEqual([
-      {
-        maMucNguon: 'Q11:SECTION_17',
-        tenHan: '入學',
-        daKhoaTronNguonQ11: true,
-        duocKetLuanNgay: false,
-      },
+    expect(data.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).toEqual([
+      'Q11:SECTION_17',
+      'Q11:SECTION_59',
+      'Q11:SECTION_64',
     ]);
+    expect(
+      data.mucDaKhoaTronNguonQ11.every((x) => x.daKhoaTronNguonQ11 && !x.duocKetLuanNgay),
+    ).toBe(true);
     expect(proof.chungNhanTronMenhDeNguon).toMatchObject({
       maMucNguon: 'Q11:SECTION_17',
       trangViet: 848,
@@ -90,6 +90,37 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     expect(unrelated.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
       'Q11_CHUA_KHOA_TOAN_BO_MENH_DE',
     );
+  });
+
+  it('§59 cleaning and §64 capturing use whole original Yi AND Ji sources but never choose days', () => {
+    const checks = [
+      { n: 59, han: '掃舍宇', page: 859, yi: '宜除日除神', ji: '忌無', yiCount: 2, jiCount: 0 },
+      { n: 64, han: '捕捉', page: 860, yi: '宜執日收日', ji: '忌往亡', yiCount: 2, jiCount: 1 },
+    ] as const;
+    for (const expected of checks) {
+      const id = 'Q11:SECTION_' + expected.n;
+      const out = ctrl().xemChungCuNgay('2026-11-29', tz, id);
+      const detail = out.chiTietMucDaChon!;
+      expect(detail.maMucNguon).toBe(id);
+      expect(detail.chungNhanTronMenhDeNguon).toMatchObject({
+        maMucNguon: id,
+        tenHan: expected.han,
+        trangViet: expected.page,
+        chuHanNen: expected.yi,
+        chuHanKy: expected.ji,
+        soMenhDeKyGoc: expected.jiCount,
+        daKhoaVanBanHaiChungBan: true,
+        daKhoaToanBoMucQ11TrongNgay: true,
+        duocKetLuanNgay: false,
+      });
+      expect(detail.chungNhanTronMenhDeNguon!.cacMenhDeNen).toHaveLength(expected.yiCount);
+      expect(detail.chungNhanTronMenhDeNguon!.cacMenhDeKy).toHaveLength(expected.jiCount);
+      expect(detail.lyDoChuaDuKetLuan).not.toContain('Q11_CHUA_KHOA_TOAN_BO_MENH_DE');
+      expect(detail.lyDoChuaDuKetLuan).toContain('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE');
+      expect(out.mucDaKhoaTronNguonQ11.some((x) => x.maMucNguon === id)).toBe(true);
+      expect(out.duocKetLuanNgay).toBe(false);
+      expect(out).not.toHaveProperty('ngayTot');
+    }
   });
 
   it('§17 source text is complete but a month-changing Jie day cannot prove a full civil day', () => {
@@ -406,10 +437,36 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
     >;
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanNen).toBe('宜成日開日');
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanKy).toBe('忌無');
-    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(1);
+    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(3);
     expect(fullResponse.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
       'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
     );
+    for (const [id, han, yi, ji] of [
+      ['Q11:SECTION_59', '掃舍宇', '宜除日除神', '忌無'],
+      ['Q11:SECTION_64', '捕捉', '宜執日收日', '忌往亡'],
+    ] as const) {
+      const res = await fetch(
+        base +
+          '/book/volumes/11/day-source-evidence?ngayDanSu=2026-11-29&maMucNguon=' +
+          encodeURIComponent(id),
+      );
+      expect(res.status).toBe(200);
+      const data = (await res.json()) as ReturnType<
+        ChungCuNguonQ11CongKhaiController['xemChungCuNgay']
+      >;
+      expect(data.chiTietMucDaChon?.chungNhanTronMenhDeNguon).toMatchObject({
+        maMucNguon: id,
+        tenHan: han,
+        chuHanNen: yi,
+        chuHanKy: ji,
+        duocKetLuanNgay: false,
+      });
+      expect(data.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
+        'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
+      );
+      expect(data.duocKetLuanNgay).toBe(false);
+    }
+
     expect(fullResponse.duocKetLuanNgay).toBe(false);
     expect(JSON.stringify(data)).not.toContain('ngayTot');
     expect(JSON.stringify(data)).not.toContain('ngaySinh');
