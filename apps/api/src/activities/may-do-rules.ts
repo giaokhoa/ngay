@@ -18,11 +18,11 @@ const NGUON_Q11: readonly ThamChieuNguon[] = [
   {
     loaiNguon: LoaiNguon.HAN_BAN,
     quyen: 11,
-    muc: '裁製〈裁衣同〉',
+    muc: '裁製(裁衣同/)',
     tenGoc: '裁製',
     daXacMinh: true,
     ghiChu:
-      'WYG_011-17a: 宜天徳月徳天徳合月徳合天赦天願月恩四相時徳王日三合滿日開日復日; 忌月破平日收日劫煞災煞月煞月刑月厭四廢.',
+      'WYG_011-17a: original heading 裁製(裁衣同/) keeps parenthesis; 宜天徳月徳天徳合月徳合天赦天願月恩四相時徳王日三合滿日開日復日; 忌月破平日收日劫煞災煞月煞月刑月厭四廢.',
   },
 ];
 

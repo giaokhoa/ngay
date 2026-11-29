@@ -304,12 +304,15 @@ describe('D4 Q5: seven verified formulas, one Q11 source reader without per-use 
       const d = day(date);
       const fact = d.yeuTo.find((x) => x.ma === ma)!;
       const { muc, rule } = original(ma);
-      // §52 is now joined by certified §§15/16. For any certified
+      // §52, §§15/16 and §39 MAY_DO are now source-certified. For any certified
       // original whole section the exact FULL source rule contract
       // is mandatory, even when exercising a single Q5 factor.
-      const certified = ['Q11:SECTION_15', 'Q11:SECTION_16', 'Q11:SECTION_52'].includes(
-        muc.maMucNguon,
-      );
+      const certified = [
+        'Q11:SECTION_15',
+        'Q11:SECTION_16',
+        'Q11:SECTION_39',
+        'Q11:SECTION_52',
+      ].includes(muc.maMucNguon);
       const auditedRules = certified ? rules.layQuyTac(muc.maVerticalHienTai!) : [rule];
       const month = { chiThangTheoTiet: d.chiThang, tietKhiDoiChiThangTrongNgay: [] };
       expect(() =>

@@ -339,6 +339,29 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     dieuKienKy: [...CHUC_MUNG_KY_Q11, { chuHan: '酉日', loai: 'CHI_NGAY', chi: DiaChi.DAU }],
   },
   {
+    maMucNguon: 'Q11:SECTION_39',
+    tieuDeHan: '裁製(裁衣同/)',
+    tenHanMucHienThi: '裁製',
+    trangHanMoDau: '17a',
+    trangViet: 854,
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳王日三合滿日開日復日',
+    kyHan: '忌月破平日收日劫煞災煞月煞月刑月厭四廢',
+    phepBienDich: 'RULE_GOC',
+    dieuKienNen: [
+      ...NGUON_NEN_HANH_CHINH_CHUNG_Q11.slice(0, 10),
+      { chuHan: '三合', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAM_HOP },
+      { chuHan: '滿日', loai: 'TRUC', truc: ThapNhiTruc.MAN },
+      { chuHan: '開日', loai: 'TRUC', truc: ThapNhiTruc.KHAI },
+      { chuHan: '復日', loai: 'YEU_TO', maYeuTo: MaYeuTo.PHUC_NHAT },
+    ],
+    dieuKienKy: [
+      ...NGUON_KY_HANH_CHINH_CHUNG_Q11.slice(0, 3),
+      ...NGUON_KY_HANH_CHINH_CHUNG_Q11.slice(5, 9),
+      { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+      { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+    ],
+  },
+  {
     maMucNguon: 'Q11:SECTION_45',
     tieuDeHan: '豎柱上梁',
     trangHanMoDau: '18b',
@@ -1577,6 +1600,7 @@ function chungNhanDungYeuToNguon(
     code === MaYeuTo.THIEN_NGUYEN ||
     code === MaYeuTo.NGUYET_AN ||
     code === MaYeuTo.NGUYET_KHONG ||
+    code === MaYeuTo.PHUC_NHAT ||
     code === MaYeuTo.TU_TUONG ||
     code === MaYeuTo.THOI_DUC ||
     code === MaYeuTo.DAN_NHAT ||
@@ -1599,6 +1623,7 @@ function chungNhanDungYeuToNguon(
         | MaYeuTo.THIEN_NGUYEN
         | MaYeuTo.NGUYET_AN
         | MaYeuTo.NGUYET_KHONG
+        | MaYeuTo.PHUC_NHAT
         | MaYeuTo.TU_TUONG
         | MaYeuTo.THOI_DUC
         | MaYeuTo.DAN_NHAT
@@ -1635,6 +1660,11 @@ function chungNhanDungYeuToNguon(
         tenHan: '天願',
         page: 411,
         method: 'CAN_CHI_THEO_CHI_THANG',
+      },
+      [MaYeuTo.PHUC_NHAT]: {
+        tenHan: '復日',
+        page: 464,
+        method: 'CAN_NGAY_THEO_CHI_THANG',
       },
       [MaYeuTo.NGUYET_KHONG]: {
         tenHan: '月空',
@@ -1905,7 +1935,8 @@ export function chungNhanTronMenhDeNguonQ11(
         (ref) =>
           ref.loaiNguon === LoaiNguon.HAN_BAN &&
           ref.ghiChu?.includes('WYG_011-' + contract.trangHanMoDau) &&
-          (contract.maMucNguon !== 'Q11:SECTION_16' || ref.muc === contract.tieuDeHan),
+          (!['Q11:SECTION_16', 'Q11:SECTION_39'].includes(contract.maMucNguon) ||
+            ref.muc === contract.tieuDeHan),
       )
     ) {
       throw new Error('Q11 toàn mục không chứng minh mệnh đề gốc với song bản Việt–Hán');
