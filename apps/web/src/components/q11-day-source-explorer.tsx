@@ -7,6 +7,7 @@ import type {
   MenhDeCoPhamViQ11Api,
   QuanHeNguonPhamViQ10Q11Api,
   ChungNhanTronMenhDeNguonQ11Api,
+  CauGhepNguonQ11Api,
 } from '../api/book';
 
 type MucNguonQ11 = { maMucNguon: string; tieuDeHan: string };
@@ -89,6 +90,34 @@ export function ChungNhanNguonTronMucQ11({
           kết luận ngày tốt hoặc xấu.
         </strong>
       </p>
+    </div>
+  );
+}
+
+/** The four 又...與...併者 source clauses keep both groups intact.
+ *  A source-side 宜 is not an independently matched Yi predicate. */
+export function ChungCuCauGhepNguonQ11({ menhDe }: { menhDe: readonly CauGhepNguonQ11Api[] }) {
+  if (!menhDe.length) return null;
+  return (
+    <div className="lk-q11-compound-source">
+      <strong>Câu ghép “lại… với… gộp vào” trong nguyên thư Quyển 11:</strong>
+      <p>
+        Đã giữ nguyên hai nhóm chữ Hán. Chưa đủ oracle để luận phép phối hợp bên trong mỗi nhóm,
+        không thể coi một tên thần sát riêng trong câu này là Nên, và chưa đủ Quyển 10 để chọn ngày.
+      </p>
+      <ul>
+        {menhDe.map((clause) => (
+          <li key={clause.chuHanNguon}>
+            <span lang="zh-Hant">{clause.chuHanNguon}</span>
+            {' · Nhóm trước: '}
+            <span lang="zh-Hant">{clause.nhomTruoc.cacThanhPhanHan.join('、')}</span>
+            {' · Nhóm sau: '}
+            <span lang="zh-Hant">{clause.nhomSau.cacThanhPhanHan.join('、')}</span>
+            {' · Việt Tập I tr. ' + clause.trangViet + ', Hán WYG_011-' + clause.trangHanMoDau}
+            {' · Chưa đủ chứng cứ phối hợp / không phải kết luận Nên hoặc chọn ngày'}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -315,6 +344,12 @@ export function TraChungCuNguonQ11TheoNgay({ muc }: { muc: readonly MucNguonQ11[
                 . Đây không phải danh sách ngày tốt: phép cân và ngoại lệ Quyển 10 chưa đủ nguồn.
               </p>
             )}
+            {ketQua.mucCoCauGhep.length > 0 && (
+              <p>
+                {ketQua.mucCoCauGhep.length} mục có câu ghép 又…與…併者 chưa khóa toán tử trong
+                nhóm; chỉ tra cứu chữ nguồn, không tính thành chứng cứ Nên.
+              </p>
+            )}
             {ketQua.mucCoCauPhamVi.length > 0 && (
               <div>
                 <strong>Các mục có câu điều kiện cho việc con (không phải Nên/Kị đã luận):</strong>
@@ -353,6 +388,7 @@ export function TraChungCuNguonQ11TheoNgay({ muc }: { muc: readonly MucNguonQ11[
                   chungNhan={ketQua.chiTietMucDaChon.chungNhanTronMenhDeNguon}
                 />
                 <ChungCuCauNguonCoPhamViQ11 menhDe={ketQua.chiTietMucDaChon.menhDeCoPhamVi} />
+                <ChungCuCauGhepNguonQ11 menhDe={ketQua.chiTietMucDaChon.menhDeToHop} />
                 <ChungCuLienHePhamViQ10Q11
                   lienHe={ketQua.chiTietMucDaChon.lienHeNguonQ10TheoViecCon}
                 />

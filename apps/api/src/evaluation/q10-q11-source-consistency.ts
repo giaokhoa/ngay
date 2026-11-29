@@ -30,6 +30,7 @@ import { DANH_MUC_73_DUNG_SU_Q11 } from '../sources/hiep-ky-q11-73-sections';
 import { layNguyenVanHanMucQ11 } from '../sources/hiep-ky-q11-han-clause-ledger';
 import { timLyDoChuaDuNguPhapNguonQ11 } from './q11-source-grammar-boundary';
 import type { BoChungCuQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
+import { layCauGhepNguonQ11 } from './q11-compound-source-proposition';
 import { danhGiaCauNguonCoPhamViQ11 } from './q11-source-proposition';
 import { chungNhanTronMenhDeNguonQ11 } from './q11-original-section-closure';
 import { doiChieuQuanHePhamViQ10Q11 } from './q10-q11-scoped-clause-crosswalk';
@@ -104,6 +105,10 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
 
   for (const [i, row] of q11.theoMuc.entries()) {
     const original = DANH_MUC_73_DUNG_SU_Q11[i]!;
+    const compoundOriginal = layCauGhepNguonQ11(row.maMucNguon);
+    if (JSON.stringify(row.menhDeToHop) !== JSON.stringify(compoundOriginal)) {
+      throw new Error('Q11 bị giả câu ghép nguyên thư hoặc tráo nhóm 又/與/併');
+    }
     const expectedScopes = danhGiaCauNguonCoPhamViQ11(row.maMucNguon, { canChiNgay });
     if (JSON.stringify(row.menhDeCoPhamVi) !== JSON.stringify(expectedScopes)) {
       throw new Error('Q11 bị giả mệnh đề có phạm vi trong nguyên thư');

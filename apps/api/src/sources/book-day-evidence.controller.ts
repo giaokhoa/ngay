@@ -6,6 +6,7 @@ import { phanTichNgayDanSu } from '../calendar/civil-date';
 import { taoThoiDiemGiuaNgayTaiMuiGio } from '../calendar/civil-date-timezone';
 import { TinhYeuToNgayService } from '../factors/factors.service';
 import { DauVetDieuKienNguonQ11 } from '../evaluation/q11-native-fact-witness';
+import { CauGhepNguonQ11 } from '../evaluation/q11-compound-source-proposition';
 import { ChungCuMenhDeCoPhamViNguonQ11 } from '../evaluation/q11-source-proposition';
 import { QuanHeNguonCoPhamViQ10Q11 } from '../evaluation/q10-q11-scoped-clause-crosswalk';
 import { ChungNhanTronMenhDeNguonQ11 } from '../evaluation/q11-original-section-closure';
@@ -26,6 +27,7 @@ export interface ChiTietChungCuMucCongKhaiQ11 extends MucChungCuNguonCongKhaiQ11
   nenNguonTungRule: readonly DauVetDieuKienNguonQ11[];
   kyNguonTungRule: readonly DauVetDieuKienNguonQ11[];
   menhDeCoPhamVi: readonly ChungCuMenhDeCoPhamViNguonQ11[];
+  menhDeToHop: readonly CauGhepNguonQ11[];
   lienHeNguonQ10TheoViecCon: readonly QuanHeNguonCoPhamViQ10Q11[];
   chungNhanTronMenhDeNguon: ChungNhanTronMenhDeNguonQ11 | null;
   soRuleChuaDuNguon: number;
@@ -52,6 +54,14 @@ export interface ChungCuNgayNguonQ11CongKhai {
   mucCoChungCuTungRule: readonly MucChungCuNguonCongKhaiQ11[];
   /** Source clauses for subactivities, even when zero Yi/Ji witnesses match. */
   mucCoCauPhamVi: readonly MucNguonCoCauPhamViQ11[];
+  /** Exact Hán YI grouped expressions, still UNKNOWN and NOT source-complete. */
+  mucCoCauGhep: readonly {
+    maMucNguon: string;
+    tenHan: string;
+    soCauGhep: number;
+    trangThai: 'CO_CAU_GHEP_CHUA_KHOA_TOAN_TU';
+    duocKetLuanNgay: false;
+  }[];
   /** Original Q11 source-only proof, not Q10 final Yi/Ji or a selected date. */
   mucDaKhoaTronNguonQ11: readonly {
     maMucNguon: string;
@@ -120,6 +130,13 @@ export class ChungCuNguonQ11CongKhaiController {
       trangThai: 'CO_CAU_DIEU_KIEN_CON_CHUA_KHOA_NGU_NGHIA',
       duocKetLuanNgay: false,
     }));
+    const mucCoCauGhep = entry.chiTietMucCoCauGhep.map((row) => ({
+      maMucNguon: row.maMucNguon,
+      tenHan: row.tenHan,
+      soCauGhep: row.menhDeToHop.length,
+      trangThai: 'CO_CAU_GHEP_CHUA_KHOA_TOAN_TU' as const,
+      duocKetLuanNgay: false as const,
+    }));
     const mucDaKhoaTronNguonQ11 = entry.mucDaKhoaTronNguonQ11.map((row) => ({
       maMucNguon: row.maMucNguon,
       tenHan: row.tenHan,
@@ -142,6 +159,7 @@ export class ChungCuNguonQ11CongKhaiController {
         nenNguonTungRule: detail.nenCoChungCu,
         kyNguonTungRule: detail.kyCoChungCu,
         menhDeCoPhamVi: detail.menhDeCoPhamVi,
+        menhDeToHop: detail.menhDeToHop,
         lienHeNguonQ10TheoViecCon: data.theoViec.lienHeNguonQ10TheoNgay[0]!.lienHeNguonQ10,
         chungNhanTronMenhDeNguon: detail.chungNhanTronMenhDeNguon,
         soRuleChuaDuNguon: detail.soRuleChuaDuNguon,
@@ -158,6 +176,7 @@ export class ChungCuNguonQ11CongKhaiController {
       duocKetLuanNgay: false,
       mucCoChungCuTungRule,
       mucCoCauPhamVi,
+      mucCoCauGhep,
       mucDaKhoaTronNguonQ11,
       soMucChuaCoCrosswalk: entry.soMucChuaCoQuyTacNguon,
       chiTietMucDaChon,
