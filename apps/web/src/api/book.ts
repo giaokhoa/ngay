@@ -683,6 +683,27 @@ const originalNguonTronMucQ11: Readonly<
     }
   >
 > = {
+  'Q11:SECTION_13': {
+    name: '布政事',
+    hanPage: '9b',
+    vietPage: 847,
+    nen: '宜天恩',
+    ky: '忌月破平日收日閉日劫煞災煞月煞月刑月厭四廢',
+    sourceOnly: true,
+    yi: [{ chuHan: '天恩', loai: 'YEU_TO', ma: 'THIEN_AN' }],
+    ji: [
+      { chuHan: '月破', loai: 'YEU_TO', ma: 'NGUYET_PHA' },
+      { chuHan: '平日', loai: 'TRUC', ma: 'BINH' },
+      { chuHan: '收日', loai: 'TRUC', ma: 'THU' },
+      { chuHan: '閉日', loai: 'TRUC', ma: 'BE' },
+      { chuHan: '劫煞', loai: 'YEU_TO', ma: 'KIEP_SAT' },
+      { chuHan: '災煞', loai: 'YEU_TO', ma: 'TAI_SAT' },
+      { chuHan: '月煞', loai: 'YEU_TO', ma: 'NGUYET_SAT' },
+      { chuHan: '月刑', loai: 'YEU_TO', ma: 'NGUYET_HINH' },
+      { chuHan: '月厭', loai: 'YEU_TO', ma: 'NGUYET_YEM' },
+      { chuHan: '四廢', loai: 'YEU_TO', ma: 'TU_PHE' },
+    ],
+  },
   'Q11:SECTION_17': {
     name: '入學',
     hanPage: '10b',
@@ -862,19 +883,32 @@ export function kiemTraChungNhanTronNguonQ11(
   const complete = clauses.every((c) => c.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU');
   if (complete !== certificate.daKhoaToanBoMucQ11TrongNgay) return false;
   if (source.sourceOnly) {
-    if (certificate.cacMenhDeNen.length !== 0) return false;
-    if (['Q11:SECTION_30', 'Q11:SECTION_47', 'Q11:SECTION_48'].includes(maMucNguon)) {
-      // Both Q4 月厭 and Q6 歸忌 have 12-month original oracles.
-      // Certificate may be complete ON THE DAY, never a Q10 verdict.
-      return (
-        certificate.trangThai ===
-        (complete ? 'DA_KHOA_MENH_DE_TRONG_NGAY' : 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET')
+    // One original 十二建除 officer per day: even a source-only heading
+    // must reject a forged simultaneous Bình, Thu and Bế.
+    if (
+      certificate.cacMenhDeKy.filter(
+        (c) => c.loai === 'TRUC' && c.ketQuaDieuKien === 'KHOP_DIEU_KIEN',
+      ).length > 1
+    )
+      return false;
+    // The exact 1 Yi + 10 Ji of §13 is a genuine source-only heading.
+    // No legacy rule is manufactured, but a Q5 fixed CanChi Yi leaf
+    // remains decidable across a changing-month Jie.
+    if (maMucNguon === 'Q11:SECTION_38') {
+      // 血忌 has NO verified source calendar oracle; never complete.
+      if (
+        certificate.cacMenhDeNen.length !== 0 ||
+        complete ||
+        certificate.cacMenhDeKy[1]?.loai !== 'CHUA_KHOA'
+      )
+        return false;
+      return ['CHUA_CO_ORACLE_DINH_NGAY_YEU_TO', 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET'].includes(
+        certificate.trangThai,
       );
     }
-    // §38 血忌 has no original source date oracle; may never be complete.
-    if (complete || certificate.cacMenhDeKy[1]?.loai !== 'CHUA_KHOA') return false;
-    return ['CHUA_CO_ORACLE_DINH_NGAY_YEU_TO', 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET'].includes(
-      certificate.trangThai,
+    return (
+      certificate.trangThai ===
+      (complete ? 'DA_KHOA_MENH_DE_TRONG_NGAY' : 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET')
     );
   }
   if (complete !== certificate.daKhoaToanBoMucQ11TrongNgay) return false;
@@ -907,7 +941,9 @@ function kiemTraVetTronMucQ11(detail: NonNullable<ChungCuNgayQ11Api['chiTietMucD
       detail.soDieuKienNenNguon === 0 &&
       detail.soDieuKienKyNguon === 0 &&
       detail.lyDoChuaDuKetLuan.includes('Q11_CHUA_CO_CROSSWALK') &&
-      (['Q11:SECTION_30', 'Q11:SECTION_47', 'Q11:SECTION_48'].includes(detail.maMucNguon)
+      (['Q11:SECTION_13', 'Q11:SECTION_30', 'Q11:SECTION_47', 'Q11:SECTION_48'].includes(
+        detail.maMucNguon,
+      )
         ? cert.daKhoaToanBoMucQ11TrongNgay ||
           detail.lyDoChuaDuKetLuan.includes('Q11_CHUA_KHOA_TOAN_BO_MENH_DE')
         : !cert.daKhoaToanBoMucQ11TrongNgay &&
@@ -1146,7 +1182,7 @@ export async function layChungCuNguonQ11TheoNgay(
         row.duocKetLuanNgay !== false,
     ) ||
     !Array.isArray(result.mucDaKhoaTronNguonQ11) ||
-    result.mucDaKhoaTronNguonQ11.length > 8 ||
+    result.mucDaKhoaTronNguonQ11.length > 9 ||
     new Set(result.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).size !==
       result.mucDaKhoaTronNguonQ11.length ||
     result.mucDaKhoaTronNguonQ11.some(

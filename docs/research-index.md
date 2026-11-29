@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 §13 布政事 / BAN BỐ CHÍNH SỰ — 1 NÊN THIÊN ÂN, 10 KỊ:** [Việt T1 tr.847/PDF p854, Thiên Ân T1 p404/PDF p411, Hán WYG_011-9b/Q5 WYG_005-18b..19a; mười Kị Q4/Q5/Q6/Q20](research/d4-q11-government-section-13.md). 720 tổ hợp, 365 ngày, 36 giao tiết; Thiên Ân Can Chi cố định vẫn xác định được vào giao tiết. **10/73 mục Q11 đủ văn bản, 9/73 đủ điều kiện ngày không giao tiết, Q10 0/31 full-day**. Không kết luận chọn ngày.
+
 > **D4 Q11 §47 ĐÚC ĐỒ — MƯỜI KỊ NGUỒN Q4/Q5/Q6/Q20:** [Việt T1 tr.856, Hán WYG_011-19b; giữ dị chữ 九焦/Cửu tiêu và nguồn Q5 Cửu Khảm](research/d4-q11-casting-section-47.md). 720 tổ hợp, 365 ngày, 36 giao tiết; **9/73 đủ văn bản hai chứng bản, 8/73 đủ điều kiện Q11 trên ngày ổn định**, Q10 0/31 full-day, không phán ngày.
 
 > **D4 Q11 §67 ĐI THUYỀN VƯỢT SÔNG NƯỚC — TRỌN NGUỒN NĂM KỊ:** [Việt T1 tr.861/Hán Q11 WYG_011-24a, không Nên, Chiêu Diêu Q4/Hàm Trì Q6/Bát Phong–Cửu Khảm–Xúc Thủy Long Q5](research/d4-q11-cross-water-section-67.md). 720 tổ hợp, 365 ngày, 36 giao tiết; **8/73 Q11 đủ chữ**, **7/73 đủ điều kiện ngày ổn định**, Q10 0/31 full-day. Không khuyên chọn ngày.

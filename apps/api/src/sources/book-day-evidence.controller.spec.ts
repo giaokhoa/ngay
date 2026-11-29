@@ -134,6 +134,7 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     const data = ctrl().xemChungCuNgay('2026-11-29', tz, 'Q11:SECTION_17');
     const proof = data.chiTietMucDaChon!;
     expect(data.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).toEqual([
+      'Q11:SECTION_13',
       'Q11:SECTION_17',
       'Q11:SECTION_30',
       'Q11:SECTION_37',
@@ -336,6 +337,69 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       change.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.cacMenhDeKy[4]?.ketQuaDieuKien,
     ).not.toBe('CHUA_DU_CHUNG_CU');
     expect(change.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).not.toContain('Q11:SECTION_67');
+  });
+
+  it('§13 布政事 source-only: exact one Q5 天恩 Yi and ten Ji, no legacy raw rule or chosen date', () => {
+    const result = ctrl().xemChungCuNgay('2026-11-29', tz, 'Q11:SECTION_13');
+    const detail = result.chiTietMucDaChon!;
+    expect(result.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).toContain('Q11:SECTION_13');
+    expect(detail).toMatchObject({
+      maMucNguon: 'Q11:SECTION_13',
+      tenHan: '布政事',
+      soDieuKienNenNguon: 0,
+      soDieuKienKyNguon: 0,
+      nenNguonTungRule: [],
+      kyNguonTungRule: [],
+      duocKetLuanNgay: false,
+    });
+    expect(detail.chungNhanTronMenhDeNguon).toMatchObject({
+      maMucNguon: 'Q11:SECTION_13',
+      trangViet: 847,
+      trangHanMoDau: '9b',
+      chuHanNen: '宜天恩',
+      chuHanKy: '忌月破平日收日閉日劫煞災煞月煞月刑月厭四廢',
+      daKhoaVanBanHaiChungBan: true,
+      daKhoaToanBoMucQ11TrongNgay: true,
+      soMenhDeKyGoc: 10,
+      trangThai: 'DA_KHOA_MENH_DE_TRONG_NGAY',
+      duocKetLuanNgay: false,
+    });
+    const certificate = detail.chungNhanTronMenhDeNguon!;
+    expect(certificate.cacMenhDeNen).toEqual([
+      expect.objectContaining({
+        chuHan: '天恩',
+        loai: 'YEU_TO',
+        maYeuTo: 'THIEN_AN',
+      }),
+    ]);
+    expect(certificate.cacMenhDeKy.map((x) => x.chuHan)).toEqual([
+      '月破',
+      '平日',
+      '收日',
+      '閉日',
+      '劫煞',
+      '災煞',
+      '月煞',
+      '月刑',
+      '月厭',
+      '四廢',
+    ]);
+    expect(certificate.cacMenhDeKy.every((x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU')).toBe(
+      true,
+    );
+    expect(detail.lyDoChuaDuKetLuan).toContain('Q11_CHUA_CO_CROSSWALK');
+    expect(detail.lyDoChuaDuKetLuan).toContain('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE');
+    expect(detail.lyDoChuaDuKetLuan).not.toContain('Q11_CHUA_KHOA_TOAN_BO_MENH_DE');
+    expect(result.duocKetLuanNgay).toBe(false);
+    expect(result).not.toHaveProperty('ngayTot');
+
+    const day = tinhNgayDanSuTaiMuiGio(terms.tinhThoiDiemTietKhi(2026, TietKhi.LAP_DONG), tz);
+    const jie = ctrl().xemChungCuNgay(day, tz, 'Q11:SECTION_13');
+    const proof = jie.chiTietMucDaChon!.chungNhanTronMenhDeNguon!;
+    expect(proof.trangThai).toBe('CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET');
+    expect(proof.cacMenhDeNen[0]?.ketQuaDieuKien).not.toBe('CHUA_DU_CHUNG_CU');
+    expect(proof.cacMenhDeKy.every((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU')).toBe(true);
+    expect(jie.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).not.toContain('Q11:SECTION_13');
   });
 
   it('§47 鼓鑄: ten independent Q4/Q5/Q6/Q20 Ji with NO Yi or vertical, never Q10 day verdict', () => {
@@ -918,11 +982,12 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
     >;
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanNen).toBe('宜成日開日');
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanKy).toBe('忌無');
-    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(8);
+    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(9);
     expect(fullResponse.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
       'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
     );
     for (const [id, han, yi, ji] of [
+      ['Q11:SECTION_13', '布政事', '宜天恩', '忌月破平日收日閉日劫煞災煞月煞月刑月厭四廢'],
       ['Q11:SECTION_37', '療目', null, '忌閉日'],
       ['Q11:SECTION_38', '針刺', null, '忌血支血忌'],
       ['Q11:SECTION_47', '鼓鑄', null, '忌月破平日收日劫煞災煞月煞月刑月厭四廢九焦'],
