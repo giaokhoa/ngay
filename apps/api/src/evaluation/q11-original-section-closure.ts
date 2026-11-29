@@ -36,7 +36,7 @@ export type MenhDeGocQ11 =
   | { chuHan: string; loai: 'TRUC'; truc: ThapNhiTruc }
   | { chuHan: string; loai: 'YEU_TO'; maYeuTo: MaYeuTo }
   | { chuHan: string; loai: 'CHI_NGAY'; chi: DiaChi }
-  | { chuHan: string; loai: 'CHUA_KHOA'; maDieuKienNguon: 'Q11:SECTION_38:血忌' };
+  | { chuHan: string; loai: 'CHUA_KHOA'; maDieuKienNguon: string };
 
 interface MucNguonDaKhoaBienDichQ11 {
   maMucNguon: string;
@@ -53,6 +53,9 @@ interface MucNguonDaKhoaBienDichQ11 {
 
 /**
  * Exact WHOLE original Hán/Vietnamese source text, independently checked:
+ * - §11, §14 Việt I p847, Hán Q11 WYG_011-9a/9b:
+ *   same eleven original Yi, 忌無; 陽徳/隂徳 and seven named factor
+ *   date-oracles NOT independently admitted. Text certified ONLY.
  * - §37 Việt I p854, Hán WYG_011-16b (không có 宜, 忌閉日)
  * - §38 Việt I p854, Hán WYG_011-16b (không có 宜, 忌血支血忌):
  *   血支 checked Q4 p329 / 閉日, 血忌 source calendar oracle MISSING.
@@ -62,7 +65,35 @@ interface MucNguonDaKhoaBienDichQ11 {
  * Every other section must explicitly be null, not silently "complete"
  * merely because the existing 614 coded rules have a factor method.
  */
+// Q11 §11 and §14 print the SAME exact eleven Yi factors and 忌無.
+// All are transcribed from the Vietnamese T1 p847 and Hán WYG_011-9a/9b.
+// 陽徳/隂徳 have no certified original day oracle: UNKNOWN, not false.
+const NGUON_NEN_CHAN_CAP_VA_HINH_NGUC: readonly MenhDeGocQ11[] = Object.freeze([
+  { chuHan: '天徳', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_DUC },
+  { chuHan: '月徳', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_DUC },
+  { chuHan: '天徳合', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_DUC_HOP },
+  { chuHan: '月徳合', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_DUC_HOP },
+  { chuHan: '天恩', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_AN },
+  { chuHan: '天赦', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_XA },
+  { chuHan: '天願', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_NGUYEN },
+  { chuHan: '陽徳', loai: 'CHUA_KHOA', maDieuKienNguon: 'Q11:SOURCE:陽徳' },
+  { chuHan: '隂徳', loai: 'CHUA_KHOA', maDieuKienNguon: 'Q11:SOURCE:隂徳' },
+  { chuHan: '王日', loai: 'YEU_TO', maYeuTo: MaYeuTo.VUONG_NHAT },
+  { chuHan: '開日', loai: 'TRUC', truc: ThapNhiTruc.KHAI },
+]);
+
 const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.freeze([
+  {
+    maMucNguon: 'Q11:SECTION_11',
+    tieuDeHan: '施恩惠恤孤惸',
+    trangHanMoDau: '9a',
+    trangViet: 847,
+    nenHan: '宜天徳月徳天徳合月徳合天恩天赦天願陽徳隂徳王日開日',
+    kyHan: '忌無',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: NGUON_NEN_CHAN_CAP_VA_HINH_NGUC,
+    dieuKienKy: [],
+  },
   {
     maMucNguon: 'Q11:SECTION_13',
     tieuDeHan: '布政事',
@@ -88,6 +119,17 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
       { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
       { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
     ],
+  },
+  {
+    maMucNguon: 'Q11:SECTION_14',
+    tieuDeHan: '行惠愛雪寃枉緩刑獄',
+    trangHanMoDau: '9b',
+    trangViet: 847,
+    nenHan: '宜天徳月徳天徳合月徳合天恩天赦天願陽徳隂徳王日開日',
+    kyHan: '忌無',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: NGUON_NEN_CHAN_CAP_VA_HINH_NGUC,
+    dieuKienKy: [],
   },
   {
     maMucNguon: 'Q11:SECTION_17',
@@ -682,6 +724,24 @@ function chungNhanDungYeuToNguon(
     if (!proof.daKhoaNguon) throw new Error('Q11 §64 thiếu nguồn song bản Q6 往亡');
     return proof.coYeuTo;
   }
+  // §11 and §14 source-text contracts transcribe all eleven Yi,
+  // but we do NOT yet have independently admitted original-day oracles
+  // for these seven distinct names. Never infer a negative by absence
+  // in the factor pass or borrow a similar god's monthly formula.
+  // 天恩 (§13, Q5) and 開日 (Q4 officer) are handled independently.
+  if (
+    [
+      MaYeuTo.THIEN_DUC,
+      MaYeuTo.NGUYET_DUC,
+      MaYeuTo.THIEN_DUC_HOP,
+      MaYeuTo.NGUYET_DUC_HOP,
+      MaYeuTo.THIEN_XA,
+      MaYeuTo.THIEN_NGUYEN,
+      MaYeuTo.VUONG_NHAT,
+    ].includes(code)
+  ) {
+    return undefined;
+  }
   throw new Error('Q11 chưa có phép đọc yếu tố gốc trong chứng nhận trọn mục');
 }
 
@@ -780,7 +840,9 @@ export function chungNhanTronMenhDeNguonQ11(
         muc.maVerticalHienTai !== undefined ||
         rules.length !== 0 ||
         ![
+          'Q11:SECTION_11',
           'Q11:SECTION_13',
+          'Q11:SECTION_14',
           'Q11:SECTION_30',
           'Q11:SECTION_38',
           'Q11:SECTION_47',

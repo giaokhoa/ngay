@@ -82,7 +82,9 @@ export function ChungNhanNguonTronMucQ11({
       <strong>Điều kiện Kị gốc Quyển 11:</strong>
       {chungNhan.cacMenhDeKy.length === 0 ? (
         <p>
-          Không có dòng Kị riêng trong mục nguồn này (<span lang="zh-Hant">忌無</span>).
+          Không có dòng Kị riêng trong mục nguồn này (<span lang="zh-Hant">忌無</span>). Đây là chữ
+          Vô kị trong Quyển 11, không chứng nhận bất kỳ ngày nào là Nên khi mệnh đề Nên còn thiếu
+          oracle và Quyển 10 chưa cân.
         </p>
       ) : (
         <ul>

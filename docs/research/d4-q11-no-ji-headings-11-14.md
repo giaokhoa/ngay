@@ -1,0 +1,34 @@
+# D4 — Q11 §11 và §14: cùng mười một Nghi, Vô kị; trọn văn bản nhưng thiếu oracle ngày
+
+**Ngày 29/11/2026:** **13/73** mục Q11 khóa văn bản Việt–Hán; **10/73** mục đủ tất cả điều kiện nguồn trên ngày không giao tiết (không tăng ở bước này). §38 Huyết Kị chưa có oracle. **Q10 0/31 khoản full-day oracle**; chưa có quyền kết luận ngày.
+
+## Hai mục, hai chứng bản
+
+Đã mở trực tiếp ảnh PDF canonical **Việt Tập I trang in 847 / PDF page 854**. Đầu trang là **CHẨN CẤP KẺ ĐƠN CÔI** (§11), cuối trang là **LÀM VIỆC TỪ THIỆN – GIẢI OAN UỔNG – KHOAN HOÃN HÌNH NGỤC** (§14). Cả hai ghi **Nghi: Thiên đức, Nguyệt đức, Thiên đức hợp, Nguyệt đức hợp, Thiên ân, Thiên xá, Thiên nguyện, Dương đức, Âm đức, ngày Vượng, ngày Khai; Vô kị**. Giữa hai mục còn §12 Tuyên bố chính sự và §13 Ban bố chính sự, không gộp vào.
+
+- **Hán Q11 §11 施恩惠恤孤惸**, WYG_011-9a: Nghi **宜天徳月徳天徳合月徳合天恩天赦天願陽徳隂徳王日開日**, Kị **忌無**.
+- **Hán Q11 §14 行惠愛雪寃枉緩刑獄**, WYG_011-9b: **chính xác cùng một chuỗi Nghi và 忌無**.
+
+**忌無 (Vô kị) là không có câu Kị riêng trong mục Q11, KHÔNG xác nhận mọi ngày là Nên, hoặc loại bỏ Quyển 10 hay ngoại lệ Cát/Hung.** Dương Đức (陽徳) và Âm Đức (隂徳) là hai danh tính riêng, không mượn phép tính của Thiên Đức/Nguyệt Đức chỉ vì tên gần giống.
+
+## Một compiler gốc, không suy ngầm oracle
+
+Thêm một mảng **11 Nghi dùng chung** và hai hợp đồng nguồn vào **compiler original-section-closure Q11 hiện có**, mỗi hợp đồng giữ đúng tự Hán, heading, WYG page, Việt p847, đúng **0 Kị**, không có legacy vertical hoặc raw Yi/Ji. Hai chứng nhận đều **daKhoaVanBanHaiChungBan=true**, nhưng không được hoàn tất cho ngày.
+
+- **Thiên Ân/天恩**: 15 ngày Can Chi cố định Q5 đã chứng nguồn tại Việt Tập I p404 và Hán WYG_005-18b..19a ở bước §13; đọc được cả ngày đổi Chi tháng.
+- **Khai Nhật/開日**: 12 Trực Q4 đã kiểm, đọc được khi ngày không giao tiết. Ngày đổi Chi tháng giữ UNKNOWN cho cả ngày.
+- **Bảy factor có tên đã tồn tại** (Thiên Đức, Nguyệt Đức, Thiên Đức hợp, Nguyệt Đức hợp, Thiên Xá, Thiên Nguyện, Vượng Nhật) chưa được **compiler toàn mệnh đề** cấp oracle ngày độc lập, gồm cả chứng minh điều kiện không khớp, nên vẫn **CHUA_DU_CHUNG_CU**. Không lấy việc thiếu factor làm chứng âm tính.
+- **Dương Đức/陽徳 và Âm Đức/隂徳** hiện chưa có mã oracle đầy đủ, được giữ là **hai mệnh đề CHUA_KHOA riêng biệt** mang ID Q11:SOURCE:陽徳 và Q11:SOURCE:隂徳. Không dùng thế tên hay tạo thần sát giả.
+
+Do còn chín mệnh đề UNKNOWN, **cả §11 và §14 đều không bao giờ được đánh dấu đủ mọi điều kiện Q11 trong một ngày**. Trạng thái của ngày thường là CHUA_CO_ORACLE_DINH_NGAY_YEU_TO; ngày giao tiết là CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET. **duocKetLuanNgay=false** luôn giữ nguyên. Backend consistency và web/API đối chiếu chính xác 11 Yi, 0 Ji, hai UNKNOWN riêng, các blocker nguồn và bác những nỗ lực tạo raw rule hay kết luận chọn ngày.
+
+## Kiểm thử
+
+- **720 trường hợp = 12 Chi tháng × 60 Can Chi**: độc lập đối chiếu 15 ngày Thiên Ân Q5, Khai nhật Q4, và **9 UNKNOWN**; kiểm cả khớp/không khớp của hai điều kiện được phép đọc.
+- **365 ngày dân sự thật 2026**, một lượt factor pass/ngày; **36 ngày giao tiết = 12 tiết × ba múi giờ IANA**, Thiên Ân known, Khai nhật unknown.
+- **29 ngày tra hai chiều**, cùng source certificate của việc; kiểm chỉ chứng nhận đủ văn bản, không tăng danh sách mục đủ ngày.
+- Test backend, API HTTP, web: giả Vô kị thành Kị, đổi chuỗi Hán, xóa một Nghi, thay mã hoặc kết quả của Dương Đức/Âm Đức, giả hoàn tất ngày, tự sinh raw Nên/Kị, xóa blocker và giả verdict đều bị chặn.
+
+**Việc chưa hoàn thành:** tìm chính xác bảng nguyên thư Hán–Việt để định ngày cho **9 Nghi còn thiếu**, rồi chứng minh cả kết quả khớp lẫn không khớp và các mốc tiết khí; sau đó mới có thể nâng hai mục thành đủ điều kiện Q11. **Q10 vẫn 0/31**, và vẫn còn các quyển giờ/hướng/người chuyên biệt.
+
+Xem [§13 Ban bố chính sự](d4-q11-government-section-13.md), [§38 thiếu Huyết Kị](d4-q11-unmapped-source-only-section-38.md), [cổng Q10/Q11](d4-q10-q11-source-readiness-gate.md) và [source policy](../source-policy.md).

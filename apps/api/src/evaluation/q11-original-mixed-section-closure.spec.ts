@@ -211,7 +211,9 @@ describe('D4 three COMPLETE bilingual Q11 original-source sections through ONE m
       const out = bundle(date);
       const fullRows = out.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null);
       expect(fullRows.map((x) => x.maMucNguon)).toEqual([
+        'Q11:SECTION_11',
         'Q11:SECTION_13',
+        'Q11:SECTION_14',
         'Q11:SECTION_17',
         'Q11:SECTION_30',
         'Q11:SECTION_31',

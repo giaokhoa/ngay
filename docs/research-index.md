@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q11 §§11/14 — CÙNG 11 NGHI, VÔ KỊ, NHƯNG CHƯA ĐỦ ORACLE NGÀY:** [Việt T1 tr.847/PDF p854, Hán WYG_011-9a/9b: 宜天徳…陽徳隂徳…開日, 忌無](research/d4-q11-no-ji-headings-11-14.md). 720 tổ hợp, 365 ngày, 36 giao tiết; Dương Đức/Âm Đức và 7 yếu tố khác vẫn UNKNOWN. **13/73 Q11 đủ văn bản, chỉ 10/73 đủ điều kiện ngày ổn định, Q10 0/31 full-day**.
+
 > **D4 Q11 §31 KÊ GIƯỜNG — 1 NÊN NGUY, 14 KỊ:** [Việt T1 tr.852/PDF p859, Hán Q11 WYG_011-15a; Thiên Lại Q6 T1 p500, Ngũ Mộ Q5 T1 p435, Chi ngày 申日](research/d4-q11-bed-placement-section-31.md). 720 tổ hợp, 365 ngày, 36 giao tiết; **11/73 Q11 đủ chữ, 10/73 đủ điều kiện ngày ổn định, Q10 0/31 full-day**. Không cho chọn ngày.
 
 > **D4 §13 布政事 / BAN BỐ CHÍNH SỰ — 1 NÊN THIÊN ÂN, 10 KỊ:** [Việt T1 tr.847/PDF p854, Thiên Ân T1 p404/PDF p411, Hán WYG_011-9b/Q5 WYG_005-18b..19a; mười Kị Q4/Q5/Q6/Q20](research/d4-q11-government-section-13.md). 720 tổ hợp, 365 ngày, 36 giao tiết; Thiên Ân Can Chi cố định vẫn xác định được vào giao tiết. **10/73 mục Q11 đủ văn bản, 9/73 đủ điều kiện ngày không giao tiết, Q10 0/31 full-day**. Không kết luận chọn ngày.
