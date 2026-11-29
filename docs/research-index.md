@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q6 Địa Nang đính chính:** [Chọn đúng bảng 按 (48 chữ có 23 chữ sai trong bảng Lịch lệ lưu truyền), 12 tháng × 2 Can Chi](research/d4-q6-dianang-corrected-monthly.md), kiểm riêng nguồn Việt/Hán; 573→580 rule code đọc được, không phô chú.
+
 > **D4 7 bảng Chi tháng Q6:** [Phổ Hộ, Phúc Sinh, Thánh Tâm, Ích Hậu, Tục Thế, Du Họa và Thổ Phù theo oracle Việt/Hán](research/d4-q6-ritual-branch-monthly.md), chung 1 phép đọc Q11; 551→573 quy tắc code có phương pháp, không đồng nhất alias sai.
 
 > **D4 10 phương pháp Q5 dùng chung:** [Thiên Đức, Nguyệt Đức/Hợp, Nguyệt Ân, Thiên Nguyện/Xá/Ân, Tứ Tướng, Thời Đức; phân biệt ngày với quẻ](research/d4-q5-multiformula-provenance.md). 441→551 quy tắc code Q11 có phương pháp đọc, không giả bốn quẻ thành ngày.
