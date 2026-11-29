@@ -180,6 +180,8 @@ Prototype không thay thế verification của engine.
 5. REST adapter versioned cho calendar, annotations, lookup, selection
    search, source trace. API con cũ chưa xóa.
 
+**TIẾN ĐỘ D4 SHADOW KERNEL (29/11/2026):** [Một lượt pipeline phô chú chung PC02–11/19/22/24/25 có dấu vết](research/d4-unified-annotation-shadow.md), source-section Q11 → canonical link, không xóa Nên/Kị gốc; chỉ synthetic tests, **chưa nối production**.
+
 **TIẾN ĐỘ D4 PC07–11 (29/11/2026):** [Source-locked shadow quan hệ Kị nguồn → không chú Nên PC07/10, chặn PC08/09/11 khi chưa tách sub-action](research/d4-q10-conditional-no-nen.md). Trigger vẫn phải có nguồn độc lập; không chạy selection production.
 
 **TIẾN ĐỘ D4 PC02–06 (29/11/2026):** [Shadow proof ưu tiên Nên/Kị Q10, 8 việc khoản 6 và trạng thái cân bằng Có Nên riêng khoản 25](research/d4-q10-priority-proof.md); đã test cú pháp/ngoại lệ với bản Việt-Hán, chưa được nối runtime hay có independent date oracle.

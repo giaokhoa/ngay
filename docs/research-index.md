@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 một shadow kernel:** [Gộp PC02–11 có giới hạn với liên thông PC19/22/24/25, giữ Kị gốc và hai trạng thái cân bằng](research/d4-unified-annotation-shadow.md). Chưa có independent date oracle.
+
 > **D4 PC07–11:** [Chặn ghi Nên khi Kị liên quan theo nguồn; 3 khoản chặn do chưa tách việc con](research/d4-q10-conditional-no-nen.md). Chưa bật production.
 
 > **D4 Q10 ưu tiên phô chú:** [Shadow proof khoản 2–6, giữ Kị ngoại lệ và phân biệt cân bằng Có Nên khoản 25](research/d4-q10-priority-proof.md). Chưa chạy chọn ngày production.
