@@ -23,6 +23,36 @@ function taoController(): XemNgayController {
 }
 
 describe('XemNgayController', () => {
+  it('mọi hướng legacy được gắn giới hạn nguồn, không mạo danh phô chú/tuyển ngày hoàn chỉnh', () => {
+    const ctrl = taoController();
+    const ngay = ctrl.xemTamGoi('2026-11-27T05:00:00.000Z', 'Asia/Ho_Chi_Minh');
+    const thang = ctrl.xemThang('TAM_GOI', '2026', '11', 'Asia/Ho_Chi_Minh', '1984', 'false');
+    const tongQuan = ctrl.xemTongQuanThang('1984-06-15', '2026', '11', 'Asia/Ho_Chi_Minh');
+    const chiTiet = ctrl.xemChiTiet(
+      'XUAT_HANH',
+      '2026-11-27T05:00:00.000Z',
+      'Asia/Ho_Chi_Minh',
+      '1984',
+      'false',
+    );
+    const gioiHan = ngay.gioiHanNguon;
+    expect(gioiHan).toEqual({
+      phamVi: 'LEGACY_RULES_NOT_FULL_HIEP_KY_PHO_CHU',
+      trangThaiKetLuanSach: 'CHUA_DU_CHUNG_CU_Q10_Q11',
+      hoanTatPhoChuQ10: false,
+      hoanTatDungSuQ11: false,
+      coDuCoSoDeChonNgay: false,
+      moTa: expect.stringContaining('chưa phải kết luận ngày tốt/xấu'),
+    });
+    expect(thang.gioiHanNguon).toBe(gioiHan);
+    expect(tongQuan.gioiHanNguon).toBe(gioiHan);
+    expect(chiTiet.gioiHanNguon).toBe(gioiHan);
+    expect(chiTiet.ketQuaNgay.gioiHanNguon).toBe(gioiHan);
+    expect(thang.ngay).toHaveLength(30);
+    expect(tongQuan.ngay).toHaveLength(30);
+    expect(ngay.gioiHanNguon).not.toHaveProperty('duocTuyenChon');
+  });
+
   it('trả kết quả CUOI_HOI có explanation và source trace', () => {
     const result = taoController().xemCuoiHoi('2026-11-27T05:00:00.000Z', 'Asia/Ho_Chi_Minh');
 

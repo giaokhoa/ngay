@@ -28,6 +28,8 @@ ORACLE_MOT_PHAN, 13/36 CHUA_IMPLEMENT, 0 full**;
 `docs/research/q11-full-inventory.md` ghi **38/73 tested**.
 Đây là độ phủ kỹ thuật chứ không phải độ hoàn thiện trạch cát.
 
+**Cập nhật an toàn D5 (29/11/2026):** các adapter API chọn ngày legacy và UI dùng chung giờ [công bố trạng thái chưa đủ nguồn/phô chú](research/d5-legacy-outcome-scope.md) trên mọi kết quả cũ. Nhãn `TOT/TRUNG_BINH/...` vẫn tồn tại để giữ backward compatibility, **không còn được trình bày không có chú thích như verdict toàn sách**. Lịch pháp công khai root không bị thay đổi. Đây chưa phải migration sang common kernel.
+
 ## 2. Phần phải sửa trước UI và phần có thể làm song song
 
 **P0 source and domain design — bắt buộc trước refactor semantics:**

@@ -262,6 +262,8 @@ Prototype không thay thế verification của engine.
 
 ## D5 — Ra một sản phẩm dùng được, thay vì 38 trang rời (P0)
 
+**TIẾN ĐỘ D5 LEGACY SAFETY (29/11/2026):** [Mọi API chọn ngày cũ gắn nguồn đánh giá `LEGACY_RULES_NOT_FULL_HIEP_KY_PHO_CHU` và trạng thái thiếu chứng cứ, một cảnh báo UI chung trên 38 route/tổng quan](research/d5-legacy-outcome-scope.md). Không xóa điểm số/route cũ, không gọi chúng là kết luận đã qua Q10/Q11 đầy đủ; lịch công khai không ngày sinh tiếp tục độc lập.
+
 **D5.1** Đưa calendar API và giao diện lịch tháng/ngày không DOB
 vào root. Người dùng mở được hôm nay/chọn ngày bất kỳ. Dữ kiện lịch
 vẫn có kể cả khi phần phô chú mới kiểm được một số việc.

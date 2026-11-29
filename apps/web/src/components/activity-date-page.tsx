@@ -13,6 +13,7 @@ import {
   xemThangTheoNgaySinh,
 } from '../api/date-selection';
 import { DUONG_DAN } from '../routes';
+import { CanhBaoDanhGiaLegacy } from './legacy-evaluation-notice';
 
 const NHAN_YEU_TO: Readonly<Record<string, string>> = {
   THIEN_DUC: 'Thiên Đức',
@@ -198,6 +199,8 @@ export function TrangXemNgay({
           <p className="mo-ta">{moTa}</p>
         </div>
       </header>
+
+      <CanhBaoDanhGiaLegacy gioiHan={ketQuaThang?.gioiHanNguon ?? chiTietNgay?.gioiHanNguon} />
 
       <section className="ghi-chu-tuong-chu">
         <strong>Nhập ngày sinh đầy đủ để tự xác định năm Can-Chi.</strong>

@@ -10,6 +10,7 @@ import {
   xemTongQuanThang,
 } from '../api/date-selection';
 import { DUONG_DAN } from '../routes';
+import { CanhBaoDanhGiaLegacy } from '../components/legacy-evaluation-notice';
 
 const THU = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'] as const;
 
@@ -384,6 +385,8 @@ export function TrangChu() {
           </p>
         </div>
       </header>
+
+      <CanhBaoDanhGiaLegacy gioiHan={ketQua?.gioiHanNguon} />
 
       <form className="bo-chon-tong-quan" onSubmit={gui}>
         <label>

@@ -1,5 +1,7 @@
 # Research Index
 
+> **D5 ranh giới legacy:** [API chọn ngày theo 38 việc và tổng quan tháng cũ đều gắn tình trạng chưa qua toàn bộ phép Nghi Kị–Dụng sự; giao diện một cảnh báo dùng chung, không che lấp trạng thái thiếu nguồn](research/d5-legacy-outcome-scope.md). Không tạo vertical, không thay lịch pháp công khai.
+
 > **D1 Q10 PC23 sai khác hai chứng bản:** [Hán WYG_010-76a có khoản về khai kho/xuất hàng và 專忌; bản Việt Tập I p837 lược khoản này](research/d1-q10-pc23-vietnamese-omission.md). Registry chỉ giữ Hán cho PC23, chặn admission/runtime; không tự gán trang Việt kề bên thành chứng cứ của câu thiếu.
 
 > **D4 Nguyệt Phá liên quyển Q4/Q10/Q20:** [Một chứng cứ 月破, Hán 月建所衝 và Việt T2 Nguyệt biểu p311; Q10 có ngoại lệ](research/d4-q11-q20-nguyet-pha-cross-volume.md). Thêm 23 rule Q11 có phương pháp đọc gốc, 385→408/624, chưa phô chú.
