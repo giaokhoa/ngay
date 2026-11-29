@@ -180,6 +180,8 @@ Prototype không thay thế verification của engine.
 5. REST adapter versioned cho calendar, annotations, lookup, selection
    search, source trace. API con cũ chưa xóa.
 
+**TIẾN ĐỘ D4 PC15 (29/11/2026):** [Phép đổi nhãn Nên Tuyên → Bố khi Vãng vong có nguồn đã khóa](research/d4-q10-pc15-annotation-rename.md), giữ nguyên fact Q11/nguồn, không phán ngày; PC16 là scope khác chưa giải.
+
 **TIẾN ĐỘ D4 PC12 (29/11/2026):** [Bổ sung Cầu phúc → Cầu tự một chiều theo Hán Q10 WYG_010-74b](research/d4-q10-pc12-cau-phuc-cau-tu.md), 11 canonical Q11 IDs/13 link, cổng nguồn và test kernel, **chưa chạy production**.
 
 **TIẾN ĐỘ D4 SHADOW KERNEL (29/11/2026):** [Một lượt pipeline phô chú chung PC02–11/19/22/24/25 có dấu vết](research/d4-unified-annotation-shadow.md), source-section Q11 → canonical link, không xóa Nên/Kị gốc; chỉ synthetic tests, **chưa nối production**.
