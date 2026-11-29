@@ -62,7 +62,7 @@ export interface KetQuaPhoChuNenKyQ10 {
   trangThai: readonly DuKienPhoChuQ10[];
   vet: readonly VetPhoChuCoNguonQ10[];
   /** This is never a production rule activation or a day-selection decision. */
-  phamVi: 'SHADOW_Q10_KHOAN_02_11_CO_GIOI_HAN';
+  phamVi: 'SHADOW_Q10_KHOAN_02_13_CO_GIOI_HAN';
 }
 
 /** Q10 PC06 lists exactly these 8 original-book usages. */
@@ -92,7 +92,8 @@ export const UU_TIEN_CHU_NEN_Q10 = [
 ] as const;
 
 /**
- * PC07/PC10 suppress an 宜 note when a specifically related taboo is active.
+ * PC07/PC10 suppress an 宜 note under verified day-specific taboos;
+ * PC13 suppresses two 宜 notes when Q11 §9 itself has a verified annotated 忌.
  * These booleans MUST be supplied by a separately source-locked condition
  * engine; the raw clause does NOT license guessing Tian Gou / Yin or You dates.
  */
@@ -105,15 +106,24 @@ export interface NguCanKhoaQ10 {
 export const QUAN_HE_CHAN_NEN_Q10 = [
   {
     maKhoan: 'Q10:PHO_CHU_07',
+    canNguCanNgayRieng: true,
     maKyNguon: 'Q11:SECTION_01', // 祭祀
     maNenBiChan: ['Q11:SECTION_02', 'Q11:SECTION_03'], // Q10 求福/祈嗣, Q11 祈福/求嗣
     dieuKienNguonHan: '天狗寅日忌祭祀',
   },
   {
     maKhoan: 'Q10:PHO_CHU_10',
+    canNguCanNgayRieng: true,
     maKyNguon: 'Q11:SECTION_16', // 宴會
     maNenBiChan: ['Q11:SECTION_15'], // 慶賜賞賀
     dieuKienNguonHan: '酉日忌宴㑹',
+  },
+  {
+    maKhoan: 'Q10:PHO_CHU_13',
+    canNguCanNgayRieng: false,
+    maKyNguon: 'Q11:SECTION_09', // 詔命公卿招賢
+    maNenBiChan: ['Q11:SECTION_08', 'Q11:SECTION_10'], // 施恩封拜(襲爵受封同), 舉正直
+    dieuKienNguonHan: '忌詔命公卿招賢',
   },
 ] as const;
 
@@ -265,17 +275,20 @@ export function thuPhoChuNenKyQ10(
     }
   }
 
-  // PC07 and PC10: a verified taboo of source activity can suppress only
+  // PC07/10 (verified day triggers) and PC13 (verified Q11 taboo) suppress only
   // the stated 宜 annotation(s) of related targets. Does NOT erase raw 宜/忌.
   for (const rule of QUAN_HE_CHAN_NEN_Q10) {
     const nguCanDaGui = nguCan.find((item) => item.maKhoan === rule.maKhoan);
-    if (!nguCanDaGui) continue;
+    if (rule.canNguCanNgayRieng && !nguCanDaGui) continue;
 
     const nguon = map.get(rule.maKyNguon);
+    // PC13 is a direct taboo-to-annotation relation, not a date-triggered rule.
+    // An absent source is not an asserted Kị and must not create phantom traces.
+    if (!rule.canNguCanNgayRieng && !nguon) continue;
     for (const maDich of rule.maNenBiChan) {
       const dich = map.get(maDich);
       if (
-        !nguCanDaGui.daKhoaNguCan ||
+        (rule.canNguCanNgayRieng && !nguCanDaGui?.daKhoaNguCan) ||
         !nguon?.daKhoaNguon ||
         !dich?.daKhoaNguon ||
         nguon.phepCan === 'CHUA_KHOA_PHEP_CAN' ||
@@ -294,6 +307,6 @@ export function thuPhoChuNenKyQ10(
   return {
     trangThai: [...map.values()],
     vet,
-    phamVi: 'SHADOW_Q10_KHOAN_02_11_CO_GIOI_HAN',
+    phamVi: 'SHADOW_Q10_KHOAN_02_13_CO_GIOI_HAN',
   };
 }

@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q10 PC13:** [Kị 詔命公卿招賢 chặn chú Nên 施恩封拜/舉正直 theo nguồn; PC14 không suy ngược](research/d4-q10-pc13-taboo-source.md). Vẫn shadow, chưa date oracle.
+
 > **D4 Q10 khoản 15:** [Đổi nhãn Nên Tuyên chính sự → Bố chính sự khi gặp Vãng vong, chỉ là projection phô chú](research/d4-q10-pc15-annotation-rename.md). Không tạo quy tắc Nên mới.
 
 > **D4 PC12:** [Cầu phúc → Cầu tự, một chiều, 13 cạnh/11 canonical Q11 IDs trong cùng shadow kernel](research/d4-q10-pc12-cau-phuc-cau-tu.md). Runtime chưa bật.
