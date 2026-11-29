@@ -186,6 +186,8 @@ Prototype không thay thế verification của engine.
 5. REST adapter versioned cho calendar, annotations, lookup, selection
    search, source trace. API con cũ chưa xóa.
 
+**TIẾN ĐỘ D4 Q5 10 PHƯƠNG PHÁP NGUỒN (29/11/2026):** [Thiên Đức & 4 quẻ không có ngày, 4 thần theo Can tháng, Thiên Nguyện/Xá/Ân, Tứ Tướng, Thời Đức](research/d4-q5-multiformula-provenance.md). Trên cùng verifier Q11 và gate Q10 consistency, 441→551 code rule có method, còn 73; không tự thăng nguồn thành verdict.
+
 **TIẾN ĐỘ D4 Q6 ĐẠI THỜI/THIÊN LẠI (29/11/2026):** [Hai công thức Q6 Tứ Trọng, không phải 11 bảng thần sát Q6 trước đó](research/d4-q6-four-middle-branches.md). Nạp qua cùng monthly registry và oracle Hán/Việt, kiểm đủ 12×12, 365 ngày thật và 3 TZ; số rule code đọc được 408→441, chưa phô chú.
 
 **TIẾN ĐỘ D4 Q20 NGUYỆT PHÁ LIÊN QUYỂN (29/11/2026):** [Nguyệt Phá theo Q4, Hán Q10 và Việt/Hán Nguyệt biểu Q20; một source proof cho Q11](research/d4-q11-q20-nguyet-pha-cross-volume.md); mở phương pháp đọc 385→408 rule code có nguồn, còn 216 chưa method; không biến Kị nguồn thành ngày xấu khi Q10 có ngoại lệ.

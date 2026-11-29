@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 10 phương pháp Q5 dùng chung:** [Thiên Đức, Nguyệt Đức/Hợp, Nguyệt Ân, Thiên Nguyện/Xá/Ân, Tứ Tướng, Thời Đức; phân biệt ngày với quẻ](research/d4-q5-multiformula-provenance.md). 441→551 quy tắc code Q11 có phương pháp đọc, không giả bốn quẻ thành ngày.
+
 > **D4 Q6 hai vòng Tứ Trọng:** [Đại Thời/Hàm Trì và Thiên Lại/Trí Tử theo Hán Q6 và Việt Tập I trang 496/500](research/d4-q6-four-middle-branches.md), thêm 33 phương pháp đọc Q11 trong code 408→441/624; không biến witness thành phô chú.
 
 > **D8 tra cứu mức độ code thực tế:** [Một endpoint metadata cho 73 section Q11, nguồn Việt/Hán, số quy tắc đã mã hóa và số có phương pháp đọc; Q10 31 khoản/PC23 bị chặn](research/d8-q10-q11-public-implementation-evidence.md). Giao diện Tra cứu nguyên thư giải thích rõ đây KHÔNG phải tỷ lệ đầy đủ sách hay kết luận ngày tốt.

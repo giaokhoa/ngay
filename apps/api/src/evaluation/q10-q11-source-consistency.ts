@@ -1,6 +1,7 @@
 import { CanChi } from '../calendar/domain/sexagenary-cycle';
 import { ThapNhiTruc } from '../calendar/domain/twelve-officer';
 import { MaYeuTo } from '../factors/domain/factor-code';
+import { kiemTraNguonQ5MoRong, layDacTaNguonQ5MoRong } from '../factors/q5-extended-source-proof';
 import {
   kiemTraNguyetPhaTheoNguyetBieuQ20,
   layDacTaNguyetPhaLienQuyenQ11,
@@ -120,6 +121,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
               (layDacTaYeuToThangDaKhoaQ11(trace.maYeuTo) !== null ||
                 layDacTaYeuToTrucDaKhoaQ11(trace.maYeuTo) !== null ||
                 layDacTaCanChiQ5DaKhoaQ11(trace.maYeuTo)?.canChiThangRequired ||
+                layDacTaNguonQ5MoRong(trace.maYeuTo)?.canChiThangRequired ||
                 layDacTaNguyetPhaLienQuyenQ11(trace.maYeuTo) !== null))
           ) {
             throw new Error('Q10/Q11 mâu thuẫn chứng cứ thần sát tháng');
@@ -134,6 +136,18 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
             );
             if (!proof.coYeuTo || !proof.daKhoaNguon) {
               throw new Error('Q10/Q11 mâu thuẫn nguồn Nguyệt Phá Nguyệt biểu Q20');
+            }
+          }
+          const q5Extended = layDacTaNguonQ5MoRong(trace.maYeuTo);
+          if (q5Extended) {
+            const proof = kiemTraNguonQ5MoRong(
+              q5Extended,
+              factors,
+              canChiNgay,
+              q10.ngay.chiThangTaiGiuaNgay,
+            );
+            if (!proof.coPhepDocNgay || !proof.coYeuTo || !proof.daKhoaNguon) {
+              throw new Error('Q10/Q11 mâu thuẫn nguồn Q5 Can Chi / Tứ Tướng / Thời Đức');
             }
           }
           const q5Spec = layDacTaCanChiQ5DaKhoaQ11(trace.maYeuTo);
