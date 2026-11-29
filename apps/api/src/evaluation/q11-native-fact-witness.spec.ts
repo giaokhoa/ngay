@@ -92,7 +92,13 @@ describe('Q11: chứng cứ Nên/Kị gốc TỪNG rule cho 3 section táng, ch�
             ),
           ).toBe(true);
           expect(trace.nguonYeuTo.every((ref) => ref.daXacMinh)).toBe(true);
-          expect(trace.tacDong).toBe(TacDongDungSu.NEN);
+          if ([MaYeuTo.O_PHE, MaYeuTo.O_PHE_DOI].some((ma) => ma === trace.maYeuTo)) {
+            expect(trace.tacDong).toBe(TacDongDungSu.NEN);
+          }
+          if (trace.maYeuTo === MaYeuTo.TRONG_NHAT) {
+            // Verified Q5 重日 is a Kị of 破土, not part of the 鳴吠 Yi fixture.
+            expect(trace.tacDong).toBe(TacDongDungSu.KY);
+          }
         }
       }
     }
