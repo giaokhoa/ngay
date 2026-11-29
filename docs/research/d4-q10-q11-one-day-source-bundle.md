@@ -40,7 +40,8 @@ Như vậy:
 
 **Ranh giới chưa được mở:** chưa giải đủ 73 nguồn Q11, chưa cân cát–hung Q10, các ngoại lệ `遇德猶忌` và quy định 31 khoản, các mệnh đề cần ngày âm/giờ/định hướng/tương chủ theo Q33/Q34. Đây là một nguồn chứng cứ theo sách, **không có cơ sở để public kết luận tốt/xấu**.
 
-Xem [Thập nhị Trực gốc Q11](d4-q11-twelve-officer-witness.md),
+Xem [Can Chi ngày làm raw rule Q11](d4-q11-day-stem-branch-witness.md),
+[Thập nhị Trực gốc Q11](d4-q11-twelve-officer-witness.md),
 [Q11 một chỉ mục](d4-q11-one-book-index.md),
 [Nguyệt yếm / Vãng vong Q11](d4-q11-month-factor-witness.md),
 [Nguyệt yếm Q10 ngày thực](d4-q10-pc16-real-day-evidence.md).
