@@ -29,7 +29,7 @@ const c = (tinhTrang: CanCuKhaiNhatPC27['tinhTrang']): CanCuKhaiNhatPC27 => ({
 });
 
 const thu = (entries: readonly DuKienPhoChuQ10[], tinhTrang: CanCuKhaiNhatPC27['tinhTrang']) =>
-  thuKernelPhoChuQ10Shadow(entries, [], [], undefined, c(tinhTrang));
+  thuKernelPhoChuQ10Shadow(entries, { ngayKhaiPC27: c(tinhTrang) });
 
 describe('Q10 PC27 開日: chỉ xử lý lớp Nên đã rõ, không xóa Kị khi thiếu oracle 遇忌', () => {
   it('nguồn Q10 p837 WYG_010-76b, Q11 ba mục nguyên bản', () => {
@@ -118,9 +118,11 @@ describe('Q10 PC27 開日: chỉ xử lý lớp Nên đã rõ, không xóa Kị 
     const empty = thuKernelPhoChuQ10Shadow([item(71)]);
     expect(empty.vetKhaiNhatPC27).toEqual([]);
     expect(() =>
-      thuKernelPhoChuQ10Shadow([item(71)], [], [], undefined, {
-        maKhoan: 'Q10:PHO_CHU_27',
-        tinhTrang: 'TU_DONG_TINH_NGAY' as never,
+      thuKernelPhoChuQ10Shadow([item(71)], {
+        ngayKhaiPC27: {
+          maKhoan: 'Q10:PHO_CHU_27',
+          tinhTrang: 'TU_DONG_TINH_NGAY' as never,
+        },
       }),
     ).toThrow('Nguồn/điều kiện Q10 PC27 không hợp lệ');
   });

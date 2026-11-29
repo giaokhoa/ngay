@@ -35,11 +35,9 @@ describe('D4: một kernel phô chú Q10 SHADOW, dùng source IDs Q11 và trace 
     expect(source).toBe('凡宜宣政事之日遇往亡則改宣為布');
     const input = [d(12), d(13, { coNenGoc: false, chuNen: false })];
     const original = JSON.stringify(input);
-    const result = thuKernelPhoChuQ10Shadow(
-      input,
-      [],
-      [{ maKhoan: 'Q10:PHO_CHU_15', daKhoaVangVong: true }],
-    );
+    const result = thuKernelPhoChuQ10Shadow(input, {
+      doiNhan: [{ maKhoan: 'Q10:PHO_CHU_15', daKhoaVangVong: true }],
+    });
     expect(result.vetDoiNhanNen).toEqual([
       {
         maKhoan: 'Q10:PHO_CHU_15',
@@ -54,11 +52,9 @@ describe('D4: một kernel phô chú Q10 SHADOW, dùng source IDs Q11 và trace 
   });
 
   it('PC02 rồi PC15: hai Nên cùng có nguồn → PC02 bỏ Nên Bố, PC15 chiếu nhãn sang Bố', () => {
-    const result = thuKernelPhoChuQ10Shadow(
-      [d(12), d(13)],
-      [],
-      [{ maKhoan: 'Q10:PHO_CHU_15', daKhoaVangVong: true }],
-    );
+    const result = thuKernelPhoChuQ10Shadow([d(12), d(13)], {
+      doiNhan: [{ maKhoan: 'Q10:PHO_CHU_15', daKhoaVangVong: true }],
+    });
     expect(motViec(result, 12)?.chuNen).toBe(true);
     expect(motViec(result, 13)?.chuNen).toBe(false);
     expect(result.vetNenKy.some((v) => v.maKhoan === 'Q10:PHO_CHU_02')).toBe(true);
@@ -66,46 +62,36 @@ describe('D4: một kernel phô chú Q10 SHADOW, dùng source IDs Q11 và trace 
   });
 
   it('PC15 không chạy khi chưa chứng minh Vãng vong, thiếu Nên tuyên, hoặc không có nguồn', () => {
-    const unknown = thuKernelPhoChuQ10Shadow(
-      [d(12)],
-      [],
-      [{ maKhoan: 'Q10:PHO_CHU_15', daKhoaVangVong: false }],
-    );
+    const unknown = thuKernelPhoChuQ10Shadow([d(12)], {
+      doiNhan: [{ maKhoan: 'Q10:PHO_CHU_15', daKhoaVangVong: false }],
+    });
     expect(unknown.vetDoiNhanNen[0]?.maNhanDuocGhi).toBeNull();
     expect(unknown.vetDoiNhanNen[0]?.trangThai).toBe('CHUA_KHOA_VANG_VONG_HOAC_NGUON');
 
-    const noPositive = thuKernelPhoChuQ10Shadow(
-      [d(12, { coNenGoc: false, chuNen: false })],
-      [],
-      [{ maKhoan: 'Q10:PHO_CHU_15', daKhoaVangVong: true }],
-    );
+    const noPositive = thuKernelPhoChuQ10Shadow([d(12, { coNenGoc: false, chuNen: false })], {
+      doiNhan: [{ maKhoan: 'Q10:PHO_CHU_15', daKhoaVangVong: true }],
+    });
     expect(noPositive.vetDoiNhanNen[0]?.trangThai).toBe('KHONG_CO_NEN_DE_DOI');
 
-    const missing = thuKernelPhoChuQ10Shadow(
-      [],
-      [],
-      [{ maKhoan: 'Q10:PHO_CHU_15', daKhoaVangVong: true }],
-    );
+    const missing = thuKernelPhoChuQ10Shadow([], {
+      doiNhan: [{ maKhoan: 'Q10:PHO_CHU_15', daKhoaVangVong: true }],
+    });
     expect(missing.vetDoiNhanNen[0]?.trangThai).toBe('CHUA_KHOA_VANG_VONG_HOAC_NGUON');
     expect(missing.trangThai).toEqual([]);
   });
 
   it('PC15 chỉ chấp nhận một trigger cùng khoản, không tạo trạng thái ngày tốt/xấu', () => {
     expect(() =>
-      thuKernelPhoChuQ10Shadow(
-        [d(12)],
-        [],
-        [
+      thuKernelPhoChuQ10Shadow([d(12)], {
+        doiNhan: [
           { maKhoan: 'Q10:PHO_CHU_15', daKhoaVangVong: true },
           { maKhoan: 'Q10:PHO_CHU_15', daKhoaVangVong: false },
         ],
-      ),
+      }),
     ).toThrow('Trùng hoặc chưa hỗ trợ');
-    const out = thuKernelPhoChuQ10Shadow(
-      [d(12)],
-      [],
-      [{ maKhoan: 'Q10:PHO_CHU_15', daKhoaVangVong: true }],
-    );
+    const out = thuKernelPhoChuQ10Shadow([d(12)], {
+      doiNhan: [{ maKhoan: 'Q10:PHO_CHU_15', daKhoaVangVong: true }],
+    });
     expect(out).not.toHaveProperty('ngayTot');
     expect(out).not.toHaveProperty('khaNangTuyenChon');
   });
@@ -198,10 +184,9 @@ describe('D4: một kernel phô chú Q10 SHADOW, dùng source IDs Q11 và trace 
   });
 
   it('PC07 sử dụng cùng trạng thái nguồn trước các quan hệ canonical khác', () => {
-    const res = thuKernelPhoChuQ10Shadow(
-      [theoKy(1), d(2), d(3)],
-      [{ maKhoan: 'Q10:PHO_CHU_07', daKhoaNguCan: true }],
-    );
+    const res = thuKernelPhoChuQ10Shadow([theoKy(1), d(2), d(3)], {
+      nguCan: [{ maKhoan: 'Q10:PHO_CHU_07', daKhoaNguCan: true }],
+    });
     expect(motViec(res, 2)?.chuNen).toBe(false);
     expect(motViec(res, 3)?.chuNen).toBe(false);
     expect(res.vetNenKy.some((v) => v.maKhoan === 'Q10:PHO_CHU_07')).toBe(true);

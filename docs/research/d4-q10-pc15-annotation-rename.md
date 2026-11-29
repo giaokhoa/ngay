@@ -23,8 +23,7 @@
 
 ## Triển khai vào một kernel chung
 
-Thêm tham số tùy chọn thứ ba `doiNhan` vào
-`thuKernelPhoChuQ10Shadow(...)`.
+Truyền trường `context.doiNhan` trong đối tượng chứng cứ có kiểu `NguCanPhoChuQ10` cho `thuKernelPhoChuQ10Shadow(...)`.
 `NguCanDoiNhanQ10` có `maKhoan=Q10:PHO_CHU_15` và cờ
 `daKhoaVangVong`; bắt buộc nơi tính thần sát có oracle
 độc lập mới được cấp cờ này ngoài fixture test.

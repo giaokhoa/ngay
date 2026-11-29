@@ -22,6 +22,8 @@ trang in **839** (Dụng sự), Hán pinned Q10 `鋪註條例`
 
 `apps/api/src/evaluation/q10-annotation-unified-shadow.ts`:
 
+Mọi chứng cứ phụ thuộc ngày/thần sát được truyền bằng **một đối tượng `NguCanPhoChuQ10` có kiểu**, không mở rộng danh sách đối số theo từng khoản. Xem [hợp đồng context chung](d4-q10-single-context-contract.md).
+
 1. Nhận tập `DuKienPhoChuQ10[]` có source-section IDs
    `Q11:SECTION_XX`, kết quả cân và các trigger
    _được khai đã khóa_. Không nhận điểm số UI hoặc

@@ -22,8 +22,7 @@
 
 ## Một điều kiện nguồn, hai hiệu ứng — không thêm evaluator
 
-Thêm **tham số tuỳ chọn thứ tư**
-`nguyetYemPC16` cho `thuKernelPhoChuQ10Shadow`,
+Truyền **`context.nguyetYemPC16`** thuộc đối tượng ngữ cảnh có kiểu `NguCanPhoChuQ10` cho `thuKernelPhoChuQ10Shadow`,
 và **một** bảng `MUC_Q11_KHONG_CHU_NEN_PC16` gồm đúng 4
 source-section IDs. Tuyệt đối không tạo endpoint hoạt động
 `/pc16` hay một bộ chấm ngày riêng.

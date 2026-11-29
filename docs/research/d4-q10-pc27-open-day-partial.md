@@ -19,8 +19,7 @@
 
 ## Phạm vi của phép thử code
 
-Một tham số tùy chọn `ngayKhaiPC27` được truyền vào
-`thuKernelPhoChuQ10Shadow`, sau PC16, cùng kernel chung;
+Chứng cứ `context.ngayKhaiPC27` được truyền trong cùng đối tượng ngữ cảnh `NguCanPhoChuQ10` cho `thuKernelPhoChuQ10Shadow`, sau PC16, cùng kernel chung;
 **không** có evaluator/endpoint riêng hoặc thay source Q11.
 
 - Ba trạng thái tách biệt:

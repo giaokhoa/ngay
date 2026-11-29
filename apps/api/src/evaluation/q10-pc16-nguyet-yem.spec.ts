@@ -51,7 +51,7 @@ describe('Q10 PC16 月厭: một nguồn chứng minh hai phép phô chú', () =
   it('verified Nguyệt yếm Kị Hành hạnh/Thượng quan → lược bốn Nên, đổi nhãn Tuyên→Bố', () => {
     const original = [source(6), source(8), source(9), source(10), source(12), source(13)];
     const snapshot = JSON.stringify(original);
-    const result = thuKernelPhoChuQ10Shadow(original, [], [], daPham());
+    const result = thuKernelPhoChuQ10Shadow(original, { nguyetYemPC16: daPham() });
     for (const n of [6, 8, 9, 10]) {
       expect(ket(result, n)).toMatchObject({ chuNen: false, coNenGoc: true });
     }
@@ -76,9 +76,7 @@ describe('Q10 PC16 月厭: một nguồn chứng minh hai phép phô chú', () =
   it('CHƯA xác minh Nguyệt yếm: không áp dù source mục nào vẫn có Nên', () => {
     const result = thuKernelPhoChuQ10Shadow(
       [source(6), source(8), source(9), source(10), source(12)],
-      [],
-      [],
-      nguyenYem('CHUA_XAC_MINH'),
+      { nguyetYemPC16: nguyenYem('CHUA_XAC_MINH') },
     );
     expect([6, 8, 9, 10].map((n) => ket(result, n)?.chuNen)).toEqual([true, true, true, true]);
     expect(result.vetNguCanPC16.map((x) => x.ketQua)).toEqual(
@@ -88,12 +86,9 @@ describe('Q10 PC16 月厭: một nguồn chứng minh hai phép phô chú', () =
   });
 
   it('đã xác minh KHÔNG phạm Nguyệt yếm: phân biệt rõ với thiếu chứng cứ', () => {
-    const result = thuKernelPhoChuQ10Shadow(
-      [source(6), source(12)],
-      [],
-      [],
-      nguyenYem('DA_XAC_MINH_KHONG_PHAM'),
-    );
+    const result = thuKernelPhoChuQ10Shadow([source(6), source(12)], {
+      nguyetYemPC16: nguyenYem('DA_XAC_MINH_KHONG_PHAM'),
+    });
     expect(ket(result, 6)?.chuNen).toBe(true);
     expect(ket(result, 12)?.chuNen).toBe(true);
     expect(result.vetNguCanPC16[0]?.ketQua).toBe('DA_XAC_MINH_KHONG_PHAM');
@@ -103,9 +98,7 @@ describe('Q10 PC16 月厭: một nguồn chứng minh hai phép phô chú', () =
   it('đủ trigger nhưng thiếu target Q11/khóa nguồn → không tạo kết luận hay hoạt động', () => {
     const result = thuKernelPhoChuQ10Shadow(
       [source(6, { daKhoaNguon: false }), source(12, { daKhoaNguon: false })],
-      [],
-      [],
-      daPham(),
+      { nguyetYemPC16: daPham() },
     );
     expect(result.trangThai).toHaveLength(2);
     expect(ket(result, 6)?.chuNen).toBe(true);
@@ -119,9 +112,7 @@ describe('Q10 PC16 月厭: một nguồn chứng minh hai phép phô chú', () =
   it('đủ điều kiện nhưng Nên đã không ghi trước đó thì không phát sinh Nên khác', () => {
     const result = thuKernelPhoChuQ10Shadow(
       [source(6, { chuNen: false }), source(12, { chuNen: false })],
-      [],
-      [],
-      daPham(),
+      { nguyetYemPC16: daPham() },
     );
     expect(result.vetNguCanPC16[0]?.ketQua).toBe('KHONG_CO_CHU_NEN');
     expect(result.vetDoiNhanNen[0]?.trangThai).toBe('KHONG_CO_NEN_DE_DOI');
@@ -131,9 +122,7 @@ describe('Q10 PC16 月厭: một nguồn chứng minh hai phép phô chú', () =
   it('PC15 Vãng vong và PC16 Nguyệt yếm có trace nguồn riêng nhưng không thêm Nên gốc', () => {
     const result = thuKernelPhoChuQ10Shadow(
       [source(12), source(13, { coNenGoc: false, chuNen: false })],
-      [],
-      [{ maKhoan: 'Q10:PHO_CHU_15', daKhoaVangVong: true }],
-      daPham(),
+      { doiNhan: [{ maKhoan: 'Q10:PHO_CHU_15', daKhoaVangVong: true }], nguyetYemPC16: daPham() },
     );
     expect(result.vetDoiNhanNen.map((x) => x.maKhoan)).toEqual([
       'Q10:PHO_CHU_15',
@@ -156,9 +145,11 @@ describe('Q10 PC16 月厭: một nguồn chứng minh hai phép phô chú', () =
 
   it('không chấp nhận một trạng thái proof ngoài enum được khai', () => {
     expect(() =>
-      thuKernelPhoChuQ10Shadow([source(6)], [], [], {
-        maKhoan: 'Q10:PHO_CHU_16',
-        tinhTrang: 'TU_DONG_BAT_THEO_NGAY' as never,
+      thuKernelPhoChuQ10Shadow([source(6)], {
+        nguyetYemPC16: {
+          maKhoan: 'Q10:PHO_CHU_16',
+          tinhTrang: 'TU_DONG_BAT_THEO_NGAY' as never,
+        },
       }),
     ).toThrow('Nguồn/điều kiện Q10 PC16 không hợp lệ');
   });
