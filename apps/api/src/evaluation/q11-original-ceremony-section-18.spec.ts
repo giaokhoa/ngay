@@ -166,7 +166,7 @@ describe('D4 Q11 §18 冠帶: full 1 Yi, 13 Ji, independent Q10 Sửu and explic
         r = row(b),
         cert = r.chungNhanTronMenhDeNguon!;
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(35);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(36);
       expect(r.soRuleChuaDuNguon).toBe(0);
       expect(cert.cacMenhDeKy.map((x) => x.chuHan)).toEqual(ji);
       expect(cert.duocKetLuanNgay).toBe(false);

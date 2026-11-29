@@ -919,6 +919,39 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     ],
   },
   {
+    // Hán WYG_011-24a, Việt T1 p860–861/PDF867–868:
+    // the entire 雨水後立夏前 and 執/危/收 Yi is ONE seasonal conjunction.
+    // Q11 original has 12 Ji; 生氣 remains UNKNOWN in source-day admission.
+    maMucNguon: 'Q11:SECTION_66',
+    tieuDeHan: '取魚',
+    trangHanMoDau: '24a',
+    trangViet: 860,
+    nenHan: '宜雨水後立夏前執日危日收日',
+    kyHan: '忌天徳月徳天徳合月徳合天赦生氣招搖咸池八風九坎往亡觸水龍',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: [
+      {
+        chuHan: '雨水後立夏前執日危日收日',
+        loai: 'CHUA_KHOA',
+        maDieuKienNguon: 'Q11:SECTION_66:WINDOW_AND_OFFICERS',
+      },
+    ],
+    dieuKienKy: [
+      { chuHan: '天徳', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_DUC },
+      { chuHan: '月徳', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_DUC },
+      { chuHan: '天徳合', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_DUC_HOP },
+      { chuHan: '月徳合', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_DUC_HOP },
+      { chuHan: '天赦', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_XA },
+      { chuHan: '生氣', loai: 'CHUA_KHOA', maDieuKienNguon: 'Q11:SECTION_66:生氣' },
+      { chuHan: '招搖', loai: 'YEU_TO', maYeuTo: MaYeuTo.CHIEU_DIEU },
+      { chuHan: '咸池', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAI_THOI },
+      { chuHan: '八風', loai: 'YEU_TO', maYeuTo: MaYeuTo.BAT_PHONG },
+      { chuHan: '九坎', loai: 'YEU_TO', maYeuTo: MaYeuTo.CUU_KHAM },
+      { chuHan: '往亡', loai: 'YEU_TO', maYeuTo: MaYeuTo.VANG_VONG },
+      { chuHan: '觸水龍', loai: 'YEU_TO', maYeuTo: MaYeuTo.XUC_THUY_LONG },
+    ],
+  },
+  {
     maMucNguon: 'Q11:SECTION_64',
     tieuDeHan: '捕捉',
     trangHanMoDau: '23b',
@@ -2017,22 +2050,35 @@ export function chungNhanTronMenhDeNguonQ11(
               ? 'KHONG_CO_DONG_KI_RIENG'
               : '') &&
         !(
-          // The exact Q11 §65 source span is a *single* seasonal-conjunctive
-          // UNKNOWN proposition. We admit its TEXT, never its day semantics.
+          // Exact Q11 §65 source span is one seasonal-conjunctive
+          // UNKNOWN proposition; §66 follows the same strict grammar below.
           // Other KHOANG_TIET_KHI headings still fail this contract guard.
-          contract.maMucNguon === 'Q11:SECTION_65' &&
-          x === 'KHOANG_TIET_KHI' &&
-          contract.nenHan === '宜霜降後立春前執日危日收日' &&
-          contract.dieuKienNen.length === 1 &&
-          contract.dieuKienNen[0]?.loai === 'CHUA_KHOA' &&
-          contract.dieuKienNen[0]?.chuHan === '霜降後立春前執日危日收日' &&
-          layDauHieuNguPhapHanMucQ11(muc.maMucNguon)?.dauHieu.some(
-            (marker) =>
-              marker.loai === 'KHOANG_TIET_KHI' &&
-              marker.phia === 'YI' &&
-              marker.chuHanNguon === '霜降後立春前' &&
-              marker.viTri === 1,
-          )
+          (contract.maMucNguon === 'Q11:SECTION_65' &&
+            x === 'KHOANG_TIET_KHI' &&
+            contract.nenHan === '宜霜降後立春前執日危日收日' &&
+            contract.dieuKienNen.length === 1 &&
+            contract.dieuKienNen[0]?.loai === 'CHUA_KHOA' &&
+            contract.dieuKienNen[0]?.chuHan === '霜降後立春前執日危日收日' &&
+            layDauHieuNguPhapHanMucQ11(muc.maMucNguon)?.dauHieu.some(
+              (marker) =>
+                marker.loai === 'KHOANG_TIET_KHI' &&
+                marker.phia === 'YI' &&
+                marker.chuHanNguon === '霜降後立春前' &&
+                marker.viTri === 1,
+            )) ||
+          (contract.maMucNguon === 'Q11:SECTION_66' &&
+            x === 'KHOANG_TIET_KHI' &&
+            contract.nenHan === '宜雨水後立夏前執日危日收日' &&
+            contract.dieuKienNen.length === 1 &&
+            contract.dieuKienNen[0]?.loai === 'CHUA_KHOA' &&
+            contract.dieuKienNen[0]?.chuHan === '雨水後立夏前執日危日收日' &&
+            layDauHieuNguPhapHanMucQ11(muc.maMucNguon)?.dauHieu.some(
+              (marker) =>
+                marker.loai === 'KHOANG_TIET_KHI' &&
+                marker.phia === 'YI' &&
+                marker.chuHanNguon === '雨水後立夏前' &&
+                marker.viTri === 1,
+            ))
         ),
     ) ||
     (contract.nenHan === null &&
@@ -2073,6 +2119,7 @@ export function chungNhanTronMenhDeNguonQ11(
           'Q11:SECTION_49',
           'Q11:SECTION_50',
           'Q11:SECTION_65', // seasonal conjunction stays UNKNOWN; no vertical
+          'Q11:SECTION_66', // seasonal conjunction stays UNKNOWN; no vertical
         ].includes(contract.maMucNguon))
   ) {
     throw new Error('Mục Q11 đã khóa không còn đúng toàn văn Hán–Việt và bộ rule gốc');
