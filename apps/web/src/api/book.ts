@@ -284,6 +284,7 @@ export interface QuanHeNguonPhamViQ10Q11Api {
 export type MenhDeNguonDaKhoaQ11Api = (
   | { chuHan: string; loai: 'TRUC'; truc: string }
   | { chuHan: string; loai: 'YEU_TO'; maYeuTo: string }
+  | { chuHan: string; loai: 'CHUA_KHOA'; maDieuKienNguon: string }
 ) & {
   ketQuaDieuKien: 'KHOP_DIEU_KIEN' | 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
 };
@@ -299,7 +300,10 @@ export interface ChungNhanTronMenhDeNguonQ11Api {
   cacMenhDeKy: readonly MenhDeNguonDaKhoaQ11Api[];
   soMenhDeKyGoc: number;
   daKhoaVanBanHaiChungBan: true;
-  trangThai: 'DA_KHOA_MENH_DE_TRONG_NGAY' | 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET';
+  trangThai:
+    | 'DA_KHOA_MENH_DE_TRONG_NGAY'
+    | 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET'
+    | 'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO';
   daKhoaToanBoMucQ11TrongNgay: boolean;
   duocKetLuanNgay: false;
 }
@@ -421,8 +425,9 @@ const originalNguonTronMucQ11: Readonly<
       vietPage: number;
       nen: string | null;
       ky: string;
-      yi: readonly { chuHan: string; loai: 'TRUC' | 'YEU_TO'; ma: string }[];
-      ji: readonly { chuHan: string; loai: 'TRUC' | 'YEU_TO'; ma: string }[];
+      sourceOnly?: true;
+      yi: readonly { chuHan: string; loai: 'TRUC' | 'YEU_TO' | 'CHUA_KHOA'; ma: string }[];
+      ji: readonly { chuHan: string; loai: 'TRUC' | 'YEU_TO' | 'CHUA_KHOA'; ma: string }[];
     }
   >
 > = {
@@ -446,6 +451,19 @@ const originalNguonTronMucQ11: Readonly<
     ky: '忌閉日',
     yi: [],
     ji: [{ chuHan: '閉日', loai: 'TRUC', ma: 'BE' }],
+  },
+  'Q11:SECTION_38': {
+    name: '針刺',
+    hanPage: '16b',
+    vietPage: 854,
+    nen: null,
+    ky: '忌血支血忌',
+    sourceOnly: true,
+    yi: [],
+    ji: [
+      { chuHan: '血支', loai: 'YEU_TO', ma: 'HUYET_CHI' },
+      { chuHan: '血忌', loai: 'CHUA_KHOA', ma: 'Q11:SECTION_38:血忌' },
+    ],
   },
   'Q11:SECTION_59': {
     name: '掃舍宇',
@@ -475,7 +493,7 @@ const originalNguonTronMucQ11: Readonly<
 
 function kiemTraTapMenhDeGoc(
   actual: readonly MenhDeNguonDaKhoaQ11Api[],
-  expected: readonly { chuHan: string; loai: 'TRUC' | 'YEU_TO'; ma: string }[],
+  expected: readonly { chuHan: string; loai: 'TRUC' | 'YEU_TO' | 'CHUA_KHOA'; ma: string }[],
 ): boolean {
   if (!Array.isArray(actual) || actual.length !== expected.length) return false;
   return expected.every((e, i) => {
@@ -489,7 +507,11 @@ function kiemTraTapMenhDeGoc(
       )
     )
       return false;
-    return clause.loai === 'TRUC' ? clause.truc === e.ma : clause.maYeuTo === e.ma;
+    return clause.loai === 'TRUC'
+      ? clause.truc === e.ma
+      : clause.loai === 'YEU_TO'
+        ? clause.maYeuTo === e.ma
+        : clause.maDieuKienNguon === e.ma && clause.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU';
   });
 }
 
@@ -519,6 +541,20 @@ export function kiemTraChungNhanTronNguonQ11(
   const clauses = [...certificate.cacMenhDeNen, ...certificate.cacMenhDeKy];
   const complete = clauses.every((c) => c.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU');
   if (complete !== certificate.daKhoaToanBoMucQ11TrongNgay) return false;
+  if (source.sourceOnly) {
+    // The fifth bilingual original is TEXT-LOCKED, not DAY-ORACLE-complete.
+    // Blood Taboo 血忌 has no source-locked Q4/5/6 date method.
+    if (
+      complete ||
+      certificate.cacMenhDeNen.length !== 0 ||
+      certificate.cacMenhDeKy[1]?.loai !== 'CHUA_KHOA'
+    )
+      return false;
+    return ['CHUA_CO_ORACLE_DINH_NGAY_YEU_TO', 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET'].includes(
+      certificate.trangThai,
+    );
+  }
+  if (complete !== certificate.daKhoaToanBoMucQ11TrongNgay) return false;
   if (
     certificate.trangThai !==
     (complete ? 'DA_KHOA_MENH_DE_TRONG_NGAY' : 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET')
@@ -539,6 +575,19 @@ function kiemTraVetTronMucQ11(detail: NonNullable<ChungCuNgayQ11Api['chiTietMucD
   if (!source) return detail.chungNhanTronMenhDeNguon === null;
   const cert = detail.chungNhanTronMenhDeNguon;
   if (!cert || !kiemTraChungNhanTronNguonQ11(detail.maMucNguon, cert)) return false;
+  if (source.sourceOnly) {
+    // ZERO legacy rules: no raw Yi/Ji may be claimed in this source-only
+    // original heading. Status must remain UNKNOWN until 血忌 is sourced.
+    return (
+      detail.nenNguonTungRule.length === 0 &&
+      detail.kyNguonTungRule.length === 0 &&
+      detail.soDieuKienNenNguon === 0 &&
+      detail.soDieuKienKyNguon === 0 &&
+      !cert.daKhoaToanBoMucQ11TrongNgay &&
+      detail.lyDoChuaDuKetLuan.includes('Q11_CHUA_CO_CROSSWALK') &&
+      detail.lyDoChuaDuKetLuan.includes('Q11_SECTION_38_HUYET_KI_CHUA_CO_ORACLE_NGAY')
+    );
+  }
   const compare = (
     expectedClauses: readonly MenhDeNguonDaKhoaQ11Api[],
     traces: readonly ChungCuNguonRuleCongKhaiQ11Api[],
@@ -546,7 +595,13 @@ function kiemTraVetTronMucQ11(detail: NonNullable<ChungCuNgayQ11Api['chiTietMucD
   ) => {
     const expected = expectedClauses
       .filter((x) => x.ketQuaDieuKien === 'KHOP_DIEU_KIEN')
-      .map((x) => (x.loai === 'TRUC' ? 'TRUC:' + x.truc : 'YEU_TO:' + x.maYeuTo))
+      .map((x) =>
+        x.loai === 'TRUC'
+          ? 'TRUC:' + x.truc
+          : x.loai === 'YEU_TO'
+            ? 'YEU_TO:' + x.maYeuTo
+            : 'CHUA_KHOA:' + x.maDieuKienNguon,
+      )
       .sort();
     const found = traces
       .map((x) =>

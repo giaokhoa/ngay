@@ -502,7 +502,11 @@ export function layChungCuTungRuleNguonQ11(
       clauses
         .filter((clause) => clause.ketQuaDieuKien === 'KHOP_DIEU_KIEN')
         .map((clause) =>
-          clause.loai === 'TRUC' ? 'TRUC:' + clause.truc : 'YEU_TO:' + clause.maYeuTo,
+          clause.loai === 'TRUC'
+            ? 'TRUC:' + clause.truc
+            : clause.loai === 'YEU_TO'
+              ? 'YEU_TO:' + clause.maYeuTo
+              : 'CHUA_KHOA:' + clause.maDieuKienNguon,
         )
         .sort();
     const actualFor = (traces: readonly DauVetYeuToNguonQ11[]) =>
@@ -515,7 +519,20 @@ export function layChungCuTungRuleNguonQ11(
               : 'OTHER:' + trace.maRule,
         )
         .sort();
-    if (
+    if (!muc.maVerticalHienTai) {
+      // Original source §38 has NO 38-vertical adapter. Its bilingual
+      // text can be checked but never invent raw Yi/Ji rule witnesses.
+      if (
+        quyTac.length ||
+        nen.length ||
+        ky.length ||
+        chungNhanTronMenhDeNguon.daKhoaToanBoMucQ11TrongNgay
+      ) {
+        throw new Error(
+          'Q11 mục gốc chưa có vertical không được tự tạo rule hoặc xác nhận đủ ngày',
+        );
+      }
+    } else if (
       JSON.stringify(actualFor(nen)) !==
         JSON.stringify(expectedFor(chungNhanTronMenhDeNguon.cacMenhDeNen)) ||
       JSON.stringify(actualFor(ky)) !==

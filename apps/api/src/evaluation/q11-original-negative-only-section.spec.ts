@@ -143,7 +143,7 @@ describe('D4 — §37 療目 has NO ORIGINAL 宜, EXACTLY ONE 忌閉日; no inve
         q37 = row(day);
       const cert = q37.chungNhanTronMenhDeNguon!;
       expect(cert).toBeDefined();
-      expect(day.q11.theoMuc.filter((r) => r.chungNhanTronMenhDeNguon !== null)).toHaveLength(4);
+      expect(day.q11.theoMuc.filter((r) => r.chungNhanTronMenhDeNguon !== null)).toHaveLength(5);
       expect(cert.cacMenhDeNen).toEqual([]);
       expect(q37.nenCoChungCu).toEqual([]);
       expect(cert.soMenhDeKyGoc).toBe(1);
@@ -221,7 +221,12 @@ describe('D4 — §37 療目 has NO ORIGINAL 宜, EXACTLY ONE 忌閉日; no inve
     expect(() => chungNhanTronMenhDeNguonQ11({ ...sec, tenHan: '針刺' }, QUY_TAC_CHUA_MAT)).toThrow(
       /Q11/,
     );
-    expect(chungNhanTronMenhDeNguonQ11(DANH_MUC_73_DUNG_SU_Q11[37]!, [])).toBeNull();
+    expect(chungNhanTronMenhDeNguonQ11(DANH_MUC_73_DUNG_SU_Q11[37]!, [])).toMatchObject({
+      maMucNguon: 'Q11:SECTION_38',
+      daKhoaVanBanHaiChungBan: true,
+      daKhoaToanBoMucQ11TrongNgay: false,
+      duocKetLuanNgay: false,
+    });
   });
 
   it('a forged certificate introducing Yi or hiding Ji is rejected independently by the Q10/Q11 gate', () => {

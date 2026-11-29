@@ -41,3 +41,5 @@ Cổng `q10-q11-source-consistency.ts` từ chính **nguồn §37** dựng lại
 **Phạm vi:** tổng cộng **4/73 mục Q11** đã có chứng nhận nguồn trọn Nên/Kị; **69 mục chưa đủ**, **31 khoản Q10 chưa có full-day balance/exception oracle**, và các mục Q12/người/hướng/giờ còn thiếu. **Không một kết luận ngày tốt/xấu nào được mở bởi thay đổi này.** Logic xung khắc legacy của Chữa mắt có Q10 Bế nhật riêng nhưng không biến chứng nhận nguồn Q11 mới thành kết luận Phô chú đầy đủ.
 
 Xem [ba ca trước (§17, §59, §64)](d4-q11-full-source-mixed-59-64.md), [đọc nguồn và legacy Chữa mắt](activity-chua-mat.md), [sơ đồ hệ thống](../system-blueprint.md), [cổng Q10/Q11](d4-q10-q11-source-readiness-gate.md).
+
+**Tiếp nối nguồn mục liền sau:** [§38 Châm cứu](d4-q11-unmapped-source-only-section-38.md) cũng không có Nên nhưng khác §37: **hai Kị Huyết Chi/Huyết Kị**, có một Kị chưa có oracle Q4/5/6 ngày; vì thế 5 mục đã khóa trọn nguyên văn hai bản, **chỉ 4** mục có khả năng kiểm hết mệnh đề Q11 trên ngày ổn định.

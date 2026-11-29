@@ -93,6 +93,77 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     );
   });
 
+  it('§38 針刺 is original book-only with BOTH Kị source tokens but NO legacy vertical or Huyết Kị dated oracle', () => {
+    const date = '2026-11-29';
+    const data = ctrl().xemChungCuNgay(date, tz, 'Q11:SECTION_38');
+    const detail = data.chiTietMucDaChon!;
+    expect(detail).toMatchObject({
+      maMucNguon: 'Q11:SECTION_38',
+      tenHan: '針刺',
+      soDieuKienNenNguon: 0,
+      soDieuKienKyNguon: 0,
+      nenNguonTungRule: [],
+      kyNguonTungRule: [],
+      duocKetLuanNgay: false,
+    });
+    expect(detail.chungNhanTronMenhDeNguon).toMatchObject({
+      maMucNguon: 'Q11:SECTION_38',
+      tenHan: '針刺',
+      trangHanMoDau: '16b',
+      trangViet: 854,
+      chuHanNen: null,
+      chuHanKy: '忌血支血忌',
+      cacMenhDeNen: [],
+      soMenhDeKyGoc: 2,
+      daKhoaVanBanHaiChungBan: true,
+      daKhoaToanBoMucQ11TrongNgay: false,
+      trangThai: 'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO',
+      duocKetLuanNgay: false,
+    });
+    expect(detail.chungNhanTronMenhDeNguon?.cacMenhDeKy).toEqual([
+      expect.objectContaining({ chuHan: '血支', loai: 'YEU_TO', maYeuTo: 'HUYET_CHI' }),
+      {
+        chuHan: '血忌',
+        loai: 'CHUA_KHOA',
+        maDieuKienNguon: 'Q11:SECTION_38:血忌',
+        ketQuaDieuKien: 'CHUA_DU_CHUNG_CU',
+      },
+    ]);
+    expect(detail.lyDoChuaDuKetLuan).toContain('Q11_CHUA_CO_CROSSWALK');
+    expect(detail.lyDoChuaDuKetLuan).toContain('Q11_SECTION_38_HUYET_KI_CHUA_CO_ORACLE_NGAY');
+    expect(detail.lyDoChuaDuKetLuan).toContain('Q11_CHUA_KHOA_TOAN_BO_MENH_DE');
+    expect(detail.lyDoChuaDuKetLuan).toContain('Q11_NGUON_KHONG_CO_DONG_NEN_RIENG_XEM_LOI_KET');
+    expect(detail.lyDoChuaDuKetLuan).toContain('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE');
+    expect(data.mucDaKhoaTronNguonQ11).not.toContainEqual(
+      expect.objectContaining({ maMucNguon: 'Q11:SECTION_38' }),
+    );
+    expect(data.soMucChuaCoCrosswalk).toBe(35);
+    expect(data.duocKetLuanNgay).toBe(false);
+    expect(data).not.toHaveProperty('ngayTot');
+
+    for (const z of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {
+      const d = tinhNgayDanSuTaiMuiGio(terms.tinhThoiDiemTietKhi(2026, TietKhi.LAP_XUAN), z);
+      const out = ctrl().xemChungCuNgay(d, z, 'Q11:SECTION_38');
+      expect(out.chiTietMucDaChon?.chungNhanTronMenhDeNguon).toMatchObject({
+        chuHanNen: null,
+        chuHanKy: '忌血支血忌',
+        trangThai: 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET',
+        daKhoaVanBanHaiChungBan: true,
+        daKhoaToanBoMucQ11TrongNgay: false,
+        duocKetLuanNgay: false,
+      });
+      expect(
+        out.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.cacMenhDeKy.every(
+          (x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU',
+        ),
+      ).toBe(true);
+      expect(out.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
+        'GIAO_TIET_CHUA_THE_XAC_NHAN_CA_NGAY',
+      );
+      expect(out.duocKetLuanNgay).toBe(false);
+    }
+  });
+
   it('§37 療目 exposes ONLY ORIGINAL Ji 閉日 and Hán conclusion 無宜日, never Yi even on non-Bế', () => {
     const day = ctrl().xemChungCuNgay('2026-11-29', tz, 'Q11:SECTION_37');
     const detail = day.chiTietMucDaChon!;
@@ -495,6 +566,7 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
     );
     for (const [id, han, yi, ji] of [
       ['Q11:SECTION_37', '療目', null, '忌閉日'],
+      ['Q11:SECTION_38', '針刺', null, '忌血支血忌'],
       ['Q11:SECTION_59', '掃舍宇', '宜除日除神', '忌無'],
       ['Q11:SECTION_64', '捕捉', '宜執日收日', '忌往亡'],
     ] as const) {

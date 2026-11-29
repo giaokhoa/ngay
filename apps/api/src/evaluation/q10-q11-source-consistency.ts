@@ -281,6 +281,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
     const bookContracts: Readonly<Record<string, readonly QuyTacDungSu[]>> = {
       'Q11:SECTION_17': QUY_TAC_NHAP_HOC,
       'Q11:SECTION_37': QUY_TAC_CHUA_MAT,
+      'Q11:SECTION_38': [], // source-only original 針刺: no mapped vertical
       'Q11:SECTION_59': QUY_TAC_QUET_DON_NHA_CUA,
       'Q11:SECTION_64': QUY_TAC_TROC_NA_BAT_BO,
     };
@@ -302,7 +303,13 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
       ) =>
         clauses
           .filter((c) => c.ketQuaDieuKien === 'KHOP_DIEU_KIEN')
-          .map((c) => (c.loai === 'TRUC' ? 'TRUC:' + c.truc : 'YEU_TO:' + c.maYeuTo))
+          .map((c) =>
+            c.loai === 'TRUC'
+              ? 'TRUC:' + c.truc
+              : c.loai === 'YEU_TO'
+                ? 'YEU_TO:' + c.maYeuTo
+                : 'CHUA_KHOA:' + c.maDieuKienNguon,
+          )
           .sort();
       const actual = (traces: readonly (typeof row.nenCoChungCu)[number][]) =>
         traces
@@ -314,7 +321,19 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
                 : 'OTHER:' + c.maRule,
           )
           .sort();
-      if (
+      if (row.maMucNguon === 'Q11:SECTION_38') {
+        // This original heading has NO legacy activity adapter. A source
+        // certificate is allowed, but any rule Yi/Ji witness is fabricated.
+        if (
+          original.coVerticalHienTai !== false ||
+          original.maVerticalHienTai !== undefined ||
+          row.nenCoChungCu.length ||
+          row.kyCoChungCu.length ||
+          expectedWholeSource.daKhoaToanBoMucQ11TrongNgay
+        ) {
+          throw new Error('Q11 §38 chưa có vertical và oracle 血忌 nên không thể phô chú');
+        }
+      } else if (
         JSON.stringify(expected(expectedWholeSource.cacMenhDeNen)) !==
           JSON.stringify(actual(row.nenCoChungCu)) ||
         JSON.stringify(expected(expectedWholeSource.cacMenhDeKy)) !==

@@ -38,7 +38,13 @@ const status = (condition: boolean) => (condition ? 'KHOP_DIEU_KIEN' : 'KHONG_KH
 const matches = (source: readonly MenhDeDaDoiChieuGocQ11[]) =>
   source
     .filter((x) => x.ketQuaDieuKien === 'KHOP_DIEU_KIEN')
-    .map((x) => (x.loai === 'TRUC' ? 'TRUC:' + x.truc : 'YEU_TO:' + x.maYeuTo))
+    .map((x) =>
+      x.loai === 'TRUC'
+        ? 'TRUC:' + x.truc
+        : x.loai === 'YEU_TO'
+          ? 'YEU_TO:' + x.maYeuTo
+          : 'CHUA_KHOA:' + x.maDieuKienNguon,
+    )
     .sort();
 const traces = (source: readonly ReturnType<typeof row>['nenCoChungCu'][number][]) =>
   source
@@ -205,6 +211,7 @@ describe('D4 three COMPLETE bilingual Q11 original-source sections through ONE m
       expect(fullRows.map((x) => x.maMucNguon)).toEqual([
         'Q11:SECTION_17',
         'Q11:SECTION_37',
+        'Q11:SECTION_38',
         'Q11:SECTION_59',
         'Q11:SECTION_64',
       ]);
