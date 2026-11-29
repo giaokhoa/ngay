@@ -37,6 +37,7 @@ Hàm mới `layChungCuTungRuleNguonQ11` là **một bộ kiểm chứng nguồn 
 
 **Cần làm trước khi nối full Q10 vào production:** mở rộng oracle nguyên bản Q11 cho cả các nhóm yếu tố/Trực/Thổ vượng/phần việc con mà sách phân biệt; xây phép cân cát–hung Q10 theo chính 31 điều lệ và exception source facts, không suy “không có match” là negative proof; kiểm soát thứ tự phô chú liên thông và Q33/Q34 khi có ngữ cảnh cá nhân/hướng. D4 shadow hiện chỉ nhận nguồn thực cho PC15/16/27 và witness positive riêng Q11, **chưa nhận các raw Q11 facts này làm đầu vào hoàn chỉnh**.
 
-Xem [73 mục Q11](d1-q11-73-han-source-index.md),
+Xem [một chỉ mục 73 mục dùng cho hai hướng tra cứu](d4-q11-one-book-index.md),
+[73 mục Q11](d1-q11-73-han-source-index.md),
 [adapter PC27 ngày thực](d4-q10-pc27-real-day-evidence.md),
 [phô chú chung](d4-unified-annotation-shadow.md).
