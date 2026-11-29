@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 kiểm kê rule Q11 đang có:** [Tách 73 mục nguồn thành 38 crosswalk/35 chưa có, phân loại rule Hán–Việt gốc, rule bổ sung Q10 và điều kiện chưa đọc](research/d4-q11-rule-implementation-coverage-audit.md). Đây không phải tỷ lệ hoàn tất sách.
+
 > **D4 hai chiều tra nguồn Q11:** [Ngày→chứng cứ Dụng sự và việc→ngày có chứng cứ từ một chỉ mục 73 mục, chưa phải ngày tốt](research/d4-q11-dual-source-views.md). Không tạo evaluator/endpoint theo việc.
 
 > **D4 kiểm nhất quán nguồn Q10/Q11:** [Một cổng fail-closed cho 73 mục, thần sát, Trực, Can Chi, ngày âm, Thổ vượng trong cùng ngày](research/d4-q10-q11-source-consistency-gate.md). Không nâng source-positive thành verdict.
