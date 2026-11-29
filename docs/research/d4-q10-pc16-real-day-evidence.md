@@ -13,7 +13,7 @@ Không tạo activity engine riêng cho Nguyệt yếm. Cập nhật **chính**
 lấy tháng theo tiết khí và Chi ngày từ `TinhLichService`, gọi
 **một lần** `TinhYeuToNgayService.tinh`, rồi đối chiếu
 các mẩu chứng cứ của Quyển 4 (`月厭`) và Quyển 6 (`往亡`)
-bằng **một** helper `kiemTraYeuToTheoChiThangDaKhoa`.
+bằng **một** helper `kiemTraYeuToTheoChiThangDaKhoa` nay ở module trung lập `factors/monthly-source-proof.ts` dùng cả Q10 và Q11.
 
 Cổng kiểm cho từng sao yêu cầu:
 

@@ -22,7 +22,7 @@ trang in **839** (Dụng sự), Hán pinned Q10 `鋪註條例`
 
 `apps/api/src/evaluation/q10-annotation-unified-shadow.ts`:
 
-Đầu vào raw Q11 phải có nguồn độc lập, [chỉ mục source-positive chung 73 mục](d4-q11-one-book-index.md) để tra cả hai chiều theo sách. **không** lấy từ coNen/coKy đã qua xung đột Q10. Xem [positive witness Q11 từng rule, chưa đủ để cấp DuKienPhoChuQ10](d4-q11-native-positive-witness.md).
+Đầu vào raw Q11 phải có nguồn độc lập, [chỉ mục source-positive chung 73 mục](d4-q11-one-book-index.md) để tra cả hai chiều; nguồn Kị [Q4/Q6 theo tiết khí](d4-q11-month-factor-witness.md) cũng không được tự đẩy vào phép cân khi chưa đủ context theo sách. **không** lấy từ coNen/coKy đã qua xung đột Q10. Xem [positive witness Q11 từng rule, chưa đủ để cấp DuKienPhoChuQ10](d4-q11-native-positive-witness.md).
 
 Mọi chứng cứ phụ thuộc ngày/thần sát được truyền bằng **một đối tượng `NguCanPhoChuQ10` có kiểu**, không mở rộng danh sách đối số theo từng khoản. Xem [hợp đồng context chung](d4-q10-single-context-contract.md).
 

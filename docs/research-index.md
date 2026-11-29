@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q11 Kị theo tháng thực:** [Nguyệt yếm Q4, Vãng vong Q6 là raw Kị từng rule, giữ guard giao tiết và không trộn supplement Q10 vào nguyên văn Q11](research/d4-q11-month-factor-witness.md).
+
 > **D4 một Q11 source index 73 mục:** [Hai cách tra ngày→việc và việc→ngày dùng cùng chứng cứ source-positive, 35 mục chưa có rule không suy thành không Nên](research/d4-q11-one-book-index.md). Chưa phải kết luận chọn ngày.
 
 > **D4 Q11 raw source witness:** [Nên/Kị gốc _từng rule_ đã source-lock cho §71–73 với factor Q5, không tự nhận là toàn bộ Nên/Kị của ngày](research/d4-q11-native-positive-witness.md). Không vòng lặp từ kết quả Q10 về Q11.

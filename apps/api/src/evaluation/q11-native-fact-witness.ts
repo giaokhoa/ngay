@@ -1,7 +1,12 @@
 import { QuyTacDungSu, TacDongDungSu } from '../activities/activity-rule';
 import { DungSuService } from '../activities/activities.service';
 import { CanChi } from '../calendar/domain/sexagenary-cycle';
+import { DiaChi } from '../calendar/domain/earthly-branch';
+import { TietKhi } from '../calendar/domain/solar-term';
 import { DINH_NGHIA_O_PHE, DINH_NGHIA_O_PHE_DOI } from '../factors/an-tang-factor-definitions';
+import { kiemTraYeuToTheoChiThangDaKhoa } from '../factors/monthly-source-proof';
+import { DINH_NGHIA_YEU_TO_QUAN_HE_THANG_QUYEN_4 } from '../factors/q4-shared-position-definitions';
+import { DINH_NGHIA_BLOCKER_CUOI_HOI_QUYEN_6 } from '../factors/q6-wedding-blocker-definitions';
 import { MaYeuTo } from '../factors/domain/factor-code';
 import { YeuToNgay } from '../factors/domain/day-factor';
 import {
@@ -10,6 +15,16 @@ import {
   kiemTraDanhMuc73Q11,
 } from '../sources/hiep-ky-q11-73-sections';
 import { LoaiNguon, ThamChieuNguon } from '../sources/source-reference';
+
+/**
+ * Month branch witness MUST be supplied by a source-locked solar-term
+ * calendar. No monthly factor may be asserted for an ENTIRE local date
+ * that contains a month-changing Jie (節).
+ */
+export interface ChungCuChiThangQ11 {
+  chiThangTheoTiet: DiaChi;
+  tietKhiDoiChiThangTrongNgay: readonly TietKhi[];
+}
 
 export interface DauVetYeuToNguonQ11 {
   maRule: string;
@@ -40,16 +55,18 @@ export interface ChungCuTungRuleQ11 {
  * contains Q10 conflict/prioritization. Only independently verified
  * original Q11 rule + original factor proofs are admitted here.
  *
- * This stage intentionally admits ONLY the Q5 independently corroborated
- * fixed Can-Chi factors 鳴吠 and 鳴吠對: even a factor service result must
- * match the registered Q5 day table. It cannot prove NEGATIVE absence,
- * other Q11 rules, completeness, or Q10 weighing/precedence.
+ * This stage admits independently checked Q5 fixed Can-Chi factors
+ * 鳴吠/鳴吠對. With a verified solar-term month witness, it can ALSO
+ * admit Q4 月厭 and Q6 往亡 from their pinned 12×12 tables. Even with
+ * both classes, this cannot prove NEGATIVE absence, other Q11 rules,
+ * completeness or Q10 weighing/precedence.
  */
 export function layChungCuTungRuleNguonQ11(
   muc: MucNguonDungSuQ11,
   quyTac: readonly QuyTacDungSu[],
   yeuTo: readonly YeuToNgay[],
   canChiNgay: CanChi,
+  chiThang?: Readonly<ChungCuChiThangQ11>,
 ): ChungCuTungRuleQ11 {
   const nen: DauVetYeuToNguonQ11[] = [];
   const ky: DauVetYeuToNguonQ11[] = [];
@@ -68,19 +85,25 @@ export function layChungCuTungRuleNguonQ11(
       soRuleChuaDuNguon += 1;
       continue;
     }
-    if (
-      rule.dieuKien.loai !== 'YEU_TO' ||
-      ![MaYeuTo.O_PHE, MaYeuTo.O_PHE_DOI].includes(rule.dieuKien.ma)
-    ) {
+    if (rule.dieuKien.loai !== 'YEU_TO') {
       soRuleChuaDuPhuongPhap += 1;
       continue;
     }
 
     const code = rule.dieuKien.ma;
-    const dinhNghia = code === MaYeuTo.O_PHE ? DINH_NGHIA_O_PHE : DINH_NGHIA_O_PHE_DOI;
-    const shouldMatch = dinhNghia.canChiNgay.some(
-      (cc) => cc.can === canChiNgay.can && cc.chi === canChiNgay.chi,
-    );
+    const q5 = code === MaYeuTo.O_PHE || code === MaYeuTo.O_PHE_DOI;
+    const q4 = code === MaYeuTo.NGUYET_YEM;
+    const q6 = code === MaYeuTo.VANG_VONG;
+    if (!q5 && !q4 && !q6) {
+      soRuleChuaDuPhuongPhap += 1;
+      continue;
+    }
+    if ((q4 || q6) && (!chiThang || chiThang.tietKhiDoiChiThangTrongNgay.length)) {
+      // Midday month branch cannot certify an entire civil day at Jie.
+      soRuleChuaDuPhuongPhap += 1;
+      continue;
+    }
+
     if (!theoMaYeuTo.has(code)) {
       theoMaYeuTo.set(
         code,
@@ -90,17 +113,50 @@ export function layChungCuTungRuleNguonQ11(
     const matching = theoMaYeuTo.get(code)!;
     if (matching.length > 1) throw new Error('Trùng factor Q11: ' + code);
     const factor = matching[0];
-    if (Boolean(factor) !== shouldMatch) {
-      throw new Error('Factor Q5 không khớp bảng Can Chi gốc: ' + code);
-    }
-    if (!factor) continue; // UNKNOWN, absolutely NOT a source-proven "not 宜".
-    if (
-      factor.nguon.length < 2 ||
-      !factor.nguon.every((ref) => ref.daXacMinh) ||
-      JSON.stringify(factor.nguon) !== JSON.stringify(dinhNghia.nguon)
-    ) {
-      soRuleChuaDuNguon += 1;
-      continue;
+
+    if (q5) {
+      const dinhNghia = code === MaYeuTo.O_PHE ? DINH_NGHIA_O_PHE : DINH_NGHIA_O_PHE_DOI;
+      const shouldMatch = dinhNghia.canChiNgay.some(
+        (cc) => cc.can === canChiNgay.can && cc.chi === canChiNgay.chi,
+      );
+      if (Boolean(factor) !== shouldMatch) {
+        throw new Error('Factor Q5 không khớp bảng Can Chi gốc: ' + code);
+      }
+      if (!factor) continue; // NO witness, NOT a claim of "not 宜".
+      if (
+        factor.nguon.length < 2 ||
+        !factor.nguon.every((ref) => ref.daXacMinh) ||
+        JSON.stringify(factor.nguon) !== JSON.stringify(dinhNghia.nguon)
+      ) {
+        soRuleChuaDuNguon += 1;
+        continue;
+      }
+    } else {
+      const proof = kiemTraYeuToTheoChiThangDaKhoa(
+        q4
+          ? {
+              ma: MaYeuTo.NGUYET_YEM,
+              ten: 'Nguyệt Yếm',
+              quyen: 4,
+              tenHan: '月厭',
+              danhMuc: DINH_NGHIA_YEU_TO_QUAN_HE_THANG_QUYEN_4,
+            }
+          : {
+              ma: MaYeuTo.VANG_VONG,
+              ten: 'Vãng Vong',
+              quyen: 6,
+              tenHan: '往亡',
+              danhMuc: DINH_NGHIA_BLOCKER_CUOI_HOI_QUYEN_6,
+            },
+        yeuTo,
+        chiThang!.chiThangTheoTiet,
+        canChiNgay.chi,
+      );
+      if (!proof.coYeuTo) continue;
+      if (!proof.daKhoaNguon || !factor) {
+        soRuleChuaDuNguon += 1;
+        continue;
+      }
     }
 
     const trace: DauVetYeuToNguonQ11 = {
@@ -156,6 +212,7 @@ export function lapChiMucChungCuNguonQ11(
   nguonRule: Pick<DungSuService, 'layQuyTac'>,
   yeuTo: readonly YeuToNgay[],
   canChiNgay: CanChi,
+  chiThang?: Readonly<ChungCuChiThangQ11>,
 ): ChiMucChungCuNguonQ11 {
   const loi = kiemTraDanhMuc73Q11();
   if (loi.length) throw new Error('Bảng gốc Q11 không hợp lệ: ' + loi.join('; '));
@@ -166,6 +223,7 @@ export function lapChiMucChungCuNguonQ11(
       muc.maVerticalHienTai ? nguonRule.layQuyTac(muc.maVerticalHienTai) : [],
       yeuTo,
       canChiNgay,
+      chiThang,
     ),
   );
 

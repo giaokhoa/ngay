@@ -5,13 +5,12 @@ import { DiaChi } from '../calendar/domain/earthly-branch';
 import { DINH_NGHIA_TIET_KHI_THEO_NAM, TietKhi } from '../calendar/domain/solar-term';
 import { ThapNhiTruc } from '../calendar/domain/twelve-officer';
 import { tinhThapNhiTruc } from '../calendar/twelve-officer';
-import { YeuToNgay } from '../factors/domain/day-factor';
 import { MaYeuTo } from '../factors/domain/factor-code';
-import { DinhNghiaYeuToTheoChiThang } from '../factors/factor-definition';
 import { TinhYeuToNgayService } from '../factors/factors.service';
 import { DINH_NGHIA_YEU_TO_QUAN_HE_THANG_QUYEN_4 } from '../factors/q4-shared-position-definitions';
 import { DINH_NGHIA_BLOCKER_CUOI_HOI_QUYEN_6 } from '../factors/q6-wedding-blocker-definitions';
-import { LoaiNguon, ThamChieuNguon } from '../sources/source-reference';
+import { ThamChieuNguon } from '../sources/source-reference';
+import { kiemTraYeuToTheoChiThangDaKhoa } from '../factors/monthly-source-proof';
 import { CanCuKhaiNhatPC27, NguCanPhoChuQ10 } from './q10-annotation-unified-shadow';
 
 type LichKiemChungPC27 = Pick<
@@ -208,46 +207,4 @@ export function lapChungCuPhoChuQ10TuNgay(
     },
     phamVi: 'CHUNG_CU_LICH_Q10_PC15_PC16_PC27_CHUA_PHO_CHU_Q11',
   };
-}
-
-/**
- * One Q4/Q6 source-fact verifier for all monthly-branch factor witnesses.
- * The factor registry has its own pinned Hán oracle; provider and registered
- * table MUST agree. Only matching, source-verified facts can activate Q10.
- */
-function kiemTraYeuToTheoChiThangDaKhoa(
-  spec: {
-    ma: MaYeuTo;
-    ten: string;
-    quyen: number;
-    tenHan: string;
-    danhMuc: readonly DinhNghiaYeuToTheoChiThang[];
-  },
-  yeuTo: readonly YeuToNgay[],
-  chiThang: DiaChi,
-  chiNgay: DiaChi,
-): { coYeuTo: boolean; nguonYeuTo: readonly ThamChieuNguon[]; daKhoaNguon: boolean } {
-  const definitions = spec.danhMuc.filter((row) => row.ma === spec.ma);
-  if (definitions.length !== 1) {
-    throw new Error('Nguồn ' + spec.ten + ' Q' + spec.quyen + ' không duy nhất');
-  }
-  const definition = definitions[0]!;
-  const found = yeuTo.filter((row) => row.ma === spec.ma);
-  if (found.length > 1) throw new Error('Nguồn ' + spec.ten + ' bị khai báo trùng');
-
-  const coYeuTo = definition.chiNgayTheoChiThang[chiThang].includes(chiNgay);
-  if ((found.length === 1) !== coYeuTo) {
-    throw new Error('Nguồn ' + spec.ten + ' không khớp bảng Q' + spec.quyen + ' đã đối chiếu');
-  }
-
-  const nguonYeuTo = definition.nguon;
-  const daKhoaNguon =
-    nguonYeuTo.length >= 2 &&
-    nguonYeuTo.every(
-      (ref) => ref.daXacMinh && ref.quyen === spec.quyen && ref.tenGoc === spec.tenHan,
-    ) &&
-    nguonYeuTo.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN) &&
-    nguonYeuTo.some((ref) => ref.loaiNguon === LoaiNguon.BAN_VIET) &&
-    (found.length === 0 || JSON.stringify(found[0]!.nguon) === JSON.stringify(nguonYeuTo));
-  return { coYeuTo, nguonYeuTo, daKhoaNguon };
 }
