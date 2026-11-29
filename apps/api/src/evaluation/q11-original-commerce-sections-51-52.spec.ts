@@ -303,7 +303,7 @@ describe('Q11 D4 §§51/52 commerce: original production vertical rules without 
       const date = congNgayDanSu('2026-01-01', i);
       const day = bundle(date);
       expect(day.soLanTinhYeuToNgay).toBe(1);
-      expect(day.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(33);
+      expect(day.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(34);
       const month = day.q10.ngay.chiThangTaiGiuaNgay;
       const pair = lich.tinhCanChiNgay(date);
       const boundary = day.q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0;

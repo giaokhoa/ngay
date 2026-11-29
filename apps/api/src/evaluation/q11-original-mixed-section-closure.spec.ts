@@ -246,6 +246,7 @@ describe('D4 three COMPLETE bilingual Q11 original-source sections through ONE m
         'Q11:SECTION_64',
         'Q11:SECTION_67',
         'Q11:SECTION_69',
+        'Q11:SECTION_70',
       ]);
       for (const n of [59, 64]) {
         const source = row(out, n);

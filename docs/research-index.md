@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q11 §70 納畜 / Nhận, nạp gia súc — 13 NGHI/13 KỊ, MẪU THƯƠNG UNKNOWN:** [Việt T1 p861–862/PDF868–869, Hán WYG_011-25a](research/d4-q11-livestock-section-70.md). 26 legacy rule, Nghi riêng Tam Hợp, Thu nhật, Lục Hợp, Thiên Thương (khác §69). Q5 Mẫu Thương `土王後` chưa đủ phép theo ngày; Thiên Đức/Hợp quẻ phương bốn tháng UNKNOWN. 720/365/36 giao tiết/29 hai chiều; **34/73 Q11 full-text, 16/73 phổ quát ngày ổn định + 10 conditional, Q10 0/31 full-day**, audit 656/646/109/10. Không phán ngày.
+
 > **D4 Q11 §69 牧養 / Chăn thả gia súc, gia cầm — 13 NGHI/13 KỊ, MẪU THƯƠNG UNKNOWN:** [Việt I tr.861/PDF868, Hán WYG_011-24b..25a](research/d4-q11-herding-section-69.md). Nguồn đầy đủ 13/13, nhưng Q5 母倉 “sau Thổ Vượng” không đồng nhất với legacy “đang Thổ Vượng”; 4 tháng Mão/Ngọ/Dậu/Tý còn Thiên Đức/Hợp quẻ phương UNKNOWN. 720 tổ hợp/365 ngày/36 giao tiết/29 truy vấn hai chiều; không thay oracle ngày. **33/73 Q11 full-text, 16/73 nguồn universal ngày ổn định + 10 conditional; audit 656/646/109/10, Q10 0/31 full-day.** Không chọn ngày.
 
 > **D4 Q11 §53 NẠP TIỀN CỦA 納財 — 12 NGHI, 16 KỊ, MẪU THƯƠNG UNKNOWN:** [Việt I tr.857–858/PDF864–865, Hán WYG_011-20b..21a](research/d4-q11-funds-section-53.md). Chứng trọn chữ 12/16 qua 28 rule code NAP_TAI cũ, giữ Thu nhật là Nghi và không gán Bế/Ngũ Mộ thành Kị. Q5 母倉 “sau Thổ Vượng” **không cùng** cờ legacy “đang Thổ Vượng”, phép theo ngày UNKNOWN. **32/73 Q11 khóa văn bản; 16/73 đủ nguồn phổ quát ngày ổn định + 10 mục có điều kiện; audit 656/646/109/10 trên 765 rule, Q10 0/31 full-day.** Không chọn ngày.

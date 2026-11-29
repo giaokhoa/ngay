@@ -6,6 +6,7 @@ import { QUY_TAC_MAY_DO } from '../activities/may-do-rules';
 import { QUY_TAC_KHAI_TRUONG } from '../activities/khai-truong-rules';
 import { QUY_TAC_NAP_TAI } from '../activities/nap-tai-rules';
 import { QUY_TAC_CHAN_THA_GIA_SUC_GIA_CAM } from '../activities/chan-tha-gia-suc-gia-cam-rules';
+import { QUY_TAC_NHAN_NAP_GIA_SUC } from '../activities/nhan-nap-gia-suc-rules';
 import { QUY_TAC_LAP_KHE_UOC_GIAO_DICH } from '../activities/lap-khe-uoc-giao-dich-rules';
 import { QUY_TAC_KHANH_THUONG } from '../activities/khanh-thuong-rules';
 import { QUY_TAC_YEN_HOI } from '../activities/yen-hoi-rules';
@@ -342,6 +343,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
       'Q11:SECTION_64': QUY_TAC_TROC_NA_BAT_BO,
       'Q11:SECTION_67': QUY_TAC_DI_THUYEN_VUOT_SONG_NUOC,
       'Q11:SECTION_69': QUY_TAC_CHAN_THA_GIA_SUC_GIA_CAM, // 母倉 Q5 土王後 remains UNKNOWN
+      'Q11:SECTION_70': QUY_TAC_NHAN_NAP_GIA_SUC, // 母倉 Q5 土王後 remains UNKNOWN
     };
     const bookRules = bookContracts[row.maMucNguon];
     const expectedWholeSource = bookRules
