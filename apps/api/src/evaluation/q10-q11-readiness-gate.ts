@@ -1,0 +1,155 @@
+import { NgayDanSu } from '../calendar/civil-date';
+import { DANH_MUC_73_DUNG_SU_Q11 } from '../sources/hiep-ky-q11-73-sections';
+import { MUC_NGUON_PHO_CHU_Q10 } from '../sources/hiep-ky-q10-pho-chu';
+import { BoChungCuQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
+import { BaoCaoKiemKeQ11 } from './q11-source-coverage-audit';
+import { sourceRuleQ11DaKhoa } from './q11-native-fact-witness';
+
+/**
+ * The Q11 individual-rule proof and the Q10 clause inventory are necessary,
+ * not sufficient, for a day annotation/selection. There is no Q11
+ * full-section source oracle or complete Q10 balance oracle today.
+ * These CLOSED types intentionally contain no successful branch.
+ */
+export type LyDoChanPhepKetLuanQ10Q11 =
+  | 'Q11_CHUA_CO_CROSSWALK'
+  | 'Q11_CHUA_KHOA_TOAN_BO_MENH_DE'
+  | 'Q11_CON_RULE_KHONG_THUOC_NGUON_GOC'
+  | 'Q11_CON_RULE_CHUA_CO_PHEP_DOC'
+  | 'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE'
+  | 'GIAO_TIET_CHUA_THE_XAC_NHAN_CA_NGAY';
+
+export interface TinhTrangDuNguonTheoMucQ10Q11 {
+  ngayDanSu: NgayDanSu;
+  maMucNguon: string;
+  tenHan: string;
+  soRuleCoNenNguonTungDieuKien: number;
+  soRuleCoKyNguonTungDieuKien: number;
+  soRuleCoNguonQ11DaKhoaTrongCode: number;
+  soRuleCoPhepDocTrongCode: number;
+  maRuleKhongThuocNguonGoc: readonly string[];
+  maRuleChuaCoPhepDoc: readonly string[];
+  lyDoChan: readonly LyDoChanPhepKetLuanQ10Q11[];
+  /** No conversion into DuKienPhoChuQ10 or chosen-day verdict. */
+  duocPhepPhoChu: false;
+  duocKetLuanNgay: false;
+  trangThai: 'CHUA_DU_CHUNG_CU_KET_LUAN_THEO_SACH';
+}
+
+export interface BienBanCongNguonQ10Q11 {
+  ngayDanSu: NgayDanSu;
+  theoMuc: readonly TinhTrangDuNguonTheoMucQ10Q11[];
+  soKhoanQ10ChuaCoOracleDayDu: number;
+  /** Global source-admission blockers, not a claim every use is affected. */
+  maKhoanQ10BiChanNguon: readonly string[];
+  phamVi: 'SHADOW_GATE_Q10_Q11_KHONG_PHO_CHU_KHONG_CHON_NGAY';
+}
+
+/**
+ * One date bundle -> one book-ordered readiness certificate for the SAME
+ * 73 identities. Q10's 31 source clauses are distinct from Q11 raw Yi/Ji
+ * witnesses. This method never invokes the calendar or factor service.
+ * The Q11 code inventory is supplied once per query, not once per date.
+ */
+export function lapCongNguonKetLuanQ10Q11(
+  bundle: Readonly<BoChungCuQ10Q11TheoNgay>,
+  audit: Readonly<BaoCaoKiemKeQ11>,
+): BienBanCongNguonQ10Q11 {
+  if (
+    audit.soMucGoc !== 73 ||
+    audit.theoMuc.length !== 73 ||
+    bundle.q11.theoMuc.length !== 73 ||
+    bundle.soLanTinhYeuToNgay !== 1 ||
+    bundle.q11.phamVi !== 'Q11_SOURCE_POSITIVE_ONLY_NOT_CALENDAR_ANNOTATION' ||
+    bundle.phamVi !== 'D4_SOURCE_EVIDENCE_ONLY_NO_Q10_BALANCE_OR_DATE_VERDICT'
+  ) {
+    throw new Error('Nguồn Q10/Q11 không phải một bundle 73 mục cùng ngày đã được kiểm');
+  }
+  const chuaDuQ10 = MUC_NGUON_PHO_CHU_Q10.filter(
+    (clause) => clause.trangThai !== 'DA_TEST_ORACLE' || !clause.maOracleTests?.length,
+  );
+  if (MUC_NGUON_PHO_CHU_Q10.length !== 31) {
+    throw new Error('Bộ khoản phô chú Q10 phải đủ 31 mục nguồn');
+  }
+  const biChanNguon = MUC_NGUON_PHO_CHU_Q10.filter(
+    (clause) => clause.trangThai === 'BI_CHAN_NGUON',
+  ).map((clause) => clause.ma);
+  const ngayDanSu = bundle.q10.ngay.ngayDanSu;
+  if (bundle.ngayAm.ngayDanSu !== ngayDanSu || bundle.thoVuong.ngayDanSu !== ngayDanSu) {
+    throw new Error('Chứng cứ Q10/Q11 không cùng một ngày dân sự');
+  }
+  const doiChiThang = bundle.q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0;
+  const theoMuc = DANH_MUC_73_DUNG_SU_Q11.map((muc, index): TinhTrangDuNguonTheoMucQ10Q11 => {
+    const witness = bundle.q11.theoMuc[index];
+    const coverage = audit.theoMuc[index];
+    if (
+      !witness ||
+      !coverage ||
+      witness.maMucNguon !== muc.maMucNguon ||
+      witness.tenHan !== muc.tenHan ||
+      coverage.maMucNguon !== muc.maMucNguon ||
+      coverage.tenHan !== muc.tenHan
+    ) {
+      throw new Error('Mục Q11 sai thứ tự hoặc mất định danh nguồn 73 đề mục');
+    }
+    // A caller may not forge a "complete" proof by changing an internal
+    // flag while the independently audited original book is incomplete.
+    if (
+      witness.daKhoaToanBoMucQ11 !== false ||
+      witness.tinhTrang !== 'CHUNG_CU_DUONG_TINH_TUNG_RULE_CHUA_KHOA_PHEP_CAN'
+    ) {
+      throw new Error('Không được tự thăng cấp witness Q11 từng rule thành toàn mục đã khóa');
+    }
+    for (const trace of [...witness.nenCoChungCu, ...witness.kyCoChungCu]) {
+      if (!trace.maRule || !sourceRuleQ11DaKhoa(trace.nguonQ11, muc.tenHan)) {
+        throw new Error('Dấu vết Q11 không có nguồn nguyên bản Việt–Hán hợp lệ');
+      }
+    }
+    const lyDoChan: LyDoChanPhepKetLuanQ10Q11[] = [
+      'Q11_CHUA_KHOA_TOAN_BO_MENH_DE',
+      'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
+    ];
+    if (!coverage.maVerticalHienTai) lyDoChan.push('Q11_CHUA_CO_CROSSWALK');
+    if (coverage.maRuleKhongThuocNguonQ11.length > 0) {
+      lyDoChan.push('Q11_CON_RULE_KHONG_THUOC_NGUON_GOC');
+    }
+    if (coverage.maRuleChuaCoPhepDoc.length > 0 || witness.soRuleChuaDuPhuongPhap > 0) {
+      lyDoChan.push('Q11_CON_RULE_CHUA_CO_PHEP_DOC');
+    }
+    if (doiChiThang) lyDoChan.push('GIAO_TIET_CHUA_THE_XAC_NHAN_CA_NGAY');
+    return {
+      ngayDanSu,
+      maMucNguon: muc.maMucNguon,
+      tenHan: muc.tenHan,
+      soRuleCoNenNguonTungDieuKien: witness.nenCoChungCu.length,
+      soRuleCoKyNguonTungDieuKien: witness.kyCoChungCu.length,
+      soRuleCoNguonQ11DaKhoaTrongCode: coverage.soRuleCoNguonQ11DaKhoa,
+      soRuleCoPhepDocTrongCode: coverage.soRuleCoPhepDocTungDieuKien,
+      maRuleKhongThuocNguonGoc: coverage.maRuleKhongThuocNguonQ11,
+      maRuleChuaCoPhepDoc: coverage.maRuleChuaCoPhepDoc,
+      lyDoChan,
+      duocPhepPhoChu: false,
+      duocKetLuanNgay: false,
+      trangThai: 'CHUA_DU_CHUNG_CU_KET_LUAN_THEO_SACH',
+    };
+  });
+  const matchedNen = theoMuc
+    .filter((item) => item.soRuleCoNenNguonTungDieuKien > 0)
+    .map((item) => item.maMucNguon);
+  const matchedKy = theoMuc
+    .filter((item) => item.soRuleCoKyNguonTungDieuKien > 0)
+    .map((item) => item.maMucNguon);
+  if (
+    JSON.stringify(matchedNen) !== JSON.stringify(bundle.q11.maMucCoNenChungCu) ||
+    JSON.stringify(matchedKy) !== JSON.stringify(bundle.q11.maMucCoKyChungCu)
+  ) {
+    throw new Error('Chỉ mục source-positive Nên/Kị Q11 sai với dấu vết từng rule');
+  }
+  return {
+    ngayDanSu,
+    theoMuc,
+    soKhoanQ10ChuaCoOracleDayDu: chuaDuQ10.length,
+    maKhoanQ10BiChanNguon: biChanNguon,
+    phamVi: 'SHADOW_GATE_Q10_Q11_KHONG_PHO_CHU_KHONG_CHON_NGAY',
+  };
+}

@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 cổng đủ nguồn Q10/Q11 trước phô chú:** [Một gate fail-closed ghép chứng cứ từng rule Q11, audit 73 mục, Q10 31 khoản và chặn PC23 thành lý do UNKNOWN theo từng ngày/việc; không tự sinh ngày tốt](research/d4-q10-q11-source-readiness-gate.md). Hai chiều tái dùng cùng gate và 1 lần factor/ngày, không tạo vertical/API.
+
 > **D5 ranh giới legacy:** [API chọn ngày theo 38 việc và tổng quan tháng cũ đều gắn tình trạng chưa qua toàn bộ phép Nghi Kị–Dụng sự; giao diện một cảnh báo dùng chung, không che lấp trạng thái thiếu nguồn](research/d5-legacy-outcome-scope.md). Không tạo vertical, không thay lịch pháp công khai.
 
 > **D1 Q10 PC23 sai khác hai chứng bản:** [Hán WYG_010-76a có khoản về khai kho/xuất hàng và 專忌; bản Việt Tập I p837 lược khoản này](research/d1-q10-pc23-vietnamese-omission.md). Registry chỉ giữ Hán cho PC23, chặn admission/runtime; không tự gán trang Việt kề bên thành chứng cứ của câu thiếu.
