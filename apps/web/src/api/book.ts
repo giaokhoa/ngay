@@ -661,6 +661,23 @@ function kiemTraCauCoPhamViCuaMucQ11(
  * A client can reject a forged scope/label even before the server's stronger
  * calendar+factor independent-oracle consistency gate.
  */
+// Q11 §11/§14 share their original eleven Yi in exactly this order.
+// 陽徳/隂徳 lack original day oracles; neither absence nor presence
+// can be inferred from a similarly named factor.
+const CHAN_CAP_NEN_11_14 = [
+  { chuHan: '天徳', loai: 'YEU_TO', ma: 'THIEN_DUC' },
+  { chuHan: '月徳', loai: 'YEU_TO', ma: 'NGUYET_DUC' },
+  { chuHan: '天徳合', loai: 'YEU_TO', ma: 'THIEN_DUC_HOP' },
+  { chuHan: '月徳合', loai: 'YEU_TO', ma: 'NGUYET_DUC_HOP' },
+  { chuHan: '天恩', loai: 'YEU_TO', ma: 'THIEN_AN' },
+  { chuHan: '天赦', loai: 'YEU_TO', ma: 'THIEN_XA' },
+  { chuHan: '天願', loai: 'YEU_TO', ma: 'THIEN_NGUYEN' },
+  { chuHan: '陽徳', loai: 'CHUA_KHOA', ma: 'Q11:SOURCE:陽徳' },
+  { chuHan: '隂徳', loai: 'CHUA_KHOA', ma: 'Q11:SOURCE:隂徳' },
+  { chuHan: '王日', loai: 'YEU_TO', ma: 'VUONG_NHAT' },
+  { chuHan: '開日', loai: 'TRUC', ma: 'KHAI' },
+] as const;
+
 const originalNguonTronMucQ11: Readonly<
   Record<
     string,
@@ -684,6 +701,16 @@ const originalNguonTronMucQ11: Readonly<
     }
   >
 > = {
+  'Q11:SECTION_11': {
+    name: '施恩惠恤孤惸',
+    hanPage: '9a',
+    vietPage: 847,
+    nen: '宜天徳月徳天徳合月徳合天恩天赦天願陽徳隂徳王日開日',
+    ky: '忌無',
+    sourceOnly: true,
+    yi: CHAN_CAP_NEN_11_14,
+    ji: [],
+  },
   'Q11:SECTION_13': {
     name: '布政事',
     hanPage: '9b',
@@ -704,6 +731,16 @@ const originalNguonTronMucQ11: Readonly<
       { chuHan: '月厭', loai: 'YEU_TO', ma: 'NGUYET_YEM' },
       { chuHan: '四廢', loai: 'YEU_TO', ma: 'TU_PHE' },
     ],
+  },
+  'Q11:SECTION_14': {
+    name: '行惠愛雪寃枉緩刑獄',
+    hanPage: '9b',
+    vietPage: 847,
+    nen: '宜天徳月徳天徳合月徳合天恩天赦天願陽徳隂徳王日開日',
+    ky: '忌無',
+    sourceOnly: true,
+    yi: CHAN_CAP_NEN_11_14,
+    ji: [],
   },
   'Q11:SECTION_17': {
     name: '入學',
@@ -919,6 +956,19 @@ export function kiemTraChungNhanTronNguonQ11(
     // The exact 1 Yi + 10 Ji of §13 is a genuine source-only heading.
     // No legacy rule is manufactured, but a Q5 fixed CanChi Yi leaf
     // remains decidable across a changing-month Jie.
+    if (maMucNguon === 'Q11:SECTION_11' || maMucNguon === 'Q11:SECTION_14') {
+      // Both headings have the exact same eleven original Yi and 忌無,
+      // but source oracles for 陽徳/隂徳 are explicitly MISSING.
+      if (complete || certificate.cacMenhDeKy.length !== 0) return false;
+      if (
+        certificate.cacMenhDeNen[7]?.loai !== 'CHUA_KHOA' ||
+        certificate.cacMenhDeNen[8]?.loai !== 'CHUA_KHOA'
+      )
+        return false;
+      return ['CHUA_CO_ORACLE_DINH_NGAY_YEU_TO', 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET'].includes(
+        certificate.trangThai,
+      );
+    }
     if (maMucNguon === 'Q11:SECTION_38') {
       // 血忌 has NO verified source calendar oracle; never complete.
       if (
@@ -966,9 +1016,14 @@ function kiemTraVetTronMucQ11(detail: NonNullable<ChungCuNgayQ11Api['chiTietMucD
       detail.soDieuKienNenNguon === 0 &&
       detail.soDieuKienKyNguon === 0 &&
       detail.lyDoChuaDuKetLuan.includes('Q11_CHUA_CO_CROSSWALK') &&
-      (['Q11:SECTION_13', 'Q11:SECTION_30', 'Q11:SECTION_47', 'Q11:SECTION_48'].includes(
-        detail.maMucNguon,
-      )
+      ([
+        'Q11:SECTION_11',
+        'Q11:SECTION_13',
+        'Q11:SECTION_14',
+        'Q11:SECTION_30',
+        'Q11:SECTION_47',
+        'Q11:SECTION_48',
+      ].includes(detail.maMucNguon)
         ? cert.daKhoaToanBoMucQ11TrongNgay ||
           detail.lyDoChuaDuKetLuan.includes('Q11_CHUA_KHOA_TOAN_BO_MENH_DE')
         : !cert.daKhoaToanBoMucQ11TrongNgay &&
