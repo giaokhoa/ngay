@@ -418,6 +418,65 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     expect(day.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).not.toContain('Q11:SECTION_31');
   });
 
+  it('§7 覃恩肆赦 source-only: nine Yi, 忌無, seven missing Yi oracles stay UNKNOWN', () => {
+    const id = 'Q11:SECTION_07';
+    const out = ctrl().xemChungCuNgay('2026-11-29', tz, id);
+    const detail = out.chiTietMucDaChon!;
+    expect(detail).toMatchObject({
+      maMucNguon: id,
+      tenHan: '覃恩肆赦',
+      soDieuKienNenNguon: 0,
+      soDieuKienKyNguon: 0,
+      nenNguonTungRule: [],
+      kyNguonTungRule: [],
+      duocKetLuanNgay: false,
+    });
+    expect(detail.chungNhanTronMenhDeNguon).toMatchObject({
+      maMucNguon: id,
+      trangHanMoDau: '7b',
+      trangViet: 845,
+      chuHanNen: '宜天徳月徳天徳合月徳合天恩天赦天願王日開日',
+      chuHanKy: '忌無',
+      soMenhDeKyGoc: 0,
+      cacMenhDeKy: [],
+      daKhoaVanBanHaiChungBan: true,
+      daKhoaToanBoMucQ11TrongNgay: false,
+      trangThai: 'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO',
+      duocKetLuanNgay: false,
+    });
+    const cert = detail.chungNhanTronMenhDeNguon!;
+    expect(cert.cacMenhDeNen.map((x) => x.chuHan)).toEqual([
+      '天徳',
+      '月徳',
+      '天徳合',
+      '月徳合',
+      '天恩',
+      '天赦',
+      '天願',
+      '王日',
+      '開日',
+    ]);
+    expect(cert.cacMenhDeNen).toHaveLength(9);
+    expect(cert.cacMenhDeNen.some((x) => x.loai === 'CHUA_KHOA')).toBe(false);
+    expect(cert.cacMenhDeNen[4]?.ketQuaDieuKien).not.toBe('CHUA_DU_CHUNG_CU');
+    expect(cert.cacMenhDeNen[8]?.ketQuaDieuKien).not.toBe('CHUA_DU_CHUNG_CU');
+    expect(cert.cacMenhDeNen.filter((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU')).toHaveLength(
+      7,
+    );
+    expect(detail.lyDoChuaDuKetLuan).toContain('Q11_CHUA_KHOA_TOAN_BO_MENH_DE');
+    expect(detail.lyDoChuaDuKetLuan).toContain('Q11_CHUA_CO_CROSSWALK');
+    expect(out.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).not.toContain(id);
+    expect(out.duocKetLuanNgay).toBe(false);
+    const jieDate = tinhNgayDanSuTaiMuiGio(terms.tinhThoiDiemTietKhi(2026, TietKhi.LAP_DONG), tz);
+    const onJie = ctrl().xemChungCuNgay(jieDate, tz, id);
+    const atJie = onJie.chiTietMucDaChon!.chungNhanTronMenhDeNguon!;
+    expect(atJie.cacMenhDeNen[4]?.ketQuaDieuKien).not.toBe('CHUA_DU_CHUNG_CU');
+    expect(atJie.cacMenhDeNen[8]?.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
+    expect(atJie.trangThai).toBe('CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET');
+    expect(atJie.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+    expect(onJie.duocKetLuanNgay).toBe(false);
+  });
+
   it('§11 / §14 source-only 忌無: exact 11 Yi clauses, absent 陽徳/隂徳 date oracles stay UNKNOWN', () => {
     const cases = [
       ['Q11:SECTION_11', '施恩惠恤孤惸', '9a'],
@@ -1137,6 +1196,7 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
       'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
     );
     for (const [id, han, yi, ji] of [
+      ['Q11:SECTION_07', '覃恩肆赦', '宜天徳月徳天徳合月徳合天恩天赦天願王日開日', '忌無'],
       [
         'Q11:SECTION_11',
         '施恩惠恤孤惸',

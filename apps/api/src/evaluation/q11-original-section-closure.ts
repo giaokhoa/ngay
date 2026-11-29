@@ -82,7 +82,27 @@ const NGUON_NEN_CHAN_CAP_VA_HINH_NGUC: readonly MenhDeGocQ11[] = Object.freeze([
   { chuHan: '開日', loai: 'TRUC', truc: ThapNhiTruc.KHAI },
 ]);
 
+// Q11 §7 WYG_011-7b / Việt Tập I p845 is the exact NINE-element
+// source subset (without the two 陽徳/隂徳 names) of §11/§14.
+// An identical character list is a text fact, NOT proof of nine day oracles.
+const NGUON_NEN_AN_SAU_DAI_XA: readonly MenhDeGocQ11[] = Object.freeze(
+  NGUON_NEN_CHAN_CAP_VA_HINH_NGUC.filter(
+    (item) => item.chuHan !== '陽徳' && item.chuHan !== '隂徳',
+  ),
+);
+
 const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.freeze([
+  {
+    maMucNguon: 'Q11:SECTION_07',
+    tieuDeHan: '覃恩肆赦',
+    trangHanMoDau: '7b',
+    trangViet: 845,
+    nenHan: '宜天徳月徳天徳合月徳合天恩天赦天願王日開日',
+    kyHan: '忌無',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: NGUON_NEN_AN_SAU_DAI_XA,
+    dieuKienKy: [],
+  },
   {
     maMucNguon: 'Q11:SECTION_11',
     tieuDeHan: '施恩惠恤孤惸',
@@ -840,6 +860,7 @@ export function chungNhanTronMenhDeNguonQ11(
         muc.maVerticalHienTai !== undefined ||
         rules.length !== 0 ||
         ![
+          'Q11:SECTION_07',
           'Q11:SECTION_11',
           'Q11:SECTION_13',
           'Q11:SECTION_14',

@@ -1442,6 +1442,183 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
     );
   });
 
+  it('§7 覃恩肆赦: nine original Yi, 忌無, seven unverified oracles never become day advice', async () => {
+    const clauses = [
+      ['天徳', 'YEU_TO', 'THIEN_DUC'],
+      ['月徳', 'YEU_TO', 'NGUYET_DUC'],
+      ['天徳合', 'YEU_TO', 'THIEN_DUC_HOP'],
+      ['月徳合', 'YEU_TO', 'NGUYET_DUC_HOP'],
+      ['天恩', 'YEU_TO', 'THIEN_AN'],
+      ['天赦', 'YEU_TO', 'THIEN_XA'],
+      ['天願', 'YEU_TO', 'THIEN_NGUYEN'],
+      ['王日', 'YEU_TO', 'VUONG_NHAT'],
+      ['開日', 'TRUC', 'KHAI'],
+    ] as const;
+    const cert: ChungNhanTronMenhDeNguonQ11Api = {
+      maMucNguon: 'Q11:SECTION_07',
+      tenHan: '覃恩肆赦',
+      trangHanMoDau: '7b',
+      trangViet: 845,
+      chuHanNen: '宜天徳月徳天徳合月徳合天恩天赦天願王日開日',
+      chuHanKy: '忌無',
+      cacMenhDeNen: clauses.map(([han, type, code], i) => {
+        const ketQuaDieuKien =
+          i === 4
+            ? ('KHOP_DIEU_KIEN' as const)
+            : i === 8
+              ? ('KHONG_KHOP_DIEU_KIEN' as const)
+              : ('CHUA_DU_CHUNG_CU' as const);
+        return type === 'TRUC'
+          ? { chuHan: han, loai: 'TRUC' as const, truc: code, ketQuaDieuKien }
+          : { chuHan: han, loai: 'YEU_TO' as const, maYeuTo: code, ketQuaDieuKien };
+      }),
+      cacMenhDeKy: [],
+      soMenhDeKyGoc: 0,
+      daKhoaVanBanHaiChungBan: true,
+      daKhoaToanBoMucQ11TrongNgay: false,
+      trangThai: 'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO',
+      duocKetLuanNgay: false,
+    };
+    const html = renderToStaticMarkup(<ChungNhanNguonTronMucQ11 chungNhan={cert} />);
+    expect(html).toContain('宜天徳月徳天徳合月徳合天恩天赦天願王日開日');
+    expect(html).toContain('忌無');
+    expect(html).toContain('không chứng nhận bất kỳ ngày nào là Nên');
+    expect(html).toContain('WYG_011-7b');
+    expect(html).toContain('tr. 845');
+    expect(html).toContain('Yếu tố THIEN_AN');
+    expect(html).not.toContain('Q11:SOURCE:陽徳');
+    expect(html).not.toContain('Nên chọn ngày');
+
+    const base = {
+      ngayDanSu: '2026-11-29',
+      muiGio: 'Asia/Ho_Chi_Minh',
+      phamVi: 'CHUNG_CU_NGUON_GOC_Q11_CHUA_PHO_CHU_Q10',
+      trangThaiKetLuan: 'CHUA_DU_CHUNG_CU_KET_LUAN_THEO_SACH',
+      duocKetLuanNgay: false,
+      mucCoChungCuTungRule: [],
+      mucCoKhoangTiet: TOM_TAT_KHOANG_TIET,
+      mucCoCauGhep: TOM_TAT_CAU_GHEP,
+      mucCoCauPhamVi: [],
+      lienHeNgayCanChiQ10Q11: pc09Pc11RootLinks,
+      mucDaKhoaTronNguonQ11: [],
+      soMucChuaCoCrosswalk: 35,
+      maKhoanQ10BiChanNguon: ['Q10:PHO_CHU_23'],
+      chiTietMucDaChon: {
+        maMucNguon: 'Q11:SECTION_07',
+        tenHan: '覃恩肆赦',
+        soDieuKienNenNguon: 0,
+        soDieuKienKyNguon: 0,
+        duocKetLuanNgay: false,
+        nenNguonTungRule: [],
+        kyNguonTungRule: [],
+        khoangTietNguonQ11: null,
+        menhDeToHop: [],
+        menhDeCoPhamVi: [],
+        lienHeKhongChuNenPC09PC11: [],
+        lienHeNguonQ10TheoViecCon: [],
+        chungNhanTronMenhDeNguon: cert,
+        soRuleChuaDuNguon: 0,
+        soRuleChuaDuPhuongPhap: 0,
+        lyDoChuaDuKetLuan: [
+          'Q11_CHUA_CO_CROSSWALK',
+          'Q11_CHUA_KHOA_TOAN_BO_MENH_DE',
+          'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
+        ],
+      },
+    };
+    const fetcher = vi.fn().mockResolvedValue({ ok: true, json: async () => base });
+    vi.stubGlobal('fetch', fetcher);
+    const accepted = await layChungCuNguonQ11TheoNgay('2026-11-29', 'Q11:SECTION_07');
+    expect(accepted.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.cacMenhDeNen).toHaveLength(9);
+    expect(accepted.duocKetLuanNgay).toBe(false);
+    for (const forged of [
+      { cert: { ...cert, chuHanNen: '宜天徳月徳天德合月徳合天恩天赦天願王日開日' } },
+      { cert: { ...cert, chuHanKy: '忌閉日' } },
+      { cert: { ...cert, cacMenhDeNen: cert.cacMenhDeNen.slice(0, 8) } },
+      {
+        cert: {
+          ...cert,
+          cacMenhDeNen: [
+            { ...cert.cacMenhDeNen[0]!, ketQuaDieuKien: 'KHOP_DIEU_KIEN' },
+            ...cert.cacMenhDeNen.slice(1),
+          ],
+        },
+      },
+      {
+        cert: {
+          ...cert,
+          cacMenhDeNen: [
+            ...cert.cacMenhDeNen.slice(0, 5),
+            { ...cert.cacMenhDeNen[5]!, maYeuTo: 'NGUYET_YEM' },
+            ...cert.cacMenhDeNen.slice(6),
+          ],
+        },
+      },
+      {
+        cert: {
+          ...cert,
+          daKhoaToanBoMucQ11TrongNgay: true,
+          trangThai: 'DA_KHOA_MENH_DE_TRONG_NGAY',
+        },
+      },
+      { cert: { ...cert, duocKetLuanNgay: true } },
+      {
+        root: [
+          {
+            maMucNguon: 'Q11:SECTION_07',
+            tenHan: '覃恩肆赦',
+            daKhoaTronNguonQ11: true,
+            duocKetLuanNgay: false,
+          },
+        ],
+      },
+      { detail: { nenNguonTungRule: [{ maRule: 'FAKE_YI' }] } },
+    ]) {
+      fetcher.mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          ...base,
+          mucDaKhoaTronNguonQ11: 'root' in forged ? forged.root : base.mucDaKhoaTronNguonQ11,
+          chiTietMucDaChon: {
+            ...base.chiTietMucDaChon,
+            ...('detail' in forged ? forged.detail : {}),
+            chungNhanTronMenhDeNguon: 'cert' in forged ? forged.cert : cert,
+          },
+        }),
+      });
+      await expect(layChungCuNguonQ11TheoNgay('2026-11-29', 'Q11:SECTION_07')).rejects.toThrow(
+        'chưa đủ kết luận',
+      );
+    }
+    const boundary: ChungNhanTronMenhDeNguonQ11Api = {
+      ...cert,
+      cacMenhDeNen: cert.cacMenhDeNen.map((x, i) =>
+        i === 8 ? { ...x, ketQuaDieuKien: 'CHUA_DU_CHUNG_CU' } : x,
+      ),
+      trangThai: 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET',
+    };
+    fetcher.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({
+        ...base,
+        chiTietMucDaChon: {
+          ...base.chiTietMucDaChon,
+          chungNhanTronMenhDeNguon: boundary,
+          lyDoChuaDuKetLuan: [
+            'Q11_CHUA_CO_CROSSWALK',
+            'Q11_CHUA_KHOA_TOAN_BO_MENH_DE',
+            'GIAO_TIET_CHUA_THE_XAC_NHAN_CA_NGAY',
+            'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
+          ],
+        },
+      }),
+    });
+    const change = await layChungCuNguonQ11TheoNgay('2026-11-29', 'Q11:SECTION_07');
+    expect(change.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.trangThai).toBe(
+      'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET',
+    );
+  });
+
   it('§11/§14: source-locked 11 Yi and 忌無 but missing Yang/Yin Đức oracles MUST remain UNKNOWN', async () => {
     const terms = [
       ['天徳', 'YEU_TO', 'THIEN_DUC'],
