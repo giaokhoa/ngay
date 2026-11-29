@@ -312,6 +312,7 @@ describe('D4 Q5: seven verified formulas, one Q11 source reader without per-use 
         'Q11:SECTION_16',
         'Q11:SECTION_39',
         'Q11:SECTION_52',
+        'Q11:SECTION_53', // Q11 §53 original full text; 母倉 day predicate stays UNKNOWN.
       ].includes(muc.maMucNguon);
       const auditedRules = certified ? rules.layQuyTac(muc.maVerticalHienTai!) : [rule];
       const month = { chiThangTheoTiet: d.chiThang, tietKhiDoiChiThangTrongNgay: [] };

@@ -460,6 +460,50 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     ],
   },
   {
+    // Việt T1 p857–858/PDF864–865 and Hán WYG_011-20b..21a:
+    // all 12 Yi and 16 Ji are bilingual text certified. 母倉 stays UNKNOWN
+    // because Q5 土王後 has no admitted independent whole-day oracle (ADR).
+    maMucNguon: 'Q11:SECTION_53',
+    tieuDeHan: '納財',
+    trangHanMoDau: '20b',
+    trangViet: 857,
+    nenHan: '宜母倉天願月恩四相時徳民日三合滿日收日六合五富天倉',
+    kyHan: '忌月破大耗平日劫煞災煞月煞月刑月害月厭大時天吏小耗四耗四廢四窮九空',
+    phepBienDich: 'RULE_GOC',
+    dieuKienNen: [
+      { chuHan: '母倉', loai: 'YEU_TO', maYeuTo: MaYeuTo.MAU_THUONG },
+      { chuHan: '天願', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_NGUYEN },
+      { chuHan: '月恩', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_AN },
+      { chuHan: '四相', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_TUONG },
+      { chuHan: '時徳', loai: 'YEU_TO', maYeuTo: MaYeuTo.THOI_DUC },
+      { chuHan: '民日', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAN_NHAT },
+      { chuHan: '三合', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAM_HOP },
+      { chuHan: '滿日', loai: 'TRUC', truc: ThapNhiTruc.MAN },
+      { chuHan: '收日', loai: 'TRUC', truc: ThapNhiTruc.THU },
+      { chuHan: '六合', loai: 'YEU_TO', maYeuTo: MaYeuTo.LUC_HOP },
+      { chuHan: '五富', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_PHU },
+      { chuHan: '天倉', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_THUONG },
+    ],
+    dieuKienKy: [
+      { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
+      { chuHan: '大耗', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAI_HAO },
+      { chuHan: '平日', loai: 'TRUC', truc: ThapNhiTruc.BINH },
+      { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
+      { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+      { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+      { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
+      { chuHan: '月害', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HAI },
+      { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+      { chuHan: '大時', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAI_THOI },
+      { chuHan: '天吏', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_LAI },
+      { chuHan: '小耗', loai: 'YEU_TO', maYeuTo: MaYeuTo.TIEU_HAO },
+      { chuHan: '四耗', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_HAO },
+      { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+      { chuHan: '四窮', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_CUNG },
+      { chuHan: '九空', loai: 'YEU_TO', maYeuTo: MaYeuTo.CUU_KHONG },
+    ],
+  },
+  {
     maMucNguon: 'Q11:SECTION_49',
     tieuDeHan: '經絡',
     trangHanMoDau: '19b',
@@ -1760,6 +1804,13 @@ function chungNhanDungYeuToNguon(
     // The Q5 compass trigram is NOT a day. Explicitly preserve UNKNOWN
     // even if the factor-pass list lacks 天德 / 天德合 in these months.
     return proof.coPhepDocNgay ? proof.coYeuTo : undefined;
+  }
+
+  if (code === MaYeuTo.MAU_THUONG) {
+    // Q11 §53 母倉: Việt p857–858/Hán WYG_011-20b text is proven,
+    // but Q5's '土王後' vs legacy 'đang Thổ Vượng' day boundary is not.
+    // NEVER convert this source-attested Yi into true or false yet.
+    return undefined;
   }
 
   // All named factors in the original source-locked Q11 headings
