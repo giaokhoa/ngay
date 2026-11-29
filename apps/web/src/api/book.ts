@@ -732,6 +732,28 @@ const QUAN_NHIEM_KY_Q11 = [
   { chuHan: '往亡', loai: 'YEU_TO', ma: 'VANG_VONG' },
 ] as const;
 
+// Q11 marriage §25/26 reuse the nine verified Q5 Yi of §10,
+// then 民日, 三合 and 天喜. §25 alone additionally has 六合/五合.
+// Their 20 original Ji share the Q11 §10 blockers with 5 Q5/Q6
+// specialist blockers. This is source text, not a day recommendation.
+const HON_NHAN_NEN_Q11 = [
+  ...HANH_CHINH_NEN_Q11.slice(0, 9),
+  { chuHan: '民日', loai: 'YEU_TO', ma: 'DAN_NHAT' },
+  { chuHan: '三合', loai: 'YEU_TO', ma: 'TAM_HOP' },
+  { chuHan: '天喜', loai: 'YEU_TO', ma: 'THIEN_HY' },
+] as const;
+const HON_NHAN_KY_Q11 = [
+  { chuHan: '月建', loai: 'TRUC', ma: 'KIEN' },
+  ...HANH_CHINH_KY_Q11.slice(0, 9),
+  { chuHan: '月害', loai: 'YEU_TO', ma: 'NGUYET_HAI' },
+  ...HANH_CHINH_KY_Q11.slice(9),
+  { chuHan: '四忌', loai: 'YEU_TO', ma: 'TU_KY' },
+  { chuHan: '四窮', loai: 'YEU_TO', ma: 'TU_CUNG' },
+  { chuHan: '五墓', loai: 'YEU_TO', ma: 'NGU_MO' },
+  { chuHan: '五離', loai: 'YEU_TO', ma: 'NGU_LY' },
+  { chuHan: '八專', loai: 'YEU_TO', ma: 'BAT_CHUYEN' },
+] as const;
+
 const originalNguonTronMucQ11: Readonly<
   Record<
     string,
@@ -847,6 +869,30 @@ const originalNguonTronMucQ11: Readonly<
     sourceOnly: true,
     yi: [...QUAN_NHIEM_NEN_Q11, { chuHan: '六儀', loai: 'YEU_TO', ma: 'LUC_NGHI' }],
     ji: QUAN_NHIEM_KY_Q11,
+  },
+  'Q11:SECTION_25': {
+    name: '結婚姻',
+    hanPage: '13a',
+    vietPage: 850,
+    nen: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳民日三合天喜六合五合',
+    ky: '忌月建月破平日收日滿日閉日劫煞災煞月煞月刑月害月厭大時天吏四廢四忌四窮五墓五離八專',
+    sourceOnly: true,
+    yi: [
+      ...HON_NHAN_NEN_Q11,
+      { chuHan: '六合', loai: 'YEU_TO', ma: 'LUC_HOP' },
+      { chuHan: '五合', loai: 'YEU_TO', ma: 'NGU_HOP' },
+    ],
+    ji: HON_NHAN_KY_Q11,
+  },
+  'Q11:SECTION_26': {
+    name: '納采問名',
+    hanPage: '13b',
+    vietPage: 851,
+    nen: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳民日三合天喜',
+    ky: '忌月建月破平日收日滿日閉日劫煞災煞月煞月刑月害月厭大時天吏四廢四忌四窮五墓五離八專',
+    sourceOnly: true,
+    yi: HON_NHAN_NEN_Q11,
+    ji: HON_NHAN_KY_Q11,
   },
   'Q11:SECTION_30': {
     name: '遠迴',
@@ -1111,6 +1157,46 @@ export function kiemTraChungNhanTronNguonQ11(
     // The exact 1 Yi + 10 Ji of §13 is a genuine source-only heading.
     // No legacy rule is manufactured, but a Q5 fixed CanChi Yi leaf
     // remains decidable across a changing-month Jie.
+    if (maMucNguon === 'Q11:SECTION_25' || maMucNguon === 'Q11:SECTION_26') {
+      // Q5 五合 is fixed Dần/Mão days; Q5 五離 is fixed Thân/Dậu
+      // days, and 八專 is a fixed five-pair sexagenary set.
+      // All three remain decidable across Jie, unlike the source
+      // monthly/seasonal Yi/Ji. Never treat fixed Ji as UNKNOWN.
+      const ji = certificate.cacMenhDeKy;
+      const yi = certificate.cacMenhDeNen;
+      const fixedYi = maMucNguon === 'Q11:SECTION_25' ? yi[13] : null;
+      if (
+        [ji[18], ji[19], ...(fixedYi ? [fixedYi] : [])].some(
+          (c) => !c || c.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU',
+        )
+      )
+        return false;
+      const unknownYi = yi.flatMap((c, i) => (c.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU' ? [i] : []));
+      const unknownJi = ji.flatMap((c, i) => (c.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU' ? [i] : []));
+      if (complete) {
+        return (
+          unknownYi.length === 0 &&
+          unknownJi.length === 0 &&
+          certificate.trangThai === 'DA_KHOA_MENH_DE_TRONG_NGAY'
+        );
+      }
+      if (certificate.trangThai === 'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO') {
+        return (
+          unknownYi.length === 2 &&
+          unknownYi[0] === 0 &&
+          unknownYi[1] === 2 &&
+          unknownJi.length === 0
+        );
+      }
+      if (certificate.trangThai === 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET') {
+        return (
+          unknownYi.length === (maMucNguon === 'Q11:SECTION_25' ? 13 : 12) &&
+          unknownJi.length === 18 &&
+          unknownJi.every((pos, i) => pos === i)
+        );
+      }
+      return false;
+    }
     if (maMucNguon === 'Q11:SECTION_23' || maMucNguon === 'Q11:SECTION_24') {
       // Both headings have 4 separately NAMED Yi whose Q10/Q5
       // interaction with 王日 has NOT been admitted to a whole-day oracle.
@@ -1262,6 +1348,8 @@ function kiemTraVetTronMucQ11(detail: NonNullable<ChungCuNgayQ11Api['chiTietMucD
         'Q11:SECTION_14',
         'Q11:SECTION_23',
         'Q11:SECTION_24',
+        'Q11:SECTION_25',
+        'Q11:SECTION_26',
         'Q11:SECTION_30',
         'Q11:SECTION_47',
         'Q11:SECTION_48',
@@ -1510,7 +1598,7 @@ export async function layChungCuNguonQ11TheoNgay(
         row.duocKetLuanNgay !== false,
     ) ||
     !Array.isArray(result.mucDaKhoaTronNguonQ11) ||
-    result.mucDaKhoaTronNguonQ11.length > 16 ||
+    result.mucDaKhoaTronNguonQ11.length > 18 ||
     new Set(result.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).size !==
       result.mucDaKhoaTronNguonQ11.length ||
     result.mucDaKhoaTronNguonQ11.some(

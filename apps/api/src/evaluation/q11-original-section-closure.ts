@@ -145,6 +145,26 @@ const NGUON_KY_QUAN_NHIEM_Q11: readonly MenhDeGocQ11[] = Object.freeze([
   { chuHan: '往亡', loai: 'YEU_TO', maYeuTo: MaYeuTo.VANG_VONG },
 ]);
 
+// Q11 §25 納采結婚姻 and §26 納采問名 share nine Q5 Yi,
+// 民日/三合/天喜, and 20 original Ji. §25 alone adds 六合/五合.
+const HON_NHAN_NEN_CO_BAN_Q11: readonly MenhDeGocQ11[] = Object.freeze([
+  ...NGUON_NEN_HANH_CHINH_CHUNG_Q11.slice(0, 9),
+  { chuHan: '民日', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAN_NHAT },
+  { chuHan: '三合', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAM_HOP },
+  { chuHan: '天喜', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_HY },
+]);
+const HON_NHAN_KY_CO_BAN_Q11: readonly MenhDeGocQ11[] = Object.freeze([
+  { chuHan: '月建', loai: 'TRUC', truc: ThapNhiTruc.KIEN },
+  ...NGUON_KY_HANH_CHINH_CHUNG_Q11.slice(0, 9),
+  { chuHan: '月害', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HAI },
+  ...NGUON_KY_HANH_CHINH_CHUNG_Q11.slice(9),
+  { chuHan: '四忌', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_KY },
+  { chuHan: '四窮', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_CUNG },
+  { chuHan: '五墓', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_MO },
+  { chuHan: '五離', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_LY },
+  { chuHan: '八專', loai: 'YEU_TO', maYeuTo: MaYeuTo.BAT_CHUYEN },
+]);
+
 const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.freeze([
   {
     maMucNguon: 'Q11:SECTION_07',
@@ -311,6 +331,32 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
       { chuHan: '六儀', loai: 'YEU_TO', maYeuTo: MaYeuTo.LUC_NGHI },
     ],
     dieuKienKy: NGUON_KY_QUAN_NHIEM_Q11,
+  },
+  {
+    maMucNguon: 'Q11:SECTION_25',
+    tieuDeHan: '結婚姻',
+    trangHanMoDau: '13a',
+    trangViet: 850,
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳民日三合天喜六合五合',
+    kyHan: '忌月建月破平日收日滿日閉日劫煞災煞月煞月刑月害月厭大時天吏四廢四忌四窮五墓五離八專',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: [
+      ...HON_NHAN_NEN_CO_BAN_Q11,
+      { chuHan: '六合', loai: 'YEU_TO', maYeuTo: MaYeuTo.LUC_HOP },
+      { chuHan: '五合', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_HOP },
+    ],
+    dieuKienKy: HON_NHAN_KY_CO_BAN_Q11,
+  },
+  {
+    maMucNguon: 'Q11:SECTION_26',
+    tieuDeHan: '納采問名',
+    trangHanMoDau: '13b',
+    trangViet: 851,
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳民日三合天喜',
+    kyHan: '忌月建月破平日收日滿日閉日劫煞災煞月煞月刑月害月厭大時天吏四廢四忌四窮五墓五離八專',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: HON_NHAN_NEN_CO_BAN_Q11,
+    dieuKienKy: HON_NHAN_KY_CO_BAN_Q11,
   },
   {
     maMucNguon: 'Q11:SECTION_30',
@@ -586,6 +632,41 @@ function chungNhanDungYeuToNguon(
     if (!proof.daKhoaNguon) {
       throw new Error('Q11 §31 Thiên Lại trái bảng nguồn Q6');
     }
+    return proof.coYeuTo;
+  }
+  if (code === MaYeuTo.TU_KY || code === MaYeuTo.TU_CUNG || code === MaYeuTo.BAT_CHUYEN) {
+    // Q5 四忌 / 四窮 are CanChi day by SEASON; 八專 is a fixed
+    // set of 5 complete CanChi days, readable even at a solar Jie.
+    if (code !== MaYeuTo.BAT_CHUYEN && context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const expected: Readonly<
+      Record<
+        MaYeuTo.TU_KY | MaYeuTo.TU_CUNG | MaYeuTo.BAT_CHUYEN,
+        { han: string; page: number; method: string }
+      >
+    > = {
+      [MaYeuTo.TU_KY]: { han: '四忌', page: 440, method: 'CAN_CHI_THEO_MUA' },
+      [MaYeuTo.TU_CUNG]: { han: '四窮', page: 440, method: 'CAN_CHI_THEO_MUA' },
+      [MaYeuTo.BAT_CHUYEN]: { han: '八專', page: 453, method: 'CAN_CHI_CO_DINH' },
+    };
+    const spec = layDacTaCanChiQ5DaKhoaQ11(code);
+    const source = expected[code];
+    if (
+      !spec ||
+      spec.ma !== code ||
+      spec.tenHan !== source.han ||
+      spec.loai !== source.method ||
+      spec.dinhNghia.nguon.length !== 2 ||
+      !spec.dinhNghia.nguon.every(
+        (ref) => ref.quyen === 5 && ref.tenGoc === source.han && ref.daXacMinh,
+      ) ||
+      !spec.dinhNghia.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === source.page,
+      ) ||
+      !spec.dinhNghia.nguon.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN)
+    )
+      throw new Error('Q11 §25/26 thiếu nguồn Q5 四忌/四窮/八專');
+    const proof = kiemTraYeuToTheoCanChiQ5DaKhoa(spec, yeuTo, canChiNgay, chiThangTheoTiet);
+    if (!proof.daKhoaNguon) throw new Error('Q11 §25/26 trái bảng Q5');
     return proof.coYeuTo;
   }
   if (code === MaYeuTo.NGU_MO) {
@@ -963,6 +1044,36 @@ function chungNhanDungYeuToNguon(
     return proof.coYeuTo;
   }
 
+  if (code === MaYeuTo.NGU_HOP) {
+    // Q5 五合 is precisely 寅卯 days, fixed branch independent of
+    // a solar-month Jie. Original source Viet p459 / Hán 57a..57b.
+    const original = layDinhNghiaChiNgayQ5DaKhoaQ11(code);
+    if (
+      !original ||
+      original.chiNgay.length !== 2 ||
+      !original.chiNgay.includes(DiaChi.DAN) ||
+      !original.chiNgay.includes(DiaChi.MAO) ||
+      original.nguon.length !== 2 ||
+      !original.nguon.every((ref) => ref.daXacMinh && ref.quyen === 5 && ref.tenGoc === '五合') ||
+      !original.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === 459,
+      ) ||
+      !original.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.HAN_BAN && ref.ghiChu?.includes('WYG_005-57a'),
+      )
+    )
+      throw new Error('Q11 §25 五合 thiếu nguồn Q5 寅卯');
+    const present = yeuTo.filter((fact) => fact.ma === code);
+    const match = original.chiNgay.includes(canChiNgay.chi);
+    if (
+      present.length > 1 ||
+      Boolean(present.length) !== match ||
+      (present[0] && JSON.stringify(present[0].nguon) !== JSON.stringify(original.nguon))
+    )
+      throw new Error('Q11 §25 五合 sai nguồn cố định');
+    return match;
+  }
+
   if (code === MaYeuTo.NGU_LY) {
     // Q5 五離 alias 除神: precisely the two 申酉 days, independent
     // of the solar-term month, Vietnamese I p460 / Hán WYG_005-58a.
@@ -1053,6 +1164,7 @@ function chungNhanDungYeuToNguon(
     code === MaYeuTo.NGUYET_AN ||
     code === MaYeuTo.TU_TUONG ||
     code === MaYeuTo.THOI_DUC ||
+    code === MaYeuTo.DAN_NHAT ||
     code === MaYeuTo.VUONG_NHAT
   ) {
     // Exactly seven Q5 Yi of Q11 §7/11/14. Their definitions already
@@ -1073,6 +1185,7 @@ function chungNhanDungYeuToNguon(
         | MaYeuTo.NGUYET_AN
         | MaYeuTo.TU_TUONG
         | MaYeuTo.THOI_DUC
+        | MaYeuTo.DAN_NHAT
         | MaYeuTo.VUONG_NHAT,
         { tenHan: string; page: number; method: string }
       >
@@ -1120,6 +1233,11 @@ function chungNhanDungYeuToNguon(
       [MaYeuTo.THOI_DUC]: {
         tenHan: '時德',
         page: 422,
+        method: 'CHI_NGAY_THEO_MUA',
+      },
+      [MaYeuTo.DAN_NHAT]: {
+        tenHan: '民日',
+        page: 426,
         method: 'CHI_NGAY_THEO_MUA',
       },
       [MaYeuTo.VUONG_NHAT]: {
@@ -1284,6 +1402,8 @@ export function chungNhanTronMenhDeNguonQ11(
           'Q11:SECTION_14',
           'Q11:SECTION_23',
           'Q11:SECTION_24',
+          'Q11:SECTION_25',
+          'Q11:SECTION_26',
           'Q11:SECTION_30',
           'Q11:SECTION_38',
           'Q11:SECTION_47',
