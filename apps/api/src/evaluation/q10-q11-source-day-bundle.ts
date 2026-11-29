@@ -6,6 +6,10 @@ import { TinhYeuToNgayService } from '../factors/factors.service';
 import { ChungCuPhoChuQ10TuNgay, lapChungCuPhoChuQ10TuNgay } from './q10-calendar-evidence';
 import { kiemTraTinhNhatQuanNguonQ10Q11 } from './q10-q11-source-consistency';
 import {
+  doiChieuQuanHePhamViQ10Q11,
+  QuanHeNguonCoPhamViQ10Q11,
+} from './q10-q11-scoped-clause-crosswalk';
+import {
   ChiMucChungCuNguonQ11,
   ChungCuNgayAmQ11,
   ChungCuThoVuongQ11,
@@ -17,6 +21,8 @@ export interface BoChungCuQ10Q11TheoNgay {
   q10: ChungCuPhoChuQ10TuNgay;
   /** All 73 source sections, with POSITIVE original-rule witnesses only. */
   q11: ChiMucChungCuNguonQ11;
+  /** Q10 PC08 cross-usage original grammar, NOT a Yi/Ji annotation. */
+  lienHePhamViQ10Q11: readonly QuanHeNguonCoPhamViQ10Q11[];
   /** Source of the Q11 lunar-day rule match: new moon on LOCAL civil date. */
   ngayAm: Readonly<ChungCuNgayAmQ11>;
   /** Q1 four 18-day periods, existing project civil-date convention. */
@@ -107,9 +113,15 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
     thoVuong,
   );
 
+  const q11Scope = q11.theoMuc[55];
+  if (q11Scope?.maMucNguon !== 'Q11:SECTION_56') {
+    throw new Error('Q10 PC08 không tìm được mục Q11 §56 nguyên thư');
+  }
+  const lienHePhamViQ10Q11 = doiChieuQuanHePhamViQ10Q11({ canChiNgay }, q11Scope.menhDeCoPhamVi);
   const sourceBundle: BoChungCuQ10Q11TheoNgay = {
     q10,
     q11,
+    lienHePhamViQ10Q11,
     ngayAm,
     thoVuong,
     soLanTinhYeuToNgay: 1,

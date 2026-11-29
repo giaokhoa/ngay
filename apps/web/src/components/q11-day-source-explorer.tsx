@@ -2,9 +2,48 @@ import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 
 import { layChungCuNguonQ11TheoNgay } from '../api/book';
-import type { ChungCuNgayQ11Api, MenhDeCoPhamViQ11Api } from '../api/book';
+import type {
+  ChungCuNgayQ11Api,
+  MenhDeCoPhamViQ11Api,
+  QuanHeNguonPhamViQ10Q11Api,
+} from '../api/book';
 
 type MucNguonQ11 = { maMucNguon: string; tieuDeHan: string };
+
+/** Q10 source cross-clause is not yet an executable annotation. */
+export function ChungCuLienHePhamViQ10Q11({
+  lienHe,
+}: {
+  lienHe: readonly QuanHeNguonPhamViQ10Q11Api[];
+}) {
+  if (!lienHe.length) return null;
+  const status = {
+    KHOP_DIEU_KIEN: 'Điều kiện ngày trùng nguồn Q11 (chưa đủ chứng cứ Kị)',
+    KHONG_KHOP_DIEU_KIEN: 'Điều kiện ngày không khớp câu nguồn',
+    CHUA_DU_CHUNG_CU: 'Chưa đủ chứng cứ kiểm điều kiện ngày',
+  } as const;
+  return (
+    <div className="lk-q10-source-links">
+      <strong>Liên hệ Phô chú Quyển 10, khoản 08 — chỉ đối chiếu điều kiện nguồn:</strong>
+      <p>
+        Chữ Hán khoản Q10 không ghi Nên cho việc còn lại khi việc nguồn có Kị. Hiện hệ thống chưa
+        chứng minh đủ Kị gốc và phép cân Q10 nên
+        <strong> không được xóa chú Nên hoặc kết luận ngày tốt/xấu.</strong>
+      </p>
+      <ul>
+        {lienHe.map((r) => (
+          <li key={r.chuHanKhoanQ10}>
+            <span lang="zh-Hant">{r.chuHanKhoanQ10}</span>
+            {' · Đối chiếu Q11: '}
+            <span lang="zh-Hant">{r.chuHanMucQ11}</span>
+            {' · ' + status[r.ketQuaDieuKienNguon]}
+            {' · Chưa được phép phô chú'}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 /**
  * Render a subactivity-specific original Hán predicate, NOT a Ji/Yi verdict.
@@ -213,6 +252,9 @@ export function TraChungCuNguonQ11TheoNgay({ muc }: { muc: readonly MucNguonQ11[
                   đọc, {ketQua.chiTietMucDaChon.soRuleChuaDuNguon} quy tắc code chưa đủ nguồn.
                 </p>
                 <ChungCuCauNguonCoPhamViQ11 menhDe={ketQua.chiTietMucDaChon.menhDeCoPhamVi} />
+                <ChungCuLienHePhamViQ10Q11
+                  lienHe={ketQua.chiTietMucDaChon.lienHeNguonQ10TheoViecCon}
+                />
                 {[
                   ...ketQua.chiTietMucDaChon.nenNguonTungRule,
                   ...ketQua.chiTietMucDaChon.kyNguonTungRule,

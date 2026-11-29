@@ -202,6 +202,37 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     }
   });
 
+  it('§56 source crosslink PC08 is shared with 2 Hán subactivities but cannot suppress Yi', () => {
+    const selected = ctrl().xemChungCuNgay('2026-11-29', tz, 'Q11:SECTION_56');
+    const source = selected.chiTietMucDaChon!;
+    expect(source.lienHeNguonQ10TheoViecCon).toHaveLength(2);
+    expect(source.lienHeNguonQ10TheoViecCon.map((x) => x.maKhoanQ10)).toEqual([
+      'Q10:PHO_CHU_08',
+      'Q10:PHO_CHU_08',
+    ]);
+    expect(source.lienHeNguonQ10TheoViecCon.map((x) => x.chuHanKhoanQ10)).toEqual([
+      '夘日忌穿井不註宜開渠',
+      '壬日忌開渠不註宜穿井',
+    ]);
+    expect(source.lienHeNguonQ10TheoViecCon.map((x) => x.chuHanMucQ11)).toEqual([
+      '卯日止忌穿井',
+      '壬日止忌開渠',
+    ]);
+    expect(
+      source.lienHeNguonQ10TheoViecCon.every(
+        (x) => x.duocPhepBoChuNen === false && x.duocKetLuanNgay === false,
+      ),
+    ).toBe(true);
+    expect(source.nenNguonTungRule).toEqual([]);
+    expect(source.kyNguonTungRule).toEqual([]);
+    expect(source.duocKetLuanNgay).toBe(false);
+    for (const key of ['Q11:SECTION_08', 'Q11:SECTION_58', 'Q11:SECTION_12']) {
+      expect(
+        ctrl().xemChungCuNgay('2026-11-29', tz, key).chiTietMucDaChon?.lienHeNguonQ10TheoViecCon,
+      ).toEqual([]);
+    }
+  });
+
   it('§33 沐浴 preserves the incomplete Fu/She method and never reports final Yi/Ji', () => {
     const result = ctrl().xemChungCuNgay('2026-11-29', tz, 'Q11:SECTION_33');
     expect(result.chiTietMucDaChon?.tenHan).toBe('沐浴');
@@ -286,6 +317,9 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
       expect(detail.chiTietMucDaChon?.maMucNguon).toBe(code);
       expect(detail.chiTietMucDaChon?.menhDeCoPhamVi).toHaveLength(expected);
       expect(detail.chiTietMucDaChon?.soDieuKienKyNguon).toBe(0);
+      expect(detail.chiTietMucDaChon?.lienHeNguonQ10TheoViecCon).toHaveLength(
+        code === 'Q11:SECTION_56' ? 2 : 0,
+      );
       expect(detail.chiTietMucDaChon?.soDieuKienNenNguon).toBe(0);
       expect(detail.mucCoCauPhamVi.map((x) => x.maMucNguon)).toEqual([
         'Q11:SECTION_08',

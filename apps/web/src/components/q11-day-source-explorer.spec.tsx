@@ -5,6 +5,7 @@ import { layChungCuNguonQ11TheoNgay } from '../api/book';
 import {
   TraChungCuNguonQ11TheoNgay,
   ChungCuCauNguonCoPhamViQ11,
+  ChungCuLienHePhamViQ10Q11,
   giaiThichLyDoChanNguonQ11,
 } from './q11-day-source-explorer';
 
@@ -67,6 +68,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
         nenNguonTungRule: [],
         kyNguonTungRule: [],
         menhDeCoPhamVi: [],
+        lienHeNguonQ10TheoViecCon: [],
         soRuleChuaDuNguon: 0,
         soRuleChuaDuPhuongPhap: 0,
         lyDoChuaDuKetLuan: ['Q11_CHUA_CO_CROSSWALK', 'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE'],
@@ -80,6 +82,37 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
     expect(result.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain('Q11_CHUA_CO_CROSSWALK');
     expect(fetchMock.mock.calls[0]?.[0]).toContain('/book/volumes/11/day-source-evidence?');
     expect(fetchMock.mock.calls[0]?.[0]).toContain('maMucNguon=Q11%3ASECTION_12');
+  });
+
+  it('Q10 PC08 original cross-usage source renders distinct from final Yi/Ji', () => {
+    const html = renderToStaticMarkup(
+      <ChungCuLienHePhamViQ10Q11
+        lienHe={[
+          {
+            maKhoanQ10: 'Q10:PHO_CHU_08',
+            maMucNguonQ11: 'Q11:SECTION_56',
+            chuHanKhoanQ10: '夘日忌穿井不註宜開渠',
+            viTriTrongKhoanQ10: 1,
+            chuHanMucQ11: '卯日止忌穿井',
+            viTriTrongDoanKyQ11: 59,
+            viecConNguonKyHan: '穿井',
+            viecConDichKhongChuNenHan: '開渠',
+            ketQuaDieuKienNguon: 'KHOP_DIEU_KIEN',
+            duocPhepBoChuNen: false,
+            duocKetLuanNgay: false,
+            phamVi: 'Q10_PC08_CHI_CHUNG_CU_DIEU_KIEN_CHUA_PHO_CHU',
+          },
+        ]}
+      />,
+    );
+    expect(html).toContain('Quyển 10, khoản 08');
+    expect(html).toContain('夘日忌穿井不註宜開渠');
+    expect(html).toContain('卯日止忌穿井');
+    expect(html).toContain('chưa đủ chứng cứ Kị');
+    expect(html).toContain('không được xóa chú Nên');
+    expect(html).toContain('Chưa được phép phô chú');
+    expect(html).not.toContain('Nên chọn ngày');
+    expect(html).not.toContain('Ngày tốt để');
   });
 
   it('renders separately scoped Hán source predicate without calling it a Ji verdict', () => {
@@ -197,6 +230,38 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
             duocKetLuanNgay: false,
           },
         ],
+        lienHeNguonQ10TheoViecCon: [
+          {
+            maKhoanQ10: 'Q10:PHO_CHU_08',
+            maMucNguonQ11: 'Q11:SECTION_56',
+            chuHanKhoanQ10: '夘日忌穿井不註宜開渠',
+            viTriTrongKhoanQ10: 1,
+            chuHanMucQ11: '卯日止忌穿井',
+            viTriTrongDoanKyQ11: 59,
+            viecConNguonKyHan: '穿井',
+            viecConDichKhongChuNenHan: '開渠',
+            ketQuaDieuKienNguon: 'KHONG_KHOP_DIEU_KIEN',
+            duocPhepBoChuNen: false,
+            duocKetLuanNgay: false,
+            phamVi: 'Q10_PC08_CHI_CHUNG_CU_DIEU_KIEN_CHUA_PHO_CHU',
+          },
+          {
+            maKhoanQ10: 'Q10:PHO_CHU_08',
+            maMucNguonQ11: 'Q11:SECTION_56',
+            chuHanKhoanQ10: '壬日忌開渠不註宜穿井',
+            viTriTrongKhoanQ10: '凡夘日忌穿井不註宜開渠壬日忌開渠不註宜穿井'.indexOf(
+              '壬日忌開渠不註宜穿井',
+            ),
+            chuHanMucQ11: '壬日止忌開渠',
+            viTriTrongDoanKyQ11: 51,
+            viecConNguonKyHan: '開渠',
+            viecConDichKhongChuNenHan: '穿井',
+            ketQuaDieuKienNguon: 'KHONG_KHOP_DIEU_KIEN',
+            duocPhepBoChuNen: false,
+            duocKetLuanNgay: false,
+            phamVi: 'Q10_PC08_CHI_CHUNG_CU_DIEU_KIEN_CHUA_PHO_CHU',
+          },
+        ],
         soRuleChuaDuNguon: 0,
         soRuleChuaDuPhuongPhap: 0,
         lyDoChuaDuKetLuan: [
@@ -222,6 +287,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
         chiTietMucDaChon: {
           ...source56.chiTietMucDaChon,
           maMucNguon: id,
+          lienHeNguonQ10TheoViecCon: [],
           menhDeCoPhamVi: [
             {
               maMucNguon: id,
@@ -242,6 +308,32 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
       const found = await layChungCuNguonQ11TheoNgay('2026-11-29', id);
       expect(found.chiTietMucDaChon?.menhDeCoPhamVi[0]?.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
       expect(found.duocKetLuanNgay).toBe(false);
+    }
+    const originalLinks = source56.chiTietMucDaChon.lienHeNguonQ10TheoViecCon;
+    expect(originalLinks).toHaveLength(2);
+    const badLinks = [
+      originalLinks.slice(0, 1),
+      originalLinks.map((x) => ({ ...x, duocPhepBoChuNen: true })),
+      originalLinks.map((x) => ({ ...x, duocKetLuanNgay: true })),
+      originalLinks.map((x) => ({ ...x, chuHanKhoanQ10: '夘日忌穿井不註宜穿井' })),
+      originalLinks.map((x) => ({ ...x, viecConDichKhongChuNenHan: '穿井' })),
+      originalLinks.map((x) => ({ ...x, ketQuaDieuKienNguon: 'KHOP_DIEU_KIEN' })),
+      originalLinks.map((x) => ({ ...x, viTriTrongDoanKyQ11: 0 })),
+    ];
+    for (const lienHeNguonQ10TheoViecCon of badLinks) {
+      fetcher.mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          ...source56,
+          chiTietMucDaChon: {
+            ...source56.chiTietMucDaChon,
+            lienHeNguonQ10TheoViecCon,
+          },
+        }),
+      });
+      await expect(layChungCuNguonQ11TheoNgay('2026-11-29', 'Q11:SECTION_56')).rejects.toThrow(
+        'chưa đủ kết luận',
+      );
     }
     const original = source56.chiTietMucDaChon.menhDeCoPhamVi;
     const badPairs = [
@@ -301,6 +393,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
         nenNguonTungRule: [fakeTrace],
         kyNguonTungRule: [],
         menhDeCoPhamVi: [],
+        lienHeNguonQ10TheoViecCon: [],
         soRuleChuaDuNguon: 0,
         soRuleChuaDuPhuongPhap: 0,
         lyDoChuaDuKetLuan: [

@@ -1,6 +1,7 @@
 import { NgayDanSu, phanTichNgayDanSu, soSanhNgayDanSu } from '../calendar/civil-date';
 import { DANH_MUC_73_DUNG_SU_Q11 } from '../sources/hiep-ky-q11-73-sections';
 import { lapBoChungCuNguonQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
+import { QuanHeNguonCoPhamViQ10Q11 } from './q10-q11-scoped-clause-crosswalk';
 import { ChungCuTungRuleQ11 } from './q11-native-fact-witness';
 import { lapCongNguonKetLuanQ10Q11, TinhTrangDuNguonTheoMucQ10Q11 } from './q10-q11-readiness-gate';
 import { kiemKeRuleNguonQ11 } from './q11-source-coverage-audit';
@@ -24,6 +25,8 @@ export interface ChungCuNguonTheoNgayQ11 {
   congNguonMucCoChungCu: readonly TinhTrangDuNguonTheoMucQ10Q11[];
   /** Distinct from raw Yi/Ji: original scoped source clauses needing semantics. */
   chiTietMucCoMenhDePhamVi: readonly ChungCuTungRuleQ11[];
+  /** PC08 original Hán Q10→Q11 §56 link, never applied as an annotation. */
+  lienHeNguonCoPhamViQ10Q11: readonly QuanHeNguonCoPhamViQ10Q11[];
   /** Crosswalk absence is UNKNOWN, never a verified absence of auspiciousness. */
   soMucChuaCoQuyTacNguon: number;
   /** The status is never a calendar/day-selection verdict. */
@@ -48,6 +51,11 @@ export interface ChungCuNguonTheoViecQ11 {
   }[];
   /** All dates retain the source-admission blockers for this ONE Q11 section. */
   congNguonTheoNgay: readonly { ngayDanSu: NgayDanSu; congNguon: TinhTrangDuNguonTheoMucQ10Q11 }[];
+  /** Same source link rows as date→use, no recomputed conditions/factors. */
+  lienHeNguonQ10TheoNgay: readonly {
+    ngayDanSu: NgayDanSu;
+    lienHeNguonQ10: readonly QuanHeNguonCoPhamViQ10Q11[];
+  }[];
   /**
    * ALL dates stay undecided: a matching raw Yi rule is NOT a verified
    * auspicious date, and a missing Yi witness is NOT a verified negative.
@@ -117,6 +125,7 @@ export function traChungCuHaiChieuQ11(
       (row) => row.nenCoChungCu.length > 0 || row.kyCoChungCu.length > 0,
     ),
     chiTietMucCoMenhDePhamVi: bundle.q11.theoMuc.filter((row) => row.menhDeCoPhamVi.length > 0),
+    lienHeNguonCoPhamViQ10Q11: bundle.lienHePhamViQ10Q11,
     congNguonMucCoChungCu: gates[i]!.theoMuc.filter(
       (row) => row.soRuleCoNenNguonTungDieuKien > 0 || row.soRuleCoKyNguonTungDieuKien > 0,
     ),
@@ -144,6 +153,10 @@ export function traChungCuHaiChieuQ11(
           if (!congNguon) throw new Error('Mục Q11 mất cổng kiểm chứng nguồn');
           return { ngayDanSu: ngayDanSu[i]!, congNguon };
         }),
+        lienHeNguonQ10TheoNgay: theoNgay.map((row) => ({
+          ngayDanSu: row.ngayDanSu,
+          lienHeNguonQ10: muc.maMucNguon === 'Q11:SECTION_56' ? row.lienHeNguonCoPhamViQ10Q11 : [],
+        })),
         ngayChuaDuChungCuKetLuan: [...ngayDanSu],
       }
     : null;
