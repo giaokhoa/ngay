@@ -135,7 +135,7 @@ describe('D4 source-first unmapped ORIGINAL Q11 §38 針刺: text-locked 血支 
     expect(other).toBe(660);
   }, 20000);
 
-  it('365 real dates retain 6 bilingual source-text certificates; §38 remains incomplete though §30 is now dated', () => {
+  it('365 real dates retain 7 bilingual original-source texts; §38 alone remains unknown while §30/48 are dated', () => {
     let seenClosed = 0,
       seenOther = 0,
       seenJie = 0;
@@ -144,7 +144,7 @@ describe('D4 source-first unmapped ORIGINAL Q11 §38 針刺: text-locked 血支 
       const b = read(date),
         actual = row(b),
         cert = actual.chungNhanTronMenhDeNguon!;
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(6);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(7);
       expect(cert.daKhoaVanBanHaiChungBan).toBe(true);
       expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(false);
       expect(cert.cacMenhDeNen).toEqual([]);

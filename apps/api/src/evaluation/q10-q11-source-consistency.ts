@@ -304,7 +304,8 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
       'Q11:SECTION_17': QUY_TAC_NHAP_HOC,
       'Q11:SECTION_30': [], // source-only 遠迴; Q4 月厭, Q6 歸忌 verified without vertical
       'Q11:SECTION_37': QUY_TAC_CHUA_MAT,
-      'Q11:SECTION_38': [], // source-only original 針刺: no mapped vertical
+      'Q11:SECTION_38': [],
+      'Q11:SECTION_48': [], // 苫蓋, Q10 天火=Q6 災煞 plus 午日; no vertical
       'Q11:SECTION_59': QUY_TAC_QUET_DON_NHA_CUA,
       'Q11:SECTION_64': QUY_TAC_TROC_NA_BAT_BO,
     };
@@ -331,7 +332,9 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
               ? 'TRUC:' + c.truc
               : c.loai === 'YEU_TO'
                 ? 'YEU_TO:' + c.maYeuTo
-                : 'CHUA_KHOA:' + c.maDieuKienNguon,
+                : c.loai === 'CHI_NGAY'
+                  ? 'CHI_NGAY:' + c.chi
+                  : 'CHUA_KHOA:' + c.maDieuKienNguon,
           )
           .sort();
       const actual = (traces: readonly (typeof row.nenCoChungCu)[number][]) =>
@@ -344,7 +347,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
                 : 'OTHER:' + c.maRule,
           )
           .sort();
-      if (row.maMucNguon === 'Q11:SECTION_30' || row.maMucNguon === 'Q11:SECTION_38') {
+      if (['Q11:SECTION_30', 'Q11:SECTION_38', 'Q11:SECTION_48'].includes(row.maMucNguon)) {
         // This original heading has NO legacy activity adapter. A source
         // certificate is allowed, but any rule Yi/Ji witness is fabricated.
         if (
@@ -354,7 +357,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
           row.kyCoChungCu.length ||
           (row.maMucNguon === 'Q11:SECTION_38' && expectedWholeSource.daKhoaToanBoMucQ11TrongNgay)
         ) {
-          throw new Error('Q11 §30/38 nguồn không vertical không thể giả rule hoặc phô chú');
+          throw new Error('Q11 §30/38/48 nguồn không vertical không thể giả rule hoặc phô chú');
         }
       } else if (
         JSON.stringify(expected(expectedWholeSource.cacMenhDeNen)) !==

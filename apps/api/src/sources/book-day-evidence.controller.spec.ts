@@ -137,6 +137,7 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       'Q11:SECTION_17',
       'Q11:SECTION_30',
       'Q11:SECTION_37',
+      'Q11:SECTION_48',
       'Q11:SECTION_59',
       'Q11:SECTION_64',
     ]);
@@ -275,6 +276,58 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     ).toBe(true);
     expect(transition.duocKetLuanNgay).toBe(false);
     expect(atJie.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).not.toContain('Q11:SECTION_30');
+  });
+
+  it('§48 苫蓋: exact Q11 Kị Thiên Hỏa (Q6/Q10 Tai Sát) and Ngọ, no vertical or date verdict', () => {
+    const output = ctrl().xemChungCuNgay('2026-11-29', tz, 'Q11:SECTION_48');
+    const detail = output.chiTietMucDaChon!;
+    expect(output.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).toContain('Q11:SECTION_48');
+    expect(detail).toMatchObject({
+      maMucNguon: 'Q11:SECTION_48',
+      tenHan: '苫蓋',
+      soDieuKienNenNguon: 0,
+      soDieuKienKyNguon: 0,
+      nenNguonTungRule: [],
+      kyNguonTungRule: [],
+      duocKetLuanNgay: false,
+    });
+    expect(detail.chungNhanTronMenhDeNguon).toMatchObject({
+      maMucNguon: 'Q11:SECTION_48',
+      trangViet: 856,
+      trangHanMoDau: '19b',
+      chuHanNen: null,
+      chuHanKy: '忌天火午日',
+      soMenhDeKyGoc: 2,
+      cacMenhDeNen: [],
+      daKhoaVanBanHaiChungBan: true,
+      daKhoaToanBoMucQ11TrongNgay: true,
+      trangThai: 'DA_KHOA_MENH_DE_TRONG_NGAY',
+      duocKetLuanNgay: false,
+    });
+    expect(detail.chungNhanTronMenhDeNguon?.cacMenhDeKy.map((x) => [x.chuHan, x.loai])).toEqual([
+      ['天火', 'YEU_TO'],
+      ['午日', 'CHI_NGAY'],
+    ]);
+    expect(
+      detail.chungNhanTronMenhDeNguon?.cacMenhDeKy.every(
+        (x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU',
+      ),
+    ).toBe(true);
+    expect(detail.lyDoChuaDuKetLuan).toContain('Q11_CHUA_CO_CROSSWALK');
+    expect(detail.lyDoChuaDuKetLuan).toContain('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE');
+    expect(output.duocKetLuanNgay).toBe(false);
+    expect(output).not.toHaveProperty('ngayTot');
+    const date = tinhNgayDanSuTaiMuiGio(terms.tinhThoiDiemTietKhi(2026, TietKhi.LAP_DONG), tz);
+    const atBoundary = ctrl().xemChungCuNgay(date, tz, 'Q11:SECTION_48');
+    expect(atBoundary.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.trangThai).toBe(
+      'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET',
+    );
+    expect(
+      atBoundary.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.cacMenhDeKy[0]?.ketQuaDieuKien,
+    ).toBe('CHUA_DU_CHUNG_CU');
+    expect(atBoundary.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).not.toContain(
+      'Q11:SECTION_48',
+    );
   });
 
   it('§38 針刺 is original book-only with BOTH Kị source tokens but NO legacy vertical or Huyết Kị dated oracle', () => {
@@ -744,13 +797,14 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
     >;
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanNen).toBe('宜成日開日');
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanKy).toBe('忌無');
-    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(5);
+    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(6);
     expect(fullResponse.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
       'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
     );
     for (const [id, han, yi, ji] of [
       ['Q11:SECTION_37', '療目', null, '忌閉日'],
       ['Q11:SECTION_38', '針刺', null, '忌血支血忌'],
+      ['Q11:SECTION_48', '苫蓋', null, '忌天火午日'],
       ['Q11:SECTION_59', '掃舍宇', '宜除日除神', '忌無'],
       ['Q11:SECTION_64', '捕捉', '宜執日收日', '忌往亡'],
     ] as const) {
