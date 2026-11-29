@@ -72,6 +72,59 @@ export async function layKiemKeCodeNguonQ11(
   return data;
 }
 
+/** Verbatim pinned Hán Q10 30 凡 + final exception; NOT runnable annotation rules. */
+export interface NguyenVanHanQ10Api {
+  quyen: 10;
+  maKhoan: string;
+  so: number;
+  trangHan: readonly string[];
+  nguyenVanHan: string;
+  trangVietDinhVi: number | null;
+  tinhTrangBanViet: 'BI_LUOC_KHOAN_PC23' | 'DA_DINH_VI_CHUA_DU_ORACLE';
+  phamVi: 'NGUYEN_VAN_HAN_Q10_CHUA_ORACLE_PHO_CHU_31_KHOAN';
+  duocPhepPhoChu: false;
+  duocKetLuanNgay: false;
+}
+
+export async function layNguyenVanHanQ10(
+  maKhoan: string,
+  signal?: AbortSignal,
+): Promise<NguyenVanHanQ10Api> {
+  const match = /^Q10:PHO_CHU_(0[1-9]|[12]\d|3[01])$/.exec(maKhoan);
+  if (!match) throw new Error('Mã khoản Q10 phải là PHO_CHU_01..31');
+  const response = await fetch(
+    '/book/volumes/10/original-clauses?' + new URLSearchParams({ maKhoan }).toString(),
+    { signal },
+  );
+  if (!response.ok)
+    throw new Error('Không tải được nguyên văn Hán Q10 (HTTP ' + response.status + ')');
+  const data = (await response.json()) as NguyenVanHanQ10Api;
+  const pc23 = maKhoan === 'Q10:PHO_CHU_23';
+  if (
+    data.quyen !== 10 ||
+    data.maKhoan !== maKhoan ||
+    data.so !== Number(match[1]) ||
+    data.phamVi !== 'NGUYEN_VAN_HAN_Q10_CHUA_ORACLE_PHO_CHU_31_KHOAN' ||
+    data.duocPhepPhoChu !== false ||
+    data.duocKetLuanNgay !== false ||
+    !Array.isArray(data.trangHan) ||
+    data.trangHan.length === 0 ||
+    data.trangHan.some((x) => !/^WYG_010-\d+[ab]$/.test(x)) ||
+    !(pc23
+      ? data.tinhTrangBanViet === 'BI_LUOC_KHOAN_PC23' && data.trangVietDinhVi === null
+      : data.tinhTrangBanViet === 'DA_DINH_VI_CHUA_DU_ORACLE' &&
+        Number.isInteger(data.trangVietDinhVi) &&
+        data.trangVietDinhVi! >= 835 &&
+        data.trangVietDinhVi! <= 837) ||
+    (data.so === 31
+      ? !data.nguyenVanHan?.startsWith('二月甲戌')
+      : !data.nguyenVanHan?.startsWith('凡'))
+  ) {
+    throw new Error('Khoản nguồn Q10 không khớp bản Hán và trạng thái chưa phô chú');
+  }
+  return data;
+}
+
 /** Verbatim pinned Hán Q11 source, not the unverified full Vietnamese or Q10 annotation. */
 export interface NguyenVanHanQ11Api {
   quyen: 11;
