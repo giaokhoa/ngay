@@ -1,5 +1,7 @@
 # D4 — §48 苫蓋 / Dọi, lợp nóc nhà tranh: Kị Thiên Hỏa và ngày Ngọ qua Q10/Q6
 
+> **Cập nhật mốc §67 (29/11/2026):** [Đi thuyền vượt sông nước §67 đã khóa đủ năm Kị Q4/Q5/Q6 và câu nguồn không có Nên](d4-q11-cross-water-section-67.md); toàn hệ thống hiện **8/73 mục đủ văn bản Việt–Hán**, **7/73 mục đủ mệnh đề Q11 trên ngày không giao tiết**. §38 vẫn thiếu Huyết Kị, Q10 **0/31 full-day oracle** không đổi. Số liệu cũ trong bài là mốc lịch sử khi hoàn thành từng mục.
+
 **Trạng thái (29/11/2026):** Văn bản nguyên thư Q11 **7/73 mục** đủ hai chứng bản; **6/73 mục** có oracle kiểm toàn bộ mệnh đề gốc Q11 trên ngày dân sự không giao tiết (§17, §30, §37, §48, §59, §64). §38 chỉ khóa văn bản, **chưa** có phép định ngày 血忌. **Không thêm vertical, không kết luận chọn ngày**, vì Q10 **0/31 khoản full-day oracle**.
 
 ## Ba chứng cứ nguồn cần đọc CÙNG NHAU

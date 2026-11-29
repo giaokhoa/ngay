@@ -140,6 +140,7 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       'Q11:SECTION_48',
       'Q11:SECTION_59',
       'Q11:SECTION_64',
+      'Q11:SECTION_67',
     ]);
     expect(
       data.mucDaKhoaTronNguonQ11.every((x) => x.daKhoaTronNguonQ11 && !x.duocKetLuanNgay),
@@ -215,6 +216,7 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       'Q11:SECTION_38',
       'Q11:SECTION_56',
       'Q11:SECTION_64',
+      'Q11:SECTION_67',
     ]) {
       const out = ctrl().xemChungCuNgay(date, tz, id);
       expect(out.chiTietMucDaChon?.lienHeKhongChuNenPC09PC11).toEqual([]);
@@ -278,6 +280,61 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     ).toBe(true);
     expect(transition.duocKetLuanNgay).toBe(false);
     expect(atJie.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).not.toContain('Q11:SECTION_30');
+  });
+
+  it('§67 乘船渡水: five original Ji Q4/Q5/Q6 are complete on stable days, no Yi/no Q10 verdict', () => {
+    const out = ctrl().xemChungCuNgay('2026-11-29', tz, 'Q11:SECTION_67');
+    const detail = out.chiTietMucDaChon!;
+    expect(out.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).toContain('Q11:SECTION_67');
+    expect(detail).toMatchObject({
+      maMucNguon: 'Q11:SECTION_67',
+      tenHan: '乘船渡水',
+      soDieuKienNenNguon: 0,
+      nenNguonTungRule: [],
+      duocKetLuanNgay: false,
+    });
+    expect(detail.chungNhanTronMenhDeNguon).toMatchObject({
+      trangViet: 861,
+      trangHanMoDau: '24a',
+      chuHanNen: null,
+      chuHanKy: '忌招搖咸池八風九坎觸水龍',
+      cacMenhDeNen: [],
+      soMenhDeKyGoc: 5,
+      daKhoaVanBanHaiChungBan: true,
+      daKhoaToanBoMucQ11TrongNgay: true,
+      trangThai: 'DA_KHOA_MENH_DE_TRONG_NGAY',
+      duocKetLuanNgay: false,
+    });
+    expect(detail.chungNhanTronMenhDeNguon?.cacMenhDeKy.map((x) => x.chuHan)).toEqual([
+      '招搖',
+      '咸池',
+      '八風',
+      '九坎',
+      '觸水龍',
+    ]);
+    expect(
+      detail.chungNhanTronMenhDeNguon?.cacMenhDeKy.every(
+        (x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU',
+      ),
+    ).toBe(true);
+    expect(detail.lyDoChuaDuKetLuan).toContain('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE');
+    expect(detail.lyDoChuaDuKetLuan).not.toContain('Q11_CHUA_KHOA_TOAN_BO_MENH_DE');
+    expect(out.duocKetLuanNgay).toBe(false);
+    expect(out).not.toHaveProperty('ngayTot');
+    const term = tinhNgayDanSuTaiMuiGio(terms.tinhThoiDiemTietKhi(2026, TietKhi.LAP_DONG), tz);
+    const change = ctrl().xemChungCuNgay(term, tz, 'Q11:SECTION_67');
+    expect(change.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.trangThai).toBe(
+      'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET',
+    );
+    expect(
+      change.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.cacMenhDeKy
+        .slice(0, 4)
+        .every((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU'),
+    ).toBe(true);
+    expect(
+      change.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.cacMenhDeKy[4]?.ketQuaDieuKien,
+    ).not.toBe('CHUA_DU_CHUNG_CU');
+    expect(change.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).not.toContain('Q11:SECTION_67');
   });
 
   it('§48 苫蓋: exact Q11 Kị Thiên Hỏa (Q6/Q10 Tai Sát) and Ngọ, no vertical or date verdict', () => {
@@ -799,7 +856,7 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
     >;
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanNen).toBe('宜成日開日');
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanKy).toBe('忌無');
-    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(6);
+    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(7);
     expect(fullResponse.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
       'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
     );
@@ -809,6 +866,7 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
       ['Q11:SECTION_48', '苫蓋', null, '忌天火午日'],
       ['Q11:SECTION_59', '掃舍宇', '宜除日除神', '忌無'],
       ['Q11:SECTION_64', '捕捉', '宜執日收日', '忌往亡'],
+      ['Q11:SECTION_67', '乘船渡水', null, '忌招搖咸池八風九坎觸水龍'],
     ] as const) {
       const res = await fetch(
         base +

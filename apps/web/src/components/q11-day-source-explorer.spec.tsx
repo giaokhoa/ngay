@@ -1110,6 +1110,128 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
     );
   });
 
+  it('§67 source-complete boat crossing keeps five exact Ji and Q11 last note, never a Q10 date verdict', async () => {
+    const ji = [
+      ['招搖', 'CHIEU_DIEU'],
+      ['咸池', 'DAI_THOI'],
+      ['八風', 'BAT_PHONG'],
+      ['九坎', 'CUU_KHAM'],
+      ['觸水龍', 'XUC_THUY_LONG'],
+    ] as const;
+    const cert: ChungNhanTronMenhDeNguonQ11Api = {
+      maMucNguon: 'Q11:SECTION_67',
+      tenHan: '乘船渡水',
+      trangHanMoDau: '24a',
+      trangViet: 861,
+      chuHanNen: null,
+      chuHanKy: '忌招搖咸池八風九坎觸水龍',
+      cacMenhDeNen: [],
+      cacMenhDeKy: ji.map(([han, code]) => ({
+        chuHan: han,
+        loai: 'YEU_TO',
+        maYeuTo: code,
+        ketQuaDieuKien: 'KHONG_KHOP_DIEU_KIEN' as const,
+      })),
+      soMenhDeKyGoc: 5,
+      daKhoaVanBanHaiChungBan: true,
+      trangThai: 'DA_KHOA_MENH_DE_TRONG_NGAY',
+      daKhoaToanBoMucQ11TrongNgay: true,
+      duocKetLuanNgay: false,
+    };
+    const html = renderToStaticMarkup(<ChungNhanNguonTronMucQ11 chungNhan={cert} />);
+    expect(html).toContain('Không có dòng Nên riêng trong Quyển 11');
+    expect(html).toContain('遠迴乘船渡水無宜日');
+    expect(html).toContain('除所忌之外無日不宜也');
+    expect(html).toContain('Quyển 11');
+    expect(html).toContain('tr. 861');
+    expect(html).toContain('WYG_011-24a');
+    for (const [han] of ji) expect(html).toContain(han);
+    expect(html).not.toContain('Nên chọn ngày');
+
+    const payload = {
+      ngayDanSu: '2026-11-29',
+      muiGio: 'Asia/Ho_Chi_Minh',
+      phamVi: 'CHUNG_CU_NGUON_GOC_Q11_CHUA_PHO_CHU_Q10',
+      trangThaiKetLuan: 'CHUA_DU_CHUNG_CU_KET_LUAN_THEO_SACH',
+      duocKetLuanNgay: false,
+      mucCoChungCuTungRule: [],
+      mucCoKhoangTiet: TOM_TAT_KHOANG_TIET,
+      mucCoCauGhep: TOM_TAT_CAU_GHEP,
+      mucCoCauPhamVi: [],
+      lienHeNgayCanChiQ10Q11: pc09Pc11RootLinks,
+      mucDaKhoaTronNguonQ11: [
+        {
+          maMucNguon: 'Q11:SECTION_67',
+          tenHan: '乘船渡水',
+          daKhoaTronNguonQ11: true,
+          duocKetLuanNgay: false,
+        },
+      ],
+      soMucChuaCoCrosswalk: 35,
+      maKhoanQ10BiChanNguon: ['Q10:PHO_CHU_23'],
+      chiTietMucDaChon: {
+        maMucNguon: 'Q11:SECTION_67',
+        tenHan: '乘船渡水',
+        soDieuKienNenNguon: 0,
+        soDieuKienKyNguon: 0,
+        duocKetLuanNgay: false,
+        nenNguonTungRule: [],
+        kyNguonTungRule: [],
+        khoangTietNguonQ11: null,
+        menhDeToHop: [],
+        menhDeCoPhamVi: [],
+        lienHeKhongChuNenPC09PC11: [],
+        lienHeNguonQ10TheoViecCon: [],
+        chungNhanTronMenhDeNguon: cert,
+        soRuleChuaDuNguon: 0,
+        soRuleChuaDuPhuongPhap: 0,
+        lyDoChuaDuKetLuan: ['Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE'],
+      },
+    };
+    const fetcher = vi.fn().mockResolvedValue({ ok: true, json: async () => payload });
+    vi.stubGlobal('fetch', fetcher);
+    const good = await layChungCuNguonQ11TheoNgay('2026-11-29', 'Q11:SECTION_67');
+    expect(good.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.cacMenhDeKy).toHaveLength(5);
+    expect(good.duocKetLuanNgay).toBe(false);
+    for (const forged of [
+      { cert: { ...cert, chuHanNen: '宜開日' } },
+      { cert: { ...cert, chuHanKy: '忌招搖大時八風九坎觸水龍' } },
+      { cert: { ...cert, soMenhDeKyGoc: 4 } },
+      { cert: { ...cert, cacMenhDeKy: cert.cacMenhDeKy.slice(0, 4) } },
+      {
+        cert: {
+          ...cert,
+          cacMenhDeKy: [
+            cert.cacMenhDeKy[0],
+            { ...cert.cacMenhDeKy[1]!, maYeuTo: 'NGUYET_YEM' },
+            ...cert.cacMenhDeKy.slice(2),
+          ],
+        },
+      },
+      { cert: { ...cert, trangThai: 'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO' } },
+      { cert: { ...cert, duocKetLuanNgay: true } },
+      { root: [] },
+      { detail: { nenNguonTungRule: [{ maRule: 'FAKE_YI' }] } },
+      { detail: { kyNguonTungRule: [{ maRule: 'FAKE_JI' }] } },
+    ]) {
+      fetcher.mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          ...payload,
+          mucDaKhoaTronNguonQ11: 'root' in forged ? forged.root : payload.mucDaKhoaTronNguonQ11,
+          chiTietMucDaChon: {
+            ...payload.chiTietMucDaChon,
+            ...('detail' in forged ? forged.detail : {}),
+            chungNhanTronMenhDeNguon: 'cert' in forged ? forged.cert : cert,
+          },
+        }),
+      });
+      await expect(layChungCuNguonQ11TheoNgay('2026-11-29', 'Q11:SECTION_67')).rejects.toThrow(
+        'chưa đủ kết luận',
+      );
+    }
+  });
+
   it('§48 roof-covering source-only Hán 天火 (Q6 Tai Sát) + 午日 and original no-Yi note, NEVER Q10 verdict', async () => {
     const cert: ChungNhanTronMenhDeNguonQ11Api = {
       maMucNguon: 'Q11:SECTION_48',

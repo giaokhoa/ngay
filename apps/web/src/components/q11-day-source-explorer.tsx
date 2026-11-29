@@ -41,9 +41,10 @@ export function ChungNhanNguonTronMucQ11({
       </p>
       <strong>Điều kiện Nên gốc Quyển 11:</strong>
       {chungNhan.cacMenhDeNen.length === 0 &&
-        (chungNhan.maMucNguon === 'Q11:SECTION_30' ? (
+        (['Q11:SECTION_30', 'Q11:SECTION_67'].includes(chungNhan.maMucNguon) ? (
           <p>
-            Từ xa về: không có dòng Nên riêng. Lời kết Hán ghi{' '}
+            {chungNhan.maMucNguon === 'Q11:SECTION_30' ? 'Từ xa về' : 'Đi thuyền vượt sông nước'}
+            {': không có dòng Nên riêng. Lời kết Hán ghi '}
             <span lang="zh-Hant">遠迴乘船渡水無宜日，除所忌之外無日不宜也</span> — ngoài ngày phạm
             Kị, không ngày nào không thích hợp theo câu kết Quyển 11. Đây là lời văn của riêng quyển
             này, không phải chứng nhận ngày tốt hay quyền bỏ phép cân và ngoại lệ Quyển 10.

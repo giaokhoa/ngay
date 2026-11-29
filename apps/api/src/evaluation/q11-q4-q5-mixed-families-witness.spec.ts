@@ -309,9 +309,18 @@ describe('D4: Q4 source aliases + Q5 seasonal water voyage, all share Q11 source
       const forged = d.yeuTo.map((f) =>
         f.ma === ma ? { ...f, nguon: f.nguon.map((ref) => ({ ...ref, daXacMinh: false })) } : f,
       );
-      const raw = layChungCuTungRuleNguonQ11(sec, [rule], forged, d.canChi, ctx);
-      expect([...raw.nenCoChungCu, ...raw.kyCoChungCu]).toEqual([]);
-      expect(raw.soRuleChuaDuNguon).toBe(1);
+      // §67 is now a FULL original-source certificate, so forged refs
+      // invalidate the *whole* Q11 clause rather than returning only an
+      // insufficient raw witness. Uncertified headings remain tri-state.
+      if (sec.maMucNguon === 'Q11:SECTION_67') {
+        expect(() => layChungCuTungRuleNguonQ11(sec, [rule], forged, d.canChi, ctx)).toThrow(
+          'Mục Q11 đã khóa không còn đúng toàn văn Hán–Việt và bộ rule gốc',
+        );
+      } else {
+        const raw = layChungCuTungRuleNguonQ11(sec, [rule], forged, d.canChi, ctx);
+        expect([...raw.nenCoChungCu, ...raw.kyCoChungCu]).toEqual([]);
+        expect(raw.soRuleChuaDuNguon).toBe(1);
+      }
     }
   });
 

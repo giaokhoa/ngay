@@ -1,5 +1,7 @@
 # D4 — §30 遠迴 / Từ xa về: trọn nguồn Việt–Hán, hai Kị có bảng Q4/Q6, không cấp quyền chọn ngày
 
+> **Cập nhật mốc §67 (29/11/2026):** [Đi thuyền vượt sông nước §67 đã khóa đủ năm Kị Q4/Q5/Q6 và câu nguồn không có Nên](d4-q11-cross-water-section-67.md); toàn hệ thống hiện **8/73 mục đủ văn bản Việt–Hán**, **7/73 mục đủ mệnh đề Q11 trên ngày không giao tiết**. §38 vẫn thiếu Huyết Kị, Q10 **0/31 full-day oracle** không đổi. Số liệu cũ trong bài là mốc lịch sử khi hoàn thành từng mục.
+
 > **Cập nhật sau §48 (29/11/2026):** [§48 苫蓋 đã khóa Kị 天火/午日 qua Q6 Tai Sát và Hán/Việt Q10](d4-q11-roof-cover-section-48.md), đưa mốc toàn hệ thống lên **7/73 mục đủ văn bản Việt–Hán**, **6/73 mục đủ điều kiện nguồn Q11 trên ngày không giao tiết**, nhưng **31/31 khoản Q10 vẫn chưa full-day oracle**. Số liệu cũ bên dưới là mốc khi hoàn thành riêng mục này.
 
 **Trạng thái kiểm chứng ngày (29/11/2026):** **6/73 mục Q11 đã khóa đủ văn bản** hai chứng bản; **5/73 mục đánh giá đủ toàn bộ điều kiện nguyên thư Q11 trên ngày dân sự không giao tiết** (§17, §30, §37, §59, §64). §38 khóa văn bản nhưng thiếu oracle Huyết Kị. **Q10 chưa có full-day oracle ở bất kỳ khoản nào trong 31 khoản; tất cả ngày vẫn chưa đủ điều kiện kết luận theo sách.**
