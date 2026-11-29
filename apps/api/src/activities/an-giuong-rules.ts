@@ -13,6 +13,7 @@ const NGUON_Q11: readonly ThamChieuNguon[] = [
     muc: 'Kê giường',
     tenGoc: '安牀',
     daXacMinh: true,
+    ghiChu: 'Việt Tập I p852: Nghi ngày Nguy, Kị 14 điều kiện, cuối cùng ngày Thân.',
   },
   {
     loaiNguon: LoaiNguon.HAN_BAN,
@@ -20,6 +21,7 @@ const NGUON_Q11: readonly ThamChieuNguon[] = [
     muc: '安牀',
     tenGoc: '安牀',
     daXacMinh: true,
+    ghiChu: 'WYG_011-15a: 宜危日; 忌月破平日收日閉日劫煞災煞月煞月刑月厭大時天吏四廢五墓申日.',
   },
 ];
 

@@ -230,6 +230,7 @@ export interface ChungCuNguonRuleCongKhaiQ11Api {
   loaiDieuKien: string;
   maYeuTo?: string;
   maTruc?: string;
+  maChiNgay?: string;
   tacDong: 'NEN' | 'KY';
   nguonQ11: readonly {
     loaiNguon: string;
@@ -729,6 +730,30 @@ const originalNguonTronMucQ11: Readonly<
       { chuHan: '歸忌', loai: 'YEU_TO', ma: 'QUY_KY' },
     ],
   },
+  'Q11:SECTION_31': {
+    name: '安牀',
+    hanPage: '15a',
+    vietPage: 852,
+    nen: '宜危日',
+    ky: '忌月破平日收日閉日劫煞災煞月煞月刑月厭大時天吏四廢五墓申日',
+    yi: [{ chuHan: '危日', loai: 'TRUC', ma: 'NGUY' }],
+    ji: [
+      { chuHan: '月破', loai: 'YEU_TO', ma: 'NGUYET_PHA' },
+      { chuHan: '平日', loai: 'TRUC', ma: 'BINH' },
+      { chuHan: '收日', loai: 'TRUC', ma: 'THU' },
+      { chuHan: '閉日', loai: 'TRUC', ma: 'BE' },
+      { chuHan: '劫煞', loai: 'YEU_TO', ma: 'KIEP_SAT' },
+      { chuHan: '災煞', loai: 'YEU_TO', ma: 'TAI_SAT' },
+      { chuHan: '月煞', loai: 'YEU_TO', ma: 'NGUYET_SAT' },
+      { chuHan: '月刑', loai: 'YEU_TO', ma: 'NGUYET_HINH' },
+      { chuHan: '月厭', loai: 'YEU_TO', ma: 'NGUYET_YEM' },
+      { chuHan: '大時', loai: 'YEU_TO', ma: 'DAI_THOI' },
+      { chuHan: '天吏', loai: 'YEU_TO', ma: 'THIEN_LAI' },
+      { chuHan: '四廢', loai: 'YEU_TO', ma: 'TU_PHE' },
+      { chuHan: '五墓', loai: 'YEU_TO', ma: 'NGU_MO' },
+      { chuHan: '申日', loai: 'CHI_NGAY', ma: 'THAN' },
+    ],
+  },
   'Q11:SECTION_37': {
     name: '療目',
     hanPage: '16b',
@@ -973,7 +998,9 @@ function kiemTraVetTronMucQ11(detail: NonNullable<ChungCuNgayQ11Api['chiTietMucD
           ? 'TRUC:' + x.maTruc
           : x.loaiDieuKien === 'YEU_TO'
             ? 'YEU_TO:' + x.maYeuTo
-            : 'OTHER:' + x.maRule,
+            : x.loaiDieuKien === 'CHI_NGAY'
+              ? 'CHI_NGAY:' + x.maChiNgay
+              : 'OTHER:' + x.maRule,
       )
       .sort();
     if (JSON.stringify(expected) !== JSON.stringify(found)) return false;
@@ -1182,7 +1209,7 @@ export async function layChungCuNguonQ11TheoNgay(
         row.duocKetLuanNgay !== false,
     ) ||
     !Array.isArray(result.mucDaKhoaTronNguonQ11) ||
-    result.mucDaKhoaTronNguonQ11.length > 9 ||
+    result.mucDaKhoaTronNguonQ11.length > 10 ||
     new Set(result.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).size !==
       result.mucDaKhoaTronNguonQ11.length ||
     result.mucDaKhoaTronNguonQ11.some(

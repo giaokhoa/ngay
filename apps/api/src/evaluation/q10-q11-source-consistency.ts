@@ -1,6 +1,7 @@
 import { CanChi } from '../calendar/domain/sexagenary-cycle';
 import { TinhLichService } from '../calendar/calendar.service';
 import { QUY_TAC_NHAP_HOC } from '../activities/nhap-hoc-rules';
+import { QUY_TAC_AN_GIUONG } from '../activities/an-giuong-rules';
 import { QUY_TAC_CHUA_MAT } from '../activities/chua-mat-rules';
 import { QUY_TAC_DI_THUYEN_VUOT_SONG_NUOC } from '../activities/di-thuyen-vuot-song-nuoc-rules';
 import { QUY_TAC_QUET_DON_NHA_CUA } from '../activities/quet-don-nha-cua-rules';
@@ -304,6 +305,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
     const bookContracts: Readonly<Record<string, readonly QuyTacDungSu[]>> = {
       'Q11:SECTION_13': [], // Q11 布政事, source-only 1 Yi + 10 Ji; no legacy vertical
       'Q11:SECTION_17': QUY_TAC_NHAP_HOC,
+      'Q11:SECTION_31': QUY_TAC_AN_GIUONG, // Q11 安牀 one Yi + 14 Ji, includes 申日
       'Q11:SECTION_30': [], // source-only 遠迴; Q4 月厭, Q6 歸忌 verified without vertical
       'Q11:SECTION_37': QUY_TAC_CHUA_MAT,
       'Q11:SECTION_38': [],
@@ -348,7 +350,9 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
               ? 'TRUC:' + c.maTruc
               : c.loaiDieuKien === 'YEU_TO'
                 ? 'YEU_TO:' + c.maYeuTo
-                : 'OTHER:' + c.maRule,
+                : c.loaiDieuKien === 'CHI_NGAY'
+                  ? 'CHI_NGAY:' + c.maChiNgay
+                  : 'OTHER:' + c.maRule,
           )
           .sort();
       if (

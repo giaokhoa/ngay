@@ -118,6 +118,32 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     ],
   },
   {
+    maMucNguon: 'Q11:SECTION_31',
+    tieuDeHan: '安牀',
+    trangHanMoDau: '15a',
+    trangViet: 852,
+    nenHan: '宜危日',
+    kyHan: '忌月破平日收日閉日劫煞災煞月煞月刑月厭大時天吏四廢五墓申日',
+    phepBienDich: 'RULE_GOC',
+    dieuKienNen: [{ chuHan: '危日', loai: 'TRUC', truc: ThapNhiTruc.NGUY }],
+    dieuKienKy: [
+      { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
+      { chuHan: '平日', loai: 'TRUC', truc: ThapNhiTruc.BINH },
+      { chuHan: '收日', loai: 'TRUC', truc: ThapNhiTruc.THU },
+      { chuHan: '閉日', loai: 'TRUC', truc: ThapNhiTruc.BE },
+      { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
+      { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+      { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+      { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
+      { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+      { chuHan: '大時', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAI_THOI },
+      { chuHan: '天吏', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_LAI },
+      { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+      { chuHan: '五墓', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_MO },
+      { chuHan: '申日', loai: 'CHI_NGAY', chi: DiaChi.THAN },
+    ],
+  },
+  {
     maMucNguon: 'Q11:SECTION_37',
     tieuDeHan: '療目',
     trangHanMoDau: '16b',
@@ -273,6 +299,64 @@ function chungNhanDungYeuToNguon(
   const { chiThangTheoTiet, canChiNgay, yeuTo } = context;
   const found = yeuTo.filter((x) => x.ma === code);
   if (found.length > 1) throw new Error('Q11 trùng yếu tố khi chứng nhận toàn mệnh đề nguồn');
+
+  if (code === MaYeuTo.THIEN_LAI) {
+    // Q6 天吏 天吏/Trí Tử: original Vietnamese T1 p500, WYG Q6.
+    // This is NOT Q5 Tianen nor a permanent stem/branch condition.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const source = layDacTaYeuToThangDaKhoaQ11(code);
+    const defs = source?.danhMuc.filter((x) => x.ma === code);
+    const original = defs?.[0];
+    if (
+      !source ||
+      source.ma !== code ||
+      source.quyen !== 6 ||
+      source.tenHan !== '天吏' ||
+      defs?.length !== 1 ||
+      !original?.tenKhac.includes('Trí Tử') ||
+      original.nguon.length !== 2 ||
+      !original.nguon.every((ref) => ref.quyen === 6 && ref.daXacMinh && ref.tenGoc === '天吏') ||
+      !original.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === 500,
+      ) ||
+      !original.nguon.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN)
+    ) {
+      throw new Error('Q11 §31 Thiên Lại thiếu bảng nguồn Q6 Việt–Hán');
+    }
+    const proof = kiemTraYeuToTheoChiThangDaKhoa(source, yeuTo, chiThangTheoTiet, canChiNgay.chi);
+    if (!proof.daKhoaNguon) {
+      throw new Error('Q11 §31 Thiên Lại trái bảng nguồn Q6');
+    }
+    return proof.coYeuTo;
+  }
+  if (code === MaYeuTo.NGU_MO) {
+    // Q5 五墓: Vietnamese Tập I p435 explicitly gives month Dần/Mão
+    // Ất Mùi, months Thìn/Mùi/Tuất/Sửu Mậu Thìn, etc.
+    // This is month→FULL CanChi, not merely one branch.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const source = layDacTaCanChiQ5DaKhoaQ11(code);
+    if (
+      !source ||
+      source.ma !== code ||
+      source.tenHan !== '五墓' ||
+      source.loai !== 'CAN_CHI_THEO_CHI_THANG' ||
+      source.dinhNghia.nguon.length !== 2 ||
+      !source.dinhNghia.nguon.every(
+        (ref) => ref.daXacMinh && ref.quyen === 5 && ref.tenGoc === '五墓',
+      ) ||
+      !source.dinhNghia.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === 435,
+      ) ||
+      !source.dinhNghia.nguon.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN)
+    ) {
+      throw new Error('Q11 §31 Ngũ Mộ thiếu bảng tháng/CanChi Q5 nguyên bản');
+    }
+    const proof = kiemTraYeuToTheoCanChiQ5DaKhoa(source, yeuTo, canChiNgay, chiThangTheoTiet);
+    if (!proof.daKhoaNguon) {
+      throw new Error('Q11 §31 Ngũ Mộ không khớp CanChi Q5');
+    }
+    return proof.coYeuTo;
+  }
 
   if (code === MaYeuTo.THIEN_AN) {
     // §13 天恩 is fifteen fixed sexagenary dates, NOT a monthly Yi.
@@ -723,9 +807,11 @@ export function chungNhanTronMenhDeNguonQ11(
         rule.dieuKien.loai === c.loai &&
         (c.loai === 'TRUC'
           ? rule.dieuKien.loai === 'TRUC' && rule.dieuKien.truc === c.truc
-          : c.loai === 'YEU_TO' &&
-            rule.dieuKien.loai === 'YEU_TO' &&
-            rule.dieuKien.ma === c.maYeuTo),
+          : c.loai === 'YEU_TO'
+            ? rule.dieuKien.loai === 'YEU_TO' && rule.dieuKien.ma === c.maYeuTo
+            : c.loai === 'CHI_NGAY'
+              ? rule.dieuKien.loai === 'CHI_NGAY' && rule.dieuKien.chi === c.chi
+              : false),
     );
     if (expected) {
       const identity =
