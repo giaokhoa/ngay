@@ -5,6 +5,7 @@ import { BoChungCuQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
 import { BaoCaoKiemKeQ11 } from './q11-source-coverage-audit';
 import { sourceRuleQ11DaKhoa } from './q11-native-fact-witness';
 import { MaChanNguonRuleQ11 } from './q11-unread-source-blockers';
+import { canhBaoNguPhapNguonQ11 } from './q11-original-grammar-ledger';
 
 /**
  * The Q11 individual-rule proof and the Q10 clause inventory are necessary,
@@ -19,7 +20,14 @@ export type LyDoChanPhepKetLuanQ10Q11 =
   | 'Q11_CON_RULE_CHUA_CO_PHEP_DOC'
   | 'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE'
   | 'GIAO_TIET_CHUA_THE_XAC_NHAN_CA_NGAY'
-  | MaChanNguonRuleQ11;
+  | MaChanNguonRuleQ11
+  | 'Q11_NGUON_CO_TO_HOP_CHUA_CO_ORACLE'
+  | 'Q11_NGUON_CO_PHAM_VI_VIEC_CHUA_KHOA'
+  | 'Q11_NGUON_CO_MOC_SAU_THO_VUONG_CHUA_KHOA'
+  | 'Q11_NGUON_CO_KHOANG_TIET_KHI_CHUA_CO_ORACLE'
+  | 'Q11_NGUON_CHIEU_PHO_CHU_Q10_CHUA_KHOA'
+  | 'Q11_NGUON_KHONG_CO_DONG_NEN_RIENG_XEM_LOI_KET'
+  | 'Q11_NGUON_KHONG_CO_DONG_KI_RIENG_KHONG_PHAI_NGAY_TOT';
 
 export interface TinhTrangDuNguonTheoMucQ10Q11 {
   ngayDanSu: NgayDanSu;
@@ -118,6 +126,23 @@ export function lapCongNguonKetLuanQ10Q11(
     if (coverage.maRuleChuaCoPhepDoc.length > 0 || witness.soRuleChuaDuPhuongPhap > 0) {
       lyDoChan.push('Q11_CON_RULE_CHUA_CO_PHEP_DOC');
     }
+    // ORIGINAL Hán source grammar is checked for all 73 headings, even
+    // the 35 without a legacy vertical. These are source-only blockers,
+    // not inferred Nên/Kị or a claim that all grammar has been parsed.
+    const sourceGrammarReasons = {
+      TO_HOP_DIEU_KIEN_VOI_NHAU: 'Q11_NGUON_CO_TO_HOP_CHUA_CO_ORACLE',
+      GIOI_HAN_CHI_RIENG_VIEC: 'Q11_NGUON_CO_PHAM_VI_VIEC_CHUA_KHOA',
+      SAU_THO_VUONG: 'Q11_NGUON_CO_MOC_SAU_THO_VUONG_CHUA_KHOA',
+      KHOANG_TIET_KHI: 'Q11_NGUON_CO_KHOANG_TIET_KHI_CHUA_CO_ORACLE',
+      GHI_CHU_CHIEU_Q10: 'Q11_NGUON_CHIEU_PHO_CHU_Q10_CHUA_KHOA',
+      KHONG_CO_DONG_NEN_RIENG: 'Q11_NGUON_KHONG_CO_DONG_NEN_RIENG_XEM_LOI_KET',
+      KHONG_CO_DONG_KI_RIENG: 'Q11_NGUON_KHONG_CO_DONG_KI_RIENG_KHONG_PHAI_NGAY_TOT',
+    } as const;
+    for (const syntax of canhBaoNguPhapNguonQ11(muc.maMucNguon)) {
+      const reason = sourceGrammarReasons[syntax];
+      if (!lyDoChan.includes(reason)) lyDoChan.push(reason);
+    }
+
     // Source-specific blockers are attached only to sections whose coded
     // original Q11 rules actually use that factor; they are not global bans.
     for (const maChan of coverage.maChanNguonPhepDoc) {

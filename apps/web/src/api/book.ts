@@ -134,6 +134,23 @@ export interface NguyenVanHanQ11Api {
   nenHan: string | null;
   kyHan: string;
   ghiChuCuoiQuyenHan: string | null;
+  /** Source syntax *markers*, not compiled conditions or an executable rule AST. */
+  dauHieuNguPhapGoc: readonly {
+    maMucNguon: string;
+    loai:
+      | 'TO_HOP_DIEU_KIEN_VOI_NHAU'
+      | 'GIOI_HAN_CHI_RIENG_VIEC'
+      | 'SAU_THO_VUONG'
+      | 'KHOANG_TIET_KHI'
+      | 'GHI_CHU_CHIEU_Q10'
+      | 'KHONG_CO_DONG_NEN_RIENG'
+      | 'KHONG_CO_DONG_KI_RIENG';
+    phia: 'YI' | 'JI' | 'LOI_KET_CHUNG';
+    chuHanNguon: string;
+    viTri: number;
+    phamVi: 'DAU_HIEU_CU_PHAP_HAN_CHUA_KHOA_NGU_NGHIA';
+  }[];
+  daKhoaCuPhapToanMuc: false;
   phamVi: 'NGUYEN_VAN_HAN_Q11_KHONG_PHAI_ORACLE_Q10_HAY_DICH_VIET_DAY_DU';
   duocKetLuanNgay: false;
   duocPhepPhoChu: false;
@@ -158,6 +175,34 @@ export async function layNguyenVanHanQ11(
     result.phamVi !== 'NGUYEN_VAN_HAN_Q11_KHONG_PHAI_ORACLE_Q10_HAY_DICH_VIET_DAY_DU' ||
     result.duocKetLuanNgay !== false ||
     result.duocPhepPhoChu !== false ||
+    result.daKhoaCuPhapToanMuc !== false ||
+    !Array.isArray(result.dauHieuNguPhapGoc) ||
+    result.dauHieuNguPhapGoc.some((item) => {
+      const paragraph =
+        item.phia === 'YI'
+          ? result.nenHan
+          : item.phia === 'JI'
+            ? result.kyHan
+            : result.ghiChuCuoiQuyenHan;
+      return (
+        item.maMucNguon !== maMucNguon ||
+        item.phamVi !== 'DAU_HIEU_CU_PHAP_HAN_CHUA_KHOA_NGU_NGHIA' ||
+        ![
+          'TO_HOP_DIEU_KIEN_VOI_NHAU',
+          'GIOI_HAN_CHI_RIENG_VIEC',
+          'SAU_THO_VUONG',
+          'KHOANG_TIET_KHI',
+          'GHI_CHU_CHIEU_Q10',
+          'KHONG_CO_DONG_NEN_RIENG',
+          'KHONG_CO_DONG_KI_RIENG',
+        ].includes(item.loai) ||
+        !paragraph ||
+        !Number.isInteger(item.viTri) ||
+        item.viTri < 0 ||
+        !item.chuHanNguon ||
+        paragraph.slice(item.viTri, item.viTri + item.chuHanNguon.length) !== item.chuHanNguon
+      );
+    }) ||
     !result.tieuDeHan ||
     !/^WYG_011-\d+[ab]$/.test(result.trangHanMoDau) ||
     !result.kyHan?.startsWith('忌') ||

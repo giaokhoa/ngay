@@ -186,6 +186,8 @@ Prototype không thay thế verification của engine.
 5. REST adapter versioned cho calendar, annotations, lookup, selection
    search, source trace. API con cũ chưa xóa.
 
+**TIẾN ĐỘ D4 CÚ PHÁP NGUYÊN THƯ Q11 CẢ 73 MỤC (29/11/2026):** [Một ledger source-only nhận diện các cấu trúc điều kiện tổ hợp, chỉ giới hạn việc, mốc 土王用事後, khoảng tiết khí, sáu mục không có dòng Nên và phụ chú Q10, kèm chữ Hán/offset gốc](research/d4-q11-original-han-grammar-ledger.md). Cổng Q10/Q11 thêm lý do theo đúng mục kể cả 35 mục không có crosswalk; KHÔNG nâng trạng thái đủ nguyên văn/đủ oracle.
+
 **TIẾN ĐỘ D4 Q11 ĐỐI CHIẾU CHỮ HÁN TỪNG RULE (29/11/2026):** [Từng witness Q11 phải có đoạn Hán gốc đúng phía 宜/忌, đúng chữ/alias có nguồn và vị trí text](research/d4-q11-original-han-lexeme-guard.md). Corpus 614 code rule có phương pháp đã kiểm phép đối chiếu; không nâng thành full mệnh đề khi còn 又/與/併/止/後, 35 mục chưa crosswalk và Q10 full 0/31.
 
 **TIẾN ĐỘ D4 Q10/Q11 MỘT DANH TÍNH MỤC NGUYÊN THƯ (29/11/2026):** [Bỏ lớp alias Q11:CAU_PHUC/Q11:KHAI_THI khỏi mọi pass của kernel phô chú; 11 mã cũ chiếu về 11 mục nguồn, 13 quan hệ đi bằng Q11:SECTION_XX và Hán Q10 PC12/19/22/24/25](research/d4-q10-q11-original-section-identity.md). Giữ Q10 SHADOW và source readiness; không tạo thêm một bộ luận/việc.

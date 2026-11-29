@@ -3,6 +3,7 @@ import { BadRequestException, Controller, Get, Param, Query } from '@nestjs/comm
 import { DANH_MUC_73_DUNG_SU_Q11, kiemTraDanhMuc73Q11 } from './hiep-ky-q11-73-sections';
 import { layNguyenVanHanMucQ11, LOI_KET_CHUNG_HAN_Q11 } from './hiep-ky-q11-han-clause-ledger';
 import { DIEU_LE_PHO_CHU_Q10, MUC_NGUON_PHO_CHU_Q10 } from './hiep-ky-q10-pho-chu';
+import { layDauHieuNguPhapHanMucQ11 } from '../evaluation/q11-original-grammar-ledger';
 import {
   HO_SO_36_QUYEN_HIEP_KY,
   NHOM_QUYEN_HIEP_KY,
@@ -129,6 +130,8 @@ export class SachHiepKyController {
   nguyenVanHanQ11(@Query('maMucNguon') maMucNguon?: string) {
     const han = maMucNguon ? layNguyenVanHanMucQ11(maMucNguon) : null;
     if (!han) throw new BadRequestException('Cần mã nguồn Q11:SECTION_01..73');
+    const grammar = layDauHieuNguPhapHanMucQ11(han.maMucNguon);
+    if (!grammar) throw new Error('Bản ghi cú pháp Hán không khớp mục Q11 gốc');
     return {
       quyen: 11 as const,
       maMucNguon: han.maMucNguon,
@@ -136,6 +139,8 @@ export class SachHiepKyController {
       trangHanMoDau: 'WYG_011-' + han.trangHanMoDau,
       nenHan: han.nenHan,
       kyHan: han.kyHan,
+      dauHieuNguPhapGoc: grammar.dauHieu,
+      daKhoaCuPhapToanMuc: false as const,
       ghiChuCuoiQuyenHan: han.nenHan === null ? LOI_KET_CHUNG_HAN_Q11 : null,
       phamVi: 'NGUYEN_VAN_HAN_Q11_KHONG_PHAI_ORACLE_Q10_HAY_DICH_VIET_DAY_DU' as const,
       duocKetLuanNgay: false as const,

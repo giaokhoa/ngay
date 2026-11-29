@@ -17,6 +17,15 @@ describe('D8: ONE Hán original-clauses source endpoint, 73 sections without 73 
       expect(data.kyHan.startsWith('忌')).toBe(true);
       expect(data.nenHan === null || data.nenHan.startsWith('宜')).toBe(true);
       expect(data.duocPhepPhoChu).toBe(false);
+      expect(data.daKhoaCuPhapToanMuc).toBe(false);
+      expect(Array.isArray(data.dauHieuNguPhapGoc)).toBe(true);
+      const sourceText = data.nenHan ?? '';
+      for (const x of data.dauHieuNguPhapGoc) {
+        const raw =
+          x.phia === 'YI' ? sourceText : x.phia === 'JI' ? data.kyHan : data.ghiChuCuoiQuyenHan;
+        expect(raw?.slice(x.viTri, x.viTri + x.chuHanNguon.length)).toBe(x.chuHanNguon);
+        expect(x.phamVi).toBe('DAU_HIEU_CU_PHAP_HAN_CHUA_KHOA_NGU_NGHIA');
+      }
       expect(data.duocKetLuanNgay).toBe(false);
       expect(data.phamVi).toBe('NGUYEN_VAN_HAN_Q11_KHONG_PHAI_ORACLE_Q10_HAY_DICH_VIET_DAY_DU');
       expect(data).not.toHaveProperty('ngayTot');
