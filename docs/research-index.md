@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 cú pháp Hán 73 mục Q11:** [Một ledger dấu hiệu 又…與…併者, 止宜/止忌, 土王用事後, khoảng tiết khí, lời kết sáu mục không có 宜, 忌無 và chú dẫn Q10; có offset chữ nguồn và lý do UNKNOWN theo từng mục](research/d4-q11-original-han-grammar-ledger.md). Chưa tự biên dịch ngữ nghĩa hay ngoại lệ.
+
 > **D4 cổng nguyên chữ Hán từng rule Q11:** [So đúng token/alias Hán trên đúng phía 宜/忌 và đúng mục 73, có vị trí chữ nguồn để tra cứu](research/d4-q11-original-han-lexeme-guard.md); kiểm toàn bộ 614 rule code đã đọc được, không tự đủ cú pháp 又/止/後 hoặc 31 phép cân Q10.
 
 > **D4 Q10/Q11 một mã nguồn 73 mục:** [Chiếu 11 legacy aliases và 13 cạnh Phô chú PC12/19/22/24/25 về một danh tính Q11:SECTION_XX; kiểm cả câu Hán Q10 lẫn tiêu đề/trang Q11, giữ ngoại lệ không phô chú](research/d4-q10-q11-original-section-identity.md).

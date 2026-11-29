@@ -23,6 +23,20 @@ const GIAI_THICH_CHAN_NGUON: Readonly<Record<string, string>> = {
   Q6_THUONG_SOC_CHUA_ORACLE_CAN_NAM: 'Thượng Sóc: chưa chứng nhận phép từ Can năm đến Can Chi ngày',
   Q12_PHUC_XA_HAI_XA_CHUA_GIAI_NGAY_TIE:
     'Phục/Xã: Hai Xã của Quyển 12 còn khác thuật toán hiện hành và chưa giải trường hợp hai ngày Mậu cùng gần',
+  Q11_NGUON_CO_TO_HOP_CHUA_CO_ORACLE:
+    'Nguyên văn Q11 có điều kiện Nên ghép với nhau (又…與…併者); chưa chứng minh phép cùng hiện',
+  Q11_NGUON_CO_PHAM_VI_VIEC_CHUA_KHOA:
+    'Nguyên văn Q11 có điều kiện chỉ giới hạn một việc (止宜/止忌); chưa khóa phạm vi',
+  Q11_NGUON_CO_MOC_SAU_THO_VUONG_CHUA_KHOA:
+    'Nguyên văn Q11 ghi 土王用事後; cần đối chiếu riêng mốc “sau Thổ vượng”',
+  Q11_NGUON_CO_KHOANG_TIET_KHI_CHUA_CO_ORACLE:
+    'Nguyên văn Q11 dùng khoảng trước/sau tiết khí; chưa có oracle ranh giới',
+  Q11_NGUON_CHIEU_PHO_CHU_Q10_CHUA_KHOA:
+    'Nguyên văn Q11 dẫn lại điều lệ Phô chú Q10 trong ngoặc; chưa khóa ngoại lệ',
+  Q11_NGUON_KHONG_CO_DONG_NEN_RIENG_XEM_LOI_KET:
+    'Mục Q11 không có dòng Nên riêng; phải đọc lời kết chung của nguyên thư',
+  Q11_NGUON_KHONG_CO_DONG_KI_RIENG_KHONG_PHAI_NGAY_TOT:
+    'Mục Q11 ghi 忌無; không đồng nghĩa đã được kết luận là ngày tốt',
   Q10_SOC_HUYEN_VONG_CHUA_ORACLE_PHA_NGAY:
     'Sóc–Huyền–Vọng: chưa có oracle pha nhật–nguyệt và ranh ngày đủ nguồn',
 };

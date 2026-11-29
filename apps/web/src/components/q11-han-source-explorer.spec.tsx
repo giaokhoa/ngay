@@ -13,6 +13,22 @@ const source = (id: string) => ({
   trangHanMoDau: id === 'Q11:SECTION_67' ? 'WYG_011-24a' : 'WYG_011-9a',
   nenHan: id === 'Q11:SECTION_67' ? null : '宜天徳月徳天徳合月徳合天赦天願王日開日',
   kyHan: id === 'Q11:SECTION_67' ? '忌招搖咸池八風九坎觸水龍' : '忌月破平日收日',
+  dauHieuNguPhapGoc:
+    id === 'Q11:SECTION_67'
+      ? [
+          {
+            maMucNguon: id,
+            loai: 'KHONG_CO_DONG_NEN_RIENG',
+            phia: 'LOI_KET_CHUNG',
+            chuHanNguon: '遠迴乘船渡水無宜日',
+            viTri: '右用事與宜忌相為經緯遠迴乘船渡水無宜日除所忌之外無日不宜也'.indexOf(
+              '遠迴乘船渡水無宜日',
+            ),
+            phamVi: 'DAU_HIEU_CU_PHAP_HAN_CHUA_KHOA_NGU_NGHIA',
+          },
+        ]
+      : [],
+  daKhoaCuPhapToanMuc: false,
   ghiChuCuoiQuyenHan:
     id === 'Q11:SECTION_67' ? '右用事與宜忌相為經緯遠迴乘船渡水無宜日除所忌之外無日不宜也' : null,
   phamVi: 'NGUYEN_VAN_HAN_Q11_KHONG_PHAI_ORACLE_Q10_HAY_DICH_VIET_DAY_DU',
@@ -82,6 +98,20 @@ describe('D8 Hán original 73-section source reader, independent of calendar dat
     const forged = source('Q11:SECTION_12');
     const good = { ...forged };
     for (const field of [
+      { ...good, daKhoaCuPhapToanMuc: true },
+      {
+        ...good,
+        dauHieuNguPhapGoc: [
+          {
+            maMucNguon: 'Q11:SECTION_13',
+            loai: 'SAU_THO_VUONG',
+            phia: 'JI',
+            chuHanNguon: '土王用事後',
+            viTri: 1,
+            phamVi: 'DAU_HIEU_CU_PHAP_HAN_CHUA_KHOA_NGU_NGHIA',
+          },
+        ],
+      },
       { ...good, duocKetLuanNgay: true },
       { ...good, duocPhepPhoChu: true },
       { ...good, maMucNguon: 'Q11:SECTION_13' },

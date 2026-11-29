@@ -98,6 +98,31 @@ export function TraNguyenVanHanQ11({ muc }: { muc: readonly MucHanQ11[] }) {
                 </p>
               </div>
             )}
+            {source.dauHieuNguPhapGoc.length > 0 && (
+              <div>
+                <strong>Dấu hiệu điều kiện/ngữ pháp trong nguyên văn (chưa có oracle):</strong>
+                <ul>
+                  {source.dauHieuNguPhapGoc.map((evidence) => (
+                    <li key={evidence.phia + '-' + evidence.loai + '-' + evidence.viTri}>
+                      {
+                        (
+                          {
+                            TO_HOP_DIEU_KIEN_VOI_NHAU: 'Điều kiện phải cùng hiện',
+                            GIOI_HAN_CHI_RIENG_VIEC: 'Chỉ một việc thuộc phạm vi câu',
+                            SAU_THO_VUONG: 'Mốc sau Thổ vượng',
+                            KHOANG_TIET_KHI: 'Khoảng giữa hai tiết khí',
+                            GHI_CHU_CHIEU_Q10: 'Dẫn chiếu Phô chú Quyển 10',
+                            KHONG_CO_DONG_NEN_RIENG: 'Không có dòng Nên riêng; đọc lời kết',
+                            KHONG_CO_DONG_KI_RIENG: 'Nguồn ghi Kị không',
+                          } as const
+                        )[evidence.loai]
+                      }
+                      : <span lang="zh-Hant">{evidence.chuHanNguon}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             <p>
               Đây chỉ là chữ Hán nguyên bản, không phải các điều kiện đã luận đủ cho một ngày. Phần
               văn bản và cách hiểu từ bản Việt, phép cân cát-hung và ngoại lệ Quyển 10 vẫn phải đối
