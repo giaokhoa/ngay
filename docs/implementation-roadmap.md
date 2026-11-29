@@ -180,6 +180,8 @@ Prototype không thay thế verification của engine.
 5. REST adapter versioned cho calendar, annotations, lookup, selection
    search, source trace. API con cũ chưa xóa.
 
+**TIẾN ĐỘ D4 CONSISTENCY (29/11/2026):** [Cổng từ chối chứng cứ Q10/Q11 mâu thuẫn về ngày, múi giờ, thần sát, Trực, Sóc và Thổ vượng](research/d4-q10-q11-source-consistency-gate.md); không thăng cấp Q11 chưa đủ nguồn.
+
 **TIẾN ĐỘ D4 Q11 THỔ VƯỢNG (29/11/2026):** [Nguồn Kị Q11 土王用事後 từ 4×18 ngày dân sự trước Tứ Lập](research/d4-q11-earth-reign-witness.md), cùng một calendar/Q11 witness index, chặn nguồn giả và giữ tách Q10.
 
 **TIẾN ĐỘ D4 Q11 NGÀY ÂM (29/11/2026):** [Q11 NGAY_AM theo Sóc địa phương từ lịch hiện có, §34/35 và guard ngày âm–Sóc](research/d4-q11-lunar-day-witness.md); một source bundle chung, chưa kích hoạt verdict Q10.

@@ -4,6 +4,7 @@ import { NgayDanSu, soSanhNgayDanSu } from '../calendar/civil-date';
 import { YeuToNgay } from '../factors/domain/day-factor';
 import { TinhYeuToNgayService } from '../factors/factors.service';
 import { ChungCuPhoChuQ10TuNgay, lapChungCuPhoChuQ10TuNgay } from './q10-calendar-evidence';
+import { kiemTraTinhNhatQuanNguonQ10Q11 } from './q10-q11-source-consistency';
 import {
   ChiMucChungCuNguonQ11,
   ChungCuNgayAmQ11,
@@ -106,7 +107,7 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
     thoVuong,
   );
 
-  return {
+  const sourceBundle: BoChungCuQ10Q11TheoNgay = {
     q10,
     q11,
     ngayAm,
@@ -114,4 +115,8 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
     soLanTinhYeuToNgay: 1,
     phamVi: 'D4_SOURCE_EVIDENCE_ONLY_NO_Q10_BALANCE_OR_DATE_VERDICT',
   };
+  // Fail closed if any Q10 date condition and Q11 original-rule witness
+  // disagree. This does NOT promote raw witnesses into annotated Yi/Ji.
+  kiemTraTinhNhatQuanNguonQ10Q11(sourceBundle, canChiNgay, sourceFactors);
+  return sourceBundle;
 }
