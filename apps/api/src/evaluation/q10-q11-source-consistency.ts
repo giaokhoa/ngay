@@ -311,7 +311,8 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
       'Q11:SECTION_23': [], // 官/守/相/臨 Yi source-only, distinct unknown
       'Q11:SECTION_24': [],
       'Q11:SECTION_25': [], // marriage betrothal, 14 original Yi/20 Ji
-      'Q11:SECTION_26': [], // marriage inquiry, 12 Yi/20 Ji // same + 六儀 Q4 source method // 行惠愛雪寃枉緩刑獄 shares exactly same Q11 Yi, 忌無 // Q11 布政事, source-only 1 Yi + 10 Ji; no legacy vertical
+      'Q11:SECTION_26': [],
+      'Q11:SECTION_28': [], // 進人口 7 Yi, 17 Ji, distinct 死神/九空/天倉 // marriage inquiry, 12 Yi/20 Ji // same + 六儀 Q4 source method // 行惠愛雪寃枉緩刑獄 shares exactly same Q11 Yi, 忌無 // Q11 布政事, source-only 1 Yi + 10 Ji; no legacy vertical
       'Q11:SECTION_17': QUY_TAC_NHAP_HOC,
       'Q11:SECTION_31': QUY_TAC_AN_GIUONG, // Q11 安牀 one Yi + 14 Ji, includes 申日
       'Q11:SECTION_30': [], // source-only 遠迴; Q4 月厭, Q6 歸忌 verified without vertical
@@ -378,6 +379,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
           'Q11:SECTION_24',
           'Q11:SECTION_25',
           'Q11:SECTION_26',
+          'Q11:SECTION_28',
           'Q11:SECTION_30',
           'Q11:SECTION_38',
           'Q11:SECTION_47',

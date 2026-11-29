@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q11 §28 TĂNG THÊM NHÂN KHẨU — 7 NGHI/17 KỊ:** [Việt T1 tr.851–852/PDF858–859, Hán WYG_011-14a; Tử Thần Q4 p312, Thiên Thương Q6 p508, Cửu Không Q5 p432](research/d4-q11-family-growth-section-28.md). 720 tổ hợp, 365 ngày, 36 giao tiết; 平日 và 死神 là hai Kị cùng vị trí Trực Bình, không gộp. **22/73 Q11 đủ chữ, 13/73 đủ nguồn phổ quát trên ngày ổn định + sáu mục có điều kiện tám tháng; Q10 0/31 full-day**, không phán ngày.
+
 > **D4 Q11 §§25/26 — KẾT MỐI HÔN NHÂN / ĐEM ĐỒ LỄ DẠM HỎI:** [Việt T1 p850–851/PDF857–858, Hán WYG_011-13a/13b](research/d4-q11-marriage-sections-25-26.md). 14/12 Nghi, 20 Kị; §25 có thêm 六合/五合. Q5 五合 Dần/Mão, 五離 Thân/Dậu, 八專 năm cặp Can Chi cố định vẫn biết qua giao tiết. 720 tổ hợp/365 ngày/36 giao tiết. **21/73 Q11 đủ chữ, 12/73 đủ mệnh đề mọi tháng ổn định + sáu mục đủ có điều kiện tám tháng; Q10 0/31 full-day.** Không phán ngày.
 
 > **D4 Q11 §§23/24 LÊN QUAN NHẬM CHỨC / LÀM CHÍNH SỰ THÂN DÂN:** [Việt T1 p850/PDF857, Hán WYG_011-12b](research/d4-q11-official-posts-sections-23-24.md). 18/19 Nghi, 15 Kị; §24 thêm 六儀 Q4 p353. **官/守/相/臨日** bốn Nghi chưa có oracle, không mượn 王日; Q5 五墓 p435, Q6 往亡 p550. 720 tổ hợp/365 ngày/36 giao tiết; **19/73 Q11 đủ chữ, 12/73 đủ điều kiện phổ quát, 4 mục điều kiện tám tháng; Q10 0/31 full-day**.
