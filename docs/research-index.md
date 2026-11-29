@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q10/Q11 một mã nguồn 73 mục:** [Chiếu 11 legacy aliases và 13 cạnh Phô chú PC12/19/22/24/25 về một danh tính Q11:SECTION_XX; kiểm cả câu Hán Q10 lẫn tiêu đề/trang Q11, giữ ngoại lệ không phô chú](research/d4-q10-q11-original-section-identity.md).
+
 > **D1/D4/D8 31 khoản Hán Phô chú Q10:** [Khóa nguyên chữ và checksum WYG từng khoản (30 凡 + 1 đoạn kết), PC23 thiếu câu Việt; một API/form đọc nguồn, không mở phô chú hay verdict](research/d1-q10-31-verbatim-han-integrity.md).
 
 > **D1/D4/D8 73 nguyên văn Hán Nên/Kị Quyển 11:** [Một source-ledger có checksum WYG, 73 câu Kị, 67 câu Nên và 6 mục không có dòng Nên cùng lời kết chung; một form tra chữ Hán không cần ngày, tuyệt đối chưa có verdict](research/d1-q11-73-verbatim-han-clauses.md). Không nhầm nhập đủ chữ Hán với kiểm đủ bản Việt/Q10.
