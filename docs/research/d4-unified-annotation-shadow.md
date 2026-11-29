@@ -22,6 +22,8 @@ trang in **839** (Dụng sự), Hán pinned Q10 `鋪註條例`
 
 `apps/api/src/evaluation/q10-annotation-unified-shadow.ts`:
 
+Đầu vào raw Q11 phải có nguồn độc lập, **không** lấy từ coNen/coKy đã qua xung đột Q10. Xem [positive witness Q11 từng rule, chưa đủ để cấp DuKienPhoChuQ10](d4-q11-native-positive-witness.md).
+
 Mọi chứng cứ phụ thuộc ngày/thần sát được truyền bằng **một đối tượng `NguCanPhoChuQ10` có kiểu**, không mở rộng danh sách đối số theo từng khoản. Xem [hợp đồng context chung](d4-q10-single-context-contract.md).
 
 1. Nhận tập `DuKienPhoChuQ10[]` có source-section IDs
