@@ -137,6 +137,7 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       'Q11:SECTION_17',
       'Q11:SECTION_30',
       'Q11:SECTION_37',
+      'Q11:SECTION_47',
       'Q11:SECTION_48',
       'Q11:SECTION_59',
       'Q11:SECTION_64',
@@ -335,6 +336,67 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       change.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.cacMenhDeKy[4]?.ketQuaDieuKien,
     ).not.toBe('CHUA_DU_CHUNG_CU');
     expect(change.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).not.toContain('Q11:SECTION_67');
+  });
+
+  it('§47 鼓鑄: ten independent Q4/Q5/Q6/Q20 Ji with NO Yi or vertical, never Q10 day verdict', () => {
+    const result = ctrl().xemChungCuNgay('2026-11-29', tz, 'Q11:SECTION_47');
+    expect(result.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).toContain('Q11:SECTION_47');
+    expect(result.chiTietMucDaChon).toMatchObject({
+      maMucNguon: 'Q11:SECTION_47',
+      tenHan: '鼓鑄',
+      soDieuKienNenNguon: 0,
+      soDieuKienKyNguon: 0,
+      nenNguonTungRule: [],
+      kyNguonTungRule: [],
+      duocKetLuanNgay: false,
+    });
+    const certificate = result.chiTietMucDaChon!.chungNhanTronMenhDeNguon!;
+    expect(certificate).toMatchObject({
+      maMucNguon: 'Q11:SECTION_47',
+      trangHanMoDau: '19b',
+      trangViet: 856,
+      chuHanNen: null,
+      chuHanKy: '忌月破平日收日劫煞災煞月煞月刑月厭四廢九焦',
+      cacMenhDeNen: [],
+      soMenhDeKyGoc: 10,
+      daKhoaVanBanHaiChungBan: true,
+      daKhoaToanBoMucQ11TrongNgay: true,
+      trangThai: 'DA_KHOA_MENH_DE_TRONG_NGAY',
+      duocKetLuanNgay: false,
+    });
+    expect(certificate.cacMenhDeKy.map((x) => x.chuHan)).toEqual([
+      '月破',
+      '平日',
+      '收日',
+      '劫煞',
+      '災煞',
+      '月煞',
+      '月刑',
+      '月厭',
+      '四廢',
+      '九焦',
+    ]);
+    expect(certificate.cacMenhDeKy.every((x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU')).toBe(
+      true,
+    );
+    expect(result.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain('Q11_CHUA_CO_CROSSWALK');
+    expect(result.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
+      'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
+    );
+    expect(result.duocKetLuanNgay).toBe(false);
+    expect(result).not.toHaveProperty('ngayTot');
+
+    const atJieDate = tinhNgayDanSuTaiMuiGio(terms.tinhThoiDiemTietKhi(2026, TietKhi.LAP_DONG), tz);
+    const atJie = ctrl().xemChungCuNgay(atJieDate, tz, 'Q11:SECTION_47');
+    expect(atJie.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.trangThai).toBe(
+      'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET',
+    );
+    expect(
+      atJie.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.cacMenhDeKy.every(
+        (x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU',
+      ),
+    ).toBe(true);
+    expect(atJie.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).not.toContain('Q11:SECTION_47');
   });
 
   it('§48 苫蓋: exact Q11 Kị Thiên Hỏa (Q6/Q10 Tai Sát) and Ngọ, no vertical or date verdict', () => {
@@ -856,13 +918,14 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
     >;
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanNen).toBe('宜成日開日');
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanKy).toBe('忌無');
-    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(7);
+    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(8);
     expect(fullResponse.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
       'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
     );
     for (const [id, han, yi, ji] of [
       ['Q11:SECTION_37', '療目', null, '忌閉日'],
       ['Q11:SECTION_38', '針刺', null, '忌血支血忌'],
+      ['Q11:SECTION_47', '鼓鑄', null, '忌月破平日收日劫煞災煞月煞月刑月厭四廢九焦'],
       ['Q11:SECTION_48', '苫蓋', null, '忌天火午日'],
       ['Q11:SECTION_59', '掃舍宇', '宜除日除神', '忌無'],
       ['Q11:SECTION_64', '捕捉', '宜執日收日', '忌往亡'],

@@ -1,5 +1,7 @@
 # D4 — §67 乘船渡水 / Đi thuyền vượt sông nước: không Nên riêng, năm Kị có oracle Q4/Q5/Q6
 
+> **Cập nhật §47 (29/11/2026):** [Đúc đồ §47 đã khóa mười Kị nguồn Q4/Q5/Q6/Q20](d4-q11-casting-section-47.md); mốc hiện là **9/73 Q11 đủ văn bản**, **8/73 Q11 đủ điều kiện trên ngày không giao tiết**. §38 còn thiếu oracle Huyết Kị, Q10 **0/31 full-day oracle**. Các số liệu bên dưới là mốc hoàn thành trước đó.
+
 **Trạng thái 29/11/2026:** **8/73** mục Q11 khóa đủ **văn bản Việt–Hán**, **7/73** mục Q11 kiểm đủ mọi mệnh đề nguồn trên ngày dân sự không giao tiết (§17/30/37/48/59/64/67). **§38** khóa văn bản nhưng Huyết Kị chưa đủ oracle. **Q10 0/31** khoản có đầy đủ phép cân Cát/Hung và ngoại lệ để phán ngày. Không có ngày nào được cấp quyền kết luận chỉ từ §67.
 
 ## Mục gốc và lời kết

@@ -49,9 +49,10 @@ export function ChungNhanNguonTronMucQ11({
             Kị, không ngày nào không thích hợp theo câu kết Quyển 11. Đây là lời văn của riêng quyển
             này, không phải chứng nhận ngày tốt hay quyền bỏ phép cân và ngoại lệ Quyển 10.
           </p>
-        ) : chungNhan.maMucNguon === 'Q11:SECTION_48' ? (
+        ) : ['Q11:SECTION_47', 'Q11:SECTION_48'].includes(chungNhan.maMucNguon) ? (
           <p>
-            Dọi, lợp nóc nhà tranh: không có dòng Nên riêng. Lời kết Hán{' '}
+            {chungNhan.maMucNguon === 'Q11:SECTION_47' ? 'Đúc đồ' : 'Dọi, lợp nóc nhà tranh'}
+            {': không có dòng Nên riêng. Lời kết Hán'}{' '}
             <span lang="zh-Hant">鼓鑄苫蓋無宜日與修造同也</span> — còn có phép đối chiếu với việc tu
             tạo, chưa khóa đủ Quyển 10 nên không được coi ngày hết Kị là ngày Nên.
           </p>
