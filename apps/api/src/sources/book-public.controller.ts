@@ -1,6 +1,7 @@
-import { BadRequestException, Controller, Get, Param } from '@nestjs/common';
+import { BadRequestException, Controller, Get, Param, Query } from '@nestjs/common';
 
 import { DANH_MUC_73_DUNG_SU_Q11, kiemTraDanhMuc73Q11 } from './hiep-ky-q11-73-sections';
+import { layNguyenVanHanMucQ11, LOI_KET_CHUNG_HAN_Q11 } from './hiep-ky-q11-han-clause-ledger';
 import {
   HO_SO_36_QUYEN_HIEP_KY,
   NHOM_QUYEN_HIEP_KY,
@@ -9,7 +10,8 @@ import {
 } from './hiep-ky-registry';
 
 /**
- * Public read-only BOOK METADATA. No text/PDF download, rule claims, DB or personal data.
+ * Public read-only BOOK DATA. No PDF download, executable date rules, DB or personal data.
+ * The Q11 original-clauses endpoint returns ONE verified Hán excerpt, never a date verdict.
  * Do not expose knowledge/rules endpoint; the content is the validated book registry.
  */
 export interface QuyenCongKhaiHiepKy {
@@ -91,6 +93,25 @@ export class SachHiepKyController {
       soMucCoVertical: DANH_MUC_73_DUNG_SU_Q11.filter((item) => item.coVerticalHienTai).length,
       soMucChuaCoVertical: DANH_MUC_73_DUNG_SU_Q11.filter((item) => !item.coVerticalHienTai).length,
       muc: DANH_MUC_73_DUNG_SU_Q11,
+    };
+  }
+
+  /** Verbatim Hán book text for ONE of 73 headings. No date or rule evaluation. */
+  @Get('volumes/11/original-clauses')
+  nguyenVanHanQ11(@Query('maMucNguon') maMucNguon?: string) {
+    const han = maMucNguon ? layNguyenVanHanMucQ11(maMucNguon) : null;
+    if (!han) throw new BadRequestException('Cần mã nguồn Q11:SECTION_01..73');
+    return {
+      quyen: 11 as const,
+      maMucNguon: han.maMucNguon,
+      tieuDeHan: han.tieuDeHan,
+      trangHanMoDau: 'WYG_011-' + han.trangHanMoDau,
+      nenHan: han.nenHan,
+      kyHan: han.kyHan,
+      ghiChuCuoiQuyenHan: han.nenHan === null ? LOI_KET_CHUNG_HAN_Q11 : null,
+      phamVi: 'NGUYEN_VAN_HAN_Q11_KHONG_PHAI_ORACLE_Q10_HAY_DICH_VIET_DAY_DU' as const,
+      duocKetLuanNgay: false as const,
+      duocPhepPhoChu: false as const,
     };
   }
 

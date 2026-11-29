@@ -1,0 +1,111 @@
+import { useEffect, useRef, useState } from 'react';
+import type { FormEvent } from 'react';
+
+import { layNguyenVanHanQ11 } from '../api/book';
+import type { NguyenVanHanQ11Api } from '../api/book';
+
+type MucHanQ11 = { maMucNguon: string; tieuDeHan: string };
+
+/**
+ * Source-study only: one SELECTED Hán paragraph out of 73, not 73
+ * activity evaluators. Does not require a calendar date or DOB.
+ */
+export function TraNguyenVanHanQ11({ muc }: { muc: readonly MucHanQ11[] }) {
+  const [maMucNguon, setMaMucNguon] = useState('');
+  const [source, setSource] = useState<NguyenVanHanQ11Api | null>(null);
+  const [loi, setLoi] = useState<string | null>(null);
+  const [dangTai, setDangTai] = useState(false);
+  const controller = useRef<AbortController | null>(null);
+
+  useEffect(() => () => controller.current?.abort(), []);
+
+  async function traNguyenVan(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    controller.current?.abort();
+    const abort = new AbortController();
+    controller.current = abort;
+    setDangTai(true);
+    setSource(null);
+    setLoi(null);
+    try {
+      const result = await layNguyenVanHanQ11(maMucNguon, abort.signal);
+      if (!abort.signal.aborted) setSource(result);
+    } catch (error) {
+      if (!abort.signal.aborted) {
+        setLoi(error instanceof Error ? error.message : 'Không tải được nguyên văn Hán');
+      }
+    } finally {
+      if (!abort.signal.aborted) setDangTai(false);
+    }
+  }
+
+  return (
+    <section className="lk-han-source-reader" aria-labelledby="lk-q11-han-heading">
+      <h4 id="lk-q11-han-heading">Đọc nguyên văn Nên/Kị Quyển 11 (Hán bản)</h4>
+      <p>
+        Tra nội dung sách độc lập với ngày cụ thể. Nguồn Hán WYG đã được ghim đúng 73 mục;
+        <strong> chưa phải đối chiếu đầy đủ bản Việt và chưa phô chú Quyển 10</strong>. Nguyên văn
+        không phải một lời khuyên chọn ngày.
+      </p>
+      <form className="bo-chon-chung-cu-q11" onSubmit={traNguyenVan}>
+        <label htmlFor="muc-han-q11">Mục nguyên thư</label>
+        <select
+          id="muc-han-q11"
+          required
+          value={maMucNguon}
+          onChange={(event) => {
+            setMaMucNguon(event.target.value);
+            setSource(null);
+            setLoi(null);
+          }}
+        >
+          <option value="">Chọn một trong 73 mục</option>
+          {muc.map((item) => (
+            <option key={item.maMucNguon} value={item.maMucNguon}>
+              {item.maMucNguon} · {item.tieuDeHan}
+            </option>
+          ))}
+        </select>
+        <button type="submit" disabled={dangTai || !maMucNguon}>
+          {dangTai ? 'Đang đọc nguồn…' : 'Đọc nguyên văn Hán'}
+        </button>
+      </form>
+      <div aria-live="polite">
+        {loi && <p role="alert">{loi}</p>}
+        {source && (
+          <div className="lk-q11-han-source-result">
+            <h5>
+              <span lang="zh-Hant">{source.tieuDeHan}</span> · {source.trangHanMoDau}
+            </h5>
+            {source.nenHan ? (
+              <p lang="zh-Hant" className="lk-q11-han-original-paragraph">
+                {source.nenHan}
+              </p>
+            ) : (
+              <p>
+                <strong>Không có dòng 宜 riêng trong mục Hán này.</strong> Không được suy ra mọi
+                ngày đều xấu. Nguyên thư có lời kết chung cần đọc cùng mục.
+              </p>
+            )}
+            <p lang="zh-Hant" className="lk-q11-han-original-paragraph">
+              {source.kyHan}
+            </p>
+            {source.ghiChuCuoiQuyenHan && (
+              <div>
+                <strong>Lời kết chung ở cuối Quyển 11:</strong>
+                <p lang="zh-Hant" className="lk-q11-han-original-paragraph">
+                  {source.ghiChuCuoiQuyenHan}
+                </p>
+              </div>
+            )}
+            <p>
+              Đây chỉ là chữ Hán nguyên bản, không phải các điều kiện đã luận đủ cho một ngày. Phần
+              văn bản và cách hiểu từ bản Việt, phép cân cát-hung và ngoại lệ Quyển 10 vẫn phải đối
+              chiếu riêng.
+            </p>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

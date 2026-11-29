@@ -92,6 +92,8 @@ dựa trên việc hiệu đính anchor.
    chỉ vì đã sửa anchor hoặc có 73 mục máy.
 5. Chưa chuyển luồng Chọn ngày legacy sang kernel chung.
 
+**Đã nối bước theo một ledger nguồn:** [Toàn văn Hán Nên/Kị của 73 mục, giữ lời kết và sáu mục không có dòng Nên riêng](d1-q11-73-verbatim-han-clauses.md), đồng thời tra được Hán nguyên chữ không cần chọn ngày. Vẫn chưa đủ bản Việt từng mệnh đề và Q10.
+
 **Bước nối tiếp:** làm D4 source-based precedence and independent
 oracle fixtures; sử dụng `Q11:SECTION_XX` như nguồn tra cứu,
 không lẫn với verdict hay menu.

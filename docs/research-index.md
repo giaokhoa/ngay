@@ -1,5 +1,7 @@
 # Research Index
 
+> **D1/D4/D8 73 nguyên văn Hán Nên/Kị Quyển 11:** [Một source-ledger có checksum WYG, 73 câu Kị, 67 câu Nên và 6 mục không có dòng Nên cùng lời kết chung; một form tra chữ Hán không cần ngày, tuyệt đối chưa có verdict](research/d1-q11-73-verbatim-han-clauses.md). Không nhầm nhập đủ chữ Hán với kiểm đủ bản Việt/Q10.
+
 > **D4 Q4 Âm Dương Bất Tương & 10 nguồn còn chặn:** [Một bảng tập Can Chi theo tháng cho 陰陽不將; năm nhóm lý do Mẫu Thương, Vô Lộc, Thượng Sóc, Phục/Xã, Sóc–Huyền–Vọng hiện đúng mục Q11 trong API tra ngày](research/d4-q4-yinyang-set-unread-source-gates.md). Phép đọc code Q11 613→614/624, không kết luận ngày.
 
 > **D4 Q4/Q5 8 thần sát cùng phương pháp:** [Thiên Cẩu, Địa Hỏa, Yếm Đối/Chiêu Diêu, Cửu Khảm, Bát Phong, Xúc Thủy Long, Ngũ Hư](research/d4-q4-q5-month-season-families.md). Phép đọc code Q11 từ 604→613/624, không phô chú.
