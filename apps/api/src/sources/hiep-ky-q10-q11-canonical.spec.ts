@@ -14,12 +14,12 @@ const theoDieu = (n: number) =>
   LIEN_KET_PHO_CHU_CANONICAL.filter((link) => link.maKhoanQ10 === `Q10:PHO_CHU_${n}`);
 
 describe('D1.3b — canonical Q11 + phép liên thông Q10 có phạm vi và ngoại lệ', () => {
-  it('đưa 9 identity Q11 về một catalog với Việt/Hán, không tạo 9 evaluator', () => {
+  it('đưa 11 identity Q11 về một catalog với Việt/Hán, không tạo 11 evaluator', () => {
     expect(kiemTraLienKetPhoChuCanonical()).toEqual([]);
-    expect(MUC_DUNG_SU_LIEN_KET_Q10_Q11).toHaveLength(9);
-    expect(HO_SO_MUC_DUNG_SU_LIEN_KET).toHaveLength(9);
+    expect(MUC_DUNG_SU_LIEN_KET_Q10_Q11).toHaveLength(11);
+    expect(HO_SO_MUC_DUNG_SU_LIEN_KET).toHaveLength(11);
     expect(HO_SO_MUC_DUNG_SU_LIEN_KET.map((m) => m.trangThai)).toEqual(
-      Array.from({ length: 9 }, () => 'DA_DOI_CHIEU_VIET_HAN'),
+      Array.from({ length: 11 }, () => 'DA_DOI_CHIEU_VIET_HAN'),
     );
     for (const item of HO_SO_MUC_DUNG_SU_LIEN_KET) {
       expect(item.quyen).toBe(11);
@@ -37,6 +37,19 @@ describe('D1.3b — canonical Q11 + phép liên thông Q10 có phạm vi và ngo
     expect(timMucDungSuQ11TheoHan('啓攢')?.ma).toBe('Q11:KHAI_TOAN');
     expect(timMucDungSuQ11TheoHan('unknown')).toBeUndefined();
     expect(timMucDungSuQ11TheoHan('開市')?.maVerticalHienTai).toBe(LoaiCongViec.KHAI_TRUONG);
+  });
+
+  it('PC12: Cầu phúc cân bằng không Kị → Cầu tự không chú Kị, chỉ một chiều', () => {
+    const links = theoDieu(12);
+    expect(links).toHaveLength(1);
+    expect(links[0]).toMatchObject({
+      maDungSuNguon: 'Q11:CAU_PHUC',
+      maDungSuDich: 'Q11:CAU_TU',
+      dieuKien: 'CAT_HUNG_CAN_BANG_KHONG_CHU_KY',
+      choPhepRuntime: false,
+    });
+    expect(timMucDungSuQ11TheoHan('祈福')?.maVerticalHienTai).toBe(LoaiCongViec.CAU_PHUC);
+    expect(timMucDungSuQ11TheoHan('求嗣')?.maVerticalHienTai).toBe(LoaiCongViec.CAU_TU);
   });
 
   it('Khai thị ↔ Khế ước ↔ Nạp tài là 6 hướng có ID canonical, không phải một mục mới', () => {
@@ -80,11 +93,17 @@ describe('D1.3b — canonical Q11 + phép liên thông Q10 có phạm vi và ngo
     expect(links[1]?.maDungSuDich).toBe('Q11:AN_TANG');
   });
 
-  it('12 hướng đều không được chạy khi chưa có oracle cho tổ hợp điều kiện Q10', () => {
-    expect(LIEN_KET_PHO_CHU_CANONICAL).toHaveLength(12);
+  it('13 hướng đều không được chạy khi chưa có oracle cho tổ hợp điều kiện Q10', () => {
+    expect(LIEN_KET_PHO_CHU_CANONICAL).toHaveLength(13);
     expect(LIEN_KET_PHO_CHU_CANONICAL.every((item) => item.choPhepRuntime === false)).toBe(true);
     expect(new Set(LIEN_KET_PHO_CHU_CANONICAL.map((item) => item.maKhoanQ10))).toEqual(
-      new Set(['Q10:PHO_CHU_19', 'Q10:PHO_CHU_22', 'Q10:PHO_CHU_24', 'Q10:PHO_CHU_25']),
+      new Set([
+        'Q10:PHO_CHU_12',
+        'Q10:PHO_CHU_19',
+        'Q10:PHO_CHU_22',
+        'Q10:PHO_CHU_24',
+        'Q10:PHO_CHU_25',
+      ]),
     );
   });
 

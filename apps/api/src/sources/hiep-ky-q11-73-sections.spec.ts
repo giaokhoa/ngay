@@ -79,7 +79,7 @@ describe('Q11 用事 — 73 headings trực tiếp từ WYG_011 SHA pin', () => 
   });
 
   it('9 canonical IDs Q10↔Q11 phải trỏ đúng section, vertical và mốc Hán', () => {
-    expect(MUC_DUNG_SU_LIEN_KET_Q10_Q11).toHaveLength(9);
+    expect(MUC_DUNG_SU_LIEN_KET_Q10_Q11).toHaveLength(11);
     for (const muc of MUC_DUNG_SU_LIEN_KET_Q10_Q11) {
       const sections = DANH_MUC_73_DUNG_SU_Q11.filter(
         (item) => item.maVerticalHienTai === muc.maVerticalHienTai,

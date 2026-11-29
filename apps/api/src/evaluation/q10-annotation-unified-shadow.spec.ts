@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import { DIEU_LE_PHO_CHU_Q10 } from '../sources/hiep-ky-q10-pho-chu';
+
 import { DuKienPhoChuQ10 } from './q10-annotation-priority-proof';
 import { thuKernelPhoChuQ10Shadow } from './q10-annotation-unified-shadow';
 
@@ -28,6 +30,30 @@ const motViec = (res: ReturnType<typeof thuKernelPhoChuQ10Shadow>, n: number) =>
   res.trangThai.find((item) => item.maMucNguon === d(n).maMucNguon);
 
 describe('D4: một kernel phô chú Q10 SHADOW, dùng source IDs Q11 và trace thống nhất', () => {
+  it('PC05 → PC12: Cầu phúc cân bằng không Kị làm Cầu tự không chú Kị, không suy chiều ngược', () => {
+    expect(DIEU_LE_PHO_CHU_Q10.find((item) => item.so === 12)?.nguyenVanHan).toBe(
+      '凡吉凶相抵不註忌祈福亦不註忌求嗣',
+    );
+    const result = thuKernelPhoChuQ10Shadow([
+      d(2, { phepCan: 'CAT_HUNG_CAN_BANG_KHONG_CHU' }),
+      theoKy(3),
+    ]);
+    expect(motViec(result, 2)?.chuKy).toBe(false);
+    expect(motViec(result, 3)).toMatchObject({ coKyGoc: true, chuKy: false });
+    expect(result.vetLienThong).toContainEqual({
+      maKhoanQ10: 'Q10:PHO_CHU_12',
+      maDungSuNguon: 'Q11:CAU_PHUC',
+      maDungSuDich: 'Q11:CAU_TU',
+      ketQua: 'LUOC_CHU_KY',
+    });
+    const reverse = thuKernelPhoChuQ10Shadow([
+      theoKy(2),
+      d(3, { phepCan: 'CAT_HUNG_CAN_BANG_KHONG_CHU' }),
+    ]);
+    expect(motViec(reverse, 2)?.chuKy).toBe(true);
+    expect(motViec(reverse, 3)?.chuKy).toBe(false);
+  });
+
   it('PC05 -> PC22: không chú Kị Khai thị => Giao dịch/Nạp tài cũng không chú Kị', () => {
     const input = [d(51, { phepCan: 'CAT_HUNG_CAN_BANG_KHONG_CHU' }), theoKy(52), theoKy(53)];
     const res = thuKernelPhoChuQ10Shadow(input);

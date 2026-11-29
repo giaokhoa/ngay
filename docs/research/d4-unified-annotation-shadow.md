@@ -11,7 +11,7 @@ trang in **839** (Dụng sự), Hán pinned Q10 `鋪註條例`
 - Trước hết xét `宜/忌` theo việc rồi cân cát/hung; kết quả
   phô chú là **việc gì được ghi vào lịch**.
 - Không đồng nhất kết luận “không chú Kị” với “việc được làm”.
-- Các clause liên thông PC19/22/24/25 được áp lên
+- Các clause liên thông PC12/19/22/24/25 được áp lên
   quyết định phô chú đã cân, không được làm thay việc
   tra nguồn và ưu tiên chung.
 - `CAT_HUNG_CAN_BANG_CO_NEN` khi an táng/khải toản
@@ -29,11 +29,11 @@ trang in **839** (Dụng sự), Hán pinned Q10 `鋪註條例`
 2. Gọi **một** phép nền `thuPhoChuNenKyQ10`:
    PC02–07/10 có phạm vi, ưu tiên PC04–06; PC08/09/11
    vẫn bị chặn đợi phân tách việc con.
-3. Chuyển **9 Q11 source sections** đã có crosswalk
+3. Chuyển **11 Q11 source sections** đã có crosswalk
    sang cùng `Q11:canonicalId` bằng khóa
    `maVerticalHienTai`. Validator 73 sections chạy trước.
    Không tạo hoạt động mới do alias Hán.
-4. Gọi `thuPhoChuLienThongQ10` (PC19/22/24/25)
+4. Gọi `thuPhoChuLienThongQ10` (PC12/19/22/24/25)
    trên các trạng thái đã cân; việc nào không xuất hiện
    trong input thì không tự sinh.
 5. Chỉ trả `chuKy`/phô chú được sửa vào source-section
