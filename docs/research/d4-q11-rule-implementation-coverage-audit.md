@@ -29,6 +29,8 @@ Các bất biến:
 - Các đề mục chưa có crosswalk (§12 `宣政事`, §13 `布政事`, §56/58) vẫn giữ **UNKNOWN**, không đồng nghĩa không Nên/Kị.
 - Phạm vi trả về được khóa: `KIEM_KE_RULE_DA_CO_KHONG_PHAI_DO_PHU_HAN_Q11_HAY_ORACLE_NGAY`.
 
+**Cổng kiểm chữ Hán gốc:** [Đối chiếu lexical từng rule](d4-q11-original-han-lexeme-guard.md) nay bắt buộc đúng mục Q11, đúng phía 宜/Kị, đúng chữ Hán/tên khác và vị trí ký tự trước khi tạo positive source witness. Số 614/624 vẫn là quy tắc **code** có method, không phải toàn bộ cú pháp hay phép cân 31 khoản Q10.
+
 ## Cập nhật theo các registry đã có oracle (29/11/2026)
 
 Sau các nhóm chứng cứ độc lập Q4–Q6 (bảng Chi tháng, Trực, Can/Chi, Can Chi theo mùa, Tứ Trọng, tháng âm, Thổ vượng) và nguồn liên Quyển 20 Nguyệt Phá, phép đọc chung hiện xử lý **614/624 quy tắc mã hóa có nguồn gốc Q11**; còn **10** quy tắc mã hóa có nguồn Q11 chưa đủ phương pháp. Trong tổng 765 quy tắc code, **141** quy tắc không chứng minh được nguồn Q11 gốc. Mọi mục vẫn **chưa được chứng nhận đủ nguyên văn**, và không phát hành ngày tốt. [Nguyệt Phá liên quyển](d4-q11-q20-nguyet-pha-cross-volume.md), [Q5 Can Chi 5 họ](d4-q11-q5-can-chi-families.md), [Chi tiết Q5](d4-q5-shared-witness.md), [chi tiết Q6](d4-q11-q6-monthly-registry-witness.md).

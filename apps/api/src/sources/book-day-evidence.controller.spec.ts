@@ -8,6 +8,7 @@ import { TinhThoVuongService } from '../calendar/earth-reign.service';
 import { TinhTietKhiService } from '../calendar/solar-term.service';
 import { TinhYeuToNgayService } from '../factors/factors.service';
 import { ChungCuNguonQ11CongKhaiController } from './book-day-evidence.controller';
+import { layNguyenVanHanMucQ11 } from './hiep-ky-q11-han-clause-ledger';
 
 const terms = new TinhTietKhiService();
 const lich = new TinhLichService(terms, new TinhThoVuongService(terms));
@@ -57,6 +58,17 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     const traces = [...detail.nenNguonTungRule, ...detail.kyNguonTungRule];
     for (const trace of traces) {
       expect(trace.maRule).toBeTruthy();
+      const source = layNguyenVanHanMucQ11(detail.maMucNguon)!;
+      const raw = trace.tacDong === 'NEN' ? source.nenHan! : source.kyHan;
+      expect(trace.chuHanCuaDieuKien.maMucNguon).toBe(detail.maMucNguon);
+      expect(trace.chuHanCuaDieuKien.tacDong).toBe(trace.tacDong);
+      expect(trace.chuHanCuaDieuKien.phamVi).toBe('TRICH_CHU_NGUON_HAN_CHUA_PHAI_DU_PHEP_LUAN');
+      expect(
+        raw.slice(
+          trace.chuHanCuaDieuKien.viTriTrongDoan,
+          trace.chuHanCuaDieuKien.viTriTrongDoan + trace.chuHanCuaDieuKien.chuNguonHan.length,
+        ),
+      ).toBe(trace.chuHanCuaDieuKien.chuNguonHan);
       expect(trace.nguonQ11.every((ref) => ref.quyen === 11 && ref.daXacMinh)).toBe(true);
       expect(trace.nguonQ11.some((ref) => ref.loaiNguon === 'BAN_VIET')).toBe(true);
       expect(trace.nguonQ11.some((ref) => ref.loaiNguon === 'HAN_BAN')).toBe(true);
