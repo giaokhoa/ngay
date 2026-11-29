@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 năm họ Can Chi Q5 dùng chung:** [Tứ Phế, Tứ Kị, Tứ Cùng theo mùa; Ngũ Mộ theo tháng; Bát Chuyên Can Chi cố định](research/d4-q11-q5-can-chi-families.md): +47 rule code có oracle source, 338→385/624, không tạo 5 evaluator/vertical và không cấp kết luận ngày.
+
 > **D4 Q12 Hai Xã – sai khác nguồn:** [Hán Q12 + Việt Tập I p870 quy định Mậu gần hai phân; code legacy dùng Mậu thứ năm sau bốn Lập; có năm lệch 10 ngày và năm hai Mậu cùng gần](research/d4-q12-two-she-source-discrepancy.md). Shadow comparison, chưa sửa production và không cấp oracle Phục/Xã; [ADR 0015](decisions/0015-q12-she-date-source-discrepancy.md).
 
 > **D4 chứng cứ Q5 dùng chung:** [Giải Thần theo 12 tháng và Trừ Thần/Ngũ Ly theo hai Chi Thân/Dậu, đối chiếu Hán–Việt §33 Tắm gội; còn Phục/Xã](research/d4-q5-shared-witness.md). Thêm 13 rule code có phương pháp nguồn, không mở Q10/date verdict.
