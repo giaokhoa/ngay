@@ -29,3 +29,5 @@ Trong `traChungCuHaiChieuQ11`, ngày→việc có `congNguonMucCoChungCu` (theo 
 **Tiến độ nguồn trọn mục:** [§17 入學 đã có chứng nhận đầy đủ hai mệnh đề nguồn Q11 song bản Việt/Hán](d4-q11-full-source-section-17.md). Ở ngày Trực ổn định, cổng bỏ lý do **thiếu mệnh đề nguồn Q11 riêng §17**, nhưng vẫn bắt buộc lý do **Q10 chưa đủ cân/ngoại lệ** và không cấp phán quyết. Ngày giao tiết không có chứng nhận đủ cả ngày.
 
 **Mở rộng chứng nhận đủ Q11:** [§17 + §59 + §64, ba loại điều kiện Trực/Q5/Q6](d4-q11-full-source-mixed-59-64.md). Cổng chỉ bỏ nguyên do _thiếu mệnh đề gốc Q11_ trên ngày có mọi yếu tố TRUE/FALSE đã kiểm; luôn giữ Q10 chưa có phép cân và ngoại lệ.
+
+**Đã kiểm cú pháp không Nên:** [§37 療目](d4-q11-negative-only-section-37.md) giữ nguyên lý do Q11_NGUON_KHONG_CO_DONG_NEN_RIENG_XEM_LOI_KET ngay cả khi chứng nhận đủ toàn nguyên văn Q11; đồng thời luôn chặn Q10. Không suy Nên từ việc Kị không khớp.

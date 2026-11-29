@@ -27,12 +27,22 @@ export function ChungNhanNguonTronMucQ11({
     <div className="lk-whole-source-q11">
       <strong>Đã đối chiếu trọn mệnh đề nguyên văn Quyển 11:</strong>
       <p>
-        <span lang="zh-Hant">{chungNhan.chuHanNen}</span>
+        {chungNhan.chuHanNen === null ? (
+          <strong>Không có dòng Nên riêng trong Quyển 11</strong>
+        ) : (
+          <span lang="zh-Hant">{chungNhan.chuHanNen}</span>
+        )}
         {' · '}
         <span lang="zh-Hant">{chungNhan.chuHanKy}</span>
         {' · Việt Tập I tr. ' + chungNhan.trangViet + ', Hán WYG_011-' + chungNhan.trangHanMoDau}
       </p>
       <strong>Điều kiện Nên gốc Quyển 11:</strong>
+      {chungNhan.cacMenhDeNen.length === 0 && (
+        <p>
+          Không có mệnh đề Nên gốc; ngày không phạm Kị cũng không tự trở thành ngày Nên. Lời kết Hán
+          ghi <span lang="zh-Hant">無宜日</span> cho mục này.
+        </p>
+      )}
       <ul>
         {chungNhan.cacMenhDeNen.map((row) => (
           <li key={row.chuHan}>

@@ -186,6 +186,8 @@ Prototype không thay thế verification của engine.
 5. REST adapter versioned cho calendar, annotations, lookup, selection
    search, source trace. API con cũ chưa xóa.
 
+**D4 CÚ PHÁP NGUỒN KHÔNG CÓ NÊN (29/11/2026):** [§37 療目 được kiểm trọn nguyên văn Việt/Hán: không có Nên (Hán lời kết 無宜日), chỉ có Kị 閉日, bản Việt T1 tr.854; cùng Q4/10/11 Trực và cổng ba trạng thái](research/d4-q11-negative-only-section-37.md). Tổng 4/73 original Q11 sections đủ source-only, 69 chưa đủ; không tạo Nên khi hết Kị, 31 Q10 vẫn chưa đủ để khuyên chọn ngày.
+
 **D4 MỘT COMPILER NÊN/KỊ TOÀN MỤC (29/11/2026):** [3/73 mục §17 入學, §59 掃舍宇, §64 捕捉 chứng minh toàn nguyên văn Q11 hai bản và oracle 12×60 của Trực, Q5 除神, Q6 往亡](research/d4-q11-full-source-mixed-59-64.md). Cả Nên lẫn Kị phải khớp chính xác toàn bộ mệnh đề, tháng giao tiết UNKNOWN. Nền tảng hai luồng dùng chung, chưa có ngày đủ Q10 để kết luận. 70 mục còn chưa đủ, không lấy rule-code làm book coverage.
 
 **BƯỚC ĐẦU ĐỦ NGUYÊN MỆNH ĐỀ Q11, KHÔNG SAN PHẲNG 73 VIỆC (29/11/2026):** [Một hợp đồng nguồn trọn mục Q11 đã gắn vào 73 mục trong cùng kernel, hiện §17 入學 là 1/73 có đủ song bản Việt/Hán, toàn văn 宜成日開日/忌無, oracle Trực Thành/Khai và chặn ngày giao tiết](research/d4-q11-full-source-section-17.md). Mở khả năng chứng minh toàn mệnh đề riêng mục; 31 khoản Q10 chưa full oracle nên vẫn không chọn ngày. 72 mục Q11 còn chưa đủ toàn mệnh đề, không lấy 614/624 rule có method làm tỷ lệ sách.

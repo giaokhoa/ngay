@@ -57,6 +57,7 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     const proof = data.chiTietMucDaChon!;
     expect(data.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).toEqual([
       'Q11:SECTION_17',
+      'Q11:SECTION_37',
       'Q11:SECTION_59',
       'Q11:SECTION_64',
     ]);
@@ -90,6 +91,57 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     expect(unrelated.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
       'Q11_CHUA_KHOA_TOAN_BO_MENH_DE',
     );
+  });
+
+  it('§37 療目 exposes ONLY ORIGINAL Ji 閉日 and Hán conclusion 無宜日, never Yi even on non-Bế', () => {
+    const day = ctrl().xemChungCuNgay('2026-11-29', tz, 'Q11:SECTION_37');
+    const detail = day.chiTietMucDaChon!;
+    expect(detail).toMatchObject({
+      maMucNguon: 'Q11:SECTION_37',
+      tenHan: '療目',
+      soDieuKienNenNguon: 0,
+      nenNguonTungRule: [],
+      duocKetLuanNgay: false,
+    });
+    expect(detail.chungNhanTronMenhDeNguon).toMatchObject({
+      maMucNguon: 'Q11:SECTION_37',
+      tenHan: '療目',
+      trangViet: 854,
+      trangHanMoDau: '16b',
+      chuHanNen: null,
+      chuHanKy: '忌閉日',
+      cacMenhDeNen: [],
+      soMenhDeKyGoc: 1,
+      daKhoaVanBanHaiChungBan: true,
+      daKhoaToanBoMucQ11TrongNgay: true,
+      duocKetLuanNgay: false,
+    });
+    expect(detail.chungNhanTronMenhDeNguon?.cacMenhDeKy).toEqual([
+      expect.objectContaining({ chuHan: '閉日', loai: 'TRUC', truc: 'BE' }),
+    ]);
+    expect(detail.lyDoChuaDuKetLuan).toContain('Q11_NGUON_KHONG_CO_DONG_NEN_RIENG_XEM_LOI_KET');
+    expect(detail.lyDoChuaDuKetLuan).toContain('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE');
+    expect(detail.lyDoChuaDuKetLuan).not.toContain('Q11_CHUA_KHOA_TOAN_BO_MENH_DE');
+    expect(day.mucDaKhoaTronNguonQ11.some((x) => x.maMucNguon === 'Q11:SECTION_37')).toBe(true);
+    expect(day.duocKetLuanNgay).toBe(false);
+    expect(day).not.toHaveProperty('ngayTot');
+    for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {
+      const date = tinhNgayDanSuTaiMuiGio(terms.tinhThoiDiemTietKhi(2026, TietKhi.LAP_XUAN), zone);
+      const transition = ctrl().xemChungCuNgay(date, zone, 'Q11:SECTION_37');
+      expect(transition.chiTietMucDaChon?.chungNhanTronMenhDeNguon).toMatchObject({
+        chuHanNen: null,
+        chuHanKy: '忌閉日',
+        daKhoaToanBoMucQ11TrongNgay: false,
+        trangThai: 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET',
+        duocKetLuanNgay: false,
+      });
+      expect(
+        transition.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.cacMenhDeKy[0]?.ketQuaDieuKien,
+      ).toBe('CHUA_DU_CHUNG_CU');
+      expect(transition.mucDaKhoaTronNguonQ11.some((x) => x.maMucNguon === 'Q11:SECTION_37')).toBe(
+        false,
+      );
+    }
   });
 
   it('§59 cleaning and §64 capturing use whole original Yi AND Ji sources but never choose days', () => {
@@ -437,11 +489,12 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
     >;
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanNen).toBe('宜成日開日');
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanKy).toBe('忌無');
-    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(3);
+    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(4);
     expect(fullResponse.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
       'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
     );
     for (const [id, han, yi, ji] of [
+      ['Q11:SECTION_37', '療目', null, '忌閉日'],
       ['Q11:SECTION_59', '掃舍宇', '宜除日除神', '忌無'],
       ['Q11:SECTION_64', '捕捉', '宜執日收日', '忌往亡'],
     ] as const) {
