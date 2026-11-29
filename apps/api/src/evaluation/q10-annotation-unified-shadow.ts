@@ -18,19 +18,45 @@ import {
 /**
  * A SINGLE SHADOW orchestration pass:
  * (1) source-locked per-item Q10 annotation clauses 02–11 with limits;
- * (2) canonical Q10 PC19/22/24/25 relationships.
+ * (2) canonical Q10 PC12/19/22/24/25 relationships;
+ * (3) PC15 display-label projection for 宣政事 → 布政事 on independently proven 往亡.
  *
  * This is NOT an implementation of 31 Q10 clauses, a factor/date oracle
  * or a real selectable-day endpoint. In particular:
  * - input evidence is external; daKhoaNguon must not be set by guessing;
- * - Q10 PC08/09/11 and PC12–18/20–21/23/26–31 remain incomplete;
+ * - PC08/09/11, PC13/14/16–18/20–21/23/26–31 remain incomplete;
+ * - PC15 supplies only a guarded label projection, not a new day-eligibility rule;
  * - no calculation of suitability from the absence of an annotated Kị.
  */
+/**
+ * Q10 PC15: 凡宜宣政事之日遇往亡則改宣為布
+ * This is ONLY a label substitution in the calendar annotation layer.
+ * It does not create a new source 宜 for 布政事 or modify source facts.
+ */
+export interface NguCanDoiNhanQ10 {
+  maKhoan: 'Q10:PHO_CHU_15';
+  /** Independent date/factor oracle for 往亡, never inferred here. */
+  daKhoaVangVong: boolean;
+}
+
+export type TrangThaiDoiNhanQ10 =
+  'DOI_NHAN_NEN_DA_KHOA' | 'CHUA_KHOA_VANG_VONG_HOAC_NGUON' | 'KHONG_CO_NEN_DE_DOI';
+
+export interface VetDoiNhanNenQ10 {
+  maKhoan: 'Q10:PHO_CHU_15';
+  /** The original 宜 remains attached to Q11:SECTION_12. */
+  maMucNguon: 'Q11:SECTION_12';
+  /** A display label for this annotation, NOT an added source-positive rule. */
+  maNhanDuocGhi: 'Q11:SECTION_13' | null;
+  trangThai: TrangThaiDoiNhanQ10;
+}
+
 export interface KetQuaThuKernelPhoChuQ10 {
   trangThai: readonly DuKienPhoChuQ10[];
   vetNenKy: readonly VetPhoChuCoNguonQ10[];
   vetLienThong: readonly DauVetPhoChuLienThong[];
-  phamVi: 'SHADOW_Q10_PC02_11_VA_19_22_24_25';
+  vetDoiNhanNen: readonly VetDoiNhanNenQ10[];
+  phamVi: 'SHADOW_Q10_PC02_12_15_19_22_24_25_CO_GIOI_HAN';
 }
 
 function timMucNguonTuQ11Vertical(maVertical: string): string {
@@ -48,6 +74,7 @@ function canBangChoLienThong(row: DuKienPhoChuQ10): TrangThaiTruocLienThongQ10['
 export function thuKernelPhoChuQ10Shadow(
   inputs: readonly DuKienPhoChuQ10[],
   nguCan: readonly NguCanKhoaQ10[] = [],
+  doiNhan: readonly NguCanDoiNhanQ10[] = [],
 ): KetQuaThuKernelPhoChuQ10 {
   const loi = kiemTraDanhMuc73Q11();
   if (loi.length) throw new Error(`Không thể biên dịch Q10: ${loi.join('; ')}`);
@@ -89,10 +116,49 @@ export function thuKernelPhoChuQ10Shadow(
     original.chuKy = row.chuKy;
   }
 
+  // PC15 changes the *printed label* 宣政事 → 布政事 on an independently
+  // proven 往亡 day. Its destination may have no native Q11 宜 fact:
+  // NEVER write coNenGoc/chuNen into Q11:SECTION_13 from this projection.
+  if (doiNhan.length > 1) throw new Error('Trùng hoặc chưa hỗ trợ quy tắc đổi nhãn Q10');
+  const vetDoiNhanNen: VetDoiNhanNenQ10[] = [];
+  for (const nguCanDoi of doiNhan) {
+    if (nguCanDoi.maKhoan !== 'Q10:PHO_CHU_15') {
+      throw new Error('Chưa biên dịch điều kiện đổi nhãn Q10 ngoài khoản 15');
+    }
+    const nguon = finalBySection.get('Q11:SECTION_12');
+    if (
+      !nguCanDoi.daKhoaVangVong ||
+      !nguon?.daKhoaNguon ||
+      nguon.phepCan === 'CHUA_KHOA_PHEP_CAN'
+    ) {
+      vetDoiNhanNen.push({
+        maKhoan: 'Q10:PHO_CHU_15',
+        maMucNguon: 'Q11:SECTION_12',
+        maNhanDuocGhi: null,
+        trangThai: 'CHUA_KHOA_VANG_VONG_HOAC_NGUON',
+      });
+    } else if (!nguon.chuNen) {
+      vetDoiNhanNen.push({
+        maKhoan: 'Q10:PHO_CHU_15',
+        maMucNguon: 'Q11:SECTION_12',
+        maNhanDuocGhi: null,
+        trangThai: 'KHONG_CO_NEN_DE_DOI',
+      });
+    } else {
+      vetDoiNhanNen.push({
+        maKhoan: 'Q10:PHO_CHU_15',
+        maMucNguon: 'Q11:SECTION_12',
+        maNhanDuocGhi: 'Q11:SECTION_13',
+        trangThai: 'DOI_NHAN_NEN_DA_KHOA',
+      });
+    }
+  }
+
   return {
     trangThai: [...finalBySection.values()],
     vetNenKy: khoanDau.vet,
     vetLienThong: lienThong.dauVet,
-    phamVi: 'SHADOW_Q10_PC02_11_VA_19_22_24_25',
+    vetDoiNhanNen,
+    phamVi: 'SHADOW_Q10_PC02_12_15_19_22_24_25_CO_GIOI_HAN',
   };
 }

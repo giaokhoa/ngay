@@ -36,11 +36,14 @@ trang in **839** (Dụng sự), Hán pinned Q10 `鋪註條例`
 4. Gọi `thuPhoChuLienThongQ10` (PC12/19/22/24/25)
    trên các trạng thái đã cân; việc nào không xuất hiện
    trong input thì không tự sinh.
-5. Chỉ trả `chuKy`/phô chú được sửa vào source-section
+5. Sau phép PC12, PC15 nhận riêng cờ điều kiện **Vãng vong đã khóa**:
+   chỉ trả projection hiển thị chữ **Bố** thay **Tuyên**,
+   không sinh quy tắc Nên nguồn hay đổi dữ kiện gốc.
+6. Chỉ trả `chuKy`/phô chú được sửa vào source-section
    record; `coNenGoc`, `coKyGoc`, `daKhoaNguon`,
    `phepCan` giữ nguyên. Trả **hai tập trace**
    theo các clause và cross-use link.
-6. `giuKyChuyenBiet` hiện được nối **chỉ từ 遇德猶忌**.
+7. `giuKyChuyenBiet` hiện được nối **chỉ từ 遇德猶忌**.
    “Theo Kị không theo Nên” thông thường không tự
    coi là một Kị chuyên biệt bất khả vượt; PC23 `專忌`
    còn cần phép xác minh độc lập.

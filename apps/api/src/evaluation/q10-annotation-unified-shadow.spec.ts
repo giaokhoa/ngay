@@ -30,6 +30,86 @@ const motViec = (res: ReturnType<typeof thuKernelPhoChuQ10Shadow>, n: number) =>
   res.trangThai.find((item) => item.maMucNguon === d(n).maMucNguon);
 
 describe('D4: một kernel phô chú Q10 SHADOW, dùng source IDs Q11 và trace thống nhất', () => {
+  it('PC15: gặp Vãng vong đổi nhãn Nên 宣政事 → 布政事, không tạo Nên nguồn cho 布政事', () => {
+    const source = DIEU_LE_PHO_CHU_Q10.find((item) => item.so === 15)?.nguyenVanHan;
+    expect(source).toBe('凡宜宣政事之日遇往亡則改宣為布');
+    const input = [d(12), d(13, { coNenGoc: false, chuNen: false })];
+    const original = JSON.stringify(input);
+    const result = thuKernelPhoChuQ10Shadow(
+      input,
+      [],
+      [{ maKhoan: 'Q10:PHO_CHU_15', daKhoaVangVong: true }],
+    );
+    expect(result.vetDoiNhanNen).toEqual([
+      {
+        maKhoan: 'Q10:PHO_CHU_15',
+        maMucNguon: 'Q11:SECTION_12',
+        maNhanDuocGhi: 'Q11:SECTION_13',
+        trangThai: 'DOI_NHAN_NEN_DA_KHOA',
+      },
+    ]);
+    expect(motViec(result, 12)?.chuNen).toBe(true);
+    expect(motViec(result, 13)).toMatchObject({ chuNen: false, coNenGoc: false });
+    expect(JSON.stringify(input)).toBe(original);
+  });
+
+  it('PC02 rồi PC15: hai Nên cùng có nguồn → PC02 bỏ Nên Bố, PC15 chiếu nhãn sang Bố', () => {
+    const result = thuKernelPhoChuQ10Shadow(
+      [d(12), d(13)],
+      [],
+      [{ maKhoan: 'Q10:PHO_CHU_15', daKhoaVangVong: true }],
+    );
+    expect(motViec(result, 12)?.chuNen).toBe(true);
+    expect(motViec(result, 13)?.chuNen).toBe(false);
+    expect(result.vetNenKy.some((v) => v.maKhoan === 'Q10:PHO_CHU_02')).toBe(true);
+    expect(result.vetDoiNhanNen[0]?.maNhanDuocGhi).toBe('Q11:SECTION_13');
+  });
+
+  it('PC15 không chạy khi chưa chứng minh Vãng vong, thiếu Nên tuyên, hoặc không có nguồn', () => {
+    const unknown = thuKernelPhoChuQ10Shadow(
+      [d(12)],
+      [],
+      [{ maKhoan: 'Q10:PHO_CHU_15', daKhoaVangVong: false }],
+    );
+    expect(unknown.vetDoiNhanNen[0]?.maNhanDuocGhi).toBeNull();
+    expect(unknown.vetDoiNhanNen[0]?.trangThai).toBe('CHUA_KHOA_VANG_VONG_HOAC_NGUON');
+
+    const noPositive = thuKernelPhoChuQ10Shadow(
+      [d(12, { coNenGoc: false, chuNen: false })],
+      [],
+      [{ maKhoan: 'Q10:PHO_CHU_15', daKhoaVangVong: true }],
+    );
+    expect(noPositive.vetDoiNhanNen[0]?.trangThai).toBe('KHONG_CO_NEN_DE_DOI');
+
+    const missing = thuKernelPhoChuQ10Shadow(
+      [],
+      [],
+      [{ maKhoan: 'Q10:PHO_CHU_15', daKhoaVangVong: true }],
+    );
+    expect(missing.vetDoiNhanNen[0]?.trangThai).toBe('CHUA_KHOA_VANG_VONG_HOAC_NGUON');
+    expect(missing.trangThai).toEqual([]);
+  });
+
+  it('PC15 chỉ chấp nhận một trigger cùng khoản, không tạo trạng thái ngày tốt/xấu', () => {
+    expect(() =>
+      thuKernelPhoChuQ10Shadow(
+        [d(12)],
+        [],
+        [
+          { maKhoan: 'Q10:PHO_CHU_15', daKhoaVangVong: true },
+          { maKhoan: 'Q10:PHO_CHU_15', daKhoaVangVong: false },
+        ],
+      ),
+    ).toThrow('Trùng hoặc chưa hỗ trợ');
+    const out = thuKernelPhoChuQ10Shadow(
+      [d(12)],
+      [],
+      [{ maKhoan: 'Q10:PHO_CHU_15', daKhoaVangVong: true }],
+    );
+    expect(out).not.toHaveProperty('ngayTot');
+    expect(out).not.toHaveProperty('khaNangTuyenChon');
+  });
+
   it('PC05 → PC12: Cầu phúc cân bằng không Kị làm Cầu tự không chú Kị, không suy chiều ngược', () => {
     expect(DIEU_LE_PHO_CHU_Q10.find((item) => item.so === 12)?.nguyenVanHan).toBe(
       '凡吉凶相抵不註忌祈福亦不註忌求嗣',
@@ -57,7 +137,7 @@ describe('D4: một kernel phô chú Q10 SHADOW, dùng source IDs Q11 và trace 
   it('PC05 -> PC22: không chú Kị Khai thị => Giao dịch/Nạp tài cũng không chú Kị', () => {
     const input = [d(51, { phepCan: 'CAT_HUNG_CAN_BANG_KHONG_CHU' }), theoKy(52), theoKy(53)];
     const res = thuKernelPhoChuQ10Shadow(input);
-    expect(res.phamVi).toBe('SHADOW_Q10_PC02_11_VA_19_22_24_25');
+    expect(res.phamVi).toBe('SHADOW_Q10_PC02_12_15_19_22_24_25_CO_GIOI_HAN');
     expect(motViec(res, 51)).toMatchObject({ chuNen: false, chuKy: false });
     expect(motViec(res, 52)).toMatchObject({ coKyGoc: true, chuKy: false });
     expect(motViec(res, 53)).toMatchObject({ coKyGoc: true, chuKy: false });
