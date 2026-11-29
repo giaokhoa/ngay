@@ -46,6 +46,19 @@ describe('D1.7 — cổng nạp rule của một hệ thống Hiệp Kỷ', () =
     );
   });
 
+  it('cổng chặn PC23 Hán-only trước khi bật, không nhận giả trang Việt p837 làm oracle', () => {
+    const blocked = thamDinhRuleHiepKy({
+      ma: 'TEST_PC23_CHUYEN_KY',
+      maMucNguon: 'Q10:PHO_CHU_23',
+      mucDich: 'KICH_HOAT',
+    });
+    expect(blocked.duocKichHoat).toBe(false);
+    expect(blocked.lyDoChan).toContain('Mục Q10:PHO_CHU_23 đang bị chặn nguồn');
+    expect(blocked.lyDoChan).toContain(
+      'Mục Q10:PHO_CHU_23 chưa có oracle độc lập cho phép bật quy tắc',
+    );
+  });
+
   it('nghiên cứu một khoản Q10 chưa tương đương được phép chạy trong ngày', () => {
     const result = thamDinhRuleHiepKy({
       ma: 'TEST_Q10_PC22',

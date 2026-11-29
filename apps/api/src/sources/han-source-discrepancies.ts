@@ -19,6 +19,22 @@ export interface SaiKhacNguonHan {
 
 export const SAI_KHAC_NGUON_HAN: readonly SaiKhacNguonHan[] = [
   {
+    ma: 'Q10_PHO_CHU_PC23_VIET_OMISSION',
+    loai: 'VIET_HAN_NOI_DUNG',
+    quyen: 10,
+    muc: '鋪註條例・第23款',
+    anchorHan: 'KR3g0051_WYG_010-76a',
+    moTa:
+      'Hán Q10 khoản 23: 凡吉凶相抵不註忌開市立劵交易亦不註忌開倉庫出貨財如遇專忌之日則仍註忌. ' +
+      'Tập I Việt trang in 837 (PDF trang 844) chuyển từ đoạn khai trương/khế ước/nạp tài (Q10 PC22) ' +
+      'thẳng sang mục dưỡng/nạp súc (PC24); trang in 836 (PDF 843) cũng không có khoản khai kho và 專忌 tương ứng. ' +
+      'Trang 837 là anchor khảo sát chỗ lược, KHÔNG phải nguồn Việt chứng thực nội dung PC23.',
+    chinhSachProduction:
+      'Giữ nguyên Hán PC23 để nghiên cứu, nhưng chặn source admission và runtime PC23. ' +
+      'Không chế một bản dịch hay gán trang Việt 837 làm verified per-clause source. ' +
+      'Chưa giải phép gộp 開市立劵交易 hoặc tập 專忌; phải có oracle độc lập trước khi nạp Q10.',
+  },
+  {
     ma: 'Q11_TRANG_TRI_TUONG_VIET_THIEU_BINH_NHAT',
     loai: 'VIET_HAN_NOI_DUNG',
     quyen: 11,
