@@ -29,4 +29,4 @@ Backend tests cover:
 
 Frontend tests cover form đọc-only, cảnh báo trước khi nhập ngày, source contract hợp lệ và payload giả mạo trạng thái đã kết luận bị từ chối.
 
-**Chưa hoàn thành:** vẫn thiếu phân tích toàn bộ mệnh đề Q11 ngoài 38 crosswalk, 216 rule trong code chưa có phương pháp đọc source-only, 31 khoản Q10 chưa đủ oracle tổng thể, Phục/Xã và PC23 còn blocked. Không phát hành sản phẩm xem ngày tốt/xấu theo toàn sách dựa trên chức năng nghiên cứu này.
+**Chưa hoàn thành:** vẫn thiếu phân tích toàn bộ mệnh đề Q11 ngoài 38 crosswalk, 20 rule trong code chưa có phương pháp đọc source-only (sau PR #229; kiểm kê động theo code), 31 khoản Q10 chưa đủ oracle tổng thể, Phục/Xã và PC23 còn blocked. Không phát hành sản phẩm xem ngày tốt/xấu theo toàn sách dựa trên chức năng nghiên cứu này.
