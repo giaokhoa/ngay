@@ -8,6 +8,7 @@ import {
   ChungCuCauNguonCoPhamViQ11,
   ChungCuCauGhepNguonQ11,
   ChungCuLienHePhamViQ10Q11,
+  ChungCuQuanHePC09PC11Q10Q11,
   ChungNhanNguonTronMucQ11,
   giaiThichLyDoChanNguonQ11,
 } from './q11-day-source-explorer';
@@ -70,6 +71,58 @@ const CAU_GHEP_12: CauGhepNguonQ11Api = {
   duocKetLuanNgay: false,
 };
 
+// Source-locked Hán Q10/Q11 PC09/PC11 mock payload. These are NOT
+// proposed selected-day annotations, only original Can/Chi propositions.
+const q11SourceJi19 = '忌月破平日收日閉日劫煞災煞月煞月刑月厭大時天吏天賊四廢五墓往亡巳日';
+const q11SourceJi34 = '忌月建月破劫煞災煞月煞月刑月厭丁日每月十二日十五日';
+const pc09Base = {
+  maKhoanQ10: 'Q10:PHO_CHU_09',
+  maMucKyNguonQ11: 'Q11:SECTION_19',
+  maMucDichQ11: 'Q11:SECTION_22',
+  viecConKyHan: '出行',
+  viecConDichKhongChuNenHan: '出師',
+  chuThaoTacQ10Han: '巳日忌出行不註宜出師遣使',
+  viTriThaoTacTrongKhoanQ10: 1,
+  chuDieuKienKyQ11Han: '巳日',
+  viTriTrongDoanKyQ11: q11SourceJi19.lastIndexOf('巳日'),
+  dieuKien: { loai: 'CHI_NGAY', chi: 'TI' },
+  ketQuaDieuKienNgayNguon: 'KHONG_KHOP_DIEU_KIEN',
+  trangHanQ10: '74a',
+  trangHanQ11: '11a',
+  trangVietQ10: 835,
+  phamVi: 'PC09_PC11_CHI_DOI_CHIEU_NGAY_VA_PHAM_VI_CHUA_PHO_CHU',
+  duocPhepBoChuNen: false,
+  duocKetLuanNgay: false,
+} as const;
+const pc11Base = {
+  maKhoanQ10: 'Q10:PHO_CHU_11',
+  maMucKyNguonQ11: 'Q11:SECTION_34',
+  maMucDichQ11: 'Q11:SECTION_34',
+  viecConKyHan: '剃頭',
+  viecConDichKhongChuNenHan: '整容',
+  chuThaoTacQ10Han: '丁日忌剃頭亦不註宜整容',
+  viTriThaoTacTrongKhoanQ10: 1,
+  chuDieuKienKyQ11Han: '丁日',
+  viTriTrongDoanKyQ11: q11SourceJi34.lastIndexOf('丁日'),
+  dieuKien: { loai: 'CAN_NGAY', can: 'DINH' },
+  ketQuaDieuKienNgayNguon: 'KHONG_KHOP_DIEU_KIEN',
+  trangHanQ10: '74b',
+  trangHanQ11: '15b',
+  trangVietQ10: 835,
+  phamVi: 'PC09_PC11_CHI_DOI_CHIEU_NGAY_VA_PHAM_VI_CHUA_PHO_CHU',
+  duocPhepBoChuNen: false,
+  duocKetLuanNgay: false,
+} as const;
+const pc09Pc11RootLinks = [
+  pc09Base,
+  {
+    ...pc09Base,
+    maMucDichQ11: 'Q11:SECTION_19' as const,
+    viecConDichKhongChuNenHan: '遣使' as const,
+  },
+  pc11Base,
+] as const;
+
 describe('D8 Q11 one-day book source explorer never represents raw Yi as selected day', () => {
   it('renders source-specific blocker reasons in Vietnamese without falsely choosing a day', () => {
     const groups = [
@@ -109,6 +162,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
       mucCoChungCuTungRule: [],
       mucCoCauGhep: TOM_TAT_CAU_GHEP,
       mucCoCauPhamVi: [],
+      lienHeNgayCanChiQ10Q11: pc09Pc11RootLinks,
       mucDaKhoaTronNguonQ11: [],
       soMucChuaCoCrosswalk: 35,
       chiTietMucDaChon: {
@@ -121,6 +175,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
         kyNguonTungRule: [],
         menhDeCoPhamVi: [],
         menhDeToHop: [CAU_GHEP_12],
+        lienHeKhongChuNenPC09PC11: [],
         lienHeNguonQ10TheoViecCon: [],
         chungNhanTronMenhDeNguon: null,
         soRuleChuaDuNguon: 0,
@@ -227,6 +282,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
       mucCoChungCuTungRule: [],
       mucCoCauGhep: TOM_TAT_CAU_GHEP,
       mucCoCauPhamVi: [],
+      lienHeNgayCanChiQ10Q11: pc09Pc11RootLinks,
       mucDaKhoaTronNguonQ11: [],
       soMucChuaCoCrosswalk: 35,
       chiTietMucDaChon: {
@@ -240,6 +296,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
         kyNguonTungRule: [],
         menhDeToHop: [CAU_GHEP_12],
         menhDeCoPhamVi: [],
+        lienHeKhongChuNenPC09PC11: [],
         lienHeNguonQ10TheoViecCon: [],
         soRuleChuaDuNguon: 0,
         soRuleChuaDuPhuongPhap: 0,
@@ -390,6 +447,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
       mucCoChungCuTungRule: [],
       mucCoCauGhep: TOM_TAT_CAU_GHEP,
       mucCoCauPhamVi: [],
+      lienHeNgayCanChiQ10Q11: pc09Pc11RootLinks,
       mucDaKhoaTronNguonQ11: [
         {
           maMucNguon: 'Q11:SECTION_17',
@@ -410,6 +468,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
         kyNguonTungRule: [],
         menhDeToHop: [],
         menhDeCoPhamVi: [],
+        lienHeKhongChuNenPC09PC11: [],
         lienHeNguonQ10TheoViecCon: [],
         chungNhanTronMenhDeNguon: certificate,
         soRuleChuaDuNguon: 0,
@@ -450,6 +509,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
     for (const attack of bad) {
       const changed = {
         ...payload,
+        lienHeNgayCanChiQ10Q11: pc09Pc11RootLinks,
         mucDaKhoaTronNguonQ11: 'root' in attack ? attack.root : payload.mucDaKhoaTronNguonQ11,
         chiTietMucDaChon: {
           ...payload.chiTietMucDaChon,
@@ -475,6 +535,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
       ok: true,
       json: async () => ({
         ...payload,
+        lienHeNgayCanChiQ10Q11: pc09Pc11RootLinks,
         mucDaKhoaTronNguonQ11: [],
         chiTietMucDaChon: {
           ...payload.chiTietMucDaChon,
@@ -583,6 +644,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
         mucCoChungCuTungRule: [],
         mucCoCauGhep: TOM_TAT_CAU_GHEP,
         mucCoCauPhamVi: [],
+        lienHeNgayCanChiQ10Q11: pc09Pc11RootLinks,
         mucDaKhoaTronNguonQ11: [
           {
             maMucNguon: subject.id,
@@ -603,6 +665,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
           duocKetLuanNgay: false,
           menhDeToHop: [],
           menhDeCoPhamVi: [],
+          lienHeKhongChuNenPC09PC11: [],
           lienHeNguonQ10TheoViecCon: [],
           chungNhanTronMenhDeNguon: certificate,
           soRuleChuaDuNguon: 0,
@@ -642,6 +705,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
           ok: true,
           json: async () => ({
             ...payload,
+            lienHeNgayCanChiQ10Q11: pc09Pc11RootLinks,
             mucDaKhoaTronNguonQ11: 'root' in attack ? attack.root : payload.mucDaKhoaTronNguonQ11,
             chiTietMucDaChon: {
               ...payload.chiTietMucDaChon,
@@ -672,6 +736,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
         ok: true,
         json: async () => ({
           ...payload,
+          lienHeNgayCanChiQ10Q11: pc09Pc11RootLinks,
           mucDaKhoaTronNguonQ11: [],
           chiTietMucDaChon: { ...payload.chiTietMucDaChon, chungNhanTronMenhDeNguon: uncertain },
         }),
@@ -725,6 +790,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
       mucCoChungCuTungRule: [],
       mucCoCauGhep: TOM_TAT_CAU_GHEP,
       mucCoCauPhamVi: [],
+      lienHeNgayCanChiQ10Q11: pc09Pc11RootLinks,
       mucDaKhoaTronNguonQ11: [
         {
           maMucNguon: 'Q11:SECTION_37',
@@ -745,6 +811,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
         kyNguonTungRule: [],
         menhDeToHop: [],
         menhDeCoPhamVi: [],
+        lienHeKhongChuNenPC09PC11: [],
         lienHeNguonQ10TheoViecCon: [],
         chungNhanTronMenhDeNguon: cert,
         soRuleChuaDuNguon: 0,
@@ -783,6 +850,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
         ok: true,
         json: async () => ({
           ...payload,
+          lienHeNgayCanChiQ10Q11: pc09Pc11RootLinks,
           mucDaKhoaTronNguonQ11: 'root' in attack ? attack.root : payload.mucDaKhoaTronNguonQ11,
           chiTietMucDaChon: {
             ...payload.chiTietMucDaChon,
@@ -804,6 +872,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
       ok: true,
       json: async () => ({
         ...payload,
+        lienHeNgayCanChiQ10Q11: pc09Pc11RootLinks,
         mucDaKhoaTronNguonQ11: [],
         chiTietMucDaChon: { ...payload.chiTietMucDaChon, chungNhanTronMenhDeNguon: uncertain },
       }),
@@ -865,6 +934,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
       mucCoChungCuTungRule: [],
       mucCoCauGhep: TOM_TAT_CAU_GHEP,
       mucCoCauPhamVi: [],
+      lienHeNgayCanChiQ10Q11: pc09Pc11RootLinks,
       mucDaKhoaTronNguonQ11: [],
       soMucChuaCoCrosswalk: 35,
       maKhoanQ10BiChanNguon: ['Q10:PHO_CHU_23'],
@@ -878,6 +948,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
         kyNguonTungRule: [],
         menhDeCoPhamVi: [],
         menhDeToHop: [],
+        lienHeKhongChuNenPC09PC11: [],
         lienHeNguonQ10TheoViecCon: [],
         chungNhanTronMenhDeNguon: cert,
         soRuleChuaDuNguon: 0,
@@ -945,6 +1016,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
         ok: true,
         json: async () => ({
           ...payload,
+          lienHeNgayCanChiQ10Q11: pc09Pc11RootLinks,
           mucDaKhoaTronNguonQ11: 'root' in attack ? attack.root : [],
           chiTietMucDaChon: {
             ...payload.chiTietMucDaChon,
@@ -980,6 +1052,98 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
     );
   });
 
+  it('Q10 PC09 and PC11 render source-locked subactivity scopes without ever suppressing Yi or selecting a day', async () => {
+    const originalIds = [
+      ['Q11:SECTION_19', '遣使', '巳日'],
+      ['Q11:SECTION_22', '出師', '巳日'],
+      ['Q11:SECTION_34', '整容', '丁日'],
+    ] as const;
+    for (const [id, subactivity, branchStem] of originalIds) {
+      const one = pc09Pc11RootLinks.filter((x) => x.maMucDichQ11 === id);
+      expect(one).toHaveLength(1);
+      const html = renderToStaticMarkup(<ChungCuQuanHePC09PC11Q10Q11 lienHe={one} />);
+      expect(html).toContain('Liên hệ Phô chú Quyển 10 khoản 09/11');
+      expect(html).toContain('Không được phép phô chú');
+      expect(html).toContain('không được xóa chú Nên');
+      expect(html).toContain('không được xóa chú Nên hoặc kết luận chọn ngày');
+      expect(html).toContain(subactivity);
+      expect(html).toContain(branchStem);
+      expect(html).toContain('Chi/Can ngày không khớp');
+      const payload = {
+        ngayDanSu: '2026-11-29',
+        muiGio: 'Asia/Ho_Chi_Minh',
+        phamVi: 'CHUNG_CU_NGUON_GOC_Q11_CHUA_PHO_CHU_Q10',
+        trangThaiKetLuan: 'CHUA_DU_CHUNG_CU_KET_LUAN_THEO_SACH',
+        duocKetLuanNgay: false,
+        mucCoChungCuTungRule: [],
+        mucCoCauPhamVi: [],
+        mucCoCauGhep: TOM_TAT_CAU_GHEP,
+        lienHeNgayCanChiQ10Q11: pc09Pc11RootLinks,
+        mucDaKhoaTronNguonQ11: [],
+        soMucChuaCoCrosswalk: 35,
+        maKhoanQ10BiChanNguon: ['Q10:PHO_CHU_23'],
+        chiTietMucDaChon: {
+          maMucNguon: id,
+          tenHan:
+            id === 'Q11:SECTION_19' ? '行幸遣使' : id === 'Q11:SECTION_22' ? '出師' : '整容剃頭',
+          soDieuKienNenNguon: 0,
+          soDieuKienKyNguon: 0,
+          duocKetLuanNgay: false,
+          nenNguonTungRule: [],
+          kyNguonTungRule: [],
+          menhDeCoPhamVi: [],
+          menhDeToHop: [],
+          lienHeNguonQ10TheoViecCon: [],
+          lienHeKhongChuNenPC09PC11: one,
+          chungNhanTronMenhDeNguon: null,
+          soRuleChuaDuNguon: 0,
+          soRuleChuaDuPhuongPhap: 0,
+          lyDoChuaDuKetLuan: [
+            'Q11_CHUA_KHOA_TOAN_BO_MENH_DE',
+            'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
+          ],
+        },
+      };
+      const fetcher = vi.fn().mockResolvedValue({ ok: true, json: async () => payload });
+      vi.stubGlobal('fetch', fetcher);
+      const result = await layChungCuNguonQ11TheoNgay('2026-11-29', id);
+      expect(result.chiTietMucDaChon?.lienHeKhongChuNenPC09PC11).toEqual(one);
+      expect(result.duocKetLuanNgay).toBe(false);
+      const forged = [
+        { root: pc09Pc11RootLinks.slice(0, 2) },
+        { root: pc09Pc11RootLinks.map((x) => ({ ...x, duocPhepBoChuNen: true })) },
+        { root: pc09Pc11RootLinks.map((x) => ({ ...x, duocKetLuanNgay: true })) },
+        { root: pc09Pc11RootLinks.map((x) => ({ ...x, viTriThaoTacTrongKhoanQ10: 0 })) },
+        { root: pc09Pc11RootLinks.map((x) => ({ ...x, viTriTrongDoanKyQ11: 0 })) },
+        { root: pc09Pc11RootLinks.map((x) => ({ ...x, chuThaoTacQ10Han: '不註宜其他' })) },
+        { root: pc09Pc11RootLinks.map((x) => ({ ...x, maMucDichQ11: 'Q11:SECTION_37' })) },
+        {
+          root: pc09Pc11RootLinks.map((x) => ({ ...x, ketQuaDieuKienNgayNguon: 'KHOP_DIEU_KIEN' })),
+        },
+        { detail: [] },
+        { detail: [{ ...one[0]!, duocPhepBoChuNen: true }] },
+      ];
+      for (const attack of forged) {
+        fetcher.mockResolvedValueOnce({
+          ok: true,
+          json: async () => ({
+            ...payload,
+            lienHeNgayCanChiQ10Q11: 'root' in attack ? attack.root : pc09Pc11RootLinks,
+            chiTietMucDaChon: {
+              ...payload.chiTietMucDaChon,
+              lienHeKhongChuNenPC09PC11: 'detail' in attack ? attack.detail : one,
+            },
+          }),
+        });
+        await expect(layChungCuNguonQ11TheoNgay('2026-11-29', id)).rejects.toThrow(
+          'chưa đủ kết luận',
+        );
+      }
+    }
+    const none = renderToStaticMarkup(<ChungCuQuanHePC09PC11Q10Q11 lienHe={[]} />);
+    expect(none).toBe('');
+  });
+
   it('client refuses fake subactivity, missing source pair or a claimed Ji/day verdict', async () => {
     const source56 = {
       ngayDanSu: '2026-11-29',
@@ -998,6 +1162,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
           duocKetLuanNgay: false,
         },
       ],
+      lienHeNgayCanChiQ10Q11: pc09Pc11RootLinks,
       mucDaKhoaTronNguonQ11: [],
       soMucChuaCoCrosswalk: 35,
       chiTietMucDaChon: {
@@ -1036,6 +1201,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
             duocKetLuanNgay: false,
           },
         ],
+        lienHeKhongChuNenPC09PC11: [],
         lienHeNguonQ10TheoViecCon: [
           {
             maKhoanQ10: 'Q10:PHO_CHU_08',
@@ -1093,6 +1259,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
         chiTietMucDaChon: {
           ...source56.chiTietMucDaChon,
           maMucNguon: id,
+          lienHeKhongChuNenPC09PC11: [],
           lienHeNguonQ10TheoViecCon: [],
           menhDeToHop: [],
           menhDeCoPhamVi: [
@@ -1195,6 +1362,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
       mucCoChungCuTungRule: [],
       mucCoCauGhep: TOM_TAT_CAU_GHEP,
       mucCoCauPhamVi: [],
+      lienHeNgayCanChiQ10Q11: pc09Pc11RootLinks,
       mucDaKhoaTronNguonQ11: [],
       soMucChuaCoCrosswalk: 35,
       chiTietMucDaChon: {
@@ -1208,6 +1376,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
         kyNguonTungRule: [],
         menhDeToHop: [],
         menhDeCoPhamVi: [],
+        lienHeKhongChuNenPC09PC11: [],
         lienHeNguonQ10TheoViecCon: [],
         soRuleChuaDuNguon: 0,
         soRuleChuaDuPhuongPhap: 0,
@@ -1239,6 +1408,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
       mucCoChungCuTungRule: [],
       mucCoCauGhep: TOM_TAT_CAU_GHEP,
       mucCoCauPhamVi: [],
+      lienHeNgayCanChiQ10Q11: pc09Pc11RootLinks,
       mucDaKhoaTronNguonQ11: [],
       soMucChuaCoCrosswalk: 35,
       chiTietMucDaChon: null,

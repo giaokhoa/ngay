@@ -393,6 +393,28 @@ export function kiemTraCauGhepNguonQ11(
   );
 }
 
+/** Q10 PC09 and PC11 are source-day predicates with explicit SUBACTIVITY
+ * scope. They have NO permission to delete original Yi or choose a day. */
+export interface QuanHeCanChiNguonPC09PC11Api {
+  maKhoanQ10: 'Q10:PHO_CHU_09' | 'Q10:PHO_CHU_11';
+  maMucKyNguonQ11: 'Q11:SECTION_19' | 'Q11:SECTION_34';
+  maMucDichQ11: 'Q11:SECTION_19' | 'Q11:SECTION_22' | 'Q11:SECTION_34';
+  viecConKyHan: '出行' | '剃頭';
+  viecConDichKhongChuNenHan: '出師' | '遣使' | '整容';
+  chuThaoTacQ10Han: string;
+  viTriThaoTacTrongKhoanQ10: number;
+  chuDieuKienKyQ11Han: '巳日' | '丁日';
+  viTriTrongDoanKyQ11: number;
+  dieuKien: { loai: 'CHI_NGAY'; chi: 'TI' } | { loai: 'CAN_NGAY'; can: 'DINH' };
+  ketQuaDieuKienNgayNguon: 'KHOP_DIEU_KIEN' | 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
+  trangHanQ10: '74a' | '74b';
+  trangHanQ11: '11a' | '15b';
+  trangVietQ10: 835;
+  phamVi: 'PC09_PC11_CHI_DOI_CHIEU_NGAY_VA_PHAM_VI_CHUA_PHO_CHU';
+  duocPhepBoChuNen: false;
+  duocKetLuanNgay: false;
+}
+
 export interface ChungNhanTronMenhDeNguonQ11Api {
   maMucNguon: string;
   tenHan: string;
@@ -440,6 +462,7 @@ export interface ChungCuNgayQ11Api {
     trangThai: 'CO_CAU_GHEP_CHUA_KHOA_TOAN_TU';
     duocKetLuanNgay: false;
   }[];
+  lienHeNgayCanChiQ10Q11: readonly QuanHeCanChiNguonPC09PC11Api[];
   mucDaKhoaTronNguonQ11: readonly {
     maMucNguon: string;
     tenHan: string;
@@ -454,6 +477,7 @@ export interface ChungCuNgayQ11Api {
         menhDeCoPhamVi: readonly MenhDeCoPhamViQ11Api[];
         menhDeToHop: readonly CauGhepNguonQ11Api[];
         lienHeNguonQ10TheoViecCon: readonly QuanHeNguonPhamViQ10Q11Api[];
+        lienHeKhongChuNenPC09PC11: readonly QuanHeCanChiNguonPC09PC11Api[];
         chungNhanTronMenhDeNguon: ChungNhanTronMenhDeNguonQ11Api | null;
         soRuleChuaDuNguon: number;
         soRuleChuaDuPhuongPhap: number;
@@ -745,6 +769,95 @@ function kiemTraVetTronMucQ11(detail: NonNullable<ChungCuNgayQ11Api['chiTietMucD
   );
 }
 
+/**
+ * Original Q10 CanChi scoped operations: exactly three target-edges
+ * from TWO original Hán Q10 paragraphs and TWO original Q11 Ji tokens.
+ * Source-check only: even a TRUE Chi-Tỵ / Can-Đinh does NOT execute
+ * an annotation or create a raw Ji for a new activity.
+ */
+export function kiemTraQuanHePC09PC11(rows: readonly QuanHeCanChiNguonPC09PC11Api[]): boolean {
+  if (!Array.isArray(rows) || rows.length !== 3) return false;
+  const originals = [
+    {
+      q10: 'Q10:PHO_CHU_09',
+      source: 'Q11:SECTION_19',
+      target: 'Q11:SECTION_22',
+      viecKy: '出行',
+      viecDich: '出師',
+      token: '巳日',
+      hanQ10: '74a',
+      hanQ11: '11a',
+      operation: '巳日忌出行不註宜出師遣使',
+      sourceJi: '忌月破平日收日閉日劫煞災煞月煞月刑月厭大時天吏天賊四廢五墓往亡巳日',
+      condition: { loai: 'CHI_NGAY', chi: 'TI' },
+      sourceText: '凡巳日忌出行不註宜出師遣使',
+    },
+    {
+      q10: 'Q10:PHO_CHU_09',
+      source: 'Q11:SECTION_19',
+      target: 'Q11:SECTION_19',
+      viecKy: '出行',
+      viecDich: '遣使',
+      token: '巳日',
+      hanQ10: '74a',
+      hanQ11: '11a',
+      operation: '巳日忌出行不註宜出師遣使',
+      sourceJi: '忌月破平日收日閉日劫煞災煞月煞月刑月厭大時天吏天賊四廢五墓往亡巳日',
+      condition: { loai: 'CHI_NGAY', chi: 'TI' },
+      sourceText: '凡巳日忌出行不註宜出師遣使',
+    },
+    {
+      q10: 'Q10:PHO_CHU_11',
+      source: 'Q11:SECTION_34',
+      target: 'Q11:SECTION_34',
+      viecKy: '剃頭',
+      viecDich: '整容',
+      token: '丁日',
+      hanQ10: '74b',
+      hanQ11: '15b',
+      operation: '丁日忌剃頭亦不註宜整容',
+      sourceJi: '忌月建月破劫煞災煞月煞月刑月厭丁日每月十二日十五日',
+      condition: { loai: 'CAN_NGAY', can: 'DINH' },
+      sourceText: '凡丁日忌剃頭亦不註宜整容',
+    },
+  ];
+  if (rows[0]?.ketQuaDieuKienNgayNguon !== rows[1]?.ketQuaDieuKienNgayNguon) return false;
+  return originals.every((one, i) => {
+    const row = rows[i];
+    return Boolean(
+      row &&
+      row.maKhoanQ10 === one.q10 &&
+      row.maMucKyNguonQ11 === one.source &&
+      row.maMucDichQ11 === one.target &&
+      row.viecConKyHan === one.viecKy &&
+      row.viecConDichKhongChuNenHan === one.viecDich &&
+      row.chuDieuKienKyQ11Han === one.token &&
+      row.trangHanQ10 === one.hanQ10 &&
+      row.trangHanQ11 === one.hanQ11 &&
+      row.trangVietQ10 === 835 &&
+      row.chuThaoTacQ10Han === one.operation &&
+      row.viTriThaoTacTrongKhoanQ10 === 1 &&
+      one.sourceText.slice(
+        row.viTriThaoTacTrongKhoanQ10,
+        row.viTriThaoTacTrongKhoanQ10 + row.chuThaoTacQ10Han.length,
+      ) === one.operation &&
+      Number.isInteger(row.viTriTrongDoanKyQ11) &&
+      row.viTriTrongDoanKyQ11 === one.sourceJi.lastIndexOf(one.token) &&
+      one.sourceJi.slice(
+        row.viTriTrongDoanKyQ11,
+        row.viTriTrongDoanKyQ11 + row.chuDieuKienKyQ11Han.length,
+      ) === one.token &&
+      JSON.stringify(row.dieuKien) === JSON.stringify(one.condition) &&
+      ['KHOP_DIEU_KIEN', 'KHONG_KHOP_DIEU_KIEN', 'CHUA_DU_CHUNG_CU'].includes(
+        row.ketQuaDieuKienNgayNguon,
+      ) &&
+      row.phamVi === 'PC09_PC11_CHI_DOI_CHIEU_NGAY_VA_PHAM_VI_CHUA_PHO_CHU' &&
+      row.duocPhepBoChuNen === false &&
+      row.duocKetLuanNgay === false,
+    );
+  });
+}
+
 /** Both original-book sides must match and never claim annotation permission. */
 function kiemTraLienHePC08Q10Q11(
   maMucNguon: string,
@@ -803,6 +916,8 @@ export async function layChungCuNguonQ11TheoNgay(
     result.trangThaiKetLuan !== 'CHUA_DU_CHUNG_CU_KET_LUAN_THEO_SACH' ||
     result.duocKetLuanNgay !== false ||
     !Array.isArray(result.mucCoChungCuTungRule) ||
+    !Array.isArray(result.lienHeNgayCanChiQ10Q11) ||
+    !kiemTraQuanHePC09PC11(result.lienHeNgayCanChiQ10Q11) ||
     !Array.isArray(result.mucCoCauPhamVi) ||
     !Array.isArray(result.mucCoCauGhep) ||
     JSON.stringify(result.mucCoCauGhep.map((x) => x.maMucNguon)) !==
@@ -844,6 +959,14 @@ export async function layChungCuNguonQ11TheoNgay(
         Boolean(result.chiTietMucDaChon.chungNhanTronMenhDeNguon?.daKhoaToanBoMucQ11TrongNgay) !==
           result.mucDaKhoaTronNguonQ11.some(
             (x) => x.maMucNguon === result.chiTietMucDaChon!.maMucNguon,
+          ))) ||
+    (result.chiTietMucDaChon &&
+      (!Array.isArray(result.chiTietMucDaChon.lienHeKhongChuNenPC09PC11) ||
+        JSON.stringify(result.chiTietMucDaChon.lienHeKhongChuNenPC09PC11) !==
+          JSON.stringify(
+            result.lienHeNgayCanChiQ10Q11.filter(
+              (r) => r.maMucDichQ11 === result.chiTietMucDaChon!.maMucNguon,
+            ),
           ))) ||
     (result.chiTietMucDaChon &&
       (!Array.isArray(result.chiTietMucDaChon.lienHeNguonQ10TheoViecCon) ||

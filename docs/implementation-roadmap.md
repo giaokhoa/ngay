@@ -186,6 +186,8 @@ Prototype không thay thế verification của engine.
 5. REST adapter versioned cho calendar, annotations, lookup, selection
    search, source trace. API con cũ chưa xóa.
 
+**D4 HỢP NHẤT PHẠM VI NGÀY Q10 PC09/PC11 (29/11/2026):** [Dùng cùng AST Can/Chi ngày Q10/Q11 để chứng minh nguyên văn ngày Tỵ Kị xuất hành → không chú Nên xuất sư/khiển sứ, ngày Đinh Kị cạo tóc → không chú Nên chỉnh dung](research/d4-q10-pc09-pc11-source-day-scope.md). 3 liên hệ từ 2 khoản Phô chú, giữ việc con ở §19/22/34, một calendar/factor pass/ngày và chiếu hai chiều. **Không kích hoạt** bỏ chú Nên khi Q10 còn thiếu phép cân/ngoại lệ toàn sách.
+
 **D4 §38 KHÔNG CÓ VERTICAL VẪN ĐỌC NGUỒN, KHÔNG ĐƯỢC PHÁN NGÀY (29/11/2026):** [§38 針刺 Châm cứu, Việt T1 tr.854/Hán WYG_011-16b không có Nên, Kị 血支/血忌; Huyết Chi đọc theo Bế Q4, Huyết Kị giữ UNKNOWN do thiếu công thức nguồn](research/d4-q11-unmapped-source-only-section-38.md). **5/73 full bilingual TEXT**, **4/73 đầy đủ Q11 dated predicates**, 35 heading chưa có vertical, không cộng sai thành 39. 31 khoản Q10 vẫn chưa full-day oracle, chưa có ngày đáng chọn.
 
 **D4 KHOẢNG TIẾT KHÍ SOURCE-ONLY (29/11/2026):** [§63/65/66 sau/trước Lập Đông/Lập Xuân, Sương Giáng/Lập Xuân, Vũ Thủy/Lập Hạ](research/d4-q11-seasonal-source-intervals.md); đã đọc ảnh exact Việt T1 tr.860/Hán Q11 WYG_011-23b/24a, mở phép chứng minh cửa sổ tiết qua năm và ba trạng thái trên ngày/múi giờ. Chưa nối API/bundle, chưa suy Nên từ các Trực/Chi còn kèm theo, 5/73 full text và 4/73 full dated predicates không thay đổi.

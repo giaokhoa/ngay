@@ -134,6 +134,54 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     );
   });
 
+  it('Q10 PC09/11 on one day yields exactly 3 source-scoped non-annotation operations, projected by original Q11 section', () => {
+    const date = '2026-11-29';
+    const base = ctrl().xemChungCuNgay(date, tz);
+    expect(base.lienHeNgayCanChiQ10Q11).toHaveLength(3);
+    expect(base.lienHeNgayCanChiQ10Q11.map((x) => x.maKhoanQ10)).toEqual([
+      'Q10:PHO_CHU_09',
+      'Q10:PHO_CHU_09',
+      'Q10:PHO_CHU_11',
+    ]);
+    expect(
+      base.lienHeNgayCanChiQ10Q11.every((x) => !x.duocPhepBoChuNen && !x.duocKetLuanNgay),
+    ).toBe(true);
+    for (const [id, operation, subactivity] of [
+      ['Q11:SECTION_19', 'Q10:PHO_CHU_09', '遣使'],
+      ['Q11:SECTION_22', 'Q10:PHO_CHU_09', '出師'],
+      ['Q11:SECTION_34', 'Q10:PHO_CHU_11', '整容'],
+    ] as const) {
+      const out = ctrl().xemChungCuNgay(date, tz, id);
+      const detail = out.chiTietMucDaChon!;
+      expect(detail.lienHeKhongChuNenPC09PC11).toHaveLength(1);
+      expect(detail.lienHeKhongChuNenPC09PC11[0]).toMatchObject({
+        maKhoanQ10: operation,
+        maMucDichQ11: id,
+        viecConDichKhongChuNenHan: subactivity,
+        trangVietQ10: 835,
+        duocPhepBoChuNen: false,
+        duocKetLuanNgay: false,
+      });
+      expect(detail.lienHeKhongChuNenPC09PC11[0]).toBe(
+        out.lienHeNgayCanChiQ10Q11.find((x) => x.maMucDichQ11 === id),
+      );
+      expect(detail.duocKetLuanNgay).toBe(false);
+      expect(detail.lyDoChuaDuKetLuan).toContain('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE');
+    }
+    for (const id of [
+      'Q11:SECTION_17',
+      'Q11:SECTION_37',
+      'Q11:SECTION_38',
+      'Q11:SECTION_56',
+      'Q11:SECTION_64',
+    ]) {
+      const out = ctrl().xemChungCuNgay(date, tz, id);
+      expect(out.chiTietMucDaChon?.lienHeKhongChuNenPC09PC11).toEqual([]);
+    }
+    expect(base.duocKetLuanNgay).toBe(false);
+    expect(base).not.toHaveProperty('ngayTot');
+  });
+
   it('§38 針刺 is original book-only with BOTH Kị source tokens but NO legacy vertical or Huyết Kị dated oracle', () => {
     const date = '2026-11-29';
     const data = ctrl().xemChungCuNgay(date, tz, 'Q11:SECTION_38');
@@ -636,6 +684,31 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
     expect(fullResponse.duocKetLuanNgay).toBe(false);
     expect(JSON.stringify(data)).not.toContain('ngayTot');
     expect(JSON.stringify(data)).not.toContain('ngaySinh');
+    for (const [id, operation] of [
+      ['Q11:SECTION_19', 'Q10:PHO_CHU_09'],
+      ['Q11:SECTION_22', 'Q10:PHO_CHU_09'],
+      ['Q11:SECTION_34', 'Q10:PHO_CHU_11'],
+    ] as const) {
+      const res = await fetch(
+        base +
+          '/book/volumes/11/day-source-evidence?ngayDanSu=2026-11-29&maMucNguon=' +
+          encodeURIComponent(id),
+      );
+      expect(res.status).toBe(200);
+      const data = (await res.json()) as ReturnType<
+        ChungCuNguonQ11CongKhaiController['xemChungCuNgay']
+      >;
+      expect(data.lienHeNgayCanChiQ10Q11).toHaveLength(3);
+      expect(data.chiTietMucDaChon?.lienHeKhongChuNenPC09PC11).toEqual([
+        expect.objectContaining({
+          maKhoanQ10: operation,
+          maMucDichQ11: id,
+          duocPhepBoChuNen: false,
+          duocKetLuanNgay: false,
+        }),
+      ]);
+      expect(data.duocKetLuanNgay).toBe(false);
+    }
     const invalid = await fetch(base + '/book/volumes/11/day-source-evidence?ngayDanSu=2026-11-31');
     expect(invalid.status).toBe(400);
     const other = await fetch(base + '/book/volumes/11/sections');

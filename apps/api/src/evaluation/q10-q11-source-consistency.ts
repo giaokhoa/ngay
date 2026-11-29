@@ -34,6 +34,7 @@ import { layCauGhepNguonQ11 } from './q11-compound-source-proposition';
 import { danhGiaCauNguonCoPhamViQ11 } from './q11-source-proposition';
 import { chungNhanTronMenhDeNguonQ11 } from './q11-original-section-closure';
 import { doiChieuQuanHePhamViQ10Q11 } from './q10-q11-scoped-clause-crosswalk';
+import { doiChieuPC09PC11TheoNgayNguonQ10Q11 } from './q10-q11-pc09-pc11-source-day-clauses';
 
 /**
  * Verifies that a single-day source bundle cannot contradict itself across
@@ -354,6 +355,10 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
     throw new Error('Q10 PC08 có sai danh tính Q11 §56');
   }
   const q10Scope = doiChieuQuanHePhamViQ10Q11({ canChiNgay }, section56.menhDeCoPhamVi);
+  const q10DayClauses = doiChieuPC09PC11TheoNgayNguonQ10Q11({ canChiNgay });
+  if (JSON.stringify(bundle.lienHeNgayCanChiQ10Q11) !== JSON.stringify(q10DayClauses)) {
+    throw new Error('Q10 PC09/11 giả hoặc mất dấu vết điều kiện Can/Chi nguyên bản');
+  }
   if (JSON.stringify(bundle.lienHePhamViQ10Q11) !== JSON.stringify(q10Scope)) {
     throw new Error('Q10/Q11 thiếu hoặc giả mạo liên hệ nguồn PC08');
   }
