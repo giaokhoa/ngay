@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q11 raw source witness:** [Nên/Kị gốc _từng rule_ đã source-lock cho §71–73 với factor Q5, không tự nhận là toàn bộ Nên/Kị của ngày](research/d4-q11-native-positive-witness.md). Không vòng lặp từ kết quả Q10 về Q11.
+
 > **D4 Q10 Nguyệt yếm ngày thực:** [Dùng bộ thần sát Q4/Hán–Việt, chứng cứ PC16 trong cùng context PC15/PC27](research/d4-q10-pc16-real-day-evidence.md). Chưa tự tạo Nên Q11.
 
 > **D4 Q10 Vãng vong ngày thực:** [Dùng factor service Q6, oracle 12×12, source Việt–Hán để cấp PC15 vào cùng ngày Khai PC27](research/d4-q10-pc15-real-day-evidence.md). Không dựng Nên nguồn Q11.
