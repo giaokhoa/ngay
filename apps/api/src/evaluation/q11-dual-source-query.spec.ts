@@ -1,0 +1,163 @@
+import { describe, expect, it, vi } from 'vitest';
+
+import { DungSuService } from '../activities/activities.service';
+import { TinhLichService } from '../calendar/calendar.service';
+import { congNgayDanSu } from '../calendar/civil-date';
+import {
+  taoThoiDiemGiuaNgayTaiMuiGio,
+  tinhNgayDanSuTaiMuiGio,
+} from '../calendar/civil-date-timezone';
+import { TietKhi } from '../calendar/domain/solar-term';
+import { TinhThoVuongService } from '../calendar/earth-reign.service';
+import { TinhTietKhiService } from '../calendar/solar-term.service';
+import { MaYeuTo } from '../factors/domain/factor-code';
+import { TinhYeuToNgayService } from '../factors/factors.service';
+import { traChungCuHaiChieuQ11 } from './q11-dual-source-query';
+import { lapBoChungCuNguonQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
+
+const terms = new TinhTietKhiService();
+const lich = new TinhLichService(terms, new TinhThoVuongService(terms));
+const factors = new TinhYeuToNgayService();
+const quyTac = new DungSuService();
+const zone = 'Asia/Ho_Chi_Minh';
+const dates = () => Array.from({ length: 30 }, (_, i) => congNgayDanSu('2026-11-01', i));
+const services = { lich, yeuTo: factors, quyTac };
+const tra = (days: readonly string[], maMucNguon?: string, tz = zone) =>
+  traChungCuHaiChieuQ11(days, tz, services, maMucNguon);
+
+describe('D4 book-led: ngày→chứng cứ việc và việc→ngày cùng MỘT nguồn Q11 73 mục', () => {
+  it('cả tháng 11: đúng 30 lần tính thần sát cho 30 ngày, một chỉ mục/1 ngày', () => {
+    const call = vi.fn((ctx: Parameters<TinhYeuToNgayService['tinh']>[0]) => factors.tinh(ctx));
+    const result = traChungCuHaiChieuQ11(dates(), zone, { lich, yeuTo: { tinh: call }, quyTac });
+    expect(call).toHaveBeenCalledTimes(30);
+    expect(result.theoNgay).toHaveLength(30);
+    expect(result.theoViec).toBeNull();
+    expect(result.theoNgay.map((x) => x.ngayDanSu)).toEqual(dates());
+    expect(
+      result.theoNgay.every(
+        (x) =>
+          x.soMucChuaCoQuyTacNguon === 35 && x.trangThai === 'CHUNG_CU_TUNG_RULE_Q11_CHUA_CAN_Q10',
+      ),
+    ).toBe(true);
+    expect(result.phamVi).toBe('SHADOW_HAI_CHIEU_Q11_CHUNG_CU_NGUON_KHONG_CHON_NGAY');
+    expect(result).not.toHaveProperty('ngayTot');
+    expect(result).not.toHaveProperty('xepLoai');
+    expect(result).not.toHaveProperty('duDieuKienChonNgay');
+  });
+
+  it('việc §72 An táng→ngày: cùng witness nguồn Nên/Kị, KHÔNG danh sách ngày tốt', () => {
+    const result = tra(dates(), 'Q11:SECTION_72');
+    const oneBookRows = result.theoNgay;
+    expect(result.theoViec?.tenHan).toBe('安葬');
+    const positiveYi = oneBookRows
+      .filter((x) => x.maMucCoChungCuNenNguon.includes('Q11:SECTION_72'))
+      .map((x) => x.ngayDanSu);
+    const positiveJi = oneBookRows
+      .filter((x) => x.maMucCoChungCuKyNguon.includes('Q11:SECTION_72'))
+      .map((x) => x.ngayDanSu);
+    expect(result.theoViec?.ngayCoChungCuNenNguon).toEqual(positiveYi);
+    expect(result.theoViec?.ngayCoChungCuKyNguon).toEqual(positiveJi);
+    expect(positiveYi.length).toBeGreaterThan(0);
+    expect(positiveJi.length).toBeGreaterThan(0);
+    expect(result.theoViec?.ngayChuaDuChungCuKetLuan).toEqual(dates());
+    expect(result.theoViec).not.toHaveProperty('ngayTot');
+    expect(result.theoViec).not.toHaveProperty('ngayXau');
+  });
+
+  it('hai chiều truy xuất đúng cùng chỉ mục §64 捕捉 (Chấp/Thu và Vãng vong)', () => {
+    const result = tra(dates(), 'Q11:SECTION_64');
+    expect(result.theoViec?.tenHan).toBe('捕捉');
+    const yin = result.theoViec!.ngayCoChungCuNenNguon;
+    const ki = result.theoViec!.ngayCoChungCuKyNguon;
+    expect(yin.length).toBeGreaterThan(0);
+    expect(ki.length).toBeGreaterThan(0);
+
+    const expected = dates().filter((date) => {
+      const b = lapBoChungCuNguonQ10Q11TheoNgay(date, zone, lich, factors, quyTac);
+      return b.q11.maMucCoNenChungCu.includes('Q11:SECTION_64');
+    });
+    expect(yin).toEqual(expected);
+    // Even if a date appears in BOTH Yi and Ji source groups, no day verdict.
+    expect(result.theoViec?.ngayChuaDuChungCuKetLuan).toEqual(dates());
+    expect(ki.every((d) => dates().includes(d))).toBe(true);
+  });
+
+  it('35 mục chưa có vertical (ví dụ 宣政事 §12) vẫn nhận được tra ngược nhưng UNKNOWN', () => {
+    const result = tra(dates(), 'Q11:SECTION_12');
+    expect(result.theoViec?.tenHan).toBe('宣政事');
+    expect(result.theoViec?.ngayCoChungCuNenNguon).toEqual([]);
+    expect(result.theoViec?.ngayCoChungCuKyNguon).toEqual([]);
+    expect(result.theoViec?.ngayChuaDuChungCuKetLuan).toEqual(dates());
+    expect(result.theoNgay.every((x) => x.soMucChuaCoQuyTacNguon === 35)).toBe(true);
+    expect(result).not.toHaveProperty('khongNen');
+  });
+
+  it('ngày Lập Xuân nhiều timezone: giữ unknown cho nguyên tố tháng, không suy date verdict', () => {
+    for (const tz of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {
+      const d = tinhNgayDanSuTaiMuiGio(terms.tinhThoiDiemTietKhi(2026, TietKhi.LAP_XUAN), tz);
+      const result = tra([d], 'Q11:SECTION_72', tz);
+      const bundle = lapBoChungCuNguonQ10Q11TheoNgay(d, tz, lich, factors, quyTac);
+      expect(bundle.q10.nguCan.ngayKhaiPC27?.tinhTrang).toBe('CHUA_XAC_MINH');
+      expect(result.theoNgay).toHaveLength(1);
+      expect(result.theoNgay[0]?.maMucCoChungCuKyNguon).toEqual(bundle.q11.maMucCoKyChungCu);
+      expect(result.theoViec?.ngayChuaDuChungCuKetLuan).toEqual([d]);
+      expect(result).not.toHaveProperty('ngayTot');
+    }
+  });
+
+  it('không chấp nhận trùng, đảo chiều, sai ngày, hoặc hơn 31 ngày trong một trang', () => {
+    for (const days of [
+      [],
+      ['2026-11-02', '2026-11-01'],
+      ['2026-11-02', '2026-11-02'],
+      ['2026-11-31'],
+      Array.from({ length: 32 }, (_, i) => congNgayDanSu('2026-11-01', i)),
+    ]) {
+      const call = vi.fn((ctx: Parameters<TinhYeuToNgayService['tinh']>[0]) => factors.tinh(ctx));
+      expect(() =>
+        traChungCuHaiChieuQ11(days, zone, { lich, yeuTo: { tinh: call }, quyTac }),
+      ).toThrow();
+      expect(call).not.toHaveBeenCalled();
+    }
+  });
+
+  it('định danh Q11 ngoài 73 mục phải bị từ chối, không tự nở thành mục 74', () => {
+    for (const id of ['Q11:SECTION_74', 'Q11:SECTION_00', 'Q11:SECTION_12/ALIAS']) {
+      expect(() => tra(['2026-11-29'], id)).toThrow('Mục nguồn Q11 không thuộc 73 đề mục');
+    }
+    expect(() => tra(['2026-11-29'], 'Q11:SECTION_72', '')).toThrow('Thiếu múi giờ IANA');
+  });
+
+  it('thiếu yếu tố thật (Vãng vong) trong factor-service => toàn truy vấn fail closed', () => {
+    const wanted = dates().find((date) => {
+      const when = taoThoiDiemGiuaNgayTaiMuiGio(date, zone);
+      const month = lich.tinhChiThangTaiThoiDiem(when);
+      const sexagenary = lich.tinhCanChiNgay(date);
+      return factors
+        .tinh({
+          chiThang: month,
+          chiNgay: sexagenary.chi,
+          canNgay: sexagenary.can,
+          dangThoVuong: false,
+        })
+        .some((f) => f.ma === MaYeuTo.VANG_VONG);
+    });
+    expect(wanted).toBeDefined();
+    const missing = {
+      tinh: (ctx: Parameters<TinhYeuToNgayService['tinh']>[0]) =>
+        factors.tinh(ctx).filter((f) => f.ma !== MaYeuTo.VANG_VONG),
+    };
+    expect(() =>
+      traChungCuHaiChieuQ11(
+        [wanted!],
+        zone,
+        {
+          lich,
+          yeuTo: missing,
+          quyTac,
+        },
+        'Q11:SECTION_64',
+      ),
+    ).toThrow('Nguồn Vãng Vong không khớp bảng Q6');
+  });
+});

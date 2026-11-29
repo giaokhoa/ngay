@@ -40,7 +40,8 @@ Như vậy:
 
 **Ranh giới chưa được mở:** chưa giải đủ 73 nguồn Q11, chưa cân cát–hung Q10, các ngoại lệ `遇德猶忌` và quy định 31 khoản, các mệnh đề cần ngày âm/giờ/định hướng/tương chủ theo Q33/Q34. Đây là một nguồn chứng cứ theo sách, **không có cơ sở để public kết luận tốt/xấu**.
 
-Xem [cổng kiểm nhất quán Q10/Q11 trước khi trả bundle](d4-q10-q11-source-consistency-gate.md),
+Xem [tra hai chiều dùng chung chính bundle](d4-q11-dual-source-views.md),
+[cổng kiểm nhất quán Q10/Q11 trước khi trả bundle](d4-q10-q11-source-consistency-gate.md),
 [Thổ Vượng trong cùng lịch/Q11 index](d4-q11-earth-reign-witness.md),
 [ngày âm theo Sóc trong cùng bundle nguồn Q11](d4-q11-lunar-day-witness.md),
 [Can Chi ngày làm raw rule Q11](d4-q11-day-stem-branch-witness.md),

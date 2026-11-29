@@ -1,0 +1,114 @@
+import { NgayDanSu, phanTichNgayDanSu, soSanhNgayDanSu } from '../calendar/civil-date';
+import { DANH_MUC_73_DUNG_SU_Q11 } from '../sources/hiep-ky-q11-73-sections';
+import { lapBoChungCuNguonQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
+
+/**
+ * Date→book activities and book activity→candidate dates are TWO VIEWS
+ * of one Q10/Q11 source bundle, not 73 activity-specific evaluators.
+ *
+ * The source-positive fields are NOT book-annotated 宜/忌 and no date can
+ * be marked auspicious, ineligible, safe or source-complete by this query.
+ */
+export interface ChungCuNguonTheoNgayQ11 {
+  ngayDanSu: NgayDanSu;
+  /** At least one independently source-verified Q11 original Yi rule matched. */
+  maMucCoChungCuNenNguon: readonly string[];
+  /** At least one independently source-verified Q11 original Ji rule matched. */
+  maMucCoChungCuKyNguon: readonly string[];
+  /** Crosswalk absence is UNKNOWN, never a verified absence of auspiciousness. */
+  soMucChuaCoQuyTacNguon: number;
+  /** The status is never a calendar/day-selection verdict. */
+  trangThai: 'CHUNG_CU_TUNG_RULE_Q11_CHUA_CAN_Q10';
+}
+
+export interface ChungCuNguonTheoViecQ11 {
+  maMucNguon: string;
+  tenHan: string;
+  /** Dates with at least one matching raw source-positive Yi witness. */
+  ngayCoChungCuNenNguon: readonly NgayDanSu[];
+  /** Dates with at least one matching raw source-positive Ji witness. */
+  ngayCoChungCuKyNguon: readonly NgayDanSu[];
+  /**
+   * ALL dates stay undecided: a matching raw Yi rule is NOT a verified
+   * auspicious date, and a missing Yi witness is NOT a verified negative.
+   */
+  ngayChuaDuChungCuKetLuan: readonly NgayDanSu[];
+}
+
+export interface KetQuaHaiChieuChungCuQ11 {
+  theoNgay: readonly ChungCuNguonTheoNgayQ11[];
+  theoViec: ChungCuNguonTheoViecQ11 | null;
+  phamVi: 'SHADOW_HAI_CHIEU_Q11_CHUNG_CU_NGUON_KHONG_CHON_NGAY';
+}
+
+/**
+ * Pure source-only lookup for one UI calendar page (up to 31 dates).
+ * Uses the SAME lapBoChungCuNguonQ10Q11TheoNgay for both projections,
+ * including its Q10/Q11 consistency checks. No controller/route added.
+ *
+ * An optional maMucNguon must be one of the original 73 book headings,
+ * including the 35 without current code crosswalk; those remain UNKNOWN.
+ */
+export function traChungCuHaiChieuQ11(
+  ngayDanSu: readonly NgayDanSu[],
+  muiGio: string,
+  dichVu: {
+    lich: Parameters<typeof lapBoChungCuNguonQ10Q11TheoNgay>[2];
+    yeuTo: Parameters<typeof lapBoChungCuNguonQ10Q11TheoNgay>[3];
+    quyTac: Parameters<typeof lapBoChungCuNguonQ10Q11TheoNgay>[4];
+  },
+  maMucNguon?: string,
+): KetQuaHaiChieuChungCuQ11 {
+  if (!ngayDanSu.length || ngayDanSu.length > 31) {
+    throw new RangeError('Chỉ nhận 1–31 ngày dân sự cho một trang tra nguồn Q11');
+  }
+  if (!muiGio.trim()) throw new RangeError('Thiếu múi giờ IANA cho tra nguồn Q11');
+  const muc =
+    maMucNguon === undefined
+      ? null
+      : DANH_MUC_73_DUNG_SU_Q11.find((row) => row.maMucNguon === maMucNguon);
+  if (maMucNguon !== undefined && !muc) {
+    throw new RangeError('Mục nguồn Q11 không thuộc 73 đề mục nguyên bản: ' + maMucNguon);
+  }
+
+  let ngayTruoc: NgayDanSu | undefined;
+  for (const ngay of ngayDanSu) {
+    phanTichNgayDanSu(ngay);
+    if (ngayTruoc !== undefined && soSanhNgayDanSu(ngayTruoc, ngay) >= 0) {
+      throw new RangeError('Ngày phải tăng dần, không trùng, không đảo chiều');
+    }
+    ngayTruoc = ngay;
+  }
+
+  const bundles = ngayDanSu.map((ngay) =>
+    lapBoChungCuNguonQ10Q11TheoNgay(ngay, muiGio, dichVu.lich, dichVu.yeuTo, dichVu.quyTac),
+  );
+
+  const theoNgay: ChungCuNguonTheoNgayQ11[] = bundles.map((bundle, i) => ({
+    ngayDanSu: ngayDanSu[i]!,
+    maMucCoChungCuNenNguon: bundle.q11.maMucCoNenChungCu,
+    maMucCoChungCuKyNguon: bundle.q11.maMucCoKyChungCu,
+    soMucChuaCoQuyTacNguon: bundle.q11.maMucChuaCoNguonRule.length,
+    trangThai: 'CHUNG_CU_TUNG_RULE_Q11_CHUA_CAN_Q10',
+  }));
+
+  const theoViec: ChungCuNguonTheoViecQ11 | null = muc
+    ? {
+        maMucNguon: muc.maMucNguon,
+        tenHan: muc.tenHan,
+        ngayCoChungCuNenNguon: theoNgay
+          .filter((row) => row.maMucCoChungCuNenNguon.includes(muc.maMucNguon))
+          .map((row) => row.ngayDanSu),
+        ngayCoChungCuKyNguon: theoNgay
+          .filter((row) => row.maMucCoChungCuKyNguon.includes(muc.maMucNguon))
+          .map((row) => row.ngayDanSu),
+        ngayChuaDuChungCuKetLuan: [...ngayDanSu],
+      }
+    : null;
+
+  return {
+    theoNgay,
+    theoViec,
+    phamVi: 'SHADOW_HAI_CHIEU_Q11_CHUNG_CU_NGUON_KHONG_CHON_NGAY',
+  };
+}

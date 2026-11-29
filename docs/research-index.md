@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 hai chiều tra nguồn Q11:** [Ngày→chứng cứ Dụng sự và việc→ngày có chứng cứ từ một chỉ mục 73 mục, chưa phải ngày tốt](research/d4-q11-dual-source-views.md). Không tạo evaluator/endpoint theo việc.
+
 > **D4 kiểm nhất quán nguồn Q10/Q11:** [Một cổng fail-closed cho 73 mục, thần sát, Trực, Can Chi, ngày âm, Thổ vượng trong cùng ngày](research/d4-q10-q11-source-consistency-gate.md). Không nâng source-positive thành verdict.
 
 > **D4 Q11 Thổ Vượng nguồn:** [Kị gốc 土王用事後 §55/§71/§68 theo 18 ngày trước bốn Lập, múi giờ dân sự](research/d4-q11-earth-reign-witness.md), vẫn chỉ source-positive chưa cân Q10.
