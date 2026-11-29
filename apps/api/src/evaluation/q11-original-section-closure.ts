@@ -1,6 +1,7 @@
 import { QuyTacDungSu, TacDongDungSu } from '../activities/activity-rule';
 import { CanChi } from '../calendar/domain/sexagenary-cycle';
 import { DiaChi } from '../calendar/domain/earthly-branch';
+import { ThienCan } from '../calendar/domain/heavenly-stem';
 import { ThapNhiTruc } from '../calendar/domain/twelve-officer';
 import { tinhThapNhiTruc } from '../calendar/twelve-officer';
 import { YeuToNgay } from '../factors/domain/day-factor';
@@ -36,6 +37,7 @@ export type MenhDeGocQ11 =
   | { chuHan: string; loai: 'TRUC'; truc: ThapNhiTruc }
   | { chuHan: string; loai: 'YEU_TO'; maYeuTo: MaYeuTo }
   | { chuHan: string; loai: 'CHI_NGAY'; chi: DiaChi }
+  | { chuHan: string; loai: 'CAN_NGAY'; can: ThienCan }
   | { chuHan: string; loai: 'CHUA_KHOA'; maDieuKienNguon: string };
 
 interface MucNguonDaKhoaBienDichQ11 {
@@ -151,6 +153,63 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
     dieuKienNen: NGUON_NEN_CHAN_CAP_VA_HINH_NGUC,
     dieuKienKy: [],
+  },
+  {
+    maMucNguon: 'Q11:SECTION_49',
+    tieuDeHan: '經絡',
+    trangHanMoDau: '19b',
+    trangViet: 856,
+    nenHan: '宜天願三合滿日六合五富',
+    kyHan: '忌月破平日收日劫煞災煞月煞月刑月害月厭四廢庚日',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: [
+      { chuHan: '天願', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_NGUYEN },
+      { chuHan: '三合', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAM_HOP },
+      { chuHan: '滿日', loai: 'TRUC', truc: ThapNhiTruc.MAN },
+      { chuHan: '六合', loai: 'YEU_TO', maYeuTo: MaYeuTo.LUC_HOP },
+      { chuHan: '五富', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_PHU },
+    ],
+    dieuKienKy: [
+      { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
+      { chuHan: '平日', loai: 'TRUC', truc: ThapNhiTruc.BINH },
+      { chuHan: '收日', loai: 'TRUC', truc: ThapNhiTruc.THU },
+      { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
+      { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+      { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+      { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
+      { chuHan: '月害', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HAI },
+      { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+      { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+      { chuHan: '庚日', loai: 'CAN_NGAY', can: ThienCan.CANH },
+    ],
+  },
+  {
+    maMucNguon: 'Q11:SECTION_50',
+    tieuDeHan: '醞釀',
+    trangHanMoDau: '20a',
+    trangViet: 857,
+    nenHan: '宜天願三合六合五富',
+    kyHan: '忌月破平日收日劫煞災煞月煞月刑月害月厭四廢辛日',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: [
+      { chuHan: '天願', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_NGUYEN },
+      { chuHan: '三合', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAM_HOP },
+      { chuHan: '六合', loai: 'YEU_TO', maYeuTo: MaYeuTo.LUC_HOP },
+      { chuHan: '五富', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_PHU },
+    ],
+    dieuKienKy: [
+      { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
+      { chuHan: '平日', loai: 'TRUC', truc: ThapNhiTruc.BINH },
+      { chuHan: '收日', loai: 'TRUC', truc: ThapNhiTruc.THU },
+      { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
+      { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+      { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+      { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
+      { chuHan: '月害', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HAI },
+      { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+      { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+      { chuHan: '辛日', loai: 'CAN_NGAY', can: ThienCan.TAN },
+    ],
   },
   {
     maMucNguon: 'Q11:SECTION_17',
@@ -362,6 +421,56 @@ function chungNhanDungYeuToNguon(
   const { chiThangTheoTiet, canChiNgay, yeuTo } = context;
   const found = yeuTo.filter((x) => x.ma === code);
   if (found.length > 1) throw new Error('Q11 trùng yếu tố khi chứng nhận toàn mệnh đề nguồn');
+
+  if (
+    code === MaYeuTo.TAM_HOP ||
+    code === MaYeuTo.LUC_HOP ||
+    code === MaYeuTo.NGU_PHU ||
+    code === MaYeuTo.NGUYET_HAI
+  ) {
+    // Q6 monthly positions: 三合 (2 branches), 六合, 五富 and 月害.
+    // These are four distinct original names and month→day oracles,
+    // not interchangeable with officers or legacy activity decisions.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const expected: Readonly<
+      Record<
+        MaYeuTo.TAM_HOP | MaYeuTo.LUC_HOP | MaYeuTo.NGU_PHU | MaYeuTo.NGUYET_HAI,
+        { han: string; page: number }
+      >
+    > = {
+      [MaYeuTo.TAM_HOP]: { han: '三合', page: 476 },
+      [MaYeuTo.LUC_HOP]: { han: '六合', page: 502 },
+      [MaYeuTo.NGU_PHU]: { han: '五富', page: 506 },
+      [MaYeuTo.NGUYET_HAI]: { han: '月害', page: 494 },
+    };
+    const spec = layDacTaYeuToThangDaKhoaQ11(code);
+    const definitions = spec?.danhMuc.filter((x) => x.ma === code);
+    const original = definitions?.[0];
+    const source = expected[code];
+    if (
+      !spec ||
+      spec.ma !== code ||
+      spec.quyen !== 6 ||
+      spec.tenHan !== source.han ||
+      definitions?.length !== 1 ||
+      !original ||
+      original.nguon.length !== 2 ||
+      !original.nguon.every(
+        (ref) => ref.daXacMinh && ref.quyen === 6 && ref.tenGoc === source.han,
+      ) ||
+      !original.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === source.page,
+      ) ||
+      !original.nguon.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN)
+    ) {
+      throw new Error('Q11 §49/50 thiếu chứng bản nguồn Q6 ' + code);
+    }
+    const proof = kiemTraYeuToTheoChiThangDaKhoa(spec, yeuTo, chiThangTheoTiet, canChiNgay.chi);
+    if (!proof.daKhoaNguon) {
+      throw new Error('Q11 §49/50 tháng/ngày sai oracle Q6 ' + code);
+    }
+    return proof.coYeuTo;
+  }
 
   if (code === MaYeuTo.THIEN_LAI) {
     // Q6 天吏 天吏/Trí Tử: original Vietnamese T1 p500, WYG Q6.
@@ -906,6 +1015,17 @@ function chungNhanDieuKien(
       ),
     };
   }
+  if (item.loai === 'CAN_NGAY') {
+    // Day stem stays constant across a monthly Jie. It is NOT a Q6
+    // month-based factor and must never be made UNKNOWN at the boundary.
+    return {
+      ...item,
+      ketQuaDieuKien: docBieuThucDieuKienNguon(
+        { loai: 'CAN_NGAY', can: item.can },
+        { canChiNgay: context?.canChiNgay },
+      ),
+    };
+  }
   if (item.loai === 'CHI_NGAY') {
     // Day branch is a universal calendar fact; no monthly Jie dependence.
     return {
@@ -995,6 +1115,8 @@ export function chungNhanTronMenhDeNguonQ11(
           'Q11:SECTION_38',
           'Q11:SECTION_47',
           'Q11:SECTION_48',
+          'Q11:SECTION_49',
+          'Q11:SECTION_50',
         ].includes(contract.maMucNguon))
   ) {
     throw new Error('Mục Q11 đã khóa không còn đúng toàn văn Hán–Việt và bộ rule gốc');
@@ -1021,7 +1143,9 @@ export function chungNhanTronMenhDeNguonQ11(
             ? rule.dieuKien.loai === 'YEU_TO' && rule.dieuKien.ma === c.maYeuTo
             : c.loai === 'CHI_NGAY'
               ? rule.dieuKien.loai === 'CHI_NGAY' && rule.dieuKien.chi === c.chi
-              : false),
+              : c.loai === 'CAN_NGAY'
+                ? rule.dieuKien.loai === 'CAN_NGAY' && rule.dieuKien.can === c.can
+                : false),
     );
     if (expected) {
       const identity =
@@ -1035,7 +1159,9 @@ export function chungNhanTronMenhDeNguonQ11(
             ? expected.maYeuTo
             : expected.loai === 'CHI_NGAY'
               ? expected.chi
-              : expected.maDieuKienNguon);
+              : expected.loai === 'CAN_NGAY'
+                ? expected.can
+                : expected.maDieuKienNguon);
       if (seenOriginalClauses.has(identity)) {
         throw new Error('Q11 trùng mệnh đề nguyên thư và bỏ sót mệnh đề khác');
       }

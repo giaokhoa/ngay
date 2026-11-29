@@ -284,6 +284,7 @@ export interface QuanHeNguonPhamViQ10Q11Api {
 
 export type MenhDeNguonDaKhoaQ11Api = (
   | { chuHan: string; loai: 'CHI_NGAY'; chi: string }
+  | { chuHan: string; loai: 'CAN_NGAY'; can: string }
   | { chuHan: string; loai: 'TRUC'; truc: string }
   | { chuHan: string; loai: 'YEU_TO'; maYeuTo: string }
   | { chuHan: string; loai: 'CHUA_KHOA'; maDieuKienNguon: string }
@@ -695,12 +696,12 @@ const originalNguonTronMucQ11: Readonly<
       sourceOnly?: true;
       yi: readonly {
         chuHan: string;
-        loai: 'TRUC' | 'YEU_TO' | 'CHI_NGAY' | 'CHUA_KHOA';
+        loai: 'TRUC' | 'YEU_TO' | 'CHI_NGAY' | 'CAN_NGAY' | 'CHUA_KHOA';
         ma: string;
       }[];
       ji: readonly {
         chuHan: string;
-        loai: 'TRUC' | 'YEU_TO' | 'CHI_NGAY' | 'CHUA_KHOA';
+        loai: 'TRUC' | 'YEU_TO' | 'CHI_NGAY' | 'CAN_NGAY' | 'CHUA_KHOA';
         ma: string;
       }[];
     }
@@ -862,6 +863,61 @@ const originalNguonTronMucQ11: Readonly<
       { chuHan: '午日', loai: 'CHI_NGAY', ma: 'NGO' },
     ],
   },
+  'Q11:SECTION_49': {
+    name: '經絡',
+    hanPage: '19b',
+    vietPage: 856,
+    nen: '宜天願三合滿日六合五富',
+    ky: '忌月破平日收日劫煞災煞月煞月刑月害月厭四廢庚日',
+    sourceOnly: true,
+    yi: [
+      { chuHan: '天願', loai: 'YEU_TO', ma: 'THIEN_NGUYEN' },
+      { chuHan: '三合', loai: 'YEU_TO', ma: 'TAM_HOP' },
+      { chuHan: '滿日', loai: 'TRUC', ma: 'MAN' },
+      { chuHan: '六合', loai: 'YEU_TO', ma: 'LUC_HOP' },
+      { chuHan: '五富', loai: 'YEU_TO', ma: 'NGU_PHU' },
+    ],
+    ji: [
+      { chuHan: '月破', loai: 'YEU_TO', ma: 'NGUYET_PHA' },
+      { chuHan: '平日', loai: 'TRUC', ma: 'BINH' },
+      { chuHan: '收日', loai: 'TRUC', ma: 'THU' },
+      { chuHan: '劫煞', loai: 'YEU_TO', ma: 'KIEP_SAT' },
+      { chuHan: '災煞', loai: 'YEU_TO', ma: 'TAI_SAT' },
+      { chuHan: '月煞', loai: 'YEU_TO', ma: 'NGUYET_SAT' },
+      { chuHan: '月刑', loai: 'YEU_TO', ma: 'NGUYET_HINH' },
+      { chuHan: '月害', loai: 'YEU_TO', ma: 'NGUYET_HAI' },
+      { chuHan: '月厭', loai: 'YEU_TO', ma: 'NGUYET_YEM' },
+      { chuHan: '四廢', loai: 'YEU_TO', ma: 'TU_PHE' },
+      { chuHan: '庚日', loai: 'CAN_NGAY', ma: 'CANH' },
+    ],
+  },
+  'Q11:SECTION_50': {
+    name: '醞釀',
+    hanPage: '20a',
+    vietPage: 857,
+    nen: '宜天願三合六合五富',
+    ky: '忌月破平日收日劫煞災煞月煞月刑月害月厭四廢辛日',
+    sourceOnly: true,
+    yi: [
+      { chuHan: '天願', loai: 'YEU_TO', ma: 'THIEN_NGUYEN' },
+      { chuHan: '三合', loai: 'YEU_TO', ma: 'TAM_HOP' },
+      { chuHan: '六合', loai: 'YEU_TO', ma: 'LUC_HOP' },
+      { chuHan: '五富', loai: 'YEU_TO', ma: 'NGU_PHU' },
+    ],
+    ji: [
+      { chuHan: '月破', loai: 'YEU_TO', ma: 'NGUYET_PHA' },
+      { chuHan: '平日', loai: 'TRUC', ma: 'BINH' },
+      { chuHan: '收日', loai: 'TRUC', ma: 'THU' },
+      { chuHan: '劫煞', loai: 'YEU_TO', ma: 'KIEP_SAT' },
+      { chuHan: '災煞', loai: 'YEU_TO', ma: 'TAI_SAT' },
+      { chuHan: '月煞', loai: 'YEU_TO', ma: 'NGUYET_SAT' },
+      { chuHan: '月刑', loai: 'YEU_TO', ma: 'NGUYET_HINH' },
+      { chuHan: '月害', loai: 'YEU_TO', ma: 'NGUYET_HAI' },
+      { chuHan: '月厭', loai: 'YEU_TO', ma: 'NGUYET_YEM' },
+      { chuHan: '四廢', loai: 'YEU_TO', ma: 'TU_PHE' },
+      { chuHan: '辛日', loai: 'CAN_NGAY', ma: 'TAN' },
+    ],
+  },
   'Q11:SECTION_59': {
     name: '掃舍宇',
     hanPage: '22b',
@@ -907,7 +963,7 @@ function kiemTraTapMenhDeGoc(
   actual: readonly MenhDeNguonDaKhoaQ11Api[],
   expected: readonly {
     chuHan: string;
-    loai: 'TRUC' | 'YEU_TO' | 'CHI_NGAY' | 'CHUA_KHOA';
+    loai: 'TRUC' | 'YEU_TO' | 'CHI_NGAY' | 'CAN_NGAY' | 'CHUA_KHOA';
     ma: string;
   }[],
 ): boolean {
@@ -929,7 +985,9 @@ function kiemTraTapMenhDeGoc(
         ? clause.maYeuTo === e.ma
         : clause.loai === 'CHI_NGAY'
           ? clause.chi === e.ma
-          : clause.maDieuKienNguon === e.ma && clause.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU';
+          : clause.loai === 'CAN_NGAY'
+            ? clause.can === e.ma
+            : clause.maDieuKienNguon === e.ma && clause.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU';
   });
 }
 
@@ -959,6 +1017,10 @@ export function kiemTraChungNhanTronNguonQ11(
   const clauses = [...certificate.cacMenhDeNen, ...certificate.cacMenhDeKy];
   const complete = clauses.every((c) => c.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU');
   if (complete !== certificate.daKhoaToanBoMucQ11TrongNgay) return false;
+  // Check one 十二建除 officer across Yi AND Ji before any source-only
+  // early return. A forged 滿日 Yi together with 平日/收日 Ji is impossible.
+  if (clauses.filter((c) => c.loai === 'TRUC' && c.ketQuaDieuKien === 'KHOP_DIEU_KIEN').length > 1)
+    return false;
   if (source.sourceOnly) {
     // One original 十二建除 officer per day: even a source-only heading
     // must reject a forged simultaneous Bình, Thu and Bế.
@@ -971,6 +1033,19 @@ export function kiemTraChungNhanTronNguonQ11(
     // The exact 1 Yi + 10 Ji of §13 is a genuine source-only heading.
     // No legacy rule is manufactured, but a Q5 fixed CanChi Yi leaf
     // remains decidable across a changing-month Jie.
+    if (maMucNguon === 'Q11:SECTION_49' || maMucNguon === 'Q11:SECTION_50') {
+      // The original 庚日/辛日 is a day-STEM rule. A changing
+      // solar-month Jie cannot make this last Ji UNKNOWN, although
+      // the other 10 Ji and 4/5 Yi are monthly/source-dependent.
+      const stemJi = certificate.cacMenhDeKy[10];
+      if (stemJi?.loai !== 'CAN_NGAY' || stemJi.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU') return false;
+      if (complete) return certificate.trangThai === 'DA_KHOA_MENH_DE_TRONG_NGAY';
+      const monthly = [...certificate.cacMenhDeNen, ...certificate.cacMenhDeKy.slice(0, 10)];
+      return (
+        certificate.trangThai === 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET' &&
+        monthly.every((c) => c.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU')
+      );
+    }
     if (
       maMucNguon === 'Q11:SECTION_07' ||
       maMucNguon === 'Q11:SECTION_11' ||
@@ -1023,11 +1098,11 @@ export function kiemTraChungNhanTronNguonQ11(
     (complete ? 'DA_KHOA_MENH_DE_TRONG_NGAY' : 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET')
   )
     return false;
-  // One date cannot have two different 十二建除 day officers simultaneously.
-  for (const side of [certificate.cacMenhDeNen, certificate.cacMenhDeKy]) {
-    if (side.filter((c) => c.loai === 'TRUC' && c.ketQuaDieuKien === 'KHOP_DIEU_KIEN').length > 1)
-      return false;
-  }
+  // A day has exactly ONE 十二建除 officer. Cross-side source forgery
+  // (e.g. §49 original Yi 滿日 and Ji 平日 simultaneously marked true)
+  // is as impossible as two positives within the same side.
+  if (clauses.filter((c) => c.loai === 'TRUC' && c.ketQuaDieuKien === 'KHOP_DIEU_KIEN').length > 1)
+    return false;
   return true;
 }
 
@@ -1055,6 +1130,8 @@ function kiemTraVetTronMucQ11(detail: NonNullable<ChungCuNgayQ11Api['chiTietMucD
         'Q11:SECTION_30',
         'Q11:SECTION_47',
         'Q11:SECTION_48',
+        'Q11:SECTION_49',
+        'Q11:SECTION_50',
       ].includes(detail.maMucNguon)
         ? cert.daKhoaToanBoMucQ11TrongNgay ||
           detail.lyDoChuaDuKetLuan.includes('Q11_CHUA_KHOA_TOAN_BO_MENH_DE')
@@ -1076,7 +1153,9 @@ function kiemTraVetTronMucQ11(detail: NonNullable<ChungCuNgayQ11Api['chiTietMucD
             ? 'YEU_TO:' + x.maYeuTo
             : x.loai === 'CHI_NGAY'
               ? 'CHI_NGAY:' + x.chi
-              : 'CHUA_KHOA:' + x.maDieuKienNguon,
+              : x.loai === 'CAN_NGAY'
+                ? 'CAN_NGAY:' + x.can
+                : 'CHUA_KHOA:' + x.maDieuKienNguon,
       )
       .sort();
     const found = traces
@@ -1296,7 +1375,7 @@ export async function layChungCuNguonQ11TheoNgay(
         row.duocKetLuanNgay !== false,
     ) ||
     !Array.isArray(result.mucDaKhoaTronNguonQ11) ||
-    result.mucDaKhoaTronNguonQ11.length > 13 ||
+    result.mucDaKhoaTronNguonQ11.length > 15 ||
     new Set(result.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).size !==
       result.mucDaKhoaTronNguonQ11.length ||
     result.mucDaKhoaTronNguonQ11.some(
