@@ -33,6 +33,7 @@ import {
 } from './q5-water-travel-factor-definitions';
 import { DINH_NGHIA_CAC_THAN_TE_TU_QUYEN_6 } from './q6-ritual-factor-definitions';
 import { DINH_NGHIA_DU_HOA } from './q6-du-hoa-definition';
+import { DINH_NGHIA_AM_DUONG_DUC_Q6 } from './q6-yin-yang-virtue-definitions';
 import { DINH_NGHIA_GIAI_THAN } from './q5-giai-than-definition';
 import { DINH_NGHIA_PHUC_XA } from './fu-she-factor-definition';
 import { DINH_NGHIA_VO_LOC, laVoLoc } from './vo-loc-definition';
@@ -119,6 +120,11 @@ export class TinhYeuToNgayService {
     )
       ? [DINH_NGHIA_GIAI_THAN]
       : [];
+    // Q6 陽徳/隂徳 are two distinct 12-month → day-branch original
+    // oracles; source-verified before admitting §11/§14 Yi witnesses.
+    const amDuongDucQ6 = DINH_NGHIA_AM_DUONG_DUC_Q6.filter((dinhNghia) =>
+      dinhNghia.chiNgayTheoChiThang[boiCanh.chiThang].includes(boiCanh.chiNgay),
+    );
     const yeuToDiChuyenTheoThang = [DINH_NGHIA_THIEN_MA, DINH_NGHIA_QUY_KY].filter((dinhNghia) =>
       dinhNghia.chiNgayTheoChiThang[boiCanh.chiThang].includes(boiCanh.chiNgay),
     );
@@ -138,6 +144,7 @@ export class TinhYeuToNgayService {
       ...duHoaQuyen6,
       ...giaiThanQuyen5,
       ...yeuToDiChuyenTheoThang,
+      ...amDuongDucQ6,
       ...yeuToCongViecDatTheoChi,
       ...yeuToKhaiTruongTheoChi,
     ];

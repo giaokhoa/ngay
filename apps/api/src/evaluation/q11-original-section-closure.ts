@@ -67,7 +67,8 @@ interface MucNguonDaKhoaBienDichQ11 {
  */
 // Q11 §11 and §14 print the SAME exact eleven Yi factors and 忌無.
 // All are transcribed from the Vietnamese T1 p847 and Hán WYG_011-9a/9b.
-// 陽徳/隂徳 have no certified original day oracle: UNKNOWN, not false.
+// Q6 陽徳/隂徳 now have TWO independently pinned 12-month oracles;
+// the other seven Yi source-oracles still remain UNKNOWN, not false.
 const NGUON_NEN_CHAN_CAP_VA_HINH_NGUC: readonly MenhDeGocQ11[] = Object.freeze([
   { chuHan: '天徳', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_DUC },
   { chuHan: '月徳', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_DUC },
@@ -76,8 +77,8 @@ const NGUON_NEN_CHAN_CAP_VA_HINH_NGUC: readonly MenhDeGocQ11[] = Object.freeze([
   { chuHan: '天恩', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_AN },
   { chuHan: '天赦', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_XA },
   { chuHan: '天願', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_NGUYEN },
-  { chuHan: '陽徳', loai: 'CHUA_KHOA', maDieuKienNguon: 'Q11:SOURCE:陽徳' },
-  { chuHan: '隂徳', loai: 'CHUA_KHOA', maDieuKienNguon: 'Q11:SOURCE:隂徳' },
+  { chuHan: '陽徳', loai: 'YEU_TO', maYeuTo: MaYeuTo.DUONG_DUC },
+  { chuHan: '隂徳', loai: 'YEU_TO', maYeuTo: MaYeuTo.AM_DUC },
   { chuHan: '王日', loai: 'YEU_TO', maYeuTo: MaYeuTo.VUONG_NHAT },
   { chuHan: '開日', loai: 'TRUC', truc: ThapNhiTruc.KHAI },
 ]);
@@ -744,9 +745,49 @@ function chungNhanDungYeuToNguon(
     if (!proof.daKhoaNguon) throw new Error('Q11 §64 thiếu nguồn song bản Q6 往亡');
     return proof.coYeuTo;
   }
+  if (code === MaYeuTo.DUONG_DUC || code === MaYeuTo.AM_DUC) {
+    // Q6 陽徳 WYG_006-48b: 正月起戌順行六陽辰;
+    // Q6 隂徳 WYG_006-49b: 正月起酉逆行六隂辰.
+    // Canonical Việt Tập I monthly diagrams p527 and p529.
+    // NOT a Q5 天徳/月徳 alias, nor a missing name.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const expected =
+      code === MaYeuTo.DUONG_DUC
+        ? { name: '陽徳', page: 527, anchor: 'WYG_006-48b..50a' }
+        : { name: '隂徳', page: 529, anchor: 'WYG_006-49b..50a' };
+    const source = layDacTaYeuToThangDaKhoaQ11(code);
+    const definitions = source?.danhMuc.filter((x) => x.ma === code);
+    const rule = definitions?.[0];
+    if (
+      !source ||
+      source.quyen !== 6 ||
+      source.tenHan !== expected.name ||
+      definitions?.length !== 1 ||
+      !rule ||
+      rule.nguon.length !== 2 ||
+      !rule.nguon.every(
+        (ref) => ref.quyen === 6 && ref.daXacMinh && ref.tenGoc === expected.name,
+      ) ||
+      !rule.nguon.some(
+        (ref) =>
+          ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === expected.page,
+      ) ||
+      !rule.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.HAN_BAN && ref.ghiChu?.includes(expected.anchor),
+      )
+    ) {
+      throw new Error('Q11 §11/14 thiếu bảng riêng Q6 陽徳/隂徳 hai chứng bản');
+    }
+    const proof = kiemTraYeuToTheoChiThangDaKhoa(source, yeuTo, chiThangTheoTiet, canChiNgay.chi);
+    if (!proof.daKhoaNguon) {
+      throw new Error('Q11 §11/14 Dương Đức/Âm Đức trái bảng Q6');
+    }
+    return proof.coYeuTo;
+  }
+
   // §11 and §14 source-text contracts transcribe all eleven Yi,
   // but we do NOT yet have independently admitted original-day oracles
-  // for these seven distinct names. Never infer a negative by absence
+  // for seven other distinct names. Never infer a negative by absence
   // in the factor pass or borrow a similar god's monthly formula.
   // 天恩 (§13, Q5) and 開日 (Q4 officer) are handled independently.
   if (

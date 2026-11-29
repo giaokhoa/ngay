@@ -4,7 +4,7 @@ import { DungSuService } from '../activities/activities.service';
 import { TinhLichService } from '../calendar/calendar.service';
 import { congNgayDanSu } from '../calendar/civil-date';
 import { tinhNgayDanSuTaiMuiGio } from '../calendar/civil-date-timezone';
-import { DIA_CHI_THEO_THU_TU } from '../calendar/domain/earthly-branch';
+import { DIA_CHI_THEO_THU_TU, DiaChi } from '../calendar/domain/earthly-branch';
 import { THIEN_CAN_THEO_THU_TU } from '../calendar/domain/heavenly-stem';
 import { TietKhi } from '../calendar/domain/solar-term';
 import { ThapNhiTruc } from '../calendar/domain/twelve-officer';
@@ -12,6 +12,7 @@ import { tinhThapNhiTruc } from '../calendar/twelve-officer';
 import { TinhThoVuongService } from '../calendar/earth-reign.service';
 import { TinhTietKhiService } from '../calendar/solar-term.service';
 import { TinhYeuToNgayService } from '../factors/factors.service';
+import { MaYeuTo } from '../factors/domain/factor-code';
 import { DANH_MUC_73_DUNG_SU_Q11 } from '../sources/hiep-ky-q11-73-sections';
 import { layNguyenVanHanMucQ11 } from '../sources/hiep-ky-q11-han-clause-ledger';
 import { layDauHieuNguPhapHanMucQ11 } from './q11-original-grammar-ledger';
@@ -39,9 +40,52 @@ const YI_TERMS = [
   '開日',
 ] as const;
 
-// Q5 Việt Tập I printed p404 / PDF p411: 15 fixed CanChi, independent of
-// the production factor definition. Four other Đức, 天赦/天願, 王日 and
-// 陽徳/隂徳 have NO certified Q11 whole-day formula in the same compiler.
+// Q5 Thiên Ân 15 fixed CanChi p404 and TWO independent Q6 tháng→chi
+// original orbits p527 陽徳 and p529 隂徳. Other seven Yi still UNKNOWN.
+const MONTHS = [
+  DiaChi.DAN,
+  DiaChi.MAO,
+  DiaChi.THIN,
+  DiaChi.TI,
+  DiaChi.NGO,
+  DiaChi.MUI,
+  DiaChi.THAN,
+  DiaChi.DAU,
+  DiaChi.TUAT,
+  DiaChi.HOI,
+  DiaChi.TY,
+  DiaChi.SUU,
+];
+const YANG = [
+  DiaChi.TUAT,
+  DiaChi.TY,
+  DiaChi.DAN,
+  DiaChi.THIN,
+  DiaChi.NGO,
+  DiaChi.THAN,
+  DiaChi.TUAT,
+  DiaChi.TY,
+  DiaChi.DAN,
+  DiaChi.THIN,
+  DiaChi.NGO,
+  DiaChi.THAN,
+];
+const YIN = [
+  DiaChi.DAU,
+  DiaChi.MUI,
+  DiaChi.TI,
+  DiaChi.MAO,
+  DiaChi.SUU,
+  DiaChi.HOI,
+  DiaChi.DAU,
+  DiaChi.MUI,
+  DiaChi.TI,
+  DiaChi.MAO,
+  DiaChi.SUU,
+  DiaChi.HOI,
+];
+const yangDay = (month: DiaChi) => YANG[MONTHS.indexOf(month)]!;
+const yinDay = (month: DiaChi) => YIN[MONTHS.indexOf(month)]!;
 const HEAVEN_GRACE = new Set([
   'GIAP-TY',
   'AT-SUU',
@@ -126,21 +170,21 @@ describe('D4 §11/§14 Vietnamese p847 + Q11 Hán 9a/9b: 11 Yi, 忌無, never in
       );
       expect(proof.cacMenhDeNen[7]).toEqual({
         chuHan: '陽徳',
-        loai: 'CHUA_KHOA',
-        maDieuKienNguon: 'Q11:SOURCE:陽徳',
+        loai: 'YEU_TO',
+        maYeuTo: MaYeuTo.DUONG_DUC,
         ketQuaDieuKien: 'CHUA_DU_CHUNG_CU',
       });
       expect(proof.cacMenhDeNen[8]).toEqual({
         chuHan: '隂徳',
-        loai: 'CHUA_KHOA',
-        maDieuKienNguon: 'Q11:SOURCE:隂徳',
+        loai: 'YEU_TO',
+        maYeuTo: MaYeuTo.AM_DUC,
         ketQuaDieuKien: 'CHUA_DU_CHUNG_CU',
       });
       expect(proof).not.toHaveProperty('ngayTot');
     }
   });
 
-  it('720 month × 60 sexagenary pairs: fixed Q5 天恩 and Q4 開日 can be read; 9 other Yi stay UNKNOWN', () => {
+  it('720 month × 60 sexagenary pairs: fixed Q5 天恩 and Q4 開日 can be read; seven other Yi stay UNKNOWN', () => {
     let grace = 0,
       open = 0,
       noKnown = 0;
@@ -155,6 +199,8 @@ describe('D4 §11/§14 Vietnamese p847 + Q11 Hán 9a/9b: 11 Yi, 忌無, never in
         });
         const expectedGrace = HEAVEN_GRACE.has(pair.can + '-' + pair.chi);
         const expectedOpen = tinhThapNhiTruc(month, pair.chi) === ThapNhiTruc.KHAI;
+        const expectedYang = pair.chi === yangDay(month);
+        const expectedYin = pair.chi === yinDay(month);
         const context = {
           chiThangTheoTiet: month,
           canChiNgay: pair,
@@ -176,8 +222,8 @@ describe('D4 §11/§14 Vietnamese p847 + Q11 Hán 9a/9b: 11 Yi, 忌無, never in
             known(expectedGrace),
             'CHUA_DU_CHUNG_CU',
             'CHUA_DU_CHUNG_CU',
-            'CHUA_DU_CHUNG_CU',
-            'CHUA_DU_CHUNG_CU',
+            known(expectedYang),
+            known(expectedYin),
             'CHUA_DU_CHUNG_CU',
             known(expectedOpen),
           ]);
@@ -210,8 +256,15 @@ describe('D4 §11/§14 Vietnamese p847 + Q11 Hán 9a/9b: 11 Yi, 忌無, never in
         expect(r.daKhoaToanBoMucQ11).toBe(false);
         expect(cert.cacMenhDeKy).toEqual([]);
         expect(cert.cacMenhDeNen).toHaveLength(11);
-        expect(cert.cacMenhDeNen[7]?.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
-        expect(cert.cacMenhDeNen[8]?.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
+        const month = b.q10.ngay.chiThangTaiGiuaNgay;
+        const day = lich.tinhCanChiNgay(date);
+        const unknownJie = b.q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0;
+        expect(cert.cacMenhDeNen[7]?.ketQuaDieuKien).toBe(
+          unknownJie ? 'CHUA_DU_CHUNG_CU' : known(day.chi === yangDay(month)),
+        );
+        expect(cert.cacMenhDeNen[8]?.ketQuaDieuKien).toBe(
+          unknownJie ? 'CHUA_DU_CHUNG_CU' : known(day.chi === yinDay(month)),
+        );
         expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(false);
         expect(cert.duocKetLuanNgay).toBe(false);
         expect(
@@ -252,6 +305,48 @@ describe('D4 §11/§14 Vietnamese p847 + Q11 Hán 9a/9b: 11 Yi, 忌無, never in
       }
     }
   }, 20000);
+
+  it('Q6 阳德/阴德 provenance forgery, missing month factor, duplicate and name swap all fail the Q11 gate', () => {
+    const samples = [
+      { code: MaYeuTo.DUONG_DUC, branch: DiaChi.TUAT, stem: THIEN_CAN_THEO_THU_TU[0]! },
+      { code: MaYeuTo.AM_DUC, branch: DiaChi.DAU, stem: THIEN_CAN_THEO_THU_TU[1]! },
+    ] as const;
+    for (const { code, branch, stem } of samples) {
+      const month = DiaChi.DAN;
+      const day = { can: stem, chi: branch };
+      const factorsAtDay = factor.tinh({
+        chiThang: month,
+        canNgay: stem,
+        chiNgay: branch,
+        dangThoVuong: false,
+      });
+      expect(factorsAtDay.filter((x) => x.ma === code)).toHaveLength(1);
+      const context = {
+        chiThangTheoTiet: month,
+        canChiNgay: day,
+        tietKhiDoiChiThangTrongNgay: [],
+        yeuTo: factorsAtDay,
+      };
+      for (const t of TARGETS) {
+        const sec = DANH_MUC_73_DUNG_SU_Q11[t.index]!;
+        const cert = chungNhanTronMenhDeNguonQ11(sec, [], context)!;
+        const offset = code === MaYeuTo.DUONG_DUC ? 7 : 8;
+        expect(cert.cacMenhDeNen[offset]?.ketQuaDieuKien).toBe('KHOP_DIEU_KIEN');
+        for (const fakes of [
+          factorsAtDay.filter((x) => x.ma !== code),
+          [...factorsAtDay, ...factorsAtDay.filter((x) => x.ma === code)],
+          factorsAtDay.map((x) => (x.ma === code ? { ...x, nguon: [] } : x)),
+        ]) {
+          expect(() =>
+            chungNhanTronMenhDeNguonQ11(sec, [], {
+              ...context,
+              yeuTo: fakes,
+            }),
+          ).toThrow();
+        }
+      }
+    }
+  });
 
   it('date→section and section→dates use same text certificate object, never a completed Yi', () => {
     const dates = Array.from({ length: 29 }, (_, i) => congNgayDanSu('2026-11-01', i));
@@ -298,11 +393,11 @@ describe('D4 §11/§14 Vietnamese p847 + Q11 Hán 9a/9b: 11 Yi, 忌無, never in
         },
         (x: ReturnType<typeof bundle>) => {
           x.q11.theoMuc[target.index]!.chungNhanTronMenhDeNguon!.cacMenhDeNen[7]!.ketQuaDieuKien =
-            'KHOP_DIEU_KIEN';
+            'CHUA_DU_CHUNG_CU';
         },
         (x: ReturnType<typeof bundle>) => {
           x.q11.theoMuc[target.index]!.chungNhanTronMenhDeNguon!.cacMenhDeNen[8]!.ketQuaDieuKien =
-            'KHONG_KHOP_DIEU_KIEN';
+            'CHUA_DU_CHUNG_CU';
         },
         (x: ReturnType<typeof bundle>) => {
           Object.assign(x.q11.theoMuc[target.index]!.chungNhanTronMenhDeNguon!, {
