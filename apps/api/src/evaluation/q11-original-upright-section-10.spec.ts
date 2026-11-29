@@ -314,7 +314,7 @@ describe('D4 §10 舉正直 / Cử người chính trực: original 14 Yi and 13
         }),
         changed,
       );
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(34);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(35);
       expect(b.soLanTinhYeuToNgay).toBe(1);
       expect(b.q11.theoMuc[9]!.nenCoChungCu).toEqual([]);
       expect(b.q11.theoMuc[9]!.kyCoChungCu).toEqual([]);

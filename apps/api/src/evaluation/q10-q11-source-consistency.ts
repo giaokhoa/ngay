@@ -342,6 +342,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
       'Q11:SECTION_59': QUY_TAC_QUET_DON_NHA_CUA,
       'Q11:SECTION_64': QUY_TAC_TROC_NA_BAT_BO,
       'Q11:SECTION_67': QUY_TAC_DI_THUYEN_VUOT_SONG_NUOC,
+      'Q11:SECTION_65': [], // 霜降後立春前 AND 執/危/收 remains a SOURCE-only composite
       'Q11:SECTION_69': QUY_TAC_CHAN_THA_GIA_SUC_GIA_CAM, // 母倉 Q5 土王後 remains UNKNOWN
       'Q11:SECTION_70': QUY_TAC_NHAN_NAP_GIA_SUC, // 母倉 Q5 土王後 remains UNKNOWN
     };
@@ -408,6 +409,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
           'Q11:SECTION_48',
           'Q11:SECTION_49',
           'Q11:SECTION_50',
+          'Q11:SECTION_65', // temporal Yi stays a whole-season UNKNOWN; no source Yi raw adapter
         ].includes(row.maMucNguon)
       ) {
         // This original heading has NO legacy activity adapter. A source

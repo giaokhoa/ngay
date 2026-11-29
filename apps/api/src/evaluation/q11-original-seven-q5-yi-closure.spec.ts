@@ -157,7 +157,7 @@ describe('Q5 seven independent Yi sources via the shared whole-original-Q11 comp
       const root = b.q11.theoMuc.filter(
         (x) => x.chungNhanTronMenhDeNguon?.daKhoaToanBoMucQ11TrongNgay,
       );
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(34);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(35);
       for (const idx of TARGETS) {
         const cert = b.q11.theoMuc[idx]!.chungNhanTronMenhDeNguon!;
         expect(cert.daKhoaVanBanHaiChungBan).toBe(true);

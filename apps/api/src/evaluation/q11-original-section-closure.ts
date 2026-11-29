@@ -891,6 +891,34 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     ],
   },
   {
+    // Hán WYG_011-23b, Việt T1 p860/PDF867. One seasonal
+    // conjunctive Yi clause, NOT independent Yi for 執/危/收 days.
+    // Existing q11-seasonal-source-interval proves only the time window.
+    maMucNguon: 'Q11:SECTION_65',
+    tieuDeHan: '畋獵',
+    trangHanMoDau: '23b',
+    trangViet: 860,
+    nenHan: '宜霜降後立春前執日危日收日',
+    kyHan: '忌天徳月徳天徳合月徳合天赦生氣往亡',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: [
+      {
+        chuHan: '霜降後立春前執日危日收日',
+        loai: 'CHUA_KHOA',
+        maDieuKienNguon: 'Q11:SECTION_65:WINDOW_AND_OFFICERS',
+      },
+    ],
+    dieuKienKy: [
+      { chuHan: '天徳', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_DUC },
+      { chuHan: '月徳', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_DUC },
+      { chuHan: '天徳合', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_DUC_HOP },
+      { chuHan: '月徳合', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_DUC_HOP },
+      { chuHan: '天赦', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_XA },
+      { chuHan: '生氣', loai: 'CHUA_KHOA', maDieuKienNguon: 'Q11:SECTION_65:生氣' },
+      { chuHan: '往亡', loai: 'YEU_TO', maYeuTo: MaYeuTo.VANG_VONG },
+    ],
+  },
+  {
     maMucNguon: 'Q11:SECTION_64',
     tieuDeHan: '捕捉',
     trangHanMoDau: '23b',
@@ -1983,11 +2011,29 @@ export function chungNhanTronMenhDeNguonQ11(
     canhBaoNguPhapNguonQ11(muc.maMucNguon).some(
       (x) =>
         x !==
-        (contract.nenHan === null
-          ? 'KHONG_CO_DONG_NEN_RIENG'
-          : contract.kyHan === '忌無'
-            ? 'KHONG_CO_DONG_KI_RIENG'
-            : ''),
+          (contract.nenHan === null
+            ? 'KHONG_CO_DONG_NEN_RIENG'
+            : contract.kyHan === '忌無'
+              ? 'KHONG_CO_DONG_KI_RIENG'
+              : '') &&
+        !(
+          // The exact Q11 §65 source span is a *single* seasonal-conjunctive
+          // UNKNOWN proposition. We admit its TEXT, never its day semantics.
+          // Other KHOANG_TIET_KHI headings still fail this contract guard.
+          contract.maMucNguon === 'Q11:SECTION_65' &&
+          x === 'KHOANG_TIET_KHI' &&
+          contract.nenHan === '宜霜降後立春前執日危日收日' &&
+          contract.dieuKienNen.length === 1 &&
+          contract.dieuKienNen[0]?.loai === 'CHUA_KHOA' &&
+          contract.dieuKienNen[0]?.chuHan === '霜降後立春前執日危日收日' &&
+          layDauHieuNguPhapHanMucQ11(muc.maMucNguon)?.dauHieu.some(
+            (marker) =>
+              marker.loai === 'KHOANG_TIET_KHI' &&
+              marker.phia === 'YI' &&
+              marker.chuHanNguon === '霜降後立春前' &&
+              marker.viTri === 1,
+          )
+        ),
     ) ||
     (contract.nenHan === null &&
       (contract.dieuKienNen.length !== 0 ||
@@ -2026,6 +2072,7 @@ export function chungNhanTronMenhDeNguonQ11(
           'Q11:SECTION_48',
           'Q11:SECTION_49',
           'Q11:SECTION_50',
+          'Q11:SECTION_65', // seasonal conjunction stays UNKNOWN; no vertical
         ].includes(contract.maMucNguon))
   ) {
     throw new Error('Mục Q11 đã khóa không còn đúng toàn văn Hán–Việt và bộ rule gốc');

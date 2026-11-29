@@ -40,7 +40,19 @@ describe('D4: §63/65/66 original seasonal source operands in ONE Q10/Q11 day bu
         expect(term.ketQuaToanMenhDe).toBe('CHUA_DU_CHUNG_CU');
         expect(term.duocKetLuanNgay).toBe(false);
         const original = b.q11.theoMuc.find((x) => x.maMucNguon === term.maMucNguon)!;
-        expect(original.chungNhanTronMenhDeNguon).toBeNull();
+        if (term.maMucNguon === 'Q11:SECTION_65') {
+          // Entire ORIGINAL §65 text has an independently source-certified
+          // composite Yi, but neither period-only nor officer-only can prove
+          // that Yi on a civil day. 生氣 also lacks an admitted daily oracle.
+          expect(original.chungNhanTronMenhDeNguon?.daKhoaVanBanHaiChungBan).toBe(true);
+          expect(original.chungNhanTronMenhDeNguon?.cacMenhDeNen[0]?.ketQuaDieuKien).toBe(
+            'CHUA_DU_CHUNG_CU',
+          );
+          expect(original.chungNhanTronMenhDeNguon?.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+          expect(original.chungNhanTronMenhDeNguon?.duocKetLuanNgay).toBe(false);
+        } else {
+          expect(original.chungNhanTronMenhDeNguon).toBeNull();
+        }
         expect(original.daKhoaToanBoMucQ11).toBe(false);
         if (term.ketQuaKhoang === 'KHOP_DIEU_KIEN') inRange++;
         else if (term.ketQuaKhoang === 'KHONG_KHOP_DIEU_KIEN') outside++;
