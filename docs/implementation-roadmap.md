@@ -186,6 +186,8 @@ Prototype không thay thế verification của engine.
 5. REST adapter versioned cho calendar, annotations, lookup, selection
    search, source trace. API con cũ chưa xóa.
 
+**TIẾN ĐỘ D4 Q6 7 BẢNG CHI THÁNG (29/11/2026):** [Phổ Hộ/Phúc Sinh/Thánh Tâm/Ích Hậu/Tục Thế, Du Họa, Thổ Phù](research/d4-q6-ritual-branch-monthly.md). Cùng registry và source-witness Q11, 551→573 rule trong code có method; còn 51, không phô chú/ngày chọn.
+
 **TIẾN ĐỘ D4 Q5 10 PHƯƠNG PHÁP NGUỒN (29/11/2026):** [Thiên Đức & 4 quẻ không có ngày, 4 thần theo Can tháng, Thiên Nguyện/Xá/Ân, Tứ Tướng, Thời Đức](research/d4-q5-multiformula-provenance.md). Trên cùng verifier Q11 và gate Q10 consistency, 441→551 code rule có method, còn 73; không tự thăng nguồn thành verdict.
 
 **TIẾN ĐỘ D4 Q6 ĐẠI THỜI/THIÊN LẠI (29/11/2026):** [Hai công thức Q6 Tứ Trọng, không phải 11 bảng thần sát Q6 trước đó](research/d4-q6-four-middle-branches.md). Nạp qua cùng monthly registry và oracle Hán/Việt, kiểm đủ 12×12, 365 ngày thật và 3 TZ; số rule code đọc được 408→441, chưa phô chú.
