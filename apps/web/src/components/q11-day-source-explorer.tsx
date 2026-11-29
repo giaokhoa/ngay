@@ -232,7 +232,7 @@ export function ChungCuQuanHePC09PC11Q10Q11({
   } as const;
   return (
     <div className="lk-pc09-11-source-links">
-      <strong>Liên hệ Phô chú Quyển 10 khoản 09/11 theo đúng việc con:</strong>
+      <strong>Liên hệ Phô chú Quyển 10 khoản 09/10/11 theo đúng việc con:</strong>
       <p>
         Đây chỉ là phép đọc câu Hán và điều kiện ngày, không phải kết luận một công việc là Nên hay
         Kị. Còn thiếu toàn bộ phép cân,

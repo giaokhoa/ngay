@@ -377,7 +377,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
   const q10Scope = doiChieuQuanHePhamViQ10Q11({ canChiNgay }, section56.menhDeCoPhamVi);
   const q10DayClauses = doiChieuPC09PC11TheoNgayNguonQ10Q11({ canChiNgay });
   if (JSON.stringify(bundle.lienHeNgayCanChiQ10Q11) !== JSON.stringify(q10DayClauses)) {
-    throw new Error('Q10 PC09/11 giả hoặc mất dấu vết điều kiện Can/Chi nguyên bản');
+    throw new Error('Q10 PC09/10/11 giả hoặc mất dấu vết điều kiện Can/Chi nguyên bản');
   }
   if (JSON.stringify(bundle.lienHePhamViQ10Q11) !== JSON.stringify(q10Scope)) {
     throw new Error('Q10/Q11 thiếu hoặc giả mạo liên hệ nguồn PC08');

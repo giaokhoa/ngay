@@ -24,15 +24,22 @@ const bundle = (date: string, z = zone) =>
   lapBoChungCuNguonQ10Q11TheoNgay(date, z, lich, factors, rules);
 const matched = (b: boolean) => (b ? 'KHOP_DIEU_KIEN' : 'KHONG_KHOP_DIEU_KIEN');
 
-describe('D4 Q10 PC09/11 source-only subactivity suppression predicates from ONE date kernel', () => {
-  it('Q10 PC09/11 exact Hán source text, original Q11 Ji stems/branches and source section targets', () => {
+describe('D4 Q10 PC09/10/11 source-only subactivity suppression predicates from ONE date kernel', () => {
+  it('Q10 PC09/10/11 exact Hán source text, original Q11 Ji stems/branches and source section targets', () => {
     const original09 = DIEU_LE_PHO_CHU_Q10[8]!;
+    const original10 = DIEU_LE_PHO_CHU_Q10[9]!;
     const original11 = DIEU_LE_PHO_CHU_Q10[10]!;
     expect(original09).toMatchObject({
       ma: 'Q10:PHO_CHU_09',
       nguyenVanHan: '凡巳日忌出行不註宜出師遣使',
       trangViet: 835,
       trangHan: ['74a'],
+    });
+    expect(original10).toMatchObject({
+      ma: 'Q10:PHO_CHU_10',
+      nguyenVanHan: '凡酉日忌宴㑹亦不註宜慶賜賞賀',
+      trangViet: 835,
+      trangHan: ['74b'],
     });
     expect(original11).toMatchObject({
       ma: 'Q10:PHO_CHU_11',
@@ -49,6 +56,15 @@ describe('D4 Q10 PC09/11 source-only subactivity suppression predicates from ONE
       tieuDeHan: '出師',
       trangHanMoDau: '12a',
     });
+    expect(layNguyenVanHanMucQ11('Q11:SECTION_16')).toMatchObject({
+      tieuDeHan: '宴會(㑹親友同/)',
+      trangHanMoDau: '10b',
+    });
+    expect(layNguyenVanHanMucQ11('Q11:SECTION_16')!.kyHan).toMatch(/酉日$/u);
+    expect(layNguyenVanHanMucQ11('Q11:SECTION_15')).toMatchObject({
+      tieuDeHan: '慶賜賞賀',
+      trangHanMoDau: '10a',
+    });
     expect(layNguyenVanHanMucQ11('Q11:SECTION_34')).toMatchObject({
       tieuDeHan: '整容剃頭',
       trangHanMoDau: '15b',
@@ -57,7 +73,7 @@ describe('D4 Q10 PC09/11 source-only subactivity suppression predicates from ONE
     const result = doiChieuPC09PC11TheoNgayNguonQ10Q11({
       canChiNgay: { can: ThienCan.DINH, chi: DiaChi.TI },
     });
-    expect(result).toHaveLength(3);
+    expect(result).toHaveLength(4);
     expect(
       result.map((r) => [
         r.maKhoanQ10,
@@ -69,6 +85,7 @@ describe('D4 Q10 PC09/11 source-only subactivity suppression predicates from ONE
     ).toEqual([
       ['Q10:PHO_CHU_09', 'Q11:SECTION_19', 'Q11:SECTION_22', '出行', '出師'],
       ['Q10:PHO_CHU_09', 'Q11:SECTION_19', 'Q11:SECTION_19', '出行', '遣使'],
+      ['Q10:PHO_CHU_10', 'Q11:SECTION_16', 'Q11:SECTION_15', '宴㑹', '慶賜賞賀'],
       ['Q10:PHO_CHU_11', 'Q11:SECTION_34', 'Q11:SECTION_34', '剃頭', '整容'],
     ]);
     for (const r of result) {
@@ -98,29 +115,36 @@ describe('D4 Q10 PC09/11 source-only subactivity suppression predicates from ONE
 
   it('60 original CanChi day-pairs evaluate atomic CHI_TỴ versus CAN_ĐINH independently', () => {
     let ty = 0,
+      dau = 0,
       dinh = 0;
     for (let i = 0; i < 60; i++) {
       const pair = { can: THIEN_CAN_THEO_THU_TU[i % 10]!, chi: DIA_CHI_THEO_THU_TU[i % 12]! };
       const rows = doiChieuPC09PC11TheoNgayNguonQ10Q11({ canChiNgay: pair });
       const t = pair.chi === DiaChi.TI;
+      const y = pair.chi === DiaChi.DAU;
       const d = pair.can === ThienCan.DINH;
       expect(rows.map((x) => x.ketQuaDieuKienNgayNguon)).toEqual([
         matched(t),
         matched(t),
+        matched(y),
         matched(d),
       ]);
       expect(rows[0]?.dieuKien).toEqual({ loai: 'CHI_NGAY', chi: DiaChi.TI });
-      expect(rows[2]?.dieuKien).toEqual({ loai: 'CAN_NGAY', can: ThienCan.DINH });
+      expect(rows[2]?.dieuKien).toEqual({ loai: 'CHI_NGAY', chi: DiaChi.DAU });
+      expect(rows[3]?.dieuKien).toEqual({ loai: 'CAN_NGAY', can: ThienCan.DINH });
       expect(rows.every((x) => !x.duocPhepBoChuNen && !x.duocKetLuanNgay)).toBe(true);
       if (t) ty++;
+      if (y) dau++;
       if (d) dinh++;
     }
     expect(ty).toBe(5);
+    expect(dau).toBe(5);
     expect(dinh).toBe(6);
   });
 
   it('missing day context stays UNKNOWN; impossible CanChi pairing is rejected', () => {
     expect(doiChieuPC09PC11TheoNgayNguonQ10Q11({}).map((x) => x.ketQuaDieuKienNgayNguon)).toEqual([
+      'CHUA_DU_CHUNG_CU',
       'CHUA_DU_CHUNG_CU',
       'CHUA_DU_CHUNG_CU',
       'CHUA_DU_CHUNG_CU',
@@ -132,18 +156,20 @@ describe('D4 Q10 PC09/11 source-only subactivity suppression predicates from ONE
     ).toThrow('lục thập hoa giáp');
   });
 
-  it('365 REAL dates: PC09/11 share canonical day CanChi, never suppress Yi, never run factor twice', () => {
+  it('365 REAL dates: PC09/10/11 share canonical day CanChi, never suppress Yi, never run factor twice', () => {
     let ty = 0,
+      dau = 0,
       dinh = 0;
     for (let i = 0; i < 365; i++) {
       const date = congNgayDanSu('2026-01-01', i);
       const b = bundle(date);
       const pair = lich.tinhCanChiNgay(date);
       const source = b.lienHeNgayCanChiQ10Q11;
-      expect(source).toHaveLength(3);
+      expect(source).toHaveLength(4);
       expect(source.map((x) => x.ketQuaDieuKienNgayNguon)).toEqual([
         matched(pair.chi === DiaChi.TI),
         matched(pair.chi === DiaChi.TI),
+        matched(pair.chi === DiaChi.DAU),
         matched(pair.can === ThienCan.DINH),
       ]);
       expect(b.lienHePhamViQ10Q11).toHaveLength(2);
@@ -151,9 +177,11 @@ describe('D4 Q10 PC09/11 source-only subactivity suppression predicates from ONE
       expect(source.every((x) => !x.duocPhepBoChuNen && !x.duocKetLuanNgay)).toBe(true);
       expect(b).not.toHaveProperty('ngayTot');
       if (pair.chi === DiaChi.TI) ty++;
+      if (pair.chi === DiaChi.DAU) dau++;
       if (pair.can === ThienCan.DINH) dinh++;
     }
     expect(ty).toBeGreaterThan(0);
+    expect(dau).toBeGreaterThan(0);
     expect(dinh).toBeGreaterThan(0);
   }, 20000);
 
@@ -166,6 +194,7 @@ describe('D4 Q10 PC09/11 source-only subactivity suppression predicates from ONE
         expect(b.lienHeNgayCanChiQ10Q11.map((x) => x.ketQuaDieuKienNgayNguon)).toEqual([
           matched(pair.chi === DiaChi.TI),
           matched(pair.chi === DiaChi.TI),
+          matched(pair.chi === DiaChi.DAU),
           matched(pair.can === ThienCan.DINH),
         ]);
         expect(b.soLanTinhYeuToNgay).toBe(1);
@@ -199,16 +228,17 @@ describe('D4 Q10 PC09/11 source-only subactivity suppression predicates from ONE
       const copy = structuredClone(b);
       Object.assign(copy, { lienHeNgayCanChiQ10Q11: forged });
       expect(() => kiemTraTinhNhatQuanNguonQ10Q11(copy, pair, factorList)).toThrow(
-        'Q10 PC09/11 giả hoặc mất',
+        'Q10 PC09/10/11 giả hoặc mất',
       );
     }
   });
 
-  it('date→use and use→dates reuse SAME PC09/11 row objects, no new vertical or factor passes', () => {
+  it('date→use and use→dates reuse SAME PC09/10/11 row objects, no new vertical or factor passes', () => {
     const dates = Array.from({ length: 30 }, (_, i) => congNgayDanSu('2026-11-01', i));
     for (const [section, count] of [
       ['Q11:SECTION_19', 1],
       ['Q11:SECTION_22', 1],
+      ['Q11:SECTION_15', 1],
       ['Q11:SECTION_34', 1],
       ['Q11:SECTION_56', 0],
     ] as const) {

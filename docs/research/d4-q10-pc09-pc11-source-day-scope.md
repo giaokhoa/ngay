@@ -1,5 +1,7 @@
 # D4 — Hai khoản Phô chú Q10 PC09/PC11: điều kiện Can Chi và việc con (chưa được phép thực hiện phô chú)
 
+> Cập nhật: [PC10 Yến tiệc–Chúc mừng](d4-q10-pc10-banquet-award-source-day-scope.md) được đối chiếu trên cùng kernel; chưa thực thi Phô chú.
+
 **Trạng thái: ĐÃ ĐỐI CHIẾU NGUYÊN VĂN HÁN + BẢN VIỆT VÀ CÓ CHỨNG CỨ NGÀY CHO CHI TỴ / CAN ĐINH; VẪN CHƯA KHOÁ PHÉP CÂN Q10 VÀ CHƯA ĐƯỢC XOÁ CHÚ NÊN.**
 
 ## 1. Nguồn trực tiếp

@@ -376,3 +376,5 @@ quán hai luồng + UX thao tác được**, không bằng số page/endpoint/Q1
 6. [Benchmark các trang Trung Quốc](research/chinese-almanac-sites-benchmark-2026.md).
 7. [Kiến trúc kỹ thuật hiện có](architecture.md), [source policy](source-policy.md),
    [testing](testing.md), [source completeness](han-source-completeness.md).
+
+**D4 source-only PC10:** [Ngày Dậu kị yến tiệc, không chú Nên chúc mừng](research/d4-q10-pc10-banquet-award-source-day-scope.md) đã được đối chiếu bằng cùng kernel PC09/11, không mở quyền chọn ngày.
