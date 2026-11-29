@@ -48,4 +48,5 @@ Test bổ sung tại `q11-q6-monthly-registry-witness.spec.ts` và oracle Hán �
 
 Các rule còn thiếu phép đọc chủ yếu thuộc **những hệ bảng khác** (sao theo Trực, mùa, Can ngày và yếu tố phụ thuộc ngày âm/Thổ vượng). Cần kiểm oracle độc lập và cổng nguồn theo **nhóm bảng**, không tự nạp tất cả vì tên có vẻ gần nhau. Chưa đẩy gì vào lịch công khai, xếp ngày hoặc kết luận Nên/Kị.
 
-Xem [kiểm kê 73 mục Q11](d4-q11-rule-implementation-coverage-audit.md), [chứng cứ tháng Q4/Q6 ban đầu](d4-q11-month-factor-witness.md), [một bundle nguồn Q10/Q11](d4-q10-q11-one-day-source-bundle.md), [lộ trình](../implementation-roadmap.md).
+Xem [22 thần sát theo Trực Quyển 4, cùng một nguồn Q11](d4-q11-q4-officer-factor-witness.md),
+[kiểm kê 73 mục Q11](d4-q11-rule-implementation-coverage-audit.md), [chứng cứ tháng Q4/Q6 ban đầu](d4-q11-month-factor-witness.md), [một bundle nguồn Q10/Q11](d4-q10-q11-one-day-source-bundle.md), [lộ trình](../implementation-roadmap.md).

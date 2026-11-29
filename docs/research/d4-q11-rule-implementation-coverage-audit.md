@@ -35,5 +35,6 @@ Các bất biến:
 
 Tiếp theo phải mở **các điều khoản nguồn Q11 còn chưa đọc được** theo từng nhóm quan hệ và kiểm oracle đầy đủ, rồi mới dùng những đầu vào đó để giải 31 khoản phô chú Q10 và các ngoại lệ. Không dùng số rule đã cài để tự bật production `calendar/date-selection`.
 
-Xem [registry 11 bảng tháng Quyển 6 và thay đổi phạm vi phép đọc](d4-q11-q6-monthly-registry-witness.md),
+Xem [22 thần sát Kiến trừ Quyển 4 trong cùng kiểm kê](d4-q11-q4-officer-factor-witness.md),
+[registry 11 bảng tháng Quyển 6 và thay đổi phạm vi phép đọc](d4-q11-q6-monthly-registry-witness.md),
 [chỉ mục Q11 73 mục](d4-q11-one-book-index.md), [tra hai chiều cùng nguồn](d4-q11-dual-source-views.md), [positive witness Q11](d4-q11-native-positive-witness.md) và [ADR book-led](../decisions/0013-book-led-core-flows.md).

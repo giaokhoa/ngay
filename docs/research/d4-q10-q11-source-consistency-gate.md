@@ -45,4 +45,5 @@ Kết quả vẫn có `soLanTinhYeuToNgay:1`, `q10`, `q11`, nguồn ngày âm, T
 
 **Giới hạn:** cổng nhất quán không chứng minh có đủ tất cả Q11 rules. Nó cũng không cân cát–hung, không giải hết 31 điều lệ Q10, không thay ngoại lệ `遇德猶忌`, không xét Q33/Q34 nếu không có người/hướng, và không thay `calendar/date-selection` production.
 
-Xem [một bundle Q10/Q11](d4-q10-q11-one-day-source-bundle.md), [chỉ mục 73 Q11](d4-q11-one-book-index.md), [Thổ vượng Q11](d4-q11-earth-reign-witness.md), [ngày âm Q11](d4-q11-lunar-day-witness.md).
+Xem [kiểm nhất quán các thần sát theo Trực Q4](d4-q11-q4-officer-factor-witness.md),
+[một bundle Q10/Q11](d4-q10-q11-one-day-source-bundle.md), [chỉ mục 73 Q11](d4-q11-one-book-index.md), [Thổ vượng Q11](d4-q11-earth-reign-witness.md), [ngày âm Q11](d4-q11-lunar-day-witness.md).
