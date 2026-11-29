@@ -1,6 +1,6 @@
 # D4 — Chứng cứ Nên/Kị **gốc từng rule Quyển 11** cho luồng Q10 chung
 
-**Trạng thái:** raw-Q11 positive witness **có giới hạn**; KHÔNG phải bộ phô chú hoàn thiện, không tuyên bố giải hết 73 mục và **không đưa kết quả vào API chọn ngày**.
+**Trạng thái:** raw-Q11 positive witness **có giới hạn**; đã mở rộng thêm nguồn [Nguyệt yếm Q4 và Vãng vong Q6 có chứng cứ tháng/tiết](d4-q11-month-factor-witness.md); KHÔNG phải bộ phô chú hoàn thiện, không tuyên bố giải hết 73 mục và **không đưa kết quả vào API chọn ngày**.
 
 ## Nguồn đã đối chiếu trong repository
 

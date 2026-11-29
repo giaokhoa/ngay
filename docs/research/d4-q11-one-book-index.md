@@ -76,6 +76,7 @@ theo người/hướng khi sách thực sự yêu cầu. Chỉ mục
 này vẫn **SHADOW**, không nối API production hoặc
 tự sinh khuyến nghị lịch.
 
-Xem [positive witness Q11](d4-q11-native-positive-witness.md),
+Xem [Kị nguồn Q11 theo tháng tiết Q4/Q6](d4-q11-month-factor-witness.md),
+[positive witness Q11](d4-q11-native-positive-witness.md),
 [73 heading gốc](d1-q11-73-han-source-index.md),
 [luồng book-led](../decisions/0013-book-led-core-flows.md).
