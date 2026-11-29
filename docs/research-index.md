@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q11 Can/Chi ngày:** [Chứng cứ Nên Hợi/Tý §33 và Kị Đinh §34 / Giáp §54 từ Can Chi ngày dân sự](research/d4-q11-day-stem-branch-witness.md); không tự coi là phán ngày tốt/xấu.
+
 > **D4 Q11 Thập nhị Trực gốc:** [Quy tắc Kiến trừ Q4 cho Nên Chấp/Thu và Kị Bình/Thu của các mục Q11, không suy ngày tốt](research/d4-q11-twelve-officer-witness.md), bảo vệ ngày giao tiết.
 
 > **D4 một ngày, một nguồn Q10/Q11:** [Lấy factor một lần để dựng chứng cứ lịch Q10 + chỉ mục 73 Dụng sự Q11, không tạo verdict từ raw rule chưa cân](research/d4-q10-q11-one-day-source-bundle.md).

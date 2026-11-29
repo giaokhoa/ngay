@@ -33,4 +33,5 @@ Sáu tests `q11-truc-source-witness.spec.ts`:
 
 **Chưa đầy đủ**: Nên/Kị gốc 73 mục, mệnh đề hợp thành Q11, cân cát–hung, 31 khoản phô chú Q10, ngoại lệ Kị chuyên biệt, Q33/Q34 cá nhân/hướng. Không đưa kết quả sang `calendar/date-selection` production và không nâng `DA_TEST_ORACLE` cho những phần còn chưa khóa.
 
-Xem [một bundle ngày thực Q10/Q11](d4-q10-q11-one-day-source-bundle.md), [chỉ mục 73 Q11](d4-q11-one-book-index.md), [chứng cứ tháng Q4/Q6](d4-q11-month-factor-witness.md).
+Xem [Can Chi ngày Q11 phân biệt Trực theo tháng](d4-q11-day-stem-branch-witness.md),
+[một bundle ngày thực Q10/Q11](d4-q10-q11-one-day-source-bundle.md), [chỉ mục 73 Q11](d4-q11-one-book-index.md), [chứng cứ tháng Q4/Q6](d4-q11-month-factor-witness.md).

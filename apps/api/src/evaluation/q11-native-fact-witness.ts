@@ -2,6 +2,7 @@ import { QuyTacDungSu, TacDongDungSu } from '../activities/activity-rule';
 import { DungSuService } from '../activities/activities.service';
 import { CanChi } from '../calendar/domain/sexagenary-cycle';
 import { DiaChi } from '../calendar/domain/earthly-branch';
+import { ThienCan } from '../calendar/domain/heavenly-stem';
 import { TietKhi } from '../calendar/domain/solar-term';
 import { ThapNhiTruc } from '../calendar/domain/twelve-officer';
 import { tinhThapNhiTruc } from '../calendar/twelve-officer';
@@ -34,13 +35,15 @@ export interface ChungCuChiThangQ11 {
  */
 export interface DauVetDieuKienNguonQ11 {
   maRule: string;
-  loaiDieuKien: 'YEU_TO' | 'TRUC';
+  loaiDieuKien: 'YEU_TO' | 'TRUC' | 'CHI_NGAY' | 'CAN_NGAY';
   maYeuTo?: MaYeuTo;
   maTruc?: ThapNhiTruc;
+  maChiNgay?: DiaChi;
+  maCanNgay?: ThienCan;
   tacDong: TacDongDungSu;
   nguonQ11: readonly ThamChieuNguon[];
   nguonYeuTo: readonly ThamChieuNguon[];
-  nguonLich?: readonly ['Q4:建除十二神'];
+  nguonLich?: readonly ['Q4:建除十二神'] | readonly ['LICH:CAN_CHI_NGAY_DAN_SU'];
 }
 
 /** Prior API name retained for existing witness consumers. */
@@ -71,8 +74,10 @@ export interface ChungCuTungRuleQ11 {
  * 鳴吠/鳴吠對. With a verified solar-term month witness, it can ALSO
  * admit Q4 月厭 and Q6 往亡 from their pinned 12×12 tables. Even with
  * both classes, it admits Q4 建除 twelve-officer source rules only when
- * the entire day's solar-term month branch is stable. It cannot prove
- * NEGATIVE absence, other Q11 rules, completeness or Q10 precedence.
+ * the entire day's solar-term month branch is stable. It also admits
+ * original Q11 rules for a fixed day stem/branch from the SAME shared
+ * civil-date Can-Chi calculation. It cannot prove NEGATIVE absence,
+ * remaining complex Q11 rules, completeness or Q10 precedence.
  */
 export function layChungCuTungRuleNguonQ11(
   muc: MucNguonDungSuQ11,
@@ -115,6 +120,30 @@ export function layChungCuTungRuleNguonQ11(
         nguonQ11: rule.nguon,
         nguonYeuTo: [],
         nguonLich: ['Q4:建除十二神'],
+      };
+      if (rule.tacDong === TacDongDungSu.NEN) nen.push(trace);
+      else if (rule.tacDong === TacDongDungSu.KY) ky.push(trace);
+      continue;
+    }
+    // Fixed Can/Chi day conditions from the ORIGINAL Q11 usage text.
+    // This uses the same TinhLichService.tinhCanChiNgay(date) evidence
+    // as the Q10/Q11 shared bundle; not the month branch or a star.
+    if (rule.dieuKien.loai === 'CHI_NGAY' || rule.dieuKien.loai === 'CAN_NGAY') {
+      const match =
+        rule.dieuKien.loai === 'CHI_NGAY'
+          ? rule.dieuKien.chi === canChiNgay.chi
+          : rule.dieuKien.can === canChiNgay.can;
+      if (!match) continue;
+      const trace: DauVetDieuKienNguonQ11 = {
+        maRule: rule.ma,
+        loaiDieuKien: rule.dieuKien.loai,
+        ...(rule.dieuKien.loai === 'CHI_NGAY'
+          ? { maChiNgay: canChiNgay.chi }
+          : { maCanNgay: canChiNgay.can }),
+        tacDong: rule.tacDong,
+        nguonQ11: rule.nguon,
+        nguonYeuTo: [],
+        nguonLich: ['LICH:CAN_CHI_NGAY_DAN_SU'],
       };
       if (rule.tacDong === TacDongDungSu.NEN) nen.push(trace);
       else if (rule.tacDong === TacDongDungSu.KY) ky.push(trace);
