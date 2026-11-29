@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q11 §7 覃恩肆赦 / ÂN SÂU, ĐẠI XÁ — 9 NGHI, VÔ KỊ, CHƯA ĐỦ ORACLE:** [Việt T1 tr.845/PDF p852, Hán WYG_011-7b: exact 宜天徳…天願王日開日 và 忌無](research/d4-q11-amnesty-section-07.md). Thiên Ân Q5, Khai Nhật Q4 kiểm được, 7 Nghi khác UNKNOWN. 720 tổ hợp/365 ngày/36 giao tiết; **14/73 đủ chữ Q11, vẫn 10/73 đủ ngày không giao tiết, Q10 0/31 full-day**.
+
 > **D4 Q11 §§11/14 — CÙNG 11 NGHI, VÔ KỊ, NHƯNG CHƯA ĐỦ ORACLE NGÀY:** [Việt T1 tr.847/PDF p854, Hán WYG_011-9a/9b: 宜天徳…陽徳隂徳…開日, 忌無](research/d4-q11-no-ji-headings-11-14.md). 720 tổ hợp, 365 ngày, 36 giao tiết; Dương Đức/Âm Đức và 7 yếu tố khác vẫn UNKNOWN. **13/73 Q11 đủ văn bản, chỉ 10/73 đủ điều kiện ngày ổn định, Q10 0/31 full-day**.
 
 > **D4 Q11 §31 KÊ GIƯỜNG — 1 NÊN NGUY, 14 KỊ:** [Việt T1 tr.852/PDF p859, Hán Q11 WYG_011-15a; Thiên Lại Q6 T1 p500, Ngũ Mộ Q5 T1 p435, Chi ngày 申日](research/d4-q11-bed-placement-section-31.md). 720 tổ hợp, 365 ngày, 36 giao tiết; **11/73 Q11 đủ chữ, 10/73 đủ điều kiện ngày ổn định, Q10 0/31 full-day**. Không cho chọn ngày.

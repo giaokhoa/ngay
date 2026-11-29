@@ -678,6 +678,11 @@ const CHAN_CAP_NEN_11_14 = [
   { chuHan: '開日', loai: 'TRUC', ma: 'KHAI' },
 ] as const;
 
+// The exact §7 宜 text is the nine-token subset of §11/14's Yi:
+const AN_SAU_DAI_XA_NEN = CHAN_CAP_NEN_11_14.filter(
+  (x) => x.chuHan !== '陽徳' && x.chuHan !== '隂徳',
+);
+
 const originalNguonTronMucQ11: Readonly<
   Record<
     string,
@@ -701,6 +706,16 @@ const originalNguonTronMucQ11: Readonly<
     }
   >
 > = {
+  'Q11:SECTION_07': {
+    name: '覃恩肆赦',
+    hanPage: '7b',
+    vietPage: 845,
+    nen: '宜天徳月徳天徳合月徳合天恩天赦天願王日開日',
+    ky: '忌無',
+    sourceOnly: true,
+    yi: AN_SAU_DAI_XA_NEN,
+    ji: [],
+  },
   'Q11:SECTION_11': {
     name: '施恩惠恤孤惸',
     hanPage: '9a',
@@ -956,13 +971,27 @@ export function kiemTraChungNhanTronNguonQ11(
     // The exact 1 Yi + 10 Ji of §13 is a genuine source-only heading.
     // No legacy rule is manufactured, but a Q5 fixed CanChi Yi leaf
     // remains decidable across a changing-month Jie.
-    if (maMucNguon === 'Q11:SECTION_11' || maMucNguon === 'Q11:SECTION_14') {
+    if (
+      maMucNguon === 'Q11:SECTION_07' ||
+      maMucNguon === 'Q11:SECTION_11' ||
+      maMucNguon === 'Q11:SECTION_14'
+    ) {
       // Both headings have the exact same eleven original Yi and 忌無,
       // but source oracles for 陽徳/隂徳 are explicitly MISSING.
       if (complete || certificate.cacMenhDeKy.length !== 0) return false;
       if (
-        certificate.cacMenhDeNen[7]?.loai !== 'CHUA_KHOA' ||
-        certificate.cacMenhDeNen[8]?.loai !== 'CHUA_KHOA'
+        maMucNguon !== 'Q11:SECTION_07' &&
+        (certificate.cacMenhDeNen[7]?.loai !== 'CHUA_KHOA' ||
+          certificate.cacMenhDeNen[8]?.loai !== 'CHUA_KHOA')
+      )
+        return false;
+      // The seven named gods not admitted to source-day proof remain
+      // UNKNOWN. §11/14 additionally keep 陽徳 and 隂徳 UNKNOWN.
+      const admitted = maMucNguon === 'Q11:SECTION_07' ? [4, 8] : [4, 10];
+      if (
+        certificate.cacMenhDeNen.some(
+          (c, i) => !admitted.includes(i) && c.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU',
+        )
       )
         return false;
       return ['CHUA_CO_ORACLE_DINH_NGAY_YEU_TO', 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET'].includes(
@@ -1017,6 +1046,7 @@ function kiemTraVetTronMucQ11(detail: NonNullable<ChungCuNgayQ11Api['chiTietMucD
       detail.soDieuKienKyNguon === 0 &&
       detail.lyDoChuaDuKetLuan.includes('Q11_CHUA_CO_CROSSWALK') &&
       ([
+        'Q11:SECTION_07',
         'Q11:SECTION_11',
         'Q11:SECTION_13',
         'Q11:SECTION_14',
