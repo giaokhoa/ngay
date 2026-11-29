@@ -54,7 +54,7 @@ describe('D4 shadow — Q10 鋪註條例 khoản 02–06 theo đúng nguồn', (
       lyDo: 'CAT_THANG_KHONG_CHU_KY',
     });
     expect(input.chuKy).toBe(true);
-    expect(result.phamVi).toBe('SHADOW_Q10_KHOAN_02_11_CO_GIOI_HAN');
+    expect(result.phamVi).toBe('SHADOW_Q10_KHOAN_02_13_CO_GIOI_HAN');
   });
 
   it('PC04: gặp Đức vẫn Kị thì giữ Kị kể cả cát thắng', () => {
@@ -285,7 +285,7 @@ describe('D4 Q10 PC07–11: chỉ dùng điều kiện đã khóa, chặn nhóm 
     expect(KHOAN_CAN_TACH_TAC_VU_Q10.every((item) => item.chanRuntime)).toBe(true);
     expect(KHOAN_CAN_TACH_TAC_VU_Q10[0]?.nhomHan).toEqual(['開渠', '穿井']);
     expect(KHOAN_CAN_TACH_TAC_VU_Q10[2]?.nhomHan).toEqual(['剃頭', '整容']);
-    expect(QUAN_HE_CHAN_NEN_Q10).toHaveLength(2);
+    expect(QUAN_HE_CHAN_NEN_Q10).toHaveLength(3);
     expect(QUAN_HE_CHAN_NEN_Q10[0]?.maNenBiChan).toEqual(['Q11:SECTION_02', 'Q11:SECTION_03']);
   });
 
