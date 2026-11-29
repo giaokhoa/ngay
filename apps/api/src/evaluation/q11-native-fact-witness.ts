@@ -10,6 +10,8 @@ import { ThapNhiTruc } from '../calendar/domain/twelve-officer';
 import { tinhThapNhiTruc } from '../calendar/twelve-officer';
 import { DINH_NGHIA_O_PHE, DINH_NGHIA_O_PHE_DOI } from '../factors/an-tang-factor-definitions';
 import { kiemTraYeuToTheoChiThangDaKhoa } from '../factors/monthly-source-proof';
+import { kiemTraYeuToTheoTrucDaKhoa } from '../factors/officer-source-proof';
+import { layDacTaYeuToTrucDaKhoaQ11 } from '../factors/q11-officer-verified-registry';
 import { layDacTaYeuToThangDaKhoaQ11 } from '../factors/q11-monthly-verified-registry';
 import { MaYeuTo } from '../factors/domain/factor-code';
 import { YeuToNgay } from '../factors/domain/day-factor';
@@ -100,7 +102,7 @@ export interface ChungCuTungRuleQ11 {
  *
  * This stage admits independently checked Q5 fixed Can-Chi factors
  * 鳴吠/鳴吠對. With a verified solar-term month witness, it can ALSO
- * admit Q4 月厭, Q6 往亡 and the 11 source-oracled Q6 monthly factors. Even with
+ * admit Q4 月厭, Q6 往亡, 11 Q6 monthly tables and 22 Q4 建除 factors. Even with
  * both classes, it admits Q4 建除 twelve-officer source rules only when
  * the entire day's solar-term month branch is stable. It also admits
  * original Q11 rules for a fixed day stem/branch from the SAME shared
@@ -278,11 +280,15 @@ export function layChungCuTungRuleNguonQ11(
     const code = rule.dieuKien.ma;
     const q5 = code === MaYeuTo.O_PHE || code === MaYeuTo.O_PHE_DOI;
     const monthlySpec = layDacTaYeuToThangDaKhoaQ11(code);
-    if (!q5 && !monthlySpec) {
+    const officerSpec = layDacTaYeuToTrucDaKhoaQ11(code);
+    if (!q5 && !monthlySpec && !officerSpec) {
       soRuleChuaDuPhuongPhap += 1;
       continue;
     }
-    if (monthlySpec && (!chiThang || chiThang.tietKhiDoiChiThangTrongNgay.length)) {
+    if (
+      (monthlySpec || officerSpec) &&
+      (!chiThang || chiThang.tietKhiDoiChiThangTrongNgay.length)
+    ) {
       // A month-changing Jie invalidates EVERY whole-day monthly witness,
       // not only 月厭 and 往亡. Fixed Q5 Can-Chi witnesses remain independent.
       soRuleChuaDuPhuongPhap += 1;
@@ -317,12 +323,21 @@ export function layChungCuTungRuleNguonQ11(
         continue;
       }
     } else {
-      const proof = kiemTraYeuToTheoChiThangDaKhoa(
-        monthlySpec!,
-        yeuTo,
-        chiThang!.chiThangTheoTiet,
-        canChiNgay.chi,
-      );
+      // One verified fact path per source family: Q6 month table, Q4 month
+      // relations or Q4 建除 officer position. No Q11-specific star formula.
+      const proof = monthlySpec
+        ? kiemTraYeuToTheoChiThangDaKhoa(
+            monthlySpec,
+            yeuTo,
+            chiThang!.chiThangTheoTiet,
+            canChiNgay.chi,
+          )
+        : kiemTraYeuToTheoTrucDaKhoa(
+            officerSpec!,
+            yeuTo,
+            chiThang!.chiThangTheoTiet,
+            canChiNgay.chi,
+          );
       if (!proof.coYeuTo) continue;
       if (!proof.daKhoaNguon || !factor) {
         soRuleChuaDuNguon += 1;

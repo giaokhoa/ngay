@@ -180,6 +180,8 @@ Prototype không thay thế verification của engine.
 5. REST adapter versioned cho calendar, annotations, lookup, selection
    search, source trace. API con cũ chưa xóa.
 
+**TIẾN ĐỘ D4 Q4 TRỰC-FACTOR (29/11/2026):** [22 factor Quyển 4 theo Thập nhị Trực, cùng Q11 source-witness và Q10 consistency gate](research/d4-q11-q4-officer-factor-witness.md), nâng số rule code đọc được 286→325, còn 299 chưa method; không phải phần trăm hoàn tất sách.
+
 **TIẾN ĐỘ D4 Q6 REGISTRY (29/11/2026):** [11 bảng Q6 12×12 có oracle Hán, dùng cùng một source-witness registry cho Q11](research/d4-q11-q6-monthly-registry-witness.md), mở phép đọc 147→286 rule code đã source-lock, còn 338 rule chưa có method; không tính phần trăm hoàn tất sách.
 
 **TIẾN ĐỘ D4 KIỂM KÊ Q11 (29/11/2026):** [Kiểm kê rule đã có theo 73 mục, source Q11 đã khóa/nguồn ngoài Q11 và method được đọc/chưa được đọc](research/d4-q11-rule-implementation-coverage-audit.md); không suy số rule code thành phần trăm hoàn tất sách.

@@ -2,6 +2,7 @@ import { DungSuService } from '../activities/activities.service';
 import { QuyTacDungSu } from '../activities/activity-rule';
 import { MaYeuTo } from '../factors/domain/factor-code';
 import { layDacTaYeuToThangDaKhoaQ11 } from '../factors/q11-monthly-verified-registry';
+import { layDacTaYeuToTrucDaKhoaQ11 } from '../factors/q11-officer-verified-registry';
 import { DANH_MUC_73_DUNG_SU_Q11 } from '../sources/hiep-ky-q11-73-sections';
 import { sourceRuleQ11DaKhoa } from './q11-native-fact-witness';
 
@@ -50,7 +51,8 @@ export function coPhepDocTungDieuKienNguonQ11(rule: QuyTacDungSu): boolean {
       return (
         rule.dieuKien.ma === MaYeuTo.O_PHE ||
         rule.dieuKien.ma === MaYeuTo.O_PHE_DOI ||
-        layDacTaYeuToThangDaKhoaQ11(rule.dieuKien.ma) !== null
+        layDacTaYeuToThangDaKhoaQ11(rule.dieuKien.ma) !== null ||
+        layDacTaYeuToTrucDaKhoaQ11(rule.dieuKien.ma) !== null
       );
     default:
       return false;

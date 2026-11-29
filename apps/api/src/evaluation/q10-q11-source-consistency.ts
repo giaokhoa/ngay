@@ -1,6 +1,8 @@
 import { CanChi } from '../calendar/domain/sexagenary-cycle';
 import { ThapNhiTruc } from '../calendar/domain/twelve-officer';
 import { MaYeuTo } from '../factors/domain/factor-code';
+import { layDacTaYeuToThangDaKhoaQ11 } from '../factors/q11-monthly-verified-registry';
+import { layDacTaYeuToTrucDaKhoaQ11 } from '../factors/q11-officer-verified-registry';
 import { YeuToNgay } from '../factors/domain/day-factor';
 import { DANH_MUC_73_DUNG_SU_Q11 } from '../sources/hiep-ky-q11-73-sections';
 import type { BoChungCuQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
@@ -99,18 +101,36 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
         throw new Error('Quy tắc Q11 không giữ nguồn gốc riêng');
       }
       switch (trace.loaiDieuKien) {
-        case 'YEU_TO':
+        case 'YEU_TO': {
           if (!trace.maYeuTo || !sourceMa.has(trace.maYeuTo)) {
             throw new Error('Chứng cứ thần sát Q11 không tồn tại trong lần tính chung');
           }
           if (
             (trace.maYeuTo === MaYeuTo.NGUYET_YEM && !nguyetYem) ||
             (trace.maYeuTo === MaYeuTo.VANG_VONG && !vangVong) ||
-            (giaoTiet && [MaYeuTo.NGUYET_YEM, MaYeuTo.VANG_VONG].includes(trace.maYeuTo))
+            (giaoTiet &&
+              (layDacTaYeuToThangDaKhoaQ11(trace.maYeuTo) !== null ||
+                layDacTaYeuToTrucDaKhoaQ11(trace.maYeuTo) !== null))
           ) {
             throw new Error('Q10/Q11 mâu thuẫn chứng cứ thần sát tháng');
           }
+          const officerSpec = layDacTaYeuToTrucDaKhoaQ11(trace.maYeuTo);
+          if (officerSpec) {
+            const definitions = officerSpec.danhMuc.filter((def) => def.ma === trace.maYeuTo);
+            if (
+              definitions.length !== 1 ||
+              !definitions[0]!.viTri.some(
+                (position) =>
+                  position.truc === q10.ngay.trucTaiGiuaNgay &&
+                  (!position.chiThangApDung ||
+                    position.chiThangApDung.includes(q10.ngay.chiThangTaiGiuaNgay)),
+              )
+            ) {
+              throw new Error('Q10/Q11 mâu thuẫn sao nguồn Q4 theo Thập nhị Trực');
+            }
+          }
           break;
+        }
         case 'TRUC':
           if (giaoTiet || trace.maTruc !== q10.ngay.trucTaiGiuaNgay) {
             throw new Error('Q10/Q11 mâu thuẫn Thập nhị Trực');

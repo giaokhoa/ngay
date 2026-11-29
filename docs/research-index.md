@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 22 thần sát Q4 theo Kiến trừ:** [Một nguồn Trực–thần sát có oracle 12×12 để mở thêm 39 rule gốc Q11, không biến witness thành ngày tốt](research/d4-q11-q4-officer-factor-witness.md).
+
 > **D4 một registry 11 bảng Q6 có oracle:** [Dùng chung nguồn tháng/Chi ngày để mở thêm 139 phép đọc rule gốc Q11; vẫn source-only, chưa có ngày tốt](research/d4-q11-q6-monthly-registry-witness.md).
 
 > **D4 kiểm kê rule Q11 đang có:** [Tách 73 mục nguồn thành 38 crosswalk/35 chưa có, phân loại rule Hán–Việt gốc, rule bổ sung Q10 và điều kiện chưa đọc](research/d4-q11-rule-implementation-coverage-audit.md). Đây không phải tỷ lệ hoàn tất sách.
