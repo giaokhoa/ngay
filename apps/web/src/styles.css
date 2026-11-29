@@ -2588,3 +2588,56 @@ button.o-ngay .than-hoang-hac {
     grid-template-columns: 1fr;
   }
 }
+
+/* Public source-verification details (registry-backed, no DB calls). */
+.lk-coverage-summary {
+  margin: -8px 0 20px;
+  padding: 13px 17px;
+  border: 1px solid #d9d2c5;
+  border-radius: 12px;
+  background: #f7f0e6;
+  color: #665a4e;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.lk-volume-list {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+  border-top: 1px solid #e9e0d3;
+}
+
+.lk-volume-list li {
+  padding: 0;
+  border-bottom: 1px solid #eee7dc;
+}
+
+.lk-volume-list details > summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 0;
+  cursor: pointer;
+  list-style-position: inside;
+}
+
+.lk-volume-list details > summary strong {
+  color: #4a3e34;
+  font-size: 13px;
+}
+
+.lk-volume-list details > summary span,
+.lk-volume-loading {
+  color: #867869;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.lk-volume-list details p {
+  margin: 0 0 11px 16px;
+  color: #66584d;
+  font-size: 12px;
+  line-height: 1.6;
+}
