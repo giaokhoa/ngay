@@ -1,5 +1,7 @@
 # Research Index
 
+> **Q11 canonical source index:** [73 headings Hán có nguồn, 38/35 scope, và hiệu đính 11 mốc trang WYG](research/d1-q11-73-han-source-index.md). Không biến 73 mục thành 73 phép chọn ngày.
+
 > **D8 tra cứu nguồn công khai:** [36 quyển/12 nhóm và mức kiểm chứng thực tế lấy từ registry, không công bố nội bộ](research/d8-public-source-registry.md).
 
 > **D4 shadow proof:** [Phép xử lý Phô chú Q10 liên thông (giữ nguyên Kị gốc, không cho suy vòng)](research/d4-q10-annotation-relation-proof.md).

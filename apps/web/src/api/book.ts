@@ -30,6 +30,42 @@ export interface DanhMucSachApi {
   nguonHanQ14FallbackRevision?: string;
 }
 
+/** Mục lục Hán Q11 là dữ liệu nghiên cứu, không phải kết luận chọn ngày. */
+export interface MucDungSuQ11Api {
+  so: number;
+  maMucNguon: string;
+  tieuDeHan: string;
+  tenHan: string;
+  trangHanMoDau: string;
+  coVerticalHienTai: boolean;
+  maVerticalHienTai?: string;
+}
+
+export interface DanhMucDungSuQ11Api {
+  quyen: 11;
+  loai: 'MUC_LUC_NGUON_KHONG_PHAI_RULE_CHON_NGAY';
+  soMuc: number;
+  soMucCoVertical: number;
+  soMucChuaCoVertical: number;
+  muc: readonly MucDungSuQ11Api[];
+}
+
+export async function layDanhMucDungSuQ11(signal?: AbortSignal): Promise<DanhMucDungSuQ11Api> {
+  const response = await fetch('/book/volumes/11/sections', { signal });
+  if (!response.ok) throw new Error(`Không tải được mục lục Q11 (HTTP ${response.status})`);
+  const data = (await response.json()) as DanhMucDungSuQ11Api;
+  if (
+    data.quyen !== 11 ||
+    data.loai !== 'MUC_LUC_NGUON_KHONG_PHAI_RULE_CHON_NGAY' ||
+    data.soMuc !== 73 ||
+    data.muc?.length !== 73 ||
+    data.soMucCoVertical + data.soMucChuaCoVertical !== 73 ||
+    data.muc.filter((m) => m.coVerticalHienTai).length !== data.soMucCoVertical
+  )
+    throw new Error('Mục lục Q11 không khớp 73 sections nguyên thư');
+  return data;
+}
+
 export async function layDanhMucHiepKy(signal?: AbortSignal): Promise<DanhMucSachApi> {
   const response = await fetch('/book/volumes', { signal });
   if (!response.ok) {

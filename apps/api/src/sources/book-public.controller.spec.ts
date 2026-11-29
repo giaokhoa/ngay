@@ -40,6 +40,19 @@ describe('D8 — public book registry, KHÔNG public knowledge DB', () => {
     });
   });
 
+  it('đọc 73 mục Q11 riêng như mục lục, không mở thêm 73 công cụ', () => {
+    const q11 = controller.mucDungSuQ11();
+    expect(q11.quyen).toBe(11);
+    expect(q11.loai).toBe('MUC_LUC_NGUON_KHONG_PHAI_RULE_CHON_NGAY');
+    expect(q11.soMuc).toBe(73);
+    expect(q11.soMucCoVertical).toBe(38);
+    expect(q11.soMucChuaCoVertical).toBe(35);
+    expect(q11.muc[50]).toMatchObject({ so: 51, tenHan: '開市', trangHanMoDau: '20a' });
+    expect(q11.muc[55]).toMatchObject({ so: 56, tenHan: '開渠穿井', coVerticalHienTai: false });
+    expect(q11).not.toHaveProperty('ngayTot');
+    expect(q11).not.toHaveProperty('xepLoai');
+  });
+
   it('từ chối query sai quyển, không tạo tài liệu phán ngày giả', () => {
     for (const item of ['0', '37', '1e2', '-1', 'abc', '01', '1/2']) {
       expect(() => controller.motQuyen(item)).toThrow();
@@ -76,6 +89,12 @@ describe('HTTP /book/volumes — public metadata', () => {
     expect((await q14.json()) as { nguonHan: string }).toMatchObject({
       nguonHan: 'WIKISOURCE_WYG_FALLBACK',
     });
+
+    const q11 = await fetch(url + '/book/volumes/11/sections');
+    expect(q11.status).toBe(200);
+    const sections = (await q11.json()) as { soMuc: number; muc: Array<{ so: number }> };
+    expect(sections.soMuc).toBe(73);
+    expect(sections.muc[72]?.so).toBe(73);
 
     expect((await fetch(url + '/book/volumes/37')).status).toBe(400);
     expect((await fetch(url + '/book/volumes/abc')).status).toBe(400);

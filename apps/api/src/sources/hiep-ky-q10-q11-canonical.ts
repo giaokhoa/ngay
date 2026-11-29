@@ -30,7 +30,7 @@ export const MUC_DUNG_SU_LIEN_KET_Q10_Q11: readonly MucDungSuLienKet[] = [
     aliasHan: ['開市'],
     quyen: 11,
     trangViet: 857,
-    trangHan: '18b',
+    trangHan: '20a',
     maVerticalHienTai: LoaiCongViec.KHAI_TRUONG,
   },
   {
@@ -50,7 +50,7 @@ export const MUC_DUNG_SU_LIEN_KET_Q10_Q11: readonly MucDungSuLienKet[] = [
     aliasHan: ['納財'],
     quyen: 11,
     trangViet: 857,
-    trangHan: '21a',
+    trangHan: '20b',
     maVerticalHienTai: LoaiCongViec.NAP_TAI,
   },
   {
@@ -60,7 +60,7 @@ export const MUC_DUNG_SU_LIEN_KET_Q10_Q11: readonly MucDungSuLienKet[] = [
     aliasHan: ['般移', '移徙'],
     quyen: 11,
     trangViet: 852,
-    trangHan: '14a',
+    trangHan: '14b',
     maVerticalHienTai: LoaiCongViec.DI_CHUYEN,
   },
   {

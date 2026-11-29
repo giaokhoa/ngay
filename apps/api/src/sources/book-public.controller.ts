@@ -1,5 +1,6 @@
 import { BadRequestException, Controller, Get, Param } from '@nestjs/common';
 
+import { DANH_MUC_73_DUNG_SU_Q11, kiemTraDanhMuc73Q11 } from './hiep-ky-q11-73-sections';
 import {
   HO_SO_36_QUYEN_HIEP_KY,
   NHOM_QUYEN_HIEP_KY,
@@ -75,6 +76,21 @@ export class SachHiepKyController {
       quyen,
       nguonHanKanripoRevision: PHIEN_BAN_NGUON_HIEP_KY.hanKanripoRevision,
       nguonHanQ14FallbackRevision: PHIEN_BAN_NGUON_HIEP_KY.hanQ14FallbackRevision,
+    };
+  }
+
+  /** Q11 is an index of book sections, never 73 independent date calculators. */
+  @Get('volumes/11/sections')
+  mucDungSuQ11() {
+    const loi = kiemTraDanhMuc73Q11();
+    if (loi.length) throw new Error(`Q11 registry không nhất quán: ${loi.join('; ')}`);
+    return {
+      quyen: 11 as const,
+      loai: 'MUC_LUC_NGUON_KHONG_PHAI_RULE_CHON_NGAY' as const,
+      soMuc: DANH_MUC_73_DUNG_SU_Q11.length,
+      soMucCoVertical: DANH_MUC_73_DUNG_SU_Q11.filter((item) => item.coVerticalHienTai).length,
+      soMucChuaCoVertical: DANH_MUC_73_DUNG_SU_Q11.filter((item) => !item.coVerticalHienTai).length,
+      muc: DANH_MUC_73_DUNG_SU_Q11,
     };
   }
 

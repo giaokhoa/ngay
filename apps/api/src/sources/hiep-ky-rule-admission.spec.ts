@@ -10,6 +10,7 @@ describe('D1.7 — cổng nạp rule của một hệ thống Hiệp Kỷ', () =
       soQuyenChuaImplement: 13,
       soKhoanPhoChuDaDinhVi: 31,
       soMucDungSuLienKetQ11: 9,
+      soMucDungSuNguonQ11: 73,
       soLinkLienThongChoRuntime: 0,
       soHeadingBienNguyDaDinhVi: 27,
       loi: [],

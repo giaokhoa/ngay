@@ -2641,3 +2641,46 @@ button.o-ngay .than-hoang-hac {
   font-size: 12px;
   line-height: 1.6;
 }
+
+/* Source index Q11: collapsible bibliography, never a grid of 73 tools. */
+.lk-q11-index {
+  margin-top: 18px;
+  padding: 12px;
+  border: 1px solid #ded5c5;
+  border-radius: 10px;
+  background: #f8f3e9;
+}
+
+.lk-q11-index > summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  color: #4c4031;
+}
+
+.lk-q11-index > p {
+  margin: 12px 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.lk-q11-index ol {
+  max-height: 340px;
+  overflow-y: auto;
+  margin: 12px 0 0;
+  padding-left: 28px;
+  border-top: 1px solid #e6ddd0;
+}
+
+.lk-q11-index li {
+  padding: 8px 4px;
+  border-bottom: 1px solid #e8ded1;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.lk-q11-index li small {
+  display: block;
+  color: #807265;
+  font-size: 11px;
+}

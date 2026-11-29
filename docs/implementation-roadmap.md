@@ -98,6 +98,8 @@ canonical upload và Hán bản pin, không copy từ đối thủ.
 
 **TIẾN ĐỘ D1.4 (29/11/2026):** [Q36 anti-oracle: 27 heading Hán, 26 mục Việt, guard theo mệnh đề có nguồn](research/d1-q36-negative-evidence-guard.md). Hiện chỉ mệnh đề “tháng đại lợi hợp hôn” được khóa nghĩa để bác; 26 heading còn lại chưa được tự động thành rule cấm. Runtime evaluator chưa đổi.
 
+**TIẾN ĐỘ D1.3c / D8 (29/11/2026):** [73 section Q11 Hán đã có mục lục máy, 11 mốc trang WYG được hiệu đính](research/d1-q11-73-han-source-index.md); crosswalk 38 vertical/35 source-only, mở API mục lục tra cứu. Đây **không phải** 73 rules hoặc oracle toàn bộ.
+
 **TIẾN ĐỘ D1.3b (29/11/2026):** [9 Q11 canonical IDs + 12 quan hệ Q10 có hướng, scope và ngoại lệ](research/d1-q10-q11-canonical-links.md) đã nối vào cổng kiểm tra nạp rule, **chưa bật runtime**. Không tăng số vertical và chưa chứng nhận đủ 73 mục Q11.
 
 **TIẾN ĐỘ D1.3 (29/11/2026):** [Ma trận 31 khoản Phô chú Q10 và 15 liên hệ Q11](research/d1-q10-pho-chu-clause-matrix.md) đã được đóng thành **source-backed inventory**, chưa có phép runtime. Đã mở trực tiếp Việt Tập I tr. in 835–837 và Hán pin WYG_010-73b..77a. D1.3 vẫn **PARTIAL**, cần identity/operations/precedence/oracle trước khi bật evaluator.
