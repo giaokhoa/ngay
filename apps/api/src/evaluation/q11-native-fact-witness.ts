@@ -523,13 +523,15 @@ export function layChungCuTungRuleNguonQ11(
         )
         .sort();
     if (!muc.maVerticalHienTai) {
-      // Original source §38 has NO 38-vertical adapter. Its bilingual
-      // text can be checked but never invent raw Yi/Ji rule witnesses.
+      // Source-only original §30/§38 have NO legacy 38-vertical adapter.
+      // §30 can fully check two monthly Ji source predicates, but neither
+      // may appear as invented raw rule witnesses or Q10/day verdicts.
       if (
         quyTac.length ||
         nen.length ||
         ky.length ||
-        chungNhanTronMenhDeNguon.daKhoaToanBoMucQ11TrongNgay
+        (muc.maMucNguon === 'Q11:SECTION_38' &&
+          chungNhanTronMenhDeNguon.daKhoaToanBoMucQ11TrongNgay)
       ) {
         throw new Error(
           'Q11 mục gốc chưa có vertical không được tự tạo rule hoặc xác nhận đủ ngày',

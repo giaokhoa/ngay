@@ -686,6 +686,19 @@ const originalNguonTronMucQ11: Readonly<
     ],
     ji: [],
   },
+  'Q11:SECTION_30': {
+    name: '遠迴',
+    hanPage: '15a',
+    vietPage: 852,
+    nen: null,
+    ky: '忌月厭歸忌',
+    sourceOnly: true,
+    yi: [],
+    ji: [
+      { chuHan: '月厭', loai: 'YEU_TO', ma: 'NGUYET_YEM' },
+      { chuHan: '歸忌', loai: 'YEU_TO', ma: 'QUY_KY' },
+    ],
+  },
   'Q11:SECTION_37': {
     name: '療目',
     hanPage: '16b',
@@ -785,14 +798,17 @@ export function kiemTraChungNhanTronNguonQ11(
   const complete = clauses.every((c) => c.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU');
   if (complete !== certificate.daKhoaToanBoMucQ11TrongNgay) return false;
   if (source.sourceOnly) {
-    // The fifth bilingual original is TEXT-LOCKED, not DAY-ORACLE-complete.
-    // Blood Taboo 血忌 has no source-locked Q4/5/6 date method.
-    if (
-      complete ||
-      certificate.cacMenhDeNen.length !== 0 ||
-      certificate.cacMenhDeKy[1]?.loai !== 'CHUA_KHOA'
-    )
-      return false;
+    if (certificate.cacMenhDeNen.length !== 0) return false;
+    if (maMucNguon === 'Q11:SECTION_30') {
+      // Both Q4 月厭 and Q6 歸忌 have 12-month original oracles.
+      // Certificate may be complete ON THE DAY, never a Q10 verdict.
+      return (
+        certificate.trangThai ===
+        (complete ? 'DA_KHOA_MENH_DE_TRONG_NGAY' : 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET')
+      );
+    }
+    // §38 血忌 has no original source date oracle; may never be complete.
+    if (complete || certificate.cacMenhDeKy[1]?.loai !== 'CHUA_KHOA') return false;
     return ['CHUA_CO_ORACLE_DINH_NGAY_YEU_TO', 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET'].includes(
       certificate.trangThai,
     );
@@ -819,16 +835,19 @@ function kiemTraVetTronMucQ11(detail: NonNullable<ChungCuNgayQ11Api['chiTietMucD
   const cert = detail.chungNhanTronMenhDeNguon;
   if (!cert || !kiemTraChungNhanTronNguonQ11(detail.maMucNguon, cert)) return false;
   if (source.sourceOnly) {
-    // ZERO legacy rules: no raw Yi/Ji may be claimed in this source-only
-    // original heading. Status must remain UNKNOWN until 血忌 is sourced.
+    // ZERO legacy rules: neither original heading may issue a raw Ji/Yi
+    // witness. §30 can have a complete original Q11 calendar certificate.
     return (
       detail.nenNguonTungRule.length === 0 &&
       detail.kyNguonTungRule.length === 0 &&
       detail.soDieuKienNenNguon === 0 &&
       detail.soDieuKienKyNguon === 0 &&
-      !cert.daKhoaToanBoMucQ11TrongNgay &&
       detail.lyDoChuaDuKetLuan.includes('Q11_CHUA_CO_CROSSWALK') &&
-      detail.lyDoChuaDuKetLuan.includes('Q11_SECTION_38_HUYET_KI_CHUA_CO_ORACLE_NGAY')
+      (detail.maMucNguon === 'Q11:SECTION_30'
+        ? cert.daKhoaToanBoMucQ11TrongNgay ||
+          detail.lyDoChuaDuKetLuan.includes('Q11_CHUA_KHOA_TOAN_BO_MENH_DE')
+        : !cert.daKhoaToanBoMucQ11TrongNgay &&
+          detail.lyDoChuaDuKetLuan.includes('Q11_SECTION_38_HUYET_KI_CHUA_CO_ORACLE_NGAY'))
     );
   }
   const compare = (
@@ -1047,7 +1066,7 @@ export async function layChungCuNguonQ11TheoNgay(
         row.duocKetLuanNgay !== false,
     ) ||
     !Array.isArray(result.mucDaKhoaTronNguonQ11) ||
-    result.mucDaKhoaTronNguonQ11.length > 4 ||
+    result.mucDaKhoaTronNguonQ11.length > 5 ||
     new Set(result.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).size !==
       result.mucDaKhoaTronNguonQ11.length ||
     result.mucDaKhoaTronNguonQ11.some(

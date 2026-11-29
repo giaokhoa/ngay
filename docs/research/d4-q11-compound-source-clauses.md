@@ -28,6 +28,8 @@ Bản Việt thể hiện rõ quan hệ **“lại… với… gộp vào”**; 
 
 Ngày→mục và mục→ngày dùng **cùng một object** trong source bundle hiện hữu; một lượt tính thần sát/ngày; mục §12 **không có crosswalk** vẫn có câu nguồn. API có thêm `mucCoCauGhep` (bốn mục) và `chiTietMucDaChon.menhDeToHop` trong endpoint **đang có** `/book/volumes/11/day-source-evidence`. Web khóa chính xác bốn mẫu nguồn và hiển thị hai nhóm, luôn cảnh báo **chưa phải Nên / chưa đủ quyền chọn ngày**. Không sinh route/vertical/engine mới.
 
+> **Cập nhật sau §30:** việc chứng nhận toàn nguồn của §30 đưa số mục đủ văn bản lên **6/73**, đủ điều kiện ngày ổn định lên **5/73**; bốn câu ghép trong tài liệu này vẫn **chỉ** chứng nhận cấu trúc, không tăng độ phủ. [§30](d4-q11-return-home-section-30.md).
+
 ## Kiểm chứng độc lập và phạm vi chưa hoàn tất
 
 - Test chữ Hán, trang Việt–Hán và offset/nhóm **độc lập** với mảng runtime, gồm cả token đầu tiên bị ngữ pháp cấm phát raw Nên.

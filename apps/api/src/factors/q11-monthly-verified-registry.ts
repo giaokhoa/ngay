@@ -11,6 +11,7 @@ import { DINH_NGHIA_YEU_TO_QUAN_HE_THANG_QUYEN_4 } from './q4-shared-position-de
 import { DINH_NGHIA_BLOCKER_CUOI_HOI_QUYEN_6 } from './q6-wedding-blocker-definitions';
 import { DINH_NGHIA_CAC_THAN_TE_TU_QUYEN_6 } from './q6-ritual-factor-definitions';
 import { DINH_NGHIA_DU_HOA } from './q6-du-hoa-definition';
+import { DINH_NGHIA_QUY_KY } from './moving-factor-definitions';
 import { DINH_NGHIA_THO_PHU_TIN } from './earthwork-factor-definitions';
 
 /**
@@ -98,6 +99,18 @@ export function layDacTaYeuToThangDaKhoaQ11(ma: MaYeuTo): DacTaNguonYeuToTheoChi
       quyen: 4,
       tenHan: q4Name,
       danhMuc: DINH_NGHIA_YEU_TO_QUAN_HE_THANG_QUYEN_4,
+    };
+  }
+  // Q6 歸忌 WYG_006-63b/64a: 孟月丑、仲月寅、季月子.
+  // Printed Việt I p547 circle confirms exactly the same 12 month branches.
+  // A direct Q6 day oracle, not the distinct 月厭 in Q4.
+  if (ma === MaYeuTo.QUY_KY) {
+    return {
+      ma,
+      ten: 'Quy Kị',
+      quyen: 6,
+      tenHan: '歸忌',
+      danhMuc: [DINH_NGHIA_QUY_KY],
     };
   }
   if (ma === MaYeuTo.NGUYET_YEM) {

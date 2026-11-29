@@ -302,6 +302,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
     // can carry full-clause proof; all other Q11 headings MUST remain null.
     const bookContracts: Readonly<Record<string, readonly QuyTacDungSu[]>> = {
       'Q11:SECTION_17': QUY_TAC_NHAP_HOC,
+      'Q11:SECTION_30': [], // source-only 遠迴; Q4 月厭, Q6 歸忌 verified without vertical
       'Q11:SECTION_37': QUY_TAC_CHUA_MAT,
       'Q11:SECTION_38': [], // source-only original 針刺: no mapped vertical
       'Q11:SECTION_59': QUY_TAC_QUET_DON_NHA_CUA,
@@ -343,7 +344,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
                 : 'OTHER:' + c.maRule,
           )
           .sort();
-      if (row.maMucNguon === 'Q11:SECTION_38') {
+      if (row.maMucNguon === 'Q11:SECTION_30' || row.maMucNguon === 'Q11:SECTION_38') {
         // This original heading has NO legacy activity adapter. A source
         // certificate is allowed, but any rule Yi/Ji witness is fabricated.
         if (
@@ -351,9 +352,9 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
           original.maVerticalHienTai !== undefined ||
           row.nenCoChungCu.length ||
           row.kyCoChungCu.length ||
-          expectedWholeSource.daKhoaToanBoMucQ11TrongNgay
+          (row.maMucNguon === 'Q11:SECTION_38' && expectedWholeSource.daKhoaToanBoMucQ11TrongNgay)
         ) {
-          throw new Error('Q11 §38 chưa có vertical và oracle 血忌 nên không thể phô chú');
+          throw new Error('Q11 §30/38 nguồn không vertical không thể giả rule hoặc phô chú');
         }
       } else if (
         JSON.stringify(expected(expectedWholeSource.cacMenhDeNen)) !==
