@@ -42,7 +42,8 @@ Mọi chứng cứ phụ thuộc ngày/thần sát được truyền bằng **m�
 5. PC17/PC20 chạy trên các source section Q11 **không bắt buộc có vertical**:
    Kết hôn nhân → bốn nghi lễ liên quan, Giải trừ → hai việc chỉnh dung.
    Chỉ lược `chuKy` khi nguồn cân bằng không Kị; Đức vẫn Kị thì giữ.
-6. PC15 nhận riêng cờ **Vãng vong**; PC16 nhận ngữ cảnh **Nguyệt yếm**
+6. PC15 có [bộ dựng chứng cứ Vãng vong Q6 theo ngày thực](d4-q10-pc15-real-day-evidence.md)
+   qua cùng context Q10; PC16 nhận ngữ cảnh **Nguyệt yếm**
    gồm ba trạng thái UNKNOWN/VERIFIED_NO/VERIFIED_YES để chặn chú Nên
    ở bốn nhóm công vụ và đổi chữ **Tuyên** thành **Bố** nếu đủ Nên.
    Cả hai là projection chú lịch, không tạo Nên gốc.

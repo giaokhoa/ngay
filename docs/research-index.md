@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q10 Vãng vong ngày thực:** [Dùng factor service Q6, oracle 12×12, source Việt–Hán để cấp PC15 vào cùng ngày Khai PC27](research/d4-q10-pc15-real-day-evidence.md). Không dựng Nên nguồn Q11.
+
 > **D4 chứng cứ ngày Khai thực tế:** [Dùng cùng calendar service + Q4 12×12, bảo vệ ngày giao tiết không xác minh cả ngày](research/d4-q10-pc27-real-day-evidence.md). Chỉ cấp context PC27, chưa có Q11 facts thực tế.
 
 > **D4 Q10 PC28 partial:** [Tứ kị/Tứ cùng gặp Minh phệ/đối: không chú Nên Phá thổ/Khải toản khi tổ hợp đã khóa, chưa động Kị](research/d4-q10-pc28-partial-bark.md).
