@@ -299,7 +299,7 @@ describe('D4 Q11 §47 鼓鑄: one no-Yi bilingual source with all TEN original J
       const b = bundle(date);
       const original = row(b);
       const proof = original.chungNhanTronMenhDeNguon!;
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(22);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(23);
       expect(original.nenCoChungCu).toEqual([]);
       expect(original.kyCoChungCu).toEqual([]);
       expect(original.daKhoaToanBoMucQ11).toBe(false);

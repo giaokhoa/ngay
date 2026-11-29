@@ -146,6 +146,7 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       'Q11:SECTION_30',
       'Q11:SECTION_31',
       'Q11:SECTION_37',
+      'Q11:SECTION_45',
       'Q11:SECTION_47',
       'Q11:SECTION_48',
       'Q11:SECTION_49',
@@ -621,6 +622,96 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     expect(proof.cacMenhDeNen[0]?.ketQuaDieuKien).not.toBe('CHUA_DU_CHUNG_CU');
     expect(proof.cacMenhDeKy.every((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU')).toBe(true);
     expect(jie.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).not.toContain('Q11:SECTION_13');
+  });
+
+  it('§45 豎柱上梁: 11 Yi/14 Ji source contract, trigram-month unknown and Q10 veto', () => {
+    const id = 'Q11:SECTION_45';
+    const response = ctrl().xemChungCuNgay('2026-11-29', tz, id);
+    const row = response.chiTietMucDaChon!;
+    const cert = row.chungNhanTronMenhDeNguon!;
+    expect(row).toMatchObject({
+      maMucNguon: id,
+      tenHan: '豎柱上梁',
+      nenNguonTungRule: [],
+      kyNguonTungRule: [],
+      soDieuKienNenNguon: 0,
+      soDieuKienKyNguon: 0,
+      duocKetLuanNgay: false,
+    });
+    expect(cert).toMatchObject({
+      maMucNguon: id,
+      tenHan: '豎柱上梁',
+      trangHanMoDau: '18b',
+      trangViet: 855,
+      chuHanNen: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳三合開日',
+      chuHanKy: '忌月建月破平日收日閉日劫煞災煞月煞月刑月厭大時天吏四廢五墓',
+      soMenhDeKyGoc: 14,
+      daKhoaVanBanHaiChungBan: true,
+      daKhoaToanBoMucQ11TrongNgay: true,
+      trangThai: 'DA_KHOA_MENH_DE_TRONG_NGAY',
+      duocKetLuanNgay: false,
+    });
+    expect(cert.cacMenhDeNen.map((x) => x.chuHan)).toEqual([
+      '天徳',
+      '月徳',
+      '天徳合',
+      '月徳合',
+      '天赦',
+      '天願',
+      '月恩',
+      '四相',
+      '時徳',
+      '三合',
+      '開日',
+    ]);
+    expect(cert.cacMenhDeKy.map((x) => x.chuHan)).toEqual([
+      '月建',
+      '月破',
+      '平日',
+      '收日',
+      '閉日',
+      '劫煞',
+      '災煞',
+      '月煞',
+      '月刑',
+      '月厭',
+      '大時',
+      '天吏',
+      '四廢',
+      '五墓',
+    ]);
+    expect(
+      [...cert.cacMenhDeNen, ...cert.cacMenhDeKy].every(
+        (x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU',
+      ),
+    ).toBe(true);
+    expect(response.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).toContain(id);
+    expect(row.lyDoChuaDuKetLuan).toContain('Q11_CHUA_CO_CROSSWALK');
+    expect(row.lyDoChuaDuKetLuan).toContain('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE');
+    expect(row.lyDoChuaDuKetLuan).not.toContain('Q11_CHUA_KHOA_TOAN_BO_MENH_DE');
+    expect(response.duocKetLuanNgay).toBe(false);
+    expect(response).not.toHaveProperty('ngayTot');
+
+    const directional = ctrl().xemChungCuNgay('2026-03-25', tz, id);
+    const trigram = directional.chiTietMucDaChon!.chungNhanTronMenhDeNguon!;
+    expect(trigram.trangThai).toBe('CHUA_CO_ORACLE_DINH_NGAY_YEU_TO');
+    expect(
+      trigram.cacMenhDeNen.filter((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU'),
+    ).toHaveLength(2);
+    expect(trigram.cacMenhDeNen[0]?.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
+    expect(trigram.cacMenhDeNen[2]?.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
+    expect(trigram.cacMenhDeKy.every((x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU')).toBe(true);
+    expect(trigram.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+    expect(directional.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).not.toContain(id);
+
+    const jieDate = tinhNgayDanSuTaiMuiGio(terms.tinhThoiDiemTietKhi(2026, TietKhi.LAP_DONG), tz);
+    const boundary = ctrl().xemChungCuNgay(jieDate, tz, id);
+    const atJie = boundary.chiTietMucDaChon!.chungNhanTronMenhDeNguon!;
+    expect(atJie.cacMenhDeNen.every((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU')).toBe(true);
+    expect(atJie.cacMenhDeKy.every((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU')).toBe(true);
+    expect(atJie.trangThai).toBe('CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET');
+    expect(atJie.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+    expect(boundary.duocKetLuanNgay).toBe(false);
   });
 
   it('§28 進人口: 7 Yi and 17 independent Ji with 死神, 天倉, 九空; Q10 veto remains', () => {
@@ -1651,7 +1742,7 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
     >;
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanNen).toBe('宜成日開日');
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanKy).toBe('忌無');
-    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(19);
+    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(20);
     expect(fullResponse.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
       'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
     );
@@ -1663,6 +1754,12 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
         '忌月破平日收日滿日閉日劫煞災煞月煞月刑月厭大時天吏四廢',
       ],
       ['Q11:SECTION_07', '覃恩肆赦', '宜天徳月徳天徳合月徳合天恩天赦天願王日開日', '忌無'],
+      [
+        'Q11:SECTION_45',
+        '豎柱上梁',
+        '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳三合開日',
+        '忌月建月破平日收日閉日劫煞災煞月煞月刑月厭大時天吏四廢五墓',
+      ],
       [
         'Q11:SECTION_28',
         '進人口',

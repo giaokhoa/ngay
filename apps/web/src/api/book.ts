@@ -1023,6 +1023,26 @@ const originalNguonTronMucQ11: Readonly<
       { chuHan: '午日', loai: 'CHI_NGAY', ma: 'NGO' },
     ],
   },
+  'Q11:SECTION_45': {
+    name: '豎柱上梁',
+    hanPage: '18b',
+    vietPage: 855,
+    nen: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳三合開日',
+    ky: '忌月建月破平日收日閉日劫煞災煞月煞月刑月厭大時天吏四廢五墓',
+    sourceOnly: true,
+    yi: [
+      ...HANH_CHINH_NEN_Q11.slice(0, 9),
+      { chuHan: '三合', loai: 'YEU_TO', ma: 'TAM_HOP' },
+      { chuHan: '開日', loai: 'TRUC', ma: 'KHAI' },
+    ],
+    ji: [
+      { chuHan: '月建', loai: 'TRUC', ma: 'KIEN' },
+      ...HANH_CHINH_KY_Q11.slice(0, 3),
+      { chuHan: '閉日', loai: 'TRUC', ma: 'BE' },
+      ...HANH_CHINH_KY_Q11.slice(5),
+      { chuHan: '五墓', loai: 'YEU_TO', ma: 'NGU_MO' },
+    ],
+  },
   'Q11:SECTION_49': {
     name: '經絡',
     hanPage: '19b',
@@ -1193,6 +1213,31 @@ export function kiemTraChungNhanTronNguonQ11(
     // The exact 1 Yi + 10 Ji of §13 is a genuine source-only heading.
     // No legacy rule is manufactured, but a Q5 fixed CanChi Yi leaf
     // remains decidable across a changing-month Jie.
+    if (maMucNguon === 'Q11:SECTION_45') {
+      // §45 11 Yi / 14 Ji. TianDe and TianDeHop are directional
+      // trigrams in four months, not day stems and not false Yi.
+      const unknownYi = certificate.cacMenhDeNen.flatMap((x, i) =>
+        x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU' ? [i] : [],
+      );
+      const unknownJi = certificate.cacMenhDeKy.filter(
+        (x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU',
+      ).length;
+      if (complete)
+        return (
+          unknownYi.length === 0 &&
+          unknownJi === 0 &&
+          certificate.trangThai === 'DA_KHOA_MENH_DE_TRONG_NGAY'
+        );
+      if (certificate.trangThai === 'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO')
+        return (
+          unknownJi === 0 && unknownYi.length === 2 && unknownYi[0] === 0 && unknownYi[1] === 2
+        );
+      return (
+        certificate.trangThai === 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET' &&
+        unknownYi.length === 11 &&
+        unknownJi === 14
+      );
+    }
     if (maMucNguon === 'Q11:SECTION_28') {
       // 進人口 has 7 original Yi / 17 Ji with NO fixed-day
       // exception and NO directional-trigram Q5 factors.
@@ -1397,6 +1442,7 @@ function kiemTraVetTronMucQ11(detail: NonNullable<ChungCuNgayQ11Api['chiTietMucD
         'Q11:SECTION_25',
         'Q11:SECTION_26',
         'Q11:SECTION_28',
+        'Q11:SECTION_45',
         'Q11:SECTION_30',
         'Q11:SECTION_47',
         'Q11:SECTION_48',
@@ -1645,7 +1691,7 @@ export async function layChungCuNguonQ11TheoNgay(
         row.duocKetLuanNgay !== false,
     ) ||
     !Array.isArray(result.mucDaKhoaTronNguonQ11) ||
-    result.mucDaKhoaTronNguonQ11.length > 19 ||
+    result.mucDaKhoaTronNguonQ11.length > 20 ||
     new Set(result.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).size !==
       result.mucDaKhoaTronNguonQ11.length ||
     result.mucDaKhoaTronNguonQ11.some(

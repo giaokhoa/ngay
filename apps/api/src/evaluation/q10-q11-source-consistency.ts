@@ -318,6 +318,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
       'Q11:SECTION_30': [], // source-only 遠迴; Q4 月厭, Q6 歸忌 verified without vertical
       'Q11:SECTION_37': QUY_TAC_CHUA_MAT,
       'Q11:SECTION_38': [],
+      'Q11:SECTION_45': [], // 豎柱上梁: 11 Yi/14 Ji, two trigram-month UNKNOWN
       'Q11:SECTION_47': [], // 鼓鑄; Q4/Q5/Q6/Q20 ten original Ji, no vertical
       'Q11:SECTION_48': [],
       'Q11:SECTION_49': [], // 經絡, 5 Yi/11 Ji, last 庚日 stable Can-day
@@ -382,6 +383,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
           'Q11:SECTION_28',
           'Q11:SECTION_30',
           'Q11:SECTION_38',
+          'Q11:SECTION_45',
           'Q11:SECTION_47',
           'Q11:SECTION_48',
           'Q11:SECTION_49',
