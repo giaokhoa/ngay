@@ -18,14 +18,26 @@ Hán Quyển 11 nói: \`鋪註萬年書則以事為經以神為緯選擇吉日�
 
 **Không** có thuộc tính \`ngayTot\`, \`ngayXau\`, \`xepLoai\` hay \`duDieuKienChonNgay\`. Phạm vi được gắn \`SHADOW_HAI_CHIEU_Q11_CHUNG_CU_NGUON_KHONG_CHON_NGAY\`.
 
+## Dấu vết nguồn chi tiết, không sinh phép luận thứ hai
+
+Phép tra hai chiều còn chiếu **cùng các bản ghi `ChungCuTungRuleQ11` đã tính**:
+
+- `theoNgay[].chiTietMucCoChungCuNguon`: danh sách **thưa**, theo thứ tự sách, chỉ những mục đang có ít nhất một chứng cứ dương tính. Mỗi chứng cứ giữ `maRule`, loại điều kiện (yếu tố/Trực/Can Chi/ngày âm/Thổ vượng), nguồn Q11 Việt–Hán, nguồn yếu tố/lịch nếu có, và trạng thái chưa đủ phép cân.
+- `theoViec.chiTietChungCuTheoNgay`: **tất cả** ngày đã hỏi cho đúng một section Q11, kể cả khi hai danh sách chứng cứ Nên và Kị trống. Bản ghi trống có nghĩa **chưa tìm thấy chứng cứ bằng phương pháp hiện có**, không phải chứng minh ngày không nên/không kị.
+- Khi một mục có chứng cứ ở cả hai chiều, hai projection tham chiếu **cùng bản ghi Q11** từ `lapBoChungCuNguonQ10Q11TheoNgay`; không tái tính factor hoặc dựng lại các nguồn. Các ngày vẫn ở `ngayChuaDuChungCuKetLuan`.
+- Trường cũ `soMucChuaCoQuyTacNguon` là số **35 mục chưa có crosswalk**, **không** phải số mục đã đủ oracle hoặc số ngày không Nên. Kiểm kê đầy đủ rule trong code xem [D4 coverage audit](d4-q11-rule-implementation-coverage-audit.md).
+
+Điều này chỉ phục vụ kiểm thử/giải thích chứng cứ **source-only shadow**, không phải phép hợp nhất 31 khoản Q10 hay đường public trả ngày tốt. Test kiểm cùng mã rule, cùng hai nguồn, thứ tự mục và 30 lần tính factor cho 30 ngày; không có verdict.
+
 ## Bằng chứng kiểm thử
 
-8 tests \`q11-dual-source-query.spec.ts\`:
+9 tests \`q11-dual-source-query.spec.ts\`:
 
 - Cả tháng 11/2026: **30 ngày, 30 lần tính factor**, mỗi ngày chỉ một bundle chứng cứ nguồn, không thêm 73 evaluator.
 - §72 安葬: tập ngày có raw Nên/Kị khớp chính tập \`theoNgay\`, không sinh danh sách ngày tốt.
 - §64 捕捉: chiều ngược khớp kết quả gọi chung \`lapBoChungCuNguonQ10Q11TheoNgay\`; thiếu witness không được suy ngày xấu.
 - §12 宣政事 chưa có crosswalk: không có witness nhưng **30 ngày vẫn chưa đủ kết luận**.
+- Cả hai chiều giữ cùng chứng cứ từng rule Q11 kèm nguồn Việt–Hán; chiều tra việc còn giữ **ngày không có witness** ở trạng thái chưa đủ, và 30 ngày vẫn chỉ tính factor 30 lần.
 - Ngày Lập Xuân ở ba múi giờ: cùng guard giao tiết và cổng nhất quán; không suy ngày Khai cả ngày từ chính ngọ.
 - Chặn ngày sai, trùng/đảo thứ tự/quá 31 ngày, mục Q11 giả và factor Vãng vong bị cố ý làm sai bảng nguồn Q6.
 

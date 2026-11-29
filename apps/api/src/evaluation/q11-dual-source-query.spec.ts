@@ -11,6 +11,7 @@ import { TietKhi } from '../calendar/domain/solar-term';
 import { TinhThoVuongService } from '../calendar/earth-reign.service';
 import { TinhTietKhiService } from '../calendar/solar-term.service';
 import { MaYeuTo } from '../factors/domain/factor-code';
+import { LoaiNguon } from '../sources/source-reference';
 import { TinhYeuToNgayService } from '../factors/factors.service';
 import { traChungCuHaiChieuQ11 } from './q11-dual-source-query';
 import { lapBoChungCuNguonQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
@@ -60,6 +61,7 @@ describe('D4 book-led: ngày→chứng cứ việc và việc→ngày cùng MỘ
     expect(positiveYi.length).toBeGreaterThan(0);
     expect(positiveJi.length).toBeGreaterThan(0);
     expect(result.theoViec?.ngayChuaDuChungCuKetLuan).toEqual(dates());
+    expect(result.theoViec?.chiTietChungCuTheoNgay).toHaveLength(30);
     expect(result.theoViec).not.toHaveProperty('ngayTot');
     expect(result.theoViec).not.toHaveProperty('ngayXau');
   });
@@ -89,7 +91,70 @@ describe('D4 book-led: ngày→chứng cứ việc và việc→ngày cùng MỘ
     expect(result.theoViec?.ngayCoChungCuKyNguon).toEqual([]);
     expect(result.theoViec?.ngayChuaDuChungCuKetLuan).toEqual(dates());
     expect(result.theoNgay.every((x) => x.soMucChuaCoQuyTacNguon === 35)).toBe(true);
+    expect(
+      result.theoViec?.chiTietChungCuTheoNgay.every(
+        (x) =>
+          x.mucNguon.nenCoChungCu.length === 0 &&
+          x.mucNguon.kyCoChungCu.length === 0 &&
+          x.mucNguon.daKhoaToanBoMucQ11 === false,
+      ),
+    ).toBe(true);
     expect(result).not.toHaveProperty('khongNen');
+  });
+
+  it('hai chiều giữ nguyên từng rule và nguồn Việt–Hán; 30 ngày vẫn chỉ 30 lượt factor', () => {
+    const call = vi.fn((ctx: Parameters<TinhYeuToNgayService['tinh']>[0]) => factors.tinh(ctx));
+    const result = traChungCuHaiChieuQ11(
+      dates(),
+      zone,
+      { lich, yeuTo: { tinh: call }, quyTac },
+      'Q11:SECTION_72',
+    );
+    expect(call).toHaveBeenCalledTimes(30);
+    let soVetCoNguon = 0;
+    for (const ngay of result.theoNgay) {
+      const traces = ngay.chiTietMucCoChungCuNguon;
+      expect(traces.map((x) => x.maMucNguon)).toEqual([
+        ...new Set(traces.map((x) => x.maMucNguon)),
+      ]);
+      expect(traces.filter((x) => x.nenCoChungCu.length > 0).map((x) => x.maMucNguon)).toEqual(
+        ngay.maMucCoChungCuNenNguon,
+      );
+      expect(traces.filter((x) => x.kyCoChungCu.length > 0).map((x) => x.maMucNguon)).toEqual(
+        ngay.maMucCoChungCuKyNguon,
+      );
+      for (const muc of traces) {
+        expect(muc.daKhoaToanBoMucQ11).toBe(false);
+        for (const vet of [...muc.nenCoChungCu, ...muc.kyCoChungCu]) {
+          soVetCoNguon++;
+          expect(vet.maRule).toBeTruthy();
+          expect(vet.nguonQ11.every((ref) => ref.quyen === 11 && ref.daXacMinh)).toBe(true);
+          expect(vet.nguonQ11.map((ref) => ref.loaiNguon)).toContain(LoaiNguon.BAN_VIET);
+          expect(vet.nguonQ11.map((ref) => ref.loaiNguon)).toContain(LoaiNguon.HAN_BAN);
+          expect(vet.nguonQ11.every((ref) => ref.tenGoc === muc.tenHan)).toBe(true);
+          if (vet.loaiDieuKien === 'YEU_TO') expect(vet.nguonYeuTo.length).toBeGreaterThan(0);
+        }
+      }
+    }
+    expect(soVetCoNguon).toBeGreaterThan(0);
+
+    const details = result.theoViec!.chiTietChungCuTheoNgay;
+    expect(details.map((x) => x.ngayDanSu)).toEqual(dates());
+    for (const { ngayDanSu, mucNguon } of details) {
+      const onDay = result.theoNgay
+        .find((x) => x.ngayDanSu === ngayDanSu)!
+        .chiTietMucCoChungCuNguon.find((x) => x.maMucNguon === 'Q11:SECTION_72');
+      if (mucNguon.nenCoChungCu.length > 0 || mucNguon.kyCoChungCu.length > 0) {
+        // Same Q11 evidence object, no recomputation or independently inferred trace.
+        expect(onDay).toBe(mucNguon);
+      } else {
+        expect(onDay).toBeUndefined();
+      }
+      expect(mucNguon.maMucNguon).toBe('Q11:SECTION_72');
+      expect(mucNguon.daKhoaToanBoMucQ11).toBe(false);
+    }
+    expect(result.theoViec?.ngayChuaDuChungCuKetLuan).toEqual(dates());
+    expect(result).not.toHaveProperty('ketLuanNgay');
   });
 
   it('ngày Lập Xuân nhiều timezone: giữ unknown cho nguyên tố tháng, không suy date verdict', () => {
