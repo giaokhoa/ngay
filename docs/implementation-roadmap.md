@@ -186,6 +186,8 @@ Prototype không thay thế verification của engine.
 5. REST adapter versioned cho calendar, annotations, lookup, selection
    search, source trace. API con cũ chưa xóa.
 
+**TIẾN ĐỘ D4 Q4 ÂM DƯƠNG BẤT TƯƠNG + 10 RULE CÒN BỊ CHẶN (29/11/2026):** [Âm Dương Bất Tương Q4 là tập Can Chi theo tháng, không phải Chi ngày; 10 rule code còn thiếu có 5 nhóm nguyên nhân nguồn, hiển thị đúng mục tra ngày Q11](research/d4-q4-yinyang-set-unread-source-gates.md). Một phương pháp source-witness chung 613→614/624; không thăng cấp Mẫu Thương, Phục/Xã, Vô Lộc, Thượng Sóc, Sóc–Huyền–Vọng khi chưa qua oracle.
+
 **TIẾN ĐỘ D4 Q4/Q5 8 YẾU TỐ THÁNG–MÙA (29/11/2026):** [Thiên Cẩu (chỉ ngày Tuất tháng Thân), Địa Hỏa, Yếm Đối, Chiêu Diêu, Cửu Khảm, Bát Phong theo bảng hiệu đính, Xúc Thủy Long và Ngũ Hư](research/d4-q4-q5-month-season-families.md). Dùng chung nguồn verifier và một lần factor/ngày; thêm 9 rule code source-read 604→613, chưa đủ nguyên sách/Q10.
 
 **TIẾN ĐỘ D4 Q5 7 CÔNG THỨC (29/11/2026):** [Dân/Vương Nhật theo mùa, Phục Nhật theo Can tháng, Tứ Hao theo Can Chi mùa, Cửu Không theo Chi tháng và hai ngày cố định Trọng Nhật/Ngũ Hợp](research/d4-q5-seven-formulas-source.md). Mở thêm 24 code rule nguồn Q11 580→604, còn 20; KHÔNG đồng nhất code với toàn bộ sách.

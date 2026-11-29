@@ -10,7 +10,7 @@ Do đó `kiemKeRuleNguonQ11` chỉ kiểm kê **các quy tắc hiện có trong 
 
 - `soRuleTrongCode`: số quy tắc lấy từ `DungSuService.layQuyTac`, không phải tổng số mệnh đề của sách.
 - `soRuleCoNguonQ11DaKhoa`: những quy tắc có **cả nguồn Việt và Hán Quyển 11**, đúng tên đề mục, đã xác minh; không mạo danh nguyên bản Q11 bằng một quy tắc bổ sung từ Q10.
-- `soRuleCoPhepDocTungDieuKien`: tập con có kiểu điều kiện hiện được đọc bởi source-witness interpreter, gồm `TRUC`, `CHI_NGAY`, `CAN_NGAY`, `NGAY_AM`, `THO_VUONG`, và bốn yếu tố `O_PHE`, `O_PHE_DOI`, `NGUYET_YEM`, `VANG_VONG`. Có kiểu điều kiện được hỗ trợ **không** đồng nghĩa chứng cứ của ngày đã khớp hoặc toàn đề mục đã đủ nguồn.
+- `soRuleCoPhepDocTungDieuKien`: tập con có kiểu điều kiện hiện được đọc bởi source-witness interpreter, gồm `TRUC`, `CHI_NGAY`, `CAN_NGAY`, `NGAY_AM`, `THO_VUONG`, cùng nhiều họ factor Q4–Q6/Q20 source-locked (Chi tháng, Can ngày, Can Chi, mùa, Trực, tập Can Chi theo tháng, Địa Nang đính chính), từng nguồn có allowlist; không chỉ bốn yếu tố `O_PHE`, `O_PHE_DOI`, `NGUYET_YEM`, `VANG_VONG`. Có kiểu điều kiện được hỗ trợ **không** đồng nghĩa chứng cứ của ngày đã khớp hoặc toàn đề mục đã đủ nguồn.
 - `maRuleChuaCoPhepDoc`: đã khóa nguồn nguyên bản Q11 nhưng điều kiện còn chưa có phương pháp đọc, cần đối chiếu tiếp thay vì lặng lẽ bỏ qua để cho verdict.
 - `maRuleKhongThuocNguonQ11`: quy tắc không đáp ứng chuẩn **nguyên bản Q11** (ví dụ bổ sung Q10, sai tên Hán, chưa xác minh), chứ không kết luận rằng bản thân quy tắc đó vô giá trị.
 
@@ -31,7 +31,7 @@ Các bất biến:
 
 ## Cập nhật theo các registry đã có oracle (29/11/2026)
 
-Sau các nhóm chứng cứ độc lập Q4–Q6 (bảng Chi tháng, Trực, Can/Chi, Can Chi theo mùa, Tứ Trọng, tháng âm, Thổ vượng) và nguồn liên Quyển 20 Nguyệt Phá, phép đọc chung hiện xử lý **613/624 quy tắc mã hóa có nguồn gốc Q11**; còn **11** quy tắc mã hóa có nguồn Q11 chưa đủ phương pháp. Trong tổng 765 quy tắc code, **141** quy tắc không chứng minh được nguồn Q11 gốc. Mọi mục vẫn **chưa được chứng nhận đủ nguyên văn**, và không phát hành ngày tốt. [Nguyệt Phá liên quyển](d4-q11-q20-nguyet-pha-cross-volume.md), [Q5 Can Chi 5 họ](d4-q11-q5-can-chi-families.md), [Chi tiết Q5](d4-q5-shared-witness.md), [chi tiết Q6](d4-q11-q6-monthly-registry-witness.md).
+Sau các nhóm chứng cứ độc lập Q4–Q6 (bảng Chi tháng, Trực, Can/Chi, Can Chi theo mùa, Tứ Trọng, tháng âm, Thổ vượng) và nguồn liên Quyển 20 Nguyệt Phá, phép đọc chung hiện xử lý **614/624 quy tắc mã hóa có nguồn gốc Q11**; còn **10** quy tắc mã hóa có nguồn Q11 chưa đủ phương pháp. Trong tổng 765 quy tắc code, **141** quy tắc không chứng minh được nguồn Q11 gốc. Mọi mục vẫn **chưa được chứng nhận đủ nguyên văn**, và không phát hành ngày tốt. [Nguyệt Phá liên quyển](d4-q11-q20-nguyet-pha-cross-volume.md), [Q5 Can Chi 5 họ](d4-q11-q5-can-chi-families.md), [Chi tiết Q5](d4-q5-shared-witness.md), [chi tiết Q6](d4-q11-q6-monthly-registry-witness.md).
 
 ## Kiểm thử và bước kế tiếp
 

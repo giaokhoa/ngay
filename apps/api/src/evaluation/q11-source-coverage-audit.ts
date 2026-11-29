@@ -3,6 +3,7 @@ import { QuyTacDungSu } from '../activities/activity-rule';
 import { MaYeuTo } from '../factors/domain/factor-code';
 import { layDacTaCanChiQ5DaKhoaQ11 } from '../factors/q5-source-can-chi-proof';
 import { layDacTaNguonQ5MoRong } from '../factors/q5-extended-source-proof';
+import { layDacTaTapCanChiTheoChiThangQ11 } from '../factors/q4-monthly-can-chi-set-source-proof';
 import { layDacTaDiaNangQ6DaKhoa } from '../factors/q6-dianang-corrected-source-proof';
 import { layDacTaNguyetPhaLienQuyenQ11 } from '../factors/q20-cross-volume-monthly-break-proof';
 import { layDacTaYeuToTrucDaKhoaQ11 } from '../factors/q11-officer-verified-registry';
@@ -12,6 +13,7 @@ import {
 } from '../factors/q11-monthly-verified-registry';
 import { DANH_MUC_73_DUNG_SU_Q11 } from '../sources/hiep-ky-q11-73-sections';
 import { sourceRuleQ11DaKhoa } from './q11-native-fact-witness';
+import { layKhoanChanNguonPhepDocQ11, MaChanNguonRuleQ11 } from './q11-unread-source-blockers';
 
 /**
  * Audit IMPLEMENTED rule coverage, never completeness of the original
@@ -30,6 +32,8 @@ export interface MucKiemKeQ11 {
   soRuleCoPhepDocTungDieuKien: number;
   maRuleKhongThuocNguonQ11: readonly string[];
   maRuleChuaCoPhepDoc: readonly string[];
+  /** Source-specific reason codes; no rule bodies exposed to public APIs. */
+  maChanNguonPhepDoc: readonly MaChanNguonRuleQ11[];
 }
 
 export interface BaoCaoKiemKeQ11 {
@@ -63,6 +67,7 @@ export function coPhepDocTungDieuKienNguonQ11(rule: QuyTacDungSu): boolean {
         layDinhNghiaChiNgayQ5DaKhoaQ11(rule.dieuKien.ma) !== null ||
         layDacTaCanChiQ5DaKhoaQ11(rule.dieuKien.ma) !== null ||
         layDacTaNguonQ5MoRong(rule.dieuKien.ma) !== null ||
+        layDacTaTapCanChiTheoChiThangQ11(rule.dieuKien.ma) !== null ||
         layDacTaDiaNangQ6DaKhoa(rule.dieuKien.ma) !== null ||
         layDacTaNguyetPhaLienQuyenQ11(rule.dieuKien.ma) !== null
       );
@@ -90,12 +95,14 @@ export function kiemKeRuleNguonQ11(nguonQuyTac: Pick<DungSuService, 'layQuyTac'>
         soRuleCoPhepDocTungDieuKien: 0,
         maRuleKhongThuocNguonQ11: [],
         maRuleChuaCoPhepDoc: [],
+        maChanNguonPhepDoc: [],
       };
     }
     const rules = nguonQuyTac.layQuyTac(maVertical);
     const known = new Set<string>();
     const khongNguon: string[] = [];
     const chuaPhep: string[] = [];
+    const chanNguon = new Set<MaChanNguonRuleQ11>();
     let coNguon = 0;
     let coPhep = 0;
     for (const rule of rules) {
@@ -110,6 +117,10 @@ export function kiemKeRuleNguonQ11(nguonQuyTac: Pick<DungSuService, 'layQuyTac'>
       coNguon += 1;
       if (!coPhepDocTungDieuKienNguonQ11(rule)) {
         chuaPhep.push(rule.ma);
+        if (rule.dieuKien.loai === 'YEU_TO') {
+          const chan = layKhoanChanNguonPhepDocQ11(rule.dieuKien.ma);
+          if (chan) chanNguon.add(chan.maChan);
+        }
         continue;
       }
       coPhep += 1;
@@ -124,6 +135,7 @@ export function kiemKeRuleNguonQ11(nguonQuyTac: Pick<DungSuService, 'layQuyTac'>
       soRuleCoPhepDocTungDieuKien: coPhep,
       maRuleKhongThuocNguonQ11: khongNguon,
       maRuleChuaCoPhepDoc: chuaPhep,
+      maChanNguonPhepDoc: [...chanNguon],
     };
   });
 

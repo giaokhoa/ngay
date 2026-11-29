@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q4 Âm Dương Bất Tương & 10 nguồn còn chặn:** [Một bảng tập Can Chi theo tháng cho 陰陽不將; năm nhóm lý do Mẫu Thương, Vô Lộc, Thượng Sóc, Phục/Xã, Sóc–Huyền–Vọng hiện đúng mục Q11 trong API tra ngày](research/d4-q4-yinyang-set-unread-source-gates.md). Phép đọc code Q11 613→614/624, không kết luận ngày.
+
 > **D4 Q4/Q5 8 thần sát cùng phương pháp:** [Thiên Cẩu, Địa Hỏa, Yếm Đối/Chiêu Diêu, Cửu Khảm, Bát Phong, Xúc Thủy Long, Ngũ Hư](research/d4-q4-q5-month-season-families.md). Phép đọc code Q11 từ 604→613/624, không phô chú.
 
 > **D8 tra chứng cứ gốc Q11 theo ngày:** [Một ngày/múi giờ, đúng 73 mục nguyên thư, trace Hán–Việt từng rule và lý do chưa đủ phép Q10](research/d8-q11-one-day-original-source-explorer.md); một API + một form nguồn trong trang tra cứu, không tạo ứng viên ngày tốt.

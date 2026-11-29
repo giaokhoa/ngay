@@ -4,6 +4,7 @@ import { MUC_NGUON_PHO_CHU_Q10 } from '../sources/hiep-ky-q10-pho-chu';
 import { BoChungCuQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
 import { BaoCaoKiemKeQ11 } from './q11-source-coverage-audit';
 import { sourceRuleQ11DaKhoa } from './q11-native-fact-witness';
+import { MaChanNguonRuleQ11 } from './q11-unread-source-blockers';
 
 /**
  * The Q11 individual-rule proof and the Q10 clause inventory are necessary,
@@ -17,7 +18,8 @@ export type LyDoChanPhepKetLuanQ10Q11 =
   | 'Q11_CON_RULE_KHONG_THUOC_NGUON_GOC'
   | 'Q11_CON_RULE_CHUA_CO_PHEP_DOC'
   | 'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE'
-  | 'GIAO_TIET_CHUA_THE_XAC_NHAN_CA_NGAY';
+  | 'GIAO_TIET_CHUA_THE_XAC_NHAN_CA_NGAY'
+  | MaChanNguonRuleQ11;
 
 export interface TinhTrangDuNguonTheoMucQ10Q11 {
   ngayDanSu: NgayDanSu;
@@ -115,6 +117,11 @@ export function lapCongNguonKetLuanQ10Q11(
     }
     if (coverage.maRuleChuaCoPhepDoc.length > 0 || witness.soRuleChuaDuPhuongPhap > 0) {
       lyDoChan.push('Q11_CON_RULE_CHUA_CO_PHEP_DOC');
+    }
+    // Source-specific blockers are attached only to sections whose coded
+    // original Q11 rules actually use that factor; they are not global bans.
+    for (const maChan of coverage.maChanNguonPhepDoc) {
+      if (!lyDoChan.includes(maChan)) lyDoChan.push(maChan);
     }
     if (doiChiThang) lyDoChan.push('GIAO_TIET_CHUA_THE_XAC_NHAN_CA_NGAY');
     return {
