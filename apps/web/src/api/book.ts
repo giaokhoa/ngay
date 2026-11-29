@@ -265,6 +265,21 @@ export interface MenhDeCoPhamViQ11Api {
   duocKetLuanNgay: false;
 }
 
+export interface QuanHeNguonPhamViQ10Q11Api {
+  maKhoanQ10: 'Q10:PHO_CHU_08';
+  maMucNguonQ11: 'Q11:SECTION_56';
+  chuHanKhoanQ10: string;
+  viTriTrongKhoanQ10: number;
+  chuHanMucQ11: string;
+  viTriTrongDoanKyQ11: number;
+  viecConNguonKyHan: '開渠' | '穿井';
+  viecConDichKhongChuNenHan: '開渠' | '穿井';
+  ketQuaDieuKienNguon: 'KHOP_DIEU_KIEN' | 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
+  duocPhepBoChuNen: false;
+  duocKetLuanNgay: false;
+  phamVi: 'Q10_PC08_CHI_CHUNG_CU_DIEU_KIEN_CHUA_PHO_CHU';
+}
+
 export interface MucChungCuTheoNgayQ11Api {
   maMucNguon: string;
   tenHan: string;
@@ -292,6 +307,7 @@ export interface ChungCuNgayQ11Api {
         nenNguonTungRule: readonly ChungCuNguonRuleCongKhaiQ11Api[];
         kyNguonTungRule: readonly ChungCuNguonRuleCongKhaiQ11Api[];
         menhDeCoPhamVi: readonly MenhDeCoPhamViQ11Api[];
+        lienHeNguonQ10TheoViecCon: readonly QuanHeNguonPhamViQ10Q11Api[];
         soRuleChuaDuNguon: number;
         soRuleChuaDuPhuongPhap: number;
         lyDoChuaDuKetLuan: readonly string[];
@@ -360,6 +376,41 @@ function kiemTraCauCoPhamViCuaMucQ11(
   });
 }
 
+/** Both original-book sides must match and never claim annotation permission. */
+function kiemTraLienHePC08Q10Q11(
+  maMucNguon: string,
+  scoped: readonly MenhDeCoPhamViQ11Api[],
+  linked: readonly QuanHeNguonPhamViQ10Q11Api[],
+): boolean {
+  if (maMucNguon !== 'Q11:SECTION_56') return linked.length === 0;
+  const original = '凡夘日忌穿井不註宜開渠壬日忌開渠不註宜穿井';
+  const exact = [
+    { q10: '夘日忌穿井不註宜開渠', source: '卯日止忌穿井', from: '穿井', to: '開渠' },
+    { q10: '壬日忌開渠不註宜穿井', source: '壬日止忌開渠', from: '開渠', to: '穿井' },
+  ];
+  if (scoped.length !== 2 || linked.length !== 2) return false;
+  return exact.every((expected, i) => {
+    const r = linked[i];
+    const q11 = scoped.find((item) => item.chuHanNguon === expected.source);
+    if (!r || !q11) return false;
+    return (
+      r.maKhoanQ10 === 'Q10:PHO_CHU_08' &&
+      r.maMucNguonQ11 === maMucNguon &&
+      r.chuHanKhoanQ10 === expected.q10 &&
+      original.slice(r.viTriTrongKhoanQ10, r.viTriTrongKhoanQ10 + r.chuHanKhoanQ10.length) ===
+        r.chuHanKhoanQ10 &&
+      r.chuHanMucQ11 === expected.source &&
+      r.viTriTrongDoanKyQ11 === q11.viTriTrongDoan &&
+      r.viecConNguonKyHan === expected.from &&
+      r.viecConDichKhongChuNenHan === expected.to &&
+      r.ketQuaDieuKienNguon === q11.ketQuaDieuKien &&
+      r.duocPhepBoChuNen === false &&
+      r.duocKetLuanNgay === false &&
+      r.phamVi === 'Q10_PC08_CHI_CHUNG_CU_DIEU_KIEN_CHUA_PHO_CHU'
+    );
+  });
+}
+
 export async function layChungCuNguonQ11TheoNgay(
   ngayDanSu: string,
   maMucNguon?: string,
@@ -399,6 +450,13 @@ export async function layChungCuNguonQ11TheoNgay(
     ) ||
     (maMucNguon && result.chiTietMucDaChon?.maMucNguon !== maMucNguon) ||
     (!maMucNguon && result.chiTietMucDaChon !== null) ||
+    (result.chiTietMucDaChon &&
+      (!Array.isArray(result.chiTietMucDaChon.lienHeNguonQ10TheoViecCon) ||
+        !kiemTraLienHePC08Q10Q11(
+          result.chiTietMucDaChon.maMucNguon,
+          result.chiTietMucDaChon.menhDeCoPhamVi,
+          result.chiTietMucDaChon.lienHeNguonQ10TheoViecCon,
+        ))) ||
     (result.chiTietMucDaChon &&
       (!Array.isArray(result.chiTietMucDaChon.menhDeCoPhamVi) ||
         !kiemTraCauCoPhamViCuaMucQ11(

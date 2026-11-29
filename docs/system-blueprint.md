@@ -62,6 +62,7 @@ và pattern UI** bên dưới là thiết kế hiện đại, **không phải l�
    việc/con/người/phương/thời gian → biểu thức điều kiện có thể UNKNOWN
    → tác động gốc Nên/Kị → phép cân, ưu tiên và ngoại lệ Q10. Phép
    `VA/HOAC` phải là logic ba trạng thái, không phải điểm số;
+   Đại số nguồn chung evaluation/source-condition.ts dùng cho cả Q10 và Q11. Phép Không ghi Nên của Q10 là một thao tác LƯỢC CHÚ NÊN, khác KỊ trong nguồn Q11: chỉ khớp Can/Chi mà thiếu chứng minh nguồn Kị và cân Q10 thì **không được phép thực thi**. [PC08 Q10 ↔ §56 Q11](research/d4-q10-pc08-q11-56-source-condition-link.md) dùng cùng Can Chi và một lượt yếu tố/ngày.
    `KHONG_KHOP_DIEU_KIEN` chỉ phủ nhận **một điều kiện nguồn**, không
    suy ra ngày tốt/không Kị của toàn việc. Bốn câu `止宜/止忌` trong
    §8/56/58 là [case-study đã kiểm](research/d4-q11-scoped-source-propositions.md).

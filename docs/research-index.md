@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 PC08 Q10 ↔ §56 Q11 một source kernel:** [Hai câu Hán không ghi Nên Q10 nối đúng Kị có phạm vi Q11, cùng Can Chi và bộ điều kiện ba trạng thái, giữ dị thể 夘/卯, không cho phô chú](research/d4-q10-pc08-q11-56-source-condition-link.md). Không nhân bản 31 engine.
+
 > **D4 ĐIỀU KIỆN NGUỒN BA TRẠNG THÁI:** [Một AST chung Can/Chi ngày, VA/HOAC/UNKNOWN, đọc 4 câu 止宜/止忌 từ §8/56/58, giữ việc con và cùng source bundle Q10/Q11 hai chiều; không phán Nên/Kị](research/d4-q11-scoped-source-propositions.md). Đối chiếu 60 Can Chi và 365 ngày thực.
 
 > **D4 CỔNG NGỮ PHÁP NGĂN NGÀY SAI:** [Không phát Nên/Kị đơn lẻ từ 又…與…併者, 止宜/止忌, ranh tiết khí; sửa Q11 土王用事後 “sau” ≠ Q1 đang trong 18 ngày](research/d4-q11-source-grammar-boundary.md). Ở source kernel và kiểm nhất quán, không chỉ UI.

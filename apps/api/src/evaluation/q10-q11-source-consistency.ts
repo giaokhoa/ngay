@@ -26,6 +26,7 @@ import { layNguyenVanHanMucQ11 } from '../sources/hiep-ky-q11-han-clause-ledger'
 import { timLyDoChuaDuNguPhapNguonQ11 } from './q11-source-grammar-boundary';
 import type { BoChungCuQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
 import { danhGiaCauNguonCoPhamViQ11 } from './q11-source-proposition';
+import { doiChieuQuanHePhamViQ10Q11 } from './q10-q11-scoped-clause-crosswalk';
 
 /**
  * Verifies that a single-day source bundle cannot contradict itself across
@@ -269,5 +270,14 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
           throw new Error('Q11 có loại chứng cứ chưa khóa');
       }
     }
+  }
+  // First validate ALL Q11 raw/scoped source clauses, then their Q10 cross-link.
+  const section56 = q11.theoMuc[55]!;
+  if (section56.maMucNguon !== 'Q11:SECTION_56') {
+    throw new Error('Q10 PC08 có sai danh tính Q11 §56');
+  }
+  const q10Scope = doiChieuQuanHePhamViQ10Q11({ canChiNgay }, section56.menhDeCoPhamVi);
+  if (JSON.stringify(bundle.lienHePhamViQ10Q11) !== JSON.stringify(q10Scope)) {
+    throw new Error('Q10/Q11 thiếu hoặc giả mạo liên hệ nguồn PC08');
   }
 }

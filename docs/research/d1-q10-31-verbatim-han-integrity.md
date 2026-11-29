@@ -15,6 +15,8 @@
 - Một form trong nhóm sách **Nghi kị Q10** trên `/tra-cuu` để đọc **nguyên chữ Hán**; đặc biệt PC23 hiện thông báo thiếu câu Việt, không giả hai bản đã đối chiếu. Form Quyển 11 vẫn riêng biệt trong nhóm **Dụng sự Q11**, đọc 73 mệnh đề.
 - API/client có cổng fail-closed kiểm đúng ID 01–31, trang WYG, trạng thái bản Việt, câu mở đầu, không chấp nhận output giả đã phô chú/ngày tốt. Regression đảm bảo mọi quan hệ liên thông Q10 hiện vẫn `choPhepRuntime=false`.
 
+**Liên thông đã chứng nhận mệnh đề nguồn, chưa phô chú:** [PC08 liên kết hai việc con §56 Q11 theo đúng nguyên văn Hán và cùng Can Chi, không mở thao tác lược chú Nên](d4-q10-pc08-q11-56-source-condition-link.md).
+
 ## Điều gì vẫn chưa hoàn tất
 
 **31/31 chữ Hán khớp hoàn toàn ≠ 31/31 oracle luật cân.** `Q10` vẫn **0/31 khoản đủ oracle trên ngày thực**, còn các yêu cầu:

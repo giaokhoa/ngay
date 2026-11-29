@@ -19,7 +19,7 @@ Nguyên bản Hán WYG Quyển 11 đã ghim checksum và kiểm từng chữ. B�
 
 ## 2. Algebra điều kiện nguồn: dùng chung, không làm 73 engine
 
-`q11-source-proposition.ts` định nghĩa một AST chỉ biểu diễn **điều kiện**:
+`evaluation/source-condition.ts` là AST dùng chung **Q10/Q11**, còn `q11-source-proposition.ts` đọc nguyên văn Hán Q11 và giữ các export cũ; AST chỉ biểu diễn **điều kiện**:
 
 - `CAN_NGAY`, `CHI_NGAY` dựa trên **một Can Chi ngày dân sự trong source bundle hiện có**.
 - `VA`, `HOAC` theo logic **ba trạng thái**: `KHOP_DIEU_KIEN`, `KHONG_KHOP_DIEU_KIEN`, `CHUA_DU_CHUNG_CU`. `VA` chỉ TRUE khi tất cả TRUE, FALSE nếu có một FALSE, còn lại UNKNOWN. `HOAC` chỉ TRUE khi có một TRUE, FALSE khi mọi nhánh đều FALSE, còn lại UNKNOWN. Không chấp nhận tổ hợp rỗng.
@@ -45,3 +45,5 @@ Oracle **60 Can Chi × hai điều kiện ngày có nguồn**, **365 ngày thự
 Đây là **một dạng cú pháp chung** — bốn câu nguồn — **không phải bốn việc đã hoàn thành lựa chọn ngày**. Còn các cấu trúc `又/與/併`, `土王用事後`, khoảng tiết khí, dữ liệu người/giờ/phương hướng, mối tương tác Q10–Q11, và **31 khoản Q10 chưa có full-day-oracle**. Tất cả `daKhoaToanBoMucQ11=false`. Muốn kết luận một ngày phải kiểm đủ **mọi mệnh đề và ngoại lệ liên quan**, không chỉ biểu thức nguồn đơn lẻ.
 
 Tham chiếu [thiết kế hệ thống](../system-blueprint.md), [ngữ pháp Hán toàn 73 mục](d4-q11-original-han-grammar-ledger.md), [cổng chống phát raw chứng cứ sai](d4-q11-source-grammar-boundary.md).
+
+**Đối chiếu liên quyển:** [Q10 PC08 không ghi Nên ↔ Q11 §56 Kị giới hạn việc](d4-q10-pc08-q11-56-source-condition-link.md) dùng cùng bộ giải; khớp Can/Chi chưa đủ quyền lược chú Nên.

@@ -7,6 +7,7 @@ import { taoThoiDiemGiuaNgayTaiMuiGio } from '../calendar/civil-date-timezone';
 import { TinhYeuToNgayService } from '../factors/factors.service';
 import { DauVetDieuKienNguonQ11 } from '../evaluation/q11-native-fact-witness';
 import { ChungCuMenhDeCoPhamViNguonQ11 } from '../evaluation/q11-source-proposition';
+import { QuanHeNguonCoPhamViQ10Q11 } from '../evaluation/q10-q11-scoped-clause-crosswalk';
 import { traChungCuHaiChieuQ11 } from '../evaluation/q11-dual-source-query';
 import { MUC_NGUON_PHO_CHU_Q10 } from './hiep-ky-q10-pho-chu';
 import { DANH_MUC_73_DUNG_SU_Q11 } from './hiep-ky-q11-73-sections';
@@ -24,6 +25,7 @@ export interface ChiTietChungCuMucCongKhaiQ11 extends MucChungCuNguonCongKhaiQ11
   nenNguonTungRule: readonly DauVetDieuKienNguonQ11[];
   kyNguonTungRule: readonly DauVetDieuKienNguonQ11[];
   menhDeCoPhamVi: readonly ChungCuMenhDeCoPhamViNguonQ11[];
+  lienHeNguonQ10TheoViecCon: readonly QuanHeNguonCoPhamViQ10Q11[];
   soRuleChuaDuNguon: number;
   soRuleChuaDuPhuongPhap: number;
   lyDoChuaDuKetLuan: readonly string[];
@@ -125,6 +127,7 @@ export class ChungCuNguonQ11CongKhaiController {
         nenNguonTungRule: detail.nenCoChungCu,
         kyNguonTungRule: detail.kyCoChungCu,
         menhDeCoPhamVi: detail.menhDeCoPhamVi,
+        lienHeNguonQ10TheoViecCon: data.theoViec.lienHeNguonQ10TheoNgay[0]!.lienHeNguonQ10,
         soRuleChuaDuNguon: detail.soRuleChuaDuNguon,
         soRuleChuaDuPhuongPhap: detail.soRuleChuaDuPhuongPhap,
         lyDoChuaDuKetLuan: gate.lyDoChan,
