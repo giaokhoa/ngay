@@ -1,5 +1,7 @@
 # D4 — Q6 陽徳 / 隂徳: Hai oracle Dương Đức và Âm Đức theo Chi tháng–Chi ngày
 
+> **Cập nhật bảy Nghi Q5 (29/11/2026):** [Bảy oracle Q5 đã được nối vào cùng compiler Q11](d4-q5-seven-yi-original-oracles.md). §§7/11/14 đủ các Nghi riêng Q11 trên ngày không giao tiết thuộc tám tháng có Can ngày; Mão/Ngọ/Dậu/Tý có phương quẻ Thiên Đức, không có Can ngày cho Thiên Đức Hợp, nên UNKNOWN. Những đoạn nói bảy Nghi còn thiếu bên dưới là mốc nghiên cứu cũ. **Q10 0/31 full-day**, không có quyền chọn ngày.
+
 **Trạng thái 29/11/2026:** Đã chứng nhận đủ nguồn Việt–Hán cho hai phương pháp định ngày Q6. Hai yếu tố này là hai điều kiện Nghi riêng biệt thuộc Q11 §§11 và 14. **Không** thay đổi độ phủ: **14/73 mục Q11 đủ văn bản, 10/73 đủ mọi điều kiện trong ngày ổn định**; bảy Nghi khác của §§11/14 vẫn UNKNOWN, **Q10 0/31 oracle ngày đầy đủ**.
 
 ## Bản Việt in và Hán bản pin đã đối chiếu

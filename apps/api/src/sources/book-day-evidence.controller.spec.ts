@@ -134,7 +134,10 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     const data = ctrl().xemChungCuNgay('2026-11-29', tz, 'Q11:SECTION_17');
     const proof = data.chiTietMucDaChon!;
     expect(data.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).toEqual([
+      'Q11:SECTION_07',
+      'Q11:SECTION_11',
       'Q11:SECTION_13',
+      'Q11:SECTION_14',
       'Q11:SECTION_17',
       'Q11:SECTION_30',
       'Q11:SECTION_31',
@@ -440,8 +443,8 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       soMenhDeKyGoc: 0,
       cacMenhDeKy: [],
       daKhoaVanBanHaiChungBan: true,
-      daKhoaToanBoMucQ11TrongNgay: false,
-      trangThai: 'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO',
+      daKhoaToanBoMucQ11TrongNgay: true,
+      trangThai: 'DA_KHOA_MENH_DE_TRONG_NGAY',
       duocKetLuanNgay: false,
     });
     const cert = detail.chungNhanTronMenhDeNguon!;
@@ -460,12 +463,10 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     expect(cert.cacMenhDeNen.some((x) => x.loai === 'CHUA_KHOA')).toBe(false);
     expect(cert.cacMenhDeNen[4]?.ketQuaDieuKien).not.toBe('CHUA_DU_CHUNG_CU');
     expect(cert.cacMenhDeNen[8]?.ketQuaDieuKien).not.toBe('CHUA_DU_CHUNG_CU');
-    expect(cert.cacMenhDeNen.filter((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU')).toHaveLength(
-      7,
-    );
-    expect(detail.lyDoChuaDuKetLuan).toContain('Q11_CHUA_KHOA_TOAN_BO_MENH_DE');
+    expect(cert.cacMenhDeNen.every((x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU')).toBe(true);
+    expect(detail.lyDoChuaDuKetLuan).not.toContain('Q11_CHUA_KHOA_TOAN_BO_MENH_DE');
     expect(detail.lyDoChuaDuKetLuan).toContain('Q11_CHUA_CO_CROSSWALK');
-    expect(out.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).not.toContain(id);
+    expect(out.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).toContain(id);
     expect(out.duocKetLuanNgay).toBe(false);
     const jieDate = tinhNgayDanSuTaiMuiGio(terms.tinhThoiDiemTietKhi(2026, TietKhi.LAP_DONG), tz);
     const onJie = ctrl().xemChungCuNgay(jieDate, tz, id);
@@ -504,8 +505,8 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
         soMenhDeKyGoc: 0,
         cacMenhDeKy: [],
         daKhoaVanBanHaiChungBan: true,
-        trangThai: 'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO',
-        daKhoaToanBoMucQ11TrongNgay: false,
+        trangThai: 'DA_KHOA_MENH_DE_TRONG_NGAY',
+        daKhoaToanBoMucQ11TrongNgay: true,
         duocKetLuanNgay: false,
       });
       const proof = detail.chungNhanTronMenhDeNguon!;
@@ -532,11 +533,11 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       expect(proof.cacMenhDeNen[8]?.ketQuaDieuKien).not.toBe('CHUA_DU_CHUNG_CU');
       expect(
         proof.cacMenhDeNen.filter((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU'),
-      ).toHaveLength(7);
-      expect(detail.lyDoChuaDuKetLuan).toContain('Q11_CHUA_KHOA_TOAN_BO_MENH_DE');
+      ).toHaveLength(0);
+      expect(detail.lyDoChuaDuKetLuan).not.toContain('Q11_CHUA_KHOA_TOAN_BO_MENH_DE');
       expect(detail.lyDoChuaDuKetLuan).toContain('Q11_CHUA_CO_CROSSWALK');
       expect(detail.lyDoChuaDuKetLuan).toContain('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE');
-      expect(response.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).not.toContain(id);
+      expect(response.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).toContain(id);
       expect(response.duocKetLuanNgay).toBe(false);
       expect(response).not.toHaveProperty('ngayTot');
 
@@ -1196,7 +1197,7 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
     >;
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanNen).toBe('宜成日開日');
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanKy).toBe('忌無');
-    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(10);
+    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(13);
     expect(fullResponse.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
       'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
     );

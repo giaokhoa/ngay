@@ -308,9 +308,19 @@ export function kiemTraNguonQ5MoRong(
         coYeuTo = day.can === can;
       }
       break;
-    case 'CAN_NGAY_THEO_CHI_THANG':
-      coYeuTo = spec.dinhNghia.canNgayTheoChiThang[month!] === day.can;
+    case 'CAN_NGAY_THEO_CHI_THANG': {
+      const canGoc = spec.dinhNghia.canNgayTheoChiThang[month!];
+      // Q5 Thiên Đức Hợp has NO day stem in the four months where
+      // Thiên Đức is defined as a directional trigram, not a day.
+      // A missing month→stem key cannot certify a negative Yi.
+      if (canGoc === undefined) {
+        coPhepDocNgay = false;
+        coYeuTo = false;
+      } else {
+        coYeuTo = canGoc === day.can;
+      }
       break;
+    }
     case 'CAN_CHI_THEO_CHI_THANG':
       coYeuTo = khopCanChi(spec.dinhNghia.canChiNgayTheoChiThang[month!], day);
       break;

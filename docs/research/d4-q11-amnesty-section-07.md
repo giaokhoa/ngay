@@ -1,5 +1,7 @@
 # D4 — §7 覃恩肆赦 / Ân sâu, đại xá: chín Nghi, Vô kị — nguồn đủ chữ, oracle ngày chưa đủ
 
+> **Cập nhật bảy Nghi Q5 (29/11/2026):** [Bảy oracle Q5 đã được nối vào cùng compiler Q11](d4-q5-seven-yi-original-oracles.md). §§7/11/14 đủ các Nghi riêng Q11 trên ngày không giao tiết thuộc tám tháng có Can ngày; Mão/Ngọ/Dậu/Tý có phương quẻ Thiên Đức, không có Can ngày cho Thiên Đức Hợp, nên UNKNOWN. Những đoạn nói bảy Nghi còn thiếu bên dưới là mốc nghiên cứu cũ. **Q10 0/31 full-day**, không có quyền chọn ngày.
+
 **Trạng thái 29/11/2026:** sau §7, **14/73 đề mục Q11 có chứng nhận đủ văn bản Việt–Hán**, còn **10/73 mục Q11 đủ kiểm mọi điều kiện trên ngày không giao tiết**. Riêng §7 chỉ chứng nhận **đủ chữ**, chưa có oracle nguyên thư trọn chín mệnh đề Nên; **Q10 0/31 khoản full-day oracle**, không được kết luận chọn ngày.
 
 ## Hai bản gốc đã xem trang
