@@ -490,23 +490,42 @@ export function layChungCuTungRuleNguonQ11(
     chiThangTheoTiet: chiThang?.chiThangTheoTiet ?? canChiNgay.chi,
     tietKhiDoiChiThangTrongNgay: chiThang?.tietKhiDoiChiThangTrongNgay ?? ['THIEU_NGUON_CHI_THANG'],
     canChiNgay,
+    yeuTo,
   });
   if (chungNhanTronMenhDeNguon) {
     // Completeness is a FULL original-source claim: compare EACH admitted
     // raw Yi/Ji witness to the independent clause predicate for this day.
     // No factor name match may create an extra (or missing) Yi/Ji clause.
-    const expected = chungNhanTronMenhDeNguon.cacMenhDeNen
-      .filter((row) => row.ketQuaDieuKien === 'KHOP_DIEU_KIEN')
-      .map((row) => row.truc)
-      .sort();
-    const actual = nen.map((row) => row.maTruc).sort();
+    const expectedFor = (
+      clauses: readonly import('./q11-original-section-closure').MenhDeDaDoiChieuGocQ11[],
+    ) =>
+      clauses
+        .filter((clause) => clause.ketQuaDieuKien === 'KHOP_DIEU_KIEN')
+        .map((clause) =>
+          clause.loai === 'TRUC' ? 'TRUC:' + clause.truc : 'YEU_TO:' + clause.maYeuTo,
+        )
+        .sort();
+    const actualFor = (traces: readonly DauVetYeuToNguonQ11[]) =>
+      traces
+        .map((trace) =>
+          trace.loaiDieuKien === 'TRUC'
+            ? 'TRUC:' + trace.maTruc
+            : trace.loaiDieuKien === 'YEU_TO'
+              ? 'YEU_TO:' + trace.maYeuTo
+              : 'OTHER:' + trace.maRule,
+        )
+        .sort();
     if (
-      JSON.stringify(actual) !== JSON.stringify(expected) ||
-      ky.length !== 0 ||
+      JSON.stringify(actualFor(nen)) !==
+        JSON.stringify(expectedFor(chungNhanTronMenhDeNguon.cacMenhDeNen)) ||
+      JSON.stringify(actualFor(ky)) !==
+        JSON.stringify(expectedFor(chungNhanTronMenhDeNguon.cacMenhDeKy)) ||
       soRuleChuaDuNguon !== 0 ||
       (chungNhanTronMenhDeNguon.daKhoaToanBoMucQ11TrongNgay && soRuleChuaDuPhuongPhap !== 0)
     ) {
-      throw new Error('Nguồn Q11 đã khóa toàn mục khác dấu vết Nên/Kị và oracle Trực cùng ngày');
+      throw new Error(
+        'Nguồn Q11 đã khóa toàn mục khác dấu vết Nên/Kị và oracle điều kiện cùng ngày',
+      );
     }
   }
 

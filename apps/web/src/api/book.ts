@@ -281,20 +281,23 @@ export interface QuanHeNguonPhamViQ10Q11Api {
   phamVi: 'Q10_PC08_CHI_CHUNG_CU_DIEU_KIEN_CHUA_PHO_CHU';
 }
 
+export type MenhDeNguonDaKhoaQ11Api = (
+  | { chuHan: string; loai: 'TRUC'; truc: string }
+  | { chuHan: string; loai: 'YEU_TO'; maYeuTo: string }
+) & {
+  ketQuaDieuKien: 'KHOP_DIEU_KIEN' | 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
+};
+
 export interface ChungNhanTronMenhDeNguonQ11Api {
   maMucNguon: string;
   tenHan: string;
   trangHanMoDau: string;
   trangViet: number;
   chuHanNen: string;
-  chuHanKy: '忌無';
-  cacMenhDeNen: readonly {
-    chuHan: string;
-    loai: 'TRUC';
-    truc: string;
-    ketQuaDieuKien: 'KHOP_DIEU_KIEN' | 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
-  }[];
-  soMenhDeKyGoc: 0;
+  chuHanKy: string;
+  cacMenhDeNen: readonly MenhDeNguonDaKhoaQ11Api[];
+  cacMenhDeKy: readonly MenhDeNguonDaKhoaQ11Api[];
+  soMenhDeKyGoc: number;
   daKhoaVanBanHaiChungBan: true;
   trangThai: 'DA_KHOA_MENH_DE_TRONG_NGAY' | 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET';
   daKhoaToanBoMucQ11TrongNgay: boolean;
@@ -405,56 +408,165 @@ function kiemTraCauCoPhamViCuaMucQ11(
 }
 
 /**
- * A FULL section certificate has a narrower scope than Q10 day annotation.
- * Validate the exact two original Hán predicates and their certified
- * conditional outcomes. No invented third clause, Ji clause or day verdict.
+ * Explicit ORIGINAL bilingual full-section contracts, not activity evaluators.
+ * A client can reject a forged scope/label even before the server's stronger
+ * calendar+factor independent-oracle consistency gate.
  */
+const originalNguonTronMucQ11: Readonly<
+  Record<
+    string,
+    {
+      name: string;
+      hanPage: string;
+      vietPage: number;
+      nen: string;
+      ky: string;
+      yi: readonly { chuHan: string; loai: 'TRUC' | 'YEU_TO'; ma: string }[];
+      ji: readonly { chuHan: string; loai: 'TRUC' | 'YEU_TO'; ma: string }[];
+    }
+  >
+> = {
+  'Q11:SECTION_17': {
+    name: '入學',
+    hanPage: '10b',
+    vietPage: 848,
+    nen: '宜成日開日',
+    ky: '忌無',
+    yi: [
+      { chuHan: '成日', loai: 'TRUC', ma: 'THANH' },
+      { chuHan: '開日', loai: 'TRUC', ma: 'KHAI' },
+    ],
+    ji: [],
+  },
+  'Q11:SECTION_59': {
+    name: '掃舍宇',
+    hanPage: '22b',
+    vietPage: 859,
+    nen: '宜除日除神',
+    ky: '忌無',
+    yi: [
+      { chuHan: '除日', loai: 'TRUC', ma: 'TRU' },
+      { chuHan: '除神', loai: 'YEU_TO', ma: 'NGU_LY' },
+    ],
+    ji: [],
+  },
+  'Q11:SECTION_64': {
+    name: '捕捉',
+    hanPage: '23b',
+    vietPage: 860,
+    nen: '宜執日收日',
+    ky: '忌往亡',
+    yi: [
+      { chuHan: '執日', loai: 'TRUC', ma: 'CHAP' },
+      { chuHan: '收日', loai: 'TRUC', ma: 'THU' },
+    ],
+    ji: [{ chuHan: '往亡', loai: 'YEU_TO', ma: 'VANG_VONG' }],
+  },
+};
+
+function kiemTraTapMenhDeGoc(
+  actual: readonly MenhDeNguonDaKhoaQ11Api[],
+  expected: readonly { chuHan: string; loai: 'TRUC' | 'YEU_TO'; ma: string }[],
+): boolean {
+  if (!Array.isArray(actual) || actual.length !== expected.length) return false;
+  return expected.every((e, i) => {
+    const clause = actual[i];
+    if (
+      !clause ||
+      clause.chuHan !== e.chuHan ||
+      clause.loai !== e.loai ||
+      !['KHOP_DIEU_KIEN', 'KHONG_KHOP_DIEU_KIEN', 'CHUA_DU_CHUNG_CU'].includes(
+        clause.ketQuaDieuKien,
+      )
+    )
+      return false;
+    return clause.loai === 'TRUC' ? clause.truc === e.ma : clause.maYeuTo === e.ma;
+  });
+}
+
+/** A whole Q11 source certificate NEVER equals a Q10 final annotation. */
 export function kiemTraChungNhanTronNguonQ11(
   maMucNguon: string,
   certificate: ChungNhanTronMenhDeNguonQ11Api | null,
 ): boolean {
-  if (maMucNguon !== 'Q11:SECTION_17') return certificate === null;
+  const source = originalNguonTronMucQ11[maMucNguon];
+  if (!source) return certificate === null;
   if (!certificate) return false;
-  const expected = [
-    { chuHan: '成日', truc: 'THANH' },
-    { chuHan: '開日', truc: 'KHAI' },
-  ];
   if (
     certificate.maMucNguon !== maMucNguon ||
-    certificate.tenHan !== '入學' ||
-    certificate.trangHanMoDau !== '10b' ||
-    certificate.trangViet !== 848 ||
-    certificate.chuHanNen !== '宜成日開日' ||
-    certificate.chuHanKy !== '忌無' ||
-    certificate.soMenhDeKyGoc !== 0 ||
+    certificate.tenHan !== source.name ||
+    certificate.trangHanMoDau !== source.hanPage ||
+    certificate.trangViet !== source.vietPage ||
+    certificate.chuHanNen !== source.nen ||
+    certificate.chuHanKy !== source.ky ||
+    certificate.soMenhDeKyGoc !== source.ji.length ||
     certificate.daKhoaVanBanHaiChungBan !== true ||
     certificate.duocKetLuanNgay !== false ||
-    !Array.isArray(certificate.cacMenhDeNen) ||
-    certificate.cacMenhDeNen.length !== 2
+    !kiemTraTapMenhDeGoc(certificate.cacMenhDeNen, source.yi) ||
+    !kiemTraTapMenhDeGoc(certificate.cacMenhDeKy, source.ji)
   )
     return false;
-  const values = certificate.cacMenhDeNen;
+
+  const clauses = [...certificate.cacMenhDeNen, ...certificate.cacMenhDeKy];
+  const complete = clauses.every((c) => c.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU');
+  if (complete !== certificate.daKhoaToanBoMucQ11TrongNgay) return false;
   if (
-    !expected.every(
-      (original, i) =>
-        values[i]?.chuHan === original.chuHan &&
-        values[i]?.truc === original.truc &&
-        values[i]?.loai === 'TRUC' &&
-        ['KHOP_DIEU_KIEN', 'KHONG_KHOP_DIEU_KIEN', 'CHUA_DU_CHUNG_CU'].includes(
-          values[i]!.ketQuaDieuKien,
-        ),
-    )
+    certificate.trangThai !==
+    (complete ? 'DA_KHOA_MENH_DE_TRONG_NGAY' : 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET')
   )
     return false;
-  const stable = certificate.trangThai === 'DA_KHOA_MENH_DE_TRONG_NGAY';
-  if (stable !== certificate.daKhoaToanBoMucQ11TrongNgay) return false;
-  if (stable)
-    return (
-      values.every((row) => row.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU') &&
-      values.filter((row) => row.ketQuaDieuKien === 'KHOP_DIEU_KIEN').length <= 1
+  // One date cannot have two different 十二建除 day officers simultaneously.
+  for (const side of [certificate.cacMenhDeNen, certificate.cacMenhDeKy]) {
+    if (side.filter((c) => c.loai === 'TRUC' && c.ketQuaDieuKien === 'KHOP_DIEU_KIEN').length > 1)
+      return false;
+  }
+  return true;
+}
+
+/** Match all raw Yi/Ji traces against the original source certificate,
+ *  including the difference between an alias (除神) and a different factor. */
+function kiemTraVetTronMucQ11(detail: NonNullable<ChungCuNgayQ11Api['chiTietMucDaChon']>): boolean {
+  const source = originalNguonTronMucQ11[detail.maMucNguon];
+  if (!source) return detail.chungNhanTronMenhDeNguon === null;
+  const cert = detail.chungNhanTronMenhDeNguon;
+  if (!cert || !kiemTraChungNhanTronNguonQ11(detail.maMucNguon, cert)) return false;
+  const compare = (
+    expectedClauses: readonly MenhDeNguonDaKhoaQ11Api[],
+    traces: readonly ChungCuNguonRuleCongKhaiQ11Api[],
+    side: 'NEN' | 'KY',
+  ) => {
+    const expected = expectedClauses
+      .filter((x) => x.ketQuaDieuKien === 'KHOP_DIEU_KIEN')
+      .map((x) => (x.loai === 'TRUC' ? 'TRUC:' + x.truc : 'YEU_TO:' + x.maYeuTo))
+      .sort();
+    const found = traces
+      .map((x) =>
+        x.loaiDieuKien === 'TRUC'
+          ? 'TRUC:' + x.maTruc
+          : x.loaiDieuKien === 'YEU_TO'
+            ? 'YEU_TO:' + x.maYeuTo
+            : 'OTHER:' + x.maRule,
+      )
+      .sort();
+    if (JSON.stringify(expected) !== JSON.stringify(found)) return false;
+    const expectedTokens = side === 'NEN' ? source.yi : source.ji;
+    return traces.every(
+      (trace) =>
+        trace.tacDong === side &&
+        expectedTokens.some((c) => c.chuHan === trace.chuHanCuaDieuKien.chuNguonHan) &&
+        trace.nguonQ11.length === 2 &&
+        trace.nguonQ11.some((r) => r.loaiNguon === 'BAN_VIET' && r.trang === source.vietPage) &&
+        trace.nguonQ11.some(
+          (r) => r.loaiNguon === 'HAN_BAN' && r.ghiChu?.includes('WYG_011-' + source.hanPage),
+        ),
     );
-  if (certificate.trangThai !== 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET') return false;
-  return values.every((row) => row.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU');
+  };
+  return (
+    compare(cert.cacMenhDeNen, detail.nenNguonTungRule, 'NEN') &&
+    compare(cert.cacMenhDeKy, detail.kyNguonTungRule, 'KY') &&
+    detail.soDieuKienNenNguon === detail.nenNguonTungRule.length &&
+    detail.soDieuKienKyNguon === detail.kyNguonTungRule.length
+  );
 }
 
 /** Both original-book sides must match and never claim annotation permission. */
@@ -517,11 +629,12 @@ export async function layChungCuNguonQ11TheoNgay(
     !Array.isArray(result.mucCoChungCuTungRule) ||
     !Array.isArray(result.mucCoCauPhamVi) ||
     !Array.isArray(result.mucDaKhoaTronNguonQ11) ||
-    result.mucDaKhoaTronNguonQ11.length > 1 ||
+    result.mucDaKhoaTronNguonQ11.length > 3 ||
+    new Set(result.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).size !==
+      result.mucDaKhoaTronNguonQ11.length ||
     result.mucDaKhoaTronNguonQ11.some(
       (row) =>
-        row.maMucNguon !== 'Q11:SECTION_17' ||
-        row.tenHan !== '入學' ||
+        originalNguonTronMucQ11[row.maMucNguon]?.name !== row.tenHan ||
         row.daKhoaTronNguonQ11 !== true ||
         row.duocKetLuanNgay !== false,
     ) ||
@@ -540,48 +653,12 @@ export async function layChungCuNguonQ11TheoNgay(
     ) ||
     (maMucNguon && result.chiTietMucDaChon?.maMucNguon !== maMucNguon) ||
     (!maMucNguon && result.chiTietMucDaChon !== null) ||
-    (result.chiTietMucDaChon?.maMucNguon === 'Q11:SECTION_17' &&
-      (() => {
-        const detail = result.chiTietMucDaChon!;
-        const cert = detail.chungNhanTronMenhDeNguon;
-        if (!cert) return true;
-        const original = ['成日', '開日'];
-        const expected = cert.cacMenhDeNen
-          .filter((row) => row.ketQuaDieuKien === 'KHOP_DIEU_KIEN')
-          .map((row) => row.truc)
-          .sort();
-        const found = detail.nenNguonTungRule.map((row) => row.maTruc).sort();
-        return (
-          JSON.stringify(expected) !== JSON.stringify(found) ||
-          detail.soDieuKienNenNguon !== found.length ||
-          detail.soDieuKienKyNguon !== 0 ||
-          detail.nenNguonTungRule.some(
-            (row) =>
-              row.tacDong !== 'NEN' ||
-              row.loaiDieuKien !== 'TRUC' ||
-              !original.includes(row.chuHanCuaDieuKien.chuNguonHan) ||
-              row.nguonQ11.length !== 2 ||
-              !row.nguonQ11.some((ref) => ref.loaiNguon === 'BAN_VIET' && ref.trang === 848) ||
-              !row.nguonQ11.some(
-                (ref) => ref.loaiNguon === 'HAN_BAN' && ref.ghiChu?.includes('WYG_011-10b'),
-              ),
-          )
-        );
-      })()) ||
     (result.chiTietMucDaChon &&
-      (!kiemTraChungNhanTronNguonQ11(
-        result.chiTietMucDaChon.maMucNguon,
-        result.chiTietMucDaChon.chungNhanTronMenhDeNguon,
-      ) ||
-        (result.chiTietMucDaChon.maMucNguon === 'Q11:SECTION_17' &&
-          (result.chiTietMucDaChon.kyNguonTungRule.length > 0 ||
-            result.chiTietMucDaChon.nenNguonTungRule.some(
-              (rule) => !['THANH', 'KHAI'].includes(rule.maTruc ?? ''),
-            ) ||
-            Boolean(
-              result.chiTietMucDaChon.chungNhanTronMenhDeNguon?.daKhoaToanBoMucQ11TrongNgay,
-            ) !==
-              result.mucDaKhoaTronNguonQ11.some((row) => row.maMucNguon === 'Q11:SECTION_17'))))) ||
+      (!kiemTraVetTronMucQ11(result.chiTietMucDaChon) ||
+        Boolean(result.chiTietMucDaChon.chungNhanTronMenhDeNguon?.daKhoaToanBoMucQ11TrongNgay) !==
+          result.mucDaKhoaTronNguonQ11.some(
+            (x) => x.maMucNguon === result.chiTietMucDaChon!.maMucNguon,
+          ))) ||
     (result.chiTietMucDaChon &&
       (!Array.isArray(result.chiTietMucDaChon.lienHeNguonQ10TheoViecCon) ||
         !kiemTraLienHePC08Q10Q11(
@@ -633,7 +710,9 @@ export async function layChungCuNguonQ11TheoNgay(
     (result.chiTietMucDaChon &&
       (result.chiTietMucDaChon.duocKetLuanNgay !== false ||
         !Array.isArray(result.chiTietMucDaChon.lyDoChuaDuKetLuan) ||
-        result.chiTietMucDaChon.lyDoChuaDuKetLuan.length < 2))
+        !result.chiTietMucDaChon.lyDoChuaDuKetLuan.includes(
+          'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
+        )))
   )
     throw new Error('Kết quả nguồn Q11 không xác nhận trạng thái chưa đủ kết luận');
   return result;
