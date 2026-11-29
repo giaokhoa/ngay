@@ -1,6 +1,10 @@
 # Research Index
 
-> **D4 Q11 §18 冠帶 / Lễ đội mũ, đeo thắt lưng:** [Việt I p848/PDF855; Hán WYG_011-11a](research/d4-q11-ceremony-section-18.md). **1 Nghi Định, 13 Kị Hán**; Việt thêm Kị Bế nhưng Hán Q11/Q10 không có, giữ nguyên discrepancy, không gắn Bế vào production. Q10 Bách Kị Sửu chứng Chi ngày cố định và vẫn biết khi giao tiết; các phép theo tháng UNKNOWN. Kiểm 720/365/36 Jie/29 hai chiều. **30/73 Q11 full text; 16/73 đủ nguồn ngày không giao tiết, chín mục có điều kiện; rule code 656/646/109/10 trên 765; Q10 0/31 full-day.** Không chọn ngày.
+> **D4 Q11 §§18+39 — BẢN HÁN, VIỆT VÀ RANH GIỚI NGÀY:** [§18 Quan đới](research/d4-q11-ceremony-section-18.md) và [§39 May đo](research/d4-q11-tailoring-section-39.md). §18 1 Nghi/13 Kị Hán, bản Việt thêm Kị Bế được giữ thành discrepancy, Q10 百忌日 chứng riêng Chi ngày Sửu. §39 14 Nghi/9 Kị, Phục Nhật Q5 theo tháng, tháng Thiên Đức/Hợp phương quẻ giữ UNKNOWN. **31/73 Q11 full text, 16/73 hoàn chỉnh phép nguồn trên ngày ổn định phổ quát + 10 mục đủ có điều kiện tám tháng; code 656 rule có nguồn, 646 có phép đọc, 109 không thuộc nguồn Q11, 10 chưa có phép đọc trên 765. Q10 0/31 full-day, không chọn ngày.**
+
+> **D4 Q11 §18 冠帶 / Lễ đội mũ, đeo thắt lưng:** [Việt I p848/PDF855; Hán WYG_011-11a](research/d4-q11-ceremony-section-18.md). Đối chiếu riêng sai khác Kị Bế; hai chứng bản Q11 cùng ref Q10 百忌日 Sửu chỉ ở một rule; kiểm 720/365/36 Jie/29 hai chiều.
+
+> **D4 Q11 §39 MAY ĐO / 裁製(裁衣同/):** [Việt T1 p854/PDF861, Hán WYG_011-17a; 復日 Phục Nhật Q5 p464 theo Can ngày–Chi tháng](research/d4-q11-tailoring-section-39.md). Giữ title Hán có dấu ngoặc và ranh giới ngày giao tiết; 720/365/36 Jie/29 hai chiều.
 
 > **D4 Q11 §§15–16 CHÚC MỪNG BAN THƯỞNG / YẾN TIỆC — 15/18 Nghi, 12/13 Kị:** [Việt T1 p848/PDF855; Hán WYG_011-10a/10b](research/d4-q11-celebrations-sections-15-16.md). §16 nhan đề đủ 宴會(㑹親友同/), riêng Kị 酉日, Nghi 五合 cố định; hai mục có 天恩/五離 cố định qua Jie. Q10 PC10 không phô chú Nghi §15 khi 酉日 §16 chỉ là quan hệ nguồn, không thực thi. **Rule code Q11: 655 có chứng bản (+31), 645 có phép đọc (+31), 110 chưa thuộc nguồn gốc, 10 còn thiếu phép đọc trên tổng 765.** **29/73 Q11 full text, 15/73 đủ phép nguồn phổ quát ngày ổn định + chín mục đầy đủ có điều kiện tám tháng; Q10 0/31 full-day**, không chọn ngày.
 
