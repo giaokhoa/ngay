@@ -529,7 +529,7 @@ export function layChungCuTungRuleNguonQ11(
         )
         .sort();
     if (!muc.maVerticalHienTai) {
-      // Source-only original §7/§10/§11/§13/§14/§23/§24/§25/§26/§28/§30/§38/§45/§47/§48/§49/§50 have NO legacy 38-vertical adapter.
+      // Source-only original §4/§5/§7/§10/§11/§13/§14/§23/§24/§25/§26/§28/§30/§38/§45/§47/§48/§49/§50 have NO legacy 38-vertical adapter.
       // §30 can fully check two monthly Ji source predicates, but neither
       // may appear as invented raw rule witnesses or Q10/day verdicts.
       if (

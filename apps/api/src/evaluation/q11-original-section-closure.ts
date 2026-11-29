@@ -44,6 +44,8 @@ export type MenhDeGocQ11 =
 interface MucNguonDaKhoaBienDichQ11 {
   maMucNguon: string;
   tieuDeHan: string;
+  /** Short display name only; original bracketed source heading MUST still match in full. */
+  tenHanMucHienThi?: string;
   trangHanMoDau: string;
   trangViet: number;
   nenHan: string | null;
@@ -145,6 +147,25 @@ const NGUON_KY_QUAN_NHIEM_Q11: readonly MenhDeGocQ11[] = Object.freeze([
   { chuHan: '往亡', loai: 'YEU_TO', maYeuTo: MaYeuTo.VANG_VONG },
 ]);
 
+// Q11 §§4/5: memorial-presentation headings share 9/11 Yi
+// and 15 Ji. 臨日 keeps its own original name and UNKNOWN oracle:
+// never substitute Q5 王日 or another military/official source day.
+const NEN_DANG_SO_CO_BAN_Q11: readonly MenhDeGocQ11[] = Object.freeze([
+  ...NGUON_NEN_HANH_CHINH_CHUNG_Q11.slice(0, 6),
+  { chuHan: '臨日', loai: 'CHUA_KHOA', maDieuKienNguon: 'Q11:SOURCE:臨日' },
+  { chuHan: '福徳', loai: 'YEU_TO', maYeuTo: MaYeuTo.PHUC_DUC },
+  { chuHan: '開日', loai: 'TRUC', truc: ThapNhiTruc.KHAI },
+]);
+const KY_DANG_SO_CHUNG_Q11: readonly MenhDeGocQ11[] = Object.freeze([
+  { chuHan: '月建', loai: 'TRUC', truc: ThapNhiTruc.KIEN },
+  ...NGUON_KY_HANH_CHINH_CHUNG_Q11.slice(0, 3),
+  { chuHan: '閉日', loai: 'TRUC', truc: ThapNhiTruc.BE },
+  ...NGUON_KY_HANH_CHINH_CHUNG_Q11.slice(5, 9),
+  { chuHan: '月害', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HAI },
+  ...NGUON_KY_HANH_CHINH_CHUNG_Q11.slice(9),
+  { chuHan: '往亡', loai: 'YEU_TO', maYeuTo: MaYeuTo.VANG_VONG },
+]);
+
 // Q11 §25 納采結婚姻 and §26 納采問名 share nine Q5 Yi,
 // 民日/三合/天喜, and 20 original Ji. §25 alone adds 六合/五合.
 const HON_NHAN_NEN_CO_BAN_Q11: readonly MenhDeGocQ11[] = Object.freeze([
@@ -166,6 +187,35 @@ const HON_NHAN_KY_CO_BAN_Q11: readonly MenhDeGocQ11[] = Object.freeze([
 ]);
 
 const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.freeze([
+  {
+    maMucNguon: 'Q11:SECTION_04',
+    tieuDeHan: '上冊進表章(上冊受封同/)',
+    tenHanMucHienThi: '上冊進表章',
+    trangHanMoDau: '6b',
+    trangViet: 845,
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願臨日福徳開日',
+    kyHan: '忌月建月破平日收日閉日劫煞災煞月煞月刑月害月厭大時天吏四廢往亡',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: NEN_DANG_SO_CO_BAN_Q11,
+    dieuKienKy: KY_DANG_SO_CHUNG_Q11,
+  },
+  {
+    maMucNguon: 'Q11:SECTION_05',
+    tieuDeHan: '上表章',
+    trangHanMoDau: '7a',
+    trangViet: 845,
+    nenHan: '宜天徳月徳天徳合月徳合月空天赦天願臨日福徳開日解神',
+    kyHan: '忌月建月破平日收日閉日劫煞災煞月煞月刑月害月厭大時天吏四廢往亡',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: [
+      ...NEN_DANG_SO_CO_BAN_Q11.slice(0, 4),
+      { chuHan: '月空', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_KHONG },
+      ...NEN_DANG_SO_CO_BAN_Q11.slice(4),
+      { chuHan: '解神', loai: 'YEU_TO', maYeuTo: MaYeuTo.GIAI_THAN },
+    ],
+    dieuKienKy: KY_DANG_SO_CHUNG_Q11,
+  },
+
   {
     maMucNguon: 'Q11:SECTION_07',
     tieuDeHan: '覃恩肆赦',
@@ -812,6 +862,62 @@ function chungNhanDungYeuToNguon(
     if (!proof.daKhoaNguon) throw new Error('Q11 §24 六儀 trái bảng Q4');
     return proof.coYeuTo;
   }
+  if (code === MaYeuTo.PHUC_DUC) {
+    // Q4 福德 Việt p308 at the 滿 officer position. Distinct name
+    // from §4 source Yi; must NOT silently turn all 滿日 into a Yi
+    // for other activities.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const spec = layDacTaYeuToTrucDaKhoaQ11(code);
+    const defs = spec?.danhMuc.filter((x) => x.ma === code);
+    const original = defs?.[0];
+    if (
+      !spec ||
+      spec.quyen !== 4 ||
+      spec.tenHan !== '福德' ||
+      defs?.length !== 1 ||
+      !original ||
+      original.viTri.length !== 1 ||
+      original.viTri[0]?.truc !== ThapNhiTruc.MAN ||
+      original.viTri[0]?.chiThangApDung ||
+      original.nguon.length !== 2 ||
+      !original.nguon.every((ref) => ref.daXacMinh && ref.quyen === 4 && ref.tenGoc === '福德') ||
+      !original.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === 308,
+      ) ||
+      !original.nguon.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN)
+    )
+      throw new Error('Q11 §§4/5 福徳 chưa có bảng Trực Q4 song bản');
+    const proof = kiemTraYeuToTheoTrucDaKhoa(spec, yeuTo, chiThangTheoTiet, canChiNgay.chi);
+    if (!proof.daKhoaNguon) throw new Error('Q11 §§4/5 福徳 trái Q4');
+    return proof.coYeuTo;
+  }
+  if (code === MaYeuTo.GIAI_THAN) {
+    // Q5 解神 Việt p462 / Hán WYG_005-59b..60a:
+    // two adjacent months per Chi branch, not an alias of 月空.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const source = layDacTaYeuToThangDaKhoaQ11(code);
+    const defs = source?.danhMuc.filter((x) => x.ma === code);
+    const original = defs?.[0];
+    if (
+      !source ||
+      source.quyen !== 5 ||
+      source.tenHan !== '解神' ||
+      defs?.length !== 1 ||
+      !original ||
+      original.nguon.length !== 2 ||
+      !original.nguon.every((ref) => ref.daXacMinh && ref.quyen === 5 && ref.tenGoc === '解神') ||
+      !original.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === 462,
+      ) ||
+      !original.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.HAN_BAN && ref.ghiChu?.includes('WYG_005-59b'),
+      )
+    )
+      throw new Error('Q11 §5 解神 chưa khóa nguồn Q5 nguyên thư');
+    const proof = kiemTraYeuToTheoChiThangDaKhoa(source, yeuTo, chiThangTheoTiet, canChiNgay.chi);
+    if (!proof.daKhoaNguon) throw new Error('Q11 §5 解神 trái bảng Q5');
+    return proof.coYeuTo;
+  }
   if (code === MaYeuTo.TU_THAN) {
     // Q4 死神 p312 shares the 平日 officer position but is its
     // own original named Ji, not a replacement for §28 平日.
@@ -1280,6 +1386,7 @@ function chungNhanDungYeuToNguon(
     code === MaYeuTo.THIEN_XA ||
     code === MaYeuTo.THIEN_NGUYEN ||
     code === MaYeuTo.NGUYET_AN ||
+    code === MaYeuTo.NGUYET_KHONG ||
     code === MaYeuTo.TU_TUONG ||
     code === MaYeuTo.THOI_DUC ||
     code === MaYeuTo.DAN_NHAT ||
@@ -1301,6 +1408,7 @@ function chungNhanDungYeuToNguon(
         | MaYeuTo.THIEN_XA
         | MaYeuTo.THIEN_NGUYEN
         | MaYeuTo.NGUYET_AN
+        | MaYeuTo.NGUYET_KHONG
         | MaYeuTo.TU_TUONG
         | MaYeuTo.THOI_DUC
         | MaYeuTo.DAN_NHAT
@@ -1337,6 +1445,11 @@ function chungNhanDungYeuToNguon(
         tenHan: '天願',
         page: 411,
         method: 'CAN_CHI_THEO_CHI_THANG',
+      },
+      [MaYeuTo.NGUYET_KHONG]: {
+        tenHan: '月空',
+        page: 402,
+        method: 'CAN_NGAY_THEO_CHI_THANG',
       },
       [MaYeuTo.NGUYET_AN]: {
         tenHan: '月恩',
@@ -1480,7 +1593,7 @@ export function chungNhanTronMenhDeNguonQ11(
   if (
     !han ||
     muc.tieuDeHan !== contract.tieuDeHan ||
-    muc.tenHan !== contract.tieuDeHan ||
+    muc.tenHan !== (contract.tenHanMucHienThi ?? contract.tieuDeHan) ||
     muc.trangHanMoDau !== contract.trangHanMoDau ||
     han.tieuDeHan !== contract.tieuDeHan ||
     han.trangHanMoDau !== contract.trangHanMoDau ||
@@ -1513,6 +1626,8 @@ export function chungNhanTronMenhDeNguonQ11(
         muc.maVerticalHienTai !== undefined ||
         rules.length !== 0 ||
         ![
+          'Q11:SECTION_04',
+          'Q11:SECTION_05',
           'Q11:SECTION_07',
           'Q11:SECTION_10',
           'Q11:SECTION_11',
@@ -1617,7 +1732,7 @@ export function chungNhanTronMenhDeNguonQ11(
 
   return {
     maMucNguon: muc.maMucNguon,
-    tenHan: contract.tieuDeHan,
+    tenHan: contract.tenHanMucHienThi ?? contract.tieuDeHan,
     trangHanMoDau: contract.trangHanMoDau,
     trangViet: contract.trangViet,
     chuHanNen: contract.nenHan,

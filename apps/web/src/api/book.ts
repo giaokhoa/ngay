@@ -736,6 +736,26 @@ const QUAN_NHIEM_KY_Q11 = [
 // then 民日, 三合 and 天喜. §25 alone additionally has 六合/五合.
 // Their 20 original Ji share the Q11 §10 blockers with 5 Q5/Q6
 // specialist blockers. This is source text, not a day recommendation.
+// Q11 §§4/5 share 9 original Yi and 15 Ji. The fourth
+// book-heading contains a parenthetical Hán scope in the LEDGER,
+// but its short display name is 上冊進表章. 臨日 is DISTINCT
+// from 王日 and remains UNKNOWN until independent original oracle.
+const DANG_SO_NEN_Q11 = [
+  ...HANH_CHINH_NEN_Q11.slice(0, 6),
+  { chuHan: '臨日', loai: 'CHUA_KHOA', ma: 'Q11:SOURCE:臨日' },
+  { chuHan: '福徳', loai: 'YEU_TO', ma: 'PHUC_DUC' },
+  { chuHan: '開日', loai: 'TRUC', ma: 'KHAI' },
+] as const;
+const DANG_SO_KY_Q11 = [
+  { chuHan: '月建', loai: 'TRUC', ma: 'KIEN' },
+  ...HANH_CHINH_KY_Q11.slice(0, 3),
+  { chuHan: '閉日', loai: 'TRUC', ma: 'BE' },
+  ...HANH_CHINH_KY_Q11.slice(5, 9),
+  { chuHan: '月害', loai: 'YEU_TO', ma: 'NGUYET_HAI' },
+  ...HANH_CHINH_KY_Q11.slice(9),
+  { chuHan: '往亡', loai: 'YEU_TO', ma: 'VANG_VONG' },
+] as const;
+
 const HON_NHAN_NEN_Q11 = [
   ...HANH_CHINH_NEN_Q11.slice(0, 9),
   { chuHan: '民日', loai: 'YEU_TO', ma: 'DAN_NHAT' },
@@ -777,6 +797,31 @@ const originalNguonTronMucQ11: Readonly<
     }
   >
 > = {
+  'Q11:SECTION_04': {
+    name: '上冊進表章',
+    hanPage: '6b',
+    vietPage: 845,
+    nen: '宜天徳月徳天徳合月徳合天赦天願臨日福徳開日',
+    ky: '忌月建月破平日收日閉日劫煞災煞月煞月刑月害月厭大時天吏四廢往亡',
+    sourceOnly: true,
+    yi: DANG_SO_NEN_Q11,
+    ji: DANG_SO_KY_Q11,
+  },
+  'Q11:SECTION_05': {
+    name: '上表章',
+    hanPage: '7a',
+    vietPage: 845,
+    nen: '宜天徳月徳天徳合月徳合月空天赦天願臨日福徳開日解神',
+    ky: '忌月建月破平日收日閉日劫煞災煞月煞月刑月害月厭大時天吏四廢往亡',
+    sourceOnly: true,
+    yi: [
+      ...DANG_SO_NEN_Q11.slice(0, 4),
+      { chuHan: '月空', loai: 'YEU_TO', ma: 'NGUYET_KHONG' },
+      ...DANG_SO_NEN_Q11.slice(4),
+      { chuHan: '解神', loai: 'YEU_TO', ma: 'GIAI_THAN' },
+    ],
+    ji: DANG_SO_KY_Q11,
+  },
   'Q11:SECTION_07': {
     name: '覃恩肆赦',
     hanPage: '7b',
@@ -1288,6 +1333,31 @@ export function kiemTraChungNhanTronNguonQ11(
       }
       return false;
     }
+    if (maMucNguon === 'Q11:SECTION_04' || maMucNguon === 'Q11:SECTION_05') {
+      // Both original memorial-presentation sections have ONE
+      // separately named 臨日 Yi that must remain UNKNOWN on
+      // stable days, plus 天徳/天徳合 on four direction-only months.
+      // They cannot be source-complete until the 臨日 oracle is
+      // independently pinned, even if all fifteen Ji are known.
+      const unknownIdx = maMucNguon === 'Q11:SECTION_05' ? 7 : 6;
+      const yi = certificate.cacMenhDeNen,
+        ji = certificate.cacMenhDeKy;
+      const uYi = yi.flatMap((c, i) => (c.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU' ? [i] : []));
+      const uJi = ji.filter((c) => c.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU').length;
+      if (complete || yi[unknownIdx]?.loai !== 'CHUA_KHOA') return false;
+      if (certificate.trangThai === 'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO') {
+        return (
+          uJi === 0 &&
+          ((uYi.length === 1 && uYi[0] === unknownIdx) ||
+            (uYi.length === 3 && [0, 2, unknownIdx].every((v, i) => uYi[i] === v)))
+        );
+      }
+      return (
+        certificate.trangThai === 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET' &&
+        uYi.length === yi.length &&
+        uJi === 15
+      );
+    }
     if (maMucNguon === 'Q11:SECTION_23' || maMucNguon === 'Q11:SECTION_24') {
       // Both headings have 4 separately NAMED Yi whose Q10/Q5
       // interaction with 王日 has NOT been admitted to a whole-day oracle.
@@ -1432,6 +1502,8 @@ function kiemTraVetTronMucQ11(detail: NonNullable<ChungCuNgayQ11Api['chiTietMucD
       detail.soDieuKienKyNguon === 0 &&
       detail.lyDoChuaDuKetLuan.includes('Q11_CHUA_CO_CROSSWALK') &&
       ([
+        'Q11:SECTION_04',
+        'Q11:SECTION_05',
         'Q11:SECTION_07',
         'Q11:SECTION_10',
         'Q11:SECTION_11',

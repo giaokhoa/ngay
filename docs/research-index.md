@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q11 §§4/5 DÂNG SỚ / DÂNG BIỂU CHƯƠNG — 9/11 NGHI, 15 KỊ:** [Việt T1 trang 845/PDF852, Hán WYG_011-6b/7a, Nguyệt Không Q5 p402, Phúc Đức Q4 p308, Giải Thần Q5 p462](research/d4-q11-memorials-sections-04-05.md). §4 giữ nhan đề gốc Hán có ngoặc (上冊受封同/); §5 thêm 月空/解神. **臨日 vẫn UNKNOWN độc lập**, không mượn 王日. 720 tổ hợp/365 ngày/36 giao tiết. **25/73 Q11 đủ chữ, 13/73 đủ ngày ổn định phổ quát + bảy mục có điều kiện, Q10 0/31 full-day**, không kết luận ngày.
+
 > **D4 Q11 §45 DỰNG CỘT, CẤT XÀ — 11 NGHI/14 KỊ:** [Việt T1 tr.855–856/PDF862–863, Hán WYG_011-18b](research/d4-q11-raise-beams-section-45.md). Tam Hợp hai Chi/tháng, Ngũ Mộ Q5 Can Chi/tháng; 720 tổ hợp/365 ngày/36 giao tiết. **Thiên Đức/Hợp UNKNOWN ở bốn tháng phương quẻ; 23/73 Q11 đủ chữ, 13/73 đủ phép nguồn phổ quát ngày ổn định + bảy mục có điều kiện trong tám tháng; Q10 0/31 full-day**, không chọn ngày.
 
 > **D4 Q11 §28 TĂNG THÊM NHÂN KHẨU — 7 NGHI/17 KỊ:** [Việt T1 tr.851–852/PDF858–859, Hán WYG_011-14a; Tử Thần Q4 p312, Thiên Thương Q6 p508, Cửu Không Q5 p432](research/d4-q11-family-growth-section-28.md). 720 tổ hợp, 365 ngày, 36 giao tiết; 平日 và 死神 là hai Kị cùng vị trí Trực Bình, không gộp. **22/73 Q11 đủ chữ, 13/73 đủ nguồn phổ quát trên ngày ổn định + sáu mục có điều kiện tám tháng; Q10 0/31 full-day**, không phán ngày.

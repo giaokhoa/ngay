@@ -51,6 +51,7 @@ export type DacTaNguonQ5MoRong =
         | MaYeuTo.THIEN_DUC_HOP
         | MaYeuTo.NGUYET_DUC_HOP
         | MaYeuTo.NGUYET_AN
+        | MaYeuTo.NGUYET_KHONG
         | MaYeuTo.PHUC_NHAT;
       tenHan: string;
       phuongPhap: 'CAN_NGAY_THEO_CHI_THANG';
@@ -161,6 +162,20 @@ export function layDacTaNguonQ5MoRong(ma: MaYeuTo): DacTaNguonQ5MoRong | null {
       phuongPhap: 'CAN_NGAY_THEO_CHI_THANG',
       canChiThangRequired: true,
       dinhNghia,
+    };
+  }
+  // 月空 is added to the existing source-verifier for original
+  // Q11 §5 上表章. It is NOT an extra independently implemented
+  // date selector and is not silently merged into the Q5 base inventory.
+  if (ma === MaYeuTo.NGUYET_KHONG) {
+    const source = DINH_NGHIA_YEU_TO_THEO_CAN_NGAY.find((x) => x.ma === ma);
+    if (!source) throw new Error('Q5 月空 p402 mất bảng Can tháng gốc');
+    return {
+      ma,
+      tenHan: '月空',
+      phuongPhap: 'CAN_NGAY_THEO_CHI_THANG',
+      canChiThangRequired: true,
+      dinhNghia: source,
     };
   }
   switch (ma) {
