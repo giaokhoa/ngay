@@ -29,3 +29,5 @@ Các kiểm thử bổ sung bao gồm **sai phía Nên/Kị**, source-ref chính
 **Cảnh báo đặc biệt:** `又`, `與`, `併`, `止`, `後`, dấu chú trong ngoặc và thứ tự ưu tiên/ngoại lệ Quyển 10 vẫn **chưa được chứng minh là đã biên dịch hết**. Tìm đúng tên trong văn bản không có nghĩa đã đủ toàn bộ tổ hợp điều kiện. Giữ `daKhoaToanBoMucQ11=false`, `duocKetLuanNgay=false`, Q10 0/31 full oracle và gate fail-closed. Khi làm tầng cú pháp tiếp theo phải bảo toàn nguyên chữ và gắn chứng cứ cho **toàn mệnh đề**, không chỉ token.
 
 Xem [lõi một danh tính Q10/Q11](d4-q10-q11-original-section-identity.md), [nhóm nguồn còn chặn](d4-q4-yinyang-set-unread-source-gates.md), [mô hình hệ thống](../system-blueprint.md).
+
+**Sau cổng lexical:** [Cổng ngữ pháp source-witness](d4-q11-source-grammar-boundary.md) vẫn có quyền **chặn** một rule tìm đúng chữ, nếu chữ chỉ nằm trong mệnh đề \`又…與…併者\`, \`止\`, \`土王用事後\` hoặc khoảng tiết khí chưa có oracle. Khớp chữ không phải khớp ý nghĩa.

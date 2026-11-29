@@ -26,3 +26,5 @@ Quyển 11 `用事` ghi một phía `宜`, một phía `忌`, nhưng có nhiều
 Các oracle kiểm 73 mục nguyên thư, vị trí đối chiếu chính xác với nguyên văn Hán `宜/忌` hoặc lời kết, những điểm cấu trúc có quyển/trang Hán đã ghim, ngày thực cùng cổng Q10/Q11, API chọn mục nguồn, và UI không phát hành lời khuyên ngày. **Không** dùng số lượng dấu hiệu cú pháp/614 phép đọc thần sát để suy ra tỷ lệ hoàn thành sách.
 
 Nguồn: [73 Hán nguyên văn Quyển 11](d1-q11-73-verbatim-han-clauses.md); [chữ Hán từng rule](d4-q11-original-han-lexeme-guard.md); [một danh tính Q10/Q11](d4-q10-q11-original-section-identity.md); [cổng nguyên thư](d4-q10-q11-source-readiness-gate.md).
+
+**Cổng thực thi tiếp nối:** [D4 ngăn raw witness vi phạm ngữ pháp gốc](d4-q11-source-grammar-boundary.md). Sổ dấu hiệu không chỉ hiển thị cảnh báo: witness có phép đọc sai \`土王用事後\` hoặc tách token từ \`又…併者\` phải bị giữ UNKNOWN ngay tại nguồn.
