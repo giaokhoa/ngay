@@ -93,6 +93,43 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     expect(sourceOnly.chiTietMucDaChon!.menhDeToHop[0]!.trangViet).toBe(847);
   });
 
+  it('§63/65/66 temporal source intervals appear in existing day-source endpoint without invented Yi', () => {
+    const day = '2026-11-29';
+    const expectedIds = ['Q11:SECTION_63', 'Q11:SECTION_65', 'Q11:SECTION_66'];
+    const response = ctrl().xemChungCuNgay(day, tz, 'Q11:SECTION_63');
+    expect(response.mucCoKhoangTiet.map((x) => x.maMucNguon)).toEqual(expectedIds);
+    expect(response.mucCoKhoangTiet.map((x) => x.ketQuaKhoang)).toEqual([
+      'KHOP_DIEU_KIEN',
+      'KHOP_DIEU_KIEN',
+      'KHONG_KHOP_DIEU_KIEN',
+    ]);
+    expect(
+      response.mucCoKhoangTiet.every(
+        (x) =>
+          x.trangThai === 'CHUNG_CU_KHOANG_CHUA_KHOA_TOAN_MENH_DE' && x.duocKetLuanNgay === false,
+      ),
+    ).toBe(true);
+    const detail = response.chiTietMucDaChon!;
+    expect(detail.khoangTietNguonQ11).toMatchObject({
+      maMucNguon: 'Q11:SECTION_63',
+      tenHan: '伐木',
+      trangViet: 860,
+      trangHanMoDau: '23b',
+      chuHanKhoang: '立冬後立春前',
+      cacNgayNguonHan: ['危日', '午日', '申日'],
+      ketQuaKhoang: 'KHOP_DIEU_KIEN',
+      ketQuaToanMenhDe: 'CHUA_DU_CHUNG_CU',
+      duocKetLuanNgay: false,
+    });
+    expect(detail.chungNhanTronMenhDeNguon).toBeNull();
+    expect(detail.lyDoChuaDuKetLuan).toContain('Q11_NGUON_CO_KHOANG_TIET_KHI_CHUA_CO_ORACLE');
+    expect(detail.lyDoChuaDuKetLuan).toContain('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE');
+    expect(response.duocKetLuanNgay).toBe(false);
+    expect(response).not.toHaveProperty('ngayTot');
+    const nonSeason = ctrl().xemChungCuNgay(day, tz, 'Q11:SECTION_17');
+    expect(nonSeason.chiTietMucDaChon?.khoangTietNguonQ11).toBeNull();
+  });
+
   it('§17 入學 certifies BOTH original Hán/Viet Q11 conditions without issuing Q10 verdict', () => {
     const data = ctrl().xemChungCuNgay('2026-11-29', tz, 'Q11:SECTION_17');
     const proof = data.chiTietMucDaChon!;

@@ -9,6 +9,7 @@ import type {
   QuanHeCanChiNguonPC09PC11Api,
   ChungNhanTronMenhDeNguonQ11Api,
   CauGhepNguonQ11Api,
+  KhoangTietNguonQ11Api,
 } from '../api/book';
 
 type MucNguonQ11 = { maMucNguon: string; tieuDeHan: string };
@@ -119,6 +120,47 @@ export function ChungCuCauGhepNguonQ11({ menhDe }: { menhDe: readonly CauGhepNgu
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+/** Time-window proof from original §63/65/66, not a positive Yi day. */
+export function ChungCuKhoangTietNguonQ11({ chungCu }: { chungCu: KhoangTietNguonQ11Api | null }) {
+  if (!chungCu) return null;
+  const status = {
+    KHOP_DIEU_KIEN: 'Ngày nằm trong khoảng tiết khí gốc (chưa phải Nên)',
+    KHONG_KHOP_DIEU_KIEN: 'Ngày ngoài khoảng tiết khí gốc (không tự thành Kị)',
+    CHUA_DU_CHUNG_CU: 'Ngày đúng ranh tiết: chưa đủ chứng cứ cho cả ngày',
+  } as const;
+  return (
+    <div className="lk-q11-seasonal-source">
+      <strong>Khoảng sau/trước tiết khí — chứng cứ gốc Quyển 11:</strong>
+      <p>
+        <span lang="zh-Hant">{chungCu.chuHanKhoang}</span>
+        {' · Việt Tập I tr. ' + chungCu.trangViet + ', Hán WYG_011-' + chungCu.trangHanMoDau}
+        {' · ' + status[chungCu.ketQuaKhoang]}
+      </p>
+      <p>
+        Các điều kiện ngày đi kèm chưa được hợp thành Nên:{' '}
+        <span lang="zh-Hant">{chungCu.cacNgayNguonHan.join('、')}</span>
+      </p>
+      <ul>
+        {chungCu.cuaSoTheoMuiGio.map((window) => (
+          <li key={window.namMocDau}>
+            {'Cửa sổ tiết năm ' +
+              window.namMocDau +
+              ': ' +
+              window.ngayDau +
+              ' đến ' +
+              window.ngayCuoi}
+            {' (ngày đầu/cuối chưa thể kết luận cả ngày)'}
+          </li>
+        ))}
+      </ul>
+      <strong>
+        Chỉ chứng nhận điều kiện khoảng thời gian; chưa đủ phép cân Quyển 10, không được kết luận
+        ngày tốt/xấu.
+      </strong>
     </div>
   );
 }
@@ -384,6 +426,12 @@ export function TraChungCuNguonQ11TheoNgay({ muc }: { muc: readonly MucNguonQ11[
                 . Đây không phải danh sách ngày tốt: phép cân và ngoại lệ Quyển 10 chưa đủ nguồn.
               </p>
             )}
+            {ketQua.mucCoKhoangTiet.length > 0 && (
+              <p>
+                Có {ketQua.mucCoKhoangTiet.length} mục có khoảng sau/trước tiết khí đã đối chiếu
+                điều kiện thời gian; không tính thành chứng cứ Nên gốc toàn mục.
+              </p>
+            )}
             {ketQua.mucCoCauGhep.length > 0 && (
               <p>
                 {ketQua.mucCoCauGhep.length} mục có câu ghép 又…與…併者 chưa khóa toán tử trong
@@ -429,6 +477,7 @@ export function TraChungCuNguonQ11TheoNgay({ muc }: { muc: readonly MucNguonQ11[
                 />
                 <ChungCuCauNguonCoPhamViQ11 menhDe={ketQua.chiTietMucDaChon.menhDeCoPhamVi} />
                 <ChungCuCauGhepNguonQ11 menhDe={ketQua.chiTietMucDaChon.menhDeToHop} />
+                <ChungCuKhoangTietNguonQ11 chungCu={ketQua.chiTietMucDaChon.khoangTietNguonQ11} />
                 <ChungCuLienHePhamViQ10Q11
                   lienHe={ketQua.chiTietMucDaChon.lienHeNguonQ10TheoViecCon}
                 />

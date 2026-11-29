@@ -2,6 +2,8 @@
 
 **Trạng thái:** ĐÃ KHÓA NGUYÊN CHỮ HÁN + TRANG VIỆT VÀ RANH GIỚI THỜI GIAN THEO MÚI GIỜ; **CHƯA** biên dịch toàn bộ Nên/Kị của bất kỳ mục mới nào. Chưa nối ngày vào phô chú Quyển 10 hoặc UI chọn ngày.
 
+**Cập nhật sau bước nguồn độc lập:** [chứng cứ ba khoảng đã được nối vào cùng bundle và API tra nguồn Q11, chỉ ở mức điều kiện thời gian](d4-q11-seasonal-bundle-integration.md); vẫn không phô chú hay chọn ngày. Phần cuối của tài liệu này giữ mô tả giới hạn ở thời điểm trước khi nối bundle.
+
 ## Vị trí và cách đọc hai chứng bản
 
 Đã mở **trực tiếp ảnh scan Việt Tập I, trang in 860**, PDF page 867 của đúng file canonical user cung cấp. Đối chiếu Hán bản Kanripo WYG pin Q11:

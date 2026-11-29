@@ -8,6 +8,10 @@ import {
   doiChieuPC09PC11TheoNgayNguonQ10Q11,
   QuanHeNgayKhongChuNenQ10Q11,
 } from './q10-q11-pc09-pc11-source-day-clauses';
+import {
+  ChungCuKhoangTietNguonQ11,
+  lapChungCuKhoangTietNguonQ11,
+} from './q11-seasonal-source-interval';
 import { kiemTraTinhNhatQuanNguonQ10Q11 } from './q10-q11-source-consistency';
 import {
   doiChieuQuanHePhamViQ10Q11,
@@ -29,6 +33,8 @@ export interface BoChungCuQ10Q11TheoNgay {
   lienHePhamViQ10Q11: readonly QuanHeNguonCoPhamViQ10Q11[];
   /** Q10 PC09/PC11 scoped day source evidence, never authorized to suppress Yi. */
   lienHeNgayCanChiQ10Q11: readonly QuanHeNgayKhongChuNenQ10Q11[];
+  /** Three exact original Q11 seasonal source operands, NOT admitted original Yi. */
+  khoangTietNguonQ11: readonly ChungCuKhoangTietNguonQ11[];
   /** Source of the Q11 lunar-day rule match: new moon on LOCAL civil date. */
   ngayAm: Readonly<ChungCuNgayAmQ11>;
   /** Q1 four 18-day periods, existing project civil-date convention. */
@@ -56,6 +62,7 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
     | 'tinhCanChiNgay'
     | 'tinhChiThangTaiThoiDiem'
     | 'tinhTruc'
+    | 'tinhThoiDiemTietKhi'
     | 'tinhTietKhiTrongNgay'
     | 'tinhThongTinNgayAm'
     | 'tinhCacKhoangThoVuong'
@@ -125,11 +132,13 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
   }
   const lienHePhamViQ10Q11 = doiChieuQuanHePhamViQ10Q11({ canChiNgay }, q11Scope.menhDeCoPhamVi);
   const lienHeNgayCanChiQ10Q11 = doiChieuPC09PC11TheoNgayNguonQ10Q11({ canChiNgay });
+  const khoangTietNguonQ11 = lapChungCuKhoangTietNguonQ11(ngayDanSu, muiGio, lich);
   const sourceBundle: BoChungCuQ10Q11TheoNgay = {
     q10,
     q11,
     lienHePhamViQ10Q11,
     lienHeNgayCanChiQ10Q11,
+    khoangTietNguonQ11,
     ngayAm,
     thoVuong,
     soLanTinhYeuToNgay: 1,
@@ -137,6 +146,6 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
   };
   // Fail closed if any Q10 date condition and Q11 original-rule witness
   // disagree. This does NOT promote raw witnesses into annotated Yi/Ji.
-  kiemTraTinhNhatQuanNguonQ10Q11(sourceBundle, canChiNgay, sourceFactors);
+  kiemTraTinhNhatQuanNguonQ10Q11(sourceBundle, canChiNgay, sourceFactors, lich);
   return sourceBundle;
 }
