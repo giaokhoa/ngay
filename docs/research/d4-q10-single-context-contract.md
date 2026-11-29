@@ -25,10 +25,14 @@ thuKernelPhoChuQ10Shadow(dungSuTheoNguon, {
     maKhoan: 'Q10:PHO_CHU_27',
     tinhTrang: 'CHUA_XAC_MINH',
   },
+  tuKyTuCungPC28: {
+    maKhoan: 'Q10:PHO_CHU_28',
+    tinhTrang: 'CHUA_XAC_MINH',
+  },
 });
 ```
 
-`NguCanPhoChuQ10` có **bốn trường tùy chọn có kiểu**.
+`NguCanPhoChuQ10` hiện có **năm trường tùy chọn có kiểu**; PC28 bổ sung chứng cứ tổ hợp vào chính ngữ cảnh chung, không phải tham số vị trí mới.
 Không có trường nghĩa là **không kích hoạt** khoản cần
 chứng cứ đó; không mặc định rằng ngày không phạm.
 `CHUA_XAC_MINH` khác `DA_XAC_MINH_KHONG_PHAM`/không
@@ -47,12 +51,12 @@ mới được cung cấp chứng cứ verified cho engine.
   cho các trigger ngày chưa được xác minh.
 - Các `vetNenKy`, `vetLienThong`,
   `vetLienThongMucNguon`, `vetNguCanPC16`,
-  `vetKhaiNhatPC27` và `vetDoiNhanNen` tiếp tục
+  `vetKhaiNhatPC27`, `vetPC28` và `vetDoiNhanNen` tiếp tục
   phân biệt namespace/chứng cứ, không trả `ngayTot`.
 
 Đây là **refactor contract cho D4 shadow**; chưa chứng minh
 đúng ngày thực tế hoặc thay nguồn Q10–Q11. Mọi khoản còn
-thiếu—PC08/09/11, PC14/18/21/23/26–31, nửa phần Kị PC27—
+thiếu—PC08/09/11, phạm vi đầy đủ PC14/18/21/23/26/29–31, nửa phần Kị PC27/28—
 giữ nguyên cổng chặn.
 
 Xem [Q10 unified shadow](d4-unified-annotation-shadow.md),

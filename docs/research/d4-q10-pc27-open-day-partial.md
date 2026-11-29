@@ -49,6 +49,7 @@ rule precedence hoàn chỉnh.
 **Không** chạy production annotate/date-selection; không
 nâng cổng kiểm chứng Q10 PC27 chỉ vì đã có bộ thử này.
 
-Xem [Q10 clause inventory](d1-q10-pho-chu-clause-matrix.md),
+Xem [khoản 28 cũng chỉ giải nửa Nên](d4-q10-pc28-partial-bark.md),
+[Q10 clause inventory](d1-q10-pho-chu-clause-matrix.md),
 [source-section relations PC17/20](d4-q10-pc17-pc20-source-relations.md),
 [kernel shadow](d4-unified-annotation-shadow.md).
