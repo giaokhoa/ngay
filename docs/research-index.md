@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q10 PC28 partial:** [Tứ kị/Tứ cùng gặp Minh phệ/đối: không chú Nên Phá thổ/Khải toản khi tổ hợp đã khóa, chưa động Kị](research/d4-q10-pc28-partial-bark.md).
+
 > **D4 Q10 PC14 có giới hạn:** [Chỉ giao hai Kị §8/§10 đã kiểm thì không chú Nên §9, không tự suy phép OR](research/d4-q10-pc14-conservative-intersection.md). Không đủ oracle ngày.
 
 > **D4 Q10 một ngữ cảnh có kiểu:** [Hợp đồng `NguCanPhoChuQ10` chung cho PC07/15/16/27, không tăng tham số theo mỗi khoản](research/d4-q10-single-context-contract.md). Không chạy oracle ngày trong shadow.

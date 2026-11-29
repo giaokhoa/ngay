@@ -22,14 +22,15 @@ import {
  * (3) Q11 source-section relations PC17/20 on balanced days (no fabricated verticals);
  * (4) PC15 display-label projection on independently proven 往亡;
  * (5) PC16 月厭 suppresses related 宜 and projects 宣→布 when externally proved;
- * (6) PC27 開日 suppresses 宜 for three Q11 sections; 忌 exception remains unproved.
+ * (6) PC27 開日 suppresses 宜 for three Q11 sections; 忌 exception unproved;
+ * (7) PC28 only suppresses 宜 §71/73 when the ENTIRE compound factor is independently verified.
  *
  * This is NOT an implementation of 31 Q10 clauses, a factor/date oracle
  * or a real selectable-day endpoint. In particular:
  * - input evidence is external; daKhoaNguon must not be set by guessing;
  * - PC08/09/11, PC18/21/23/26–31 and the broader OR/AND semantics of PC14 remain incomplete;
  * - PC16/27 are guarded semantic transformations, NOT date-condition calculators;
- * - PC27 never clears 忌 without a separate source oracle for 遇忌則註;
+ * - PC27/28 never clear 忌 without their separate source-specific taboo oracles;
  * - PC15 supplies only a guarded label projection, not a new day-eligibility rule;
  * - no calculation of suitability from the absence of an annotated Kị.
  */
@@ -161,6 +162,42 @@ export interface VetKhaiNhatPC27 {
   chuKy: 'GIU_NGUYEN_CHUA_KHOA_NGOAI_LE_KY';
 }
 
+/**
+ * Q10 PC28: 凡四忌四窮止忌安葬如遇鳴吠鳴吠對亦不註宜破土啟攢.
+ *
+ * Only the last, no-宜 clause (for 破土 and 啟攢) is admitted, when an
+ * EXTERNAL oracle has verified the FULL compound source condition.
+ * We do not guess the AND/OR of 四忌/四窮 or 鳴吠/鳴吠對.
+ * In particular, do not use this to remove any original/annotated 忌.
+ */
+export type TinhTrangPC28 =
+  'CHUA_XAC_MINH' | 'DA_XAC_MINH_KHONG_DU_DIEU_KIEN' | 'DA_XAC_MINH_TO_HOP_PC28';
+
+export interface CanCuPC28 {
+  maKhoan: 'Q10:PHO_CHU_28';
+  tinhTrang: TinhTrangPC28;
+}
+
+export const MUC_Q11_KHONG_CHU_NEN_PC28 = [
+  'Q11:SECTION_71', // 破土
+  'Q11:SECTION_73', // 啓攢
+] as const;
+
+export type KetQuaPC28 =
+  | 'LUOC_CHU_NEN'
+  | 'CHUA_XAC_MINH_TO_HOP'
+  | 'DA_XAC_MINH_KHONG_DU_DIEU_KIEN'
+  | 'CHUA_KHOA_MUC_NGUON'
+  | 'KHONG_CO_CHU_NEN';
+
+export interface VetPC28 {
+  maKhoan: 'Q10:PHO_CHU_28';
+  maMucNguon: string;
+  ketQua: KetQuaPC28;
+  /** The first '止忌安葬' half needs a separate taboo oracle. */
+  chuKy: 'GIU_NGUYEN_CHUA_KHOA_PHEP_GIOI_HAN_KY';
+}
+
 export interface KetQuaThuKernelPhoChuQ10 {
   trangThai: readonly DuKienPhoChuQ10[];
   vetNenKy: readonly VetPhoChuCoNguonQ10[];
@@ -168,8 +205,9 @@ export interface KetQuaThuKernelPhoChuQ10 {
   vetLienThongMucNguon: readonly VetLienThongMucNguonQ10[];
   vetNguCanPC16: readonly VetNguCanPC16[];
   vetKhaiNhatPC27: readonly VetKhaiNhatPC27[];
+  vetPC28: readonly VetPC28[];
   vetDoiNhanNen: readonly VetDoiNhanNenQ10[];
-  phamVi: 'SHADOW_Q10_PC02_14_16_17_19_20_22_24_25_27_CO_GIOI_HAN';
+  phamVi: 'SHADOW_Q10_PC02_14_16_17_19_20_22_24_25_27_28_CO_GIOI_HAN';
 }
 
 function timMucNguonTuQ11Vertical(maVertical: string): string {
@@ -194,13 +232,14 @@ export interface NguCanPhoChuQ10 {
   doiNhan?: readonly NguCanDoiNhanQ10[];
   nguyetYemPC16?: Readonly<CanCuNguyetYemPC16>;
   ngayKhaiPC27?: Readonly<CanCuKhaiNhatPC27>;
+  tuKyTuCungPC28?: Readonly<CanCuPC28>;
 }
 
 export function thuKernelPhoChuQ10Shadow(
   inputs: readonly DuKienPhoChuQ10[],
   context: Readonly<NguCanPhoChuQ10> = {},
 ): KetQuaThuKernelPhoChuQ10 {
-  const { nguCan = [], doiNhan = [], nguyetYemPC16, ngayKhaiPC27 } = context;
+  const { nguCan = [], doiNhan = [], nguyetYemPC16, ngayKhaiPC27, tuKyTuCungPC28 } = context;
   const loi = kiemTraDanhMuc73Q11();
   if (loi.length) throw new Error(`Không thể biên dịch Q10: ${loi.join('; ')}`);
 
@@ -409,6 +448,43 @@ export function thuKernelPhoChuQ10Shadow(
     }
   }
 
+  // PC28 follows PC27: both remove only a book-listed 宜 annotation.
+  // No Kị is cleared or restored: 四忌/四窮 "止忌安葬" and the PC27
+  // "遇忌則註" exception still require independent source/date proof.
+  const vetPC28: VetPC28[] = [];
+  if (tuKyTuCungPC28) {
+    const valid: readonly TinhTrangPC28[] = [
+      'CHUA_XAC_MINH',
+      'DA_XAC_MINH_KHONG_DU_DIEU_KIEN',
+      'DA_XAC_MINH_TO_HOP_PC28',
+    ];
+    if (tuKyTuCungPC28.maKhoan !== 'Q10:PHO_CHU_28' || !valid.includes(tuKyTuCungPC28.tinhTrang)) {
+      throw new Error('Nguồn/điều kiện Q10 PC28 không hợp lệ');
+    }
+    for (const maMucNguon of MUC_Q11_KHONG_CHU_NEN_PC28) {
+      const row = finalBySection.get(maMucNguon);
+      let ketQua: KetQuaPC28;
+      if (tuKyTuCungPC28.tinhTrang === 'CHUA_XAC_MINH') {
+        ketQua = 'CHUA_XAC_MINH_TO_HOP';
+      } else if (tuKyTuCungPC28.tinhTrang === 'DA_XAC_MINH_KHONG_DU_DIEU_KIEN') {
+        ketQua = 'DA_XAC_MINH_KHONG_DU_DIEU_KIEN';
+      } else if (!row?.daKhoaNguon || row.phepCan === 'CHUA_KHOA_PHEP_CAN') {
+        ketQua = 'CHUA_KHOA_MUC_NGUON';
+      } else if (!row.chuNen) {
+        ketQua = 'KHONG_CO_CHU_NEN';
+      } else {
+        row.chuNen = false;
+        ketQua = 'LUOC_CHU_NEN';
+      }
+      vetPC28.push({
+        maKhoan: 'Q10:PHO_CHU_28',
+        maMucNguon,
+        ketQua,
+        chuKy: 'GIU_NGUYEN_CHUA_KHOA_PHEP_GIOI_HAN_KY',
+      });
+    }
+  }
+
   return {
     trangThai: [...finalBySection.values()],
     vetNenKy: khoanDau.vet,
@@ -416,7 +492,8 @@ export function thuKernelPhoChuQ10Shadow(
     vetLienThongMucNguon,
     vetNguCanPC16,
     vetKhaiNhatPC27,
+    vetPC28,
     vetDoiNhanNen,
-    phamVi: 'SHADOW_Q10_PC02_14_16_17_19_20_22_24_25_27_CO_GIOI_HAN',
+    phamVi: 'SHADOW_Q10_PC02_14_16_17_19_20_22_24_25_27_28_CO_GIOI_HAN',
   };
 }

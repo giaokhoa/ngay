@@ -180,6 +180,8 @@ Prototype không thay thế verification của engine.
 5. REST adapter versioned cho calendar, annotations, lookup, selection
    search, source trace. API con cũ chưa xóa.
 
+**TIẾN ĐỘ D4 PC28 PARTIAL (29/11/2026):** [Tứ kị/Tứ cùng gặp Minh phệ/đối: điều kiện tổ hợp đã kiểm mới không chú Nên §71/§73](research/d4-q10-pc28-partial-bark.md), không tùy ý đổi Kị an táng, chưa date oracle.
+
 **TIẾN ĐỘ D4 PC14 PARTIAL (29/11/2026):** [Khoản 14 chỉ biên dịch tập con giao hai Kị §8/§10 đã khóa → không chú Nên §9](research/d4-q10-pc14-conservative-intersection.md), chưa hiểu OR/AND cho từng Kị riêng, không bật production.
 
 **TIẾN ĐỘ D4 CONTEXT (29/11/2026):** [Chuẩn hóa một context có kiểu cho tất cả chứng cứ Q10 PC07/15/16/27](research/d4-q10-single-context-contract.md), bỏ kiểu tăng tham số positional, 2 synthetic tests liên hợp; vẫn SHADOW.
