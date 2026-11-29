@@ -342,6 +342,8 @@ profile đạt gate, còn lại hiển thị nghiên cứu/chưa hỗ trợ.
 
 ## D8 — Tra cứu nguồn, Phụ lục và Biện ngụy (P1/P2)
 
+**TIẾN ĐỘ D8 IMPLEMENTATION EVIDENCE (29/11/2026):** [Tra cứu công khai 73 Q11 bằng dữ kiện kiểm kê code/tham chiếu nguồn, Q10 31 khoản và trạng thái bị chặn](research/d8-q10-q11-public-implementation-evidence.md). Dùng cùng registry nguồn, 1 API metadata mới, không mở 73 evaluators hay hứa hẹn ngày tốt khi nguồn chưa đủ.
+
 - Q1–36 có reader/index thuật ngữ, provenance và disclosure, nhưng
   không commit scan PDF có bản quyền vào public repo.
 - Q35 tagged **phụ lục**, phân biệt tham khảo vs hiệu lực khi source

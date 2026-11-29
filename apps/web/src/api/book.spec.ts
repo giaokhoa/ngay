@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { layDanhMucDungSuQ11, layDanhMucHiepKy } from './book';
+import { layDanhMucDungSuQ11, layDanhMucHiepKy, layKiemKeCodeNguonQ11 } from './book';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -77,6 +77,80 @@ describe('Public book catalog API client', () => {
       }),
     );
     await expect(layDanhMucDungSuQ11()).rejects.toThrow(/không khớp/);
+  });
+
+  it('một endpoint kiểm kê code Q11, không giả số rule thành độ phủ sách hay ngày tốt', async () => {
+    const makeAudit = () => ({
+      quyen: 11,
+      phamVi: 'KIEM_KE_CODE_SOURCE_ONLY_KHONG_PHAI_DO_PHU_SACH_HAY_NGAY_TOT',
+      soMuc: 73,
+      soMucCoCrosswalk: 38,
+      soMucChuaCrosswalk: 35,
+      soRuleTongTrongCode: 2,
+      soRuleQ11GocDaKhoaTrongCode: 1,
+      soRuleCoPhepDocTrongCode: 1,
+      soRuleChuaPhepDocTrongCode: 0,
+      soRuleKhongThuocQ11GocTrongCode: 1,
+      q10: {
+        soKhoanGoc: 31,
+        soKhoanDaCoOracleDayDu: 0,
+        maKhoanBiChanNguon: ['Q10:PHO_CHU_23'],
+      },
+      muc: Array.from({ length: 73 }, (_, i) => ({
+        so: i + 1,
+        maMucNguon: 'Q11:SECTION_' + String(i + 1).padStart(2, '0'),
+        tenHan: 'SAMPLE_SOURCE_TITLE',
+        coCrosswalk: i < 38,
+        soRuleTrongCode: i === 0 ? 2 : 0,
+        soRuleCoNguonQ11DaKhoaTrongCode: i === 0 ? 1 : 0,
+        soRuleCoPhepDocTrongCode: i === 0 ? 1 : 0,
+        soRuleChuaPhepDocTrongCode: 0,
+        soRuleKhongThuocNguonQ11TrongCode: i === 0 ? 1 : 0,
+        trangThai: i < 38 ? 'CO_CROSSWALK_CHUA_DU_73_MUC_ORACLE' : 'CHUA_CO_CROSSWALK',
+      })),
+    });
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => makeAudit() });
+    vi.stubGlobal('fetch', fetchMock);
+    const result = await layKiemKeCodeNguonQ11();
+    expect(result.soRuleCoPhepDocTrongCode).toBe(1);
+    expect(result.muc).toHaveLength(73);
+    expect(result.q10.maKhoanBiChanNguon).toContain('Q10:PHO_CHU_23');
+    expect(result).not.toHaveProperty('ngayTot');
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock.mock.calls[0]?.[0]).toBe('/book/volumes/11/code-evidence-audit');
+  });
+
+  it('không chấp nhận đảo thứ tự Q11 hoặc kiểm kê code mâu thuẫn nguồn', async () => {
+    const response = {
+      quyen: 11,
+      phamVi: 'KIEM_KE_CODE_SOURCE_ONLY_KHONG_PHAI_DO_PHU_SACH_HAY_NGAY_TOT',
+      soMuc: 73,
+      soMucCoCrosswalk: 0,
+      soMucChuaCrosswalk: 73,
+      soRuleTongTrongCode: 0,
+      soRuleQ11GocDaKhoaTrongCode: 0,
+      soRuleCoPhepDocTrongCode: 0,
+      soRuleChuaPhepDocTrongCode: 0,
+      soRuleKhongThuocQ11GocTrongCode: 0,
+      q10: { soKhoanGoc: 31, soKhoanDaCoOracleDayDu: 0, maKhoanBiChanNguon: [] },
+      muc: Array.from({ length: 73 }, (_, i) => ({
+        so: i + 1,
+        maMucNguon: 'Q11:SECTION_' + String(i + 1).padStart(2, '0'),
+        coCrosswalk: false,
+        soRuleTrongCode: 0,
+        soRuleCoNguonQ11DaKhoaTrongCode: 0,
+        soRuleCoPhepDocTrongCode: 0,
+        soRuleChuaPhepDocTrongCode: 0,
+        soRuleKhongThuocNguonQ11TrongCode: 0,
+        trangThai: 'CHUA_CO_CROSSWALK',
+      })),
+    };
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => response }));
+    response.muc[0]!.maMucNguon = 'Q11:SECTION_02';
+    await expect(layKiemKeCodeNguonQ11()).rejects.toThrow('không khớp');
+    response.muc[0]!.maMucNguon = 'Q11:SECTION_01';
+    response.soRuleCoPhepDocTrongCode = 1;
+    await expect(layKiemKeCodeNguonQ11()).rejects.toThrow('không khớp');
   });
 
   it('hiển thị lỗi HTTP thật', async () => {

@@ -4,7 +4,9 @@ import { Link, useNavigate, useParams } from 'react-router';
 import {
   DanhMucDungSuQ11Api,
   DanhMucSachApi,
+  KiemKeCodeNguonQ10Q11Api,
   layDanhMucDungSuQ11,
+  layKiemKeCodeNguonQ11,
   layDanhMucHiepKy,
 } from '../api/book';
 import { DuKienNgayLichApi, DuKienThangLichApi, layDuKienThang } from '../api/calendar';
@@ -364,6 +366,8 @@ const NHOM_SACH = [
 export function TrangTraCuu() {
   const [danhMuc, setDanhMuc] = useState<DanhMucSachApi | null>(null);
   const [mucQ11, setMucQ11] = useState<DanhMucDungSuQ11Api | null>(null);
+  const [kiemKeCode, setKiemKeCode] = useState<KiemKeCodeNguonQ10Q11Api | null>(null);
+  const [loiKiemKeCode, setLoiKiemKeCode] = useState<string | null>(null);
   const [loiQ11, setLoiQ11] = useState<string | null>(null);
   const [loi, setLoi] = useState<string | null>(null);
   const [lanTaiLai, setLanTaiLai] = useState(0);
@@ -380,6 +384,21 @@ export function TrangTraCuu() {
       .catch((err: unknown) => {
         if (!controller.signal.aborted) {
           setLoiQ11(err instanceof Error ? err.message : 'Không tải được mục lục Q11');
+        }
+      });
+    layKiemKeCodeNguonQ11(controller.signal)
+      .then((data) => {
+        if (!controller.signal.aborted) {
+          setKiemKeCode(data);
+          setLoiKiemKeCode(null);
+        }
+      })
+      .catch((err: unknown) => {
+        if (!controller.signal.aborted) {
+          setKiemKeCode(null);
+          setLoiKiemKeCode(
+            err instanceof Error ? err.message : 'Không tải được kiểm kê quy tắc code',
+          );
         }
       });
     layDanhMucHiepKy(controller.signal)
@@ -455,8 +474,27 @@ export function TrangTraCuu() {
                           {mucQ11.soMucCoVertical} mục có nghiệp vụ hiện tại (mức kiểm chứng còn
                           giới hạn); {mucQ11.soMucChuaCoVertical} mục chưa triển khai.
                         </p>
+                        {kiemKeCode ? (
+                          <p className="lk-coverage-summary">
+                            <strong>Kiểm kê phần mềm (không phải độ phủ toàn sách):</strong>{' '}
+                            {kiemKeCode.soRuleCoPhepDocTrongCode} /{' '}
+                            {kiemKeCode.soRuleQ11GocDaKhoaTrongCode} quy tắc Q11 đã được mã hóa có
+                            phương pháp đọc chứng cứ; {kiemKeCode.soRuleChuaPhepDocTrongCode} quy
+                            tắc mã hóa còn thiếu phương pháp. Q10 có {kiemKeCode.q10.soKhoanGoc}{' '}
+                            khoản, {kiemKeCode.q10.soKhoanDaCoOracleDayDu} khoản đã có oracle đầy
+                            đủ.
+                            {kiemKeCode.q10.maKhoanBiChanNguon.length > 0 &&
+                              ' Có khoản bị chặn nguồn.'}{' '}
+                            Chưa có căn cứ coi các đề mục này đã được luận chọn ngày đầy đủ.
+                          </p>
+                        ) : (
+                          <p>
+                            {loiKiemKeCode ??
+                              'Đang tải kiểm kê quy tắc đã mã hóa; không phải kết luận theo ngày…'}
+                          </p>
+                        )}
                         <ol>
-                          {mucQ11.muc.map((muc) => (
+                          {mucQ11.muc.map((muc, i) => (
                             <li key={muc.maMucNguon}>
                               <span>{muc.tieuDeHan}</span>
                               <small>
@@ -465,6 +503,18 @@ export function TrangTraCuu() {
                                   ? 'Đã có nghiệp vụ một phần'
                                   : 'Chưa có nghiệp vụ'}
                               </small>
+                              {kiemKeCode?.muc[i]?.maMucNguon === muc.maMucNguon && (
+                                <small>
+                                  Trong code: {kiemKeCode.muc[i]!.soRuleCoPhepDocTrongCode} quy tắc
+                                  có phương pháp đọc /{' '}
+                                  {kiemKeCode.muc[i]!.soRuleCoNguonQ11DaKhoaTrongCode} quy tắc có
+                                  nguồn Q11 đã gắn;{' '}
+                                  {kiemKeCode.muc[i]!.coCrosswalk
+                                    ? 'chưa chứng nhận đủ mệnh đề nguyên thư'
+                                    : 'chưa có crosswalk quy tắc'}
+                                  .
+                                </small>
+                              )}
                             </li>
                           ))}
                         </ol>

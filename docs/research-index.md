@@ -1,5 +1,7 @@
 # Research Index
 
+> **D8 tra cứu mức độ code thực tế:** [Một endpoint metadata cho 73 section Q11, nguồn Việt/Hán, số quy tắc đã mã hóa và số có phương pháp đọc; Q10 31 khoản/PC23 bị chặn](research/d8-q10-q11-public-implementation-evidence.md). Giao diện Tra cứu nguyên thư giải thích rõ đây KHÔNG phải tỷ lệ đầy đủ sách hay kết luận ngày tốt.
+
 > **D4 cổng đủ nguồn Q10/Q11 trước phô chú:** [Một gate fail-closed ghép chứng cứ từng rule Q11, audit 73 mục, Q10 31 khoản và chặn PC23 thành lý do UNKNOWN theo từng ngày/việc; không tự sinh ngày tốt](research/d4-q10-q11-source-readiness-gate.md). Hai chiều tái dùng cùng gate và 1 lần factor/ngày, không tạo vertical/API.
 
 > **D5 ranh giới legacy:** [API chọn ngày theo 38 việc và tổng quan tháng cũ đều gắn tình trạng chưa qua toàn bộ phép Nghi Kị–Dụng sự; giao diện một cảnh báo dùng chung, không che lấp trạng thái thiếu nguồn](research/d5-legacy-outcome-scope.md). Không tạo vertical, không thay lịch pháp công khai.
