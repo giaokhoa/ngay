@@ -717,6 +717,45 @@ const originalNguonTronMucQ11: Readonly<
     yi: AN_SAU_DAI_XA_NEN,
     ji: [],
   },
+  'Q11:SECTION_10': {
+    name: '舉正直',
+    hanPage: '8b',
+    vietPage: 846,
+    nen: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳王日建日吉期天喜開日',
+    ky: '忌月破平日收日滿日閉日劫煞災煞月煞月刑月厭大時天吏四廢',
+    sourceOnly: true,
+    yi: [
+      { chuHan: '天徳', loai: 'YEU_TO', ma: 'THIEN_DUC' },
+      { chuHan: '月徳', loai: 'YEU_TO', ma: 'NGUYET_DUC' },
+      { chuHan: '天徳合', loai: 'YEU_TO', ma: 'THIEN_DUC_HOP' },
+      { chuHan: '月徳合', loai: 'YEU_TO', ma: 'NGUYET_DUC_HOP' },
+      { chuHan: '天赦', loai: 'YEU_TO', ma: 'THIEN_XA' },
+      { chuHan: '天願', loai: 'YEU_TO', ma: 'THIEN_NGUYEN' },
+      { chuHan: '月恩', loai: 'YEU_TO', ma: 'NGUYET_AN' },
+      { chuHan: '四相', loai: 'YEU_TO', ma: 'TU_TUONG' },
+      { chuHan: '時徳', loai: 'YEU_TO', ma: 'THOI_DUC' },
+      { chuHan: '王日', loai: 'YEU_TO', ma: 'VUONG_NHAT' },
+      { chuHan: '建日', loai: 'TRUC', ma: 'KIEN' },
+      { chuHan: '吉期', loai: 'YEU_TO', ma: 'CAT_KY' },
+      { chuHan: '天喜', loai: 'YEU_TO', ma: 'THIEN_HY' },
+      { chuHan: '開日', loai: 'TRUC', ma: 'KHAI' },
+    ],
+    ji: [
+      { chuHan: '月破', loai: 'YEU_TO', ma: 'NGUYET_PHA' },
+      { chuHan: '平日', loai: 'TRUC', ma: 'BINH' },
+      { chuHan: '收日', loai: 'TRUC', ma: 'THU' },
+      { chuHan: '滿日', loai: 'TRUC', ma: 'MAN' },
+      { chuHan: '閉日', loai: 'TRUC', ma: 'BE' },
+      { chuHan: '劫煞', loai: 'YEU_TO', ma: 'KIEP_SAT' },
+      { chuHan: '災煞', loai: 'YEU_TO', ma: 'TAI_SAT' },
+      { chuHan: '月煞', loai: 'YEU_TO', ma: 'NGUYET_SAT' },
+      { chuHan: '月刑', loai: 'YEU_TO', ma: 'NGUYET_HINH' },
+      { chuHan: '月厭', loai: 'YEU_TO', ma: 'NGUYET_YEM' },
+      { chuHan: '大時', loai: 'YEU_TO', ma: 'DAI_THOI' },
+      { chuHan: '天吏', loai: 'YEU_TO', ma: 'THIEN_LAI' },
+      { chuHan: '四廢', loai: 'YEU_TO', ma: 'TU_PHE' },
+    ],
+  },
   'Q11:SECTION_11': {
     name: '施恩惠恤孤惸',
     hanPage: '9a',
@@ -1033,6 +1072,35 @@ export function kiemTraChungNhanTronNguonQ11(
     // The exact 1 Yi + 10 Ji of §13 is a genuine source-only heading.
     // No legacy rule is manufactured, but a Q5 fixed CanChi Yi leaf
     // remains decidable across a changing-month Jie.
+    if (maMucNguon === 'Q11:SECTION_10') {
+      // §10 has 14 original Yi and 13 Ji, all month/season-based.
+      // In the four Q5 TianDe directional-trigram months ONLY
+      // index 0 天徳 and index 2 天徳合 cannot be certified by day.
+      // On a changing-month Jie all 27 clauses are UNKNOWN; no
+      // fixed 天恩 in §10 unlike §§7/11/14.
+      const unknownYi = certificate.cacMenhDeNen.flatMap((c, i) =>
+        c.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU' ? [i] : [],
+      );
+      const unknownJi = certificate.cacMenhDeKy.filter(
+        (c) => c.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU',
+      ).length;
+      if (complete) {
+        return (
+          unknownYi.length === 0 &&
+          unknownJi === 0 &&
+          certificate.trangThai === 'DA_KHOA_MENH_DE_TRONG_NGAY'
+        );
+      }
+      if (certificate.trangThai === 'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO') {
+        return (
+          unknownYi.length === 2 && unknownYi[0] === 0 && unknownYi[1] === 2 && unknownJi === 0
+        );
+      }
+      if (certificate.trangThai === 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET') {
+        return unknownYi.length === 14 && unknownJi === 13;
+      }
+      return false;
+    }
     if (maMucNguon === 'Q11:SECTION_49' || maMucNguon === 'Q11:SECTION_50') {
       // The original 庚日/辛日 is a day-STEM rule. A changing
       // solar-month Jie cannot make this last Ji UNKNOWN, although
@@ -1124,6 +1192,7 @@ function kiemTraVetTronMucQ11(detail: NonNullable<ChungCuNgayQ11Api['chiTietMucD
       detail.lyDoChuaDuKetLuan.includes('Q11_CHUA_CO_CROSSWALK') &&
       ([
         'Q11:SECTION_07',
+        'Q11:SECTION_10',
         'Q11:SECTION_11',
         'Q11:SECTION_13',
         'Q11:SECTION_14',
@@ -1375,7 +1444,7 @@ export async function layChungCuNguonQ11TheoNgay(
         row.duocKetLuanNgay !== false,
     ) ||
     !Array.isArray(result.mucDaKhoaTronNguonQ11) ||
-    result.mucDaKhoaTronNguonQ11.length > 15 ||
+    result.mucDaKhoaTronNguonQ11.length > 16 ||
     new Set(result.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).size !==
       result.mucDaKhoaTronNguonQ11.length ||
     result.mucDaKhoaTronNguonQ11.some(

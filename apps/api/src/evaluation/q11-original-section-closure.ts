@@ -21,6 +21,7 @@ import {
   kiemTraNguyetPhaTheoNguyetBieuQ20,
 } from '../factors/q20-cross-volume-monthly-break-proof';
 import { layDacTaYeuToTrucDaKhoaQ11 } from '../factors/q11-officer-verified-registry';
+import { kiemTraYeuToTheoTrucDaKhoa } from '../factors/officer-source-proof';
 import { MucNguonDungSuQ11 } from '../sources/hiep-ky-q11-73-sections';
 import { layNguyenVanHanMucQ11 } from '../sources/hiep-ky-q11-han-clause-ledger';
 import { LoaiNguon } from '../sources/source-reference';
@@ -55,9 +56,10 @@ interface MucNguonDaKhoaBienDichQ11 {
 
 /**
  * Exact WHOLE original Hán/Vietnamese source text, independently checked:
- * - §11, §14 Việt I p847, Hán Q11 WYG_011-9a/9b:
- *   same eleven original Yi, 忌無; 陽徳/隂徳 and seven named factor
- *   date-oracles NOT independently admitted. Text certified ONLY.
+ * - §10 Việt I p846, Hán WYG_011-8b: 14 original Yi and 13 Ji.
+ * - §11, §14 Việt I p847, Hán WYG_011-9a/9b:
+ *   same eleven Yi, 忌無; the seven Q5 and two Q6 oracles admitted,
+ *   except TianDe/TianDeHop directional-trigram months UNKNOWN.
  * - §37 Việt I p854, Hán WYG_011-16b (không có 宜, 忌閉日)
  * - §38 Việt I p854, Hán WYG_011-16b (không có 宜, 忌血支血忌):
  *   血支 checked Q4 p329 / 閉日, 血忌 source calendar oracle MISSING.
@@ -69,8 +71,9 @@ interface MucNguonDaKhoaBienDichQ11 {
  */
 // Q11 §11 and §14 print the SAME exact eleven Yi factors and 忌無.
 // All are transcribed from the Vietnamese T1 p847 and Hán WYG_011-9a/9b.
-// Q6 陽徳/隂徳 now have TWO independently pinned 12-month oracles;
-// the other seven Yi source-oracles still remain UNKNOWN, not false.
+// Q6 陽徳/隂徳 have TWO independently pinned 12-month oracles;
+// seven Q5 Yi have source-day oracles except four directional-trigram
+// TianDe/TianDeHop months, which stay UNKNOWN and never become false.
 const NGUON_NEN_CHAN_CAP_VA_HINH_NGUC: readonly MenhDeGocQ11[] = Object.freeze([
   { chuHan: '天徳', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_DUC },
   { chuHan: '月徳', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_DUC },
@@ -105,6 +108,46 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
     dieuKienNen: NGUON_NEN_AN_SAU_DAI_XA,
     dieuKienKy: [],
+  },
+  {
+    maMucNguon: 'Q11:SECTION_10',
+    tieuDeHan: '舉正直',
+    trangHanMoDau: '8b',
+    trangViet: 846,
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳王日建日吉期天喜開日',
+    kyHan: '忌月破平日收日滿日閉日劫煞災煞月煞月刑月厭大時天吏四廢',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: [
+      { chuHan: '天徳', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_DUC },
+      { chuHan: '月徳', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_DUC },
+      { chuHan: '天徳合', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_DUC_HOP },
+      { chuHan: '月徳合', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_DUC_HOP },
+      { chuHan: '天赦', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_XA },
+      { chuHan: '天願', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_NGUYEN },
+      { chuHan: '月恩', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_AN },
+      { chuHan: '四相', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_TUONG },
+      { chuHan: '時徳', loai: 'YEU_TO', maYeuTo: MaYeuTo.THOI_DUC },
+      { chuHan: '王日', loai: 'YEU_TO', maYeuTo: MaYeuTo.VUONG_NHAT },
+      { chuHan: '建日', loai: 'TRUC', truc: ThapNhiTruc.KIEN },
+      { chuHan: '吉期', loai: 'YEU_TO', maYeuTo: MaYeuTo.CAT_KY },
+      { chuHan: '天喜', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_HY },
+      { chuHan: '開日', loai: 'TRUC', truc: ThapNhiTruc.KHAI },
+    ],
+    dieuKienKy: [
+      { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
+      { chuHan: '平日', loai: 'TRUC', truc: ThapNhiTruc.BINH },
+      { chuHan: '收日', loai: 'TRUC', truc: ThapNhiTruc.THU },
+      { chuHan: '滿日', loai: 'TRUC', truc: ThapNhiTruc.MAN },
+      { chuHan: '閉日', loai: 'TRUC', truc: ThapNhiTruc.BE },
+      { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
+      { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+      { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+      { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
+      { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+      { chuHan: '大時', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAI_THOI },
+      { chuHan: '天吏', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_LAI },
+      { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+    ],
   },
   {
     maMucNguon: 'Q11:SECTION_11',
@@ -561,6 +604,43 @@ function chungNhanDungYeuToNguon(
     return proof.coYeuTo;
   }
 
+  if (code === MaYeuTo.CAT_KY || code === MaYeuTo.THIEN_HY) {
+    // Q4 吉期 p306 is the 除日 shared-position factor;
+    // Q4 天喜 p323 is the 成日 shared-position factor.
+    // Both are independently oracle-tested for 12×12 day officers.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const expected =
+      code === MaYeuTo.CAT_KY
+        ? { han: '吉期', page: 306, officer: ThapNhiTruc.TRU }
+        : { han: '天喜', page: 323, officer: ThapNhiTruc.THANH };
+    const source = layDacTaYeuToTrucDaKhoaQ11(code);
+    const defs = source?.danhMuc.filter((x) => x.ma === code);
+    const original = defs?.[0];
+    if (
+      !source ||
+      source.quyen !== 4 ||
+      source.tenHan !== expected.han ||
+      defs?.length !== 1 ||
+      !original ||
+      original.viTri.length !== 1 ||
+      original.viTri[0]?.truc !== expected.officer ||
+      original.viTri[0]?.chiThangApDung ||
+      original.nguon.length !== 2 ||
+      !original.nguon.every(
+        (ref) => ref.daXacMinh && ref.quyen === 4 && ref.tenGoc === expected.han,
+      ) ||
+      !original.nguon.some(
+        (ref) =>
+          ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === expected.page,
+      ) ||
+      !original.nguon.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN)
+    )
+      throw new Error('Q11 §10 thiếu bảng Trực Q4 吉期/天喜');
+    const proof = kiemTraYeuToTheoTrucDaKhoa(source, yeuTo, chiThangTheoTiet, canChiNgay.chi);
+    if (!proof.daKhoaNguon) throw new Error('Q11 §10 Cát Kỳ/Thiên Hỷ trái bảng Q4');
+    return proof.coYeuTo;
+  }
+
   if (code === MaYeuTo.HUYET_CHI) {
     // Q4 Bế = 血支; Vietnamese T1 p329–330 and Han Q10 閉日(血支).
     // Do not take a midday false on a changing Jie as full-day innocence.
@@ -901,6 +981,9 @@ function chungNhanDungYeuToNguon(
     code === MaYeuTo.NGUYET_DUC_HOP ||
     code === MaYeuTo.THIEN_XA ||
     code === MaYeuTo.THIEN_NGUYEN ||
+    code === MaYeuTo.NGUYET_AN ||
+    code === MaYeuTo.TU_TUONG ||
+    code === MaYeuTo.THOI_DUC ||
     code === MaYeuTo.VUONG_NHAT
   ) {
     // Exactly seven Q5 Yi of Q11 §7/11/14. Their definitions already
@@ -918,6 +1001,9 @@ function chungNhanDungYeuToNguon(
         | MaYeuTo.NGUYET_DUC_HOP
         | MaYeuTo.THIEN_XA
         | MaYeuTo.THIEN_NGUYEN
+        | MaYeuTo.NGUYET_AN
+        | MaYeuTo.TU_TUONG
+        | MaYeuTo.THOI_DUC
         | MaYeuTo.VUONG_NHAT,
         { tenHan: string; page: number; method: string }
       >
@@ -951,6 +1037,21 @@ function chungNhanDungYeuToNguon(
         tenHan: '天願',
         page: 411,
         method: 'CAN_CHI_THEO_CHI_THANG',
+      },
+      [MaYeuTo.NGUYET_AN]: {
+        tenHan: '月恩',
+        page: 417,
+        method: 'CAN_NGAY_THEO_CHI_THANG',
+      },
+      [MaYeuTo.TU_TUONG]: {
+        tenHan: '四相',
+        page: 420,
+        method: 'TAP_CAN_NGAY_THEO_MUA',
+      },
+      [MaYeuTo.THOI_DUC]: {
+        tenHan: '時德',
+        page: 422,
+        method: 'CHI_NGAY_THEO_MUA',
       },
       [MaYeuTo.VUONG_NHAT]: {
         tenHan: '王日',
@@ -1108,6 +1209,7 @@ export function chungNhanTronMenhDeNguonQ11(
         rules.length !== 0 ||
         ![
           'Q11:SECTION_07',
+          'Q11:SECTION_10',
           'Q11:SECTION_11',
           'Q11:SECTION_13',
           'Q11:SECTION_14',
