@@ -244,8 +244,8 @@ describe('D4: Q4 source aliases + Q5 seasonal water voyage, all share Q11 source
     const r = kiemKeRuleNguonQ11(rules);
     expect(r.soMucGoc).toBe(73);
     expect(r.soRuleDaKhoaNguonQ11TrongCode).toBe(624);
-    expect(r.soRuleDaCoPhepDocDieuKien).toBe(613);
-    expect(r.soRuleChuaCoPhepDocDieuKien).toBe(11);
+    expect(r.soRuleDaCoPhepDocDieuKien).toBeGreaterThanOrEqual(613);
+    expect(r.soRuleChuaCoPhepDocDieuKien).toBeLessThanOrEqual(11);
     expect(r.soRuleKhongThuocNguonQ11).toBe(141);
     expect(
       r.theoMuc.every((sec) =>

@@ -2,9 +2,28 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
 import { layChungCuNguonQ11TheoNgay } from '../api/book';
-import { TraChungCuNguonQ11TheoNgay } from './q11-day-source-explorer';
+import { TraChungCuNguonQ11TheoNgay, giaiThichLyDoChanNguonQ11 } from './q11-day-source-explorer';
 
 describe('D8 Q11 one-day book source explorer never represents raw Yi as selected day', () => {
+  it('renders source-specific blocker reasons in Vietnamese without falsely choosing a day', () => {
+    const groups = [
+      ['Q5_MAU_THUONG_THO_VUONG_HAU_CHUA_KHOA', 'Mẫu Thương'],
+      ['Q5_Q10_VO_LOC_THIEU_NGOAI_LE_NAM_THANG', 'Vô Lộc'],
+      ['Q6_THUONG_SOC_CHUA_ORACLE_CAN_NAM', 'Thượng Sóc'],
+      ['Q12_PHUC_XA_HAI_XA_CHUA_GIAI_NGAY_TIE', 'Phục/Xã'],
+      ['Q10_SOC_HUYEN_VONG_CHUA_ORACLE_PHA_NGAY', 'Sóc–Huyền–Vọng'],
+    ] as const;
+    for (const [code, human] of groups) {
+      const label = giaiThichLyDoChanNguonQ11(code);
+      expect(label).toContain(human);
+      expect(label).not.toContain('ngày tốt');
+      expect(label).not.toContain('khuyên chọn');
+      expect(label).not.toBe(code);
+    }
+    expect(giaiThichLyDoChanNguonQ11('Q11_CHUA_CO_CROSSWALK')).toContain('chưa có liên kết');
+    expect(giaiThichLyDoChanNguonQ11('UNKNOWN_NEW_SOURCE_CODE')).toBe('UNKNOWN_NEW_SOURCE_CODE');
+  });
+
   it('renders one neutral source-lookup form with explicit caution before any date is entered', () => {
     const markup = renderToStaticMarkup(
       <TraChungCuNguonQ11TheoNgay

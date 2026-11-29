@@ -76,6 +76,26 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     expect(detail.duocKetLuanNgay).toBe(false);
   });
 
+  it('section-specific missing-book proofs are visible without changing date verdicts', () => {
+    const bySection = [
+      ['Q11:SECTION_33', 'Q12_PHUC_XA_HAI_XA_CHUA_GIAI_NGAY_TIE'],
+      ['Q11:SECTION_53', 'Q5_MAU_THUONG_THO_VUONG_HAU_CHUA_KHOA'],
+      ['Q11:SECTION_02', 'Q5_Q10_VO_LOC_THIEU_NGOAI_LE_NAM_THANG'],
+      ['Q11:SECTION_02', 'Q6_THUONG_SOC_CHUA_ORACLE_CAN_NAM'],
+      ['Q11:SECTION_36', 'Q10_SOC_HUYEN_VONG_CHUA_ORACLE_PHA_NGAY'],
+    ] as const;
+    for (const [id, reason] of bySection) {
+      const result = ctrl().xemChungCuNgay('2026-11-29', tz, id);
+      expect(result.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(reason);
+      expect(result.chiTietMucDaChon?.duocKetLuanNgay).toBe(false);
+      expect(result).not.toHaveProperty('ngayTot');
+    }
+    const other = ctrl().xemChungCuNgay('2026-11-29', tz, 'Q11:SECTION_12');
+    expect(other.chiTietMucDaChon?.lyDoChuaDuKetLuan).not.toContain(
+      'Q5_MAU_THUONG_THO_VUONG_HAU_CHUA_KHOA',
+    );
+  });
+
   it('§33 沐浴 preserves the incomplete Fu/She method and never reports final Yi/Ji', () => {
     const result = ctrl().xemChungCuNgay('2026-11-29', tz, 'Q11:SECTION_33');
     expect(result.chiTietMucDaChon?.tenHan).toBe('沐浴');

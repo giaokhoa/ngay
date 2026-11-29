@@ -6,6 +6,30 @@ import type { ChungCuNgayQ11Api } from '../api/book';
 
 type MucNguonQ11 = { maMucNguon: string; tieuDeHan: string };
 
+/** One presentation layer for Q10/Q11 source-readiness reasons, not new Yi/Ji rules. */
+const GIAI_THICH_CHAN_NGUON: Readonly<Record<string, string>> = {
+  Q11_CHUA_CO_CROSSWALK: 'Mục gốc chưa có liên kết với quy tắc triển khai',
+  Q11_CHUA_KHOA_TOAN_BO_MENH_DE: 'Chưa đối chiếu đầy đủ các mệnh đề nguyên văn của mục Quyển 11',
+  Q11_CON_RULE_KHONG_THUOC_NGUON_GOC: 'Một số quy tắc code không có nguồn Q11 nguyên bản',
+  Q11_CON_RULE_CHUA_CO_PHEP_DOC: 'Một số quy tắc gốc đã mã hóa chưa có phương pháp đọc nguồn',
+  Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE:
+    'Chưa chứng minh đủ phép cân Cát–Hung và ngoại lệ Phô chú Quyển 10',
+  GIAO_TIET_CHUA_THE_XAC_NHAN_CA_NGAY:
+    'Ngày đổi tiết làm thay đổi Chi tháng, chưa xác nhận điều kiện cho cả ngày',
+  Q5_MAU_THUONG_THO_VUONG_HAU_CHUA_KHOA:
+    'Mẫu Thương: chưa khóa thời điểm “sau Thổ vượng” giữa nguyên thư và cờ đang Thổ vượng',
+  Q5_Q10_VO_LOC_THIEU_NGOAI_LE_NAM_THANG:
+    'Vô Lộc: chưa đủ chứng cứ các ngoại lệ theo Đức, năm, tháng và trung khí',
+  Q6_THUONG_SOC_CHUA_ORACLE_CAN_NAM: 'Thượng Sóc: chưa chứng nhận phép từ Can năm đến Can Chi ngày',
+  Q12_PHUC_XA_HAI_XA_CHUA_GIAI_NGAY_TIE:
+    'Phục/Xã: Hai Xã của Quyển 12 còn khác thuật toán hiện hành và chưa giải trường hợp hai ngày Mậu cùng gần',
+  Q10_SOC_HUYEN_VONG_CHUA_ORACLE_PHA_NGAY:
+    'Sóc–Huyền–Vọng: chưa có oracle pha nhật–nguyệt và ranh ngày đủ nguồn',
+};
+export function giaiThichLyDoChanNguonQ11(ma: string): string {
+  return GIAI_THICH_CHAN_NGUON[ma] ?? ma;
+}
+
 /**
  * A book-research view, never a recommended date picker. It cannot rank
  * dates and intentionally has no "select this date" CTA.
@@ -149,7 +173,9 @@ export function TraChungCuNguonQ11TheoNgay({ muc }: { muc: readonly MucNguonQ11[
                 ))}
                 <p>
                   <strong>Vẫn chưa được kết luận:</strong>{' '}
-                  {ketQua.chiTietMucDaChon.lyDoChuaDuKetLuan.join('; ')}
+                  {ketQua.chiTietMucDaChon.lyDoChuaDuKetLuan
+                    .map(giaiThichLyDoChanNguonQ11)
+                    .join('; ')}
                 </p>
               </div>
             )}
