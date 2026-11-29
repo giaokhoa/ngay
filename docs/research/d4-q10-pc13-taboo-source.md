@@ -28,11 +28,12 @@ Khác PC07/10, PC13 **không đòi cờ trigger ngày riêng**:
 Không có §9 trong input: không tự tạo trace Kị thiếu nguồn.
 Có §9 mà §8/§10 chưa kiểm: để nguyên và ghi trace thiếu.
 
-**PC14 KHÔNG suy là chiều đảo tự động.** Nguyên văn
+**PC14 không được suy là chiều đảo tự động.** Nguyên văn
 `凡忌施恩封拜舉正直襲爵受封亦不註宜詔命公卿招賢`
-liệt kê nhiều việc Kị; phải xác minh thêm logic nhóm, alias
-`襲爵受封`, và thứ tự ưu tiên trước khi mã hóa. Unit test
-khóa đúng việc PC14 **chưa** được phép áp.
+liệt kê nhiều việc Kị. Bản shadow sau đó chỉ chấp nhận **giao của
+hai điều kiện Kị đã xác minh** ở §8/§10, không tự quyết định
+OR/AND hay thêm mục thứ ba cho alias `襲爵受封`;
+xem [scope PC14 hẹp](d4-q10-pc14-conservative-intersection.md).
 
 Kiểm thử đoạn Hán + hai chiều semantic negative,
 5 tests mới. Đây là **shadow trên synthetic inputs**, không

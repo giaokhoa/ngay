@@ -29,8 +29,9 @@ Mọi chứng cứ phụ thuộc ngày/thần sát được truyền bằng **m�
    _được khai đã khóa_. Không nhận điểm số UI hoặc
    sự đếm tổng 38 vertical.
 2. Gọi **một** phép nền `thuPhoChuNenKyQ10`:
-   PC02–07/10/13 có phạm vi, ưu tiên PC04–06; PC08/09/11
-   vẫn bị chặn đợi phân tách việc con; PC14 chưa rõ logic nhóm.
+   PC02–07/10/13 có phạm vi, ưu tiên PC04–06; PC14 chỉ
+   biên dịch giao hai Kị §8/§10, **không suy OR**.
+   PC08/09/11 vẫn chặn đợi phân tách việc con.
 3. Chuyển **11 Q11 source sections** đã có crosswalk
    sang cùng `Q11:canonicalId` bằng khóa
    `maVerticalHienTai`. Validator 73 sections chạy trước.

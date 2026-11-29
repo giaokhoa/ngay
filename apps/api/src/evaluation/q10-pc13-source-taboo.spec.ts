@@ -91,12 +91,12 @@ describe('Q10 khoản 13: Kị 詔命公卿招賢 → không ghi Nên 施恩封�
     expect(missing.vet.filter((v) => v.maKhoan === 'Q10:PHO_CHU_13')).toHaveLength(2);
   });
 
-  it('PC14 nêu nhiều Kị chiều ngược, không tự đảo cạnh PC13', () => {
+  it('PC14 không được suy đảo PC13 chỉ vì Kị một trong hai việc nguồn', () => {
     expect(DIEU_LE_PHO_CHU_Q10.find((x) => x.so === 14)?.nguyenVanHan).toBe(
       '凡忌施恩封拜舉正直襲爵受封亦不註宜詔命公卿招賢',
     );
-    const output = thuPhoChuNenKyQ10([dauVao(9), ky(8), ky(10)]);
+    const output = thuPhoChuNenKyQ10([dauVao(9), ky(8), dauVao(10)]);
     expect(output.trangThai.find((x) => x.maMucNguon === 'Q11:SECTION_09')?.chuNen).toBe(true);
-    expect(output.vet.some((v) => v.maKhoan === 'Q10:PHO_CHU_14')).toBe(false);
+    expect(output.vet.find((v) => v.maKhoan === 'Q10:PHO_CHU_14')?.lyDo).toBe('KHONG_DU_DIEU_KIEN');
   });
 });

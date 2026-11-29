@@ -123,7 +123,7 @@ describe('D4: một kernel phô chú Q10 SHADOW, dùng source IDs Q11 và trace 
   it('PC05 -> PC22: không chú Kị Khai thị => Giao dịch/Nạp tài cũng không chú Kị', () => {
     const input = [d(51, { phepCan: 'CAT_HUNG_CAN_BANG_KHONG_CHU' }), theoKy(52), theoKy(53)];
     const res = thuKernelPhoChuQ10Shadow(input);
-    expect(res.phamVi).toBe('SHADOW_Q10_PC02_13_16_17_19_20_22_24_25_27_CO_GIOI_HAN');
+    expect(res.phamVi).toBe('SHADOW_Q10_PC02_14_16_17_19_20_22_24_25_27_CO_GIOI_HAN');
     expect(motViec(res, 51)).toMatchObject({ chuNen: false, chuKy: false });
     expect(motViec(res, 52)).toMatchObject({ coKyGoc: true, chuKy: false });
     expect(motViec(res, 53)).toMatchObject({ coKyGoc: true, chuKy: false });

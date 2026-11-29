@@ -54,7 +54,7 @@ describe('D4 shadow — Q10 鋪註條例 khoản 02–06 theo đúng nguồn', (
       lyDo: 'CAT_THANG_KHONG_CHU_KY',
     });
     expect(input.chuKy).toBe(true);
-    expect(result.phamVi).toBe('SHADOW_Q10_KHOAN_02_13_CO_GIOI_HAN');
+    expect(result.phamVi).toBe('SHADOW_Q10_KHOAN_02_14_CO_GIOI_HAN');
   });
 
   it('PC04: gặp Đức vẫn Kị thì giữ Kị kể cả cát thắng', () => {

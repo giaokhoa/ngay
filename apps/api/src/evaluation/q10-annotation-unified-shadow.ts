@@ -27,7 +27,7 @@ import {
  * This is NOT an implementation of 31 Q10 clauses, a factor/date oracle
  * or a real selectable-day endpoint. In particular:
  * - input evidence is external; daKhoaNguon must not be set by guessing;
- * - PC08/09/11, PC14/18/21/23/26–31 remain incomplete;
+ * - PC08/09/11, PC18/21/23/26–31 and the broader OR/AND semantics of PC14 remain incomplete;
  * - PC16/27 are guarded semantic transformations, NOT date-condition calculators;
  * - PC27 never clears 忌 without a separate source oracle for 遇忌則註;
  * - PC15 supplies only a guarded label projection, not a new day-eligibility rule;
@@ -169,7 +169,7 @@ export interface KetQuaThuKernelPhoChuQ10 {
   vetNguCanPC16: readonly VetNguCanPC16[];
   vetKhaiNhatPC27: readonly VetKhaiNhatPC27[];
   vetDoiNhanNen: readonly VetDoiNhanNenQ10[];
-  phamVi: 'SHADOW_Q10_PC02_13_16_17_19_20_22_24_25_27_CO_GIOI_HAN';
+  phamVi: 'SHADOW_Q10_PC02_14_16_17_19_20_22_24_25_27_CO_GIOI_HAN';
 }
 
 function timMucNguonTuQ11Vertical(maVertical: string): string {
@@ -417,6 +417,6 @@ export function thuKernelPhoChuQ10Shadow(
     vetNguCanPC16,
     vetKhaiNhatPC27,
     vetDoiNhanNen,
-    phamVi: 'SHADOW_Q10_PC02_13_16_17_19_20_22_24_25_27_CO_GIOI_HAN',
+    phamVi: 'SHADOW_Q10_PC02_14_16_17_19_20_22_24_25_27_CO_GIOI_HAN',
   };
 }
