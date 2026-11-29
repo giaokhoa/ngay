@@ -1,0 +1,198 @@
+import { DANH_MUC_73_DUNG_SU_Q11 } from '../sources/hiep-ky-q11-73-sections';
+
+/**
+ * D4 SHADOW evaluator for Q10 鋪註條例 clauses 02–06.
+ *
+ * Q10-01 establishes the sequence: Q11 宜/忌 -> weigh auspicious/inauspicious
+ * -> decide what to WRITE in a calendar (not whether an event is safe).
+ * Q10-02/03 collapse redundant 宜 annotations; 04/05 restore specific 忌
+ * even when good wins or balances; 06 omits 忌 for eight named usages on
+ * a qualified auspicious day except 遇德猶忌 and 從忌不從宜.
+ *
+ * This operates on supplied verified facts only. The day/factor oracle,
+ * balance calculation, special Kị and precedence beyond 06 are NOT implemented.
+ * DO NOT CONNECT to production date-selection or daily calendar.
+ */
+export type PhepCanCatHungQ10 =
+  | 'CAT_THANG_HUNG_THEO_NEN'
+  | 'CAT_HUNG_CAN_BANG_KHONG_CHU'
+  | 'CAT_HUNG_CAN_BANG_CO_NEN'
+  | 'CHUA_KHOA_PHEP_CAN';
+
+export interface DuKienPhoChuQ10 {
+  maMucNguon: string; // Q11:SECTION_XX, not a route or activity label
+  daKhoaNguon: boolean;
+  coNenGoc: boolean;
+  coKyGoc: boolean;
+  chuNen: boolean;
+  chuKy: boolean;
+  phepCan: PhepCanCatHungQ10;
+  /** Qualified by actual source-matched Q10-06 factors, not guessed from a Trực. */
+  coCatThanKhoan06: boolean;
+  /** 遇德猶忌 is per activity/factor, not a blanket ban on a whole day. */
+  ducVanKy: boolean;
+  /** 從忌不從宜 is a decision class, not merely absence of an auspicious rule. */
+  theoKyKhongTheoNghi: boolean;
+}
+
+export type LyDoPhoChuQ10 =
+  | 'CHUA_KHOA'
+  | 'CAT_THANG_KHONG_CHU_KY'
+  | 'CAT_HUNG_CAN_KHONG_CHU'
+  | 'CAT_HUNG_CAN_CO_NEN_RIENG'
+  | 'CAT_THAN_KHOAN_06_KHONG_CHU_KY'
+  | 'DUC_VAN_KY_GIU_KY'
+  | 'THEO_KY_GIU_KY'
+  | 'GIU_CHU_NEN_UU_TIEN'
+  | 'LUOC_CHU_NEN_TRUNG'
+  | 'KHONG_DU_DIEU_KIEN';
+
+export interface VetPhoChuCoNguonQ10 {
+  maKhoan: string;
+  maMucNguon: string;
+  lyDo: LyDoPhoChuQ10;
+}
+
+export interface KetQuaPhoChuNenKyQ10 {
+  /** All original factual evidence is preserved. Only chuNen/chuKy can change. */
+  trangThai: readonly DuKienPhoChuQ10[];
+  vet: readonly VetPhoChuCoNguonQ10[];
+  /** This is never a production rule activation or a day-selection decision. */
+  phamVi: 'SHADOW_Q10_KHOAN_02_06';
+}
+
+/** Q10 PC06 lists exactly these 8 original-book usages. */
+export const MUC_Q11_KHOAN_06 = [
+  'Q11:SECTION_28', // 進人口
+  'Q11:SECTION_31', // 安牀
+  'Q11:SECTION_49', // 經絡
+  'Q11:SECTION_50', // 醞釀 (Q10 writes 醖釀)
+  'Q11:SECTION_51', // 開市
+  'Q11:SECTION_52', // 立劵交易
+  'Q11:SECTION_53', // 納財
+  'Q11:SECTION_54', // 開倉庫出貨財
+] as const;
+
+/** Q10 PC02/03: preserve the first annotation when BOTH 宜 are present. */
+export const UU_TIEN_CHU_NEN_Q10 = [
+  {
+    maKhoan: 'Q10:PHO_CHU_02',
+    maDuocGiu: 'Q11:SECTION_12', // 宣政事
+    maBiLuoc: 'Q11:SECTION_13', // 布政事
+  },
+  {
+    maKhoan: 'Q10:PHO_CHU_03',
+    maDuocGiu: 'Q11:SECTION_40', // 營建宮室
+    maBiLuoc: 'Q11:SECTION_41', // 修宮室
+  },
+] as const;
+
+const CAT_THAN_06 = new Set<string>(MUC_Q11_KHOAN_06);
+const MUC_Q11 = new Set<string>(DANH_MUC_73_DUNG_SU_Q11.map((m) => m.maMucNguon));
+
+function kiemTraDauVao(inputs: readonly DuKienPhoChuQ10[]): void {
+  const seen = new Set<string>();
+  for (const row of inputs) {
+    if (!MUC_Q11.has(row.maMucNguon)) {
+      throw new Error(`Không có section Q11 canonical: ${row.maMucNguon}`);
+    }
+    if (seen.has(row.maMucNguon)) throw new Error(`Trùng section Q11: ${row.maMucNguon}`);
+    seen.add(row.maMucNguon);
+    if (
+      row.daKhoaNguon &&
+      row.phepCan === 'CAT_HUNG_CAN_BANG_CO_NEN' &&
+      (!['Q11:SECTION_72', 'Q11:SECTION_73'].includes(row.maMucNguon) ||
+        !row.coNenGoc ||
+        !row.chuNen)
+    ) {
+      throw new Error(`Phép cân có Nên hiện chỉ khóa theo Q10 khoản 25: ${row.maMucNguon}`);
+    }
+    if (row.daKhoaNguon && row.chuNen && !row.coNenGoc) {
+      throw new Error(`Không được ghi Nên thiếu chứng cứ nguồn: ${row.maMucNguon}`);
+    }
+    if (row.daKhoaNguon && row.chuKy && !row.coKyGoc) {
+      throw new Error(`Không được ghi Kị thiếu chứng cứ nguồn: ${row.maMucNguon}`);
+    }
+    if (row.daKhoaNguon && row.ducVanKy && !row.coKyGoc) {
+      throw new Error(`Thiếu chứng cứ Kị gốc cho ngoại lệ 遇德猶忌: ${row.maMucNguon}`);
+    }
+    if (row.daKhoaNguon && row.theoKyKhongTheoNghi && !row.coKyGoc) {
+      throw new Error(`Thiếu chứng cứ Kị gốc cho 從忌不從宜: ${row.maMucNguon}`);
+    }
+  }
+}
+
+export function thuPhoChuNenKyQ10(inputs: readonly DuKienPhoChuQ10[]): KetQuaPhoChuNenKyQ10 {
+  kiemTraDauVao(inputs);
+  const map = new Map(inputs.map((row) => [row.maMucNguon, { ...row }]));
+  const vet: VetPhoChuCoNguonQ10[] = [];
+
+  const log = (maKhoan: string, maMucNguon: string, lyDo: LyDoPhoChuQ10) => {
+    vet.push({ maKhoan, maMucNguon, lyDo });
+  };
+
+  for (const original of inputs) {
+    const row = map.get(original.maMucNguon)!;
+    if (!row.daKhoaNguon || row.phepCan === 'CHUA_KHOA_PHEP_CAN') {
+      log('Q10:PHO_CHU_01', row.maMucNguon, 'CHUA_KHOA');
+      continue;
+    }
+    if (row.phepCan === 'CAT_THANG_HUNG_THEO_NEN') {
+      row.chuKy = false;
+      log('Q10:PHO_CHU_04', row.maMucNguon, 'CAT_THANG_KHONG_CHU_KY');
+    } else if (row.phepCan === 'CAT_HUNG_CAN_BANG_KHONG_CHU') {
+      row.chuNen = false;
+      row.chuKy = false;
+      log('Q10:PHO_CHU_05', row.maMucNguon, 'CAT_HUNG_CAN_KHONG_CHU');
+    } else {
+      // Q10-25 explicitly allows balanced days with 宜安葬/宜啟攢.
+      // No generic PC05 suppression here; the target relation decides what 忌 to omit.
+      log('Q10:PHO_CHU_25', row.maMucNguon, 'CAT_HUNG_CAN_CO_NEN_RIENG');
+    }
+
+    if (row.coCatThanKhoan06 && CAT_THAN_06.has(row.maMucNguon)) {
+      row.chuKy = false;
+      log('Q10:PHO_CHU_06', row.maMucNguon, 'CAT_THAN_KHOAN_06_KHONG_CHU_KY');
+    }
+
+    // Source-specific exceptions AFTER normal suppression: Kị overrides.
+    if (row.ducVanKy) {
+      row.chuKy = true;
+      log(
+        row.phepCan === 'CAT_HUNG_CAN_BANG_KHONG_CHU'
+          ? 'Q10:PHO_CHU_05'
+          : row.phepCan === 'CAT_HUNG_CAN_BANG_CO_NEN'
+            ? 'Q10:PHO_CHU_25'
+            : 'Q10:PHO_CHU_04',
+        row.maMucNguon,
+        'DUC_VAN_KY_GIU_KY',
+      );
+    } else if (row.theoKyKhongTheoNghi && CAT_THAN_06.has(row.maMucNguon)) {
+      row.chuKy = true;
+      log('Q10:PHO_CHU_06', row.maMucNguon, 'THEO_KY_GIU_KY');
+    }
+  }
+
+  for (const rule of UU_TIEN_CHU_NEN_Q10) {
+    const first = map.get(rule.maDuocGiu);
+    const second = map.get(rule.maBiLuoc);
+    if (
+      first?.daKhoaNguon &&
+      second?.daKhoaNguon &&
+      first.phepCan !== 'CHUA_KHOA_PHEP_CAN' &&
+      second.phepCan !== 'CHUA_KHOA_PHEP_CAN' &&
+      first.chuNen &&
+      second.chuNen
+    ) {
+      second.chuNen = false;
+      log(rule.maKhoan, first.maMucNguon, 'GIU_CHU_NEN_UU_TIEN');
+      log(rule.maKhoan, second.maMucNguon, 'LUOC_CHU_NEN_TRUNG');
+    }
+  }
+
+  return {
+    trangThai: [...map.values()],
+    vet,
+    phamVi: 'SHADOW_Q10_KHOAN_02_06',
+  };
+}

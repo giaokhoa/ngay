@@ -180,6 +180,8 @@ Prototype không thay thế verification của engine.
 5. REST adapter versioned cho calendar, annotations, lookup, selection
    search, source trace. API con cũ chưa xóa.
 
+**TIẾN ĐỘ D4 PC02–06 (29/11/2026):** [Shadow proof ưu tiên Nên/Kị Q10, 8 việc khoản 6 và trạng thái cân bằng Có Nên riêng khoản 25](research/d4-q10-priority-proof.md); đã test cú pháp/ngoại lệ với bản Việt-Hán, chưa được nối runtime hay có independent date oracle.
+
 **TIẾN ĐỘ D4 SHADOW PROOF (29/11/2026):** [Bộ thử Phô chú Q10 liên thông Q11: giữ Kị gốc, chỉ lược chú khi đủ điều kiện](research/d4-q10-annotation-relation-proof.md). Đã có phép xử lý và synthetic tests cho PC19/22/24/25; **chưa nối runtime**, chưa đạt oracle độc lập, chưa qua cổng D4 toàn bộ 31 khoản.
 
 **Gate D4:**
