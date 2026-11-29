@@ -72,6 +72,17 @@ export function layDacTaYeuToThangDaKhoaQ11(ma: MaYeuTo): DacTaNguonYeuToTheoChi
       danhMuc: DINH_NGHIA_BLOCKER_CUOI_HOI_QUYEN_6,
     };
   }
+  // Q6 WYG_006-20b/24b: two independent four-仲 month cycles,
+  // not aliases of generic Q6 11-table catalogue.
+  if (ma === MaYeuTo.DAI_THOI || ma === MaYeuTo.THIEN_LAI) {
+    return {
+      ma,
+      ten: ma === MaYeuTo.DAI_THOI ? 'Đại Thời (Hàm Trì)' : 'Thiên Lại',
+      quyen: 6,
+      tenHan: ma === MaYeuTo.DAI_THOI ? '大時' : '天吏',
+      danhMuc: DINH_NGHIA_BLOCKER_CUOI_HOI_QUYEN_6,
+    };
+  }
   const tenHan = Q6_11_HAN_IDENTITIES[ma];
   if (!tenHan) return null;
   return {
@@ -92,3 +103,8 @@ export const MA_11_YEU_TO_THANG_QUYEN_6_DA_CO_ORACLE: readonly MaYeuTo[] = Objec
 export function layDinhNghiaChiNgayQ5DaKhoaQ11(ma: MaYeuTo): DinhNghiaYeuToChiNgayCoDinh | null {
   return ma === MaYeuTo.NGU_LY ? DINH_NGHIA_NGU_LY : null;
 }
+
+/** Q6 source identity separate from the 11 original month-table categories. */
+export const MA_DAI_THOI_THIEN_LAI_Q6_DA_CO_ORACLE: readonly (
+  MaYeuTo.DAI_THOI | MaYeuTo.THIEN_LAI
+)[] = Object.freeze([MaYeuTo.DAI_THOI, MaYeuTo.THIEN_LAI]);

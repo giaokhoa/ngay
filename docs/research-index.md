@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q6 hai vòng Tứ Trọng:** [Đại Thời/Hàm Trì và Thiên Lại/Trí Tử theo Hán Q6 và Việt Tập I trang 496/500](research/d4-q6-four-middle-branches.md), thêm 33 phương pháp đọc Q11 trong code 408→441/624; không biến witness thành phô chú.
+
 > **D8 tra cứu mức độ code thực tế:** [Một endpoint metadata cho 73 section Q11, nguồn Việt/Hán, số quy tắc đã mã hóa và số có phương pháp đọc; Q10 31 khoản/PC23 bị chặn](research/d8-q10-q11-public-implementation-evidence.md). Giao diện Tra cứu nguyên thư giải thích rõ đây KHÔNG phải tỷ lệ đầy đủ sách hay kết luận ngày tốt.
 
 > **D4 cổng đủ nguồn Q10/Q11 trước phô chú:** [Một gate fail-closed ghép chứng cứ từng rule Q11, audit 73 mục, Q10 31 khoản và chặn PC23 thành lý do UNKNOWN theo từng ngày/việc; không tự sinh ngày tốt](research/d4-q10-q11-source-readiness-gate.md). Hai chiều tái dùng cùng gate và 1 lần factor/ngày, không tạo vertical/API.
