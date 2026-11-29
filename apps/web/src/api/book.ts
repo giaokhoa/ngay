@@ -684,6 +684,54 @@ const AN_SAU_DAI_XA_NEN = CHAN_CAP_NEN_11_14.filter(
   (x) => x.chuHan !== '陽徳' && x.chuHan !== '隂徳',
 );
 
+// Q11 §10, §23, §24 share 14 original administrative Yi and
+// 13 original Ji. The last two append Q5 五墓 / Q6 往亡 and four
+// unknown, DISTINCT 官日/守日/相日/臨日 oracles. Do not borrow 王日.
+const HANH_CHINH_NEN_Q11 = [
+  { chuHan: '天徳', loai: 'YEU_TO', ma: 'THIEN_DUC' },
+  { chuHan: '月徳', loai: 'YEU_TO', ma: 'NGUYET_DUC' },
+  { chuHan: '天徳合', loai: 'YEU_TO', ma: 'THIEN_DUC_HOP' },
+  { chuHan: '月徳合', loai: 'YEU_TO', ma: 'NGUYET_DUC_HOP' },
+  { chuHan: '天赦', loai: 'YEU_TO', ma: 'THIEN_XA' },
+  { chuHan: '天願', loai: 'YEU_TO', ma: 'THIEN_NGUYEN' },
+  { chuHan: '月恩', loai: 'YEU_TO', ma: 'NGUYET_AN' },
+  { chuHan: '四相', loai: 'YEU_TO', ma: 'TU_TUONG' },
+  { chuHan: '時徳', loai: 'YEU_TO', ma: 'THOI_DUC' },
+  { chuHan: '王日', loai: 'YEU_TO', ma: 'VUONG_NHAT' },
+  { chuHan: '建日', loai: 'TRUC', ma: 'KIEN' },
+  { chuHan: '吉期', loai: 'YEU_TO', ma: 'CAT_KY' },
+  { chuHan: '天喜', loai: 'YEU_TO', ma: 'THIEN_HY' },
+  { chuHan: '開日', loai: 'TRUC', ma: 'KHAI' },
+] as const;
+const HANH_CHINH_KY_Q11 = [
+  { chuHan: '月破', loai: 'YEU_TO', ma: 'NGUYET_PHA' },
+  { chuHan: '平日', loai: 'TRUC', ma: 'BINH' },
+  { chuHan: '收日', loai: 'TRUC', ma: 'THU' },
+  { chuHan: '滿日', loai: 'TRUC', ma: 'MAN' },
+  { chuHan: '閉日', loai: 'TRUC', ma: 'BE' },
+  { chuHan: '劫煞', loai: 'YEU_TO', ma: 'KIEP_SAT' },
+  { chuHan: '災煞', loai: 'YEU_TO', ma: 'TAI_SAT' },
+  { chuHan: '月煞', loai: 'YEU_TO', ma: 'NGUYET_SAT' },
+  { chuHan: '月刑', loai: 'YEU_TO', ma: 'NGUYET_HINH' },
+  { chuHan: '月厭', loai: 'YEU_TO', ma: 'NGUYET_YEM' },
+  { chuHan: '大時', loai: 'YEU_TO', ma: 'DAI_THOI' },
+  { chuHan: '天吏', loai: 'YEU_TO', ma: 'THIEN_LAI' },
+  { chuHan: '四廢', loai: 'YEU_TO', ma: 'TU_PHE' },
+] as const;
+const QUAN_NHIEM_NEN_Q11 = [
+  ...HANH_CHINH_NEN_Q11.slice(0, 10),
+  { chuHan: '官日', loai: 'CHUA_KHOA', ma: 'Q11:SOURCE:官日' },
+  { chuHan: '守日', loai: 'CHUA_KHOA', ma: 'Q11:SOURCE:守日' },
+  { chuHan: '相日', loai: 'CHUA_KHOA', ma: 'Q11:SOURCE:相日' },
+  { chuHan: '臨日', loai: 'CHUA_KHOA', ma: 'Q11:SOURCE:臨日' },
+  ...HANH_CHINH_NEN_Q11.slice(10),
+] as const;
+const QUAN_NHIEM_KY_Q11 = [
+  ...HANH_CHINH_KY_Q11,
+  { chuHan: '五墓', loai: 'YEU_TO', ma: 'NGU_MO' },
+  { chuHan: '往亡', loai: 'YEU_TO', ma: 'VANG_VONG' },
+] as const;
+
 const originalNguonTronMucQ11: Readonly<
   Record<
     string,
@@ -724,37 +772,8 @@ const originalNguonTronMucQ11: Readonly<
     nen: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳王日建日吉期天喜開日',
     ky: '忌月破平日收日滿日閉日劫煞災煞月煞月刑月厭大時天吏四廢',
     sourceOnly: true,
-    yi: [
-      { chuHan: '天徳', loai: 'YEU_TO', ma: 'THIEN_DUC' },
-      { chuHan: '月徳', loai: 'YEU_TO', ma: 'NGUYET_DUC' },
-      { chuHan: '天徳合', loai: 'YEU_TO', ma: 'THIEN_DUC_HOP' },
-      { chuHan: '月徳合', loai: 'YEU_TO', ma: 'NGUYET_DUC_HOP' },
-      { chuHan: '天赦', loai: 'YEU_TO', ma: 'THIEN_XA' },
-      { chuHan: '天願', loai: 'YEU_TO', ma: 'THIEN_NGUYEN' },
-      { chuHan: '月恩', loai: 'YEU_TO', ma: 'NGUYET_AN' },
-      { chuHan: '四相', loai: 'YEU_TO', ma: 'TU_TUONG' },
-      { chuHan: '時徳', loai: 'YEU_TO', ma: 'THOI_DUC' },
-      { chuHan: '王日', loai: 'YEU_TO', ma: 'VUONG_NHAT' },
-      { chuHan: '建日', loai: 'TRUC', ma: 'KIEN' },
-      { chuHan: '吉期', loai: 'YEU_TO', ma: 'CAT_KY' },
-      { chuHan: '天喜', loai: 'YEU_TO', ma: 'THIEN_HY' },
-      { chuHan: '開日', loai: 'TRUC', ma: 'KHAI' },
-    ],
-    ji: [
-      { chuHan: '月破', loai: 'YEU_TO', ma: 'NGUYET_PHA' },
-      { chuHan: '平日', loai: 'TRUC', ma: 'BINH' },
-      { chuHan: '收日', loai: 'TRUC', ma: 'THU' },
-      { chuHan: '滿日', loai: 'TRUC', ma: 'MAN' },
-      { chuHan: '閉日', loai: 'TRUC', ma: 'BE' },
-      { chuHan: '劫煞', loai: 'YEU_TO', ma: 'KIEP_SAT' },
-      { chuHan: '災煞', loai: 'YEU_TO', ma: 'TAI_SAT' },
-      { chuHan: '月煞', loai: 'YEU_TO', ma: 'NGUYET_SAT' },
-      { chuHan: '月刑', loai: 'YEU_TO', ma: 'NGUYET_HINH' },
-      { chuHan: '月厭', loai: 'YEU_TO', ma: 'NGUYET_YEM' },
-      { chuHan: '大時', loai: 'YEU_TO', ma: 'DAI_THOI' },
-      { chuHan: '天吏', loai: 'YEU_TO', ma: 'THIEN_LAI' },
-      { chuHan: '四廢', loai: 'YEU_TO', ma: 'TU_PHE' },
-    ],
+    yi: HANH_CHINH_NEN_Q11,
+    ji: HANH_CHINH_KY_Q11,
   },
   'Q11:SECTION_11': {
     name: '施恩惠恤孤惸',
@@ -808,6 +827,26 @@ const originalNguonTronMucQ11: Readonly<
       { chuHan: '開日', loai: 'TRUC', ma: 'KHAI' },
     ],
     ji: [],
+  },
+  'Q11:SECTION_23': {
+    name: '上官赴任',
+    hanPage: '12b',
+    vietPage: 850,
+    nen: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳王日官日守日相日臨日建日吉期天喜開日',
+    ky: '忌月破平日收日滿日閉日劫煞災煞月煞月刑月厭大時天吏四廢五墓往亡',
+    sourceOnly: true,
+    yi: QUAN_NHIEM_NEN_Q11,
+    ji: QUAN_NHIEM_KY_Q11,
+  },
+  'Q11:SECTION_24': {
+    name: '臨政親民',
+    hanPage: '12b',
+    vietPage: 850,
+    nen: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳王日官日守日相日臨日建日吉期天喜開日六儀',
+    ky: '忌月破平日收日滿日閉日劫煞災煞月煞月刑月厭大時天吏四廢五墓往亡',
+    sourceOnly: true,
+    yi: [...QUAN_NHIEM_NEN_Q11, { chuHan: '六儀', loai: 'YEU_TO', ma: 'LUC_NGHI' }],
+    ji: QUAN_NHIEM_KY_Q11,
   },
   'Q11:SECTION_30': {
     name: '遠迴',
@@ -1072,6 +1111,31 @@ export function kiemTraChungNhanTronNguonQ11(
     // The exact 1 Yi + 10 Ji of §13 is a genuine source-only heading.
     // No legacy rule is manufactured, but a Q5 fixed CanChi Yi leaf
     // remains decidable across a changing-month Jie.
+    if (maMucNguon === 'Q11:SECTION_23' || maMucNguon === 'Q11:SECTION_24') {
+      // Both headings have 4 separately NAMED Yi whose Q10/Q5
+      // interaction with 王日 has NOT been admitted to a whole-day oracle.
+      // A complete Q11 source day is impossible until independently
+      // proving 官/守/相/臨, even if no original Ji matches.
+      const unknownYi = certificate.cacMenhDeNen.flatMap((c, i) =>
+        c.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU' ? [i] : [],
+      );
+      const unknownJi = certificate.cacMenhDeKy.filter(
+        (c) => c.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU',
+      ).length;
+      if (complete || certificate.cacMenhDeNen.slice(10, 14).some((c) => c.loai !== 'CHUA_KHOA'))
+        return false;
+      if (certificate.trangThai === 'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO') {
+        return (
+          unknownJi === 0 &&
+          ((unknownYi.length === 4 && [10, 11, 12, 13].every((j, i) => unknownYi[i] === j)) ||
+            (unknownYi.length === 6 && [0, 2, 10, 11, 12, 13].every((j, i) => unknownYi[i] === j)))
+        );
+      }
+      if (certificate.trangThai === 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET') {
+        return unknownYi.length === certificate.cacMenhDeNen.length && unknownJi === 15;
+      }
+      return false;
+    }
     if (maMucNguon === 'Q11:SECTION_10') {
       // §10 has 14 original Yi and 13 Ji, all month/season-based.
       // In the four Q5 TianDe directional-trigram months ONLY
@@ -1196,6 +1260,8 @@ function kiemTraVetTronMucQ11(detail: NonNullable<ChungCuNgayQ11Api['chiTietMucD
         'Q11:SECTION_11',
         'Q11:SECTION_13',
         'Q11:SECTION_14',
+        'Q11:SECTION_23',
+        'Q11:SECTION_24',
         'Q11:SECTION_30',
         'Q11:SECTION_47',
         'Q11:SECTION_48',
