@@ -166,6 +166,8 @@ Prototype không thay thế verification của engine.
 
 ## D4 — Common kernel và phép ghép trong lõi (P0)
 
+**BLOCKED_SOURCE: Phục/Xã Quyển 12 (29/11/2026):** [Hán `二社` / Việt Tập I trang in 870 = Mậu gần Xuân/Thu phân, khác cách đếm Mậu thứ năm sau Lập Xuân/Lập Thu trong production](research/d4-q12-two-she-source-discrepancy.md). Đã có bộ so sánh source-only theo năm/múi giờ, không bật PHUC_XA thành Q11 verified; [ADR 0015](decisions/0015-q12-she-date-source-discrepancy.md) khóa không sửa production trước khi giải tie/đối chiếu oracle.
+
 1. Registry Hiệp Kỷ được kiểm và đóng `ruleRevision`;
    `Q36` negative/exception checks trước production.
 2. Runtime `calendar/factors` tạo facts dùng chung,

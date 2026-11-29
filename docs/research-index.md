@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q12 Hai Xã – sai khác nguồn:** [Hán Q12 + Việt Tập I p870 quy định Mậu gần hai phân; code legacy dùng Mậu thứ năm sau bốn Lập; có năm lệch 10 ngày và năm hai Mậu cùng gần](research/d4-q12-two-she-source-discrepancy.md). Shadow comparison, chưa sửa production và không cấp oracle Phục/Xã; [ADR 0015](decisions/0015-q12-she-date-source-discrepancy.md).
+
 > **D4 chứng cứ Q5 dùng chung:** [Giải Thần theo 12 tháng và Trừ Thần/Ngũ Ly theo hai Chi Thân/Dậu, đối chiếu Hán–Việt §33 Tắm gội; còn Phục/Xã](research/d4-q5-shared-witness.md). Thêm 13 rule code có phương pháp nguồn, không mở Q10/date verdict.
 
 > **D4 22 thần sát Q4 theo Kiến trừ:** [Một nguồn Trực–thần sát có oracle 12×12 để mở thêm 39 rule gốc Q11, không biến witness thành ngày tốt](research/d4-q11-q4-officer-factor-witness.md).
