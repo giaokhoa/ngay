@@ -17,6 +17,18 @@ describe('Hán source discrepancy registry', () => {
     }
   });
 
+  it('registers Hán-only Q10 PC23 without fabricating the omitted Việt translation', () => {
+    expect(laySaiKhacNguonHan('Q10_PHO_CHU_PC23_VIET_OMISSION')).toMatchObject({
+      loai: 'VIET_HAN_NOI_DUNG',
+      quyen: 10,
+      muc: '鋪註條例・第23款',
+      anchorHan: 'KR3g0051_WYG_010-76a',
+    });
+    expect(laySaiKhacNguonHan('Q10_PHO_CHU_PC23_VIET_OMISSION')?.chinhSachProduction).toContain(
+      'chặn source admission',
+    );
+  });
+
   it('registers the Q11 Trang trí tường missing Bình nhật discrepancy explicitly', () => {
     expect(laySaiKhacNguonHan('Q11_TRANG_TRI_TUONG_VIET_THIEU_BINH_NHAT')).toMatchObject({
       loai: 'VIET_HAN_NOI_DUNG',

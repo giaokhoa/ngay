@@ -102,6 +102,8 @@ canonical upload và Hán bản pin, không copy từ đối thủ.
 
 **TIẾN ĐỘ D1.3b (29/11/2026):** [9 Q11 canonical IDs + 12 quan hệ Q10 có hướng, scope và ngoại lệ](research/d1-q10-q11-canonical-links.md) đã nối vào cổng kiểm tra nạp rule, **chưa bật runtime**. Không tăng số vertical và chưa chứng nhận đủ 73 mục Q11.
 
+**BLOCKED_SOURCE D1.3 / Q10 PC23 (29/11/2026):** [Hán WYG_010-76a có khoản giữ Kị chuyên biệt khai kho; bản Việt Tập I p837 (PDF 844) lược câu tương ứng](research/d1-q10-pc23-vietnamese-omission.md). Source registry PC23 chỉ giữ Hán và trạng thái bị chặn; không mạo danh đã đối chiếu đủ hai bản, không dùng làm oracle Q10.
+
 **TIẾN ĐỘ D1.3 (29/11/2026):** [Ma trận 31 khoản Phô chú Q10 và 15 liên hệ Q11](research/d1-q10-pho-chu-clause-matrix.md) đã được đóng thành **source-backed inventory**, chưa có phép runtime. Đã mở trực tiếp Việt Tập I tr. in 835–837 và Hán pin WYG_010-73b..77a. D1.3 vẫn **PARTIAL**, cần identity/operations/precedence/oracle trước khi bật evaluator.
 
 **TIẾN ĐỘ D1.5–D1.6 (29/11/2026):** [Hồ sơ ngữ cảnh và hợp đồng outcome ba chiều](research/d1-context-outcome-contract.md) đã có type/schema, validation và tests; chưa kết nối evaluator production. Lịch thường không DOB, Q33 tương chủ hỏi đúng năm sinh/vai trò, chuyên sâu còn chặn nguồn; `KHONG_CHU` khác `CHUA_KET_LUAN`.

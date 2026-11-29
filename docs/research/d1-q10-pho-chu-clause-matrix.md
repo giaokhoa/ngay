@@ -17,6 +17,12 @@ file `KR3g0051_010.txt`, SHA-256
 mục **`鋪註條例` WYG_010-73b..77a**.
 Đã kiểm checksum đúng manifest repo trước khi trích.
 
+**Sai khác vừa khóa:** Bản Việt Tập I p837 (PDF p844) đi từ khoản tương ứng
+PC22 (khai thị, giao dịch, nạp tài) sang PC24 (mục dưỡng, nạp súc), **không
+thấy mệnh đề PC23 về khai kho và `專忌`**. Đoạn liên quan p836 (PDF p843)
+cũng đã được kiểm. Do đó không được gán `BAN_VIET` p837 cho riêng PC23;
+[biên bản kiểm nguồn và cổng chặn](d1-q10-pc23-vietnamese-omission.md).
+
 **Hình thức nguồn:** trong Hán có **30** khoản mở bằng `凡`, theo sau
 **một** đoạn riêng mở đầu bằng `二月甲戌` ghi các trường hợp đặc biệt
 `諸事不忌`. Code giữ nguyên **31 đơn vị**, không bỏ khoản kết chỉ
@@ -29,24 +35,24 @@ không sao chép nguyên văn toàn bộ bản dịch vào repo.
 
 ## 2. Nhóm vấn đề nguồn chỉ ra — KHÔNG phải thứ bậc giả của sách
 
-| Khoản | Hán WYG | Trang in Việt | Họ công việc để biên dịch tiếp                                       |
-| ----- | ------- | ------------- | -------------------------------------------------------------------- |
-| 01    | 73b     | 835           | Nguyên tắc: xem Nên/Kị theo từng việc, sau đó cân cát/hung           |
-| 02–03 | 73b     | 835           | Tổng hợp/ưu tiên cách ghi một mục Nên                                |
-| 04–06 | 73b–74a | 835           | Gặp cát vẫn phải giữ **Kị chuyên biệt**, kể cả cát thắng/cân         |
-| 07–11 | 74a–74b | 835           | Có Kị liên quan thì **không chú Nên** việc khác, theo đúng điều kiện |
-| 12    | 74b     | 836           | Cầu phúc/giả tự liên thông khi cát hung cân                          |
-| 13–14 | 74b     | 836           | Lệnh công khanh/điều phong chức: chặn Nên theo Kị liên hệ            |
-| 15–16 | 74b–75a | 836           | Chuyển cách chú `宣` thành `布` theo điều kiện                       |
-| 17–18 | 75a–75b | 836           | Nhóm hôn sự, quan đới, nạp thái, xuất nhập, di chuyển                |
-| 19–20 | 75b     | 836           | Di chuyển↔An giường; Giải trừ↔chỉnh dung/tóc/móng                    |
-| 21    | 75b–76a | 836–837       | Nhóm công trình nhiều việc liên đới, giữ Kị `遇德猶忌`               |
-| 22    | 76a     | 837           | Tam giác **Khai thị ↔ Khế ước giao dịch ↔ Nạp tài**                  |
-| 23    | 76a     | 837           | Khai thị/giao dịch liên quan khai kho, **giữ 專忌**                  |
-| 24    | 76a     | 837           | **Mục dưỡng ↔ Nạp súc**                                              |
-| 25    | 76b     | 837           | **An táng ↔ Khải toản**: điều kiện **có Nên**, không chỉ không Kị    |
-| 26–30 | 76b–77a | 837           | Giới hạn tên việc ghi, riêng 開日, 四忌/四窮, xử lý chết/bại         |
-| 31    | 77a     | 837           | Danh sách trường hợp tháng/ngày được nêu “mọi việc không Kị”         |
+| Khoản | Hán WYG | Trang in Việt                               | Họ công việc để biên dịch tiếp                                         |
+| ----- | ------- | ------------------------------------------- | ---------------------------------------------------------------------- |
+| 01    | 73b     | 835                                         | Nguyên tắc: xem Nên/Kị theo từng việc, sau đó cân cát/hung             |
+| 02–03 | 73b     | 835                                         | Tổng hợp/ưu tiên cách ghi một mục Nên                                  |
+| 04–06 | 73b–74a | 835                                         | Gặp cát vẫn phải giữ **Kị chuyên biệt**, kể cả cát thắng/cân           |
+| 07–11 | 74a–74b | 835                                         | Có Kị liên quan thì **không chú Nên** việc khác, theo đúng điều kiện   |
+| 12    | 74b     | 836                                         | Cầu phúc/giả tự liên thông khi cát hung cân                            |
+| 13–14 | 74b     | 836                                         | Lệnh công khanh/điều phong chức: chặn Nên theo Kị liên hệ              |
+| 15–16 | 74b–75a | 836                                         | Chuyển cách chú `宣` thành `布` theo điều kiện                         |
+| 17–18 | 75a–75b | 836                                         | Nhóm hôn sự, quan đới, nạp thái, xuất nhập, di chuyển                  |
+| 19–20 | 75b     | 836                                         | Di chuyển↔An giường; Giải trừ↔chỉnh dung/tóc/móng                      |
+| 21    | 75b–76a | 836–837                                     | Nhóm công trình nhiều việc liên đới, giữ Kị `遇德猶忌`                 |
+| 22    | 76a     | 837                                         | Tam giác **Khai thị ↔ Khế ước giao dịch ↔ Nạp tài**                    |
+| 23    | 76a     | **Vắng câu gốc (837 chỉ là trang liền kề)** | Hán có Khai thị/giao dịch → khai kho, **giữ 專忌**; **BLOCKED_SOURCE** |
+| 24    | 76a     | 837                                         | **Mục dưỡng ↔ Nạp súc**                                                |
+| 25    | 76b     | 837                                         | **An táng ↔ Khải toản**: điều kiện **có Nên**, không chỉ không Kị      |
+| 26–30 | 76b–77a | 837                                         | Giới hạn tên việc ghi, riêng 開日, 四忌/四窮, xử lý chết/bại           |
+| 31    | 77a     | 837                                         | Danh sách trường hợp tháng/ngày được nêu “mọi việc không Kị”           |
 
 **Dấu chốt để không viết sai engine:** ngữ nghĩa **“cát hung cân không
 chú Kị”** (Q10 PC19, PC22) **không đồng nghĩa** với “không có rule”;
@@ -61,9 +67,11 @@ Họ biên dịch trong code (ví dụ `LIEN_THONG`,
 
 - `DIEU_LE_PHO_CHU_Q10`: 31 khoản giữ nguyên **Hán paragraph**
   từ bản pin, số thứ tự, ID Q10, WYG page(s), trang in Việt, loại xử lý.
-- `MUC_NGUON_PHO_CHU_Q10`: kết nối 31 khoản đến **source registry chung**
-  của 36 quyển, hai chứng bản đều có link và **trạng thái mức mục**
-  `DA_DOI_CHIEU_VIET_HAN`, không tự nâng lên `DA_TEST_ORACLE`.
+- `MUC_NGUON_PHO_CHU_Q10`: 31 khoản Hán được định vị trong **source registry chung**.
+  **PC23 chỉ có tham chiếu Hán**, trạng thái `BI_CHAN_NGUON` và discrepancy ID
+  `Q10_PHO_CHU_PC23_VIET_OMISSION`; p837 là **trang Việt liền kề**, không phải
+  một câu dịch PC23 được xác minh. Các khoản còn lại giữ trạng thái đối chiếu
+  hiện hành ở **mức định vị**, không phải `DA_TEST_ORACLE` hay đã chạy production.
 - `LIEN_THONG_DUNG_SU_Q10`: 15 liên hệ **theo câu Hán**, giữ hướng
   và điều kiện (chẳng hạn `CO_NEN_KHI_CAN_BANG` cho Q10 PC25).
   Tất cả `choPhepRuntime: false`.

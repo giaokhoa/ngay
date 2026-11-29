@@ -37,9 +37,36 @@ describe('Q10 鋪註條例 — inventory exact Việt T1 p835–837 / Hán WYG_0
     expect(theoSo(31)?.trangHan[0]).toBe('77a');
     expect(kiemTraDanhMucNguonHiepKy(MUC_NGUON_PHO_CHU_Q10)).toEqual([]);
     for (const muc of MUC_NGUON_PHO_CHU_Q10) {
-      expect(muc.trangThai).toBe('DA_DOI_CHIEU_VIET_HAN');
+      if (muc.ma === 'Q10:PHO_CHU_23') {
+        expect(muc.trangThai).toBe('BI_CHAN_NGUON');
+        expect(muc.thamChieu.map((ref) => ref.loaiNguon)).toEqual(['HAN_BAN']);
+        expect(muc.saiKhacIds).toEqual(['Q10_PHO_CHU_PC23_VIET_OMISSION']);
+        expect(muc.lyDoChan).toContain('bản Việt Tập I p837 lược');
+      } else {
+        expect(muc.trangThai).toBe('DA_DOI_CHIEU_VIET_HAN');
+        expect(muc.thamChieu.map((ref) => ref.loaiNguon)).toEqual(['BAN_VIET', 'HAN_BAN']);
+      }
       expect(muc.maOracleTests).toBeUndefined();
     }
+  });
+
+  it('PC23 chỉ có Hán WYG_010-76a; trang Việt 837 nằm giữa PC22 và PC24, không có câu 專忌', () => {
+    expect(theoSo(22)?.nguyenVanHan).toContain('開市亦不註忌立劵交易納財');
+    expect(theoSo(23)).toMatchObject({
+      so: 23,
+      trangViet: 837,
+      trangHan: ['76a'],
+      banDichViet: 'BI_LUOC_KHOAN',
+      saiKhacIds: ['Q10_PHO_CHU_PC23_VIET_OMISSION'],
+    });
+    expect(theoSo(23)?.nguyenVanHan).toBe(
+      '凡吉凶相抵不註忌開市立劵交易亦不註忌開倉庫出貨財如遇專忌之日則仍註忌',
+    );
+    expect(theoSo(24)?.nguyenVanHan).toContain('牧養亦不註忌納畜');
+    const pc23 = MUC_NGUON_PHO_CHU_Q10.find((row) => row.ma === 'Q10:PHO_CHU_23')!;
+    expect(pc23.thamChieu).toHaveLength(1);
+    expect(pc23.thamChieu[0]?.ghiChu).toBe('WYG_010-76a');
+    expect(kiemTraDanhMucNguonHiepKy([pc23])).toEqual([]);
   });
 
   it('không làm mất hai ngoại lệ giữ Kị sau khi cát thắng hoặc cân bằng', () => {

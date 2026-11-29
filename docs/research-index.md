@@ -1,5 +1,7 @@
 # Research Index
 
+> **D1 Q10 PC23 sai khác hai chứng bản:** [Hán WYG_010-76a có khoản về khai kho/xuất hàng và 專忌; bản Việt Tập I p837 lược khoản này](research/d1-q10-pc23-vietnamese-omission.md). Registry chỉ giữ Hán cho PC23, chặn admission/runtime; không tự gán trang Việt kề bên thành chứng cứ của câu thiếu.
+
 > **D4 Nguyệt Phá liên quyển Q4/Q10/Q20:** [Một chứng cứ 月破, Hán 月建所衝 và Việt T2 Nguyệt biểu p311; Q10 có ngoại lệ](research/d4-q11-q20-nguyet-pha-cross-volume.md). Thêm 23 rule Q11 có phương pháp đọc gốc, 385→408/624, chưa phô chú.
 
 > **D4 năm họ Can Chi Q5 dùng chung:** [Tứ Phế, Tứ Kị, Tứ Cùng theo mùa; Ngũ Mộ theo tháng; Bát Chuyên Can Chi cố định](research/d4-q11-q5-can-chi-families.md): +47 rule code có oracle source, 338→385/624, không tạo 5 evaluator/vertical và không cấp kết luận ngày.

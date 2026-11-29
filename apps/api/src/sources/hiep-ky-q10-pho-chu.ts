@@ -23,8 +23,12 @@ export type LoaiDieuLePhoChu =
 export interface DieuLePhoChuQ10 {
   so: number;
   ma: string;
+  /** Vị trí mục gần nhất trong bản Việt; không tự chứng nhận câu cùng số khoản. */
   trangViet: number;
   trangHan: readonly string[];
+  /** Một số câu Hán không có mệnh đề Việt tương ứng: không cấp source ref giả. */
+  banDichViet?: 'BI_LUOC_KHOAN';
+  saiKhacIds?: readonly string[];
   loai: LoaiDieuLePhoChu;
   nguyenVanHan: string;
 }
@@ -214,8 +218,10 @@ export const DIEU_LE_PHO_CHU_Q10: readonly DieuLePhoChuQ10[] = [
   {
     so: 23,
     ma: 'Q10:PHO_CHU_23',
-    trangViet: 837,
+    trangViet: 837, // page containing adjacent PC22/24, NOT a Vietnamese PC23 clause
     trangHan: ['76a'],
+    banDichViet: 'BI_LUOC_KHOAN',
+    saiKhacIds: ['Q10_PHO_CHU_PC23_VIET_OMISSION'],
     loai: 'LIEN_THONG',
     nguyenVanHan: '凡吉凶相抵不註忌開市立劵交易亦不註忌開倉庫出貨財如遇專忌之日則仍註忌',
   },
@@ -427,32 +433,48 @@ export const LIEN_THONG_DUNG_SU_Q10: readonly LienThongDungSuQ10[] = [
 
 /** Các mốc để tra nguồn, không có nghĩa từng khoản đã có oracle. */
 export const MUC_NGUON_PHO_CHU_Q10: readonly MucNguonHiepKy[] = DIEU_LE_PHO_CHU_Q10.map(
-  (dieuLe) => ({
-    ma: dieuLe.ma,
-    quyen: 10,
-    tenHan: `鋪註條例·第${dieuLe.so}款`,
-    tenViet: `Điều lệ phô chú, khoản ${dieuLe.so}`,
-    vaiTro: 'QUY_TAC_NGHI_KI',
-    trangThai: 'DA_DOI_CHIEU_VIET_HAN',
-    thamChieu: [
-      {
-        loaiNguon: LoaiNguon.BAN_VIET,
-        tap: 1,
-        quyen: 10,
-        trang: dieuLe.trangViet,
-        muc: 'Điều lệ phụ chú',
-        daXacMinh: true,
-      },
-      {
-        loaiNguon: LoaiNguon.HAN_BAN,
-        quyen: 10,
-        muc: '鋪註條例',
-        tenGoc: '鋪註條例',
-        ghiChu: dieuLe.trangHan.map((p) => `WYG_010-${p}`).join(', '),
-        daXacMinh: true,
-      },
-    ],
-  }),
+  (dieuLe): MucNguonHiepKy => {
+    const biLuocViet = dieuLe.banDichViet === 'BI_LUOC_KHOAN';
+    return {
+      ma: dieuLe.ma,
+      quyen: 10,
+      tenHan: `鋪註條例·第${dieuLe.so}款`,
+      tenViet: `Điều lệ phô chú, khoản ${dieuLe.so}`,
+      vaiTro: 'QUY_TAC_NGHI_KI',
+      trangThai: biLuocViet ? 'BI_CHAN_NGUON' : 'DA_DOI_CHIEU_VIET_HAN',
+      ...(biLuocViet
+        ? {
+            saiKhacIds: dieuLe.saiKhacIds ?? [],
+            lyDoChan:
+              'Khoản chỉ tìm thấy trong Hán; bản Việt Tập I p837 lược câu gốc, ' +
+              'chưa có kiểm chứng ngữ nghĩa chuyên Kị PC23 để kích hoạt runtime',
+          }
+        : {}),
+      thamChieu: [
+        // A nearby Vietnamese PAGE is not a verified per-CLAUSE reference.
+        ...(!biLuocViet
+          ? [
+              {
+                loaiNguon: LoaiNguon.BAN_VIET,
+                tap: 1,
+                quyen: 10,
+                trang: dieuLe.trangViet,
+                muc: 'Điều lệ phụ chú',
+                daXacMinh: true,
+              },
+            ]
+          : []),
+        {
+          loaiNguon: LoaiNguon.HAN_BAN,
+          quyen: 10,
+          muc: '鋪註條例',
+          tenGoc: '鋪註條例',
+          ghiChu: dieuLe.trangHan.map((p) => `WYG_010-${p}`).join(', '),
+          daXacMinh: true,
+        },
+      ],
+    };
+  },
 );
 
 export function kiemTraMaTranPhoChuQ10(): readonly string[] {
@@ -469,6 +491,23 @@ export function kiemTraMaTranPhoChuQ10(): readonly string[] {
     if (!dieuLe.trangHan.length) loi.push(`Khoản ${dieuLe.so} mất anchor Hán`);
     if (dieuLe.trangViet < 835 || dieuLe.trangViet > 837) {
       loi.push(`Khoản ${dieuLe.so} ngoài 3 trang Phô chú bản Việt`);
+    }
+    // Page 837 is the place BETWEEN PC22 and PC24, not a verified
+    // Vietnamese translation of Hán PC23. Never silently waive this.
+    if (
+      dieuLe.so === 23 &&
+      (dieuLe.banDichViet !== 'BI_LUOC_KHOAN' ||
+        !dieuLe.saiKhacIds?.includes('Q10_PHO_CHU_PC23_VIET_OMISSION'))
+    ) {
+      loi.push('PC23 phải khóa sai khác Việt-Hán và chặn nguồn dịch thiếu');
+    }
+    const mucNguon = MUC_NGUON_PHO_CHU_Q10[i];
+    if (
+      dieuLe.so === 23 &&
+      (mucNguon?.trangThai !== 'BI_CHAN_NGUON' ||
+        mucNguon.thamChieu.some((ref) => ref.loaiNguon === LoaiNguon.BAN_VIET))
+    ) {
+      loi.push('PC23 không được cấp nguồn Việt giả hoặc trạng thái đủ hai bản');
     }
   }
   for (const link of LIEN_THONG_DUNG_SU_Q10) {
