@@ -359,6 +359,43 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     dieuKienKy: HON_NHAN_KY_CO_BAN_Q11,
   },
   {
+    maMucNguon: 'Q11:SECTION_28',
+    tieuDeHan: '進人口',
+    trangHanMoDau: '14a',
+    trangViet: 851,
+    nenHan: '宜天願民日三合滿日收日六合天倉',
+    kyHan: '忌月破平日死神閉日劫煞災煞月煞月刑月害月厭大時天吏四廢四窮五墓九空往亡',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: [
+      { chuHan: '天願', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_NGUYEN },
+      { chuHan: '民日', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAN_NHAT },
+      { chuHan: '三合', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAM_HOP },
+      { chuHan: '滿日', loai: 'TRUC', truc: ThapNhiTruc.MAN },
+      { chuHan: '收日', loai: 'TRUC', truc: ThapNhiTruc.THU },
+      { chuHan: '六合', loai: 'YEU_TO', maYeuTo: MaYeuTo.LUC_HOP },
+      { chuHan: '天倉', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_THUONG },
+    ],
+    dieuKienKy: [
+      { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
+      { chuHan: '平日', loai: 'TRUC', truc: ThapNhiTruc.BINH },
+      { chuHan: '死神', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_THAN },
+      { chuHan: '閉日', loai: 'TRUC', truc: ThapNhiTruc.BE },
+      { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
+      { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+      { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+      { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
+      { chuHan: '月害', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HAI },
+      { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+      { chuHan: '大時', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAI_THOI },
+      { chuHan: '天吏', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_LAI },
+      { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+      { chuHan: '四窮', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_CUNG },
+      { chuHan: '五墓', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_MO },
+      { chuHan: '九空', loai: 'YEU_TO', maYeuTo: MaYeuTo.CUU_KHONG },
+      { chuHan: '往亡', loai: 'YEU_TO', maYeuTo: MaYeuTo.VANG_VONG },
+    ],
+  },
+  {
     maMucNguon: 'Q11:SECTION_30',
     tieuDeHan: '遠迴',
     trangHanMoDau: '15a',
@@ -752,6 +789,66 @@ function chungNhanDungYeuToNguon(
       throw new Error('Q11 §24 Lục Nghi không đủ Q4 hai chứng bản');
     const proof = kiemTraYeuToTheoChiThangDaKhoa(source, yeuTo, chiThangTheoTiet, canChiNgay.chi);
     if (!proof.daKhoaNguon) throw new Error('Q11 §24 六儀 trái bảng Q4');
+    return proof.coYeuTo;
+  }
+  if (code === MaYeuTo.TU_THAN) {
+    // Q4 死神 p312 shares the 平日 officer position but is its
+    // own original named Ji, not a replacement for §28 平日.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const spec = layDacTaYeuToTrucDaKhoaQ11(code);
+    const original = spec?.danhMuc.filter((x) => x.ma === code);
+    const entry = original?.[0];
+    if (
+      !spec ||
+      spec.quyen !== 4 ||
+      spec.tenHan !== '死神' ||
+      original?.length !== 1 ||
+      !entry ||
+      entry.viTri.length !== 1 ||
+      entry.viTri[0]?.truc !== ThapNhiTruc.BINH ||
+      entry.viTri[0]?.chiThangApDung ||
+      entry.nguon.length !== 2 ||
+      !entry.nguon.every((ref) => ref.daXacMinh && ref.quyen === 4 && ref.tenGoc === '死神') ||
+      !entry.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === 312,
+      ) ||
+      !entry.nguon.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN)
+    )
+      throw new Error('Q11 §28 死神 thiếu bảng Trực Q4 p312');
+    const proof = kiemTraYeuToTheoTrucDaKhoa(spec, yeuTo, chiThangTheoTiet, canChiNgay.chi);
+    if (!proof.daKhoaNguon) throw new Error('Q11 §28 死神 trái bảng Q4');
+    return proof.coYeuTo;
+  }
+  if (code === MaYeuTo.THIEN_THUONG || code === MaYeuTo.CUU_KHONG) {
+    // 天倉 Q6 monthly day branch, 九空 Q5 monthly day branch.
+    // Each retains distinct original provenance and Yi/Ji polarity.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const expected =
+      code === MaYeuTo.THIEN_THUONG
+        ? { book: 6, han: '天倉', page: 508 }
+        : { book: 5, han: '九空', page: 432 };
+    const source = layDacTaYeuToThangDaKhoaQ11(code);
+    const defs = source?.danhMuc.filter((x) => x.ma === code);
+    const original = defs?.[0];
+    if (
+      !source ||
+      source.quyen !== expected.book ||
+      source.tenHan !== expected.han ||
+      defs?.length !== 1 ||
+      !original ||
+      original.nguon.length !== 2 ||
+      !original.nguon.every(
+        (ref) => ref.daXacMinh && ref.quyen === expected.book && ref.tenGoc === expected.han,
+      ) ||
+      !original.nguon.some(
+        (ref) =>
+          ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === expected.page,
+      ) ||
+      !original.nguon.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN)
+    )
+      throw new Error('Q11 §28 天倉/九空 thiếu nguồn gốc tháng Hán/Việt');
+    const proof = kiemTraYeuToTheoChiThangDaKhoa(source, yeuTo, chiThangTheoTiet, canChiNgay.chi);
+    if (!proof.daKhoaNguon) throw new Error('Q11 §28 天倉/九空 trái nguồn tháng');
     return proof.coYeuTo;
   }
   if (code === MaYeuTo.CAT_KY || code === MaYeuTo.THIEN_HY) {
@@ -1404,6 +1501,7 @@ export function chungNhanTronMenhDeNguonQ11(
           'Q11:SECTION_24',
           'Q11:SECTION_25',
           'Q11:SECTION_26',
+          'Q11:SECTION_28',
           'Q11:SECTION_30',
           'Q11:SECTION_38',
           'Q11:SECTION_47',

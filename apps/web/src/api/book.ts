@@ -894,6 +894,42 @@ const originalNguonTronMucQ11: Readonly<
     yi: HON_NHAN_NEN_Q11,
     ji: HON_NHAN_KY_Q11,
   },
+  'Q11:SECTION_28': {
+    name: '進人口',
+    hanPage: '14a',
+    vietPage: 851,
+    nen: '宜天願民日三合滿日收日六合天倉',
+    ky: '忌月破平日死神閉日劫煞災煞月煞月刑月害月厭大時天吏四廢四窮五墓九空往亡',
+    sourceOnly: true,
+    yi: [
+      { chuHan: '天願', loai: 'YEU_TO', ma: 'THIEN_NGUYEN' },
+      { chuHan: '民日', loai: 'YEU_TO', ma: 'DAN_NHAT' },
+      { chuHan: '三合', loai: 'YEU_TO', ma: 'TAM_HOP' },
+      { chuHan: '滿日', loai: 'TRUC', ma: 'MAN' },
+      { chuHan: '收日', loai: 'TRUC', ma: 'THU' },
+      { chuHan: '六合', loai: 'YEU_TO', ma: 'LUC_HOP' },
+      { chuHan: '天倉', loai: 'YEU_TO', ma: 'THIEN_THUONG' },
+    ],
+    ji: [
+      { chuHan: '月破', loai: 'YEU_TO', ma: 'NGUYET_PHA' },
+      { chuHan: '平日', loai: 'TRUC', ma: 'BINH' },
+      { chuHan: '死神', loai: 'YEU_TO', ma: 'TU_THAN' },
+      { chuHan: '閉日', loai: 'TRUC', ma: 'BE' },
+      { chuHan: '劫煞', loai: 'YEU_TO', ma: 'KIEP_SAT' },
+      { chuHan: '災煞', loai: 'YEU_TO', ma: 'TAI_SAT' },
+      { chuHan: '月煞', loai: 'YEU_TO', ma: 'NGUYET_SAT' },
+      { chuHan: '月刑', loai: 'YEU_TO', ma: 'NGUYET_HINH' },
+      { chuHan: '月害', loai: 'YEU_TO', ma: 'NGUYET_HAI' },
+      { chuHan: '月厭', loai: 'YEU_TO', ma: 'NGUYET_YEM' },
+      { chuHan: '大時', loai: 'YEU_TO', ma: 'DAI_THOI' },
+      { chuHan: '天吏', loai: 'YEU_TO', ma: 'THIEN_LAI' },
+      { chuHan: '四廢', loai: 'YEU_TO', ma: 'TU_PHE' },
+      { chuHan: '四窮', loai: 'YEU_TO', ma: 'TU_CUNG' },
+      { chuHan: '五墓', loai: 'YEU_TO', ma: 'NGU_MO' },
+      { chuHan: '九空', loai: 'YEU_TO', ma: 'CUU_KHONG' },
+      { chuHan: '往亡', loai: 'YEU_TO', ma: 'VANG_VONG' },
+    ],
+  },
   'Q11:SECTION_30': {
     name: '遠迴',
     hanPage: '15a',
@@ -1157,6 +1193,16 @@ export function kiemTraChungNhanTronNguonQ11(
     // The exact 1 Yi + 10 Ji of §13 is a genuine source-only heading.
     // No legacy rule is manufactured, but a Q5 fixed CanChi Yi leaf
     // remains decidable across a changing-month Jie.
+    if (maMucNguon === 'Q11:SECTION_28') {
+      // 進人口 has 7 original Yi / 17 Ji with NO fixed-day
+      // exception and NO directional-trigram Q5 factors.
+      // All 24 are source-verifiable on a stable civil day;
+      // ALL 24 must remain UNKNOWN at a month-changing Jie.
+      const all = [...certificate.cacMenhDeNen, ...certificate.cacMenhDeKy];
+      const unknown = all.filter((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU').length;
+      if (complete) return unknown === 0 && certificate.trangThai === 'DA_KHOA_MENH_DE_TRONG_NGAY';
+      return unknown === 24 && certificate.trangThai === 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET';
+    }
     if (maMucNguon === 'Q11:SECTION_25' || maMucNguon === 'Q11:SECTION_26') {
       // Q5 五合 is fixed Dần/Mão days; Q5 五離 is fixed Thân/Dậu
       // days, and 八專 is a fixed five-pair sexagenary set.
@@ -1350,6 +1396,7 @@ function kiemTraVetTronMucQ11(detail: NonNullable<ChungCuNgayQ11Api['chiTietMucD
         'Q11:SECTION_24',
         'Q11:SECTION_25',
         'Q11:SECTION_26',
+        'Q11:SECTION_28',
         'Q11:SECTION_30',
         'Q11:SECTION_47',
         'Q11:SECTION_48',
@@ -1598,7 +1645,7 @@ export async function layChungCuNguonQ11TheoNgay(
         row.duocKetLuanNgay !== false,
     ) ||
     !Array.isArray(result.mucDaKhoaTronNguonQ11) ||
-    result.mucDaKhoaTronNguonQ11.length > 18 ||
+    result.mucDaKhoaTronNguonQ11.length > 19 ||
     new Set(result.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).size !==
       result.mucDaKhoaTronNguonQ11.length ||
     result.mucDaKhoaTronNguonQ11.some(

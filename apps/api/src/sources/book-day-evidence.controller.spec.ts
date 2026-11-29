@@ -142,6 +142,7 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       'Q11:SECTION_17',
       'Q11:SECTION_25',
       'Q11:SECTION_26',
+      'Q11:SECTION_28',
       'Q11:SECTION_30',
       'Q11:SECTION_31',
       'Q11:SECTION_37',
@@ -620,6 +621,83 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     expect(proof.cacMenhDeNen[0]?.ketQuaDieuKien).not.toBe('CHUA_DU_CHUNG_CU');
     expect(proof.cacMenhDeKy.every((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU')).toBe(true);
     expect(jie.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).not.toContain('Q11:SECTION_13');
+  });
+
+  it('§28 進人口: 7 Yi and 17 independent Ji with 死神, 天倉, 九空; Q10 veto remains', () => {
+    const id = 'Q11:SECTION_28';
+    const response = ctrl().xemChungCuNgay('2026-11-29', tz, id);
+    const detail = response.chiTietMucDaChon!;
+    const cert = detail.chungNhanTronMenhDeNguon!;
+    expect(detail).toMatchObject({
+      maMucNguon: id,
+      tenHan: '進人口',
+      nenNguonTungRule: [],
+      kyNguonTungRule: [],
+      soDieuKienNenNguon: 0,
+      soDieuKienKyNguon: 0,
+      duocKetLuanNgay: false,
+    });
+    expect(cert).toMatchObject({
+      maMucNguon: id,
+      tenHan: '進人口',
+      trangHanMoDau: '14a',
+      trangViet: 851,
+      chuHanNen: '宜天願民日三合滿日收日六合天倉',
+      chuHanKy: '忌月破平日死神閉日劫煞災煞月煞月刑月害月厭大時天吏四廢四窮五墓九空往亡',
+      soMenhDeKyGoc: 17,
+      daKhoaVanBanHaiChungBan: true,
+      daKhoaToanBoMucQ11TrongNgay: true,
+      trangThai: 'DA_KHOA_MENH_DE_TRONG_NGAY',
+      duocKetLuanNgay: false,
+    });
+    expect(cert.cacMenhDeNen.map((x) => x.chuHan)).toEqual([
+      '天願',
+      '民日',
+      '三合',
+      '滿日',
+      '收日',
+      '六合',
+      '天倉',
+    ]);
+    expect(cert.cacMenhDeKy.map((x) => x.chuHan)).toEqual([
+      '月破',
+      '平日',
+      '死神',
+      '閉日',
+      '劫煞',
+      '災煞',
+      '月煞',
+      '月刑',
+      '月害',
+      '月厭',
+      '大時',
+      '天吏',
+      '四廢',
+      '四窮',
+      '五墓',
+      '九空',
+      '往亡',
+    ]);
+    expect(
+      [...cert.cacMenhDeNen, ...cert.cacMenhDeKy].every(
+        (x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU',
+      ),
+    ).toBe(true);
+    expect(response.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).toContain(id);
+    expect(detail.lyDoChuaDuKetLuan).toContain('Q11_CHUA_CO_CROSSWALK');
+    expect(detail.lyDoChuaDuKetLuan).toContain('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE');
+    expect(detail.lyDoChuaDuKetLuan).not.toContain('Q11_CHUA_KHOA_TOAN_BO_MENH_DE');
+    expect(response.duocKetLuanNgay).toBe(false);
+    expect(response).not.toHaveProperty('ngayTot');
+    const date = tinhNgayDanSuTaiMuiGio(terms.tinhThoiDiemTietKhi(2026, TietKhi.LAP_DONG), tz);
+    const jie = ctrl().xemChungCuNgay(date, tz, id);
+    const unknown = jie.chiTietMucDaChon!.chungNhanTronMenhDeNguon!;
+    expect(unknown.cacMenhDeNen.every((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU')).toBe(true);
+    expect(unknown.cacMenhDeKy.every((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU')).toBe(true);
+    expect(unknown.trangThai).toBe('CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET');
+    expect(unknown.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+    expect(jie.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).not.toContain(id);
+    expect(jie.duocKetLuanNgay).toBe(false);
   });
 
   it('§25/§26 marriage source-only: exact 14/12 Yi and 20 Ji with fixed Ngũ Hợp/Ngũ Ly/Bát Chuyên', () => {
@@ -1573,7 +1651,7 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
     >;
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanNen).toBe('宜成日開日');
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanKy).toBe('忌無');
-    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(18);
+    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(19);
     expect(fullResponse.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
       'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
     );
@@ -1585,6 +1663,12 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
         '忌月破平日收日滿日閉日劫煞災煞月煞月刑月厭大時天吏四廢',
       ],
       ['Q11:SECTION_07', '覃恩肆赦', '宜天徳月徳天徳合月徳合天恩天赦天願王日開日', '忌無'],
+      [
+        'Q11:SECTION_28',
+        '進人口',
+        '宜天願民日三合滿日收日六合天倉',
+        '忌月破平日死神閉日劫煞災煞月煞月刑月害月厭大時天吏四廢四窮五墓九空往亡',
+      ],
       [
         'Q11:SECTION_25',
         '結婚姻',
