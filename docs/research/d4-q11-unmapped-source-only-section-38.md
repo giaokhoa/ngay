@@ -1,5 +1,7 @@
 # D4 — §38 針刺 (Châm cứu): văn bản gốc đã khóa, Huyết Kị chưa có oracle ngày
 
+> **Cập nhật cùng bước §30 (29/11/2026):** §30 遠迴 đã có thêm hợp đồng văn bản Việt–Hán và phép kiểm đủ hai Kị Q4/Q6, nâng mốc **6/73 mục đủ chữ**, **5/73 mục đủ điều kiện gốc Q11 trên ngày ổn định**. §38 trong tài liệu này **vẫn UNKNOWN do 血忌 chưa có oracle**; các con số 5/73 và 4/73 bên dưới là mốc lúc hoàn tất riêng §38. [Chi tiết §30](d4-q11-return-home-section-30.md).
+
 **Trạng thái: 5/73 mục Q11 đã đối chiếu trọn dòng Nên/Kị hai bản, nhưng chỉ 4/73 đã đánh giá đủ mọi điều kiện Q11 trên ngày dân sự ổn định.** §38 là **mục nguồn không có vertical legacy**. Huyết Chi có oracle Q4; Huyết Kị **CHƯA CÓ** phép xác định ngày từ chứng bản được khóa. **Không có ngày được phép kết luận.**
 
 ## 1. Nguyên thư đã mở trực tiếp

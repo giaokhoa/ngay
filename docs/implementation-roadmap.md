@@ -188,6 +188,8 @@ Prototype không thay thế verification của engine.
 
 **D4 HỢP NHẤT PHẠM VI NGÀY Q10 PC09/PC11 (29/11/2026):** [Dùng cùng AST Can/Chi ngày Q10/Q11 để chứng minh nguyên văn ngày Tỵ Kị xuất hành → không chú Nên xuất sư/khiển sứ, ngày Đinh Kị cạo tóc → không chú Nên chỉnh dung](research/d4-q10-pc09-pc11-source-day-scope.md). 3 liên hệ từ 2 khoản Phô chú, giữ việc con ở §19/22/34, một calendar/factor pass/ngày và chiếu hai chiều. **Không kích hoạt** bỏ chú Nên khi Q10 còn thiếu phép cân/ngoại lệ toàn sách.
 
+**D4 §30 TỪ XA VỀ — CÙNG MỘT COMPILER ĐÃ ĐỦ NGUỒN Q11 (29/11/2026):** [Việt T1 tr.852, Hán Q11 WYG_011-15a: không Nên, Kị 月厭 Q4/歸忌 Q6; đối chiếu nguồn bảng hai quyển](research/d4-q11-return-home-section-30.md). 720 cặp tháng×Can Chi, 365 ngày, giao tiết 3 zone; 0 raw rule/vertical giả, 0 ngày phán. **6/73 Q11 đủ song bản**, **5/73 đủ ngày ổn định**, **Q10 0/31 full-day oracle**.
+
 **D4 §38 KHÔNG CÓ VERTICAL VẪN ĐỌC NGUỒN, KHÔNG ĐƯỢC PHÁN NGÀY (29/11/2026):** [§38 針刺 Châm cứu, Việt T1 tr.854/Hán WYG_011-16b không có Nên, Kị 血支/血忌; Huyết Chi đọc theo Bế Q4, Huyết Kị giữ UNKNOWN do thiếu công thức nguồn](research/d4-q11-unmapped-source-only-section-38.md). **5/73 full bilingual TEXT**, **4/73 đầy đủ Q11 dated predicates**, 35 heading chưa có vertical, không cộng sai thành 39. 31 khoản Q10 vẫn chưa full-day oracle, chưa có ngày đáng chọn.
 
 **D4 TÍCH HỢP KHOẢNG TIẾT KHÍ TRONG BUNDLE (29/11/2026):** [§63/65/66 đi qua một bundle Q10/Q11/73 mục, API hiện có và web tra cứu hai chiều](research/d4-q11-seasonal-bundle-integration.md). Giữ `KHOP/KHONG_KHOP/UNKNOWN` chỉ cho khoảng, không phát raw Nên, bảo toàn Q10 blockers; 5/73 full text và 4/73 full dated predicates không đổi.

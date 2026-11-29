@@ -40,12 +40,20 @@ export function ChungNhanNguonTronMucQ11({
         {' · Việt Tập I tr. ' + chungNhan.trangViet + ', Hán WYG_011-' + chungNhan.trangHanMoDau}
       </p>
       <strong>Điều kiện Nên gốc Quyển 11:</strong>
-      {chungNhan.cacMenhDeNen.length === 0 && (
-        <p>
-          Không có mệnh đề Nên gốc; ngày không phạm Kị cũng không tự trở thành ngày Nên. Lời kết Hán
-          ghi <span lang="zh-Hant">無宜日</span> cho mục này.
-        </p>
-      )}
+      {chungNhan.cacMenhDeNen.length === 0 &&
+        (chungNhan.maMucNguon === 'Q11:SECTION_30' ? (
+          <p>
+            Từ xa về: không có dòng Nên riêng. Lời kết Hán ghi{' '}
+            <span lang="zh-Hant">遠迴乘船渡水無宜日，除所忌之外無日不宜也</span> — ngoài ngày phạm
+            Kị, không ngày nào không thích hợp theo câu kết Quyển 11. Đây là lời văn của riêng quyển
+            này, không phải chứng nhận ngày tốt hay quyền bỏ phép cân và ngoại lệ Quyển 10.
+          </p>
+        ) : (
+          <p>
+            Không có mệnh đề Nên gốc; ngày không phạm Kị cũng không tự trở thành ngày Nên. Lời kết
+            Hán ghi <span lang="zh-Hant">無宜日</span> cho mục này.
+          </p>
+        ))}
       <ul>
         {chungNhan.cacMenhDeNen.map((row) => (
           <li key={row.chuHan}>

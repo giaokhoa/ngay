@@ -79,7 +79,14 @@ export const DINH_NGHIA_QUY_KY: DinhNghiaYeuToTheoChiThang = {
     [TY]: [DAN],
     [SUU]: [TY],
   },
-  nguon: taoNguon(6, 547, 'Quy Kị', '歸忌'),
+  nguon: taoNguon(
+    6,
+    547,
+    'Quy Kị',
+    '歸忌',
+    undefined,
+    'WYG_006-63b/64a: 孟月丑仲月寅季月子; Việt Tập I p547 vòng tháng/ngày',
+  ),
 };
 
 export const DINH_NGHIA_YEU_TO_DI_CHUYEN = [

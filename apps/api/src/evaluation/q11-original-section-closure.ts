@@ -68,6 +68,20 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     dieuKienKy: [],
   },
   {
+    maMucNguon: 'Q11:SECTION_30',
+    tieuDeHan: '遠迴',
+    trangHanMoDau: '15a',
+    trangViet: 852,
+    nenHan: null,
+    kyHan: '忌月厭歸忌',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: [],
+    dieuKienKy: [
+      { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+      { chuHan: '歸忌', loai: 'YEU_TO', maYeuTo: MaYeuTo.QUY_KY },
+    ],
+  },
+  {
     maMucNguon: 'Q11:SECTION_37',
     tieuDeHan: '療目',
     trangHanMoDau: '16b',
@@ -202,6 +216,40 @@ function chungNhanDungYeuToNguon(
     return known;
   }
 
+  if (code === MaYeuTo.NGUYET_YEM || code === MaYeuTo.QUY_KY) {
+    // Q4 WYG_004-47b: 月厭 正月戌逆行; Q6 WYG_006-63b/64a:
+    // 歸忌 四孟丑四仲寅四季子. Both pinned Vietnamese circle
+    // tables: Tập I p347 and p547, respectively, NOT interchangeable.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const original = layDacTaYeuToThangDaKhoaQ11(code);
+    const expectedHan = code === MaYeuTo.NGUYET_YEM ? '月厭' : '歸忌';
+    const expectedVolume = code === MaYeuTo.NGUYET_YEM ? 4 : 6;
+    const expectedPage = code === MaYeuTo.NGUYET_YEM ? 347 : 547;
+    const matches = original?.danhMuc.filter((item) => item.ma === code);
+    if (
+      !original ||
+      original.tenHan !== expectedHan ||
+      original.quyen !== expectedVolume ||
+      matches?.length !== 1 ||
+      matches[0]?.nguon.length !== 2 ||
+      !matches[0]?.nguon.every(
+        (ref) => ref.daXacMinh && ref.quyen === expectedVolume && ref.tenGoc === expectedHan,
+      ) ||
+      !matches[0]?.nguon.some(
+        (ref) =>
+          ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === expectedPage,
+      ) ||
+      !matches[0]?.nguon.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN)
+    ) {
+      throw new Error('Q11 §30 không khóa được hai bảng 月厭/歸忌 Q4/Q6 nguyên thư');
+    }
+    const proof = kiemTraYeuToTheoChiThangDaKhoa(original, yeuTo, chiThangTheoTiet, canChiNgay.chi);
+    if (!proof.daKhoaNguon) {
+      throw new Error('Q11 §30 nguồn yếu tố Q4/Q6 không khớp công thức song bản');
+    }
+    return proof.coYeuTo;
+  }
+
   if (code === MaYeuTo.NGU_LY) {
     // Q5 五離 alias 除神: precisely the two 申酉 days, independent
     // of the solar-term month, Vietnamese I p460 / Hán WYG_005-58a.
@@ -316,7 +364,8 @@ export function chungNhanTronMenhDeNguonQ11(
       (contract.dieuKienNen.length !== 0 ||
         layDauHieuNguPhapHanMucQ11(muc.maMucNguon)?.dauHieu.find(
           (x) => x.loai === 'KHONG_CO_DONG_NEN_RIENG',
-        )?.chuHanNguon !== '療目針刺無宜日')) ||
+        )?.chuHanNguon !==
+          (contract.maMucNguon === 'Q11:SECTION_30' ? '遠迴乘船渡水無宜日' : '療目針刺無宜日'))) ||
     (contract.phepBienDich === 'RULE_GOC'
       ? !muc.coVerticalHienTai ||
         !muc.maVerticalHienTai ||
@@ -324,7 +373,7 @@ export function chungNhanTronMenhDeNguonQ11(
       : muc.coVerticalHienTai !== false ||
         muc.maVerticalHienTai !== undefined ||
         rules.length !== 0 ||
-        contract.maMucNguon !== 'Q11:SECTION_38')
+        !['Q11:SECTION_30', 'Q11:SECTION_38'].includes(contract.maMucNguon))
   ) {
     throw new Error('Mục Q11 đã khóa không còn đúng toàn văn Hán–Việt và bộ rule gốc');
   }
