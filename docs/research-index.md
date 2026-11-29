@@ -1,5 +1,7 @@
 # Research Index
 
+> **D8 tra chứng cứ gốc Q11 theo ngày:** [Một ngày/múi giờ, đúng 73 mục nguyên thư, trace Hán–Việt từng rule và lý do chưa đủ phép Q10](research/d8-q11-one-day-original-source-explorer.md); một API + một form nguồn trong trang tra cứu, không tạo ứng viên ngày tốt.
+
 > **D4 7 công thức Q5 cuối:** [Dân/Vương Nhật, Phục Nhật, Tứ Hao, Cửu Không, Trọng Nhật, Ngũ Hợp dùng đúng bảng/luật mùa và Chi cố định](research/d4-q5-seven-formulas-source.md). Thêm 24 rule code có phương pháp Q11 580→604/624; không cấp kết luận ngày.
 
 > **D4 Q6 Địa Nang đính chính:** [Chọn đúng bảng 按 (48 chữ có 23 chữ sai trong bảng Lịch lệ lưu truyền), 12 tháng × 2 Can Chi](research/d4-q6-dianang-corrected-monthly.md), kiểm riêng nguồn Việt/Hán; 573→580 rule code đọc được, không phô chú.

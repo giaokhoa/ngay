@@ -1,0 +1,127 @@
+import { BadRequestException, Controller, Get, Query } from '@nestjs/common';
+
+import { DungSuService } from '../activities/activities.service';
+import { TinhLichService } from '../calendar/calendar.service';
+import { phanTichNgayDanSu } from '../calendar/civil-date';
+import { taoThoiDiemGiuaNgayTaiMuiGio } from '../calendar/civil-date-timezone';
+import { TinhYeuToNgayService } from '../factors/factors.service';
+import { DauVetDieuKienNguonQ11 } from '../evaluation/q11-native-fact-witness';
+import { traChungCuHaiChieuQ11 } from '../evaluation/q11-dual-source-query';
+import { MUC_NGUON_PHO_CHU_Q10 } from './hiep-ky-q10-pho-chu';
+import { DANH_MUC_73_DUNG_SU_Q11 } from './hiep-ky-q11-73-sections';
+
+export interface MucChungCuNguonCongKhaiQ11 {
+  maMucNguon: string;
+  tenHan: string;
+  /** These are counts of MATCHED raw original clauses, not final Yi/Ji. */
+  soDieuKienNenNguon: number;
+  soDieuKienKyNguon: number;
+  duocKetLuanNgay: false;
+}
+
+export interface ChiTietChungCuMucCongKhaiQ11 extends MucChungCuNguonCongKhaiQ11 {
+  nenNguonTungRule: readonly DauVetDieuKienNguonQ11[];
+  kyNguonTungRule: readonly DauVetDieuKienNguonQ11[];
+  soRuleChuaDuNguon: number;
+  soRuleChuaDuPhuongPhap: number;
+  lyDoChuaDuKetLuan: readonly string[];
+}
+
+export interface ChungCuNgayNguonQ11CongKhai {
+  ngayDanSu: string;
+  muiGio: string;
+  phamVi: 'CHUNG_CU_NGUON_GOC_Q11_CHUA_PHO_CHU_Q10';
+  trangThaiKetLuan: 'CHUA_DU_CHUNG_CU_KET_LUAN_THEO_SACH';
+  duocKetLuanNgay: false;
+  /** Book-order sparse listing of raw positive matches. A missing row is UNKNOWN. */
+  mucCoChungCuTungRule: readonly MucChungCuNguonCongKhaiQ11[];
+  soMucChuaCoCrosswalk: number;
+  chiTietMucDaChon: ChiTietChungCuMucCongKhaiQ11 | null;
+  maKhoanQ10BiChanNguon: readonly string[];
+}
+
+@Controller('book/volumes/11')
+export class ChungCuNguonQ11CongKhaiController {
+  constructor(
+    private readonly lich: TinhLichService,
+    private readonly factors: TinhYeuToNgayService,
+    private readonly rules: DungSuService,
+  ) {}
+
+  /**
+   * Exactly ONE day; deliberately not a date candidate search endpoint.
+   * A matching raw original Yi rule must NEVER be described as a "good day".
+   */
+  @Get('day-source-evidence')
+  xemChungCuNgay(
+    @Query('ngayDanSu') ngayQuery?: string,
+    @Query('muiGio') zoneQuery?: string,
+    @Query('maMucNguon') mucQuery?: string,
+  ): ChungCuNgayNguonQ11CongKhai {
+    if (!ngayQuery) throw new BadRequestException('Cần ngày dân sự YYYY-MM-DD');
+    const muiGio = zoneQuery ?? 'Asia/Ho_Chi_Minh';
+    try {
+      phanTichNgayDanSu(ngayQuery);
+      taoThoiDiemGiuaNgayTaiMuiGio(ngayQuery, muiGio);
+    } catch (error) {
+      if (error instanceof TypeError || error instanceof RangeError) {
+        throw new BadRequestException('Ngày dân sự hoặc múi giờ IANA không hợp lệ');
+      }
+      throw error;
+    }
+    if (mucQuery !== undefined && !DANH_MUC_73_DUNG_SU_Q11.some((x) => x.maMucNguon === mucQuery)) {
+      throw new BadRequestException('Mã mục Q11 không thuộc 73 đề mục nguyên bản');
+    }
+
+    const data = traChungCuHaiChieuQ11(
+      [ngayQuery],
+      muiGio,
+      { lich: this.lich, yeuTo: this.factors, quyTac: this.rules },
+      mucQuery,
+    );
+    const entry = data.theoNgay[0]!;
+    const mucCoChungCuTungRule = entry.chiTietMucCoChungCuNguon.map(
+      (muc): MucChungCuNguonCongKhaiQ11 => ({
+        maMucNguon: muc.maMucNguon,
+        tenHan: muc.tenHan,
+        soDieuKienNenNguon: muc.nenCoChungCu.length,
+        soDieuKienKyNguon: muc.kyCoChungCu.length,
+        duocKetLuanNgay: false,
+      }),
+    );
+    let chiTietMucDaChon: ChiTietChungCuMucCongKhaiQ11 | null = null;
+    if (data.theoViec) {
+      const detail = data.theoViec.chiTietChungCuTheoNgay[0]!.mucNguon;
+      const gate = data.theoViec.congNguonTheoNgay[0]!.congNguon;
+      if (detail.maMucNguon !== gate.maMucNguon || gate.duocKetLuanNgay !== false) {
+        throw new Error('Cổng nguồn Q10/Q11 không nhất quán chi tiết mục');
+      }
+      chiTietMucDaChon = {
+        maMucNguon: detail.maMucNguon,
+        tenHan: detail.tenHan,
+        soDieuKienNenNguon: detail.nenCoChungCu.length,
+        soDieuKienKyNguon: detail.kyCoChungCu.length,
+        duocKetLuanNgay: false,
+        nenNguonTungRule: detail.nenCoChungCu,
+        kyNguonTungRule: detail.kyCoChungCu,
+        soRuleChuaDuNguon: detail.soRuleChuaDuNguon,
+        soRuleChuaDuPhuongPhap: detail.soRuleChuaDuPhuongPhap,
+        lyDoChuaDuKetLuan: gate.lyDoChan,
+      };
+    }
+
+    return {
+      ngayDanSu: ngayQuery,
+      muiGio,
+      phamVi: 'CHUNG_CU_NGUON_GOC_Q11_CHUA_PHO_CHU_Q10',
+      trangThaiKetLuan: 'CHUA_DU_CHUNG_CU_KET_LUAN_THEO_SACH',
+      duocKetLuanNgay: false,
+      mucCoChungCuTungRule,
+      soMucChuaCoCrosswalk: entry.soMucChuaCoQuyTacNguon,
+      chiTietMucDaChon,
+      maKhoanQ10BiChanNguon: MUC_NGUON_PHO_CHU_Q10.filter(
+        (clause) => clause.trangThai === 'BI_CHAN_NGUON',
+      ).map((clause) => clause.ma),
+    };
+  }
+}
