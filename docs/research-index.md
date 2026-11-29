@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q10 PC27:** [Ngày Khai chỉ hạn chế chữ Nên ở Phá thổ/An táng/Khải toản, giữ nguyên Kị vì thiếu oracle cho 遇忌](research/d4-q10-pc27-open-day-partial.md). Chưa đầy đủ khoản 27.
+
 > **D4 Q10 PC16:** [Nguyệt yếm: chặn Nên bốn việc công vụ và đổi nhãn Tuyên → Bố, ba trạng thái chứng cứ](research/d4-q10-pc16-nguyet-yem.md); semantic shadow only.
 
 > **D4 Q10 PC17/20:** [Quan hệ 1→N từ mục Q11 gốc, sáu cạnh, giữ ngoại lệ Đức vẫn Kị](research/d4-q10-pc17-pc20-source-relations.md); PC18/21 chưa đủ phép.
