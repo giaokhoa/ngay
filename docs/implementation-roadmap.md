@@ -180,6 +180,8 @@ Prototype không thay thế verification của engine.
 5. REST adapter versioned cho calendar, annotations, lookup, selection
    search, source trace. API con cũ chưa xóa.
 
+**TIẾN ĐỘ D4 PC16 (29/11/2026):** [Phô chú Nguyệt yếm: bốn Nên công vụ + đổi nhãn Tuyên/Bố trong một nguồn](research/d4-q10-pc16-nguyet-yem.md), phân biệt UNKNOWN/VERIFIED_NO/VERIFIED_YES, chưa có oracle ngày.
+
 **TIẾN ĐỘ D4 PC17/20 (29/11/2026):** [Phô chú liên thông 1→N theo source-section Q11 cho kết hôn nhân / giải trừ](research/d4-q10-pc17-pc20-source-relations.md), giữ Kị chuyên biệt; PC18/21 vẫn blocked, chưa chạy production.
 
 **TIẾN ĐỘ D4 PC13 (29/11/2026):** [Phô chú Kị nguồn §9 → không chú Nên §8/§10 theo Q10 PC13](research/d4-q10-pc13-taboo-source.md), không suy PC14 chiều ngược; source-only shadow.
