@@ -94,7 +94,7 @@ const stableContext = (
   return { chiThangTheoTiet: month, tietKhiDoiChiThangTrongNgay: [], canChiNgay: sex, yeuTo };
 };
 
-describe('D4 three COMPLETE bilingual Q11 original-source sections through ONE mixed Yi/Ji grammar compiler', () => {
+describe('D4 four COMPLETE bilingual Q11 original-source sections through ONE mixed Yi/Ji grammar compiler', () => {
   it('§59 掃舍宇 and §64 捕捉 exact whole Hán source and exact independent Vietnamese printed refs', () => {
     const rows = [
       {
@@ -191,7 +191,7 @@ describe('D4 three COMPLETE bilingual Q11 original-source sections through ONE m
     }
   }, 20000);
 
-  it('365 real civil days: original §17/§59/§64 certificates are each complete outside month-change Jie', () => {
+  it('365 real civil days: original §17/§37/§59/§64 certificates are each complete outside month-change Jie', () => {
     let seenTru = 0,
       seenRemove = 0,
       seenChap = 0,
@@ -204,6 +204,7 @@ describe('D4 three COMPLETE bilingual Q11 original-source sections through ONE m
       const fullRows = out.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null);
       expect(fullRows.map((x) => x.maMucNguon)).toEqual([
         'Q11:SECTION_17',
+        'Q11:SECTION_37',
         'Q11:SECTION_59',
         'Q11:SECTION_64',
       ]);
@@ -400,13 +401,14 @@ describe('D4 three COMPLETE bilingual Q11 original-source sections through ONE m
     }
   }, 20000);
 
-  it('existing three sections can have Q11 source COMPLETENESS but NEVER Q10 day-selection permission', () => {
+  it('four source-locked sections can have Q11 source COMPLETENESS but NEVER Q10 day-selection permission', () => {
     const out = bundle('2026-11-29');
     const cert = out.q11.theoMuc.filter(
       (x) => x.chungNhanTronMenhDeNguon?.daKhoaToanBoMucQ11TrongNgay,
     );
     expect(cert.map((x) => x.maMucNguon)).toEqual([
       'Q11:SECTION_17',
+      'Q11:SECTION_37',
       'Q11:SECTION_59',
       'Q11:SECTION_64',
     ]);

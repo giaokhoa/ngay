@@ -1,4 +1,5 @@
 import { CanChi } from '../calendar/domain/sexagenary-cycle';
+import { QUY_TAC_CHUA_MAT } from '../activities/chua-mat-rules';
 import { QUY_TAC_NHAP_HOC } from '../activities/nhap-hoc-rules';
 import { QUY_TAC_QUET_DON_NHA_CUA } from '../activities/quet-don-nha-cua-rules';
 import { QUY_TAC_TROC_NA_BAT_BO } from '../activities/troc-na-bat-bo-rules';
@@ -279,6 +280,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
     // can carry full-clause proof; all other Q11 headings MUST remain null.
     const bookContracts: Readonly<Record<string, readonly QuyTacDungSu[]>> = {
       'Q11:SECTION_17': QUY_TAC_NHAP_HOC,
+      'Q11:SECTION_37': QUY_TAC_CHUA_MAT,
       'Q11:SECTION_59': QUY_TAC_QUET_DON_NHA_CUA,
       'Q11:SECTION_64': QUY_TAC_TROC_NA_BAT_BO,
     };

@@ -1,6 +1,6 @@
 # Research Index
 
-> **D4 3/73 MỤC Q11 CHỨNG NHẬN TRỌN NGUYÊN MỆNH ĐỀ:** [Cùng một compiler cho Nhập học §17, Quét dọn nhà cửa §59 và Tróc nã §64, chứng bản Việt/Hán và đầy đủ Nên/Kị; Q5 除神 và Q6 往亡 kiểm riêng](research/d4-q11-full-source-mixed-59-64.md). Cả ba vẫn chưa đủ phép cân Q10; không cho phép kết luận ngày.
+> **D4 4/73 MỤC Q11 CHỨNG NHẬN TRỌN NGUYÊN MỆNH ĐỀ:** [Cùng một compiler cho Nhập học §17, Chữa mắt §37, Quét dọn nhà cửa §59 và Tróc nã §64, chứng bản Việt/Hán và đầy đủ Nên/Kị; Q5 除神 và Q6 往亡 kiểm riêng](research/d4-q11-full-source-mixed-59-64.md). [§37 không có Nên và chỉ Kị Bế](research/d4-q11-full-source-only-ji-37.md): ngày không Bế không thành Nên. Cả bốn vẫn chưa đủ phép cân Q10; không cho phép kết luận ngày.
 
 > **D4 1/73 MỤC Q11 CHỨNG NHẬN TRỌN NGUYÊN MỆNH ĐỀ:** [Nhập học 入學, bản Việt T1 tr.848 và Hán WYG_011-10b, hai Trực 成/開, 忌無; cùng AST Q10/Q11, 720 case 12×60 và 365 ngày thực, giữ UNKNOWN khi giao tiết](research/d4-q11-full-source-section-17.md). Chứng nhận đủ nguồn Q11 riêng mục, **không** phô chú hay khuyên chọn ngày khi Q10 chưa đủ.
 

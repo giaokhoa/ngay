@@ -27,23 +27,33 @@ export function ChungNhanNguonTronMucQ11({
     <div className="lk-whole-source-q11">
       <strong>Đã đối chiếu trọn mệnh đề nguyên văn Quyển 11:</strong>
       <p>
-        <span lang="zh-Hant">{chungNhan.chuHanNen}</span>
+        {chungNhan.chuHanNen === null ? (
+          <span>Không có dòng Nên riêng</span>
+        ) : (
+          <span lang="zh-Hant">{chungNhan.chuHanNen}</span>
+        )}
         {' · '}
         <span lang="zh-Hant">{chungNhan.chuHanKy}</span>
         {' · Việt Tập I tr. ' + chungNhan.trangViet + ', Hán WYG_011-' + chungNhan.trangHanMoDau}
       </p>
       <strong>Điều kiện Nên gốc Quyển 11:</strong>
-      <ul>
-        {chungNhan.cacMenhDeNen.map((row) => (
-          <li key={row.chuHan}>
-            <span lang="zh-Hant">{row.chuHan}</span>
-            {' · ' +
-              (row.loai === 'TRUC' ? 'Trực ' + row.truc : 'Yếu tố ' + row.maYeuTo) +
-              ': ' +
-              meaning[row.ketQuaDieuKien]}
-          </li>
-        ))}
-      </ul>
+      {chungNhan.chuHanNen === null && chungNhan.cacMenhDeNen.length === 0 ? (
+        <p>
+          Nguyên thư không ghi Nên cho mục này. Ngày không phạm Kị không được suy thành ngày Nên.
+        </p>
+      ) : (
+        <ul>
+          {chungNhan.cacMenhDeNen.map((row) => (
+            <li key={row.chuHan}>
+              <span lang="zh-Hant">{row.chuHan}</span>
+              {' · ' +
+                (row.loai === 'TRUC' ? 'Trực ' + row.truc : 'Yếu tố ' + row.maYeuTo) +
+                ': ' +
+                meaning[row.ketQuaDieuKien]}
+            </li>
+          ))}
+        </ul>
+      )}
       <strong>Điều kiện Kị gốc Quyển 11:</strong>
       {chungNhan.cacMenhDeKy.length === 0 ? (
         <p>

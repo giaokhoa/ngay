@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
-import { layChungCuNguonQ11TheoNgay } from '../api/book';
+import { kiemTraChungNhanTronNguonQ11, layChungCuNguonQ11TheoNgay } from '../api/book';
 import type { ChungNhanTronMenhDeNguonQ11Api } from '../api/book';
 import {
   TraChungCuNguonQ11TheoNgay,
@@ -318,6 +318,153 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
       'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET',
     );
     expect(incomplete.duocKetLuanNgay).toBe(false);
+  });
+
+  it('§37 療目 có duy nhất Kị Bế: không Bế không phải Nên, web chặn chứng nhận giả', async () => {
+    const certificate: ChungNhanTronMenhDeNguonQ11Api = {
+      maMucNguon: 'Q11:SECTION_37',
+      tenHan: '療目',
+      trangHanMoDau: '16b',
+      trangViet: 854,
+      chuHanNen: null,
+      chuHanKy: '忌閉日',
+      cacMenhDeNen: [],
+      cacMenhDeKy: [
+        {
+          chuHan: '閉日',
+          loai: 'TRUC',
+          truc: 'BE',
+          ketQuaDieuKien: 'KHONG_KHOP_DIEU_KIEN',
+        },
+      ],
+      soMenhDeKyGoc: 1,
+      daKhoaVanBanHaiChungBan: true,
+      trangThai: 'DA_KHOA_MENH_DE_TRONG_NGAY',
+      daKhoaToanBoMucQ11TrongNgay: true,
+      duocKetLuanNgay: false,
+    };
+    expect(kiemTraChungNhanTronNguonQ11('Q11:SECTION_37', certificate)).toBe(true);
+    const html = renderToStaticMarkup(<ChungNhanNguonTronMucQ11 chungNhan={certificate} />);
+    expect(html).not.toContain('宜療目');
+    expect(html).toContain('Không có dòng Nên riêng');
+    expect(html).toContain('Ngày không phạm Kị không được suy thành ngày Nên.');
+    expect(html).toContain('忌閉日');
+    expect(html).toContain('Việt Tập I tr. 854');
+    expect(html).toContain('Hán WYG_011-16b');
+    expect(html).toContain('không được kết luận ngày tốt');
+    expect(html).not.toContain('宜無');
+
+    const payload = {
+      ngayDanSu: '2026-11-29',
+      muiGio: 'Asia/Ho_Chi_Minh',
+      phamVi: 'CHUNG_CU_NGUON_GOC_Q11_CHUA_PHO_CHU_Q10',
+      trangThaiKetLuan: 'CHUA_DU_CHUNG_CU_KET_LUAN_THEO_SACH',
+      duocKetLuanNgay: false,
+      mucCoChungCuTungRule: [],
+      mucCoCauPhamVi: [],
+      mucDaKhoaTronNguonQ11: [
+        {
+          maMucNguon: 'Q11:SECTION_37',
+          tenHan: '療目',
+          daKhoaTronNguonQ11: true,
+          duocKetLuanNgay: false,
+        },
+      ],
+      soMucChuaCoCrosswalk: 35,
+      maKhoanQ10BiChanNguon: ['Q10:PHO_CHU_23'],
+      chiTietMucDaChon: {
+        maMucNguon: 'Q11:SECTION_37',
+        tenHan: '療目',
+        soDieuKienNenNguon: 0,
+        soDieuKienKyNguon: 0,
+        duocKetLuanNgay: false,
+        nenNguonTungRule: [],
+        kyNguonTungRule: [],
+        menhDeCoPhamVi: [],
+        lienHeNguonQ10TheoViecCon: [],
+        chungNhanTronMenhDeNguon: certificate,
+        soRuleChuaDuNguon: 0,
+        soRuleChuaDuPhuongPhap: 0,
+        lyDoChuaDuKetLuan: [
+          'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
+          'Q11_NGUON_KHONG_CO_DONG_NEN_RIENG_XEM_LOI_KET',
+        ],
+      },
+    };
+    const fetcher = vi.fn().mockResolvedValue({ ok: true, json: async () => payload });
+    vi.stubGlobal('fetch', fetcher);
+    const result = await layChungCuNguonQ11TheoNgay('2026-11-29', 'Q11:SECTION_37');
+    expect(result.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.cacMenhDeNen).toEqual([]);
+    expect(result.chiTietMucDaChon?.lyDoChuaDuKetLuan).not.toContain(
+      'Q11_CHUA_KHOA_TOAN_BO_MENH_DE',
+    );
+
+    for (const changed of [
+      { ...certificate, chuHanNen: '宜開日' },
+      { ...certificate, chuHanNen: '宜無' },
+      {
+        ...certificate,
+        cacMenhDeNen: [
+          {
+            chuHan: '開日',
+            loai: 'TRUC' as const,
+            truc: 'KHAI',
+            ketQuaDieuKien: 'KHOP_DIEU_KIEN' as const,
+          },
+        ],
+      },
+      { ...certificate, chuHanKy: '忌無' },
+      { ...certificate, cacMenhDeKy: [] },
+      { ...certificate, soMenhDeKyGoc: 0 },
+    ]) {
+      expect(kiemTraChungNhanTronNguonQ11('Q11:SECTION_37', changed)).toBe(false);
+      fetcher.mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          ...payload,
+          chiTietMucDaChon: { ...payload.chiTietMucDaChon, chungNhanTronMenhDeNguon: changed },
+        }),
+      });
+      await expect(layChungCuNguonQ11TheoNgay('2026-11-29', 'Q11:SECTION_37')).rejects.toThrow(
+        'chưa đủ kết luận',
+      );
+    }
+
+    const forgedFinalVerdict = structuredClone(certificate);
+    Object.assign(forgedFinalVerdict, { duocKetLuanNgay: true });
+    expect(kiemTraChungNhanTronNguonQ11('Q11:SECTION_37', forgedFinalVerdict)).toBe(false);
+    fetcher.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({
+        ...payload,
+        chiTietMucDaChon: {
+          ...payload.chiTietMucDaChon,
+          chungNhanTronMenhDeNguon: forgedFinalVerdict,
+        },
+      }),
+    });
+    await expect(layChungCuNguonQ11TheoNgay('2026-11-29', 'Q11:SECTION_37')).rejects.toThrow(
+      'chưa đủ kết luận',
+    );
+
+    const matched = {
+      ...certificate,
+      cacMenhDeKy: certificate.cacMenhDeKy.map((c) => ({
+        ...c,
+        ketQuaDieuKien: 'KHOP_DIEU_KIEN' as const,
+      })),
+    };
+    expect(kiemTraChungNhanTronNguonQ11('Q11:SECTION_37', matched)).toBe(true);
+    const transition = {
+      ...certificate,
+      cacMenhDeKy: certificate.cacMenhDeKy.map((c) => ({
+        ...c,
+        ketQuaDieuKien: 'CHUA_DU_CHUNG_CU' as const,
+      })),
+      trangThai: 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET' as const,
+      daKhoaToanBoMucQ11TrongNgay: false,
+    };
+    expect(kiemTraChungNhanTronNguonQ11('Q11:SECTION_37', transition)).toBe(true);
   });
 
   it('renders §59 除神 and §64 往亡 as separate original Yi / Ji predicates, NEVER as final chosen-day verdict', async () => {

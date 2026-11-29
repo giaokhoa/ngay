@@ -31,7 +31,7 @@ interface MucNguonDaKhoaBienDichQ11 {
   tieuDeHan: string;
   trangHanMoDau: string;
   trangViet: number;
-  nenHan: string;
+  nenHan: string | null;
   kyHan: string;
   dieuKienNen: readonly MenhDeGocQ11[];
   dieuKienKy: readonly MenhDeGocQ11[];
@@ -40,6 +40,7 @@ interface MucNguonDaKhoaBienDichQ11 {
 /**
  * Exact WHOLE original Hán/Vietnamese source text, independently checked:
  * - §17 Việt I p848, Hán WYG_011-10b (成日/開日; 忌無)
+ * - §37 Việt I p854, Hán WYG_011-16b (no 宜; 忌閉日; 無宜日 epilogue)
  * - §59 Việt I p859, Hán WYG_011-22b (除日/除神; 忌無)
  * - §64 Việt I p860, Hán WYG_011-23b (執日/收日; 忌往亡)
  * Every other section must explicitly be null, not silently "complete"
@@ -58,6 +59,16 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
       { chuHan: '開日', loai: 'TRUC', truc: ThapNhiTruc.KHAI },
     ],
     dieuKienKy: [],
+  },
+  {
+    maMucNguon: 'Q11:SECTION_37',
+    tieuDeHan: '療目',
+    trangHanMoDau: '16b',
+    trangViet: 854,
+    nenHan: null,
+    kyHan: '忌閉日',
+    dieuKienNen: [],
+    dieuKienKy: [{ chuHan: '閉日', loai: 'TRUC', truc: ThapNhiTruc.BE }],
   },
   {
     maMucNguon: 'Q11:SECTION_59',
@@ -99,7 +110,7 @@ export interface ChungNhanTronMenhDeNguonQ11 {
   tenHan: string;
   trangHanMoDau: string;
   trangViet: number;
-  chuHanNen: string;
+  chuHanNen: string | null;
   chuHanKy: string;
   cacMenhDeNen: readonly MenhDeDaDoiChieuGocQ11[];
   cacMenhDeKy: readonly MenhDeDaDoiChieuGocQ11[];
@@ -214,6 +225,7 @@ export function chungNhanTronMenhDeNguonQ11(
   const contract = MUC_DA_DOI_CHIEU_VAN_BAN.find((x) => x.maMucNguon === muc.maMucNguon);
   if (!contract) return null;
   const han = layNguyenVanHanMucQ11(muc.maMucNguon);
+  const warnings = canhBaoNguPhapNguonQ11(muc.maMucNguon);
   if (
     !han ||
     muc.tieuDeHan !== contract.tieuDeHan ||
@@ -223,7 +235,12 @@ export function chungNhanTronMenhDeNguonQ11(
     han.trangHanMoDau !== contract.trangHanMoDau ||
     han.nenHan !== contract.nenHan ||
     han.kyHan !== contract.kyHan ||
-    canhBaoNguPhapNguonQ11(muc.maMucNguon).some((x) => x !== 'KHONG_CO_DONG_KI_RIENG') ||
+    warnings.some(
+      (x) =>
+        x !== (contract.nenHan === null ? 'KHONG_CO_DONG_NEN_RIENG' : 'KHONG_CO_DONG_KI_RIENG'),
+    ) ||
+    (contract.nenHan === null && !warnings.includes('KHONG_CO_DONG_NEN_RIENG')) ||
+    (contract.kyHan === '忌無' && !warnings.includes('KHONG_CO_DONG_KI_RIENG')) ||
     rules.length !== contract.dieuKienNen.length + contract.dieuKienKy.length ||
     !muc.maVerticalHienTai
   ) {
