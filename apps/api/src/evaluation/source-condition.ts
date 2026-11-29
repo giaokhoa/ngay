@@ -1,6 +1,7 @@
 import { CanChi } from '../calendar/domain/sexagenary-cycle';
 import { DiaChi } from '../calendar/domain/earthly-branch';
 import { ThienCan } from '../calendar/domain/heavenly-stem';
+import { ThapNhiTruc } from '../calendar/domain/twelve-officer';
 
 /**
  * Book-led expression algebra shared by ORIGINAL Q10 and Q11 sections.
@@ -10,6 +11,7 @@ import { ThienCan } from '../calendar/domain/heavenly-stem';
 export type BieuThucDieuKienNguon =
   | { loai: 'CAN_NGAY'; can: ThienCan }
   | { loai: 'CHI_NGAY'; chi: DiaChi }
+  | { loai: 'TRUC'; truc: ThapNhiTruc }
   | { loai: 'VA'; cac: readonly BieuThucDieuKienNguon[] }
   | { loai: 'HOAC'; cac: readonly BieuThucDieuKienNguon[] }
   | { loai: 'CHUA_KHOA'; maDieuKienNguon: string };
@@ -18,6 +20,7 @@ export type KetQuaDieuKienNguon = 'KHOP_DIEU_KIEN' | 'KHONG_KHOP_DIEU_KIEN' | 'C
 
 export interface BoiCanhDieuKienNguon {
   canChiNgay?: Readonly<CanChi>;
+  trucNgay?: ThapNhiTruc;
 }
 
 /** Three-valued strong Kleene logic; UNKNOWN cannot be cast to true. */
@@ -36,6 +39,12 @@ export function docBieuThucDieuKienNguon(
       return !context.canChiNgay
         ? 'CHUA_DU_CHUNG_CU'
         : context.canChiNgay.chi === expr.chi
+          ? 'KHOP_DIEU_KIEN'
+          : 'KHONG_KHOP_DIEU_KIEN';
+    case 'TRUC':
+      return !context.trucNgay
+        ? 'CHUA_DU_CHUNG_CU'
+        : context.trucNgay === expr.truc
           ? 'KHOP_DIEU_KIEN'
           : 'KHONG_KHOP_DIEU_KIEN';
     case 'CHUA_KHOA':

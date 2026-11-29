@@ -6,6 +6,7 @@ import {
   TraChungCuNguonQ11TheoNgay,
   ChungCuCauNguonCoPhamViQ11,
   ChungCuLienHePhamViQ10Q11,
+  ChungNhanNguonTronMucQ11,
   giaiThichLyDoChanNguonQ11,
 } from './q11-day-source-explorer';
 
@@ -58,8 +59,10 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
       duocKetLuanNgay: false,
       mucCoChungCuTungRule: [],
       mucCoCauPhamVi: [],
+      mucDaKhoaTronNguonQ11: [],
       soMucChuaCoCrosswalk: 35,
       chiTietMucDaChon: {
+        chungNhanTronMenhDeNguon: null,
         maMucNguon: 'Q11:SECTION_12',
         tenHan: '宣政事',
         soDieuKienNenNguon: 0,
@@ -178,6 +181,143 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
     expect(scopeOnly).not.toContain('Ngày Nên');
   });
 
+  it('shows a source-COMPLETE §17 bilingual clause but never a day recommendation', async () => {
+    const certificate = {
+      maMucNguon: 'Q11:SECTION_17',
+      tenHan: '入學',
+      trangHanMoDau: '10b',
+      trangViet: 848,
+      chuHanNen: '宜成日開日',
+      chuHanKy: '忌無',
+      cacMenhDeNen: [
+        { chuHan: '成日', loai: 'TRUC', truc: 'THANH', ketQuaDieuKien: 'KHONG_KHOP_DIEU_KIEN' },
+        { chuHan: '開日', loai: 'TRUC', truc: 'KHAI', ketQuaDieuKien: 'KHONG_KHOP_DIEU_KIEN' },
+      ],
+      soMenhDeKyGoc: 0,
+      daKhoaVanBanHaiChungBan: true,
+      trangThai: 'DA_KHOA_MENH_DE_TRONG_NGAY',
+      daKhoaToanBoMucQ11TrongNgay: true,
+      duocKetLuanNgay: false,
+    } as const;
+    const html = renderToStaticMarkup(<ChungNhanNguonTronMucQ11 chungNhan={certificate} />);
+    expect(html).toContain('Đã đối chiếu trọn mệnh đề nguyên văn');
+    expect(html).toContain('宜成日開日');
+    expect(html).toContain('忌無');
+    expect(html).toContain('Việt Tập I tr. 848');
+    expect(html).toContain('Hán WYG_011-10b');
+    expect(html).toContain('không được kết luận ngày tốt');
+    expect(html).toContain('Quyển 10');
+    const payload = {
+      ngayDanSu: '2026-11-29',
+      muiGio: 'Asia/Ho_Chi_Minh',
+      phamVi: 'CHUNG_CU_NGUON_GOC_Q11_CHUA_PHO_CHU_Q10',
+      trangThaiKetLuan: 'CHUA_DU_CHUNG_CU_KET_LUAN_THEO_SACH',
+      duocKetLuanNgay: false,
+      mucCoChungCuTungRule: [],
+      mucCoCauPhamVi: [],
+      mucDaKhoaTronNguonQ11: [
+        {
+          maMucNguon: 'Q11:SECTION_17',
+          tenHan: '入學',
+          daKhoaTronNguonQ11: true,
+          duocKetLuanNgay: false,
+        },
+      ],
+      soMucChuaCoCrosswalk: 35,
+      maKhoanQ10BiChanNguon: ['Q10:PHO_CHU_23'],
+      chiTietMucDaChon: {
+        maMucNguon: 'Q11:SECTION_17',
+        tenHan: '入學',
+        soDieuKienNenNguon: 0,
+        soDieuKienKyNguon: 0,
+        duocKetLuanNgay: false,
+        nenNguonTungRule: [],
+        kyNguonTungRule: [],
+        menhDeCoPhamVi: [],
+        lienHeNguonQ10TheoViecCon: [],
+        chungNhanTronMenhDeNguon: certificate,
+        soRuleChuaDuNguon: 0,
+        soRuleChuaDuPhuongPhap: 0,
+        lyDoChuaDuKetLuan: [
+          'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
+          'Q11_NGUON_KHONG_CO_DONG_KI_RIENG_KHONG_PHAI_NGAY_TOT',
+        ],
+      },
+    };
+    const fetcher = vi.fn().mockResolvedValue({ ok: true, json: async () => payload });
+    vi.stubGlobal('fetch', fetcher);
+    const checked = await layChungCuNguonQ11TheoNgay('2026-11-29', 'Q11:SECTION_17');
+    expect(checked.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanKy).toBe('忌無');
+    expect(checked.duocKetLuanNgay).toBe(false);
+    expect(checked.chiTietMucDaChon?.lyDoChuaDuKetLuan).not.toContain(
+      'Q11_CHUA_KHOA_TOAN_BO_MENH_DE',
+    );
+    const bad = [
+      { root: payload.mucDaKhoaTronNguonQ11.slice(0, 0) },
+      { cert: null },
+      { cert: { ...certificate, daKhoaToanBoMucQ11TrongNgay: false } },
+      { cert: { ...certificate, duocKetLuanNgay: true } },
+      { cert: { ...certificate, chuHanKy: '忌月破' } },
+      { cert: { ...certificate, chuHanNen: '宜成日' } },
+      { cert: { ...certificate, soMenhDeKyGoc: 1 } },
+      { cert: { ...certificate, cacMenhDeNen: certificate.cacMenhDeNen.slice(0, 1) } },
+      {
+        cert: {
+          ...certificate,
+          cacMenhDeNen: certificate.cacMenhDeNen.map((x) => ({
+            ...x,
+            ketQuaDieuKien: 'KHOP_DIEU_KIEN',
+          })),
+        },
+      },
+    ];
+    for (const attack of bad) {
+      const changed = {
+        ...payload,
+        mucDaKhoaTronNguonQ11: 'root' in attack ? attack.root : payload.mucDaKhoaTronNguonQ11,
+        chiTietMucDaChon: {
+          ...payload.chiTietMucDaChon,
+          chungNhanTronMenhDeNguon: 'cert' in attack ? attack.cert : certificate,
+        },
+      };
+      fetcher.mockResolvedValueOnce({ ok: true, json: async () => changed });
+      await expect(layChungCuNguonQ11TheoNgay('2026-11-29', 'Q11:SECTION_17')).rejects.toThrow(
+        'chưa đủ kết luận',
+      );
+    }
+    // Structural source verification remains useful even on a Jie transition.
+    const transition = {
+      ...certificate,
+      trangThai: 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET',
+      daKhoaToanBoMucQ11TrongNgay: false,
+      cacMenhDeNen: certificate.cacMenhDeNen.map((x) => ({
+        ...x,
+        ketQuaDieuKien: 'CHUA_DU_CHUNG_CU' as const,
+      })),
+    };
+    fetcher.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({
+        ...payload,
+        mucDaKhoaTronNguonQ11: [],
+        chiTietMucDaChon: {
+          ...payload.chiTietMucDaChon,
+          chungNhanTronMenhDeNguon: transition,
+          lyDoChuaDuKetLuan: [
+            'Q11_CHUA_KHOA_TOAN_BO_MENH_DE',
+            'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
+            'GIAO_TIET_CHUA_THE_XAC_NHAN_CA_NGAY',
+          ],
+        },
+      }),
+    });
+    const incomplete = await layChungCuNguonQ11TheoNgay('2026-11-29', 'Q11:SECTION_17');
+    expect(incomplete.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.trangThai).toBe(
+      'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET',
+    );
+    expect(incomplete.duocKetLuanNgay).toBe(false);
+  });
+
   it('client refuses fake subactivity, missing source pair or a claimed Ji/day verdict', async () => {
     const source56 = {
       ngayDanSu: '2026-11-29',
@@ -195,8 +335,10 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
           duocKetLuanNgay: false,
         },
       ],
+      mucDaKhoaTronNguonQ11: [],
       soMucChuaCoCrosswalk: 35,
       chiTietMucDaChon: {
+        chungNhanTronMenhDeNguon: null,
         maMucNguon: 'Q11:SECTION_56',
         tenHan: '開渠穿井',
         soDieuKienNenNguon: 0,
@@ -349,7 +491,10 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
         ok: true,
         json: async () => ({
           ...source56,
-          chiTietMucDaChon: { ...source56.chiTietMucDaChon, menhDeCoPhamVi: menhDe },
+          chiTietMucDaChon: {
+            ...source56.chiTietMucDaChon,
+            menhDeCoPhamVi: menhDe,
+          },
         }),
       });
       await expect(layChungCuNguonQ11TheoNgay('2026-11-29', 'Q11:SECTION_56')).rejects.toThrow(
@@ -383,8 +528,10 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
       duocKetLuanNgay: false,
       mucCoChungCuTungRule: [],
       mucCoCauPhamVi: [],
+      mucDaKhoaTronNguonQ11: [],
       soMucChuaCoCrosswalk: 35,
       chiTietMucDaChon: {
+        chungNhanTronMenhDeNguon: null,
         maMucNguon: 'Q11:SECTION_36',
         tenHan: '求醫療病',
         soDieuKienNenNguon: 1,
@@ -423,6 +570,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
       duocKetLuanNgay: true,
       mucCoChungCuTungRule: [],
       mucCoCauPhamVi: [],
+      mucDaKhoaTronNguonQ11: [],
       soMucChuaCoCrosswalk: 35,
       chiTietMucDaChon: null,
       maKhoanQ10BiChanNguon: [],

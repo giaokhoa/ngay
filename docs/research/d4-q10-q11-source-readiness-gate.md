@@ -25,3 +25,5 @@ Trong `traChungCuHaiChieuQ11`, ngày→việc có `congNguonMucCoChungCu` (theo 
 8 tests `q10-q11-readiness-gate.spec.ts`: ngày thật Q10/73 Q11, global 31 clause oracle gap và PC23, §72 An táng có witness nhưng chưa kết luận, §12 Tuyên chính sự chưa có crosswalk, §33 Tắm gội chưa đủ Phục/Xã (ADR 0015), §19 có rule bổ sung Q10 không mạo danh Q11, chặn forged source-complete/ngày nguồn/section order/raw list, Lập Xuân 3 múi giờ, và hai chiều 30 ngày **30 lần factor** dùng chung cùng gate object. 9 tests tra nguồn Q11 cũ tiếp tục đạt.
 
 Đây là rào kiểm chứng **chưa đủ**, không tuyên bố đã giải xong phép luận. Đường tiếp: hoàn thiện mệnh đề Q11 từ sách, full Q10 clause precedence/exception và oracle độc lập, sau đó mới bật code production dùng cùng gate.
+
+**Tiến độ nguồn trọn mục:** [§17 入學 đã có chứng nhận đầy đủ hai mệnh đề nguồn Q11 song bản Việt/Hán](d4-q11-full-source-section-17.md). Ở ngày Trực ổn định, cổng bỏ lý do **thiếu mệnh đề nguồn Q11 riêng §17**, nhưng vẫn bắt buộc lý do **Q10 chưa đủ cân/ngoại lệ** và không cấp phán quyết. Ngày giao tiết không có chứng nhận đủ cả ngày.

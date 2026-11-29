@@ -8,6 +8,7 @@ import { TinhYeuToNgayService } from '../factors/factors.service';
 import { DauVetDieuKienNguonQ11 } from '../evaluation/q11-native-fact-witness';
 import { ChungCuMenhDeCoPhamViNguonQ11 } from '../evaluation/q11-source-proposition';
 import { QuanHeNguonCoPhamViQ10Q11 } from '../evaluation/q10-q11-scoped-clause-crosswalk';
+import { ChungNhanTronMenhDeNguonQ11 } from '../evaluation/q11-original-section-closure';
 import { traChungCuHaiChieuQ11 } from '../evaluation/q11-dual-source-query';
 import { MUC_NGUON_PHO_CHU_Q10 } from './hiep-ky-q10-pho-chu';
 import { DANH_MUC_73_DUNG_SU_Q11 } from './hiep-ky-q11-73-sections';
@@ -26,6 +27,7 @@ export interface ChiTietChungCuMucCongKhaiQ11 extends MucChungCuNguonCongKhaiQ11
   kyNguonTungRule: readonly DauVetDieuKienNguonQ11[];
   menhDeCoPhamVi: readonly ChungCuMenhDeCoPhamViNguonQ11[];
   lienHeNguonQ10TheoViecCon: readonly QuanHeNguonCoPhamViQ10Q11[];
+  chungNhanTronMenhDeNguon: ChungNhanTronMenhDeNguonQ11 | null;
   soRuleChuaDuNguon: number;
   soRuleChuaDuPhuongPhap: number;
   lyDoChuaDuKetLuan: readonly string[];
@@ -50,6 +52,13 @@ export interface ChungCuNgayNguonQ11CongKhai {
   mucCoChungCuTungRule: readonly MucChungCuNguonCongKhaiQ11[];
   /** Source clauses for subactivities, even when zero Yi/Ji witnesses match. */
   mucCoCauPhamVi: readonly MucNguonCoCauPhamViQ11[];
+  /** Original Q11 source-only proof, not Q10 final Yi/Ji or a selected date. */
+  mucDaKhoaTronNguonQ11: readonly {
+    maMucNguon: string;
+    tenHan: string;
+    daKhoaTronNguonQ11: true;
+    duocKetLuanNgay: false;
+  }[];
   soMucChuaCoCrosswalk: number;
   chiTietMucDaChon: ChiTietChungCuMucCongKhaiQ11 | null;
   maKhoanQ10BiChanNguon: readonly string[];
@@ -111,6 +120,12 @@ export class ChungCuNguonQ11CongKhaiController {
       trangThai: 'CO_CAU_DIEU_KIEN_CON_CHUA_KHOA_NGU_NGHIA',
       duocKetLuanNgay: false,
     }));
+    const mucDaKhoaTronNguonQ11 = entry.mucDaKhoaTronNguonQ11.map((row) => ({
+      maMucNguon: row.maMucNguon,
+      tenHan: row.tenHan,
+      daKhoaTronNguonQ11: true as const,
+      duocKetLuanNgay: false as const,
+    }));
     let chiTietMucDaChon: ChiTietChungCuMucCongKhaiQ11 | null = null;
     if (data.theoViec) {
       const detail = data.theoViec.chiTietChungCuTheoNgay[0]!.mucNguon;
@@ -128,6 +143,7 @@ export class ChungCuNguonQ11CongKhaiController {
         kyNguonTungRule: detail.kyCoChungCu,
         menhDeCoPhamVi: detail.menhDeCoPhamVi,
         lienHeNguonQ10TheoViecCon: data.theoViec.lienHeNguonQ10TheoNgay[0]!.lienHeNguonQ10,
+        chungNhanTronMenhDeNguon: detail.chungNhanTronMenhDeNguon,
         soRuleChuaDuNguon: detail.soRuleChuaDuNguon,
         soRuleChuaDuPhuongPhap: detail.soRuleChuaDuPhuongPhap,
         lyDoChuaDuKetLuan: gate.lyDoChan,
@@ -142,6 +158,7 @@ export class ChungCuNguonQ11CongKhaiController {
       duocKetLuanNgay: false,
       mucCoChungCuTungRule,
       mucCoCauPhamVi,
+      mucDaKhoaTronNguonQ11,
       soMucChuaCoCrosswalk: entry.soMucChuaCoQuyTacNguon,
       chiTietMucDaChon,
       maKhoanQ10BiChanNguon: MUC_NGUON_PHO_CHU_Q10.filter(

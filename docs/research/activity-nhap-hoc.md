@@ -51,3 +51,7 @@ Hoàng/Hắc đạo Q7 không bổ sung blanket blocker cho `入學`: danh sách
 - universal hard-ban vẫn `camMoiViec`;
 - Q7 Hắc đạo không tự thêm Kị Nhập học;
 - source trace không lộ mã nghiên cứu ra text UI.
+
+## D4: Chứng nhận toàn mệnh đề nguồn — không thay cổng Q10
+
+[Chứng nhận trọn Q11 §17 nhập học](d4-q11-full-source-section-17.md) là phép đọc toàn bộ nguyên văn Hán/Viet `宜成日開日/忌無`, dùng nguồn Trực lịch chung với trạng thái ba giá trị, chặn ngày giao tiết, song song với bộ legacy đã có. `忌無` là **không có dòng Kị riêng trong Q11**, không phải miễn ngoại lệ Q10. Không mở kết luận chọn ngày qua source kernel khi chưa đủ 31 khoản Q10.

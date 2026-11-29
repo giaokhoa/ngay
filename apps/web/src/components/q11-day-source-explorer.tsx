@@ -6,9 +6,52 @@ import type {
   ChungCuNgayQ11Api,
   MenhDeCoPhamViQ11Api,
   QuanHeNguonPhamViQ10Q11Api,
+  ChungNhanTronMenhDeNguonQ11Api,
 } from '../api/book';
 
 type MucNguonQ11 = { maMucNguon: string; tieuDeHan: string };
+
+/** Verified whole ORIGINAL Q11 source text; Q10 annotation is still CLOSED. */
+export function ChungNhanNguonTronMucQ11({
+  chungNhan,
+}: {
+  chungNhan: ChungNhanTronMenhDeNguonQ11Api | null;
+}) {
+  if (!chungNhan) return null;
+  const meaning = {
+    KHOP_DIEU_KIEN: 'Khớp điều kiện của câu nguồn',
+    KHONG_KHOP_DIEU_KIEN: 'Không khớp điều kiện của câu nguồn',
+    CHUA_DU_CHUNG_CU: 'Chưa thể đối chiếu cho cả ngày giao tiết',
+  } as const;
+  return (
+    <div className="lk-whole-source-q11">
+      <strong>Đã đối chiếu trọn mệnh đề nguyên văn Quyển 11:</strong>
+      <p>
+        <span lang="zh-Hant">{chungNhan.chuHanNen}</span>
+        {' · '}
+        <span lang="zh-Hant">{chungNhan.chuHanKy}</span>
+        {' · Việt Tập I tr. ' + chungNhan.trangViet + ', Hán WYG_011-' + chungNhan.trangHanMoDau}
+      </p>
+      <ul>
+        {chungNhan.cacMenhDeNen.map((row) => (
+          <li key={row.chuHan}>
+            <span lang="zh-Hant">{row.chuHan}</span>
+            {' · Trực ' + row.truc + ': ' + meaning[row.ketQuaDieuKien]}
+          </li>
+        ))}
+      </ul>
+      <p>
+        {chungNhan.daKhoaToanBoMucQ11TrongNgay
+          ? 'Đã kiểm đầy đủ hai điều kiện của riêng mục này trên ngày dân sự.'
+          : 'Ngày giao tiết hoặc thiếu ngữ cảnh tháng: chưa đủ chứng cứ cho cả ngày.'}{' '}
+        <strong>
+          Chữ “Vô kị” chỉ nói về Quyển 11; chưa cân Phô chú và ngoại lệ Quyển 10, không được kết
+          luận ngày tốt hoặc xấu.
+        </strong>
+      </p>
+    </div>
+  );
+}
 
 /** Q10 source cross-clause is not yet an executable annotation. */
 export function ChungCuLienHePhamViQ10Q11({
@@ -217,6 +260,13 @@ export function TraChungCuNguonQ11TheoNgay({ muc }: { muc: readonly MucNguonQ11[
                 dụng cho mọi mục.
               </p>
             )}
+            {ketQua.mucDaKhoaTronNguonQ11.length > 0 && (
+              <p>
+                {ketQua.mucDaKhoaTronNguonQ11.length} mục đã chứng minh trọn điều kiện nguồn gốc
+                Quyển 11 trong ngày (hiện có mục <span lang="zh-Hant">入學</span>). Đây không phải
+                danh sách ngày tốt: Quyển 10 vẫn chưa đủ chứng cứ.
+              </p>
+            )}
             {ketQua.mucCoCauPhamVi.length > 0 && (
               <div>
                 <strong>Các mục có câu điều kiện cho việc con (không phải Nên/Kị đã luận):</strong>
@@ -251,6 +301,9 @@ export function TraChungCuNguonQ11TheoNgay({ muc }: { muc: readonly MucNguonQ11[
                   {ketQua.chiTietMucDaChon.soRuleChuaDuPhuongPhap} quy tắc code chưa có phương pháp
                   đọc, {ketQua.chiTietMucDaChon.soRuleChuaDuNguon} quy tắc code chưa đủ nguồn.
                 </p>
+                <ChungNhanNguonTronMucQ11
+                  chungNhan={ketQua.chiTietMucDaChon.chungNhanTronMenhDeNguon}
+                />
                 <ChungCuCauNguonCoPhamViQ11 menhDe={ketQua.chiTietMucDaChon.menhDeCoPhamVi} />
                 <ChungCuLienHePhamViQ10Q11
                   lienHe={ketQua.chiTietMucDaChon.lienHeNguonQ10TheoViecCon}
