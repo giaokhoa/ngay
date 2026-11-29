@@ -1,7 +1,12 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 
-import { DanhMucSachApi, layDanhMucHiepKy } from '../api/book';
+import {
+  DanhMucDungSuQ11Api,
+  DanhMucSachApi,
+  layDanhMucDungSuQ11,
+  layDanhMucHiepKy,
+} from '../api/book';
 import { DuKienNgayLichApi, DuKienThangLichApi, layDuKienThang } from '../api/calendar';
 import { DUONG_DAN } from '../routes';
 
@@ -358,11 +363,25 @@ const NHOM_SACH = [
 
 export function TrangTraCuu() {
   const [danhMuc, setDanhMuc] = useState<DanhMucSachApi | null>(null);
+  const [mucQ11, setMucQ11] = useState<DanhMucDungSuQ11Api | null>(null);
+  const [loiQ11, setLoiQ11] = useState<string | null>(null);
   const [loi, setLoi] = useState<string | null>(null);
   const [lanTaiLai, setLanTaiLai] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
+    layDanhMucDungSuQ11(controller.signal)
+      .then((data) => {
+        if (!controller.signal.aborted) {
+          setMucQ11(data);
+          setLoiQ11(null);
+        }
+      })
+      .catch((err: unknown) => {
+        if (!controller.signal.aborted) {
+          setLoiQ11(err instanceof Error ? err.message : 'Không tải được mục lục Q11');
+        }
+      });
     layDanhMucHiepKy(controller.signal)
       .then((data) => {
         if (!controller.signal.aborted) {
@@ -424,6 +443,37 @@ export function TrangTraCuu() {
                 <span>{quyen}</span>
                 <h2>{ten}</h2>
                 <p>{moTa}</p>
+                {nhom?.ma === 'DUNG_SU' && (
+                  <details className="lk-q11-index">
+                    <summary>Tra 73 mục nội dung Q11</summary>
+                    <p>
+                      Đây là mục lục sách, không phải 73 công cụ độc lập hoặc 73 kết luận chọn ngày.
+                    </p>
+                    {mucQ11 ? (
+                      <>
+                        <p>
+                          {mucQ11.soMucCoVertical} mục có nghiệp vụ hiện tại (mức kiểm chứng còn
+                          giới hạn); {mucQ11.soMucChuaCoVertical} mục chưa triển khai.
+                        </p>
+                        <ol>
+                          {mucQ11.muc.map((muc) => (
+                            <li key={muc.maMucNguon}>
+                              <span>{muc.tieuDeHan}</span>
+                              <small>
+                                WYG_011-{muc.trangHanMoDau} ·{' '}
+                                {muc.coVerticalHienTai
+                                  ? 'Đã có nghiệp vụ một phần'
+                                  : 'Chưa có nghiệp vụ'}
+                              </small>
+                            </li>
+                          ))}
+                        </ol>
+                      </>
+                    ) : (
+                      <p>{loiQ11 ?? 'Đang tải mục lục Q11 từ nguồn đã pin…'}</p>
+                    )}
+                  </details>
+                )}
                 {quyenTrongNhom.length > 0 ? (
                   <ul className="lk-volume-list">
                     {quyenTrongNhom.map((item) => (

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { layDanhMucHiepKy } from './book';
+import { layDanhMucDungSuQ11, layDanhMucHiepKy } from './book';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -37,6 +37,46 @@ describe('Public book catalog API client', () => {
       }),
     );
     await expect(layDanhMucHiepKy()).rejects.toThrow(/không khớp/);
+  });
+
+  it('tra 73 section Q11 qua đúng một endpoint, không giả thành 73 tools', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        quyen: 11,
+        loai: 'MUC_LUC_NGUON_KHONG_PHAI_RULE_CHON_NGAY',
+        soMuc: 73,
+        soMucCoVertical: 38,
+        soMucChuaCoVertical: 35,
+        muc: Array.from({ length: 73 }, (_, i) => ({
+          so: i + 1,
+          coVerticalHienTai: i < 38,
+        })),
+      }),
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const result = await layDanhMucDungSuQ11();
+    expect(result.soMuc).toBe(73);
+    expect(fetchMock.mock.calls[0]?.[0]).toBe('/book/volumes/11/sections');
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('không chấp nhận Q11 payload đếm 73 nhưng thực tế thiếu section', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          quyen: 11,
+          loai: 'MUC_LUC_NGUON_KHONG_PHAI_RULE_CHON_NGAY',
+          soMuc: 73,
+          soMucCoVertical: 38,
+          soMucChuaCoVertical: 35,
+          muc: [],
+        }),
+      }),
+    );
+    await expect(layDanhMucDungSuQ11()).rejects.toThrow(/không khớp/);
   });
 
   it('hiển thị lỗi HTTP thật', async () => {

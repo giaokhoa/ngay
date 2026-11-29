@@ -1,6 +1,6 @@
 # Quyển 11 — Dụng sự full inventory
 
-Status: COMPARED / INVENTORIED / ORACLE_PARTIAL
+Status: COMPARED / INVENTORIED / ORACLE_PARTIAL\n\n**Hiệu đính mốc nguồn 29/11/2026:** 11 tham chiếu WYG mở đầu mục đã được sửa bằng cách đọc lại trực tiếp Hán bản Q11 pinned, xem [bảng sửa trang và danh mục 73 mục trong code](d1-q11-73-han-source-index.md). Mốc trong bảng dưới đây là **trang mở đầu** của mục, không mặc định phạm vi trọn đoạn.
 
 ## Denominator thực của quyển
 
@@ -51,33 +51,33 @@ Ba số này là catalog nguồn **có overlap**, không được cộng thành 
 |  24 | 臨政親民                 | OUT_OF_SCOPE_CURRENT_VERTICALS | located; no current product vertical                                               |
 |  25 | 結婚姻                   | OUT_OF_SCOPE_CURRENT_VERTICALS | located; no current product vertical                                               |
 |  26 | 納采問名                 | OUT_OF_SCOPE_CURRENT_VERTICALS | located; no current product vertical                                               |
-|  27 | 嫁娶                     | ORACLE_TESTED                  | `CUOI_HOI`; WYG_011-13a..13b                                                       |
+|  27 | 嫁娶                     | ORACLE_TESTED                  | `CUOI_HOI`; WYG_011-14a..13b                                                       |
 |  28 | 進人口                   | OUT_OF_SCOPE_CURRENT_VERTICALS | located; no current product vertical                                               |
-|  29 | 般移〈移徙同〉           | ORACLE_TESTED                  | `DI_CHUYEN`; WYG_011-14a                                                           |
+|  29 | 般移〈移徙同〉           | ORACLE_TESTED                  | `DI_CHUYEN`; WYG_011-14b                                                           |
 |  30 | 遠迴                     | OUT_OF_SCOPE_CURRENT_VERTICALS | located; no current product vertical                                               |
 |  31 | 安牀                     | ORACLE_TESTED                  | vertical `AN_GIUONG`; exact Việt p852 + Hán `WYG_011-15a`                          |
-|  32 | 解除                     | ORACLE_TESTED                  | `GIAI_TRU`; Hán `WYG_011-15b`; Việt p852 thêm 天願                                 |
+|  32 | 解除                     | ORACLE_TESTED                  | `GIAI_TRU`; Hán `WYG_011-15a`; Việt p852 thêm 天願                                 |
 |  33 | 沐浴                     | ORACLE_TESTED                  | `TAM_GOI`; Hán `WYG_011-15b`; Việt p853; Phục Xã năm ngày mốc                      |
-|  34 | 整容剃頭                 | ORACLE_TESTED                  | `CHINH_DUNG_CAT_TOC`; Hán `WYG_011-16a`; Việt p853                                 |
+|  34 | 整容剃頭                 | ORACLE_TESTED                  | `CHINH_DUNG_CAT_TOC`; Hán `WYG_011-15b`; Việt p853                                 |
 |  35 | 整手足甲                 | ORACLE_TESTED                  | `SUA_MONG_TAY_CHAN`; Hán `WYG_011-16a`; Việt p853                                  |
-|  36 | 求醫療病                 | ORACLE_TESTED                  | `CAU_Y_TRI_BENH`; Hán `WYG_011-16b`; Việt p853                                     |
+|  36 | 求醫療病                 | ORACLE_TESTED                  | `CAU_Y_TRI_BENH`; Hán `WYG_011-16a`; Việt p853                                     |
 |  37 | 療目                     | ORACLE_TESTED                  | `CHUA_MAT`; Hán `WYG_011-16b`; Việt p854; 0 Nên / 1 Kị Bế                          |
 |  38 | 針刺                     | OUT_OF_SCOPE_CURRENT_VERTICALS | located; no current product vertical                                               |
 |  39 | 裁製〈裁衣同〉           | ORACLE_TESTED                  | `MAY_DO`; Hán `WYG_011-17a`; Việt p854                                             |
 |  40 | 營建宮室                 | OUT_OF_SCOPE_CURRENT_VERTICALS | located; no current product vertical                                               |
-|  41 | 修宮室                   | ORACLE_TESTED                  | `SUA_CUNG_THAT`; WYG_011-16a                                                       |
+|  41 | 修宮室                   | ORACLE_TESTED                  | `SUA_CUNG_THAT`; WYG_011-17b                                                       |
 |  42 | 繕城郭                   | OUT_OF_SCOPE_CURRENT_VERTICALS | located; no current product vertical                                               |
 |  43 | 築隄防                   | OUT_OF_SCOPE_CURRENT_VERTICALS | located; no current product vertical                                               |
-|  44 | 興造動土〈修造同〉       | ORACLE_TESTED                  | `DONG_THO`; WYG_011-17a                                                            |
+|  44 | 興造動土〈修造同〉       | ORACLE_TESTED                  | `DONG_THO`; WYG_011-18a                                                            |
 |  45 | 豎柱上梁                 | OUT_OF_SCOPE_CURRENT_VERTICALS | located; no current product vertical                                               |
 |  46 | 修倉庫                   | OUT_OF_SCOPE_CURRENT_VERTICALS | located; no current product vertical                                               |
 |  47 | 鼓鑄                     | OUT_OF_SCOPE_CURRENT_VERTICALS | located; no current product vertical                                               |
 |  48 | 苫蓋                     | OUT_OF_SCOPE_CURRENT_VERTICALS | located; no current product vertical                                               |
 |  49 | 經絡                     | OUT_OF_SCOPE_CURRENT_VERTICALS | located; no current product vertical                                               |
 |  50 | 醞釀                     | OUT_OF_SCOPE_CURRENT_VERTICALS | located; no current product vertical                                               |
-|  51 | 開市                     | ORACLE_TESTED                  | `KHAI_TRUONG`; WYG_011-18b                                                         |
+|  51 | 開市                     | ORACLE_TESTED                  | `KHAI_TRUONG`; WYG_011-20a                                                         |
 |  52 | 立券交易                 | ORACLE_TESTED                  | `LAP_KHE_UOC_GIAO_DICH`; Hán `WYG_011-20b..21a`; Việt p857                         |
-|  53 | 納財                     | ORACLE_TESTED                  | `NAP_TAI`; Hán `WYG_011-21a`; Việt p857                                            |
+|  53 | 納財                     | ORACLE_TESTED                  | `NAP_TAI`; Hán `WYG_011-20b`; Việt p857                                            |
 |  54 | 開倉庫出貨財             | ORACLE_TESTED                  | `MO_KHO_XUAT_HANG_TIEN`; Hán `WYG_011-21a..21b`; Việt p858                         |
 |  55 | 修置産室                 | ORACLE_TESTED                  | `SUA_BUONG_SAN_PHU`; Hán `WYG_011-21b`; Việt p858                                  |
 |  56 | 開渠穿井                 | OUT_OF_SCOPE_CURRENT_VERTICALS | blocked product model: cần tách 開渠/穿井 để biểu diễn 壬日/卯日 source-exact      |
@@ -92,10 +92,10 @@ Ba số này là catalog nguồn **có overlap**, không được cộng thành 
 |  65 | 畋獵                     | OUT_OF_SCOPE_CURRENT_VERTICALS | located; no current product vertical                                               |
 |  66 | 取魚                     | OUT_OF_SCOPE_CURRENT_VERTICALS | located; no current product vertical                                               |
 |  67 | 乘船渡水                 | ORACLE_TESTED                  | `DI_THUYEN_VUOT_SONG_NUOC`; Hán `WYG_011-24a`; Việt p861                           |
-|  68 | 栽種                     | ORACLE_TESTED                  | `TRONG_TROT`; Hán `WYG_011-24b`; Việt p861                                         |
+|  68 | 栽種                     | ORACLE_TESTED                  | `TRONG_TROT`; Hán `WYG_011-24a`; Việt p861                                         |
 |  69 | 牧養                     | ORACLE_TESTED                  | `CHAN_THA_GIA_SUC_GIA_CAM`; Hán `WYG_011-24b..25a`; Việt p861                      |
 |  70 | 納畜                     | ORACLE_TESTED                  | `NHAN_NAP_GIA_SUC`; Hán `WYG_011-25a`; Việt p861–862                               |
-|  71 | 破土                     | ORACLE_TESTED                  | `PHA_VO_DAT`; Hán `WYG_011-25b`; Việt p862                                         |
+|  71 | 破土                     | ORACLE_TESTED                  | `PHA_VO_DAT`; Hán `WYG_011-25a`; Việt p862                                         |
 |  72 | 安葬                     | ORACLE_TESTED                  | `AN_TANG`; WYG_011-25b..26a                                                        |
 |  73 | 啓攢                     | ORACLE_TESTED                  | `CAI_TANG_KHAI_TOAN`; Hán `WYG_011-26a`; Việt p862                                 |
 
