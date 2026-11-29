@@ -122,7 +122,7 @@ describe('D4 whole ORIGINAL Q11 clause certificate: §17 入學 from Hán + Vi�
         certificate = row(b).chungNhanTronMenhDeNguon!;
       expect(certificate).toBeDefined();
       expect(certificate.daKhoaVanBanHaiChungBan).toBe(true);
-      expect(b.q11.theoMuc.filter((r) => r.chungNhanTronMenhDeNguon !== null)).toHaveLength(27);
+      expect(b.q11.theoMuc.filter((r) => r.chungNhanTronMenhDeNguon !== null)).toHaveLength(29);
       const raw = row(b);
       const matched = raw.nenCoChungCu.filter((x) => x.loaiDieuKien === 'TRUC');
       expect(raw.nenCoChungCu).toHaveLength(matched.length);
@@ -218,7 +218,10 @@ describe('D4 whole ORIGINAL Q11 clause certificate: §17 入學 from Hán + Vi�
     }
     const wrong = { ...source, trangHanMoDau: '11a' };
     expect(() => chungNhanTronMenhDeNguonQ11(wrong, QUY_TAC_NHAP_HOC)).toThrow(/Q11/);
-    expect(chungNhanTronMenhDeNguonQ11(DANH_MUC_73_DUNG_SU_Q11[15]!, [])).toBeNull();
+    // §16 is now an original 18-Yi/13-Ji certified vertical.
+    // A forged empty rule list must FAIL CLOSED, not be accepted as
+    // an incomplete but harmless unverified section.
+    expect(() => chungNhanTronMenhDeNguonQ11(DANH_MUC_73_DUNG_SU_Q11[15]!, [])).toThrow(/Q11/);
   });
 
   it('forged/removal of a whole-source certificate is rejected by shared Q10/Q11 consistency', () => {

@@ -352,10 +352,10 @@ describe('D4 Q5 ten independently Hán-oracled factor types on ONE 73-section Q1
     const report = kiemKeRuleNguonQ11(rules);
     expect(report.soMucGoc).toBe(73);
     expect(report.soMucCoCrosswalk).toBe(38);
-    expect(report.soRuleDaKhoaNguonQ11TrongCode).toBe(624);
+    expect(report.soRuleDaKhoaNguonQ11TrongCode).toBe(655);
     expect(report.soRuleDaCoPhepDocDieuKien).toBeGreaterThanOrEqual(551);
     expect(report.soRuleChuaCoPhepDocDieuKien).toBeLessThanOrEqual(73);
-    expect(report.soRuleKhongThuocNguonQ11).toBe(141);
+    expect(report.soRuleKhongThuocNguonQ11).toBe(110);
     expect(
       report.theoMuc.every((r) =>
         ['CHUA_CO_CROSSWALK', 'CO_CROSSWALK_CHUA_DU_73_MUC_ORACLE'].includes(r.trangThai),
@@ -418,12 +418,23 @@ describe('D4 Q5 ten independently Hán-oracled factor types on ONE 73-section Q1
       const proof = kiemTraNguonQ5MoRong(spec, corrupt, d.canChi, d.month);
       expect(proof.daKhoaNguon).toBe(false);
       const { muc, rule } = original(ma);
-      const q11 = layChungCuTungRuleNguonQ11(muc, [rule], corrupt, d.canChi, {
-        chiThangTheoTiet: d.month,
-        tietKhiDoiChiThangTrongNgay: [],
-      });
-      expect([...q11.nenCoChungCu, ...q11.kyCoChungCu]).toEqual([]);
-      expect(q11.soRuleChuaDuNguon).toBe(1);
+      // Newly certified §§15/16 require the complete original 15/18 Yi
+      // plus 12/13 Ji. A test that passes only [rule] is now an invalid
+      // source contract, not an admissible legacy single-rule witness.
+      const certified = ['Q11:SECTION_15', 'Q11:SECTION_16'].includes(muc.maMucNguon);
+      const auditedRules = certified ? rules.layQuyTac(muc.maVerticalHienTai!) : [rule];
+      const month = { chiThangTheoTiet: d.month, tietKhiDoiChiThangTrongNgay: [] };
+      if (certified) {
+        // Corrupted source evidence must fail closed for the WHOLE
+        // original section, not downgrade to partial source coverage.
+        expect(() =>
+          layChungCuTungRuleNguonQ11(muc, auditedRules, corrupt, d.canChi, month),
+        ).toThrow();
+      } else {
+        const q11 = layChungCuTungRuleNguonQ11(muc, auditedRules, corrupt, d.canChi, month);
+        expect([...q11.nenCoChungCu, ...q11.kyCoChungCu]).toEqual([]);
+        expect(q11.soRuleChuaDuNguon).toBe(1);
+      }
     }
   });
 

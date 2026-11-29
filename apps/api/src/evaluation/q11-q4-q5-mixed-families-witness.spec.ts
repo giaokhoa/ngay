@@ -243,10 +243,10 @@ describe('D4: Q4 source aliases + Q5 seasonal water voyage, all share Q11 source
   it('Q11 code audit 604→613 source-ready individual rules; still no 73 full oracles', () => {
     const r = kiemKeRuleNguonQ11(rules);
     expect(r.soMucGoc).toBe(73);
-    expect(r.soRuleDaKhoaNguonQ11TrongCode).toBe(624);
+    expect(r.soRuleDaKhoaNguonQ11TrongCode).toBe(655);
     expect(r.soRuleDaCoPhepDocDieuKien).toBeGreaterThanOrEqual(613);
     expect(r.soRuleChuaCoPhepDocDieuKien).toBeLessThanOrEqual(11);
-    expect(r.soRuleKhongThuocNguonQ11).toBe(141);
+    expect(r.soRuleKhongThuocNguonQ11).toBe(110);
     expect(
       r.theoMuc.every((sec) =>
         ['CHUA_CO_CROSSWALK', 'CO_CROSSWALK_CHUA_DU_73_MUC_ORACLE'].includes(sec.trangThai),

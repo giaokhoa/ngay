@@ -11,17 +11,19 @@ const NGUON_Q11: readonly ThamChieuNguon[] = [
     quyen: 11,
     trang: 848,
     muc: 'Yến tiệc - Họp họ hàng, bạn bè, thân thuộc',
-    tenGoc: '宴會〈會親友同〉',
+    tenGoc: '宴會',
     daXacMinh: true,
-    ghiChu: 'Scan trực tiếp p.848; danh sách Nên/Kị khớp Hán Q11 từng mục.',
+    ghiChu:
+      'Việt p848: Yến tiệc – Họp họ hàng; Hán nhan đề đầy đủ 宴會(㑹親友同/), tên mục hiển thị 宴會; đúng 18 Yi/13 Ji, không làm mất Kị 酉日.',
   },
   {
     loaiNguon: LoaiNguon.HAN_BAN,
     quyen: 11,
-    muc: '宴會〈會親友同〉',
-    tenGoc: '宴會〈會親友同〉',
+    muc: '宴會(㑹親友同/)',
+    tenGoc: '宴會',
     daXacMinh: true,
-    ghiChu: 'WYG_011-10b: 宜 18 mục; 忌 13 mục, kết thúc 五離酉日.',
+    ghiChu:
+      'WYG_011-10b: 宴會(㑹親友同/) exact parenthetical, 宜 18 mục; 忌 13 mục kết thúc 五離酉日. Display-only tenGoc 宴會 for legacy rule source witness.',
   },
 ];
 

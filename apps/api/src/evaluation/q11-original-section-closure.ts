@@ -166,6 +166,29 @@ const KY_DANG_SO_CHUNG_Q11: readonly MenhDeGocQ11[] = Object.freeze([
   { chuHan: '往亡', loai: 'YEU_TO', maYeuTo: MaYeuTo.VANG_VONG },
 ]);
 
+// §§15/16: fifteen common 宜, twelve common 忌. Banquet adds
+// 民日, 六合, 五合 宜 and fixed day-branch 酉日 忌. Q10 PC10
+// is an independent cross-section suppression annotation, NOT
+// a new raw Kị or a date verdict.
+const CHUC_MUNG_NEN_Q11: readonly MenhDeGocQ11[] = Object.freeze([
+  ...NGUON_NEN_HANH_CHINH_CHUNG_Q11.slice(0, 4),
+  { chuHan: '天恩', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_AN },
+  ...NGUON_NEN_HANH_CHINH_CHUNG_Q11.slice(4, 10),
+  { chuHan: '三合', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAM_HOP },
+  { chuHan: '福徳', loai: 'YEU_TO', maYeuTo: MaYeuTo.PHUC_DUC },
+  { chuHan: '天喜', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_HY },
+  { chuHan: '開日', loai: 'TRUC', truc: ThapNhiTruc.KHAI },
+]);
+const CHUC_MUNG_KY_Q11: readonly MenhDeGocQ11[] = Object.freeze([
+  ...NGUON_KY_HANH_CHINH_CHUNG_Q11.slice(0, 3),
+  { chuHan: '閉日', loai: 'TRUC', truc: ThapNhiTruc.BE },
+  ...NGUON_KY_HANH_CHINH_CHUNG_Q11.slice(5, 9),
+  { chuHan: '月害', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HAI },
+  { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+  { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+  { chuHan: '五離', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_LY },
+]);
+
 // Q11 §25 納采結婚姻 and §26 納采問名 share nine Q5 Yi,
 // 民日/三合/天喜, and 20 original Ji. §25 alone adds 六合/五合.
 const HON_NHAN_NEN_CO_BAN_Q11: readonly MenhDeGocQ11[] = Object.freeze([
@@ -285,6 +308,35 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
     dieuKienNen: NGUON_NEN_CHAN_CAP_VA_HINH_NGUC,
     dieuKienKy: [],
+  },
+  {
+    maMucNguon: 'Q11:SECTION_15',
+    tieuDeHan: '慶賜賞賀',
+    trangHanMoDau: '10a',
+    trangViet: 848,
+    nenHan: '宜天徳月徳天徳合月徳合天恩天赦天願月恩四相時徳王日三合福徳天喜開日',
+    kyHan: '忌月破平日收日閉日劫煞災煞月煞月刑月害月厭四廢五離',
+    phepBienDich: 'RULE_GOC',
+    dieuKienNen: CHUC_MUNG_NEN_Q11,
+    dieuKienKy: CHUC_MUNG_KY_Q11,
+  },
+  {
+    maMucNguon: 'Q11:SECTION_16',
+    tieuDeHan: '宴會(㑹親友同/)',
+    tenHanMucHienThi: '宴會',
+    trangHanMoDau: '10b',
+    trangViet: 848,
+    nenHan: '宜天徳月徳天徳合月徳合天恩天赦天願月恩四相時徳王日民日三合福徳天喜開日六合五合',
+    kyHan: '忌月破平日收日閉日劫煞災煞月煞月刑月害月厭四廢五離酉日',
+    phepBienDich: 'RULE_GOC',
+    dieuKienNen: [
+      ...CHUC_MUNG_NEN_Q11.slice(0, 11),
+      { chuHan: '民日', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAN_NHAT },
+      ...CHUC_MUNG_NEN_Q11.slice(11),
+      { chuHan: '六合', loai: 'YEU_TO', maYeuTo: MaYeuTo.LUC_HOP },
+      { chuHan: '五合', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_HOP },
+    ],
+    dieuKienKy: [...CHUC_MUNG_KY_Q11, { chuHan: '酉日', loai: 'CHI_NGAY', chi: DiaChi.DAU }],
   },
   {
     maMucNguon: 'Q11:SECTION_45',
@@ -1840,7 +1892,10 @@ export function chungNhanTronMenhDeNguonQ11(
       matched.chuNguonHan !== expected.chuHan ||
       rule.nguon.length !== 2 ||
       !rule.nguon.every(
-        (ref) => ref.daXacMinh && ref.quyen === 11 && ref.tenGoc === contract.tieuDeHan,
+        (ref) =>
+          ref.daXacMinh &&
+          ref.quyen === 11 &&
+          ref.tenGoc === (contract.tenHanMucHienThi ?? contract.tieuDeHan),
       ) ||
       !rule.nguon.some(
         (ref) =>
@@ -1849,7 +1904,8 @@ export function chungNhanTronMenhDeNguonQ11(
       !rule.nguon.some(
         (ref) =>
           ref.loaiNguon === LoaiNguon.HAN_BAN &&
-          ref.ghiChu?.includes('WYG_011-' + contract.trangHanMoDau),
+          ref.ghiChu?.includes('WYG_011-' + contract.trangHanMoDau) &&
+          (contract.maMucNguon !== 'Q11:SECTION_16' || ref.muc === contract.tieuDeHan),
       )
     ) {
       throw new Error('Q11 toàn mục không chứng minh mệnh đề gốc với song bản Việt–Hán');

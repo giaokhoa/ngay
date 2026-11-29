@@ -756,6 +756,28 @@ const DANG_SO_KY_Q11 = [
   { chuHan: '往亡', loai: 'YEU_TO', ma: 'VANG_VONG' },
 ] as const;
 
+// §§15/16 share 15 original Yi and 12 Ji. Banquet additionally has
+// 民日/六合/五合 Yi and 酉日 Ji. Original full title is in Hán ledger.
+// Q10 PC10 is an unexecuted cross-heading source-only link.
+const CHUC_MUNG_NEN_Q11 = [
+  ...HANH_CHINH_NEN_Q11.slice(0, 4),
+  { chuHan: '天恩', loai: 'YEU_TO', ma: 'THIEN_AN' },
+  ...HANH_CHINH_NEN_Q11.slice(4, 10),
+  { chuHan: '三合', loai: 'YEU_TO', ma: 'TAM_HOP' },
+  { chuHan: '福徳', loai: 'YEU_TO', ma: 'PHUC_DUC' },
+  { chuHan: '天喜', loai: 'YEU_TO', ma: 'THIEN_HY' },
+  { chuHan: '開日', loai: 'TRUC', ma: 'KHAI' },
+] as const;
+const CHUC_MUNG_KY_Q11 = [
+  ...HANH_CHINH_KY_Q11.slice(0, 3),
+  { chuHan: '閉日', loai: 'TRUC', ma: 'BE' },
+  ...HANH_CHINH_KY_Q11.slice(5, 9),
+  { chuHan: '月害', loai: 'YEU_TO', ma: 'NGUYET_HAI' },
+  { chuHan: '月厭', loai: 'YEU_TO', ma: 'NGUYET_YEM' },
+  { chuHan: '四廢', loai: 'YEU_TO', ma: 'TU_PHE' },
+  { chuHan: '五離', loai: 'YEU_TO', ma: 'NGU_LY' },
+] as const;
+
 const HON_NHAN_NEN_Q11 = [
   ...HANH_CHINH_NEN_Q11.slice(0, 9),
   { chuHan: '民日', loai: 'YEU_TO', ma: 'DAN_NHAT' },
@@ -882,6 +904,30 @@ const originalNguonTronMucQ11: Readonly<
     sourceOnly: true,
     yi: CHAN_CAP_NEN_11_14,
     ji: [],
+  },
+  'Q11:SECTION_15': {
+    name: '慶賜賞賀',
+    hanPage: '10a',
+    vietPage: 848,
+    nen: '宜天徳月徳天徳合月徳合天恩天赦天願月恩四相時徳王日三合福徳天喜開日',
+    ky: '忌月破平日收日閉日劫煞災煞月煞月刑月害月厭四廢五離',
+    yi: CHUC_MUNG_NEN_Q11,
+    ji: CHUC_MUNG_KY_Q11,
+  },
+  'Q11:SECTION_16': {
+    name: '宴會',
+    hanPage: '10b',
+    vietPage: 848,
+    nen: '宜天徳月徳天徳合月徳合天恩天赦天願月恩四相時徳王日民日三合福徳天喜開日六合五合',
+    ky: '忌月破平日收日閉日劫煞災煞月煞月刑月害月厭四廢五離酉日',
+    yi: [
+      ...CHUC_MUNG_NEN_Q11.slice(0, 11),
+      { chuHan: '民日', loai: 'YEU_TO', ma: 'DAN_NHAT' },
+      ...CHUC_MUNG_NEN_Q11.slice(11),
+      { chuHan: '六合', loai: 'YEU_TO', ma: 'LUC_HOP' },
+      { chuHan: '五合', loai: 'YEU_TO', ma: 'NGU_HOP' },
+    ],
+    ji: [...CHUC_MUNG_KY_Q11, { chuHan: '酉日', loai: 'CHI_NGAY', ma: 'DAU' }],
   },
   'Q11:SECTION_17': {
     name: '入學',
@@ -1544,6 +1590,36 @@ export function kiemTraChungNhanTronNguonQ11(
       (complete ? 'DA_KHOA_MENH_DE_TRONG_NGAY' : 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET')
     );
   }
+  if (maMucNguon === 'Q11:SECTION_15' || maMucNguon === 'Q11:SECTION_16') {
+    // TianEn, WuLi, WuHe and 酉日 are fixed day predicates across Jie.
+    // TianDe/TianDeHop are only compass trigrams in four Q5 months.
+    const yi = certificate.cacMenhDeNen,
+      ji = certificate.cacMenhDeKy;
+    const uYi = yi.flatMap((x, i) => (x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU' ? [i] : []));
+    const uJi = ji.flatMap((x, i) => (x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU' ? [i] : []));
+    const fixedYi = maMucNguon === 'Q11:SECTION_16' ? [4, 17] : [4];
+    const fixedJi = maMucNguon === 'Q11:SECTION_16' ? [11, 12] : [11];
+    if (
+      fixedYi.some((i) => yi[i]?.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU') ||
+      fixedJi.some((i) => ji[i]?.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU')
+    )
+      return false;
+    if (complete)
+      return (
+        uYi.length === 0 &&
+        uJi.length === 0 &&
+        certificate.trangThai === 'DA_KHOA_MENH_DE_TRONG_NGAY'
+      );
+    if (certificate.trangThai === 'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO')
+      return uYi.length === 2 && uYi[0] === 0 && uYi[1] === 2 && uJi.length === 0;
+    return (
+      certificate.trangThai === 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET' &&
+      uYi.length === yi.length - fixedYi.length &&
+      uJi.length === ji.length - fixedJi.length &&
+      uYi.every((i) => !fixedYi.includes(i)) &&
+      uJi.every((i) => !fixedJi.includes(i))
+    );
+  }
   if (complete !== certificate.daKhoaToanBoMucQ11TrongNgay) return false;
   if (
     certificate.trangThai !==
@@ -1836,7 +1912,7 @@ export async function layChungCuNguonQ11TheoNgay(
         row.duocKetLuanNgay !== false,
     ) ||
     !Array.isArray(result.mucDaKhoaTronNguonQ11) ||
-    result.mucDaKhoaTronNguonQ11.length > 22 ||
+    result.mucDaKhoaTronNguonQ11.length > 24 ||
     new Set(result.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).size !==
       result.mucDaKhoaTronNguonQ11.length ||
     result.mucDaKhoaTronNguonQ11.some(
