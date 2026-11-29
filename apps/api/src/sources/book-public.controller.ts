@@ -2,6 +2,7 @@ import { BadRequestException, Controller, Get, Param, Query } from '@nestjs/comm
 
 import { DANH_MUC_73_DUNG_SU_Q11, kiemTraDanhMuc73Q11 } from './hiep-ky-q11-73-sections';
 import { layNguyenVanHanMucQ11, LOI_KET_CHUNG_HAN_Q11 } from './hiep-ky-q11-han-clause-ledger';
+import { DIEU_LE_PHO_CHU_Q10, MUC_NGUON_PHO_CHU_Q10 } from './hiep-ky-q10-pho-chu';
 import {
   HO_SO_36_QUYEN_HIEP_KY,
   NHOM_QUYEN_HIEP_KY,
@@ -93,6 +94,33 @@ export class SachHiepKyController {
       soMucCoVertical: DANH_MUC_73_DUNG_SU_Q11.filter((item) => item.coVerticalHienTai).length,
       soMucChuaCoVertical: DANH_MUC_73_DUNG_SU_Q11.filter((item) => !item.coVerticalHienTai).length,
       muc: DANH_MUC_73_DUNG_SU_Q11,
+    };
+  }
+
+  /** Q10 includes 30 凡 + final exception paragraph, not 31 verified evaluators. */
+  @Get('volumes/10/original-clauses')
+  nguyenVanHanQ10(@Query('maKhoan') maKhoan?: string) {
+    const dieule = DIEU_LE_PHO_CHU_Q10.find((x) => x.ma === maKhoan);
+    if (!dieule) throw new BadRequestException('Cần mã nguồn Q10:PHO_CHU_01..31');
+    const goc = MUC_NGUON_PHO_CHU_Q10[dieule.so - 1];
+    if (!goc || goc.ma !== dieule.ma) throw new Error('Nguồn Phô chú Q10 không khớp registry');
+    const thieuBanViet = dieule.banDichViet === 'BI_LUOC_KHOAN';
+    if (thieuBanViet && (dieule.so !== 23 || goc.trangThai !== 'BI_CHAN_NGUON')) {
+      throw new Error('Q10 PC23 mất cổng ghi chú sai khác Việt-Hán');
+    }
+    return {
+      quyen: 10 as const,
+      maKhoan: dieule.ma,
+      so: dieule.so,
+      trangHan: dieule.trangHan.map((page) => 'WYG_010-' + page),
+      nguyenVanHan: dieule.nguyenVanHan,
+      trangVietDinhVi: thieuBanViet ? null : dieule.trangViet,
+      tinhTrangBanViet: thieuBanViet
+        ? ('BI_LUOC_KHOAN_PC23' as const)
+        : ('DA_DINH_VI_CHUA_DU_ORACLE' as const),
+      phamVi: 'NGUYEN_VAN_HAN_Q10_CHUA_ORACLE_PHO_CHU_31_KHOAN' as const,
+      duocPhepPhoChu: false as const,
+      duocKetLuanNgay: false as const,
     };
   }
 

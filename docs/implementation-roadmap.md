@@ -186,6 +186,8 @@ Prototype không thay thế verification của engine.
 5. REST adapter versioned cho calendar, annotations, lookup, selection
    search, source trace. API con cũ chưa xóa.
 
+**TIẾN ĐỘ D1/D4/D8 HÁN Q10 31 KHOẢN ĐIỀU LỆ (29/11/2026):** [Checksum WYG gốc, kiểm từng chữ cả 31 khoản/30 凡 + một đoạn kết, ghi rõ PC23 Hán-only, form đọc nguồn dưới nhóm Nghi kị](research/d1-q10-31-verbatim-han-integrity.md). **Không** nâng 0/31 Q10 full-oracle thành hoàn thành vì chỉ xác minh chữ Hán; không đổi shadow/runtime.
+
 **TIẾN ĐỘ D1/D4/D8 NGUYÊN VĂN HÁN Q11 73 MỤC (29/11/2026):** [Bản chép nguồn Hán 73/73 mục Nên/Kị với checksum, trang WYG, sáu mục không có dòng 宜 riêng và lời kết chung; một API + form đọc chữ gốc không cần ngày](research/d1-q11-73-verbatim-han-clauses.md). Đây là độ đủ **chữ Hán**, không phải full oracle Việt–Hán từng mệnh đề hay Q10. Cả 73 vẫn chặn verdict.
 
 **TIẾN ĐỘ D4 Q4 ÂM DƯƠNG BẤT TƯƠNG + 10 RULE CÒN BỊ CHẶN (29/11/2026):** [Âm Dương Bất Tương Q4 là tập Can Chi theo tháng, không phải Chi ngày; 10 rule code còn thiếu có 5 nhóm nguyên nhân nguồn, hiển thị đúng mục tra ngày Q11](research/d4-q4-yinyang-set-unread-source-gates.md). Một phương pháp source-witness chung 613→614/624; không thăng cấp Mẫu Thương, Phục/Xã, Vô Lộc, Thượng Sóc, Sóc–Huyền–Vọng khi chưa qua oracle.

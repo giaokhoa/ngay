@@ -1,0 +1,107 @@
+import { useEffect, useRef, useState } from 'react';
+import type { FormEvent } from 'react';
+
+import { layNguyenVanHanQ10 } from '../api/book';
+import type { NguyenVanHanQ10Api } from '../api/book';
+
+/**
+ * A single source reader for Q10's 30 凡 + final extraordinary case.
+ * Does NOT imply 31 independent date evaluators or a final 宜忌 outcome.
+ */
+export function TraNguyenVanHanQ10() {
+  const [maKhoan, setMaKhoan] = useState('');
+  const [nguyenVan, setNguyenVan] = useState<NguyenVanHanQ10Api | null>(null);
+  const [loi, setLoi] = useState<string | null>(null);
+  const [dangTai, setDangTai] = useState(false);
+  const activeRequest = useRef<AbortController | null>(null);
+
+  useEffect(() => () => activeRequest.current?.abort(), []);
+
+  async function tra(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    activeRequest.current?.abort();
+    const controller = new AbortController();
+    activeRequest.current = controller;
+    setDangTai(true);
+    setNguyenVan(null);
+    setLoi(null);
+    try {
+      const clause = await layNguyenVanHanQ10(maKhoan, controller.signal);
+      if (!controller.signal.aborted) setNguyenVan(clause);
+    } catch (error) {
+      if (!controller.signal.aborted) {
+        setLoi(error instanceof Error ? error.message : 'Không tải được nguyên văn Q10');
+      }
+    } finally {
+      if (!controller.signal.aborted) setDangTai(false);
+    }
+  }
+
+  return (
+    <section className="lk-han-source-reader" aria-labelledby="lk-q10-han-heading">
+      <h4 id="lk-q10-han-heading">Đọc nguyên văn 31 khoản Phô chú Quyển 10</h4>
+      <p>
+        Đây là <strong>chữ Hán của điều lệ cân và ghi Nên/Kị</strong>, không phải 31 phép chọn ngày
+        đã có oracle. Bản Việt Tập I trang 835–837 dùng để định vị; riêng khoản 23 bị lược trong bản
+        Việt và <strong>chưa đủ nguồn song bản</strong>.
+      </p>
+      <form className="bo-chon-chung-cu-q11" onSubmit={tra}>
+        <label htmlFor="khoan-pho-chu-q10">Khoản nguyên thư</label>
+        <select
+          id="khoan-pho-chu-q10"
+          required
+          value={maKhoan}
+          onChange={(event) => {
+            setMaKhoan(event.target.value);
+            setNguyenVan(null);
+            setLoi(null);
+          }}
+        >
+          <option value="">Chọn một trong 31 khoản</option>
+          {Array.from({ length: 31 }, (_, i) => {
+            const id = 'Q10:PHO_CHU_' + String(i + 1).padStart(2, '0');
+            return (
+              <option key={id} value={id}>
+                Khoản {String(i + 1).padStart(2, '0')}
+                {i === 22 ? ' · Thiếu câu Việt' : ''}
+              </option>
+            );
+          })}
+        </select>
+        <button type="submit" disabled={dangTai || !maKhoan}>
+          {dangTai ? 'Đang đọc nguồn…' : 'Đọc khoản Phô chú'}
+        </button>
+      </form>
+      <div aria-live="polite">
+        {loi && <p role="alert">{loi}</p>}
+        {nguyenVan && (
+          <div className="lk-q11-han-source-result">
+            <h5>
+              {nguyenVan.maKhoan} · Hán {nguyenVan.trangHan.join(', ')}
+            </h5>
+            <p lang="zh-Hant" className="lk-q11-han-original-paragraph">
+              {nguyenVan.nguyenVanHan}
+            </p>
+            {nguyenVan.tinhTrangBanViet === 'BI_LUOC_KHOAN_PC23' ? (
+              <p role="note">
+                <strong>Chênh lệch hai chứng bản:</strong> khoản 23 về 開倉庫出貨財 và 專忌 có trong
+                Hán bản WYG_010-76a nhưng không có câu tương ứng trong bản Việt trang 837. Không
+                được gán trang Việt kề bên làm bản dịch đã xác minh, hoặc áp dụng khoản này để phán
+                ngày.
+              </p>
+            ) : (
+              <p>
+                Trang định vị bản Việt Tập I: {nguyenVan.trangVietDinhVi}. Chưa phải bản dịch từng
+                mệnh đề đã có oracle tính ngày.
+              </p>
+            )}
+            <p>
+              Chưa chứng minh đủ phép cân cát–hung, trình tự ưu tiên, các ngoại lệ 遇徳猶忌/專忌 và
+              ngữ cảnh ngày thực. <strong>Không có kết luận chọn ngày.</strong>
+            </p>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

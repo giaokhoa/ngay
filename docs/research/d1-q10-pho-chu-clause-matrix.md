@@ -1,5 +1,7 @@
 # D1.3 — Ma trận 31 khoản 鋪註條例 (Q10) và liên hệ 用事 (Q11)
 
+**Cổng nguyên văn đã có:** [Đọc nguyên chữ Hán 31 khoản với checksum và oracle so khớp tất cả đoạn](d1-q10-31-verbatim-han-integrity.md); không đồng nhất khớp chữ với 31 rule đã thực thi.
+
 **Trạng thái:** D1.3 **PARTIAL — source-backed inventory and research graph**, 2026-11-29.
 Không có phép runtime mới, không mở thêm Dụng sự Q11.
 
