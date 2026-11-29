@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 
+import { DanhMucSachApi, layDanhMucHiepKy } from '../api/book';
 import { DuKienNgayLichApi, DuKienThangLichApi, layDuKienThang } from '../api/calendar';
 import { DUONG_DAN } from '../routes';
 
@@ -356,6 +357,27 @@ const NHOM_SACH = [
 ] as const;
 
 export function TrangTraCuu() {
+  const [danhMuc, setDanhMuc] = useState<DanhMucSachApi | null>(null);
+  const [loi, setLoi] = useState<string | null>(null);
+  const [lanTaiLai, setLanTaiLai] = useState(0);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    layDanhMucHiepKy(controller.signal)
+      .then((data) => {
+        if (!controller.signal.aborted) {
+          setDanhMuc(data);
+          setLoi(null);
+        }
+      })
+      .catch((err: unknown) => {
+        if (!controller.signal.aborted) {
+          setLoi(err instanceof Error ? err.message : 'Không tải được danh mục nguồn');
+        }
+      });
+    return () => controller.abort();
+  }, [lanTaiLai]);
+
   return (
     <div className="lk-app">
       <BoDieuHuong dangO="TRA_CUU" />
@@ -372,14 +394,75 @@ export function TrangTraCuu() {
             </p>
           </div>
         </section>
+        {danhMuc && (
+          <p className="lk-coverage-summary">
+            Theo registry nguồn: {danhMuc.soQuyenOracleMotPhan} quyển có oracle một phần,{' '}
+            {danhMuc.soQuyenChuaImplement} quyển chưa triển khai;{' '}
+            <strong>
+              {danhMuc.soQuyenOracleDayDu === 0
+                ? 'chưa quyển nào được kiểm chứng đầy đủ'
+                : `${danhMuc.soQuyenOracleDayDu} quyển đã có oracle đầy đủ`}
+            </strong>
+            .
+          </p>
+        )}
+        {loi && (
+          <div className="lk-notice" role="alert">
+            <p>Không tải được tình trạng nguồn: {loi}. Danh mục nhóm sách bên dưới vẫn tra được.</p>
+            <button type="button" onClick={() => setLanTaiLai((n) => n + 1)}>
+              Thử tải lại
+            </button>
+          </div>
+        )}
         <div className="lk-source-list">
-          {NHOM_SACH.map(([ten, quyen, moTa]) => (
-            <article key={quyen} className="lk-source-group">
-              <span>{quyen}</span>
-              <h2>{ten}</h2>
-              <p>{moTa}</p>
-            </article>
-          ))}
+          {NHOM_SACH.map(([ten, quyen, moTa], i) => {
+            const nhom = danhMuc?.nhom[i];
+            const quyenTrongNhom =
+              danhMuc?.quyen.filter((entry) => entry.nhomMa === nhom?.ma) ?? [];
+            return (
+              <article key={quyen} className="lk-source-group">
+                <span>{quyen}</span>
+                <h2>{ten}</h2>
+                <p>{moTa}</p>
+                {quyenTrongNhom.length > 0 ? (
+                  <ul className="lk-volume-list">
+                    {quyenTrongNhom.map((item) => (
+                      <li key={item.quyen}>
+                        <details>
+                          <summary>
+                            <strong>Q{String(item.quyen).padStart(2, '0')}</strong>
+                            <span>
+                              {item.trangThaiKiemChung === 'ORACLE_MOT_PHAN'
+                                ? 'Kiểm chứng một phần'
+                                : item.trangThaiKiemChung === 'ORACLE_DAY_DU'
+                                  ? 'Đã có oracle đầy đủ'
+                                  : 'Chưa triển khai'}
+                            </span>
+                          </summary>
+                          <p>
+                            Hán: {item.tenPhanHan} · Bản Việt Tập {item.tapViet}
+                          </p>
+                          {item.nguonHan === 'WIKISOURCE_WYG_FALLBACK' && (
+                            <p>
+                              Hán Q14 dùng nguồn dự phòng Wikisource đã pin, không phải file Kanripo
+                              Q14.
+                            </p>
+                          )}
+                          {item.phamViOracle && <p>Phạm vi đã ghi nhận: {item.phamViOracle}</p>}
+                        </details>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="lk-volume-loading">
+                    {loi
+                      ? 'Chưa có dữ liệu kiểm chứng trực tuyến'
+                      : 'Đang tải trạng thái từng quyển…'}
+                  </p>
+                )}
+              </article>
+            );
+          })}
         </div>
         <section className="lk-source-foot-card">
           <h2>Đối chiếu Việt – Hán</h2>

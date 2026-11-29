@@ -1,0 +1,90 @@
+import { BadRequestException, Controller, Get, Param } from '@nestjs/common';
+
+import {
+  HO_SO_36_QUYEN_HIEP_KY,
+  NHOM_QUYEN_HIEP_KY,
+  PHIEN_BAN_NGUON_HIEP_KY,
+  HoSoQuyenHiepKy,
+} from './hiep-ky-registry';
+
+/**
+ * Public read-only BOOK METADATA. No text/PDF download, rule claims, DB or personal data.
+ * Do not expose knowledge/rules endpoint; the content is the validated book registry.
+ */
+export interface QuyenCongKhaiHiepKy {
+  quyen: number;
+  tenPhanHan: string;
+  nhomMa: string;
+  nhomViet: string;
+  nhomHan: string;
+  tapViet: 1 | 2;
+  trangThaiKiemChung: 'CHUA_IMPLEMENT' | 'ORACLE_MOT_PHAN';
+  phamViOracle?: string;
+  /** Hán Q14 explicitly uses a fallback, not a fake Kanripo _014.txt. */
+  nguonHan: 'KANRIPO_WYG' | 'WIKISOURCE_WYG_FALLBACK';
+}
+
+export interface DanhMucSachHiepKy {
+  tacPham: '欽定協紀辨方書';
+  banChung: 'VIET_TAP_1_2_DOI_CHIEU_HAN_WYG';
+  soQuyen: 36;
+  soQuyenOracleMotPhan: number;
+  soQuyenChuaImplement: number;
+  soQuyenOracleDayDu: 0;
+  nhom: readonly {
+    ma: string;
+    tenViet: string;
+    tenHan: string;
+    tuQuyen: number;
+    denQuyen: number;
+  }[];
+  quyen: readonly QuyenCongKhaiHiepKy[];
+  nguonHanKanripoRevision: string;
+  nguonHanQ14FallbackRevision: string | undefined;
+}
+
+function chuyenQuyen(hoSo: HoSoQuyenHiepKy): QuyenCongKhaiHiepKy {
+  return {
+    quyen: hoSo.quyen,
+    tenPhanHan: hoSo.banHan.tenPhan,
+    nhomMa: hoSo.nhom.ma,
+    nhomViet: hoSo.nhom.tenViet,
+    nhomHan: hoSo.nhom.tenHan,
+    tapViet: hoSo.banViet.tap,
+    trangThaiKiemChung: hoSo.banHan.trangThai,
+    ...(hoSo.banHan.phamViOracle ? { phamViOracle: hoSo.banHan.phamViOracle } : {}),
+    nguonHan: hoSo.banHan.nguon,
+  };
+}
+
+@Controller('book')
+export class SachHiepKyController {
+  @Get('volumes')
+  danhMuc(): DanhMucSachHiepKy {
+    const quyen = HO_SO_36_QUYEN_HIEP_KY.map(chuyenQuyen);
+    return {
+      tacPham: '欽定協紀辨方書',
+      banChung: 'VIET_TAP_1_2_DOI_CHIEU_HAN_WYG',
+      soQuyen: 36,
+      soQuyenOracleMotPhan: quyen.filter((item) => item.trangThaiKiemChung === 'ORACLE_MOT_PHAN')
+        .length,
+      soQuyenChuaImplement: quyen.filter((item) => item.trangThaiKiemChung === 'CHUA_IMPLEMENT')
+        .length,
+      soQuyenOracleDayDu: 0,
+      nhom: NHOM_QUYEN_HIEP_KY,
+      quyen,
+      nguonHanKanripoRevision: PHIEN_BAN_NGUON_HIEP_KY.hanKanripoRevision,
+      nguonHanQ14FallbackRevision: PHIEN_BAN_NGUON_HIEP_KY.hanQ14FallbackRevision,
+    };
+  }
+
+  @Get('volumes/:volume')
+  motQuyen(@Param('volume') raw: string): QuyenCongKhaiHiepKy {
+    if (!/^(?:[1-9]|[12][0-9]|3[0-6])$/.test(raw)) {
+      throw new BadRequestException('Quyển phải là số nguyên 1–36');
+    }
+    const quyen = HO_SO_36_QUYEN_HIEP_KY.find((item) => item.quyen === Number(raw));
+    if (!quyen) throw new BadRequestException('Không có quyển tương ứng');
+    return chuyenQuyen(quyen);
+  }
+}

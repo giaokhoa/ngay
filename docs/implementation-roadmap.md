@@ -280,6 +280,8 @@ profile đạt gate, còn lại hiển thị nghiên cứu/chưa hỗ trợ.
 - Bản Việt và Hán được hiển thị song song khi có discrepancy
   về cùng điều khoản; **không có tính năng đổi bộ sách**.
 
+**TIẾN ĐỘ D8 PUBLIC BOOK REGISTRY (29/11/2026):** [Tra cứu 36 quyển trực tiếp từ HiepKyRegistry](research/d8-public-source-registry.md), API đọc metadata, trạng thái Q14 fallback và từng quyển; chưa có reader từng điều khoản hay full oracle. `/knowledge` tiếp tục private.
+
 **Gate D8:** source deep link và discrepancy replay hoạt động,
 không có citation giả, source version/log. Không phát sinh quyền truy
 cập public tới internal knowledge DB hay thông tin cá nhân.

@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const DEFAULT_PORT = 8080;
 const DEFAULT_HOST = '0.0.0.0';
 const DEFAULT_API_ORIGIN = 'http://127.0.0.1:3000';
-const PROXY_PREFIXES = ['/date-selection', '/health', '/calendar'];
+const PROXY_PREFIXES = ['/date-selection', '/health', '/calendar', '/book'];
 const HOP_BY_HOP = new Set([
   'connection',
   'keep-alive',

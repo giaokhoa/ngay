@@ -81,6 +81,9 @@ describe('production web server', () => {
     expect(await calendar.json()).toMatchObject({
       url: '/calendar/months/2026/11?muiGio=Asia%2FHo_Chi_Minh',
     });
+    const book = await fetch(baseUrl + '/book/volumes');
+    expect(book.status).toBe(200);
+    expect(await book.json()).toMatchObject({ url: '/book/volumes' });
   });
 
   it('returns 404 for the internal knowledge API on the public web edge', async () => {

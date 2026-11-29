@@ -8,6 +8,7 @@ import { YeuToNgayModule } from './factors/factors.module';
 import { SucKhoeController } from './health/health.controller';
 import { KhoTriThucModule } from './knowledge/knowledge.module';
 import { QuanSatModule } from './observability/observability.module';
+import { SachHiepKyController } from './sources/book-public.controller';
 
 @Module({
   imports: [
@@ -19,6 +20,6 @@ import { QuanSatModule } from './observability/observability.module';
     KhoTriThucModule,
     QuanSatModule,
   ],
-  controllers: [SucKhoeController],
+  controllers: [SucKhoeController, SachHiepKyController],
 })
 export class UngDungModule {}
