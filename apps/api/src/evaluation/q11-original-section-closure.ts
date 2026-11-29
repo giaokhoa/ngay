@@ -26,6 +26,7 @@ import { docBieuThucDieuKienNguon, KetQuaDieuKienNguon } from './source-conditio
 export type MenhDeGocQ11 =
   | { chuHan: string; loai: 'TRUC'; truc: ThapNhiTruc }
   | { chuHan: string; loai: 'YEU_TO'; maYeuTo: MaYeuTo }
+  | { chuHan: string; loai: 'CHI_NGAY'; chi: DiaChi }
   | { chuHan: string; loai: 'CHUA_KHOA'; maDieuKienNguon: 'Q11:SECTION_38:血忌' };
 
 interface MucNguonDaKhoaBienDichQ11 {
@@ -104,6 +105,23 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     dieuKienKy: [
       { chuHan: '血支', loai: 'YEU_TO', maYeuTo: MaYeuTo.HUYET_CHI },
       { chuHan: '血忌', loai: 'CHUA_KHOA', maDieuKienNguon: 'Q11:SECTION_38:血忌' },
+    ],
+  },
+  {
+    maMucNguon: 'Q11:SECTION_48',
+    tieuDeHan: '苫蓋',
+    trangHanMoDau: '19b',
+    trangViet: 856,
+    nenHan: null,
+    kyHan: '忌天火午日',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: [],
+    dieuKienKy: [
+      // Q10 WYG_010-40b: 災煞(天火/) 又為天火忌苫葢.
+      // Q6 WYG_006-12b..16a: the monthly day factor is 災煞,
+      // NOT Q3's annual spatial Tai Sát.
+      { chuHan: '天火', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+      { chuHan: '午日', loai: 'CHI_NGAY', chi: DiaChi.NGO },
     ],
   },
   {
@@ -216,6 +234,38 @@ function chungNhanDungYeuToNguon(
     return known;
   }
 
+  if (code === MaYeuTo.TAI_SAT) {
+    // Exact Q11 §48 苫蓋 '忌天火午日'. Q10 WYG_010-40b
+    // says 災煞(天火/) and 又為天火忌苫葢; Vietnamese I p800
+    // Tai Sát–Thiên Hỏa, 'Lại là Thiên hoả, kị lợp dọi nóc'.
+    // Q6 Vietnamese I p486 / WYG_006-12b..16a has same
+    // month→day factor: do NOT substitute annual spatial Q3 災煞.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const spec = layDacTaYeuToThangDaKhoaQ11(code);
+    const definitions = spec?.danhMuc.filter((item) => item.ma === code);
+    const original = definitions?.[0];
+    if (
+      !spec ||
+      spec.quyen !== 6 ||
+      spec.tenHan !== '災煞' ||
+      definitions?.length !== 1 ||
+      !original?.tenKhac.includes('Thiên Hỏa') ||
+      original.nguon.length !== 2 ||
+      !original.nguon.every((ref) => ref.daXacMinh && ref.quyen === 6 && ref.tenGoc === '災煞') ||
+      !original.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === 486,
+      ) ||
+      !original.nguon.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN)
+    ) {
+      throw new Error('Q11 §48 天火 không có bảng 災煞 Q6/alias Q10 đã khóa');
+    }
+    const proof = kiemTraYeuToTheoChiThangDaKhoa(spec, yeuTo, chiThangTheoTiet, canChiNgay.chi);
+    if (!proof.daKhoaNguon) {
+      throw new Error('Q11 §48 Thiên Hỏa sai bảng Tai Sát Q6 song bản');
+    }
+    return proof.coYeuTo;
+  }
+
   if (code === MaYeuTo.NGUYET_YEM || code === MaYeuTo.QUY_KY) {
     // Q4 WYG_004-47b: 月厭 正月戌逆行; Q6 WYG_006-63b/64a:
     // 歸忌 四孟丑四仲寅四季子. Both pinned Vietnamese circle
@@ -307,6 +357,16 @@ function chungNhanDieuKien(
       ),
     };
   }
+  if (item.loai === 'CHI_NGAY') {
+    // Day branch is a universal calendar fact; no monthly Jie dependence.
+    return {
+      ...item,
+      ketQuaDieuKien: docBieuThucDieuKienNguon(
+        { loai: 'CHI_NGAY', chi: item.chi },
+        { canChiNgay: context?.canChiNgay },
+      ),
+    };
+  }
   if (item.loai === 'CHUA_KHOA') {
     return {
       ...item,
@@ -365,7 +425,11 @@ export function chungNhanTronMenhDeNguonQ11(
         layDauHieuNguPhapHanMucQ11(muc.maMucNguon)?.dauHieu.find(
           (x) => x.loai === 'KHONG_CO_DONG_NEN_RIENG',
         )?.chuHanNguon !==
-          (contract.maMucNguon === 'Q11:SECTION_30' ? '遠迴乘船渡水無宜日' : '療目針刺無宜日'))) ||
+          (contract.maMucNguon === 'Q11:SECTION_30'
+            ? '遠迴乘船渡水無宜日'
+            : contract.maMucNguon === 'Q11:SECTION_48'
+              ? '鼓鑄苫蓋無宜日'
+              : '療目針刺無宜日'))) ||
     (contract.phepBienDich === 'RULE_GOC'
       ? !muc.coVerticalHienTai ||
         !muc.maVerticalHienTai ||
@@ -373,7 +437,7 @@ export function chungNhanTronMenhDeNguonQ11(
       : muc.coVerticalHienTai !== false ||
         muc.maVerticalHienTai !== undefined ||
         rules.length !== 0 ||
-        !['Q11:SECTION_30', 'Q11:SECTION_38'].includes(contract.maMucNguon))
+        !['Q11:SECTION_30', 'Q11:SECTION_38', 'Q11:SECTION_48'].includes(contract.maMucNguon))
   ) {
     throw new Error('Mục Q11 đã khóa không còn đúng toàn văn Hán–Việt và bộ rule gốc');
   }
@@ -409,7 +473,9 @@ export function chungNhanTronMenhDeNguonQ11(
           ? expected.truc
           : expected.loai === 'YEU_TO'
             ? expected.maYeuTo
-            : expected.maDieuKienNguon);
+            : expected.loai === 'CHI_NGAY'
+              ? expected.chi
+              : expected.maDieuKienNguon);
       if (seenOriginalClauses.has(identity)) {
         throw new Error('Q11 trùng mệnh đề nguyên thư và bỏ sót mệnh đề khác');
       }

@@ -282,6 +282,7 @@ export interface QuanHeNguonPhamViQ10Q11Api {
 }
 
 export type MenhDeNguonDaKhoaQ11Api = (
+  | { chuHan: string; loai: 'CHI_NGAY'; chi: string }
   | { chuHan: string; loai: 'TRUC'; truc: string }
   | { chuHan: string; loai: 'YEU_TO'; maYeuTo: string }
   | { chuHan: string; loai: 'CHUA_KHOA'; maDieuKienNguon: string }
@@ -669,8 +670,16 @@ const originalNguonTronMucQ11: Readonly<
       nen: string | null;
       ky: string;
       sourceOnly?: true;
-      yi: readonly { chuHan: string; loai: 'TRUC' | 'YEU_TO' | 'CHUA_KHOA'; ma: string }[];
-      ji: readonly { chuHan: string; loai: 'TRUC' | 'YEU_TO' | 'CHUA_KHOA'; ma: string }[];
+      yi: readonly {
+        chuHan: string;
+        loai: 'TRUC' | 'YEU_TO' | 'CHI_NGAY' | 'CHUA_KHOA';
+        ma: string;
+      }[];
+      ji: readonly {
+        chuHan: string;
+        loai: 'TRUC' | 'YEU_TO' | 'CHI_NGAY' | 'CHUA_KHOA';
+        ma: string;
+      }[];
     }
   >
 > = {
@@ -721,6 +730,19 @@ const originalNguonTronMucQ11: Readonly<
       { chuHan: '血忌', loai: 'CHUA_KHOA', ma: 'Q11:SECTION_38:血忌' },
     ],
   },
+  'Q11:SECTION_48': {
+    name: '苫蓋',
+    hanPage: '19b',
+    vietPage: 856,
+    nen: null,
+    ky: '忌天火午日',
+    sourceOnly: true,
+    yi: [],
+    ji: [
+      { chuHan: '天火', loai: 'YEU_TO', ma: 'TAI_SAT' },
+      { chuHan: '午日', loai: 'CHI_NGAY', ma: 'NGO' },
+    ],
+  },
   'Q11:SECTION_59': {
     name: '掃舍宇',
     hanPage: '22b',
@@ -749,7 +771,11 @@ const originalNguonTronMucQ11: Readonly<
 
 function kiemTraTapMenhDeGoc(
   actual: readonly MenhDeNguonDaKhoaQ11Api[],
-  expected: readonly { chuHan: string; loai: 'TRUC' | 'YEU_TO' | 'CHUA_KHOA'; ma: string }[],
+  expected: readonly {
+    chuHan: string;
+    loai: 'TRUC' | 'YEU_TO' | 'CHI_NGAY' | 'CHUA_KHOA';
+    ma: string;
+  }[],
 ): boolean {
   if (!Array.isArray(actual) || actual.length !== expected.length) return false;
   return expected.every((e, i) => {
@@ -767,7 +793,9 @@ function kiemTraTapMenhDeGoc(
       ? clause.truc === e.ma
       : clause.loai === 'YEU_TO'
         ? clause.maYeuTo === e.ma
-        : clause.maDieuKienNguon === e.ma && clause.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU';
+        : clause.loai === 'CHI_NGAY'
+          ? clause.chi === e.ma
+          : clause.maDieuKienNguon === e.ma && clause.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU';
   });
 }
 
@@ -799,7 +827,7 @@ export function kiemTraChungNhanTronNguonQ11(
   if (complete !== certificate.daKhoaToanBoMucQ11TrongNgay) return false;
   if (source.sourceOnly) {
     if (certificate.cacMenhDeNen.length !== 0) return false;
-    if (maMucNguon === 'Q11:SECTION_30') {
+    if (maMucNguon === 'Q11:SECTION_30' || maMucNguon === 'Q11:SECTION_48') {
       // Both Q4 月厭 and Q6 歸忌 have 12-month original oracles.
       // Certificate may be complete ON THE DAY, never a Q10 verdict.
       return (
@@ -843,7 +871,7 @@ function kiemTraVetTronMucQ11(detail: NonNullable<ChungCuNgayQ11Api['chiTietMucD
       detail.soDieuKienNenNguon === 0 &&
       detail.soDieuKienKyNguon === 0 &&
       detail.lyDoChuaDuKetLuan.includes('Q11_CHUA_CO_CROSSWALK') &&
-      (detail.maMucNguon === 'Q11:SECTION_30'
+      (['Q11:SECTION_30', 'Q11:SECTION_48'].includes(detail.maMucNguon)
         ? cert.daKhoaToanBoMucQ11TrongNgay ||
           detail.lyDoChuaDuKetLuan.includes('Q11_CHUA_KHOA_TOAN_BO_MENH_DE')
         : !cert.daKhoaToanBoMucQ11TrongNgay &&
@@ -862,7 +890,9 @@ function kiemTraVetTronMucQ11(detail: NonNullable<ChungCuNgayQ11Api['chiTietMucD
           ? 'TRUC:' + x.truc
           : x.loai === 'YEU_TO'
             ? 'YEU_TO:' + x.maYeuTo
-            : 'CHUA_KHOA:' + x.maDieuKienNguon,
+            : x.loai === 'CHI_NGAY'
+              ? 'CHI_NGAY:' + x.chi
+              : 'CHUA_KHOA:' + x.maDieuKienNguon,
       )
       .sort();
     const found = traces
@@ -1066,7 +1096,7 @@ export async function layChungCuNguonQ11TheoNgay(
         row.duocKetLuanNgay !== false,
     ) ||
     !Array.isArray(result.mucDaKhoaTronNguonQ11) ||
-    result.mucDaKhoaTronNguonQ11.length > 5 ||
+    result.mucDaKhoaTronNguonQ11.length > 6 ||
     new Set(result.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).size !==
       result.mucDaKhoaTronNguonQ11.length ||
     result.mucDaKhoaTronNguonQ11.some(

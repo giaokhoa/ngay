@@ -48,6 +48,12 @@ export function ChungNhanNguonTronMucQ11({
             Kị, không ngày nào không thích hợp theo câu kết Quyển 11. Đây là lời văn của riêng quyển
             này, không phải chứng nhận ngày tốt hay quyền bỏ phép cân và ngoại lệ Quyển 10.
           </p>
+        ) : chungNhan.maMucNguon === 'Q11:SECTION_48' ? (
+          <p>
+            Dọi, lợp nóc nhà tranh: không có dòng Nên riêng. Lời kết Hán{' '}
+            <span lang="zh-Hant">鼓鑄苫蓋無宜日與修造同也</span> — còn có phép đối chiếu với việc tu
+            tạo, chưa khóa đủ Quyển 10 nên không được coi ngày hết Kị là ngày Nên.
+          </p>
         ) : (
           <p>
             Không có mệnh đề Nên gốc; ngày không phạm Kị cũng không tự trở thành ngày Nên. Lời kết
@@ -61,9 +67,11 @@ export function ChungNhanNguonTronMucQ11({
             {' · ' +
               (row.loai === 'TRUC'
                 ? 'Trực ' + row.truc
-                : row.loai === 'YEU_TO'
-                  ? 'Yếu tố ' + row.maYeuTo
-                  : 'Chưa có oracle ngày ' + row.maDieuKienNguon) +
+                : row.loai === 'CHI_NGAY'
+                  ? 'Chi ngày ' + row.chi
+                  : row.loai === 'YEU_TO'
+                    ? 'Yếu tố ' + row.maYeuTo
+                    : 'Chưa có oracle ngày ' + row.maDieuKienNguon) +
               ': ' +
               meaning[row.ketQuaDieuKien]}
           </li>
@@ -82,9 +90,11 @@ export function ChungNhanNguonTronMucQ11({
               {' · ' +
                 (row.loai === 'TRUC'
                   ? 'Trực ' + row.truc
-                  : row.loai === 'YEU_TO'
-                    ? 'Yếu tố ' + row.maYeuTo
-                    : 'Chưa có oracle ngày ' + row.maDieuKienNguon) +
+                  : row.loai === 'CHI_NGAY'
+                    ? 'Chi ngày ' + row.chi
+                    : row.loai === 'YEU_TO'
+                      ? 'Yếu tố ' + row.maYeuTo
+                      : 'Chưa có oracle ngày ' + row.maDieuKienNguon) +
                 ': ' +
                 meaning[row.ketQuaDieuKien]}
             </li>
