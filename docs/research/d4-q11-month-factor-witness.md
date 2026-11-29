@@ -57,7 +57,8 @@ và Q33/Q34 khi thật sự xét người/hướng. `coKyGoc` có thể
 được từ đây tự dựng một row `DuKienPhoChuQ10` đã cân.
 Không bật production `calendar/date-selection`.
 
-Xem [một chỉ mục 73 mục Q11](d4-q11-one-book-index.md),
+Xem [bundle theo ngày Q10/Q11 không tính lại thần sát](d4-q10-q11-one-day-source-bundle.md),
+[một chỉ mục 73 mục Q11](d4-q11-one-book-index.md),
 [raw witness Q11](d4-q11-native-positive-witness.md),
 [Nguyệt yếm ngày thực Q10](d4-q10-pc16-real-day-evidence.md),
 [Vãng vong ngày thực Q10](d4-q10-pc15-real-day-evidence.md).
