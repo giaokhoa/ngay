@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 một ngày, một nguồn Q10/Q11:** [Lấy factor một lần để dựng chứng cứ lịch Q10 + chỉ mục 73 Dụng sự Q11, không tạo verdict từ raw rule chưa cân](research/d4-q10-q11-one-day-source-bundle.md).
+
 > **D4 Q11 Kị theo tháng thực:** [Nguyệt yếm Q4, Vãng vong Q6 là raw Kị từng rule, giữ guard giao tiết và không trộn supplement Q10 vào nguyên văn Q11](research/d4-q11-month-factor-witness.md).
 
 > **D4 một Q11 source index 73 mục:** [Hai cách tra ngày→việc và việc→ngày dùng cùng chứng cứ source-positive, 35 mục chưa có rule không suy thành không Nên](research/d4-q11-one-book-index.md). Chưa phải kết luận chọn ngày.

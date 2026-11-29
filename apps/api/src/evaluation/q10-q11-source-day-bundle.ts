@@ -1,0 +1,68 @@
+import { DungSuService } from '../activities/activities.service';
+import { TinhLichService } from '../calendar/calendar.service';
+import { NgayDanSu } from '../calendar/civil-date';
+import { YeuToNgay } from '../factors/domain/day-factor';
+import { TinhYeuToNgayService } from '../factors/factors.service';
+import { ChungCuPhoChuQ10TuNgay, lapChungCuPhoChuQ10TuNgay } from './q10-calendar-evidence';
+import { ChiMucChungCuNguonQ11, lapChiMucChungCuNguonQ11 } from './q11-native-fact-witness';
+
+export interface BoChungCuQ10Q11TheoNgay {
+  /** Q4/Q6 calendar + date-dependent Q10 guards; NOT Q10 annotated Yi/Ji. */
+  q10: ChungCuPhoChuQ10TuNgay;
+  /** All 73 source sections, with POSITIVE original-rule witnesses only. */
+  q11: ChiMucChungCuNguonQ11;
+  /** One factor service pass used by BOTH Q10 guards and Q11 raw witnesses. */
+  soLanTinhYeuToNgay: 1;
+  phamVi: 'D4_SOURCE_EVIDENCE_ONLY_NO_Q10_BALANCE_OR_DATE_VERDICT';
+}
+
+/**
+ * ONE date -> evidence kernel with two book-led projections:
+ *  - Q10 contextual annotation witnesses (PC15/16/27), and
+ *  - Q11 original individual-rule witnesses ordered by 73 source sections.
+ *
+ * Neither side is input inferred from the output of the other: they reuse
+ * EXACTLY ONE immutable factor-service result, avoiding Q10->Q11 circularity.
+ * The missing Q10 balancing, special exceptions, and incomplete Q11 rules
+ * prohibit conversion of this bundle into a day-selection verdict.
+ */
+export function lapBoChungCuNguonQ10Q11TheoNgay(
+  ngayDanSu: NgayDanSu,
+  muiGio: string,
+  lich: Pick<
+    TinhLichService,
+    'tinhCanChiNgay' | 'tinhChiThangTaiThoiDiem' | 'tinhTruc' | 'tinhTietKhiTrongNgay'
+  >,
+  nguonYeuTo: Pick<TinhYeuToNgayService, 'tinh'>,
+  nguonQuyTac: Pick<DungSuService, 'layQuyTac'>,
+): BoChungCuQ10Q11TheoNgay {
+  let sourceFactors: readonly YeuToNgay[] | undefined;
+  const serviceOnePass: Pick<TinhYeuToNgayService, 'tinh'> = {
+    tinh(boiCanh) {
+      if (sourceFactors) throw new Error('Tính thần sát cho Q10/Q11 lặp lại trong cùng ngày');
+      const evaluated = nguonYeuTo.tinh(boiCanh);
+      sourceFactors = evaluated;
+      return evaluated;
+    },
+  };
+
+  const q10 = lapChungCuPhoChuQ10TuNgay(ngayDanSu, muiGio, lich, serviceOnePass);
+  if (!sourceFactors) throw new Error('Thiếu dữ liệu thần sát Q10/Q11 cùng ngày');
+
+  const canChiNgay = lich.tinhCanChiNgay(ngayDanSu);
+  if (q10.ngay.chiNgay !== canChiNgay.chi) {
+    throw new Error('Can Chi ngày của nguồn Q10/Q11 không nhất quán');
+  }
+
+  const q11 = lapChiMucChungCuNguonQ11(nguonQuyTac, sourceFactors, canChiNgay, {
+    chiThangTheoTiet: q10.ngay.chiThangTaiGiuaNgay,
+    tietKhiDoiChiThangTrongNgay: q10.ngay.tietKhiDoiChiThangTrongNgay,
+  });
+
+  return {
+    q10,
+    q11,
+    soLanTinhYeuToNgay: 1,
+    phamVi: 'D4_SOURCE_EVIDENCE_ONLY_NO_Q10_BALANCE_OR_DATE_VERDICT',
+  };
+}
