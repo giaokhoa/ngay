@@ -140,6 +140,8 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       'Q11:SECTION_13',
       'Q11:SECTION_14',
       'Q11:SECTION_17',
+      'Q11:SECTION_25',
+      'Q11:SECTION_26',
       'Q11:SECTION_30',
       'Q11:SECTION_31',
       'Q11:SECTION_37',
@@ -618,6 +620,89 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     expect(proof.cacMenhDeNen[0]?.ketQuaDieuKien).not.toBe('CHUA_DU_CHUNG_CU');
     expect(proof.cacMenhDeKy.every((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU')).toBe(true);
     expect(jie.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).not.toContain('Q11:SECTION_13');
+  });
+
+  it('§25/§26 marriage source-only: exact 14/12 Yi and 20 Ji with fixed Ngũ Hợp/Ngũ Ly/Bát Chuyên', () => {
+    for (const h of [
+      {
+        id: 'Q11:SECTION_25',
+        name: '結婚姻',
+        page: '13a',
+        viet: 850,
+        extra: true,
+        nen: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳民日三合天喜六合五合',
+      },
+      {
+        id: 'Q11:SECTION_26',
+        name: '納采問名',
+        page: '13b',
+        viet: 851,
+        extra: false,
+        nen: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳民日三合天喜',
+      },
+    ] as const) {
+      const response = ctrl().xemChungCuNgay('2026-11-29', tz, h.id);
+      const row = response.chiTietMucDaChon!;
+      const cert = row.chungNhanTronMenhDeNguon!;
+      expect(row).toMatchObject({
+        maMucNguon: h.id,
+        tenHan: h.name,
+        soDieuKienNenNguon: 0,
+        soDieuKienKyNguon: 0,
+        nenNguonTungRule: [],
+        kyNguonTungRule: [],
+        duocKetLuanNgay: false,
+      });
+      expect(cert).toMatchObject({
+        maMucNguon: h.id,
+        tenHan: h.name,
+        trangViet: h.viet,
+        trangHanMoDau: h.page,
+        chuHanNen: h.nen,
+        chuHanKy:
+          '忌月建月破平日收日滿日閉日劫煞災煞月煞月刑月害月厭大時天吏四廢四忌四窮五墓五離八專',
+        soMenhDeKyGoc: 20,
+        daKhoaVanBanHaiChungBan: true,
+        daKhoaToanBoMucQ11TrongNgay: true,
+        trangThai: 'DA_KHOA_MENH_DE_TRONG_NGAY',
+        duocKetLuanNgay: false,
+      });
+      expect(cert.cacMenhDeNen).toHaveLength(h.extra ? 14 : 12);
+      expect(cert.cacMenhDeKy).toHaveLength(20);
+      expect(cert.cacMenhDeKy[18]?.chuHan).toBe('五離');
+      expect(cert.cacMenhDeKy[19]?.chuHan).toBe('八專');
+      if (h.extra) expect(cert.cacMenhDeNen[13]?.chuHan).toBe('五合');
+      expect(
+        [...cert.cacMenhDeNen, ...cert.cacMenhDeKy].every(
+          (x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU',
+        ),
+      ).toBe(true);
+      expect(response.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).toContain(h.id);
+      expect(row.lyDoChuaDuKetLuan).toContain('Q11_CHUA_CO_CROSSWALK');
+      expect(row.lyDoChuaDuKetLuan).toContain('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE');
+      expect(response.duocKetLuanNgay).toBe(false);
+      expect(response).not.toHaveProperty('ngayTot');
+
+      const changed = tinhNgayDanSuTaiMuiGio(terms.tinhThoiDiemTietKhi(2026, TietKhi.LAP_DONG), tz);
+      const jie = ctrl().xemChungCuNgay(changed, tz, h.id);
+      const proof = jie.chiTietMucDaChon!.chungNhanTronMenhDeNguon!;
+      expect(proof.trangThai).toBe('CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET');
+      expect(
+        proof.cacMenhDeNen.slice(0, 12).every((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU'),
+      ).toBe(true);
+      if (h.extra) {
+        expect(proof.cacMenhDeNen[12]?.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
+        expect(proof.cacMenhDeNen[13]?.ketQuaDieuKien).not.toBe('CHUA_DU_CHUNG_CU');
+      }
+      expect(
+        proof.cacMenhDeKy.slice(0, 18).every((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU'),
+      ).toBe(true);
+      expect(proof.cacMenhDeKy[18]?.ketQuaDieuKien).not.toBe('CHUA_DU_CHUNG_CU');
+      expect(proof.cacMenhDeKy[19]?.ketQuaDieuKien).not.toBe('CHUA_DU_CHUNG_CU');
+      expect(proof.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+      expect(jie.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).not.toContain(h.id);
+      expect(jie.duocKetLuanNgay).toBe(false);
+    }
   });
 
   it('§23/§24 source-only: 18/19 Yi and 15 Ji, but four non-aliased Yi remain UNKNOWN', () => {
@@ -1488,7 +1573,7 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
     >;
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanNen).toBe('宜成日開日');
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanKy).toBe('忌無');
-    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(16);
+    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(18);
     expect(fullResponse.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
       'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
     );
@@ -1500,6 +1585,18 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
         '忌月破平日收日滿日閉日劫煞災煞月煞月刑月厭大時天吏四廢',
       ],
       ['Q11:SECTION_07', '覃恩肆赦', '宜天徳月徳天徳合月徳合天恩天赦天願王日開日', '忌無'],
+      [
+        'Q11:SECTION_25',
+        '結婚姻',
+        '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳民日三合天喜六合五合',
+        '忌月建月破平日收日滿日閉日劫煞災煞月煞月刑月害月厭大時天吏四廢四忌四窮五墓五離八專',
+      ],
+      [
+        'Q11:SECTION_26',
+        '納采問名',
+        '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳民日三合天喜',
+        '忌月建月破平日收日滿日閉日劫煞災煞月煞月刑月害月厭大時天吏四廢四忌四窮五墓五離八專',
+      ],
       [
         'Q11:SECTION_23',
         '上官赴任',
