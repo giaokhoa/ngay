@@ -2,6 +2,7 @@ import { CanChi } from '../calendar/domain/sexagenary-cycle';
 import { TinhLichService } from '../calendar/calendar.service';
 import { QUY_TAC_NHAP_HOC } from '../activities/nhap-hoc-rules';
 import { QUY_TAC_CHUA_MAT } from '../activities/chua-mat-rules';
+import { QUY_TAC_DI_THUYEN_VUOT_SONG_NUOC } from '../activities/di-thuyen-vuot-song-nuoc-rules';
 import { QUY_TAC_QUET_DON_NHA_CUA } from '../activities/quet-don-nha-cua-rules';
 import { QUY_TAC_TROC_NA_BAT_BO } from '../activities/troc-na-bat-bo-rules';
 import { QuyTacDungSu } from '../activities/activity-rule';
@@ -308,6 +309,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
       'Q11:SECTION_48': [], // 苫蓋, Q10 天火=Q6 災煞 plus 午日; no vertical
       'Q11:SECTION_59': QUY_TAC_QUET_DON_NHA_CUA,
       'Q11:SECTION_64': QUY_TAC_TROC_NA_BAT_BO,
+      'Q11:SECTION_67': QUY_TAC_DI_THUYEN_VUOT_SONG_NUOC,
     };
     const bookRules = bookContracts[row.maMucNguon];
     const expectedWholeSource = bookRules

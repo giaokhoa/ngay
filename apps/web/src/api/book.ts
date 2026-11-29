@@ -755,6 +755,21 @@ const originalNguonTronMucQ11: Readonly<
     ],
     ji: [],
   },
+  'Q11:SECTION_67': {
+    name: '乘船渡水',
+    hanPage: '24a',
+    vietPage: 861,
+    nen: null,
+    ky: '忌招搖咸池八風九坎觸水龍',
+    yi: [],
+    ji: [
+      { chuHan: '招搖', loai: 'YEU_TO', ma: 'CHIEU_DIEU' },
+      { chuHan: '咸池', loai: 'YEU_TO', ma: 'DAI_THOI' },
+      { chuHan: '八風', loai: 'YEU_TO', ma: 'BAT_PHONG' },
+      { chuHan: '九坎', loai: 'YEU_TO', ma: 'CUU_KHAM' },
+      { chuHan: '觸水龍', loai: 'YEU_TO', ma: 'XUC_THUY_LONG' },
+    ],
+  },
   'Q11:SECTION_64': {
     name: '捕捉',
     hanPage: '23b',
@@ -1110,7 +1125,7 @@ export async function layChungCuNguonQ11TheoNgay(
         row.duocKetLuanNgay !== false,
     ) ||
     !Array.isArray(result.mucDaKhoaTronNguonQ11) ||
-    result.mucDaKhoaTronNguonQ11.length > 6 ||
+    result.mucDaKhoaTronNguonQ11.length > 7 ||
     new Set(result.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).size !==
       result.mucDaKhoaTronNguonQ11.length ||
     result.mucDaKhoaTronNguonQ11.some(

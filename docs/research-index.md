@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q11 §67 ĐI THUYỀN VƯỢT SÔNG NƯỚC — TRỌN NGUỒN NĂM KỊ:** [Việt T1 tr.861/Hán Q11 WYG_011-24a, không Nên, Chiêu Diêu Q4/Hàm Trì Q6/Bát Phong–Cửu Khảm–Xúc Thủy Long Q5](research/d4-q11-cross-water-section-67.md). 720 tổ hợp, 365 ngày, 36 giao tiết; **8/73 Q11 đủ chữ**, **7/73 đủ điều kiện ngày ổn định**, Q10 0/31 full-day. Không khuyên chọn ngày.
+
 > **D4 Q10 PC10 NGÀY DẬU / YẾN TIỆC — CHÚC MỪNG:** [Việt T1 tr.835 và 848; Hán WYG_010-74b / Q11 §§15–16](research/d4-q10-pc10-banquet-award-source-day-scope.md). Có bốn quan hệ ở cùng kernel PC09/10/11, nhưng chỉ là chứng cứ ngày và phạm vi; không thực thi bỏ Nên hay chọn ngày.
 
 > **D4 §48 苫蓋 — DỌI, LỢP NÓC NHÀ TRANH:** [Việt T1 p856, Hán Q11 WYG_011-19b: Kị 天火/Thiên Hỏa và 午日/Ngọ nhật; Q10 Việt p800/Hán 40b đồng nhất việc và tên Tai Sát; Q6 Việt p486 khóa bảng tháng/ngày](research/d4-q11-roof-cover-section-48.md). **7/73 Q11 trọn văn bản**, **6/73 đủ điều kiện nguồn trên ngày ổn định**, 0/31 Q10 full-day oracle. Không tạo vertical mới hoặc cho ngày tốt từ vắng Kị.

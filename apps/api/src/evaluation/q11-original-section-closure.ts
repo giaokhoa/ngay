@@ -10,6 +10,7 @@ import {
   layDacTaYeuToThangDaKhoaQ11,
 } from '../factors/q11-monthly-verified-registry';
 import { kiemTraYeuToTheoChiThangDaKhoa } from '../factors/monthly-source-proof';
+import { layDacTaNguonQ5MoRong, kiemTraNguonQ5MoRong } from '../factors/q5-extended-source-proof';
 import { layDacTaYeuToTrucDaKhoaQ11 } from '../factors/q11-officer-verified-registry';
 import { MucNguonDungSuQ11 } from '../sources/hiep-ky-q11-73-sections';
 import { layNguyenVanHanMucQ11 } from '../sources/hiep-ky-q11-han-clause-ledger';
@@ -151,6 +152,23 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
       { chuHan: '收日', loai: 'TRUC', truc: ThapNhiTruc.THU },
     ],
     dieuKienKy: [{ chuHan: '往亡', loai: 'YEU_TO', maYeuTo: MaYeuTo.VANG_VONG }],
+  },
+  {
+    maMucNguon: 'Q11:SECTION_67',
+    tieuDeHan: '乘船渡水',
+    trangHanMoDau: '24a',
+    trangViet: 861,
+    nenHan: null,
+    kyHan: '忌招搖咸池八風九坎觸水龍',
+    phepBienDich: 'RULE_GOC',
+    dieuKienNen: [],
+    dieuKienKy: [
+      { chuHan: '招搖', loai: 'YEU_TO', maYeuTo: MaYeuTo.CHIEU_DIEU },
+      { chuHan: '咸池', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAI_THOI },
+      { chuHan: '八風', loai: 'YEU_TO', maYeuTo: MaYeuTo.BAT_PHONG },
+      { chuHan: '九坎', loai: 'YEU_TO', maYeuTo: MaYeuTo.CUU_KHAM },
+      { chuHan: '觸水龍', loai: 'YEU_TO', maYeuTo: MaYeuTo.XUC_THUY_LONG },
+    ],
   },
 ]);
 
@@ -300,6 +318,82 @@ function chungNhanDungYeuToNguon(
     return proof.coYeuTo;
   }
 
+  if (code === MaYeuTo.CHIEU_DIEU || code === MaYeuTo.DAI_THOI || code === MaYeuTo.CUU_KHAM) {
+    // Source §67: Q4 招搖 Việt I p353, Q6 咸池 alias 大時 p496,
+    // Q5 九坎 p442. All MONTHLY, so changing Jie is UNKNOWN.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const original = layDacTaYeuToThangDaKhoaQ11(code);
+    const expected =
+      code === MaYeuTo.CHIEU_DIEU
+        ? { book: 4, han: '招搖', page: 353 }
+        : code === MaYeuTo.DAI_THOI
+          ? { book: 6, han: '大時', page: 496 }
+          : { book: 5, han: '九坎', page: 442 };
+    const definitions = original?.danhMuc.filter((x) => x.ma === code);
+    const definition = definitions?.[0];
+    if (
+      !original ||
+      original.tenHan !== expected.han ||
+      original.quyen !== expected.book ||
+      definitions?.length !== 1 ||
+      !definition ||
+      definition.nguon.length !== 2 ||
+      !definition.nguon.every(
+        (ref) => ref.daXacMinh && ref.quyen === expected.book && ref.tenGoc === expected.han,
+      ) ||
+      !definition.nguon.some(
+        (ref) =>
+          ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === expected.page,
+      ) ||
+      !definition.nguon.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN)
+    ) {
+      throw new Error('Q11 §67 mất bảng tháng Hán/Việt của 招搖/咸池/九坎');
+    }
+    if (code === MaYeuTo.DAI_THOI && !definition.tenKhac.includes('Hàm Trì')) {
+      throw new Error('Q11 §67 咸池 không còn đồng nhất 大時 theo Quyển 6');
+    }
+    const proof = kiemTraYeuToTheoChiThangDaKhoa(original, yeuTo, chiThangTheoTiet, canChiNgay.chi);
+    if (!proof.daKhoaNguon) {
+      throw new Error('Q11 §67 bảng ngày gốc Q4/Q5/Q6 không khớp factor');
+    }
+    return proof.coYeuTo;
+  }
+
+  if (code === MaYeuTo.BAT_PHONG || code === MaYeuTo.XUC_THUY_LONG) {
+    // Q5 八風: seasonal CanChi pairs, Việt I p446.
+    // Q5 觸水龍: fixed 丙子,癸未,癸丑, Việt I p447.
+    if (code === MaYeuTo.BAT_PHONG && context.tietKhiDoiChiThangTrongNgay.length) {
+      return undefined;
+    }
+    const original = layDacTaNguonQ5MoRong(code);
+    const expected =
+      code === MaYeuTo.BAT_PHONG
+        ? { han: '八風', page: 446, method: 'TAP_CAN_CHI_THEO_MUA' }
+        : { han: '觸水龍', page: 447, method: 'CAN_CHI_CO_DINH' };
+    if (
+      !original ||
+      original.ma !== code ||
+      original.tenHan !== expected.han ||
+      original.phuongPhap !== expected.method ||
+      original.dinhNghia.nguon.length !== 2 ||
+      !original.dinhNghia.nguon.every(
+        (ref) => ref.daXacMinh && ref.quyen === 5 && ref.tenGoc === expected.han,
+      ) ||
+      !original.dinhNghia.nguon.some(
+        (ref) =>
+          ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === expected.page,
+      ) ||
+      !original.dinhNghia.nguon.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN)
+    ) {
+      throw new Error('Q11 §67 thiếu bảng Q5 八風/觸水龍 đã khóa');
+    }
+    const proof = kiemTraNguonQ5MoRong(original, yeuTo, canChiNgay, chiThangTheoTiet);
+    if (!proof.daKhoaNguon || !proof.coPhepDocNgay) {
+      throw new Error('Q11 §67 nguồn Q5 Bát Phong/Xúc Thủy Long không đúng ngày');
+    }
+    return proof.coYeuTo;
+  }
+
   if (code === MaYeuTo.NGU_LY) {
     // Q5 五離 alias 除神: precisely the two 申酉 days, independent
     // of the solar-term month, Vietnamese I p460 / Hán WYG_005-58a.
@@ -425,7 +519,7 @@ export function chungNhanTronMenhDeNguonQ11(
         layDauHieuNguPhapHanMucQ11(muc.maMucNguon)?.dauHieu.find(
           (x) => x.loai === 'KHONG_CO_DONG_NEN_RIENG',
         )?.chuHanNguon !==
-          (contract.maMucNguon === 'Q11:SECTION_30'
+          (['Q11:SECTION_30', 'Q11:SECTION_67'].includes(contract.maMucNguon)
             ? '遠迴乘船渡水無宜日'
             : contract.maMucNguon === 'Q11:SECTION_48'
               ? '鼓鑄苫蓋無宜日'
