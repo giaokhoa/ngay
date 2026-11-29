@@ -10,8 +10,7 @@ import { ThapNhiTruc } from '../calendar/domain/twelve-officer';
 import { tinhThapNhiTruc } from '../calendar/twelve-officer';
 import { DINH_NGHIA_O_PHE, DINH_NGHIA_O_PHE_DOI } from '../factors/an-tang-factor-definitions';
 import { kiemTraYeuToTheoChiThangDaKhoa } from '../factors/monthly-source-proof';
-import { DINH_NGHIA_YEU_TO_QUAN_HE_THANG_QUYEN_4 } from '../factors/q4-shared-position-definitions';
-import { DINH_NGHIA_BLOCKER_CUOI_HOI_QUYEN_6 } from '../factors/q6-wedding-blocker-definitions';
+import { layDacTaYeuToThangDaKhoaQ11 } from '../factors/q11-monthly-verified-registry';
 import { MaYeuTo } from '../factors/domain/factor-code';
 import { YeuToNgay } from '../factors/domain/day-factor';
 import {
@@ -101,7 +100,7 @@ export interface ChungCuTungRuleQ11 {
  *
  * This stage admits independently checked Q5 fixed Can-Chi factors
  * 鳴吠/鳴吠對. With a verified solar-term month witness, it can ALSO
- * admit Q4 月厭 and Q6 往亡 from their pinned 12×12 tables. Even with
+ * admit Q4 月厭, Q6 往亡 and the 11 source-oracled Q6 monthly factors. Even with
  * both classes, it admits Q4 建除 twelve-officer source rules only when
  * the entire day's solar-term month branch is stable. It also admits
  * original Q11 rules for a fixed day stem/branch from the SAME shared
@@ -278,14 +277,14 @@ export function layChungCuTungRuleNguonQ11(
 
     const code = rule.dieuKien.ma;
     const q5 = code === MaYeuTo.O_PHE || code === MaYeuTo.O_PHE_DOI;
-    const q4 = code === MaYeuTo.NGUYET_YEM;
-    const q6 = code === MaYeuTo.VANG_VONG;
-    if (!q5 && !q4 && !q6) {
+    const monthlySpec = layDacTaYeuToThangDaKhoaQ11(code);
+    if (!q5 && !monthlySpec) {
       soRuleChuaDuPhuongPhap += 1;
       continue;
     }
-    if ((q4 || q6) && (!chiThang || chiThang.tietKhiDoiChiThangTrongNgay.length)) {
-      // Midday month branch cannot certify an entire civil day at Jie.
+    if (monthlySpec && (!chiThang || chiThang.tietKhiDoiChiThangTrongNgay.length)) {
+      // A month-changing Jie invalidates EVERY whole-day monthly witness,
+      // not only 月厭 and 往亡. Fixed Q5 Can-Chi witnesses remain independent.
       soRuleChuaDuPhuongPhap += 1;
       continue;
     }
@@ -319,21 +318,7 @@ export function layChungCuTungRuleNguonQ11(
       }
     } else {
       const proof = kiemTraYeuToTheoChiThangDaKhoa(
-        q4
-          ? {
-              ma: MaYeuTo.NGUYET_YEM,
-              ten: 'Nguyệt Yếm',
-              quyen: 4,
-              tenHan: '月厭',
-              danhMuc: DINH_NGHIA_YEU_TO_QUAN_HE_THANG_QUYEN_4,
-            }
-          : {
-              ma: MaYeuTo.VANG_VONG,
-              ten: 'Vãng Vong',
-              quyen: 6,
-              tenHan: '往亡',
-              danhMuc: DINH_NGHIA_BLOCKER_CUOI_HOI_QUYEN_6,
-            },
+        monthlySpec!,
         yeuTo,
         chiThang!.chiThangTheoTiet,
         canChiNgay.chi,
