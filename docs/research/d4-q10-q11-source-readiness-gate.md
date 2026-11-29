@@ -33,3 +33,5 @@ Trong `traChungCuHaiChieuQ11`, ngày→việc có `congNguonMucCoChungCu` (theo 
 **Đã kiểm cú pháp không Nên:** [§37 療目](d4-q11-negative-only-section-37.md) giữ nguyên lý do Q11_NGUON_KHONG_CO_DONG_NEN_RIENG_XEM_LOI_KET ngay cả khi chứng nhận đủ toàn nguyên văn Q11; đồng thời luôn chặn Q10. Không suy Nên từ việc Kị không khớp.
 
 **§38 針刺 chưa có vertical:** [mục gốc riêng không có Nên, Kị 血支/血忌](d4-q11-unmapped-source-only-section-38.md). Huyết Kị có tên nguyên thư nhưng chưa đủ oracle ngày, cổng ghi Q11_SECTION_38_HUYET_KI_CHUA_CO_ORACLE_NGAY và giữ cả nguồn Q11/Q10 chưa kết luận. Không lấy việc Huyết Chi không khớp làm vắng tất cả Kị.
+
+**Liên thông ngày Can/Chi Q10 PC09/PC11:** [tài liệu nguồn ngày/phạm vi](d4-q10-pc09-pc11-source-day-scope.md) ghi rõ TRUE chỉ là khớp Chi Tỵ/Can Đinh và đúng việc con; luôn duocPhepBoChuNen=false, duocKetLuanNgay=false khi cân Q10 chưa có full-day oracle.

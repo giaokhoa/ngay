@@ -37,3 +37,5 @@ Kiểm riêng **toàn bộ 60 Can Chi** (Chi Mão xuất hiện 5 lần, Can Nh�
 **Đây không phải oracle trọn khoản PC08**: chưa chứng minh mọi dạng ngày/phạm vi Kị trong Q11 §56, chưa chứng minh phép cân cát–hung/ưu tiên/ngoại lệ Q10, chưa kiểm song bản từng mệnh đề. **0/31 full-day-oracles Q10 vẫn bị chặn** và mọi `duocKetLuanNgay=false`. Không thay lựa chọn ngày production.
 
 Tham chiếu [bốn câu Q11 có phạm vi](d4-q11-scoped-source-propositions.md), [nguồn nguyên văn Q10](d1-q10-31-verbatim-han-integrity.md), [một danh tính liên quyển](d4-q10-q11-original-section-identity.md), [thiết kế hệ thống](../system-blueprint.md).
+
+**Các khoản cùng đại số Can Chi tiếp theo:** [Q10 PC09/PC11: ngày Tỵ Kị xuất hành và ngày Đinh Kị cạo tóc, ảnh hưởng việc con của §19/22/34](d4-q10-pc09-pc11-source-day-scope.md). Cùng AST dùng cho PC08 nhưng là phép đọc chữ ngày/phạm vi nguồn, không cho phép bỏ chú Nên hoặc kết luận.

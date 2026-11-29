@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 PHÔ CHÚ Q10 PC09/PC11 THEO ĐIỀU KIỆN CAN CHI VÀ VIỆC CON:** [Ngày Tỵ: Kị 出行, không chú Nên 出師/遣使; ngày Đinh: Kị 剃頭, không chú Nên 整容, trang Việt T1 835/Hán WYG_010-74a/b, giữ 3 liên hệ 2 khoản và 3 mục Q11 §19/22/34](research/d4-q10-pc09-pc11-source-day-scope.md). Chỉ là nguồn ngày/phạm vi, **chưa** được phép thực hiện Phô chú hay chọn ngày.
+
 > **D4 KHOẢNG TIẾT KHÍ Q11 (SOURCE-ONLY):** [§63/65/66, Việt Tập I tr.860 và Hán WYG_011-23b/24a: chứng minh sau/trước tiết khí, kiểm ngày ranh theo múi giờ, giữ UNKNOWN khi giao tiết](research/d4-q11-seasonal-source-intervals.md). Chưa sinh Nên từ token ngày, chưa nối vào bundle/API, không nâng độ phủ mục trọn nguồn.
 
 > **D4 NGUYÊN MỤC KHÔNG CÓ VERTICAL VÀ CHƯA KHÓA ORACLE:** [§38 針刺 Châm cứu, Tập I tr.854 / Hán WYG_011-16b: không Nên, Kị 血支 (Huyết Chi=Bế Q4) và 血忌 (Huyết Kị còn UNKNOWN)](research/d4-q11-unmapped-source-only-section-38.md). Có **5/73 trọn chữ Nên/Kị hai bản**, **chỉ 4/73 đủ kiểm tất cả điều kiện Q11 trên ngày ổn định**, không có ngày được kết luận do Q10 còn thiếu. Không tạo vertical thứ 39.

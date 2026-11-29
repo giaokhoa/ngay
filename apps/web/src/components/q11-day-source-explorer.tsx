@@ -6,6 +6,7 @@ import type {
   ChungCuNgayQ11Api,
   MenhDeCoPhamViQ11Api,
   QuanHeNguonPhamViQ10Q11Api,
+  QuanHeCanChiNguonPC09PC11Api,
   ChungNhanTronMenhDeNguonQ11Api,
   CauGhepNguonQ11Api,
 } from '../api/book';
@@ -150,6 +151,45 @@ export function ChungCuLienHePhamViQ10Q11({
             <span lang="zh-Hant">{r.chuHanMucQ11}</span>
             {' · ' + status[r.ketQuaDieuKienNguon]}
             {' · Chưa được phép phô chú'}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Source-locked Q10 PC09/PC11: true means ONLY the day predicate matches. */
+export function ChungCuQuanHePC09PC11Q10Q11({
+  lienHe,
+}: {
+  lienHe: readonly QuanHeCanChiNguonPC09PC11Api[];
+}) {
+  if (!lienHe.length) return null;
+  const status = {
+    KHOP_DIEU_KIEN: 'Chi/Can ngày khớp điều kiện nguyên văn',
+    KHONG_KHOP_DIEU_KIEN: 'Chi/Can ngày không khớp điều kiện nguyên văn',
+    CHUA_DU_CHUNG_CU: 'Chưa đủ chứng cứ Can Chi ngày',
+  } as const;
+  return (
+    <div className="lk-pc09-11-source-links">
+      <strong>Liên hệ Phô chú Quyển 10 khoản 09/11 theo đúng việc con:</strong>
+      <p>
+        Đây chỉ là phép đọc câu Hán và điều kiện ngày, không phải kết luận một công việc là Nên hay
+        Kị. Còn thiếu toàn bộ phép cân,
+        <strong> không được xóa chú Nên hoặc kết luận chọn ngày.</strong>
+      </p>
+      <ul>
+        {lienHe.map((r) => (
+          <li key={r.maKhoanQ10 + ':' + r.viecConDichKhongChuNenHan}>
+            <span lang="zh-Hant">{r.chuThaoTacQ10Han}</span>
+            {' · Điều kiện Kị được dẫn từ Q11: '}
+            <span lang="zh-Hant">{r.chuDieuKienKyQ11Han}</span>
+            {' · Việc nguồn '}
+            <span lang="zh-Hant">{r.viecConKyHan}</span>
+            {' → việc không ghi Nên '}
+            <span lang="zh-Hant">{r.viecConDichKhongChuNenHan}</span>
+            {' · ' + status[r.ketQuaDieuKienNgayNguon]}
+            {' · Không được phép phô chú'}
           </li>
         ))}
       </ul>
@@ -391,6 +431,9 @@ export function TraChungCuNguonQ11TheoNgay({ muc }: { muc: readonly MucNguonQ11[
                 <ChungCuCauGhepNguonQ11 menhDe={ketQua.chiTietMucDaChon.menhDeToHop} />
                 <ChungCuLienHePhamViQ10Q11
                   lienHe={ketQua.chiTietMucDaChon.lienHeNguonQ10TheoViecCon}
+                />
+                <ChungCuQuanHePC09PC11Q10Q11
+                  lienHe={ketQua.chiTietMucDaChon.lienHeKhongChuNenPC09PC11}
                 />
                 {[
                   ...ketQua.chiTietMucDaChon.nenNguonTungRule,

@@ -9,6 +9,7 @@ import { DauVetDieuKienNguonQ11 } from '../evaluation/q11-native-fact-witness';
 import { CauGhepNguonQ11 } from '../evaluation/q11-compound-source-proposition';
 import { ChungCuMenhDeCoPhamViNguonQ11 } from '../evaluation/q11-source-proposition';
 import { QuanHeNguonCoPhamViQ10Q11 } from '../evaluation/q10-q11-scoped-clause-crosswalk';
+import { QuanHeNgayKhongChuNenQ10Q11 } from '../evaluation/q10-q11-pc09-pc11-source-day-clauses';
 import { ChungNhanTronMenhDeNguonQ11 } from '../evaluation/q11-original-section-closure';
 import { traChungCuHaiChieuQ11 } from '../evaluation/q11-dual-source-query';
 import { MUC_NGUON_PHO_CHU_Q10 } from './hiep-ky-q10-pho-chu';
@@ -29,6 +30,7 @@ export interface ChiTietChungCuMucCongKhaiQ11 extends MucChungCuNguonCongKhaiQ11
   menhDeCoPhamVi: readonly ChungCuMenhDeCoPhamViNguonQ11[];
   menhDeToHop: readonly CauGhepNguonQ11[];
   lienHeNguonQ10TheoViecCon: readonly QuanHeNguonCoPhamViQ10Q11[];
+  lienHeKhongChuNenPC09PC11: readonly QuanHeNgayKhongChuNenQ10Q11[];
   chungNhanTronMenhDeNguon: ChungNhanTronMenhDeNguonQ11 | null;
   soRuleChuaDuNguon: number;
   soRuleChuaDuPhuongPhap: number;
@@ -63,6 +65,8 @@ export interface ChungCuNgayNguonQ11CongKhai {
     duocKetLuanNgay: false;
   }[];
   /** Original Q11 source-only proof, not Q10 final Yi/Ji or a selected date. */
+  /** Three Q10 PC09/11 source-only contextual operations for this day. */
+  lienHeNgayCanChiQ10Q11: readonly QuanHeNgayKhongChuNenQ10Q11[];
   mucDaKhoaTronNguonQ11: readonly {
     maMucNguon: string;
     tenHan: string;
@@ -161,6 +165,7 @@ export class ChungCuNguonQ11CongKhaiController {
         menhDeCoPhamVi: detail.menhDeCoPhamVi,
         menhDeToHop: detail.menhDeToHop,
         lienHeNguonQ10TheoViecCon: data.theoViec.lienHeNguonQ10TheoNgay[0]!.lienHeNguonQ10,
+        lienHeKhongChuNenPC09PC11: data.theoViec.lienHePC09PC11TheoNgay[0]!.lienHe,
         chungNhanTronMenhDeNguon: detail.chungNhanTronMenhDeNguon,
         soRuleChuaDuNguon: detail.soRuleChuaDuNguon,
         soRuleChuaDuPhuongPhap: detail.soRuleChuaDuPhuongPhap,
@@ -177,6 +182,7 @@ export class ChungCuNguonQ11CongKhaiController {
       mucCoChungCuTungRule,
       mucCoCauPhamVi,
       mucCoCauGhep,
+      lienHeNgayCanChiQ10Q11: entry.lienHeNgayCanChiQ10Q11,
       mucDaKhoaTronNguonQ11,
       soMucChuaCoCrosswalk: entry.soMucChuaCoQuyTacNguon,
       chiTietMucDaChon,
