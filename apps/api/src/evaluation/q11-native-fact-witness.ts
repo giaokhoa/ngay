@@ -1,6 +1,7 @@
 import { QuyTacDungSu, TacDongDungSu } from '../activities/activity-rule';
 import { DungSuService } from '../activities/activities.service';
 import { CanChi } from '../calendar/domain/sexagenary-cycle';
+import { NgayDanSu, soSanhNgayDanSu } from '../calendar/civil-date';
 import { DiaChi } from '../calendar/domain/earthly-branch';
 import { ThienCan } from '../calendar/domain/heavenly-stem';
 import { TietKhi } from '../calendar/domain/solar-term';
@@ -30,20 +31,37 @@ export interface ChungCuChiThangQ11 {
 }
 
 /**
+ * Lunar day-of-month from the SHARED civil-date new-moon ephemeris.
+ * The local civil day containing sóc is day 1 even when sóc is after noon.
+ * No independent lunar calendar or month/year prediction is introduced.
+ */
+export interface ChungCuNgayAmQ11 {
+  ngayDanSu: NgayDanSu;
+  ngayTrongThang: number;
+  ngaySoc: NgayDanSu;
+  ngaySocKeTiep: NgayDanSu;
+  muiGio: string;
+}
+
+/**
  * A single independently matched Q11 condition, not a final 宜/忌 verdict.
  * Q4 建除 twelve-officer witnesses intentionally do not invent factor refs.
  */
 export interface DauVetDieuKienNguonQ11 {
   maRule: string;
-  loaiDieuKien: 'YEU_TO' | 'TRUC' | 'CHI_NGAY' | 'CAN_NGAY';
+  loaiDieuKien: 'YEU_TO' | 'TRUC' | 'CHI_NGAY' | 'CAN_NGAY' | 'NGAY_AM';
   maYeuTo?: MaYeuTo;
   maTruc?: ThapNhiTruc;
   maChiNgay?: DiaChi;
   maCanNgay?: ThienCan;
+  maNgayAm?: number;
   tacDong: TacDongDungSu;
   nguonQ11: readonly ThamChieuNguon[];
   nguonYeuTo: readonly ThamChieuNguon[];
-  nguonLich?: readonly ['Q4:建除十二神'] | readonly ['LICH:CAN_CHI_NGAY_DAN_SU'];
+  nguonLich?:
+    | readonly ['Q4:建除十二神']
+    | readonly ['LICH:CAN_CHI_NGAY_DAN_SU']
+    | readonly ['LICH:NGAY_AM_THEO_SOC_MUI_GIO'];
 }
 
 /** Prior API name retained for existing witness consumers. */
@@ -76,8 +94,10 @@ export interface ChungCuTungRuleQ11 {
  * both classes, it admits Q4 建除 twelve-officer source rules only when
  * the entire day's solar-term month branch is stable. It also admits
  * original Q11 rules for a fixed day stem/branch from the SAME shared
- * civil-date Can-Chi calculation. It cannot prove NEGATIVE absence,
- * remaining complex Q11 rules, completeness or Q10 precedence.
+ * civil-date Can-Chi calculation. Lunar-month day-number rules are
+ * sourced from the SAME local new-moon ephemeris when a lunar witness
+ * is supplied. It cannot prove NEGATIVE absence, remaining complex
+ * Q11 rules, completeness or Q10 precedence.
  */
 export function layChungCuTungRuleNguonQ11(
   muc: MucNguonDungSuQ11,
@@ -85,6 +105,7 @@ export function layChungCuTungRuleNguonQ11(
   yeuTo: readonly YeuToNgay[],
   canChiNgay: CanChi,
   chiThang?: Readonly<ChungCuChiThangQ11>,
+  ngayAm?: Readonly<ChungCuNgayAmQ11>,
 ): ChungCuTungRuleQ11 {
   const nen: DauVetYeuToNguonQ11[] = [];
   const ky: DauVetYeuToNguonQ11[] = [];
@@ -144,6 +165,42 @@ export function layChungCuTungRuleNguonQ11(
         nguonQ11: rule.nguon,
         nguonYeuTo: [],
         nguonLich: ['LICH:CAN_CHI_NGAY_DAN_SU'],
+      };
+      if (rule.tacDong === TacDongDungSu.NEN) nen.push(trace);
+      else if (rule.tacDong === TacDongDungSu.KY) ky.push(trace);
+      continue;
+    }
+    // Source Q11 lunar day-of-month conditions (每月十二日/十五日 etc).
+    // The calendar treats the civil day containing astronomical sóc as 1,
+    // NOT the last moon instant relative to noon. Here only one ALREADY
+    // established lunar witness can be used; no astronomical recalculation.
+    if (rule.dieuKien.loai === 'NGAY_AM') {
+      if (!ngayAm) {
+        soRuleChuaDuPhuongPhap += 1;
+        continue;
+      }
+      if (
+        !Number.isInteger(ngayAm.ngayTrongThang) ||
+        ngayAm.ngayTrongThang < 1 ||
+        ngayAm.ngayTrongThang > 30 ||
+        !ngayAm.muiGio ||
+        !ngayAm.ngayDanSu ||
+        !ngayAm.ngaySoc ||
+        !ngayAm.ngaySocKeTiep ||
+        soSanhNgayDanSu(ngayAm.ngayDanSu, ngayAm.ngaySoc) + 1 !== ngayAm.ngayTrongThang ||
+        soSanhNgayDanSu(ngayAm.ngayDanSu, ngayAm.ngaySocKeTiep) >= 0
+      ) {
+        throw new Error('Chứng cứ ngày âm Q11 không hợp lệ');
+      }
+      if (rule.dieuKien.ngay !== ngayAm.ngayTrongThang) continue;
+      const trace: DauVetDieuKienNguonQ11 = {
+        maRule: rule.ma,
+        loaiDieuKien: 'NGAY_AM',
+        maNgayAm: ngayAm.ngayTrongThang,
+        tacDong: rule.tacDong,
+        nguonQ11: rule.nguon,
+        nguonYeuTo: [],
+        nguonLich: ['LICH:NGAY_AM_THEO_SOC_MUI_GIO'],
       };
       if (rule.tacDong === TacDongDungSu.NEN) nen.push(trace);
       else if (rule.tacDong === TacDongDungSu.KY) ky.push(trace);
@@ -278,6 +335,7 @@ export function lapChiMucChungCuNguonQ11(
   yeuTo: readonly YeuToNgay[],
   canChiNgay: CanChi,
   chiThang?: Readonly<ChungCuChiThangQ11>,
+  ngayAm?: Readonly<ChungCuNgayAmQ11>,
 ): ChiMucChungCuNguonQ11 {
   const loi = kiemTraDanhMuc73Q11();
   if (loi.length) throw new Error('Bảng gốc Q11 không hợp lệ: ' + loi.join('; '));
@@ -289,6 +347,7 @@ export function lapChiMucChungCuNguonQ11(
       yeuTo,
       canChiNgay,
       chiThang,
+      ngayAm,
     ),
   );
 

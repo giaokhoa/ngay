@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q11 ngày âm theo Sóc:** [Chứng cứ Kị ngày âm của §34/§35 từ lịch thiên văn dùng chung, chống khai sai ngày Sóc và múi giờ](research/d4-q11-lunar-day-witness.md); chưa phải Kị sau Q10.
+
 > **D4 Q11 Can/Chi ngày:** [Chứng cứ Nên Hợi/Tý §33 và Kị Đinh §34 / Giáp §54 từ Can Chi ngày dân sự](research/d4-q11-day-stem-branch-witness.md); không tự coi là phán ngày tốt/xấu.
 
 > **D4 Q11 Thập nhị Trực gốc:** [Quy tắc Kiến trừ Q4 cho Nên Chấp/Thu và Kị Bình/Thu của các mục Q11, không suy ngày tốt](research/d4-q11-twelve-officer-witness.md), bảo vệ ngày giao tiết.

@@ -76,7 +76,8 @@ theo người/hướng khi sách thực sự yêu cầu. Chỉ mục
 này vẫn **SHADOW**, không nối API production hoặc
 tự sinh khuyến nghị lịch.
 
-Xem [Can Chi ngày nguồn Q11 từ lịch chung](d4-q11-day-stem-branch-witness.md),
+Xem [ngày âm Q11 từ lịch Sóc theo múi giờ](d4-q11-lunar-day-witness.md),
+[Can Chi ngày nguồn Q11 từ lịch chung](d4-q11-day-stem-branch-witness.md),
 [Thập nhị Trực gốc Q11 trong cùng chỉ mục](d4-q11-twelve-officer-witness.md),
 [bundle nguồn Q10/Q11 dùng một lần tính factor theo ngày](d4-q10-q11-one-day-source-bundle.md),
 [Kị nguồn Q11 theo tháng tiết Q4/Q6](d4-q11-month-factor-witness.md),
