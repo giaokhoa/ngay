@@ -21,6 +21,8 @@
   có thể hiển thị nhãn Bố mà không sinh thêm một
   quy tắc Nên nguồn.
 
+> Chứng cứ Vãng vong theo **ngày thật** sau bước này nằm ở [adapter Q6 → Q10 PC15](d4-q10-pc15-real-day-evidence.md), không thay bảng Nên nguồn Q11.
+
 ## Triển khai vào một kernel chung
 
 Truyền trường `context.doiNhan` trong đối tượng chứng cứ có kiểu `NguCanPhoChuQ10` cho `thuKernelPhoChuQ10Shadow(...)`.

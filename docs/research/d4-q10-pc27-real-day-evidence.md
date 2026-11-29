@@ -59,6 +59,7 @@ cấp phép xóa mọi Kị trong ngày Khai.
 ngày thực và các ngoại lệ Q10/Q11, hay xuất ngày tốt/xấu
 cho API; **không cấp \`DA_TEST_ORACLE\` cho khoản PC27 đầy đủ**.
 
-Xem [PC27 partial](d4-q10-pc27-open-day-partial.md),
+Xem [cùng adapter lấy Vãng vong PC15 từ Quyển 6](d4-q10-pc15-real-day-evidence.md),
+[PC27 partial](d4-q10-pc27-open-day-partial.md),
 [context chung](d4-q10-single-context-contract.md),
 [Q10 shadow](d4-unified-annotation-shadow.md).
