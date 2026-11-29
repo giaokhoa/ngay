@@ -21,7 +21,7 @@ export function ChungNhanNguonTronMucQ11({
   const meaning = {
     KHOP_DIEU_KIEN: 'Khớp điều kiện của câu nguồn',
     KHONG_KHOP_DIEU_KIEN: 'Không khớp điều kiện của câu nguồn',
-    CHUA_DU_CHUNG_CU: 'Chưa thể đối chiếu cho cả ngày giao tiết',
+    CHUA_DU_CHUNG_CU: 'Chưa có đủ phương pháp nguồn để xác định cho cả ngày',
   } as const;
   return (
     <div className="lk-whole-source-q11">
@@ -48,7 +48,11 @@ export function ChungNhanNguonTronMucQ11({
           <li key={row.chuHan}>
             <span lang="zh-Hant">{row.chuHan}</span>
             {' · ' +
-              (row.loai === 'TRUC' ? 'Trực ' + row.truc : 'Yếu tố ' + row.maYeuTo) +
+              (row.loai === 'TRUC'
+                ? 'Trực ' + row.truc
+                : row.loai === 'YEU_TO'
+                  ? 'Yếu tố ' + row.maYeuTo
+                  : 'Chưa có oracle ngày ' + row.maDieuKienNguon) +
               ': ' +
               meaning[row.ketQuaDieuKien]}
           </li>
@@ -65,7 +69,11 @@ export function ChungNhanNguonTronMucQ11({
             <li key={row.chuHan}>
               <span lang="zh-Hant">{row.chuHan}</span>
               {' · ' +
-                (row.loai === 'TRUC' ? 'Trực ' + row.truc : 'Yếu tố ' + row.maYeuTo) +
+                (row.loai === 'TRUC'
+                  ? 'Trực ' + row.truc
+                  : row.loai === 'YEU_TO'
+                    ? 'Yếu tố ' + row.maYeuTo
+                    : 'Chưa có oracle ngày ' + row.maDieuKienNguon) +
                 ': ' +
                 meaning[row.ketQuaDieuKien]}
             </li>
@@ -159,6 +167,8 @@ export function ChungCuCauNguonCoPhamViQ11({
 
 /** One presentation layer for Q10/Q11 source-readiness reasons, not new Yi/Ji rules. */
 const GIAI_THICH_CHAN_NGUON: Readonly<Record<string, string>> = {
+  Q11_SECTION_38_HUYET_KI_CHUA_CO_ORACLE_NGAY:
+    'Châm cứu: có đủ chữ Kị 血忌 trong nguyên bản nhưng chưa tìm được công thức xác định ngày theo nguồn Q4/Q5/Q6; không được thay bằng sao khác',
   Q11_CHUA_CO_CROSSWALK: 'Mục gốc chưa có liên kết với quy tắc triển khai',
   Q11_CHUA_KHOA_TOAN_BO_MENH_DE: 'Chưa đối chiếu đầy đủ các mệnh đề nguyên văn của mục Quyển 11',
   Q11_CON_RULE_KHONG_THUOC_NGUON_GOC: 'Một số quy tắc code không có nguồn Q11 nguyên bản',

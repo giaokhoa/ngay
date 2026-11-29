@@ -10,6 +10,7 @@ import {
   layDacTaYeuToThangDaKhoaQ11,
 } from '../factors/q11-monthly-verified-registry';
 import { kiemTraYeuToTheoChiThangDaKhoa } from '../factors/monthly-source-proof';
+import { layDacTaYeuToTrucDaKhoaQ11 } from '../factors/q11-officer-verified-registry';
 import { MucNguonDungSuQ11 } from '../sources/hiep-ky-q11-73-sections';
 import { layNguyenVanHanMucQ11 } from '../sources/hiep-ky-q11-han-clause-ledger';
 import { LoaiNguon } from '../sources/source-reference';
@@ -24,7 +25,8 @@ import { docBieuThucDieuKienNguon, KetQuaDieuKienNguon } from './source-conditio
  */
 export type MenhDeGocQ11 =
   | { chuHan: string; loai: 'TRUC'; truc: ThapNhiTruc }
-  | { chuHan: string; loai: 'YEU_TO'; maYeuTo: MaYeuTo };
+  | { chuHan: string; loai: 'YEU_TO'; maYeuTo: MaYeuTo }
+  | { chuHan: string; loai: 'CHUA_KHOA'; maDieuKienNguon: 'Q11:SECTION_38:血忌' };
 
 interface MucNguonDaKhoaBienDichQ11 {
   maMucNguon: string;
@@ -33,6 +35,8 @@ interface MucNguonDaKhoaBienDichQ11 {
   trangViet: number;
   nenHan: string | null;
   kyHan: string;
+  /** Source-first original heading has no legacy rule adapter. */
+  phepBienDich: 'RULE_GOC' | 'VAN_BAN_KHONG_VERTICAL';
   dieuKienNen: readonly MenhDeGocQ11[];
   dieuKienKy: readonly MenhDeGocQ11[];
 }
@@ -40,6 +44,8 @@ interface MucNguonDaKhoaBienDichQ11 {
 /**
  * Exact WHOLE original Hán/Vietnamese source text, independently checked:
  * - §37 Việt I p854, Hán WYG_011-16b (không có 宜, 忌閉日)
+ * - §38 Việt I p854, Hán WYG_011-16b (không có 宜, 忌血支血忌):
+ *   血支 checked Q4 p329 / 閉日, 血忌 source calendar oracle MISSING.
  * - §17 Việt I p848, Hán WYG_011-10b (成日/開日; 忌無)
  * - §59 Việt I p859, Hán WYG_011-22b (除日/除神; 忌無)
  * - §64 Việt I p860, Hán WYG_011-23b (執日/收日; 忌往亡)
@@ -54,6 +60,7 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     trangViet: 848,
     nenHan: '宜成日開日',
     kyHan: '忌無',
+    phepBienDich: 'RULE_GOC',
     dieuKienNen: [
       { chuHan: '成日', loai: 'TRUC', truc: ThapNhiTruc.THANH },
       { chuHan: '開日', loai: 'TRUC', truc: ThapNhiTruc.KHAI },
@@ -67,8 +74,23 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     trangViet: 854,
     nenHan: null,
     kyHan: '忌閉日',
+    phepBienDich: 'RULE_GOC',
     dieuKienNen: [],
     dieuKienKy: [{ chuHan: '閉日', loai: 'TRUC', truc: ThapNhiTruc.BE }],
+  },
+  {
+    maMucNguon: 'Q11:SECTION_38',
+    tieuDeHan: '針刺',
+    trangHanMoDau: '16b',
+    trangViet: 854,
+    nenHan: null,
+    kyHan: '忌血支血忌',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: [],
+    dieuKienKy: [
+      { chuHan: '血支', loai: 'YEU_TO', maYeuTo: MaYeuTo.HUYET_CHI },
+      { chuHan: '血忌', loai: 'CHUA_KHOA', maDieuKienNguon: 'Q11:SECTION_38:血忌' },
+    ],
   },
   {
     maMucNguon: 'Q11:SECTION_59',
@@ -77,6 +99,7 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     trangViet: 859,
     nenHan: '宜除日除神',
     kyHan: '忌無',
+    phepBienDich: 'RULE_GOC',
     dieuKienNen: [
       { chuHan: '除日', loai: 'TRUC', truc: ThapNhiTruc.TRU },
       { chuHan: '除神', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_LY },
@@ -90,6 +113,7 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     trangViet: 860,
     nenHan: '宜執日收日',
     kyHan: '忌往亡',
+    phepBienDich: 'RULE_GOC',
     dieuKienNen: [
       { chuHan: '執日', loai: 'TRUC', truc: ThapNhiTruc.CHAP },
       { chuHan: '收日', loai: 'TRUC', truc: ThapNhiTruc.THU },
@@ -99,7 +123,9 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
 ]);
 
 export type TrangThaiMenhDeNguonQ11 =
-  'DA_KHOA_MENH_DE_TRONG_NGAY' | 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET';
+  | 'DA_KHOA_MENH_DE_TRONG_NGAY'
+  | 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET'
+  | 'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO';
 
 export type MenhDeDaDoiChieuGocQ11 = MenhDeGocQ11 & {
   ketQuaDieuKien: KetQuaDieuKienNguon;
@@ -141,6 +167,40 @@ function chungNhanDungYeuToNguon(
   const { chiThangTheoTiet, canChiNgay, yeuTo } = context;
   const found = yeuTo.filter((x) => x.ma === code);
   if (found.length > 1) throw new Error('Q11 trùng yếu tố khi chứng nhận toàn mệnh đề nguồn');
+
+  if (code === MaYeuTo.HUYET_CHI) {
+    // Q4 Bế = 血支; Vietnamese T1 p329–330 and Han Q10 閉日(血支).
+    // Do not take a midday false on a changing Jie as full-day innocence.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const original = layDacTaYeuToTrucDaKhoaQ11(code);
+    const definitions = original?.danhMuc.filter((entry) => entry.ma === code);
+    const source = definitions?.[0];
+    if (
+      !original ||
+      original.quyen !== 4 ||
+      original.tenHan !== '血支' ||
+      definitions?.length !== 1 ||
+      source?.viTri.length !== 1 ||
+      source.viTri[0]?.truc !== ThapNhiTruc.BE ||
+      source.viTri[0]?.chiThangApDung ||
+      source.nguon.length !== 2 ||
+      !source.nguon.every((ref) => ref.daXacMinh && ref.quyen === 4 && ref.tenGoc === '血支') ||
+      !source.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === 329,
+      ) ||
+      !source.nguon.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN)
+    ) {
+      throw new Error('Q11 §38 không khóa được Q4 血支/閉日 từ hai chứng bản');
+    }
+    const known = tinhThapNhiTruc(chiThangTheoTiet, canChiNgay.chi) === ThapNhiTruc.BE;
+    if (
+      (found.length === 1) !== known ||
+      (found[0] && JSON.stringify(found[0].nguon) !== JSON.stringify(source.nguon))
+    ) {
+      throw new Error('Q11 §38 血支 không khớp dữ kiện Q4 của cùng ngày');
+    }
+    return known;
+  }
 
   if (code === MaYeuTo.NGU_LY) {
     // Q5 五離 alias 除神: precisely the two 申酉 days, independent
@@ -199,6 +259,15 @@ function chungNhanDieuKien(
       ),
     };
   }
+  if (item.loai === 'CHUA_KHOA') {
+    return {
+      ...item,
+      ketQuaDieuKien: docBieuThucDieuKienNguon(
+        { loai: 'CHUA_KHOA', maDieuKienNguon: item.maDieuKienNguon },
+        {},
+      ),
+    };
+  }
   const known = chungNhanDungYeuToNguon(item.maYeuTo, context);
   return {
     ...item,
@@ -248,8 +317,14 @@ export function chungNhanTronMenhDeNguonQ11(
         layDauHieuNguPhapHanMucQ11(muc.maMucNguon)?.dauHieu.find(
           (x) => x.loai === 'KHONG_CO_DONG_NEN_RIENG',
         )?.chuHanNguon !== '療目針刺無宜日')) ||
-    rules.length !== contract.dieuKienNen.length + contract.dieuKienKy.length ||
-    !muc.maVerticalHienTai
+    (contract.phepBienDich === 'RULE_GOC'
+      ? !muc.coVerticalHienTai ||
+        !muc.maVerticalHienTai ||
+        rules.length !== contract.dieuKienNen.length + contract.dieuKienKy.length
+      : muc.coVerticalHienTai !== false ||
+        muc.maVerticalHienTai !== undefined ||
+        rules.length !== 0 ||
+        contract.maMucNguon !== 'Q11:SECTION_38')
   ) {
     throw new Error('Mục Q11 đã khóa không còn đúng toàn văn Hán–Việt và bộ rule gốc');
   }
@@ -271,7 +346,9 @@ export function chungNhanTronMenhDeNguonQ11(
         rule.dieuKien.loai === c.loai &&
         (c.loai === 'TRUC'
           ? rule.dieuKien.loai === 'TRUC' && rule.dieuKien.truc === c.truc
-          : rule.dieuKien.loai === 'YEU_TO' && rule.dieuKien.ma === c.maYeuTo),
+          : c.loai === 'YEU_TO' &&
+            rule.dieuKien.loai === 'YEU_TO' &&
+            rule.dieuKien.ma === c.maYeuTo),
     );
     if (expected) {
       const identity =
@@ -279,7 +356,11 @@ export function chungNhanTronMenhDeNguonQ11(
         ':' +
         expected.loai +
         ':' +
-        (expected.loai === 'TRUC' ? expected.truc : expected.maYeuTo);
+        (expected.loai === 'TRUC'
+          ? expected.truc
+          : expected.loai === 'YEU_TO'
+            ? expected.maYeuTo
+            : expected.maDieuKienNguon);
       if (seenOriginalClauses.has(identity)) {
         throw new Error('Q11 trùng mệnh đề nguyên thư và bỏ sót mệnh đề khác');
       }
@@ -307,7 +388,7 @@ export function chungNhanTronMenhDeNguonQ11(
       throw new Error('Q11 toàn mục không chứng minh mệnh đề gốc với song bản Việt–Hán');
     }
   }
-  if (seenOriginalClauses.size !== clauses.length) {
+  if (contract.phepBienDich === 'RULE_GOC' && seenOriginalClauses.size !== clauses.length) {
     throw new Error('Q11 thiếu một mệnh đề nguồn gốc dù đủ số rule');
   }
   const stable = Boolean(context && context.tietKhiDoiChiThangTrongNgay.length === 0);
@@ -333,7 +414,9 @@ export function chungNhanTronMenhDeNguonQ11(
     daKhoaVanBanHaiChungBan: true,
     trangThai: daKhoaToanBoMucQ11TrongNgay
       ? 'DA_KHOA_MENH_DE_TRONG_NGAY'
-      : 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET',
+      : stable
+        ? 'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO'
+        : 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET',
     daKhoaToanBoMucQ11TrongNgay,
     duocKetLuanNgay: false,
   };

@@ -27,6 +27,7 @@ export type LyDoChanPhepKetLuanQ10Q11 =
   | 'Q11_NGUON_CO_KHOANG_TIET_KHI_CHUA_CO_ORACLE'
   | 'Q11_NGUON_CHIEU_PHO_CHU_Q10_CHUA_KHOA'
   | 'Q11_NGUON_KHONG_CO_DONG_NEN_RIENG_XEM_LOI_KET'
+  | 'Q11_SECTION_38_HUYET_KI_CHUA_CO_ORACLE_NGAY'
   | 'Q11_NGUON_KHONG_CO_DONG_KI_RIENG_KHONG_PHAI_NGAY_TOT';
 
 export interface TinhTrangDuNguonTheoMucQ10Q11 {
@@ -125,6 +126,9 @@ export function lapCongNguonKetLuanQ10Q11(
       'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
     ];
     if (!coverage.maVerticalHienTai) lyDoChan.push('Q11_CHUA_CO_CROSSWALK');
+    if (muc.maMucNguon === 'Q11:SECTION_38') {
+      lyDoChan.push('Q11_SECTION_38_HUYET_KI_CHUA_CO_ORACLE_NGAY');
+    }
     if (coverage.maRuleKhongThuocNguonQ11.length > 0) {
       lyDoChan.push('Q11_CON_RULE_KHONG_THUOC_NGUON_GOC');
     }
