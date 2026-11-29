@@ -1,9 +1,14 @@
 import { QuyTacDungSu, TacDongDungSu } from '../activities/activity-rule';
+import { DungSuService } from '../activities/activities.service';
 import { CanChi } from '../calendar/domain/sexagenary-cycle';
 import { DINH_NGHIA_O_PHE, DINH_NGHIA_O_PHE_DOI } from '../factors/an-tang-factor-definitions';
 import { MaYeuTo } from '../factors/domain/factor-code';
 import { YeuToNgay } from '../factors/domain/day-factor';
-import { MucNguonDungSuQ11 } from '../sources/hiep-ky-q11-73-sections';
+import {
+  DANH_MUC_73_DUNG_SU_Q11,
+  MucNguonDungSuQ11,
+  kiemTraDanhMuc73Q11,
+} from '../sources/hiep-ky-q11-73-sections';
 import { LoaiNguon, ThamChieuNguon } from '../sources/source-reference';
 
 export interface DauVetYeuToNguonQ11 {
@@ -128,4 +133,53 @@ function sourceRuleQ11DaKhoa(refs: readonly ThamChieuNguon[], tenHan: string): b
     refs.some((ref) => ref.loaiNguon === LoaiNguon.BAN_VIET) &&
     refs.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN)
   );
+}
+
+/**
+ * Date -> book-section source-witness index, ordered by the actual Q11 73
+ * headings. The reverse activity -> dates flow can filter this SAME index
+ * across days; neither direction is a second activity evaluator.
+ *
+ * All source-positive evidence remains at the individual-rule level.
+ * The 35 sections without an existing rule crosswalk are deliberately empty,
+ * NOT false, impossible, unauspicious or "not 宜".
+ */
+export interface ChiMucChungCuNguonQ11 {
+  theoMuc: readonly ChungCuTungRuleQ11[];
+  maMucCoNenChungCu: readonly string[];
+  maMucCoKyChungCu: readonly string[];
+  maMucChuaCoNguonRule: readonly string[];
+  phamVi: 'Q11_SOURCE_POSITIVE_ONLY_NOT_CALENDAR_ANNOTATION';
+}
+
+export function lapChiMucChungCuNguonQ11(
+  nguonRule: Pick<DungSuService, 'layQuyTac'>,
+  yeuTo: readonly YeuToNgay[],
+  canChiNgay: CanChi,
+): ChiMucChungCuNguonQ11 {
+  const loi = kiemTraDanhMuc73Q11();
+  if (loi.length) throw new Error('Bảng gốc Q11 không hợp lệ: ' + loi.join('; '));
+
+  const theoMuc = DANH_MUC_73_DUNG_SU_Q11.map((muc) =>
+    layChungCuTungRuleNguonQ11(
+      muc,
+      muc.maVerticalHienTai ? nguonRule.layQuyTac(muc.maVerticalHienTai) : [],
+      yeuTo,
+      canChiNgay,
+    ),
+  );
+
+  return {
+    theoMuc,
+    maMucCoNenChungCu: theoMuc
+      .filter((row) => row.nenCoChungCu.length > 0)
+      .map((row) => row.maMucNguon),
+    maMucCoKyChungCu: theoMuc
+      .filter((row) => row.kyCoChungCu.length > 0)
+      .map((row) => row.maMucNguon),
+    maMucChuaCoNguonRule: DANH_MUC_73_DUNG_SU_Q11.filter((muc) => !muc.maVerticalHienTai).map(
+      (muc) => muc.maMucNguon,
+    ),
+    phamVi: 'Q11_SOURCE_POSITIVE_ONLY_NOT_CALENDAR_ANNOTATION',
+  };
 }

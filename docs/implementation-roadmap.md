@@ -180,6 +180,8 @@ Prototype không thay thế verification của engine.
 5. REST adapter versioned cho calendar, annotations, lookup, selection
    search, source trace. API con cũ chưa xóa.
 
+**TIẾN ĐỘ D4 Q11 ONE-BOOK INDEX (29/11/2026):** [Chỉ mục chung 73 section Q11 cho hai chiều tra cứu witness nguồn](research/d4-q11-one-book-index.md), 38 crosswalk + 35 chưa có rule, không phát minh status ngày tốt/xấu.
+
 **TIẾN ĐỘ D4 Q11 RAW FACTS (29/11/2026):** [Chứng cứ positive từ rule Q11 có nguồn Việt–Hán cho §71/72/73, chỉ factor Minh phệ/đối Q5](research/d4-q11-native-positive-witness.md); tuyệt đối không mượn coNen/coKy đã qua conflict Q10 làm raw, chưa chuyển thành verdict/phô chú hoàn chỉnh.
 
 **TIẾN ĐỘ D4 NGÀY THỰC PC16 (29/11/2026):** [Nguyệt yếm Q4 ngày dân sự theo tiết + bảng thần sát có oracle → điều kiện phô chú Q10 PC16](research/d4-q10-pc16-real-day-evidence.md), giữ provenance, ngày giao tiết chưa xác minh cả ngày; không sinh Nên Q11.
