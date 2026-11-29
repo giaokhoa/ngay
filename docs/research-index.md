@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q10 PC17/20:** [Quan hệ 1→N từ mục Q11 gốc, sáu cạnh, giữ ngoại lệ Đức vẫn Kị](research/d4-q10-pc17-pc20-source-relations.md); PC18/21 chưa đủ phép.
+
 > **D4 Q10 PC13:** [Kị 詔命公卿招賢 chặn chú Nên 施恩封拜/舉正直 theo nguồn; PC14 không suy ngược](research/d4-q10-pc13-taboo-source.md). Vẫn shadow, chưa date oracle.
 
 > **D4 Q10 khoản 15:** [Đổi nhãn Nên Tuyên chính sự → Bố chính sự khi gặp Vãng vong, chỉ là projection phô chú](research/d4-q10-pc15-annotation-rename.md). Không tạo quy tắc Nên mới.

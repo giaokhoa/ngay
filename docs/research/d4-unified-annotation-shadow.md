@@ -27,8 +27,8 @@ trang in **839** (Dụng sự), Hán pinned Q10 `鋪註條例`
    _được khai đã khóa_. Không nhận điểm số UI hoặc
    sự đếm tổng 38 vertical.
 2. Gọi **một** phép nền `thuPhoChuNenKyQ10`:
-   PC02–07/10 có phạm vi, ưu tiên PC04–06; PC08/09/11
-   vẫn bị chặn đợi phân tách việc con.
+   PC02–07/10/13 có phạm vi, ưu tiên PC04–06; PC08/09/11
+   vẫn bị chặn đợi phân tách việc con; PC14 chưa rõ logic nhóm.
 3. Chuyển **11 Q11 source sections** đã có crosswalk
    sang cùng `Q11:canonicalId` bằng khóa
    `maVerticalHienTai`. Validator 73 sections chạy trước.
@@ -36,14 +36,17 @@ trang in **839** (Dụng sự), Hán pinned Q10 `鋪註條例`
 4. Gọi `thuPhoChuLienThongQ10` (PC12/19/22/24/25)
    trên các trạng thái đã cân; việc nào không xuất hiện
    trong input thì không tự sinh.
-5. Sau phép PC12, PC15 nhận riêng cờ điều kiện **Vãng vong đã khóa**:
+5. PC17/PC20 chạy trên các source section Q11 **không bắt buộc có vertical**:
+   Kết hôn nhân → bốn nghi lễ liên quan, Giải trừ → hai việc chỉnh dung.
+   Chỉ lược `chuKy` khi nguồn cân bằng không Kị; Đức vẫn Kị thì giữ.
+6. PC15 nhận riêng cờ điều kiện **Vãng vong đã khóa**:
    chỉ trả projection hiển thị chữ **Bố** thay **Tuyên**,
    không sinh quy tắc Nên nguồn hay đổi dữ kiện gốc.
-6. Chỉ trả `chuKy`/phô chú được sửa vào source-section
+7. Chỉ trả `chuKy`/phô chú được sửa vào source-section
    record; `coNenGoc`, `coKyGoc`, `daKhoaNguon`,
-   `phepCan` giữ nguyên. Trả **hai tập trace**
-   theo các clause và cross-use link.
-7. `giuKyChuyenBiet` hiện được nối **chỉ từ 遇德猶忌**.
+   `phepCan` giữ nguyên. Tách dấu vết **nền, canonical-use,
+   source-section**, và phép đổi nhãn để tránh nhập nhằng ID.
+8. `giuKyChuyenBiet` hiện được nối **chỉ từ 遇德猶忌**.
    “Theo Kị không theo Nên” thông thường không tự
    coi là một Kị chuyên biệt bất khả vượt; PC23 `專忌`
    còn cần phép xác minh độc lập.

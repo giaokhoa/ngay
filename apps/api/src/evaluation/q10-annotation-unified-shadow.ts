@@ -19,12 +19,13 @@ import {
  * A SINGLE SHADOW orchestration pass:
  * (1) source-locked per-item Q10 annotation clauses 02–11 with limits;
  * (2) canonical Q10 PC12/19/22/24/25 relationships;
- * (3) PC15 display-label projection for 宣政事 → 布政事 on independently proven 往亡.
+ * (3) Q11 source-section relations PC17/20 on balanced days (no fabricated verticals);
+ * (4) PC15 display-label projection for 宣政事 → 布政事 on independently proven 往亡.
  *
  * This is NOT an implementation of 31 Q10 clauses, a factor/date oracle
  * or a real selectable-day endpoint. In particular:
  * - input evidence is external; daKhoaNguon must not be set by guessing;
- * - PC08/09/11, PC14/16–18/20–21/23/26–31 remain incomplete;
+ * - PC08/09/11, PC14/16/18/21/23/26–31 remain incomplete;
  * - PC15 supplies only a guarded label projection, not a new day-eligibility rule;
  * - no calculation of suitability from the absence of an annotated Kị.
  */
@@ -51,12 +52,47 @@ export interface VetDoiNhanNenQ10 {
   trangThai: TrangThaiDoiNhanQ10;
 }
 
+/**
+ * Q10 PC17 and PC20 are unidirectional, source-section relations.
+ * Unlike the 11-activity canonical crosswalk, these may touch Q11 sections
+ * without existing legacy verticals, so they MUST use Q11:SECTION_XX IDs.
+ */
+export const LIEN_THONG_MUC_NGUON_Q10 = [
+  {
+    maKhoan: 'Q10:PHO_CHU_17',
+    maMucNguon: 'Q11:SECTION_25', // 結婚姻
+    maMucDich: ['Q11:SECTION_18', 'Q11:SECTION_26', 'Q11:SECTION_27', 'Q11:SECTION_28'], // 冠帶 納采問名 嫁娶 進人口
+    ngoaiLe: 'GAP_DUC_VAN_KY_VAN_CHU_KY',
+  },
+  {
+    maKhoan: 'Q10:PHO_CHU_20',
+    maMucNguon: 'Q11:SECTION_32', // 解除
+    maMucDich: ['Q11:SECTION_34', 'Q11:SECTION_35'], // 整容剃頭 整手足甲
+    ngoaiLe: 'GAP_DUC_VAN_KY_VAN_CHU_KY',
+  },
+] as const;
+
+export type KetLuanLienThongMucNguonQ10 =
+  | 'LUOC_CHU_KY'
+  | 'GIU_KY_CHUYEN_BIET'
+  | 'DIEU_KIEN_NGUON_KHONG_KHOP'
+  | 'KHONG_CO_GHI_KY'
+  | 'THIEU_TRANG_THAI_DA_KHOA';
+
+export interface VetLienThongMucNguonQ10 {
+  maKhoan: string;
+  maMucNguon: string;
+  maMucDich: string;
+  ketQua: KetLuanLienThongMucNguonQ10;
+}
+
 export interface KetQuaThuKernelPhoChuQ10 {
   trangThai: readonly DuKienPhoChuQ10[];
   vetNenKy: readonly VetPhoChuCoNguonQ10[];
   vetLienThong: readonly DauVetPhoChuLienThong[];
+  vetLienThongMucNguon: readonly VetLienThongMucNguonQ10[];
   vetDoiNhanNen: readonly VetDoiNhanNenQ10[];
-  phamVi: 'SHADOW_Q10_PC02_13_15_19_22_24_25_CO_GIOI_HAN';
+  phamVi: 'SHADOW_Q10_PC02_13_15_17_19_20_22_24_25_CO_GIOI_HAN';
 }
 
 function timMucNguonTuQ11Vertical(maVertical: string): string {
@@ -116,6 +152,46 @@ export function thuKernelPhoChuQ10Shadow(
     original.chuKy = row.chuKy;
   }
 
+  // Q10 PC17/20: evaluate ALL SOURCE predicates from the original stage,
+  // before any linked target can be suppressed. No circular propagation,
+  // no inference that an omitted Kị is proof a real date is auspicious.
+  const vetLienThongMucNguon: VetLienThongMucNguonQ10[] = [];
+  for (const link of LIEN_THONG_MUC_NGUON_Q10) {
+    const source = bySourceId.get(link.maMucNguon);
+    if (!source) continue;
+    for (const maMucDich of link.maMucDich) {
+      const target = finalBySection.get(maMucDich);
+      let ketQua: KetLuanLienThongMucNguonQ10;
+      if (
+        !source.daKhoaNguon ||
+        !target?.daKhoaNguon ||
+        source.phepCan === 'CHUA_KHOA_PHEP_CAN' ||
+        target.phepCan === 'CHUA_KHOA_PHEP_CAN'
+      ) {
+        ketQua = 'THIEU_TRANG_THAI_DA_KHOA';
+      } else if (
+        source.phepCan !== 'CAT_HUNG_CAN_BANG_KHONG_CHU' ||
+        !source.coKyGoc ||
+        source.chuKy
+      ) {
+        ketQua = 'DIEU_KIEN_NGUON_KHONG_KHOP';
+      } else if (target.ducVanKy) {
+        ketQua = 'GIU_KY_CHUYEN_BIET';
+      } else if (!target.chuKy) {
+        ketQua = 'KHONG_CO_GHI_KY';
+      } else {
+        target.chuKy = false;
+        ketQua = 'LUOC_CHU_KY';
+      }
+      vetLienThongMucNguon.push({
+        maKhoan: link.maKhoan,
+        maMucNguon: link.maMucNguon,
+        maMucDich,
+        ketQua,
+      });
+    }
+  }
+
   // PC15 changes the *printed label* 宣政事 → 布政事 on an independently
   // proven 往亡 day. Its destination may have no native Q11 宜 fact:
   // NEVER write coNenGoc/chuNen into Q11:SECTION_13 from this projection.
@@ -158,7 +234,8 @@ export function thuKernelPhoChuQ10Shadow(
     trangThai: [...finalBySection.values()],
     vetNenKy: khoanDau.vet,
     vetLienThong: lienThong.dauVet,
+    vetLienThongMucNguon,
     vetDoiNhanNen,
-    phamVi: 'SHADOW_Q10_PC02_13_15_19_22_24_25_CO_GIOI_HAN',
+    phamVi: 'SHADOW_Q10_PC02_13_15_17_19_20_22_24_25_CO_GIOI_HAN',
   };
 }
