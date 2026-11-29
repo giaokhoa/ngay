@@ -184,13 +184,23 @@ function canBangChoLienThong(row: DuKienPhoChuQ10): TrangThaiTruocLienThongQ10['
   return 'KHONG_CAN_BANG';
 }
 
+/**
+ * Source-bounded Q10 context. One options object instead of one extra positional
+ * argument per special clause. Missing proof means no clause activation.
+ * Caller must supply independently verified facts; these are NOT date oracles.
+ */
+export interface NguCanPhoChuQ10 {
+  nguCan?: readonly NguCanKhoaQ10[];
+  doiNhan?: readonly NguCanDoiNhanQ10[];
+  nguyetYemPC16?: Readonly<CanCuNguyetYemPC16>;
+  ngayKhaiPC27?: Readonly<CanCuKhaiNhatPC27>;
+}
+
 export function thuKernelPhoChuQ10Shadow(
   inputs: readonly DuKienPhoChuQ10[],
-  nguCan: readonly NguCanKhoaQ10[] = [],
-  doiNhan: readonly NguCanDoiNhanQ10[] = [],
-  nguyetYemPC16?: CanCuNguyetYemPC16,
-  ngayKhaiPC27?: CanCuKhaiNhatPC27,
+  context: Readonly<NguCanPhoChuQ10> = {},
 ): KetQuaThuKernelPhoChuQ10 {
+  const { nguCan = [], doiNhan = [], nguyetYemPC16, ngayKhaiPC27 } = context;
   const loi = kiemTraDanhMuc73Q11();
   if (loi.length) throw new Error(`Không thể biên dịch Q10: ${loi.join('; ')}`);
 
