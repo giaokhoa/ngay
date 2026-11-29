@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 gác nguồn Hán đúng thao tác Q10:** [PC25 không có ngoại lệ Đức vẫn Kị, giữ UNKNOWN thay vì giả mượn PC04/05; cổng bắt buộc mỗi thao tác mô phỏng có chữ Hán đúng khoản và offset](research/d4-q10-annotation-action-source-proof.md). PC06 cần trigger riêng, không phát trace ngoại lệ từ cờ Theo Kị đơn lẻ.
+
 > **D4 PC08 Q10 ↔ §56 Q11 một source kernel:** [Hai câu Hán không ghi Nên Q10 nối đúng Kị có phạm vi Q11, cùng Can Chi và bộ điều kiện ba trạng thái, giữ dị thể 夘/卯, không cho phô chú](research/d4-q10-pc08-q11-56-source-condition-link.md). Không nhân bản 31 engine.
 
 > **D4 ĐIỀU KIỆN NGUỒN BA TRẠNG THÁI:** [Một AST chung Can/Chi ngày, VA/HOAC/UNKNOWN, đọc 4 câu 止宜/止忌 từ §8/56/58, giữ việc con và cùng source bundle Q10/Q11 hai chiều; không phán Nên/Kị](research/d4-q11-scoped-source-propositions.md). Đối chiếu 60 Can Chi và 365 ngày thực.

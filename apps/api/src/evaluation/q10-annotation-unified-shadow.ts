@@ -12,6 +12,7 @@ import {
   DuKienPhoChuQ10,
   NguCanKhoaQ10,
   VetPhoChuCoNguonQ10,
+  KetQuaPhoChuNenKyQ10,
   thuPhoChuNenKyQ10,
 } from './q10-annotation-priority-proof';
 
@@ -201,6 +202,7 @@ export interface VetPC28 {
 export interface KetQuaThuKernelPhoChuQ10 {
   trangThai: readonly DuKienPhoChuQ10[];
   vetNenKy: readonly VetPhoChuCoNguonQ10[];
+  vetChuNguonThaoTac: KetQuaPhoChuNenKyQ10['vetChuNguonThaoTac'];
   vetLienThong: readonly DauVetPhoChuLienThong[];
   vetLienThongMucNguon: readonly VetLienThongMucNguonQ10[];
   vetNguCanPC16: readonly VetNguCanPC16[];
@@ -477,6 +479,7 @@ export function thuKernelPhoChuQ10Shadow(
   return {
     trangThai: [...finalBySection.values()],
     vetNenKy: khoanDau.vet,
+    vetChuNguonThaoTac: khoanDau.vetChuNguonThaoTac,
     vetLienThong: lienThong.dauVet,
     vetLienThongMucNguon,
     vetNguCanPC16,
