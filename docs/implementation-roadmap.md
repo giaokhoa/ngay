@@ -186,6 +186,8 @@ Prototype không thay thế verification của engine.
 5. REST adapter versioned cho calendar, annotations, lookup, selection
    search, source trace. API con cũ chưa xóa.
 
+**CƠ CHẾ D4 MỆNH ĐỀ Q11 CÓ PHẠM VI (29/11/2026):** [Một bộ giải điều kiện nguồn ba trạng thái trên Can/Chi ngày, VA/HOAC/UNKNOWN và đúng bốn câu `止宜/止忌` §8/56/58; giữ danh tính việc con, không suy Nên/Kị khi thiếu toàn mệnh đề](research/d4-q11-scoped-source-propositions.md). Cùng một source bundle cho cả hai luồng ngày→việc/việc→ngày, 1 factor pass/ngày; không thêm vertical/route theo công việc.
+
 **SỬA NGỮ NGHĨA D4 Q11: CHẶN WITNESS SAI (29/11/2026):** [Cổng raw-witness phải bảo toàn 又/止/後/mốc tiết khí; ngăn lấy cờ Q1 _đang Thổ vượng_ để cấp Kị nguyên sách Q11 土王用事後 _sau Thổ vượng_](research/d4-q11-source-grammar-boundary.md). Cùng một kernel Q10/Q11 và consistency fail-closed; không giảm rule count, không nâng verdict.
 
 **TIẾN ĐỘ D4 CÚ PHÁP NGUYÊN THƯ Q11 CẢ 73 MỤC (29/11/2026):** [Một ledger source-only nhận diện các cấu trúc điều kiện tổ hợp, chỉ giới hạn việc, mốc 土王用事後, khoảng tiết khí, sáu mục không có dòng Nên và phụ chú Q10, kèm chữ Hán/offset gốc](research/d4-q11-original-han-grammar-ledger.md). Cổng Q10/Q11 thêm lý do theo đúng mục kể cả 35 mục không có crosswalk; KHÔNG nâng trạng thái đủ nguyên văn/đủ oracle.

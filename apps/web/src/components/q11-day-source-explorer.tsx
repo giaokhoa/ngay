@@ -2,9 +2,46 @@ import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 
 import { layChungCuNguonQ11TheoNgay } from '../api/book';
-import type { ChungCuNgayQ11Api } from '../api/book';
+import type { ChungCuNgayQ11Api, MenhDeCoPhamViQ11Api } from '../api/book';
 
 type MucNguonQ11 = { maMucNguon: string; tieuDeHan: string };
+
+/**
+ * Render a subactivity-specific original Hán predicate, NOT a Ji/Yi verdict.
+ * Kept separate from raw Nên/Kị rule traces to prevent scope erasure.
+ */
+export function ChungCuCauNguonCoPhamViQ11({
+  menhDe,
+}: {
+  menhDe: readonly MenhDeCoPhamViQ11Api[];
+}) {
+  if (!menhDe.length) return null;
+  const meaning = {
+    KHOP_DIEU_KIEN: 'Có khớp điều kiện ngày của câu Hán',
+    KHONG_KHOP_DIEU_KIEN: 'Không khớp điều kiện ngày của câu Hán',
+    CHUA_DU_CHUNG_CU: 'Chưa đủ chứng cứ cho điều kiện ngày',
+  } as const;
+  return (
+    <div className="lk-scoped-clauses">
+      <strong>Điều kiện riêng từng việc con trong nguyên văn Hán:</strong>
+      <p>
+        Chỉ cho biết điều kiện ngày trong câu có khớp hay không. Chưa phải kết luận Kị, càng không
+        phải ngày tốt/xấu cho toàn bộ mục.
+      </p>
+      <ul>
+        {menhDe.map((clause) => (
+          <li key={clause.chuHanNguon}>
+            <span lang="zh-Hant">{clause.chuHanNguon}</span>
+            {' · Việc con: '}
+            <span lang="zh-Hant">{clause.tenViecConHan}</span>
+            {' · ' + meaning[clause.ketQuaDieuKien]}
+            {' · Chưa khóa phạm vi ngữ nghĩa và ngoại lệ Quyển 10'}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 /** One presentation layer for Q10/Q11 source-readiness reasons, not new Yi/Ji rules. */
 const GIAI_THICH_CHAN_NGUON: Readonly<Record<string, string>> = {
@@ -141,6 +178,19 @@ export function TraChungCuNguonQ11TheoNgay({ muc }: { muc: readonly MucNguonQ11[
                 dụng cho mọi mục.
               </p>
             )}
+            {ketQua.mucCoCauPhamVi.length > 0 && (
+              <div>
+                <strong>Các mục có câu điều kiện cho việc con (không phải Nên/Kị đã luận):</strong>
+                <ul>
+                  {ketQua.mucCoCauPhamVi.map((row) => (
+                    <li key={row.maMucNguon}>
+                      <span lang="zh-Hant">{row.tenHan}</span> ({row.maMucNguon}):
+                      {' ' + row.soCauCoPhamVi + ' câu nguồn có phạm vi, chưa khóa ngữ nghĩa'}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             {!ketQua.chiTietMucDaChon ? (
               <ul>
                 {ketQua.mucCoChungCuTungRule.map((item) => (
@@ -162,6 +212,7 @@ export function TraChungCuNguonQ11TheoNgay({ muc }: { muc: readonly MucNguonQ11[
                   {ketQua.chiTietMucDaChon.soRuleChuaDuPhuongPhap} quy tắc code chưa có phương pháp
                   đọc, {ketQua.chiTietMucDaChon.soRuleChuaDuNguon} quy tắc code chưa đủ nguồn.
                 </p>
+                <ChungCuCauNguonCoPhamViQ11 menhDe={ketQua.chiTietMucDaChon.menhDeCoPhamVi} />
                 {[
                   ...ketQua.chiTietMucDaChon.nenNguonTungRule,
                   ...ketQua.chiTietMucDaChon.kyNguonTungRule,

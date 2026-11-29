@@ -6,6 +6,7 @@ import { phanTichNgayDanSu } from '../calendar/civil-date';
 import { taoThoiDiemGiuaNgayTaiMuiGio } from '../calendar/civil-date-timezone';
 import { TinhYeuToNgayService } from '../factors/factors.service';
 import { DauVetDieuKienNguonQ11 } from '../evaluation/q11-native-fact-witness';
+import { ChungCuMenhDeCoPhamViNguonQ11 } from '../evaluation/q11-source-proposition';
 import { traChungCuHaiChieuQ11 } from '../evaluation/q11-dual-source-query';
 import { MUC_NGUON_PHO_CHU_Q10 } from './hiep-ky-q10-pho-chu';
 import { DANH_MUC_73_DUNG_SU_Q11 } from './hiep-ky-q11-73-sections';
@@ -22,9 +23,19 @@ export interface MucChungCuNguonCongKhaiQ11 {
 export interface ChiTietChungCuMucCongKhaiQ11 extends MucChungCuNguonCongKhaiQ11 {
   nenNguonTungRule: readonly DauVetDieuKienNguonQ11[];
   kyNguonTungRule: readonly DauVetDieuKienNguonQ11[];
+  menhDeCoPhamVi: readonly ChungCuMenhDeCoPhamViNguonQ11[];
   soRuleChuaDuNguon: number;
   soRuleChuaDuPhuongPhap: number;
   lyDoChuaDuKetLuan: readonly string[];
+}
+
+export interface MucNguonCoCauPhamViQ11 {
+  maMucNguon: string;
+  tenHan: string;
+  soCauCoPhamVi: number;
+  /** This count is NOT number of positive Ji or Yi matches. */
+  trangThai: 'CO_CAU_DIEU_KIEN_CON_CHUA_KHOA_NGU_NGHIA';
+  duocKetLuanNgay: false;
 }
 
 export interface ChungCuNgayNguonQ11CongKhai {
@@ -35,6 +46,8 @@ export interface ChungCuNgayNguonQ11CongKhai {
   duocKetLuanNgay: false;
   /** Book-order sparse listing of raw positive matches. A missing row is UNKNOWN. */
   mucCoChungCuTungRule: readonly MucChungCuNguonCongKhaiQ11[];
+  /** Source clauses for subactivities, even when zero Yi/Ji witnesses match. */
+  mucCoCauPhamVi: readonly MucNguonCoCauPhamViQ11[];
   soMucChuaCoCrosswalk: number;
   chiTietMucDaChon: ChiTietChungCuMucCongKhaiQ11 | null;
   maKhoanQ10BiChanNguon: readonly string[];
@@ -89,6 +102,13 @@ export class ChungCuNguonQ11CongKhaiController {
         duocKetLuanNgay: false,
       }),
     );
+    const mucCoCauPhamVi: MucNguonCoCauPhamViQ11[] = entry.chiTietMucCoMenhDePhamVi.map((row) => ({
+      maMucNguon: row.maMucNguon,
+      tenHan: row.tenHan,
+      soCauCoPhamVi: row.menhDeCoPhamVi.length,
+      trangThai: 'CO_CAU_DIEU_KIEN_CON_CHUA_KHOA_NGU_NGHIA',
+      duocKetLuanNgay: false,
+    }));
     let chiTietMucDaChon: ChiTietChungCuMucCongKhaiQ11 | null = null;
     if (data.theoViec) {
       const detail = data.theoViec.chiTietChungCuTheoNgay[0]!.mucNguon;
@@ -104,6 +124,7 @@ export class ChungCuNguonQ11CongKhaiController {
         duocKetLuanNgay: false,
         nenNguonTungRule: detail.nenCoChungCu,
         kyNguonTungRule: detail.kyCoChungCu,
+        menhDeCoPhamVi: detail.menhDeCoPhamVi,
         soRuleChuaDuNguon: detail.soRuleChuaDuNguon,
         soRuleChuaDuPhuongPhap: detail.soRuleChuaDuPhuongPhap,
         lyDoChuaDuKetLuan: gate.lyDoChan,
@@ -117,6 +138,7 @@ export class ChungCuNguonQ11CongKhaiController {
       trangThaiKetLuan: 'CHUA_DU_CHUNG_CU_KET_LUAN_THEO_SACH',
       duocKetLuanNgay: false,
       mucCoChungCuTungRule,
+      mucCoCauPhamVi,
       soMucChuaCoCrosswalk: entry.soMucChuaCoQuyTacNguon,
       chiTietMucDaChon,
       maKhoanQ10BiChanNguon: MUC_NGUON_PHO_CHU_Q10.filter(

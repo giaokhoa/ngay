@@ -22,6 +22,8 @@ export interface ChungCuNguonTheoNgayQ11 {
   chiTietMucCoChungCuNguon: readonly ChungCuTungRuleQ11[];
   /** Source/readiness blockers for the same sparse source-positive Q11 sections. */
   congNguonMucCoChungCu: readonly TinhTrangDuNguonTheoMucQ10Q11[];
+  /** Distinct from raw Yi/Ji: original scoped source clauses needing semantics. */
+  chiTietMucCoMenhDePhamVi: readonly ChungCuTungRuleQ11[];
   /** Crosswalk absence is UNKNOWN, never a verified absence of auspiciousness. */
   soMucChuaCoQuyTacNguon: number;
   /** The status is never a calendar/day-selection verdict. */
@@ -114,6 +116,7 @@ export function traChungCuHaiChieuQ11(
     chiTietMucCoChungCuNguon: bundle.q11.theoMuc.filter(
       (row) => row.nenCoChungCu.length > 0 || row.kyCoChungCu.length > 0,
     ),
+    chiTietMucCoMenhDePhamVi: bundle.q11.theoMuc.filter((row) => row.menhDeCoPhamVi.length > 0),
     congNguonMucCoChungCu: gates[i]!.theoMuc.filter(
       (row) => row.soRuleCoNenNguonTungDieuKien > 0 || row.soRuleCoKyNguonTungDieuKien > 0,
     ),

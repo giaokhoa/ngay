@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 ĐIỀU KIỆN NGUỒN BA TRẠNG THÁI:** [Một AST chung Can/Chi ngày, VA/HOAC/UNKNOWN, đọc 4 câu 止宜/止忌 từ §8/56/58, giữ việc con và cùng source bundle Q10/Q11 hai chiều; không phán Nên/Kị](research/d4-q11-scoped-source-propositions.md). Đối chiếu 60 Can Chi và 365 ngày thực.
+
 > **D4 CỔNG NGỮ PHÁP NGĂN NGÀY SAI:** [Không phát Nên/Kị đơn lẻ từ 又…與…併者, 止宜/止忌, ranh tiết khí; sửa Q11 土王用事後 “sau” ≠ Q1 đang trong 18 ngày](research/d4-q11-source-grammar-boundary.md). Ở source kernel và kiểm nhất quán, không chỉ UI.
 
 > **D4 cú pháp Hán 73 mục Q11:** [Một ledger dấu hiệu 又…與…併者, 止宜/止忌, 土王用事後, khoảng tiết khí, lời kết sáu mục không có 宜, 忌無 và chú dẫn Q10; có offset chữ nguồn và lý do UNKNOWN theo từng mục](research/d4-q11-original-han-grammar-ledger.md). Chưa tự biên dịch ngữ nghĩa hay ngoại lệ.

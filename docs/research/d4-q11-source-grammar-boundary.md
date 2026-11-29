@@ -32,3 +32,5 @@ Bản chép nguyên văn **Q11 §55/68/71**, Việt Tập I trang in 858/861/862
 **Tiêu chuẩn tiếp để mở một mệnh đề:** định nghĩa đúng **phạm vi và phép toán** từ cả nguồn Hán–Việt; chứng minh theo ngày thực, ngày giao tiết, múi giờ; sau đó đưa kết quả qua ưu tiên–ngoại lệ Q10, không biến quy tắc chưa đủ thành điểm cộng/trừ. `614/624` rule _code_ có method không đổi — cổng mới làm nghiêm ngặt hơn cách **cho phép phát chứng cứ**. 35 mục nguồn chưa crosswalk và 31 khoản Q10 chưa đủ full oracle vẫn còn.
 
 Đối chiếu [nguyên văn 73 mục](d1-q11-73-verbatim-han-clauses.md), [dấu hiệu ngữ pháp](d4-q11-original-han-grammar-ledger.md), [sửa ranh Thổ Vượng](d4-q11-earth-reign-witness.md), [Q10/Q11 cùng ngày](d4-q10-q11-source-consistency-gate.md).
+
+**Đã thử một phép đọc có cấu trúc mà không phá cổng:** [Điều kiện nguồn `止宜/止忌` §8/56/58](d4-q11-scoped-source-propositions.md) nay giữ tên việc con và TRUE/FALSE/UNKNOWN theo đúng cặp Can/Chi hoặc thiếu oracle. Dù điều kiện khớp, Q11 raw Yi/Ji và phô chú Q10 vẫn không được mở.

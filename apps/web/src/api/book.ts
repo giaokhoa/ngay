@@ -249,6 +249,22 @@ export interface ChungCuNguonRuleCongKhaiQ11Api {
   }[];
   nguonLich?: readonly string[];
 }
+export interface MenhDeCoPhamViQ11Api {
+  maMucNguon: string;
+  tenViecConHan: '襲爵受封' | '開渠' | '穿井' | '補垣';
+  phiaVanBanHan: 'YI' | 'JI';
+  chuHanNguon: string;
+  viTriTrongDoan: number;
+  dauHieuPhamVi: '止宜' | '止忌';
+  dieuKien:
+    | { loai: 'CAN_NGAY'; can: string }
+    | { loai: 'CHI_NGAY'; chi: string }
+    | { loai: 'CHUA_KHOA'; maDieuKienNguon: string };
+  phamVi: 'CAU_HAN_CO_PHAM_VI_CHUA_KHOA_NGU_NGHIA_TOAN_MUC';
+  ketQuaDieuKien: 'KHOP_DIEU_KIEN' | 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
+  duocKetLuanNgay: false;
+}
+
 export interface MucChungCuTheoNgayQ11Api {
   maMucNguon: string;
   tenHan: string;
@@ -263,11 +279,19 @@ export interface ChungCuNgayQ11Api {
   trangThaiKetLuan: 'CHUA_DU_CHUNG_CU_KET_LUAN_THEO_SACH';
   duocKetLuanNgay: false;
   mucCoChungCuTungRule: readonly MucChungCuTheoNgayQ11Api[];
+  mucCoCauPhamVi: readonly {
+    maMucNguon: string;
+    tenHan: string;
+    soCauCoPhamVi: number;
+    trangThai: 'CO_CAU_DIEU_KIEN_CON_CHUA_KHOA_NGU_NGHIA';
+    duocKetLuanNgay: false;
+  }[];
   soMucChuaCoCrosswalk: number;
   chiTietMucDaChon:
     | (MucChungCuTheoNgayQ11Api & {
         nenNguonTungRule: readonly ChungCuNguonRuleCongKhaiQ11Api[];
         kyNguonTungRule: readonly ChungCuNguonRuleCongKhaiQ11Api[];
+        menhDeCoPhamVi: readonly MenhDeCoPhamViQ11Api[];
         soRuleChuaDuNguon: number;
         soRuleChuaDuPhuongPhap: number;
         lyDoChuaDuKetLuan: readonly string[];
@@ -275,6 +299,67 @@ export interface ChungCuNgayQ11Api {
     | null;
   maKhoanQ10BiChanNguon: readonly string[];
 }
+/**
+ * Fail closed on §56 source identities, not just a plausible Hán substring.
+ * This source-only grammar family can expand only with new independent oracles.
+ */
+function kiemTraCauCoPhamViCuaMucQ11(
+  maMucNguon: string,
+  rows: readonly MenhDeCoPhamViQ11Api[],
+): boolean {
+  const expected: Readonly<
+    Record<
+      string,
+      readonly {
+        han: string;
+        job: string;
+        side: 'YI' | 'JI';
+        loai: string;
+        key: string;
+      }[]
+    >
+  > = {
+    'Q11:SECTION_08': [
+      {
+        han: '止宜襲爵受封',
+        job: '襲爵受封',
+        side: 'YI',
+        loai: 'CHUA_KHOA',
+        key: 'Q11:SECTION_08:襲爵受封',
+      },
+    ],
+    'Q11:SECTION_56': [
+      { han: '壬日止忌開渠', job: '開渠', side: 'JI', loai: 'CAN_NGAY', key: 'NHAM' },
+      { han: '卯日止忌穿井', job: '穿井', side: 'JI', loai: 'CHI_NGAY', key: 'MAO' },
+    ],
+    'Q11:SECTION_58': [
+      { han: '止忌補垣', job: '補垣', side: 'JI', loai: 'CHUA_KHOA', key: 'Q11:SECTION_58:補垣' },
+    ],
+  };
+  const required = expected[maMucNguon] ?? [];
+  if (rows.length !== required.length) return false;
+  return required.every((e, i) => {
+    const row = rows[i];
+    if (
+      !row ||
+      row.chuHanNguon !== e.han ||
+      row.tenViecConHan !== e.job ||
+      row.phiaVanBanHan !== e.side ||
+      row.dauHieuPhamVi !== (e.side === 'YI' ? '止宜' : '止忌') ||
+      row.dieuKien.loai !== e.loai
+    )
+      return false;
+    switch (row.dieuKien.loai) {
+      case 'CAN_NGAY':
+        return row.dieuKien.can === e.key;
+      case 'CHI_NGAY':
+        return row.dieuKien.chi === e.key;
+      case 'CHUA_KHOA':
+        return row.dieuKien.maDieuKienNguon === e.key && row.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU';
+    }
+  });
+}
+
 export async function layChungCuNguonQ11TheoNgay(
   ngayDanSu: string,
   maMucNguon?: string,
@@ -298,6 +383,15 @@ export async function layChungCuNguonQ11TheoNgay(
     result.trangThaiKetLuan !== 'CHUA_DU_CHUNG_CU_KET_LUAN_THEO_SACH' ||
     result.duocKetLuanNgay !== false ||
     !Array.isArray(result.mucCoChungCuTungRule) ||
+    !Array.isArray(result.mucCoCauPhamVi) ||
+    result.mucCoCauPhamVi.some(
+      (row) =>
+        row.duocKetLuanNgay !== false ||
+        row.trangThai !== 'CO_CAU_DIEU_KIEN_CON_CHUA_KHOA_NGU_NGHIA' ||
+        !row.maMucNguon.startsWith('Q11:SECTION_') ||
+        !Number.isInteger(row.soCauCoPhamVi) ||
+        row.soCauCoPhamVi <= 0,
+    ) ||
     !Array.isArray(result.maKhoanQ10BiChanNguon) ||
     !Number.isInteger(result.soMucChuaCoCrosswalk) ||
     result.mucCoChungCuTungRule.some(
@@ -305,6 +399,33 @@ export async function layChungCuNguonQ11TheoNgay(
     ) ||
     (maMucNguon && result.chiTietMucDaChon?.maMucNguon !== maMucNguon) ||
     (!maMucNguon && result.chiTietMucDaChon !== null) ||
+    (result.chiTietMucDaChon &&
+      (!Array.isArray(result.chiTietMucDaChon.menhDeCoPhamVi) ||
+        !kiemTraCauCoPhamViCuaMucQ11(
+          result.chiTietMucDaChon.maMucNguon,
+          result.chiTietMucDaChon.menhDeCoPhamVi,
+        ) ||
+        result.chiTietMucDaChon.menhDeCoPhamVi.some(
+          (clause) =>
+            clause.maMucNguon !== result.chiTietMucDaChon!.maMucNguon ||
+            !['YI', 'JI'].includes(clause.phiaVanBanHan) ||
+            !['止宜', '止忌'].includes(clause.dauHieuPhamVi) ||
+            clause.duocKetLuanNgay !== false ||
+            clause.phamVi !== 'CAU_HAN_CO_PHAM_VI_CHUA_KHOA_NGU_NGHIA_TOAN_MUC' ||
+            !['KHOP_DIEU_KIEN', 'KHONG_KHOP_DIEU_KIEN', 'CHUA_DU_CHUNG_CU'].includes(
+              clause.ketQuaDieuKien,
+            ) ||
+            !Number.isInteger(clause.viTriTrongDoan) ||
+            clause.viTriTrongDoan < 0 ||
+            !['襲爵受封', '開渠', '穿井', '補垣'].includes(clause.tenViecConHan) ||
+            !/^(?:[甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉戌亥]日止忌(?:開渠|穿井)|止宜襲爵受封|止忌補垣)$/u.test(
+              clause.chuHanNguon,
+            ) ||
+            !clause.chuHanNguon.endsWith(clause.tenViecConHan) ||
+            (clause.dieuKien.loai !== 'CAN_NGAY' &&
+              clause.dieuKien.loai !== 'CHI_NGAY' &&
+              clause.dieuKien.loai !== 'CHUA_KHOA'),
+        ))) ||
     (result.chiTietMucDaChon &&
       [
         ...result.chiTietMucDaChon.nenNguonTungRule,

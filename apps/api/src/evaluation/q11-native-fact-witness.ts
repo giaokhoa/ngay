@@ -42,6 +42,10 @@ import {
 } from '../sources/hiep-ky-q11-73-sections';
 import { LoaiNguon, ThamChieuNguon } from '../sources/source-reference';
 import { DoanChungCuVanBanHanQ11, timChuHanChoRuleNguonQ11 } from './q11-original-lexical-proof';
+import {
+  ChungCuMenhDeCoPhamViNguonQ11,
+  danhGiaCauNguonCoPhamViQ11,
+} from './q11-source-proposition';
 import { timLyDoChuaDuNguPhapChoRuleNguonQ11 } from './q11-source-grammar-boundary';
 
 /**
@@ -106,6 +110,8 @@ export type DauVetYeuToNguonQ11 = DauVetDieuKienNguonQ11;
 export interface ChungCuTungRuleQ11 {
   maMucNguon: string;
   tenHan: string;
+  /** Source text *with subactivity scopes*; not promoted to raw Yi/Ji. */
+  menhDeCoPhamVi: readonly ChungCuMenhDeCoPhamViNguonQ11[];
   /** Proof of individual positive Q11 rule matches ONLY. No full-day yes/no. */
   nenCoChungCu: readonly DauVetYeuToNguonQ11[];
   kyCoChungCu: readonly DauVetYeuToNguonQ11[];
@@ -477,6 +483,7 @@ export function layChungCuTungRuleNguonQ11(
   return {
     maMucNguon: muc.maMucNguon,
     tenHan: muc.tenHan,
+    menhDeCoPhamVi: danhGiaCauNguonCoPhamViQ11(muc.maMucNguon, { canChiNgay }),
     nenCoChungCu: nen,
     kyCoChungCu: ky,
     soRuleChuaDuNguon,

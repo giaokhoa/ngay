@@ -4,6 +4,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DungSuService } from '../activities/activities.service';
 import { TinhLichService } from '../calendar/calendar.service';
 import { taoUngDung } from '../bootstrap';
+import { congNgayDanSu } from '../calendar/civil-date';
+import { ThienCan } from '../calendar/domain/heavenly-stem';
+import { DiaChi } from '../calendar/domain/earthly-branch';
 import { TinhThoVuongService } from '../calendar/earth-reign.service';
 import { TinhTietKhiService } from '../calendar/solar-term.service';
 import { TinhYeuToNgayService } from '../factors/factors.service';
@@ -108,6 +111,97 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     );
   });
 
+  it('unmapped §56 has two scoped Hán clauses, not false generic Ji days', () => {
+    const target = 'Q11:SECTION_56';
+    const date = '2026-11-29';
+    const sexagenary = lich.tinhCanChiNgay(date);
+    const result = ctrl().xemChungCuNgay(date, tz, target);
+    const detail = result.chiTietMucDaChon!;
+    expect(detail.tenHan).toBe('開渠穿井');
+    expect(detail.lyDoChuaDuKetLuan).toContain('Q11_CHUA_CO_CROSSWALK');
+    expect(detail.lyDoChuaDuKetLuan).toContain('Q11_NGUON_CO_PHAM_VI_VIEC_CHUA_KHOA');
+    expect(detail.nenNguonTungRule).toEqual([]);
+    expect(detail.kyNguonTungRule).toEqual([]);
+    expect(detail.soDieuKienKyNguon).toBe(0);
+    expect(result.mucCoChungCuTungRule.some((row) => row.maMucNguon === target)).toBe(false);
+    expect(detail.menhDeCoPhamVi.map((row) => row.chuHanNguon)).toEqual([
+      '壬日止忌開渠',
+      '卯日止忌穿井',
+    ]);
+    expect(detail.menhDeCoPhamVi.map((row) => row.ketQuaDieuKien)).toEqual([
+      sexagenary.can === ThienCan.NHAM ? 'KHOP_DIEU_KIEN' : 'KHONG_KHOP_DIEU_KIEN',
+      sexagenary.chi === DiaChi.MAO ? 'KHOP_DIEU_KIEN' : 'KHONG_KHOP_DIEU_KIEN',
+    ]);
+    expect(
+      detail.menhDeCoPhamVi.every(
+        (x) =>
+          x.phiaVanBanHan === 'JI' &&
+          x.duocKetLuanNgay === false &&
+          x.phamVi === 'CAU_HAN_CO_PHAM_VI_CHUA_KHOA_NGU_NGHIA_TOAN_MUC',
+      ),
+    ).toBe(true);
+    const source = layNguyenVanHanMucQ11(target)!.kyHan;
+    for (const clause of detail.menhDeCoPhamVi) {
+      expect(
+        source.slice(clause.viTriTrongDoan, clause.viTriTrongDoan + clause.chuHanNguon.length),
+      ).toBe(clause.chuHanNguon);
+    }
+    expect(result.duocKetLuanNgay).toBe(false);
+    expect(result).not.toHaveProperty('ngayTot');
+  });
+
+  it('§8 Yi-only scope and §58 Ji-only scope remain UNKNOWN on every real date', () => {
+    const dates = ['2026-01-20', '2026-06-05', '2026-11-29'];
+    for (const date of dates) {
+      const index = ctrl().xemChungCuNgay(date, tz);
+      expect(index.mucCoCauPhamVi.map((x) => x.maMucNguon)).toEqual([
+        'Q11:SECTION_08',
+        'Q11:SECTION_56',
+        'Q11:SECTION_58',
+      ]);
+      expect(index.mucCoCauPhamVi.map((x) => x.soCauCoPhamVi)).toEqual([1, 2, 1]);
+      for (const [id, text, side] of [
+        ['Q11:SECTION_08', '止宜襲爵受封', 'YI'],
+        ['Q11:SECTION_58', '止忌補垣', 'JI'],
+      ] as const) {
+        const data = ctrl().xemChungCuNgay(date, tz, id);
+        expect(data.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
+          'Q11_NGUON_CO_PHAM_VI_VIEC_CHUA_KHOA',
+        );
+        expect(data.chiTietMucDaChon?.menhDeCoPhamVi).toHaveLength(1);
+        const source = data.chiTietMucDaChon!.menhDeCoPhamVi[0]!;
+        expect(source.chuHanNguon).toBe(text);
+        expect(source.phiaVanBanHan).toBe(side);
+        expect(source.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
+        expect(source.dieuKien.loai).toBe('CHUA_KHOA');
+        expect(source.duocKetLuanNgay).toBe(false);
+        expect(data.chiTietMucDaChon?.soDieuKienNenNguon).toBe(0);
+        expect(data.chiTietMucDaChon?.soDieuKienKyNguon).toBe(0);
+        expect(data.mucCoChungCuTungRule.some((x) => x.maMucNguon === id)).toBe(false);
+        expect(data.duocKetLuanNgay).toBe(false);
+      }
+    }
+  });
+
+  it('Can Nhâm-only versus Chi Mão-only source conditions stay distinct across real dates', () => {
+    const dates = Array.from({ length: 365 }, (_, i) => congNgayDanSu('2026-01-01', i));
+    const byStem = dates.find((date) => lich.tinhCanChiNgay(date).can === ThienCan.NHAM)!;
+    const byBranch = dates.find((date) => lich.tinhCanChiNgay(date).chi === DiaChi.MAO)!;
+    expect(byStem).toBeDefined();
+    expect(byBranch).toBeDefined();
+    for (const [day, expectedStem, expectedBranch] of [
+      [byStem, true, false],
+      [byBranch, false, true],
+    ] as const) {
+      const result = ctrl().xemChungCuNgay(day, tz, 'Q11:SECTION_56');
+      const subject = result.chiTietMucDaChon!;
+      expect(subject.menhDeCoPhamVi[0]?.ketQuaDieuKien === 'KHOP_DIEU_KIEN').toBe(expectedStem);
+      expect(subject.menhDeCoPhamVi[1]?.ketQuaDieuKien === 'KHOP_DIEU_KIEN').toBe(expectedBranch);
+      expect(subject.soDieuKienKyNguon).toBe(0);
+      expect(subject.duocKetLuanNgay).toBe(false);
+    }
+  });
+
   it('§33 沐浴 preserves the incomplete Fu/She method and never reports final Yi/Ji', () => {
     const result = ctrl().xemChungCuNgay('2026-11-29', tz, 'Q11:SECTION_33');
     expect(result.chiTietMucDaChon?.tenHan).toBe('沐浴');
@@ -175,6 +269,33 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
     expect(data.chiTietMucDaChon?.maMucNguon).toBe('Q11:SECTION_72');
     expect(data.duocKetLuanNgay).toBe(false);
     expect(data.maKhoanQ10BiChanNguon).toContain('Q10:PHO_CHU_23');
+    for (const [code, expected] of [
+      ['Q11:SECTION_08', 1],
+      ['Q11:SECTION_56', 2],
+      ['Q11:SECTION_58', 1],
+    ] as const) {
+      const scoped = await fetch(
+        base +
+          '/book/volumes/11/day-source-evidence?ngayDanSu=2026-11-29&maMucNguon=' +
+          encodeURIComponent(code),
+      );
+      expect(scoped.status).toBe(200);
+      const detail = (await scoped.json()) as ReturnType<
+        ChungCuNguonQ11CongKhaiController['xemChungCuNgay']
+      >;
+      expect(detail.chiTietMucDaChon?.maMucNguon).toBe(code);
+      expect(detail.chiTietMucDaChon?.menhDeCoPhamVi).toHaveLength(expected);
+      expect(detail.chiTietMucDaChon?.soDieuKienKyNguon).toBe(0);
+      expect(detail.chiTietMucDaChon?.soDieuKienNenNguon).toBe(0);
+      expect(detail.mucCoCauPhamVi.map((x) => x.maMucNguon)).toEqual([
+        'Q11:SECTION_08',
+        'Q11:SECTION_56',
+        'Q11:SECTION_58',
+      ]);
+      expect(detail.duocKetLuanNgay).toBe(false);
+      expect(detail).not.toHaveProperty('ngayTot');
+    }
+
     expect(JSON.stringify(data)).not.toContain('ngayTot');
     expect(JSON.stringify(data)).not.toContain('ngaySinh');
     const invalid = await fetch(base + '/book/volumes/11/day-source-evidence?ngayDanSu=2026-11-31');
