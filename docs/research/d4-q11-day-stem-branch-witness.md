@@ -40,4 +40,5 @@ Phép này **không** dùng Chi tháng để suy Can/Chi ngày, nên ngày đổ
 
 **Chưa hoàn tất:** nguồn Q11 của mọi thần sát/điều kiện, ngày âm, Thổ vượng, 31 điều lệ ưu tiên/ngoại lệ Q10, tương chủ Q33/Q34 khi có người/hướng. Không nối `calendar/date-selection` production, không nâng cổng oracle cho điều chưa đủ chứng cứ.
 
-Xem [Thập nhị Trực Q11](d4-q11-twelve-officer-witness.md), [chỉ mục 73 Q11](d4-q11-one-book-index.md), [bundle một ngày Q10/Q11](d4-q10-q11-one-day-source-bundle.md).
+Xem [ngày âm Q11 theo Sóc](d4-q11-lunar-day-witness.md),
+[Thập nhị Trực Q11](d4-q11-twelve-officer-witness.md), [chỉ mục 73 Q11](d4-q11-one-book-index.md), [bundle một ngày Q10/Q11](d4-q10-q11-one-day-source-bundle.md).

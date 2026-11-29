@@ -4,13 +4,19 @@ import { NgayDanSu } from '../calendar/civil-date';
 import { YeuToNgay } from '../factors/domain/day-factor';
 import { TinhYeuToNgayService } from '../factors/factors.service';
 import { ChungCuPhoChuQ10TuNgay, lapChungCuPhoChuQ10TuNgay } from './q10-calendar-evidence';
-import { ChiMucChungCuNguonQ11, lapChiMucChungCuNguonQ11 } from './q11-native-fact-witness';
+import {
+  ChiMucChungCuNguonQ11,
+  ChungCuNgayAmQ11,
+  lapChiMucChungCuNguonQ11,
+} from './q11-native-fact-witness';
 
 export interface BoChungCuQ10Q11TheoNgay {
   /** Q4/Q6 calendar + date-dependent Q10 guards; NOT Q10 annotated Yi/Ji. */
   q10: ChungCuPhoChuQ10TuNgay;
   /** All 73 source sections, with POSITIVE original-rule witnesses only. */
   q11: ChiMucChungCuNguonQ11;
+  /** Source of the Q11 lunar-day rule match: new moon on LOCAL civil date. */
+  ngayAm: Readonly<ChungCuNgayAmQ11>;
   /** One factor service pass used by BOTH Q10 guards and Q11 raw witnesses. */
   soLanTinhYeuToNgay: 1;
   phamVi: 'D4_SOURCE_EVIDENCE_ONLY_NO_Q10_BALANCE_OR_DATE_VERDICT';
@@ -31,7 +37,11 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
   muiGio: string,
   lich: Pick<
     TinhLichService,
-    'tinhCanChiNgay' | 'tinhChiThangTaiThoiDiem' | 'tinhTruc' | 'tinhTietKhiTrongNgay'
+    | 'tinhCanChiNgay'
+    | 'tinhChiThangTaiThoiDiem'
+    | 'tinhTruc'
+    | 'tinhTietKhiTrongNgay'
+    | 'tinhThongTinNgayAm'
   >,
   nguonYeuTo: Pick<TinhYeuToNgayService, 'tinh'>,
   nguonQuyTac: Pick<DungSuService, 'layQuyTac'>,
@@ -54,14 +64,29 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
     throw new Error('Can Chi ngày của nguồn Q10/Q11 không nhất quán');
   }
 
-  const q11 = lapChiMucChungCuNguonQ11(nguonQuyTac, sourceFactors, canChiNgay, {
-    chiThangTheoTiet: q10.ngay.chiThangTaiGiuaNgay,
-    tietKhiDoiChiThangTrongNgay: q10.ngay.tietKhiDoiChiThangTrongNgay,
-  });
+  const ngayAmTheoLich = lich.tinhThongTinNgayAm(ngayDanSu, muiGio);
+  const ngayAm: ChungCuNgayAmQ11 = {
+    ngayDanSu,
+    ngayTrongThang: ngayAmTheoLich.ngayTrongThang,
+    ngaySoc: ngayAmTheoLich.ngaySoc,
+    ngaySocKeTiep: ngayAmTheoLich.ngaySocKeTiep,
+    muiGio,
+  };
+  const q11 = lapChiMucChungCuNguonQ11(
+    nguonQuyTac,
+    sourceFactors,
+    canChiNgay,
+    {
+      chiThangTheoTiet: q10.ngay.chiThangTaiGiuaNgay,
+      tietKhiDoiChiThangTrongNgay: q10.ngay.tietKhiDoiChiThangTrongNgay,
+    },
+    ngayAm,
+  );
 
   return {
     q10,
     q11,
+    ngayAm,
     soLanTinhYeuToNgay: 1,
     phamVi: 'D4_SOURCE_EVIDENCE_ONLY_NO_Q10_BALANCE_OR_DATE_VERDICT',
   };
