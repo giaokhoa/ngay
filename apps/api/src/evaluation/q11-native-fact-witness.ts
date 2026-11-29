@@ -1,10 +1,11 @@
 import { QuyTacDungSu, TacDongDungSu } from '../activities/activity-rule';
 import { DungSuService } from '../activities/activities.service';
 import { CanChi } from '../calendar/domain/sexagenary-cycle';
-import { NgayDanSu, soSanhNgayDanSu } from '../calendar/civil-date';
+import { NgayDanSu, congNgayDanSu, soSanhNgayDanSu } from '../calendar/civil-date';
 import { DiaChi } from '../calendar/domain/earthly-branch';
 import { ThienCan } from '../calendar/domain/heavenly-stem';
 import { TietKhi } from '../calendar/domain/solar-term';
+import { KhoangThoVuong } from '../calendar/earth-reign.service';
 import { ThapNhiTruc } from '../calendar/domain/twelve-officer';
 import { tinhThapNhiTruc } from '../calendar/twelve-officer';
 import { DINH_NGHIA_O_PHE, DINH_NGHIA_O_PHE_DOI } from '../factors/an-tang-factor-definitions';
@@ -43,25 +44,35 @@ export interface ChungCuNgayAmQ11 {
   muiGio: string;
 }
 
+/** 18 civil days before each of the four Lập (Q1 土王), project timezone convention. */
+export interface ChungCuThoVuongQ11 {
+  ngayDanSu: NgayDanSu;
+  muiGio: string;
+  dangThoVuong: boolean;
+  khoangThoVuong: readonly KhoangThoVuong[];
+}
+
 /**
  * A single independently matched Q11 condition, not a final 宜/忌 verdict.
  * Q4 建除 twelve-officer witnesses intentionally do not invent factor refs.
  */
 export interface DauVetDieuKienNguonQ11 {
   maRule: string;
-  loaiDieuKien: 'YEU_TO' | 'TRUC' | 'CHI_NGAY' | 'CAN_NGAY' | 'NGAY_AM';
+  loaiDieuKien: 'YEU_TO' | 'TRUC' | 'CHI_NGAY' | 'CAN_NGAY' | 'NGAY_AM' | 'THO_VUONG';
   maYeuTo?: MaYeuTo;
   maTruc?: ThapNhiTruc;
   maChiNgay?: DiaChi;
   maCanNgay?: ThienCan;
   maNgayAm?: number;
+  dangThoVuong?: true;
   tacDong: TacDongDungSu;
   nguonQ11: readonly ThamChieuNguon[];
   nguonYeuTo: readonly ThamChieuNguon[];
   nguonLich?:
     | readonly ['Q4:建除十二神']
     | readonly ['LICH:CAN_CHI_NGAY_DAN_SU']
-    | readonly ['LICH:NGAY_AM_THEO_SOC_MUI_GIO'];
+    | readonly ['LICH:NGAY_AM_THEO_SOC_MUI_GIO']
+    | readonly ['LICH:THO_VUONG_18_NGAY_TRUOC_TU_LAP'];
 }
 
 /** Prior API name retained for existing witness consumers. */
@@ -96,8 +107,9 @@ export interface ChungCuTungRuleQ11 {
  * original Q11 rules for a fixed day stem/branch from the SAME shared
  * civil-date Can-Chi calculation. Lunar-month day-number rules are
  * sourced from the SAME local new-moon ephemeris when a lunar witness
- * is supplied. It cannot prove NEGATIVE absence, remaining complex
- * Q11 rules, completeness or Q10 precedence.
+ * is supplied. It also admits Q11 土王用事後 with one verified 18-day
+ * local civil-date window before each Lập. It cannot prove NEGATIVE
+ * absence, remaining complex Q11 rules, completeness or Q10 precedence.
  */
 export function layChungCuTungRuleNguonQ11(
   muc: MucNguonDungSuQ11,
@@ -106,6 +118,7 @@ export function layChungCuTungRuleNguonQ11(
   canChiNgay: CanChi,
   chiThang?: Readonly<ChungCuChiThangQ11>,
   ngayAm?: Readonly<ChungCuNgayAmQ11>,
+  thoVuong?: Readonly<ChungCuThoVuongQ11>,
 ): ChungCuTungRuleQ11 {
   const nen: DauVetYeuToNguonQ11[] = [];
   const ky: DauVetYeuToNguonQ11[] = [];
@@ -201,6 +214,58 @@ export function layChungCuTungRuleNguonQ11(
         nguonQ11: rule.nguon,
         nguonYeuTo: [],
         nguonLich: ['LICH:NGAY_AM_THEO_SOC_MUI_GIO'],
+      };
+      if (rule.tacDong === TacDongDungSu.NEN) nen.push(trace);
+      else if (rule.tacDong === TacDongDungSu.KY) ky.push(trace);
+      continue;
+    }
+    // Q11 土王用事後. This is a CIVIL-DAY convention already source-locked
+    // from Hán Q1: four periods of 18 days preceding each of the four Lập.
+    // It is not a generic malicious factor and must not be inferred from
+    // the existence of a day rule without a checked calendar witness.
+    if (rule.dieuKien.loai === 'THO_VUONG') {
+      if (!thoVuong) {
+        soRuleChuaDuPhuongPhap += 1;
+        continue;
+      }
+      const fourLaps = [
+        TietKhi.LAP_XUAN,
+        TietKhi.LAP_HA,
+        TietKhi.LAP_THU,
+        TietKhi.LAP_DONG,
+      ] as const;
+      if (
+        !thoVuong.muiGio ||
+        !thoVuong.ngayDanSu ||
+        thoVuong.khoangThoVuong.length !== 4 ||
+        fourLaps.some(
+          (tiet, i) =>
+            thoVuong.khoangThoVuong[i]?.tietKetThuc !== tiet ||
+            !thoVuong.khoangThoVuong[i]?.tuNgay ||
+            !thoVuong.khoangThoVuong[i]?.denTruocNgay ||
+            congNgayDanSu(thoVuong.khoangThoVuong[i]!.denTruocNgay, -18) !==
+              thoVuong.khoangThoVuong[i]!.tuNgay,
+        )
+      ) {
+        throw new Error('Chứng cứ Thổ Vượng Q11 không hợp lệ');
+      }
+      const batDau18Ngay = thoVuong.khoangThoVuong.some(
+        (khoang) =>
+          soSanhNgayDanSu(thoVuong.ngayDanSu, khoang.tuNgay) >= 0 &&
+          soSanhNgayDanSu(thoVuong.ngayDanSu, khoang.denTruocNgay) < 0,
+      );
+      if (batDau18Ngay !== thoVuong.dangThoVuong) {
+        throw new Error('Thổ Vượng Q11 không khớp các khoảng bốn Lập');
+      }
+      if (!batDau18Ngay) continue;
+      const trace: DauVetDieuKienNguonQ11 = {
+        maRule: rule.ma,
+        loaiDieuKien: 'THO_VUONG',
+        dangThoVuong: true,
+        tacDong: rule.tacDong,
+        nguonQ11: rule.nguon,
+        nguonYeuTo: [],
+        nguonLich: ['LICH:THO_VUONG_18_NGAY_TRUOC_TU_LAP'],
       };
       if (rule.tacDong === TacDongDungSu.NEN) nen.push(trace);
       else if (rule.tacDong === TacDongDungSu.KY) ky.push(trace);
@@ -336,6 +401,7 @@ export function lapChiMucChungCuNguonQ11(
   canChiNgay: CanChi,
   chiThang?: Readonly<ChungCuChiThangQ11>,
   ngayAm?: Readonly<ChungCuNgayAmQ11>,
+  thoVuong?: Readonly<ChungCuThoVuongQ11>,
 ): ChiMucChungCuNguonQ11 {
   const loi = kiemTraDanhMuc73Q11();
   if (loi.length) throw new Error('Bảng gốc Q11 không hợp lệ: ' + loi.join('; '));
@@ -348,6 +414,7 @@ export function lapChiMucChungCuNguonQ11(
       canChiNgay,
       chiThang,
       ngayAm,
+      thoVuong,
     ),
   );
 

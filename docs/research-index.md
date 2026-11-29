@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q11 Thổ Vượng nguồn:** [Kị gốc 土王用事後 §55/§71/§68 theo 18 ngày trước bốn Lập, múi giờ dân sự](research/d4-q11-earth-reign-witness.md), vẫn chỉ source-positive chưa cân Q10.
+
 > **D4 Q11 ngày âm theo Sóc:** [Chứng cứ Kị ngày âm của §34/§35 từ lịch thiên văn dùng chung, chống khai sai ngày Sóc và múi giờ](research/d4-q11-lunar-day-witness.md); chưa phải Kị sau Q10.
 
 > **D4 Q11 Can/Chi ngày:** [Chứng cứ Nên Hợi/Tý §33 và Kị Đinh §34 / Giáp §54 từ Can Chi ngày dân sự](research/d4-q11-day-stem-branch-witness.md); không tự coi là phán ngày tốt/xấu.
