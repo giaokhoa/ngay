@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 kiểm nhất quán nguồn Q10/Q11:** [Một cổng fail-closed cho 73 mục, thần sát, Trực, Can Chi, ngày âm, Thổ vượng trong cùng ngày](research/d4-q10-q11-source-consistency-gate.md). Không nâng source-positive thành verdict.
+
 > **D4 Q11 Thổ Vượng nguồn:** [Kị gốc 土王用事後 §55/§71/§68 theo 18 ngày trước bốn Lập, múi giờ dân sự](research/d4-q11-earth-reign-witness.md), vẫn chỉ source-positive chưa cân Q10.
 
 > **D4 Q11 ngày âm theo Sóc:** [Chứng cứ Kị ngày âm của §34/§35 từ lịch thiên văn dùng chung, chống khai sai ngày Sóc và múi giờ](research/d4-q11-lunar-day-witness.md); chưa phải Kị sau Q10.

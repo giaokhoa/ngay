@@ -1,0 +1,144 @@
+import { CanChi } from '../calendar/domain/sexagenary-cycle';
+import { ThapNhiTruc } from '../calendar/domain/twelve-officer';
+import { MaYeuTo } from '../factors/domain/factor-code';
+import { YeuToNgay } from '../factors/domain/day-factor';
+import { DANH_MUC_73_DUNG_SU_Q11 } from '../sources/hiep-ky-q11-73-sections';
+import type { BoChungCuQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
+
+/**
+ * Verifies that a single-day source bundle cannot contradict itself across
+ * Q10 calendar guards and original Q11 per-rule witnesses.
+ *
+ * Fail CLOSED. This does not decide auspiciousness, prove missing original
+ * Q11 rules, calculate 吉凶, admit Q10 鋪註條例 or issue a user verdict.
+ */
+export function kiemTraTinhNhatQuanNguonQ10Q11(
+  bundle: Readonly<BoChungCuQ10Q11TheoNgay>,
+  canChiNgay: Readonly<CanChi>,
+  factors: readonly YeuToNgay[],
+): void {
+  const { q10, q11, ngayAm, thoVuong } = bundle;
+  if (
+    bundle.phamVi !== 'D4_SOURCE_EVIDENCE_ONLY_NO_Q10_BALANCE_OR_DATE_VERDICT' ||
+    bundle.soLanTinhYeuToNgay !== 1 ||
+    q11.phamVi !== 'Q11_SOURCE_POSITIVE_ONLY_NOT_CALENDAR_ANNOTATION'
+  ) {
+    throw new Error('Q10/Q11 mất cổng chỉ-chứng-cứ, không thể cấp phán quyết');
+  }
+  if (
+    q10.ngay.ngayDanSu !== ngayAm.ngayDanSu ||
+    q10.ngay.ngayDanSu !== thoVuong.ngayDanSu ||
+    q10.ngay.muiGio !== ngayAm.muiGio ||
+    q10.ngay.muiGio !== thoVuong.muiGio ||
+    q10.ngay.chiNgay !== canChiNgay.chi
+  ) {
+    throw new Error('Ngày/múi giờ nguồn Q10/Q11 mâu thuẫn');
+  }
+
+  const giaoTiet = q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0;
+  const sourceMa = new Set(factors.map((factor) => factor.ma));
+  const vangVong = q10.vangVong.tinhTrang === 'DA_XAC_MINH_VANG_VONG';
+  const nguyetYem = q10.nguyetYem.tinhTrang === 'DA_XAC_MINH_NGUYET_YEM';
+  if (
+    (vangVong && !sourceMa.has(MaYeuTo.VANG_VONG)) ||
+    (nguyetYem && !sourceMa.has(MaYeuTo.NGUYET_YEM)) ||
+    (giaoTiet && (vangVong || nguyetYem))
+  ) {
+    throw new Error('Chứng cứ thần sát tháng Q10 không khớp nguồn cùng ngày');
+  }
+  const pc15 = q10.nguCan.doiNhan?.some((x) => x.maKhoan === 'Q10:PHO_CHU_15' && x.daKhoaVangVong);
+  if (Boolean(pc15) !== vangVong) {
+    throw new Error('Nguồn Vãng vong Q10 không khớp cờ đổi nhãn PC15');
+  }
+  const q10Pc16 = q10.nguCan.nguyetYemPC16?.tinhTrang;
+  const expectedPc16 =
+    giaoTiet || q10.nguyetYem.tinhTrang === 'CHUA_KHOA_NGUON_YEU_TO'
+      ? 'CHUA_XAC_MINH'
+      : nguyetYem
+        ? 'DA_XAC_MINH_NGUYET_YEM_KY_HANH_HANH_THUONG_QUAN'
+        : 'DA_XAC_MINH_KHONG_PHAM';
+  if (q10Pc16 !== expectedPc16) {
+    throw new Error('Nguồn Nguyệt yếm Q10 không khớp ngữ cảnh PC16');
+  }
+  const expectedPc27 = giaoTiet
+    ? 'CHUA_XAC_MINH'
+    : q10.ngay.trucTaiGiuaNgay === ThapNhiTruc.KHAI
+      ? 'DA_XAC_MINH_NGAY_KHAI'
+      : 'DA_XAC_MINH_KHONG_KHAI';
+  if (q10.nguCan.ngayKhaiPC27?.tinhTrang !== expectedPc27) {
+    throw new Error('Nguồn Trực Khai Q10 không khớp ngữ cảnh PC27');
+  }
+
+  if (q11.theoMuc.length !== DANH_MUC_73_DUNG_SU_Q11.length) {
+    throw new Error('Chỉ mục Q11 phải giữ đủ 73 mục nguồn');
+  }
+
+  for (const [i, row] of q11.theoMuc.entries()) {
+    const original = DANH_MUC_73_DUNG_SU_Q11[i]!;
+    if (
+      row.maMucNguon !== original.maMucNguon ||
+      row.tenHan !== original.tenHan ||
+      row.daKhoaToanBoMucQ11 !== false ||
+      row.tinhTrang !== 'CHUNG_CU_DUONG_TINH_TUNG_RULE_CHUA_KHOA_PHEP_CAN'
+    ) {
+      throw new Error('Q11 thay nguồn 73 mục hoặc tự thăng cấp chứng cứ chưa đủ');
+    }
+    if (
+      q11.maMucCoNenChungCu.includes(row.maMucNguon) !== row.nenCoChungCu.length > 0 ||
+      q11.maMucCoKyChungCu.includes(row.maMucNguon) !== row.kyCoChungCu.length > 0
+    ) {
+      throw new Error('Chỉ mục chứng cứ Q11 không đồng bộ với từng mục');
+    }
+    for (const trace of [...row.nenCoChungCu, ...row.kyCoChungCu]) {
+      if (
+        !trace.nguonQ11.length ||
+        trace.nguonQ11.some(
+          (ref) => ref.quyen !== 11 || !ref.daXacMinh || ref.tenGoc !== row.tenHan,
+        )
+      ) {
+        throw new Error('Quy tắc Q11 không giữ nguồn gốc riêng');
+      }
+      switch (trace.loaiDieuKien) {
+        case 'YEU_TO':
+          if (!trace.maYeuTo || !sourceMa.has(trace.maYeuTo)) {
+            throw new Error('Chứng cứ thần sát Q11 không tồn tại trong lần tính chung');
+          }
+          if (
+            (trace.maYeuTo === MaYeuTo.NGUYET_YEM && !nguyetYem) ||
+            (trace.maYeuTo === MaYeuTo.VANG_VONG && !vangVong) ||
+            (giaoTiet && [MaYeuTo.NGUYET_YEM, MaYeuTo.VANG_VONG].includes(trace.maYeuTo))
+          ) {
+            throw new Error('Q10/Q11 mâu thuẫn chứng cứ thần sát tháng');
+          }
+          break;
+        case 'TRUC':
+          if (giaoTiet || trace.maTruc !== q10.ngay.trucTaiGiuaNgay) {
+            throw new Error('Q10/Q11 mâu thuẫn Thập nhị Trực');
+          }
+          break;
+        case 'CAN_NGAY':
+          if (trace.maCanNgay !== canChiNgay.can) {
+            throw new Error('Q11 Can ngày không khớp lịch nguồn');
+          }
+          break;
+        case 'CHI_NGAY':
+          if (trace.maChiNgay !== canChiNgay.chi) {
+            throw new Error('Q11 Chi ngày không khớp lịch nguồn');
+          }
+          break;
+        case 'NGAY_AM':
+          if (trace.maNgayAm !== ngayAm.ngayTrongThang) {
+            throw new Error('Q11 ngày âm không khớp Sóc nguồn');
+          }
+          break;
+        case 'THO_VUONG':
+          if (!thoVuong.dangThoVuong || trace.dangThoVuong !== true) {
+            throw new Error('Q11 Thổ Vượng không khớp lịch nguồn');
+          }
+          break;
+        default:
+          throw new Error('Q11 có loại chứng cứ chưa khóa');
+      }
+    }
+  }
+}
