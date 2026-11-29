@@ -3,6 +3,7 @@ import { QuyTacDungSu } from '../activities/activity-rule';
 import { MaYeuTo } from '../factors/domain/factor-code';
 import { layDacTaCanChiQ5DaKhoaQ11 } from '../factors/q5-source-can-chi-proof';
 import { layDacTaNguonQ5MoRong } from '../factors/q5-extended-source-proof';
+import { layDacTaDiaNangQ6DaKhoa } from '../factors/q6-dianang-corrected-source-proof';
 import { layDacTaNguyetPhaLienQuyenQ11 } from '../factors/q20-cross-volume-monthly-break-proof';
 import { layDacTaYeuToTrucDaKhoaQ11 } from '../factors/q11-officer-verified-registry';
 import {
@@ -62,6 +63,7 @@ export function coPhepDocTungDieuKienNguonQ11(rule: QuyTacDungSu): boolean {
         layDinhNghiaChiNgayQ5DaKhoaQ11(rule.dieuKien.ma) !== null ||
         layDacTaCanChiQ5DaKhoaQ11(rule.dieuKien.ma) !== null ||
         layDacTaNguonQ5MoRong(rule.dieuKien.ma) !== null ||
+        layDacTaDiaNangQ6DaKhoa(rule.dieuKien.ma) !== null ||
         layDacTaNguyetPhaLienQuyenQ11(rule.dieuKien.ma) !== null
       );
     default:
