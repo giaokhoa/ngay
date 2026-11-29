@@ -1,6 +1,7 @@
 import { CanChi } from '../calendar/domain/sexagenary-cycle';
 import { TinhLichService } from '../calendar/calendar.service';
 import { QUY_TAC_NHAP_HOC } from '../activities/nhap-hoc-rules';
+import { QUY_TAC_QUAN_DAI } from '../activities/quan-dai-rules';
 import { QUY_TAC_KHAI_TRUONG } from '../activities/khai-truong-rules';
 import { QUY_TAC_LAP_KHE_UOC_GIAO_DICH } from '../activities/lap-khe-uoc-giao-dich-rules';
 import { QUY_TAC_KHANH_THUONG } from '../activities/khanh-thuong-rules';
@@ -44,6 +45,7 @@ import {
 } from './q11-seasonal-source-interval';
 import { danhGiaCauNguonCoPhamViQ11 } from './q11-source-proposition';
 import { chungNhanTronMenhDeNguonQ11 } from './q11-original-section-closure';
+import { sourceRuleQ11DaKhoa } from './q11-native-fact-witness';
 import { doiChieuQuanHePhamViQ10Q11 } from './q10-q11-scoped-clause-crosswalk';
 import { doiChieuPC09PC11TheoNgayNguonQ10Q11 } from './q10-q11-pc09-pc11-source-day-clauses';
 
@@ -171,12 +173,9 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
       ) {
         throw new Error('Q11 raw witness vượt cổng ngữ pháp nguyên thư');
       }
-      if (
-        !trace.nguonQ11.length ||
-        trace.nguonQ11.some(
-          (ref) => ref.quyen !== 11 || !ref.daXacMinh || ref.tenGoc !== row.tenHan,
-        )
-      ) {
+      // Same strict bilingual test as the Q11 witness; §18 丑日 can
+      // retain the ONE independently verified Q10 百忌日 cross-reference.
+      if (!sourceRuleQ11DaKhoa(trace.nguonQ11, row.tenHan)) {
         throw new Error('Quy tắc Q11 không giữ nguồn gốc riêng');
       }
       switch (trace.loaiDieuKien) {
@@ -322,6 +321,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
       'Q11:SECTION_15': QUY_TAC_KHANH_THUONG, // PC10 remains cross-section source-only
       'Q11:SECTION_16': QUY_TAC_YEN_HOI, // 酉日 Ji independently fixed day branch
       'Q11:SECTION_17': QUY_TAC_NHAP_HOC,
+      'Q11:SECTION_18': QUY_TAC_QUAN_DAI, // Hán-only exact Bế discrepancy; Q10 百忌日 Sửu preserved
       'Q11:SECTION_31': QUY_TAC_AN_GIUONG, // Q11 安牀 one Yi + 14 Ji, includes 申日
       'Q11:SECTION_30': [], // source-only 遠迴; Q4 月厭, Q6 歸忌 verified without vertical
       'Q11:SECTION_37': QUY_TAC_CHUA_MAT,

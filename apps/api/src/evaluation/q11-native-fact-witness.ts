@@ -573,11 +573,25 @@ export function layChungCuTungRuleNguonQ11(
 }
 
 export function sourceRuleQ11DaKhoa(refs: readonly ThamChieuNguon[], tenHan: string): boolean {
+  const originalRefs = refs.filter((ref) => ref.quyen === 11);
+  const extraRefs = refs.filter((ref) => ref.quyen !== 11);
+  // §18 冠帶 additionally cites Q10 百忌日 for the literal 丑日 Ji.
+  // Keep that independent cross-volume witness, but never let an arbitrary
+  // third reference bypass the exact original bilingual Q11 requirement.
+  const extraQ10Suu =
+    tenHan === '冠帶' &&
+    extraRefs.length === 1 &&
+    extraRefs[0]?.loaiNguon === LoaiNguon.HAN_BAN &&
+    extraRefs[0]?.quyen === 10 &&
+    extraRefs[0]?.muc === '百忌日' &&
+    extraRefs[0]?.tenGoc === '丑日忌冠帶' &&
+    extraRefs[0]?.daXacMinh === true;
   return (
-    refs.length >= 2 &&
-    refs.every((ref) => ref.quyen === 11 && ref.daXacMinh && ref.tenGoc === tenHan) &&
-    refs.some((ref) => ref.loaiNguon === LoaiNguon.BAN_VIET) &&
-    refs.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN)
+    originalRefs.length >= 2 &&
+    (extraRefs.length === 0 || extraQ10Suu) &&
+    originalRefs.every((ref) => ref.daXacMinh && ref.tenGoc === tenHan) &&
+    originalRefs.some((ref) => ref.loaiNguon === LoaiNguon.BAN_VIET) &&
+    originalRefs.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN)
   );
 }
 

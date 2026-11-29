@@ -508,6 +508,34 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     dieuKienKy: [],
   },
   {
+    // Hán WYG_011-11a differs from Việt I p848: the latter has an
+    // ADDITIONAL Bế nhật Ji, absent from Hán Q11 and from Q10's Bế section.
+    // The discrepancy is catalogued, NOT silently inserted in production.
+    maMucNguon: 'Q11:SECTION_18',
+    tieuDeHan: '冠帶',
+    trangHanMoDau: '11a',
+    trangViet: 848,
+    nenHan: '宜定日',
+    kyHan: '忌月破平日收日劫煞災煞月煞月刑月厭大時天吏四廢五墓丑日',
+    phepBienDich: 'RULE_GOC',
+    dieuKienNen: [{ chuHan: '定日', loai: 'TRUC', truc: ThapNhiTruc.DINH }],
+    dieuKienKy: [
+      { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
+      { chuHan: '平日', loai: 'TRUC', truc: ThapNhiTruc.BINH },
+      { chuHan: '收日', loai: 'TRUC', truc: ThapNhiTruc.THU },
+      { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
+      { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+      { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+      { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
+      { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+      { chuHan: '大時', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAI_THOI },
+      { chuHan: '天吏', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_LAI },
+      { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+      { chuHan: '五墓', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_MO },
+      { chuHan: '丑日', loai: 'CHI_NGAY', chi: DiaChi.SUU },
+    ],
+  },
+  {
     maMucNguon: 'Q11:SECTION_23',
     tieuDeHan: '上官赴任',
     trangHanMoDau: '12b',
@@ -1886,22 +1914,34 @@ export function chungNhanTronMenhDeNguonQ11(
       seenOriginalClauses.add(identity);
     }
     const matched = timChuHanChoRuleNguonQ11(muc.maMucNguon, rule);
+    // Original Q11 testimony must be EXACTLY one Việt + one Hán.
+    // §18 丑日 alone also has an INDEPENDENT Q10 百忌日 source reference,
+    // which must not be erased just to satisfy this Q11 source contract.
+    const q11Refs = rule.nguon.filter((ref) => ref.quyen === 11);
+    const otherRefs = rule.nguon.filter((ref) => ref.quyen !== 11);
+    const extraQ10Suu =
+      contract.maMucNguon === 'Q11:SECTION_18' &&
+      expected?.chuHan === '丑日' &&
+      otherRefs.length === 1 &&
+      otherRefs[0]?.loaiNguon === LoaiNguon.HAN_BAN &&
+      otherRefs[0]?.quyen === 10 &&
+      otherRefs[0]?.muc === '百忌日' &&
+      otherRefs[0]?.tenGoc === '丑日忌冠帶' &&
+      otherRefs[0]?.daXacMinh === true;
     if (
       !expected ||
       !matched ||
       matched.chuNguonHan !== expected.chuHan ||
-      rule.nguon.length !== 2 ||
-      !rule.nguon.every(
-        (ref) =>
-          ref.daXacMinh &&
-          ref.quyen === 11 &&
-          ref.tenGoc === (contract.tenHanMucHienThi ?? contract.tieuDeHan),
+      q11Refs.length !== 2 ||
+      !(otherRefs.length === 0 || extraQ10Suu) ||
+      !q11Refs.every(
+        (ref) => ref.daXacMinh && ref.tenGoc === (contract.tenHanMucHienThi ?? contract.tieuDeHan),
       ) ||
-      !rule.nguon.some(
+      !q11Refs.some(
         (ref) =>
           ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === contract.trangViet,
       ) ||
-      !rule.nguon.some(
+      !q11Refs.some(
         (ref) =>
           ref.loaiNguon === LoaiNguon.HAN_BAN &&
           ref.ghiChu?.includes('WYG_011-' + contract.trangHanMoDau) &&

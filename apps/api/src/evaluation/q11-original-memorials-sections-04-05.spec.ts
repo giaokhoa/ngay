@@ -287,7 +287,7 @@ describe('D4 Q11 §§4/5 上冊進表章, 上表章: 9/11 original Yi and 15 Ji,
       const day = congNgayDanSu('2026-01-01', i),
         bundleDay = bundle(day);
       expect(bundleDay.soLanTinhYeuToNgay).toBe(1);
-      expect(bundleDay.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(29);
+      expect(bundleDay.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(30);
       const month = bundleDay.q10.ngay.chiThangTaiGiuaNgay;
       const changing = bundleDay.q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0;
       const pair = lich.tinhCanChiNgay(day);

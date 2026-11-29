@@ -139,10 +139,10 @@ describe('D4 Q6 地囊: source-corrected 按 24 CanChi, do NOT use rejected 歴�
   it('7 additional original Q11 coded rules readable, but all 73 headings remain source-incomplete', () => {
     const report = kiemKeRuleNguonQ11(rules);
     expect(report.soMucGoc).toBe(73);
-    expect(report.soRuleDaKhoaNguonQ11TrongCode).toBe(655);
+    expect(report.soRuleDaKhoaNguonQ11TrongCode).toBe(656);
     expect(report.soRuleDaCoPhepDocDieuKien).toBeGreaterThanOrEqual(580);
     expect(report.soRuleChuaCoPhepDocDieuKien).toBeLessThanOrEqual(44);
-    expect(report.soRuleKhongThuocNguonQ11).toBe(110);
+    expect(report.soRuleKhongThuocNguonQ11).toBe(109);
     expect(
       report.theoMuc.every((x) =>
         ['CHUA_CO_CROSSWALK', 'CO_CROSSWALK_CHUA_DU_73_MUC_ORACLE'].includes(x.trangThai),
