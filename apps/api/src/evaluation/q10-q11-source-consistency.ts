@@ -304,6 +304,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
     // can carry full-clause proof; all other Q11 headings MUST remain null.
     const bookContracts: Readonly<Record<string, readonly QuyTacDungSu[]>> = {
       'Q11:SECTION_07': [], // 覃恩肆赦, nine Yi, no Ji; seven unknown Q5 day oracles
+      'Q11:SECTION_10': [], // 舉正直 14 Yi + 13 Ji, Q5 trigrams four months UNKNOWN
       'Q11:SECTION_11': [], // chẩn cấp cô nhi; 11 Yi, no Ji, two Yi oracles absent
       'Q11:SECTION_13': [],
       'Q11:SECTION_14': [], // 行惠愛雪寃枉緩刑獄 shares exactly same Q11 Yi, 忌無 // Q11 布政事, source-only 1 Yi + 10 Ji; no legacy vertical
@@ -365,6 +366,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
       if (
         [
           'Q11:SECTION_07',
+          'Q11:SECTION_10',
           'Q11:SECTION_11',
           'Q11:SECTION_13',
           'Q11:SECTION_14',

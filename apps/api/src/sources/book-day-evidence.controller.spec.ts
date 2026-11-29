@@ -135,6 +135,7 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     const proof = data.chiTietMucDaChon!;
     expect(data.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).toEqual([
       'Q11:SECTION_07',
+      'Q11:SECTION_10',
       'Q11:SECTION_11',
       'Q11:SECTION_13',
       'Q11:SECTION_14',
@@ -617,6 +618,101 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     expect(proof.cacMenhDeNen[0]?.ketQuaDieuKien).not.toBe('CHUA_DU_CHUNG_CU');
     expect(proof.cacMenhDeKy.every((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU')).toBe(true);
     expect(jie.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).not.toContain('Q11:SECTION_13');
+  });
+
+  it('§10 舉正直 source-only: 14 Nghi, 13 Kị, with Q5 directional-trigram day limits', () => {
+    const id = 'Q11:SECTION_10';
+    const output = ctrl().xemChungCuNgay('2026-11-29', tz, id);
+    const detail = output.chiTietMucDaChon!;
+    expect(output.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).toContain(id);
+    expect(detail).toMatchObject({
+      maMucNguon: id,
+      tenHan: '舉正直',
+      soDieuKienNenNguon: 0,
+      soDieuKienKyNguon: 0,
+      nenNguonTungRule: [],
+      kyNguonTungRule: [],
+      duocKetLuanNgay: false,
+    });
+    const cert = detail.chungNhanTronMenhDeNguon!;
+    expect(cert).toMatchObject({
+      maMucNguon: id,
+      tenHan: '舉正直',
+      trangViet: 846,
+      trangHanMoDau: '8b',
+      chuHanNen: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳王日建日吉期天喜開日',
+      chuHanKy: '忌月破平日收日滿日閉日劫煞災煞月煞月刑月厭大時天吏四廢',
+      soMenhDeKyGoc: 13,
+      daKhoaVanBanHaiChungBan: true,
+      daKhoaToanBoMucQ11TrongNgay: true,
+      trangThai: 'DA_KHOA_MENH_DE_TRONG_NGAY',
+      duocKetLuanNgay: false,
+    });
+    expect(cert.cacMenhDeNen).toHaveLength(14);
+    expect(cert.cacMenhDeKy).toHaveLength(13);
+    expect(cert.cacMenhDeNen.map((x) => x.chuHan)).toEqual([
+      '天徳',
+      '月徳',
+      '天徳合',
+      '月徳合',
+      '天赦',
+      '天願',
+      '月恩',
+      '四相',
+      '時徳',
+      '王日',
+      '建日',
+      '吉期',
+      '天喜',
+      '開日',
+    ]);
+    expect(cert.cacMenhDeKy.map((x) => x.chuHan)).toEqual([
+      '月破',
+      '平日',
+      '收日',
+      '滿日',
+      '閉日',
+      '劫煞',
+      '災煞',
+      '月煞',
+      '月刑',
+      '月厭',
+      '大時',
+      '天吏',
+      '四廢',
+    ]);
+    expect(
+      [...cert.cacMenhDeNen, ...cert.cacMenhDeKy].every(
+        (x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU',
+      ),
+    ).toBe(true);
+    expect(detail.lyDoChuaDuKetLuan).toContain('Q11_CHUA_CO_CROSSWALK');
+    expect(detail.lyDoChuaDuKetLuan).toContain('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE');
+    expect(detail.lyDoChuaDuKetLuan).not.toContain('Q11_CHUA_KHOA_TOAN_BO_MENH_DE');
+    expect(output.duocKetLuanNgay).toBe(false);
+    expect(output).not.toHaveProperty('ngayTot');
+
+    // Use April: lunar month Mão has only directional-trigram Q5
+    // 天德 / 天德合, so exactly two Yi UNKNOWN even on a stable day.
+    const directional = ctrl().xemChungCuNgay('2026-03-25', tz, id);
+    const dcert = directional.chiTietMucDaChon!.chungNhanTronMenhDeNguon!;
+    expect(dcert.cacMenhDeNen[0]?.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
+    expect(dcert.cacMenhDeNen[2]?.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
+    expect(dcert.cacMenhDeNen.filter((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU')).toHaveLength(
+      2,
+    );
+    expect(dcert.cacMenhDeKy.every((x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU')).toBe(true);
+    expect(dcert.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+    expect(directional.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).not.toContain(id);
+
+    const day = tinhNgayDanSuTaiMuiGio(terms.tinhThoiDiemTietKhi(2026, TietKhi.LAP_DONG), tz);
+    const boundary = ctrl().xemChungCuNgay(day, tz, id);
+    const jie = boundary.chiTietMucDaChon!.chungNhanTronMenhDeNguon!;
+    expect(jie.trangThai).toBe('CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET');
+    expect(jie.cacMenhDeNen.every((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU')).toBe(true);
+    expect(jie.cacMenhDeKy.every((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU')).toBe(true);
+    expect(boundary.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).not.toContain(id);
+    expect(boundary.duocKetLuanNgay).toBe(false);
   });
 
   it('§49 經絡 and §50 醞釀 full bilingual original source: 5/4 Yi, 11 Ji, fixed 庚/辛 stem across Jie', () => {
@@ -1297,11 +1393,17 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
     >;
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanNen).toBe('宜成日開日');
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanKy).toBe('忌無');
-    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(15);
+    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(16);
     expect(fullResponse.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
       'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
     );
     for (const [id, han, yi, ji] of [
+      [
+        'Q11:SECTION_10',
+        '舉正直',
+        '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳王日建日吉期天喜開日',
+        '忌月破平日收日滿日閉日劫煞災煞月煞月刑月厭大時天吏四廢',
+      ],
       ['Q11:SECTION_07', '覃恩肆赦', '宜天徳月徳天徳合月徳合天恩天赦天願王日開日', '忌無'],
       [
         'Q11:SECTION_49',
