@@ -12,6 +12,10 @@ import { DINH_NGHIA_O_PHE, DINH_NGHIA_O_PHE_DOI } from '../factors/an-tang-facto
 import { kiemTraYeuToTheoChiThangDaKhoa } from '../factors/monthly-source-proof';
 import { kiemTraYeuToTheoTrucDaKhoa } from '../factors/officer-source-proof';
 import {
+  kiemTraNguyetPhaTheoNguyetBieuQ20,
+  layDacTaNguyetPhaLienQuyenQ11,
+} from '../factors/q20-cross-volume-monthly-break-proof';
+import {
   kiemTraYeuToTheoCanChiQ5DaKhoa,
   layDacTaCanChiQ5DaKhoaQ11,
 } from '../factors/q5-source-can-chi-proof';
@@ -290,12 +294,13 @@ export function layChungCuTungRuleNguonQ11(
     const monthlySpec = layDacTaYeuToThangDaKhoaQ11(code);
     const officerSpec = layDacTaYeuToTrucDaKhoaQ11(code);
     const q5CanChiSpec = layDacTaCanChiQ5DaKhoaQ11(code);
-    if (!q5CanChi && !q5ChiNgay && !monthlySpec && !officerSpec && !q5CanChiSpec) {
+    const nguyetPhaQ20 = layDacTaNguyetPhaLienQuyenQ11(code);
+    if (!q5CanChi && !q5ChiNgay && !monthlySpec && !officerSpec && !q5CanChiSpec && !nguyetPhaQ20) {
       soRuleChuaDuPhuongPhap += 1;
       continue;
     }
     if (
-      (monthlySpec || officerSpec || q5CanChiSpec?.canChiThangRequired) &&
+      (monthlySpec || officerSpec || q5CanChiSpec?.canChiThangRequired || nguyetPhaQ20) &&
       (!chiThang || chiThang.tietKhiDoiChiThangTrongNgay.length)
     ) {
       // A month-changing Jie invalidates EVERY whole-day monthly witness,
@@ -337,26 +342,33 @@ export function layChungCuTungRuleNguonQ11(
     } else {
       // One verified fact path per source family: Q6 month table, Q4 month
       // relations or Q4 建除 officer position. No Q11-specific star formula.
-      const proof = q5CanChiSpec
-        ? kiemTraYeuToTheoCanChiQ5DaKhoa(
-            q5CanChiSpec,
+      const proof = nguyetPhaQ20
+        ? kiemTraNguyetPhaTheoNguyetBieuQ20(
+            nguyetPhaQ20,
             yeuTo,
-            canChiNgay,
-            chiThang?.chiThangTheoTiet,
+            chiThang!.chiThangTheoTiet,
+            canChiNgay.chi,
           )
-        : monthlySpec
-          ? kiemTraYeuToTheoChiThangDaKhoa(
-              monthlySpec,
+        : q5CanChiSpec
+          ? kiemTraYeuToTheoCanChiQ5DaKhoa(
+              q5CanChiSpec,
               yeuTo,
-              chiThang!.chiThangTheoTiet,
-              canChiNgay.chi,
+              canChiNgay,
+              chiThang?.chiThangTheoTiet,
             )
-          : kiemTraYeuToTheoTrucDaKhoa(
-              officerSpec!,
-              yeuTo,
-              chiThang!.chiThangTheoTiet,
-              canChiNgay.chi,
-            );
+          : monthlySpec
+            ? kiemTraYeuToTheoChiThangDaKhoa(
+                monthlySpec,
+                yeuTo,
+                chiThang!.chiThangTheoTiet,
+                canChiNgay.chi,
+              )
+            : kiemTraYeuToTheoTrucDaKhoa(
+                officerSpec!,
+                yeuTo,
+                chiThang!.chiThangTheoTiet,
+                canChiNgay.chi,
+              );
       if (!proof.coYeuTo) continue;
       if (!proof.daKhoaNguon || !factor) {
         soRuleChuaDuNguon += 1;

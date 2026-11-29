@@ -31,7 +31,7 @@ Các bất biến:
 
 ## Cập nhật theo các registry đã có oracle (29/11/2026)
 
-11 bảng Q6, 22 factor Q4 theo Trực, Q5 Giải Thần/Ngũ Ly và **5 họ Can Chi Q5** đã đưa số **rule trong code có phép đọc** lên **385/624 rule có nguồn gốc Q11**; **239** rule code Q11 chưa có method, **141** rule code không chứng minh được nguồn gốc nguyên bản Q11. Mọi mục vẫn **chưa được chứng nhận đủ nguyên văn**, và không phát hành ngày tốt. [Q5 Can Chi 5 họ](d4-q11-q5-can-chi-families.md), [Chi tiết Q5](d4-q5-shared-witness.md), [chi tiết Q6](d4-q11-q6-monthly-registry-witness.md).
+11 bảng Q6, 22 factor Q4 theo Trực, Q5 Giải Thần/Ngũ Ly và **5 họ Can Chi Q5** đã đưa số **rule trong code có phép đọc** lên **408/624 rule có nguồn gốc Q11** sau khi thêm **Nguyệt Phá liên quyển Q4/Q10/Q20**; **216** rule code Q11 chưa có method, **141** rule code không chứng minh được nguồn gốc nguyên bản Q11. Mọi mục vẫn **chưa được chứng nhận đủ nguyên văn**, và không phát hành ngày tốt. [Nguyệt Phá liên quyển](d4-q11-q20-nguyet-pha-cross-volume.md), [Q5 Can Chi 5 họ](d4-q11-q5-can-chi-families.md), [Chi tiết Q5](d4-q5-shared-witness.md), [chi tiết Q6](d4-q11-q6-monthly-registry-witness.md).
 
 ## Kiểm thử và bước kế tiếp
 

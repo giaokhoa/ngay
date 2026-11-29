@@ -182,6 +182,8 @@ Prototype không thay thế verification của engine.
 5. REST adapter versioned cho calendar, annotations, lookup, selection
    search, source trace. API con cũ chưa xóa.
 
+**TIẾN ĐỘ D4 Q20 NGUYỆT PHÁ LIÊN QUYỂN (29/11/2026):** [Nguyệt Phá theo Q4, Hán Q10 và Việt/Hán Nguyệt biểu Q20; một source proof cho Q11](research/d4-q11-q20-nguyet-pha-cross-volume.md); mở phương pháp đọc 385→408 rule code có nguồn, còn 216 chưa method; không biến Kị nguồn thành ngày xấu khi Q10 có ngoại lệ.
+
 **TIẾN ĐỘ D4 Q5 CAN-CHI 5 HỌ (29/11/2026):** [Tứ Phế/Tứ Kị/Tứ Cùng, Ngũ Mộ, Bát Chuyên source-proof trên cùng Q11 73 mục](research/d4-q11-q5-can-chi-families.md); 338→385 rule code đọc được, còn 239 chưa method; giữ UNKNOWN giao tiết, không phán ngày.
 
 **TIẾN ĐỘ D4 Q5 NGUỒN (29/11/2026):** [Giải Thần Q5 theo tháng và Ngũ Ly/Trừ Thần Q5 theo Chi ngày trên một Q11 reader; §33 Tắm gội đối chiếu 6 mệnh đề](research/d4-q5-shared-witness.md); thêm 13 phương pháp đọc rule code sau Q4, Phục/Xã/Q10 vẫn chặn.
