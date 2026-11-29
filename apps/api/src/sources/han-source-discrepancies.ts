@@ -75,6 +75,20 @@ export const SAI_KHAC_NGUON_HAN: readonly SaiKhacNguonHan[] = [
       'Không dùng Bế nhật như blocker Quan đới. Production theo Hán Q11 và Q10 Việt/Hán đồng thuận; giữ p.848 như discrepancy source có regression, không normalize ngầm bản scan Việt.',
   },
   {
+    ma: 'Q11_CHAT_CAY_VIET_THIEU_NGUYET_YEM',
+    loai: 'VIET_HAN_NOI_DUNG',
+    quyen: 11,
+    muc: '伐木',
+    anchorHan: 'KR3g0051_WYG_011-23b',
+    moTa:
+      'Exact Việt Tập I p860 (PDF867), mục “Chặt cây, đốn gỗ”, chỉ in ba Kị Nguyệt kiến, ' +
+      'Nguyệt phá, Sinh khí. Hán Q11 伐木 có nguyên dòng 忌月建月破月厭生氣, ghi thêm 月厭 Nguyệt yếm.',
+    chinhSachProduction:
+      'Giữ cả bốn chữ Kị Hán trong source-only contract; không sửa giả bản Việt p860 hoặc ' +
+      'tự xóa 月厭. Chưa có oracle Sinh khí và mệnh đề Nghi mùa vụ kết hợp nên UNKNOWN, ' +
+      'không phát hành ngày tốt/xấu hoặc mở Quyển 10.',
+  },
+  {
     ma: 'Q11_XUAT_HANH_NGUYET_YEM',
     loai: 'VIET_HAN_NOI_DUNG',
     quyen: 11,

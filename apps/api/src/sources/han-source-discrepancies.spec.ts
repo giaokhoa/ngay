@@ -61,6 +61,18 @@ describe('Hán source discrepancy registry', () => {
     });
   });
 
+  it('keeps the Q11 §63 伐木 original 月厭 Ji missing from Vietnamese p860', () => {
+    expect(laySaiKhacNguonHan('Q11_CHAT_CAY_VIET_THIEU_NGUYET_YEM')).toMatchObject({
+      loai: 'VIET_HAN_NOI_DUNG',
+      quyen: 11,
+      muc: '伐木',
+      anchorHan: 'KR3g0051_WYG_011-23b',
+    });
+    expect(laySaiKhacNguonHan('Q11_CHAT_CAY_VIET_THIEU_NGUYET_YEM')?.chinhSachProduction).toContain(
+      'không sửa giả bản Việt',
+    );
+  });
+
   it('registers the known Q11 月厭 discrepancy explicitly', () => {
     expect(laySaiKhacNguonHan('Q11_XUAT_HANH_NGUYET_YEM')).toMatchObject({
       loai: 'VIET_HAN_NOI_DUNG',

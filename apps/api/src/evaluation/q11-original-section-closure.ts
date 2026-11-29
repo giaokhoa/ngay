@@ -891,6 +891,31 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     ],
   },
   {
+    // Hán WYG_011-23b / Việt T1 p860, PDF867. The seasonal
+    // interval and 危/午/申 form ONE joined Yi, not three unguarded days.
+    // Q11 生氣 still lacks an independently locked source-day oracle.
+    maMucNguon: 'Q11:SECTION_63',
+    tieuDeHan: '伐木',
+    trangHanMoDau: '23b',
+    trangViet: 860,
+    nenHan: '宜立冬後立春前危日午日申日',
+    kyHan: '忌月建月破月厭生氣',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: [
+      {
+        chuHan: '立冬後立春前危日午日申日',
+        loai: 'CHUA_KHOA',
+        maDieuKienNguon: 'Q11:SECTION_63:WINDOW_AND_OFFICER_BRANCHES',
+      },
+    ],
+    dieuKienKy: [
+      { chuHan: '月建', loai: 'TRUC', truc: ThapNhiTruc.KIEN },
+      { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
+      { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+      { chuHan: '生氣', loai: 'CHUA_KHOA', maDieuKienNguon: 'Q11:SECTION_63:生氣' },
+    ],
+  },
+  {
     // Hán WYG_011-23b, Việt T1 p860/PDF867. One seasonal
     // conjunctive Yi clause, NOT independent Yi for 執/危/收 days.
     // Existing q11-seasonal-source-interval proves only the time window.
@@ -2053,6 +2078,19 @@ export function chungNhanTronMenhDeNguonQ11(
           // Exact Q11 §65 source span is one seasonal-conjunctive
           // UNKNOWN proposition; §66 follows the same strict grammar below.
           // Other KHOANG_TIET_KHI headings still fail this contract guard.
+          (contract.maMucNguon === 'Q11:SECTION_63' &&
+            x === 'KHOANG_TIET_KHI' &&
+            contract.nenHan === '宜立冬後立春前危日午日申日' &&
+            contract.dieuKienNen.length === 1 &&
+            contract.dieuKienNen[0]?.loai === 'CHUA_KHOA' &&
+            contract.dieuKienNen[0]?.chuHan === '立冬後立春前危日午日申日' &&
+            layDauHieuNguPhapHanMucQ11(muc.maMucNguon)?.dauHieu.some(
+              (marker) =>
+                marker.loai === 'KHOANG_TIET_KHI' &&
+                marker.phia === 'YI' &&
+                marker.chuHanNguon === '立冬後立春前' &&
+                marker.viTri === 1,
+            )) ||
           (contract.maMucNguon === 'Q11:SECTION_65' &&
             x === 'KHOANG_TIET_KHI' &&
             contract.nenHan === '宜霜降後立春前執日危日收日' &&
@@ -2118,6 +2156,7 @@ export function chungNhanTronMenhDeNguonQ11(
           'Q11:SECTION_48',
           'Q11:SECTION_49',
           'Q11:SECTION_50',
+          'Q11:SECTION_63', // winter interval AND 危/午/申 remains source-only UNKNOWN
           'Q11:SECTION_65', // seasonal conjunction stays UNKNOWN; no vertical
           'Q11:SECTION_66', // seasonal conjunction stays UNKNOWN; no vertical
         ].includes(contract.maMucNguon))

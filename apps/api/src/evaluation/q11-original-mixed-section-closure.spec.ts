@@ -243,6 +243,7 @@ describe('D4 three COMPLETE bilingual Q11 original-source sections through ONE m
         'Q11:SECTION_52',
         'Q11:SECTION_53',
         'Q11:SECTION_59',
+        'Q11:SECTION_63',
         'Q11:SECTION_64',
         'Q11:SECTION_65',
         'Q11:SECTION_66',
@@ -364,7 +365,17 @@ describe('D4 three COMPLETE bilingual Q11 original-source sections through ONE m
         chungNhanTronMenhDeNguonQ11({ ...original, tenHan: '偽' }, originalRules),
       ).toThrow(/Q11/);
     }
-    expect(chungNhanTronMenhDeNguonQ11(sec(63), [])).toBeNull();
+    // §63 is now text-certified, but the winter AND 危/午/申 Yi and
+    // 生氣 Ji stay UNKNOWN; it remains non-selection source-only.
+    const winter = chungNhanTronMenhDeNguonQ11(sec(63), [])!;
+    expect(winter).toMatchObject({
+      daKhoaVanBanHaiChungBan: true,
+      daKhoaToanBoMucQ11TrongNgay: false,
+      duocKetLuanNgay: false,
+    });
+    expect(winter.cacMenhDeNen[0]!.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
+    expect(winter.cacMenhDeKy[3]!.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
+    expect(() => chungNhanTronMenhDeNguonQ11(sec(63), QUY_TAC_QUET_DON_NHA_CUA)).toThrow();
   });
 
   it('a forged whole-source Ji claim, source identity, matched month factor or lost certificate is rejected', () => {
