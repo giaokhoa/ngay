@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q11 §§23/24 LÊN QUAN NHẬM CHỨC / LÀM CHÍNH SỰ THÂN DÂN:** [Việt T1 p850/PDF857, Hán WYG_011-12b](research/d4-q11-official-posts-sections-23-24.md). 18/19 Nghi, 15 Kị; §24 thêm 六儀 Q4 p353. **官/守/相/臨日** bốn Nghi chưa có oracle, không mượn 王日; Q5 五墓 p435, Q6 往亡 p550. 720 tổ hợp/365 ngày/36 giao tiết; **19/73 Q11 đủ chữ, 12/73 đủ điều kiện phổ quát, 4 mục điều kiện tám tháng; Q10 0/31 full-day**.
+
 > **D4 Q11 §10 CỬ NGƯỜI CHÍNH TRỰC — 14 NGHI/13 KỊ GỐC:** [Việt T1 p846/PDF853, Hán WYG_011-8b; Nguyệt Ân Q5 p417, Tứ Tướng Q5 p420, Thời Đức Q5 p422, Cát Kỳ Q4 p306 và Thiên Hỷ Q4 p323](research/d4-q11-upright-section-10.md). **480/720** tổ hợp đủ 27 mệnh đề Q11; **240/720** ở bốn tháng phương quẻ giữ Thiên Đức/Hợp UNKNOWN; 365 ngày, 36 giao tiết. **17/73 đủ văn bản, 12/73 đủ ngày ổn định phổ quát, thêm 4 mục trong tám tháng, Q10 0/31 full-day**. Không chọn ngày.
 
 > **D4 Q11 §§49/50 — ĐAN DỆT / Ủ MEN, 5/4 NGHI VÀ 11 KỊ:** [Việt T1 tr.856–857/PDF863–864, Hán WYG_011-19b/20a; Thiên Nguyện Q5, Tam/Lục Hợp, Ngũ Phú, Nguyệt Hại Q6, Nguyệt Phá Q20](research/d4-q11-weaving-fermentation-sections-49-50.md). **庚日 = Canh nhật, 辛日 = Tân nhật** vẫn biết qua giao tiết; 720 tổ hợp, 365 ngày, 36 giao tiết. **16/73 Q11 đủ chữ, 12/73 đủ mọi mệnh đề ngày ổn định, thêm ba mục đủ có điều kiện tám tháng; Q10 0/31 full-day**. Không có verdict.

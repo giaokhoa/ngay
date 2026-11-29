@@ -620,6 +620,101 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     expect(jie.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).not.toContain('Q11:SECTION_13');
   });
 
+  it('§23/§24 source-only: 18/19 Yi and 15 Ji, but four non-aliased Yi remain UNKNOWN', () => {
+    for (const info of [
+      {
+        id: 'Q11:SECTION_23',
+        name: '上官赴任',
+        yi: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳王日官日守日相日臨日建日吉期天喜開日',
+        count: 18,
+        extra: false,
+      },
+      {
+        id: 'Q11:SECTION_24',
+        name: '臨政親民',
+        yi: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳王日官日守日相日臨日建日吉期天喜開日六儀',
+        count: 19,
+        extra: true,
+      },
+    ] as const) {
+      const out = ctrl().xemChungCuNgay('2026-11-29', tz, info.id);
+      const detail = out.chiTietMucDaChon!;
+      const proof = detail.chungNhanTronMenhDeNguon!;
+      expect(detail).toMatchObject({
+        maMucNguon: info.id,
+        tenHan: info.name,
+        nenNguonTungRule: [],
+        kyNguonTungRule: [],
+        soDieuKienNenNguon: 0,
+        soDieuKienKyNguon: 0,
+        duocKetLuanNgay: false,
+      });
+      expect(proof).toMatchObject({
+        maMucNguon: info.id,
+        tenHan: info.name,
+        trangViet: 850,
+        trangHanMoDau: '12b',
+        chuHanNen: info.yi,
+        chuHanKy: '忌月破平日收日滿日閉日劫煞災煞月煞月刑月厭大時天吏四廢五墓往亡',
+        soMenhDeKyGoc: 15,
+        daKhoaVanBanHaiChungBan: true,
+        daKhoaToanBoMucQ11TrongNgay: false,
+        trangThai: 'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO',
+        duocKetLuanNgay: false,
+      });
+      expect(proof.cacMenhDeNen).toHaveLength(info.count);
+      expect(proof.cacMenhDeKy).toHaveLength(15);
+      expect(proof.cacMenhDeNen.slice(10, 14)).toEqual([
+        expect.objectContaining({
+          chuHan: '官日',
+          loai: 'CHUA_KHOA',
+          maDieuKienNguon: 'Q11:SOURCE:官日',
+          ketQuaDieuKien: 'CHUA_DU_CHUNG_CU',
+        }),
+        expect.objectContaining({
+          chuHan: '守日',
+          loai: 'CHUA_KHOA',
+          maDieuKienNguon: 'Q11:SOURCE:守日',
+          ketQuaDieuKien: 'CHUA_DU_CHUNG_CU',
+        }),
+        expect.objectContaining({
+          chuHan: '相日',
+          loai: 'CHUA_KHOA',
+          maDieuKienNguon: 'Q11:SOURCE:相日',
+          ketQuaDieuKien: 'CHUA_DU_CHUNG_CU',
+        }),
+        expect.objectContaining({
+          chuHan: '臨日',
+          loai: 'CHUA_KHOA',
+          maDieuKienNguon: 'Q11:SOURCE:臨日',
+          ketQuaDieuKien: 'CHUA_DU_CHUNG_CU',
+        }),
+      ]);
+      expect(proof.cacMenhDeKy.every((x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU')).toBe(true);
+      expect(proof.cacMenhDeKy[13]?.chuHan).toBe('五墓');
+      expect(proof.cacMenhDeKy[14]?.chuHan).toBe('往亡');
+      if (info.extra) {
+        expect(proof.cacMenhDeNen[18]).toMatchObject({
+          chuHan: '六儀',
+          loai: 'YEU_TO',
+          maYeuTo: 'LUC_NGHI',
+        });
+      }
+      expect(detail.lyDoChuaDuKetLuan).toContain('Q11_CHUA_KHOA_TOAN_BO_MENH_DE');
+      expect(detail.lyDoChuaDuKetLuan).toContain('Q11_CHUA_CO_CROSSWALK');
+      expect(detail.lyDoChuaDuKetLuan).toContain('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE');
+      expect(out.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).not.toContain(info.id);
+      expect(out.duocKetLuanNgay).toBe(false);
+      const date = tinhNgayDanSuTaiMuiGio(terms.tinhThoiDiemTietKhi(2026, TietKhi.LAP_DONG), tz);
+      const jie = ctrl().xemChungCuNgay(date, tz, info.id);
+      const unknown = jie.chiTietMucDaChon!.chungNhanTronMenhDeNguon!;
+      expect(unknown.cacMenhDeNen.every((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU')).toBe(true);
+      expect(unknown.cacMenhDeKy.every((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU')).toBe(true);
+      expect(unknown.trangThai).toBe('CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET');
+      expect(jie.duocKetLuanNgay).toBe(false);
+    }
+  });
+
   it('§10 舉正直 source-only: 14 Nghi, 13 Kị, with Q5 directional-trigram day limits', () => {
     const id = 'Q11:SECTION_10';
     const output = ctrl().xemChungCuNgay('2026-11-29', tz, id);
@@ -1405,6 +1500,18 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
         '忌月破平日收日滿日閉日劫煞災煞月煞月刑月厭大時天吏四廢',
       ],
       ['Q11:SECTION_07', '覃恩肆赦', '宜天徳月徳天徳合月徳合天恩天赦天願王日開日', '忌無'],
+      [
+        'Q11:SECTION_23',
+        '上官赴任',
+        '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳王日官日守日相日臨日建日吉期天喜開日',
+        '忌月破平日收日滿日閉日劫煞災煞月煞月刑月厭大時天吏四廢五墓往亡',
+      ],
+      [
+        'Q11:SECTION_24',
+        '臨政親民',
+        '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳王日官日守日相日臨日建日吉期天喜開日六儀',
+        '忌月破平日收日滿日閉日劫煞災煞月煞月刑月厭大時天吏四廢五墓往亡',
+      ],
       [
         'Q11:SECTION_49',
         '經絡',

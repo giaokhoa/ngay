@@ -97,6 +97,54 @@ const NGUON_NEN_AN_SAU_DAI_XA: readonly MenhDeGocQ11[] = Object.freeze(
   ),
 );
 
+// §10 and §§23/24 share the exact base fourteen Yi and thirteen Ji
+// in Q11. §23/24 insert FOUR own Yi identities after 王日, and
+// append 五墓/往亡 Ji. No alternate evaluator or day-rule alias.
+const NGUON_NEN_HANH_CHINH_CHUNG_Q11: readonly MenhDeGocQ11[] = Object.freeze([
+  { chuHan: '天徳', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_DUC },
+  { chuHan: '月徳', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_DUC },
+  { chuHan: '天徳合', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_DUC_HOP },
+  { chuHan: '月徳合', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_DUC_HOP },
+  { chuHan: '天赦', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_XA },
+  { chuHan: '天願', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_NGUYEN },
+  { chuHan: '月恩', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_AN },
+  { chuHan: '四相', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_TUONG },
+  { chuHan: '時徳', loai: 'YEU_TO', maYeuTo: MaYeuTo.THOI_DUC },
+  { chuHan: '王日', loai: 'YEU_TO', maYeuTo: MaYeuTo.VUONG_NHAT },
+  { chuHan: '建日', loai: 'TRUC', truc: ThapNhiTruc.KIEN },
+  { chuHan: '吉期', loai: 'YEU_TO', maYeuTo: MaYeuTo.CAT_KY },
+  { chuHan: '天喜', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_HY },
+  { chuHan: '開日', loai: 'TRUC', truc: ThapNhiTruc.KHAI },
+]);
+const NGUON_KY_HANH_CHINH_CHUNG_Q11: readonly MenhDeGocQ11[] = Object.freeze([
+  { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
+  { chuHan: '平日', loai: 'TRUC', truc: ThapNhiTruc.BINH },
+  { chuHan: '收日', loai: 'TRUC', truc: ThapNhiTruc.THU },
+  { chuHan: '滿日', loai: 'TRUC', truc: ThapNhiTruc.MAN },
+  { chuHan: '閉日', loai: 'TRUC', truc: ThapNhiTruc.BE },
+  { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
+  { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+  { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+  { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
+  { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+  { chuHan: '大時', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAI_THOI },
+  { chuHan: '天吏', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_LAI },
+  { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+]);
+const NGUON_NEN_QUAN_NHIEM_Q11: readonly MenhDeGocQ11[] = Object.freeze([
+  ...NGUON_NEN_HANH_CHINH_CHUNG_Q11.slice(0, 10),
+  { chuHan: '官日', loai: 'CHUA_KHOA', maDieuKienNguon: 'Q11:SOURCE:官日' },
+  { chuHan: '守日', loai: 'CHUA_KHOA', maDieuKienNguon: 'Q11:SOURCE:守日' },
+  { chuHan: '相日', loai: 'CHUA_KHOA', maDieuKienNguon: 'Q11:SOURCE:相日' },
+  { chuHan: '臨日', loai: 'CHUA_KHOA', maDieuKienNguon: 'Q11:SOURCE:臨日' },
+  ...NGUON_NEN_HANH_CHINH_CHUNG_Q11.slice(10),
+]);
+const NGUON_KY_QUAN_NHIEM_Q11: readonly MenhDeGocQ11[] = Object.freeze([
+  ...NGUON_KY_HANH_CHINH_CHUNG_Q11,
+  { chuHan: '五墓', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_MO },
+  { chuHan: '往亡', loai: 'YEU_TO', maYeuTo: MaYeuTo.VANG_VONG },
+]);
+
 const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.freeze([
   {
     maMucNguon: 'Q11:SECTION_07',
@@ -117,37 +165,8 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     nenHan: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳王日建日吉期天喜開日',
     kyHan: '忌月破平日收日滿日閉日劫煞災煞月煞月刑月厭大時天吏四廢',
     phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
-    dieuKienNen: [
-      { chuHan: '天徳', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_DUC },
-      { chuHan: '月徳', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_DUC },
-      { chuHan: '天徳合', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_DUC_HOP },
-      { chuHan: '月徳合', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_DUC_HOP },
-      { chuHan: '天赦', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_XA },
-      { chuHan: '天願', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_NGUYEN },
-      { chuHan: '月恩', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_AN },
-      { chuHan: '四相', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_TUONG },
-      { chuHan: '時徳', loai: 'YEU_TO', maYeuTo: MaYeuTo.THOI_DUC },
-      { chuHan: '王日', loai: 'YEU_TO', maYeuTo: MaYeuTo.VUONG_NHAT },
-      { chuHan: '建日', loai: 'TRUC', truc: ThapNhiTruc.KIEN },
-      { chuHan: '吉期', loai: 'YEU_TO', maYeuTo: MaYeuTo.CAT_KY },
-      { chuHan: '天喜', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_HY },
-      { chuHan: '開日', loai: 'TRUC', truc: ThapNhiTruc.KHAI },
-    ],
-    dieuKienKy: [
-      { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
-      { chuHan: '平日', loai: 'TRUC', truc: ThapNhiTruc.BINH },
-      { chuHan: '收日', loai: 'TRUC', truc: ThapNhiTruc.THU },
-      { chuHan: '滿日', loai: 'TRUC', truc: ThapNhiTruc.MAN },
-      { chuHan: '閉日', loai: 'TRUC', truc: ThapNhiTruc.BE },
-      { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
-      { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
-      { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
-      { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
-      { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
-      { chuHan: '大時', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAI_THOI },
-      { chuHan: '天吏', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_LAI },
-      { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
-    ],
+    dieuKienNen: NGUON_NEN_HANH_CHINH_CHUNG_Q11,
+    dieuKienKy: NGUON_KY_HANH_CHINH_CHUNG_Q11,
   },
   {
     maMucNguon: 'Q11:SECTION_11',
@@ -267,6 +286,31 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
       { chuHan: '開日', loai: 'TRUC', truc: ThapNhiTruc.KHAI },
     ],
     dieuKienKy: [],
+  },
+  {
+    maMucNguon: 'Q11:SECTION_23',
+    tieuDeHan: '上官赴任',
+    trangHanMoDau: '12b',
+    trangViet: 850,
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳王日官日守日相日臨日建日吉期天喜開日',
+    kyHan: '忌月破平日收日滿日閉日劫煞災煞月煞月刑月厭大時天吏四廢五墓往亡',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: NGUON_NEN_QUAN_NHIEM_Q11,
+    dieuKienKy: NGUON_KY_QUAN_NHIEM_Q11,
+  },
+  {
+    maMucNguon: 'Q11:SECTION_24',
+    tieuDeHan: '臨政親民',
+    trangHanMoDau: '12b',
+    trangViet: 850,
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳王日官日守日相日臨日建日吉期天喜開日六儀',
+    kyHan: '忌月破平日收日滿日閉日劫煞災煞月煞月刑月厭大時天吏四廢五墓往亡',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: [
+      ...NGUON_NEN_QUAN_NHIEM_Q11,
+      { chuHan: '六儀', loai: 'YEU_TO', maYeuTo: MaYeuTo.LUC_NGHI },
+    ],
+    dieuKienKy: NGUON_KY_QUAN_NHIEM_Q11,
   },
   {
     maMucNguon: 'Q11:SECTION_30',
@@ -604,6 +648,31 @@ function chungNhanDungYeuToNguon(
     return proof.coYeuTo;
   }
 
+  if (code === MaYeuTo.LUC_NGHI) {
+    // Q4 六儀 is a distinct named benefit but shares source POSITION
+    // with 厭對/招搖. It belongs to §24 only, not §23.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const source = layDacTaYeuToThangDaKhoaQ11(code);
+    const defs = source?.danhMuc.filter((x) => x.ma === code);
+    const original = defs?.[0];
+    if (
+      !source ||
+      source.quyen !== 4 ||
+      source.tenHan !== '六儀' ||
+      defs?.length !== 1 ||
+      !original ||
+      original.nguon.length !== 2 ||
+      !original.nguon.every((ref) => ref.quyen === 4 && ref.daXacMinh && ref.tenGoc === '六儀') ||
+      !original.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === 353,
+      ) ||
+      !original.nguon.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN)
+    )
+      throw new Error('Q11 §24 Lục Nghi không đủ Q4 hai chứng bản');
+    const proof = kiemTraYeuToTheoChiThangDaKhoa(source, yeuTo, chiThangTheoTiet, canChiNgay.chi);
+    if (!proof.daKhoaNguon) throw new Error('Q11 §24 六儀 trái bảng Q4');
+    return proof.coYeuTo;
+  }
   if (code === MaYeuTo.CAT_KY || code === MaYeuTo.THIEN_HY) {
     // Q4 吉期 p306 is the 除日 shared-position factor;
     // Q4 天喜 p323 is the 成日 shared-position factor.
@@ -1213,6 +1282,8 @@ export function chungNhanTronMenhDeNguonQ11(
           'Q11:SECTION_11',
           'Q11:SECTION_13',
           'Q11:SECTION_14',
+          'Q11:SECTION_23',
+          'Q11:SECTION_24',
           'Q11:SECTION_30',
           'Q11:SECTION_38',
           'Q11:SECTION_47',

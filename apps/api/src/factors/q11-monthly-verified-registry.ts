@@ -90,6 +90,7 @@ export function layDacTaYeuToThangDaKhoaQ11(ma: MaYeuTo): DacTaNguonYeuToTheoChi
     [MaYeuTo.THIEN_CAU]: '天狗',
     [MaYeuTo.DIA_HOA]: '地火',
     [MaYeuTo.YEM_DOI]: '厭對',
+    [MaYeuTo.LUC_NGHI]: '六儀',
     [MaYeuTo.CHIEU_DIEU]: '招搖',
   };
   const q4Name = q4HanNames[ma];
