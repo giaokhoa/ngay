@@ -64,6 +64,32 @@ interface MucNguonDaKhoaBienDichQ11 {
  */
 const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.freeze([
   {
+    maMucNguon: 'Q11:SECTION_13',
+    tieuDeHan: '布政事',
+    trangHanMoDau: '9b',
+    trangViet: 847,
+    nenHan: '宜天恩',
+    kyHan: '忌月破平日收日閉日劫煞災煞月煞月刑月厭四廢',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: [
+      // Q5 WYG_005-18b/19a, Việt I p404:
+      // fixed 15 CanChi 天恩, independent of the changing Jie month.
+      { chuHan: '天恩', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_AN },
+    ],
+    dieuKienKy: [
+      { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
+      { chuHan: '平日', loai: 'TRUC', truc: ThapNhiTruc.BINH },
+      { chuHan: '收日', loai: 'TRUC', truc: ThapNhiTruc.THU },
+      { chuHan: '閉日', loai: 'TRUC', truc: ThapNhiTruc.BE },
+      { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
+      { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+      { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+      { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
+      { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+      { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+    ],
+  },
+  {
     maMucNguon: 'Q11:SECTION_17',
     tieuDeHan: '入學',
     trangHanMoDau: '10b',
@@ -247,6 +273,37 @@ function chungNhanDungYeuToNguon(
   const { chiThangTheoTiet, canChiNgay, yeuTo } = context;
   const found = yeuTo.filter((x) => x.ma === code);
   if (found.length > 1) throw new Error('Q11 trùng yếu tố khi chứng nhận toàn mệnh đề nguồn');
+
+  if (code === MaYeuTo.THIEN_AN) {
+    // §13 天恩 is fifteen fixed sexagenary dates, NOT a monthly Yi.
+    // Việt Tập I printed p404 / PDF p411, the source circle,
+    // Hán Q5 WYG_005-18b..19a lists 甲子..戊辰, 己卯..癸未,
+    // 己酉..癸丑. Its truth value survives a solar-month Jie.
+    const original = layDacTaNguonQ5MoRong(code);
+    if (
+      !original ||
+      original.ma !== code ||
+      original.tenHan !== '天恩' ||
+      original.phuongPhap !== 'CAN_CHI_CO_DINH' ||
+      original.canChiThangRequired ||
+      original.dinhNghia.canChiNgay.length !== 15 ||
+      original.dinhNghia.nguon.length !== 2 ||
+      !original.dinhNghia.nguon.every(
+        (ref) => ref.daXacMinh && ref.quyen === 5 && ref.tenGoc === '天恩',
+      ) ||
+      !original.dinhNghia.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === 404,
+      ) ||
+      !original.dinhNghia.nguon.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN)
+    ) {
+      throw new Error('Q11 §13 mất nguồn Q5 Thiên Ân 15 ngày Can Chi song bản');
+    }
+    const proof = kiemTraNguonQ5MoRong(original, yeuTo, canChiNgay, chiThangTheoTiet);
+    if (!proof.daKhoaNguon || !proof.coPhepDocNgay) {
+      throw new Error('Q11 §13 Thiên Ân không khớp nguyên bản Q5');
+    }
+    return proof.coYeuTo;
+  }
 
   if (code === MaYeuTo.HUYET_CHI) {
     // Q4 Bế = 血支; Vietnamese T1 p329–330 and Han Q10 閉日(血支).
@@ -638,9 +695,13 @@ export function chungNhanTronMenhDeNguonQ11(
       : muc.coVerticalHienTai !== false ||
         muc.maVerticalHienTai !== undefined ||
         rules.length !== 0 ||
-        !['Q11:SECTION_30', 'Q11:SECTION_38', 'Q11:SECTION_47', 'Q11:SECTION_48'].includes(
-          contract.maMucNguon,
-        ))
+        ![
+          'Q11:SECTION_13',
+          'Q11:SECTION_30',
+          'Q11:SECTION_38',
+          'Q11:SECTION_47',
+          'Q11:SECTION_48',
+        ].includes(contract.maMucNguon))
   ) {
     throw new Error('Mục Q11 đã khóa không còn đúng toàn văn Hán–Việt và bộ rule gốc');
   }
