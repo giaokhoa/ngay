@@ -34,7 +34,7 @@ Ngày→mục và mục→ngày dùng **cùng một object** trong source bundle
 - **365 ngày năm 2026** giữ đúng cả bốn câu và trạng thái UNKNOWN; không dùng Can Chi/Trực trung gian để suy **nhóm đã hợp**.
 - Hai hướng truy vấn chung factor pass, kể cả §12 source-only.
 - Test backend/API/web bác certificate bị thêm/bớt/tráo/đổi phép toán hoặc bật verdict; các case kể cả sửa lý do `Q11_NGUON_CO_TO_HOP_CHUA_CO_ORACLE`.
-- **4/73 mục Q11** được chứng nhận đủ _toàn câu Nên/Kị_ vẫn là §17/37/59/64; **bốn câu ghép này chỉ được chứng nhận cấu trúc**, **không nâng 4/73 thành 8/73**. Toàn bộ 31 khoản Q10 chưa có full-day oracle, `duocKetLuanNgay=false` không thay đổi.
+- **5/73 mục Q11** có đủ **chữ Nên/Kị hai bản** (tính cả §38), trong đó **chỉ 4/73** có đủ phép kiểm mọi điều kiện Q11 **trên ngày không giao tiết** (§17/37/59/64); §38 còn thiếu oracle Huyết Kị. Bốn câu ghép này chỉ chứng nhận **cấu trúc**, không tăng độ phủ toàn mục hay mở quyền phán ngày. Toàn bộ 31 khoản Q10 chưa có full-day oracle, `duocKetLuanNgay=false` không thay đổi.
 
 **Bước sau:** đọc Q10 về các trường hợp phối hợp và đối chiếu bảng/tháng/ngày liên quan để chứng minh toán tử _trong mỗi vế_, khi đó mới được phép thử tạo dương tính nguồn cho chính câu phức (vẫn không thành kết luận ngày nếu thiếu full Q10). Không dùng ứng dụng lịch khác làm oracle.
 
