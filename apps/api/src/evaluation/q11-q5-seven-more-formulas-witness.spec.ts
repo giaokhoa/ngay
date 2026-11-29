@@ -156,6 +156,13 @@ const bundle = (date: string, z = tz) =>
 function original(ma: MaYeuTo) {
   for (const muc of DANH_MUC_73_DUNG_SU_Q11) {
     if (!muc.maVerticalHienTai) continue;
+    // This legacy, single-rule mutation helper intentionally selects
+    // an UNCERTIFIED whole-heading vertical. §§51/52 now require ALL
+    // 25/26 original clauses in one call: feeding only [rule] must
+    // throw, even when its factor source is valid. Their independent
+    // full-heading fail-closed tests live in the commerce source spec.
+    if (muc.maMucNguon === 'Q11:SECTION_51') continue;
+    if (muc.maMucNguon === 'Q11:SECTION_52' && ma !== MaYeuTo.NGU_HOP) continue;
     const rule = rules
       .layQuyTac(muc.maVerticalHienTai)
       .find(
@@ -297,25 +304,38 @@ describe('D4 Q5: seven verified formulas, one Q11 source reader without per-use 
       const d = day(date);
       const fact = d.yeuTo.find((x) => x.ma === ma)!;
       const { muc, rule } = original(ma);
+      // 五合 has no older standalone validated test-rule source: the
+      // production §52 is now fully certified. Its complete 26-rule
+      // original contract MUST be passed or the compiler rejects it.
+      const auditedRules =
+        muc.maMucNguon === 'Q11:SECTION_52' ? rules.layQuyTac(muc.maVerticalHienTai!) : [rule];
       const month = { chiThangTheoTiet: d.chiThang, tietKhiDoiChiThangTrongNgay: [] };
       expect(() =>
         layChungCuTungRuleNguonQ11(
           muc,
-          [rule],
+          auditedRules,
           d.yeuTo.filter((x) => x.ma !== ma),
           d.canChi,
           month,
         ),
       ).toThrow();
       expect(() =>
-        layChungCuTungRuleNguonQ11(muc, [rule], [...d.yeuTo, fact], d.canChi, month),
+        layChungCuTungRuleNguonQ11(muc, auditedRules, [...d.yeuTo, fact], d.canChi, month),
       ).toThrow('Trùng factor');
       const forged = d.yeuTo.map((x) =>
         x.ma === ma ? { ...x, nguon: x.nguon.map((r) => ({ ...r, daXacMinh: false })) } : x,
       );
-      const proof = layChungCuTungRuleNguonQ11(muc, [rule], forged, d.canChi, month);
-      expect([...proof.nenCoChungCu, ...proof.kyCoChungCu]).toEqual([]);
-      expect(proof.soRuleChuaDuNguon).toBe(1);
+      if (muc.maMucNguon === 'Q11:SECTION_52') {
+        // A complete certified original heading cannot fall back to
+        // partial witnesses when 五合 loses its primary source.
+        expect(() =>
+          layChungCuTungRuleNguonQ11(muc, auditedRules, forged, d.canChi, month),
+        ).toThrow();
+      } else {
+        const proof = layChungCuTungRuleNguonQ11(muc, auditedRules, forged, d.canChi, month);
+        expect([...proof.nenCoChungCu, ...proof.kyCoChungCu]).toEqual([]);
+        expect(proof.soRuleChuaDuNguon).toBe(1);
+      }
     }
   });
 

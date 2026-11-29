@@ -22,7 +22,8 @@ const NGUON_KHAI_TRUONG: readonly ThamChieuNguon[] = [
     quyen: 11,
     muc: '開市',
     tenGoc: '開市',
-    ghiChu: '宜天願民日滿日成日開日五富',
+    ghiChu:
+      'WYG_011-20a..20b: 宜天願民日滿日成日開日五富; 忌月破大耗平日收日閉日劫煞災煞月煞月刑月害月厭大時天吏小耗四耗四廢四窮五墓九空.',
     daXacMinh: true,
   },
 ];

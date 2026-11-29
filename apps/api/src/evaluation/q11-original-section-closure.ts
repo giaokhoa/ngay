@@ -308,6 +308,83 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     ],
   },
   {
+    maMucNguon: 'Q11:SECTION_51',
+    tieuDeHan: '開市',
+    trangHanMoDau: '20a',
+    trangViet: 857,
+    nenHan: '宜天願民日滿日成日開日五富',
+    kyHan: '忌月破大耗平日收日閉日劫煞災煞月煞月刑月害月厭大時天吏小耗四耗四廢四窮五墓九空',
+    phepBienDich: 'RULE_GOC',
+    dieuKienNen: [
+      { chuHan: '天願', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_NGUYEN },
+      { chuHan: '民日', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAN_NHAT },
+      { chuHan: '滿日', loai: 'TRUC', truc: ThapNhiTruc.MAN },
+      { chuHan: '成日', loai: 'TRUC', truc: ThapNhiTruc.THANH },
+      { chuHan: '開日', loai: 'TRUC', truc: ThapNhiTruc.KHAI },
+      { chuHan: '五富', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_PHU },
+    ],
+    dieuKienKy: [
+      { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
+      { chuHan: '大耗', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAI_HAO },
+      { chuHan: '平日', loai: 'TRUC', truc: ThapNhiTruc.BINH },
+      { chuHan: '收日', loai: 'TRUC', truc: ThapNhiTruc.THU },
+      { chuHan: '閉日', loai: 'TRUC', truc: ThapNhiTruc.BE },
+      { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
+      { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+      { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+      { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
+      { chuHan: '月害', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HAI },
+      { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+      { chuHan: '大時', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAI_THOI },
+      { chuHan: '天吏', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_LAI },
+      { chuHan: '小耗', loai: 'YEU_TO', maYeuTo: MaYeuTo.TIEU_HAO },
+      { chuHan: '四耗', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_HAO },
+      { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+      { chuHan: '四窮', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_CUNG },
+      { chuHan: '五墓', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_MO },
+      { chuHan: '九空', loai: 'YEU_TO', maYeuTo: MaYeuTo.CUU_KHONG },
+    ],
+  },
+  {
+    maMucNguon: 'Q11:SECTION_52',
+    tieuDeHan: '立劵交易',
+    trangHanMoDau: '20b',
+    trangViet: 857,
+    nenHan: '宜天願民日三合滿日六合五富五合',
+    kyHan: '忌月破大耗平日收日劫煞災煞月煞月刑月害月厭大時天吏小耗四耗四廢四窮五墓九空五離',
+    phepBienDich: 'RULE_GOC',
+    dieuKienNen: [
+      { chuHan: '天願', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_NGUYEN },
+      { chuHan: '民日', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAN_NHAT },
+      { chuHan: '三合', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAM_HOP },
+      { chuHan: '滿日', loai: 'TRUC', truc: ThapNhiTruc.MAN },
+      { chuHan: '六合', loai: 'YEU_TO', maYeuTo: MaYeuTo.LUC_HOP },
+      { chuHan: '五富', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_PHU },
+      { chuHan: '五合', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_HOP },
+    ],
+    dieuKienKy: [
+      { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
+      { chuHan: '大耗', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAI_HAO },
+      { chuHan: '平日', loai: 'TRUC', truc: ThapNhiTruc.BINH },
+      { chuHan: '收日', loai: 'TRUC', truc: ThapNhiTruc.THU },
+      { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
+      { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+      { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+      { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
+      { chuHan: '月害', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HAI },
+      { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+      { chuHan: '大時', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAI_THOI },
+      { chuHan: '天吏', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_LAI },
+      { chuHan: '小耗', loai: 'YEU_TO', maYeuTo: MaYeuTo.TIEU_HAO },
+      { chuHan: '四耗', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_HAO },
+      { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+      { chuHan: '四窮', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_CUNG },
+      { chuHan: '五墓', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_MO },
+      { chuHan: '九空', loai: 'YEU_TO', maYeuTo: MaYeuTo.CUU_KHONG },
+      { chuHan: '五離', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_LY },
+    ],
+  },
+  {
     maMucNguon: 'Q11:SECTION_49',
     tieuDeHan: '經絡',
     trangHanMoDau: '19b',
@@ -860,6 +937,67 @@ function chungNhanDungYeuToNguon(
       throw new Error('Q11 §24 Lục Nghi không đủ Q4 hai chứng bản');
     const proof = kiemTraYeuToTheoChiThangDaKhoa(source, yeuTo, chiThangTheoTiet, canChiNgay.chi);
     if (!proof.daKhoaNguon) throw new Error('Q11 §24 六儀 trái bảng Q4');
+    return proof.coYeuTo;
+  }
+  if (code === MaYeuTo.TIEU_HAO || code === MaYeuTo.DAI_HAO) {
+    // Q4 小耗 is 執 (Việt p319); Q4 大耗 is 破 (p321).
+    // Do NOT treat 小耗 as 四耗, a distinct seasonal CanChi Q5.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const expected =
+      code === MaYeuTo.TIEU_HAO
+        ? { han: '小耗', page: 319, officer: ThapNhiTruc.CHAP }
+        : { han: '大耗', page: 321, officer: ThapNhiTruc.PHA };
+    const source = layDacTaYeuToTrucDaKhoaQ11(code);
+    const definitions = source?.danhMuc.filter((x) => x.ma === code);
+    const original = definitions?.[0];
+    if (
+      !source ||
+      source.quyen !== 4 ||
+      source.tenHan !== expected.han ||
+      definitions?.length !== 1 ||
+      !original ||
+      original.viTri.length !== 1 ||
+      original.viTri[0]?.truc !== expected.officer ||
+      original.viTri[0]?.chiThangApDung ||
+      original.nguon.length !== 2 ||
+      !original.nguon.every(
+        (ref) => ref.daXacMinh && ref.quyen === 4 && ref.tenGoc === expected.han,
+      ) ||
+      !original.nguon.some(
+        (ref) =>
+          ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === expected.page,
+      ) ||
+      !original.nguon.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN)
+    )
+      throw new Error('Q11 §§51/52 小耗/大耗 thiếu nguồn vị trí Q4 hai chứng bản');
+    const proof = kiemTraYeuToTheoTrucDaKhoa(source, yeuTo, chiThangTheoTiet, canChiNgay.chi);
+    if (!proof.daKhoaNguon) throw new Error('Q11 §§51/52 小耗/大耗 trái Q4');
+    return proof.coYeuTo;
+  }
+  if (code === MaYeuTo.TU_HAO) {
+    // Q5 四耗 (Việt p436–437) full CanChi per season;
+    // a *different* source identity from Q4 小耗 or 大耗.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const source = layDacTaNguonQ5MoRong(code);
+    const original = source?.dinhNghia;
+    if (
+      !source ||
+      source.ma !== code ||
+      source.tenHan !== '四耗' ||
+      source.phuongPhap !== 'CAN_CHI_THEO_MUA' ||
+      !source.canChiThangRequired ||
+      !original ||
+      original.nguon.length !== 2 ||
+      !original.nguon.every((ref) => ref.daXacMinh && ref.quyen === 5 && ref.tenGoc === '四耗') ||
+      !original.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === 436,
+      ) ||
+      !original.nguon.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN)
+    )
+      throw new Error('Q11 §§51/52 四耗 thiếu Q5 CanChi theo mùa');
+    const proof = kiemTraNguonQ5MoRong(source, yeuTo, canChiNgay, chiThangTheoTiet);
+    if (!proof.daKhoaNguon || !proof.coPhepDocNgay)
+      throw new Error('Q11 §§51/52 四耗 trái nguồn Q5');
     return proof.coYeuTo;
   }
   if (code === MaYeuTo.PHUC_DUC) {

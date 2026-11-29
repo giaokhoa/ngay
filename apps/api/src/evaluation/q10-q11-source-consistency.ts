@@ -1,6 +1,8 @@
 import { CanChi } from '../calendar/domain/sexagenary-cycle';
 import { TinhLichService } from '../calendar/calendar.service';
 import { QUY_TAC_NHAP_HOC } from '../activities/nhap-hoc-rules';
+import { QUY_TAC_KHAI_TRUONG } from '../activities/khai-truong-rules';
+import { QUY_TAC_LAP_KHE_UOC_GIAO_DICH } from '../activities/lap-khe-uoc-giao-dich-rules';
 import { QUY_TAC_AN_GIUONG } from '../activities/an-giuong-rules';
 import { QUY_TAC_CHUA_MAT } from '../activities/chua-mat-rules';
 import { QUY_TAC_DI_THUYEN_VUOT_SONG_NUOC } from '../activities/di-thuyen-vuot-song-nuoc-rules';
@@ -325,6 +327,8 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
       'Q11:SECTION_48': [],
       'Q11:SECTION_49': [], // 經絡, 5 Yi/11 Ji, last 庚日 stable Can-day
       'Q11:SECTION_50': [], // 醞釀, 4 Yi/11 Ji, last 辛日 stable Can-day // 苫蓋, Q10 天火=Q6 災煞 plus 午日; no vertical
+      'Q11:SECTION_51': QUY_TAC_KHAI_TRUONG, // 6 Yi / 19 Ji source-locked raw rules
+      'Q11:SECTION_52': QUY_TAC_LAP_KHE_UOC_GIAO_DICH, // 7 Yi / 19 Ji with fixed 五合/五離
       'Q11:SECTION_59': QUY_TAC_QUET_DON_NHA_CUA,
       'Q11:SECTION_64': QUY_TAC_TROC_NA_BAT_BO,
       'Q11:SECTION_67': QUY_TAC_DI_THUYEN_VUOT_SONG_NUOC,
