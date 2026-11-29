@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 PC07–11:** [Chặn ghi Nên khi Kị liên quan theo nguồn; 3 khoản chặn do chưa tách việc con](research/d4-q10-conditional-no-nen.md). Chưa bật production.
+
 > **D4 Q10 ưu tiên phô chú:** [Shadow proof khoản 2–6, giữ Kị ngoại lệ và phân biệt cân bằng Có Nên khoản 25](research/d4-q10-priority-proof.md). Chưa chạy chọn ngày production.
 
 > **Q11 canonical source index:** [73 headings Hán có nguồn, 38/35 scope, và hiệu đính 11 mốc trang WYG](research/d1-q11-73-han-source-index.md). Không biến 73 mục thành 73 phép chọn ngày.
