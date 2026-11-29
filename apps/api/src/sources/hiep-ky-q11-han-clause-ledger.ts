@@ -1,0 +1,637 @@
+/**
+ * GENERATED SOURCE DATA — not Q11 executable Yi/Ji rules.
+ *
+ * Rebuild: pnpm --filter @ngay/api build
+ *          python3 scripts/generate-q11-han-clauses.py
+ * Pinned Hán WYG Q11 SHA256 b81db33eba341b0de0e2cc36b704db8e6d89200fb8182b6cb85e69df619df1be.
+ * No translation of Vietnamese passages or complete Q10/73-section oracle is implied.
+ */
+import { DANH_MUC_73_DUNG_SU_Q11 } from './hiep-ky-q11-73-sections';
+
+export interface NguyenVanHanMucQ11 {
+  so: number;
+  maMucNguon: string;
+  tieuDeHan: string;
+  trangHanMoDau: string;
+  /** null means no explicit 宜 paragraph; Q11 conclusion may still allow days. */
+  nenHan: string | null;
+  /** Original 忌 paragraph, including 忌無, not a chosen-day verdict. */
+  kyHan: string;
+}
+
+export const NGUYEN_VAN_HAN_73_MUC_Q11: readonly NguyenVanHanMucQ11[] = Object.freeze([
+  {
+    so: 1,
+    maMucNguon: 'Q11:SECTION_01',
+    tieuDeHan: '祭祀',
+    trangHanMoDau: '6a',
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳天巫開日普護福生聖心益後續世',
+    kyHan: '忌天狗寅日',
+  },
+  {
+    so: 2,
+    maMucNguon: 'Q11:SECTION_02',
+    tieuDeHan: '祈福',
+    trangHanMoDau: '6a',
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳天巫開日普護福生聖心益後續世',
+    kyHan:
+      '忌月建月破平日收日劫煞災煞月煞月刑月害月厭大時遊禍天吏四廢(又忌禄空上朔等日/見鋪註條例餘倣此)',
+  },
+  {
+    so: 3,
+    maMucNguon: 'Q11:SECTION_03',
+    tieuDeHan: '求嗣',
+    trangHanMoDau: '6b',
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳開日益後續世',
+    kyHan: '忌月建月破平日收日劫煞災煞月煞月刑月害月厭大時遊禍天吏四廢',
+  },
+  {
+    so: 4,
+    maMucNguon: 'Q11:SECTION_04',
+    tieuDeHan: '上冊進表章(上冊受封同/)',
+    trangHanMoDau: '6b',
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願臨日福徳開日',
+    kyHan: '忌月建月破平日收日閉日劫煞災煞月煞月刑月害月厭大時天吏四廢往亡',
+  },
+  {
+    so: 5,
+    maMucNguon: 'Q11:SECTION_05',
+    tieuDeHan: '上表章',
+    trangHanMoDau: '7a',
+    nenHan: '宜天徳月徳天徳合月徳合月空天赦天願臨日福徳開日解神',
+    kyHan: '忌月建月破平日收日閉日劫煞災煞月煞月刑月害月厭大時天吏四廢往亡',
+  },
+  {
+    so: 6,
+    maMucNguon: 'Q11:SECTION_06',
+    tieuDeHan: '頒詔',
+    trangHanMoDau: '7b',
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願王日開日又天恩與驛馬天馬建日併者',
+    kyHan: '忌月破平日收日閉日劫煞災煞月煞月刑月厭四廢往亡',
+  },
+  {
+    so: 7,
+    maMucNguon: 'Q11:SECTION_07',
+    tieuDeHan: '覃恩肆赦',
+    trangHanMoDau: '7b',
+    nenHan: '宜天徳月徳天徳合月徳合天恩天赦天願王日開日',
+    kyHan: '忌無',
+  },
+  {
+    so: 8,
+    maMucNguon: 'Q11:SECTION_08',
+    tieuDeHan: '施恩封拜(襲爵受封同/)',
+    trangHanMoDau: '8a',
+    nenHan:
+      '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳王日建日吉期天喜開日官日守日相日止宜襲爵受封',
+    kyHan: '忌月破平日收日滿日閉日劫煞災煞月煞月刑月厭大時天吏四廢',
+  },
+  {
+    so: 9,
+    maMucNguon: 'Q11:SECTION_09',
+    tieuDeHan: '詔命公卿招賢',
+    trangHanMoDau: '8a',
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願王日建日開日又月恩四相時徳吉期天喜與驛馬天馬併者',
+    kyHan: '忌月破平日收日滿日閉日劫煞災煞月煞月刑月厭大時天吏四廢往亡',
+  },
+  {
+    so: 10,
+    maMucNguon: 'Q11:SECTION_10',
+    tieuDeHan: '舉正直',
+    trangHanMoDau: '8b',
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳王日建日吉期天喜開日',
+    kyHan: '忌月破平日收日滿日閉日劫煞災煞月煞月刑月厭大時天吏四廢',
+  },
+  {
+    so: 11,
+    maMucNguon: 'Q11:SECTION_11',
+    tieuDeHan: '施恩惠恤孤惸',
+    trangHanMoDau: '9a',
+    nenHan: '宜天徳月徳天徳合月徳合天恩天赦天願陽徳隂徳王日開日',
+    kyHan: '忌無',
+  },
+  {
+    so: 12,
+    maMucNguon: 'Q11:SECTION_12',
+    tieuDeHan: '宣政事',
+    trangHanMoDau: '9a',
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願王日開日又天恩與驛馬天馬建日併者',
+    kyHan: '忌月破平日收日閉日劫煞災煞月煞月刑月厭四廢往亡',
+  },
+  {
+    so: 13,
+    maMucNguon: 'Q11:SECTION_13',
+    tieuDeHan: '布政事',
+    trangHanMoDau: '9b',
+    nenHan: '宜天恩',
+    kyHan: '忌月破平日收日閉日劫煞災煞月煞月刑月厭四廢',
+  },
+  {
+    so: 14,
+    maMucNguon: 'Q11:SECTION_14',
+    tieuDeHan: '行惠愛雪寃枉緩刑獄',
+    trangHanMoDau: '9b',
+    nenHan: '宜天徳月徳天徳合月徳合天恩天赦天願陽徳隂徳王日開日',
+    kyHan: '忌無',
+  },
+  {
+    so: 15,
+    maMucNguon: 'Q11:SECTION_15',
+    tieuDeHan: '慶賜賞賀',
+    trangHanMoDau: '10a',
+    nenHan: '宜天徳月徳天徳合月徳合天恩天赦天願月恩四相時徳王日三合福徳天喜開日',
+    kyHan: '忌月破平日收日閉日劫煞災煞月煞月刑月害月厭四廢五離',
+  },
+  {
+    so: 16,
+    maMucNguon: 'Q11:SECTION_16',
+    tieuDeHan: '宴會(㑹親友同/)',
+    trangHanMoDau: '10b',
+    nenHan: '宜天徳月徳天徳合月徳合天恩天赦天願月恩四相時徳王日民日三合福徳天喜開日六合五合',
+    kyHan: '忌月破平日收日閉日劫煞災煞月煞月刑月害月厭四廢五離酉日',
+  },
+  {
+    so: 17,
+    maMucNguon: 'Q11:SECTION_17',
+    tieuDeHan: '入學',
+    trangHanMoDau: '10b',
+    nenHan: '宜成日開日',
+    kyHan: '忌無',
+  },
+  {
+    so: 18,
+    maMucNguon: 'Q11:SECTION_18',
+    tieuDeHan: '冠帶',
+    trangHanMoDau: '11a',
+    nenHan: '宜定日',
+    kyHan: '忌月破平日收日劫煞災煞月煞月刑月厭大時天吏四廢五墓丑日',
+  },
+  {
+    so: 19,
+    maMucNguon: 'Q11:SECTION_19',
+    tieuDeHan: '行幸遣使(出行同/)',
+    trangHanMoDau: '11a',
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳王日驛馬天馬建日吉期天喜開日',
+    kyHan: '忌月破平日收日閉日劫煞災煞月煞月刑月厭大時天吏天賊四廢五墓往亡巳日',
+  },
+  {
+    so: 20,
+    maMucNguon: 'Q11:SECTION_20',
+    tieuDeHan: '安撫邊境',
+    trangHanMoDau: '11b',
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願王日守日兵福兵寶兵吉危日成日',
+    kyHan:
+      '忌月破平日死神收日劫煞災煞月煞月刑月害月厭大時天吏死氣四擊四耗四廢四忌四窮五墓兵禁大煞往亡八專專日伐日',
+  },
+  {
+    so: 21,
+    maMucNguon: 'Q11:SECTION_21',
+    tieuDeHan: '選將訓兵',
+    trangHanMoDau: '11b',
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願王日兵福兵寶兵吉危日',
+    kyHan:
+      '忌月破平日死神收日劫煞災煞月煞月刑月害月厭大時天吏死氣四擊四耗四廢四忌四窮五墓兵禁大煞往亡八專專日伐日',
+  },
+  {
+    so: 22,
+    maMucNguon: 'Q11:SECTION_22',
+    tieuDeHan: '出師',
+    trangHanMoDau: '12a',
+    nenHan: '宜天徳月徳天徳合月徳合兵福兵寶兵吉',
+    kyHan:
+      '忌月破平日死神收日閉日劫煞災煞月煞月刑月害月厭大時天吏死氣四擊四耗四廢四忌四窮五墓兵禁大煞往亡八專專日伐日',
+  },
+  {
+    so: 23,
+    maMucNguon: 'Q11:SECTION_23',
+    tieuDeHan: '上官赴任',
+    trangHanMoDau: '12b',
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳王日官日守日相日臨日建日吉期天喜開日',
+    kyHan: '忌月破平日收日滿日閉日劫煞災煞月煞月刑月厭大時天吏四廢五墓往亡',
+  },
+  {
+    so: 24,
+    maMucNguon: 'Q11:SECTION_24',
+    tieuDeHan: '臨政親民',
+    trangHanMoDau: '12b',
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳王日官日守日相日臨日建日吉期天喜開日六儀',
+    kyHan: '忌月破平日收日滿日閉日劫煞災煞月煞月刑月厭大時天吏四廢五墓往亡',
+  },
+  {
+    so: 25,
+    maMucNguon: 'Q11:SECTION_25',
+    tieuDeHan: '結婚姻',
+    trangHanMoDau: '13a',
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳民日三合天喜六合五合',
+    kyHan: '忌月建月破平日收日滿日閉日劫煞災煞月煞月刑月害月厭大時天吏四廢四忌四窮五墓五離八專',
+  },
+  {
+    so: 26,
+    maMucNguon: 'Q11:SECTION_26',
+    tieuDeHan: '納采問名',
+    trangHanMoDau: '13b',
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳民日三合天喜',
+    kyHan: '忌月建月破平日收日滿日閉日劫煞災煞月煞月刑月害月厭大時天吏四廢四忌四窮五墓五離八專',
+  },
+  {
+    so: 27,
+    maMucNguon: 'Q11:SECTION_27',
+    tieuDeHan: '嫁娶',
+    trangHanMoDau: '14a',
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願三合天喜六合不將',
+    kyHan: '忌月破平日收日閉日劫煞災煞月煞月刑月害月厭厭對大時天吏四廢四忌四窮五墓往亡八專亥日',
+  },
+  {
+    so: 28,
+    maMucNguon: 'Q11:SECTION_28',
+    tieuDeHan: '進人口',
+    trangHanMoDau: '14a',
+    nenHan: '宜天願民日三合滿日收日六合天倉',
+    kyHan: '忌月破平日死神閉日劫煞災煞月煞月刑月害月厭大時天吏四廢四窮五墓九空往亡',
+  },
+  {
+    so: 29,
+    maMucNguon: 'Q11:SECTION_29',
+    tieuDeHan: '般移(移徙同/)',
+    trangHanMoDau: '14b',
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳民日驛馬天馬成日開日',
+    kyHan: '忌月破平日收日閉日劫煞災煞月煞月刑月厭大時天吏四廢五墓歸忌往亡',
+  },
+  {
+    so: 30,
+    maMucNguon: 'Q11:SECTION_30',
+    tieuDeHan: '遠迴',
+    trangHanMoDau: '15a',
+    nenHan: null,
+    kyHan: '忌月厭歸忌',
+  },
+  {
+    so: 31,
+    maMucNguon: 'Q11:SECTION_31',
+    tieuDeHan: '安牀',
+    trangHanMoDau: '15a',
+    nenHan: '宜危日',
+    kyHan: '忌月破平日收日閉日劫煞災煞月煞月刑月厭大時天吏四廢五墓申日',
+  },
+  {
+    so: 32,
+    maMucNguon: 'Q11:SECTION_32',
+    tieuDeHan: '解除',
+    trangHanMoDau: '15a',
+    nenHan: '宜天徳月徳天徳合月徳合天赦月恩四相時徳除日開日解神除神',
+    kyHan: '忌月建平日死神收日劫煞災煞月煞月刑月厭大時遊禍天吏死氣四廢五墓',
+  },
+  {
+    so: 33,
+    maMucNguon: 'Q11:SECTION_33',
+    tieuDeHan: '沐浴',
+    trangHanMoDau: '15b',
+    nenHan: '宜除日解神除神亥子日',
+    kyHan: '忌伏社日',
+  },
+  {
+    so: 34,
+    maMucNguon: 'Q11:SECTION_34',
+    tieuDeHan: '整容剃頭',
+    trangHanMoDau: '15b',
+    nenHan: '宜除日解神除神',
+    kyHan: '忌月建月破劫煞災煞月煞月刑月厭丁日每月十二日十五日',
+  },
+  {
+    so: 35,
+    maMucNguon: 'Q11:SECTION_35',
+    tieuDeHan: '整手足甲',
+    trangHanMoDau: '16a',
+    nenHan: '宜除日解神除神',
+    kyHan: '忌月建月破劫煞災煞月煞月刑月厭每月一日六日十五日十九日二十一日二十三日',
+  },
+  {
+    so: 36,
+    maMucNguon: 'Q11:SECTION_36',
+    tieuDeHan: '求醫療病',
+    trangHanMoDau: '16a',
+    nenHan: '宜天徳月徳天徳合月徳合天赦月恩四相時徳天后除日破日天醫開日解神除神',
+    kyHan:
+      '忌月建平日死神收日滿日閉日劫煞災煞月煞月刑月害月厭大時遊禍天吏死氣四廢五墓往亡未日每月十五日朔弦望日',
+  },
+  {
+    so: 37,
+    maMucNguon: 'Q11:SECTION_37',
+    tieuDeHan: '療目',
+    trangHanMoDau: '16b',
+    nenHan: null,
+    kyHan: '忌閉日',
+  },
+  {
+    so: 38,
+    maMucNguon: 'Q11:SECTION_38',
+    tieuDeHan: '針刺',
+    trangHanMoDau: '16b',
+    nenHan: null,
+    kyHan: '忌血支血忌',
+  },
+  {
+    so: 39,
+    maMucNguon: 'Q11:SECTION_39',
+    tieuDeHan: '裁製(裁衣同/)',
+    trangHanMoDau: '17a',
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳王日三合滿日開日復日',
+    kyHan: '忌月破平日收日劫煞災煞月煞月刑月厭四廢',
+  },
+  {
+    so: 40,
+    maMucNguon: 'Q11:SECTION_40',
+    tieuDeHan: '營建宮室',
+    trangHanMoDau: '17a',
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願',
+    kyHan: '忌月建土府月破平日收日閉日劫煞災煞月煞月刑月厭大時天吏四廢五墓土符地囊土王用事後',
+  },
+  {
+    so: 41,
+    maMucNguon: 'Q11:SECTION_41',
+    tieuDeHan: '修宮室',
+    trangHanMoDau: '17b',
+    nenHan: '宜月恩四相時徳三合福徳開日',
+    kyHan: '忌月建土府月破平日收日閉日劫煞災煞月煞月刑月厭大時天吏四廢五墓土符地囊土王用事後',
+  },
+  {
+    so: 42,
+    maMucNguon: 'Q11:SECTION_42',
+    tieuDeHan: '繕城郭',
+    trangHanMoDau: '17b',
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳三合福徳開日',
+    kyHan: '忌月建土府月破平日收日劫煞災煞月煞月刑月厭大時天吏四廢五墓土符地囊土王用事後',
+  },
+  {
+    so: 43,
+    maMucNguon: 'Q11:SECTION_43',
+    tieuDeHan: '築隄防',
+    trangHanMoDau: '18a',
+    nenHan: '宜成日閉日',
+    kyHan: '忌土府月破平日收日劫煞災煞月煞月刑月厭大時天吏四廢土符地囊土王用事後',
+  },
+  {
+    so: 44,
+    maMucNguon: 'Q11:SECTION_44',
+    tieuDeHan: '興造動土(修造同/)',
+    trangHanMoDau: '18a',
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳三合開日',
+    kyHan: '忌月建土府月破平日收日閉日劫煞災煞月煞月刑月厭大時天吏四廢五墓土符地囊土王用事後',
+  },
+  {
+    so: 45,
+    maMucNguon: 'Q11:SECTION_45',
+    tieuDeHan: '豎柱上梁',
+    trangHanMoDau: '18b',
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳三合開日',
+    kyHan: '忌月建月破平日收日閉日劫煞災煞月煞月刑月厭大時天吏四廢五墓',
+  },
+  {
+    so: 46,
+    maMucNguon: 'Q11:SECTION_46',
+    tieuDeHan: '修倉庫',
+    trangHanMoDau: '19a',
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願三合滿日又收日母倉六合五富天倉與月徳四相時徳開日併者',
+    kyHan:
+      '忌月建土府月破大耗平日劫煞災煞月煞月虚月刑月害月厭大時天吏小耗天賊四耗四廢四窮五虚九空土符地囊土王用事後',
+  },
+  {
+    so: 47,
+    maMucNguon: 'Q11:SECTION_47',
+    tieuDeHan: '鼓鑄',
+    trangHanMoDau: '19b',
+    nenHan: null,
+    kyHan: '忌月破平日收日劫煞災煞月煞月刑月厭四廢九焦',
+  },
+  {
+    so: 48,
+    maMucNguon: 'Q11:SECTION_48',
+    tieuDeHan: '苫蓋',
+    trangHanMoDau: '19b',
+    nenHan: null,
+    kyHan: '忌天火午日',
+  },
+  {
+    so: 49,
+    maMucNguon: 'Q11:SECTION_49',
+    tieuDeHan: '經絡',
+    trangHanMoDau: '19b',
+    nenHan: '宜天願三合滿日六合五富',
+    kyHan: '忌月破平日收日劫煞災煞月煞月刑月害月厭四廢庚日',
+  },
+  {
+    so: 50,
+    maMucNguon: 'Q11:SECTION_50',
+    tieuDeHan: '醞釀',
+    trangHanMoDau: '20a',
+    nenHan: '宜天願三合六合五富',
+    kyHan: '忌月破平日收日劫煞災煞月煞月刑月害月厭四廢辛日',
+  },
+  {
+    so: 51,
+    maMucNguon: 'Q11:SECTION_51',
+    tieuDeHan: '開市',
+    trangHanMoDau: '20a',
+    nenHan: '宜天願民日滿日成日開日五富',
+    kyHan: '忌月破大耗平日收日閉日劫煞災煞月煞月刑月害月厭大時天吏小耗四耗四廢四窮五墓九空',
+  },
+  {
+    so: 52,
+    maMucNguon: 'Q11:SECTION_52',
+    tieuDeHan: '立劵交易',
+    trangHanMoDau: '20b',
+    nenHan: '宜天願民日三合滿日六合五富五合',
+    kyHan: '忌月破大耗平日收日劫煞災煞月煞月刑月害月厭大時天吏小耗四耗四廢四窮五墓九空五離',
+  },
+  {
+    so: 53,
+    maMucNguon: 'Q11:SECTION_53',
+    tieuDeHan: '納財',
+    trangHanMoDau: '20b',
+    nenHan: '宜母倉天願月恩四相時徳民日三合滿日收日六合五富天倉',
+    kyHan: '忌月破大耗平日劫煞災煞月煞月刑月害月厭大時天吏小耗四耗四廢四窮九空',
+  },
+  {
+    so: 54,
+    maMucNguon: 'Q11:SECTION_54',
+    tieuDeHan: '開倉庫出貨財',
+    trangHanMoDau: '21a',
+    nenHan: '宜月恩四相時徳滿日五富',
+    kyHan:
+      '忌月建月破大耗平日收日閉日劫煞災煞月煞月虚月刑月害月厭大時天吏小耗天賊四耗四廢四窮五虚九空甲日',
+  },
+  {
+    so: 55,
+    maMucNguon: 'Q11:SECTION_55',
+    tieuDeHan: '修置産室',
+    trangHanMoDau: '21b',
+    nenHan: '宜開日',
+    kyHan:
+      '忌月建土府月破平日死神收日閉日劫煞災煞月煞月刑月害月厭大時天吏死氣四廢五墓土符地囊土王用事後',
+  },
+  {
+    so: 56,
+    maMucNguon: 'Q11:SECTION_56',
+    tieuDeHan: '開渠穿井',
+    trangHanMoDau: '21b',
+    nenHan: '宜開日',
+    kyHan:
+      '忌土府月破平日收日閉日劫煞災煞月煞月刑月厭四廢土符地囊土王用事後壬日止忌開渠卯日止忌穿井',
+  },
+  {
+    so: 57,
+    maMucNguon: 'Q11:SECTION_57',
+    tieuDeHan: '安碓磑',
+    trangHanMoDau: '22a',
+    nenHan: '宜三合開日',
+    kyHan: '忌土府月破劫煞災煞月煞月刑月厭四廢土符地囊土王用事後',
+  },
+  {
+    so: 58,
+    maMucNguon: 'Q11:SECTION_58',
+    tieuDeHan: '補垣塞穴',
+    trangHanMoDau: '22a',
+    nenHan: '宜滿日閉日',
+    kyHan: '忌月破劫煞災煞月煞月刑月厭四廢九坎土府土符地囊土王用事後止忌補垣',
+  },
+  {
+    so: 59,
+    maMucNguon: 'Q11:SECTION_59',
+    tieuDeHan: '掃舍宇',
+    trangHanMoDau: '22b',
+    nenHan: '宜除日除神',
+    kyHan: '忌無',
+  },
+  {
+    so: 60,
+    maMucNguon: 'Q11:SECTION_60',
+    tieuDeHan: '修飾垣墻',
+    trangHanMoDau: '22b',
+    nenHan: '宜平日',
+    kyHan: '忌土府月破劫煞災煞月煞月刑月厭四廢土符地囊土王用事後',
+  },
+  {
+    so: 61,
+    maMucNguon: 'Q11:SECTION_61',
+    tieuDeHan: '平治道塗',
+    trangHanMoDau: '23a',
+    nenHan: '宜平日',
+    kyHan: '忌土府月厭土符地囊土王用事後',
+  },
+  {
+    so: 62,
+    maMucNguon: 'Q11:SECTION_62',
+    tieuDeHan: '破屋壊垣',
+    trangHanMoDau: '23a',
+    nenHan: '宜月破',
+    kyHan: '忌月建土府劫煞災煞月煞月刑月厭土符地囊土王用事後',
+  },
+  {
+    so: 63,
+    maMucNguon: 'Q11:SECTION_63',
+    tieuDeHan: '伐木',
+    trangHanMoDau: '23b',
+    nenHan: '宜立冬後立春前危日午日申日',
+    kyHan: '忌月建月破月厭生氣',
+  },
+  {
+    so: 64,
+    maMucNguon: 'Q11:SECTION_64',
+    tieuDeHan: '捕捉',
+    trangHanMoDau: '23b',
+    nenHan: '宜執日收日',
+    kyHan: '忌往亡',
+  },
+  {
+    so: 65,
+    maMucNguon: 'Q11:SECTION_65',
+    tieuDeHan: '畋獵',
+    trangHanMoDau: '23b',
+    nenHan: '宜霜降後立春前執日危日收日',
+    kyHan: '忌天徳月徳天徳合月徳合天赦生氣往亡',
+  },
+  {
+    so: 66,
+    maMucNguon: 'Q11:SECTION_66',
+    tieuDeHan: '取魚',
+    trangHanMoDau: '24a',
+    nenHan: '宜雨水後立夏前執日危日收日',
+    kyHan: '忌天徳月徳天徳合月徳合天赦生氣招搖咸池八風九坎往亡觸水龍',
+  },
+  {
+    so: 67,
+    maMucNguon: 'Q11:SECTION_67',
+    tieuDeHan: '乘船渡水',
+    trangHanMoDau: '24a',
+    nenHan: null,
+    kyHan: '忌招搖咸池八風九坎觸水龍',
+  },
+  {
+    so: 68,
+    maMucNguon: 'Q11:SECTION_68',
+    tieuDeHan: '栽種',
+    trangHanMoDau: '24a',
+    nenHan: '宜天徳月徳天徳合月徳合天赦母倉天願月恩四相時徳民日開日五富',
+    kyHan:
+      '忌月建土府月破平日死神劫煞災煞月煞月刑月厭地火大時天吏死氣四廢五墓九焦土符地囊乙日土王用事後',
+  },
+  {
+    so: 69,
+    maMucNguon: 'Q11:SECTION_69',
+    tieuDeHan: '牧養',
+    trangHanMoDau: '24b',
+    nenHan: '宜天徳月徳天徳合月徳合天赦母倉天願月恩四相時徳民日開日五富',
+    kyHan: '忌月破平日死神劫煞災煞月煞月刑月害月厭大時天吏四廢五墓',
+  },
+  {
+    so: 70,
+    maMucNguon: 'Q11:SECTION_70',
+    tieuDeHan: '納畜',
+    trangHanMoDau: '25a',
+    nenHan: '宜天徳月徳天徳合月徳合天赦母倉天願民日三合收日六合五富天倉',
+    kyHan: '忌月破平日死神劫煞災煞月煞月刑月害月厭大時天吏四廢五墓',
+  },
+  {
+    so: 71,
+    maMucNguon: 'Q11:SECTION_71',
+    tieuDeHan: '破土',
+    trangHanMoDau: '25a',
+    nenHan: '宜鳴吠鳴吠對',
+    kyHan: '忌月建土府月破平日收日劫煞災煞月煞月刑月害月厭四廢五墓土符地囊復日重日土王用事後',
+  },
+  {
+    so: 72,
+    maMucNguon: 'Q11:SECTION_72',
+    tieuDeHan: '安葬',
+    trangHanMoDau: '25b',
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願六合鳴吠',
+    kyHan: '忌月建月破平日收日劫煞災煞月煞月刑月害月厭四廢四忌四窮五墓復日重日',
+  },
+  {
+    so: 73,
+    maMucNguon: 'Q11:SECTION_73',
+    tieuDeHan: '啓攢',
+    trangHanMoDau: '26a',
+    nenHan: '宜鳴吠對',
+    kyHan: '忌月建月破平日收日劫煞災煞月煞月刑月害月厭四廢五墓復日重日',
+  },
+]);
+
+export const LOI_KET_CHUNG_HAN_Q11 =
+  '右用事與宜忌相為經緯療目針刺無宜日與療病同也鼓鑄苫蓋無宜日與修造同也遠迴乘船渡水無宜日除所忌之外無日不宜也';
+
+export function layNguyenVanHanMucQ11(maMucNguon: string): NguyenVanHanMucQ11 | null {
+  const source = NGUYEN_VAN_HAN_73_MUC_Q11.find((item) => item.maMucNguon === maMucNguon);
+  if (!source) return null;
+  const catalog = DANH_MUC_73_DUNG_SU_Q11[source.so - 1];
+  if (
+    !catalog ||
+    catalog.maMucNguon !== source.maMucNguon ||
+    catalog.tieuDeHan !== source.tieuDeHan ||
+    catalog.trangHanMoDau !== source.trangHanMoDau ||
+    !source.kyHan.startsWith('忌')
+  ) {
+    throw new Error('Q11 source Hán paragraph ledger differs from pinned 73-section index');
+  }
+  return source;
+}

@@ -72,6 +72,51 @@ export async function layKiemKeCodeNguonQ11(
   return data;
 }
 
+/** Verbatim pinned Hán Q11 source, not the unverified full Vietnamese or Q10 annotation. */
+export interface NguyenVanHanQ11Api {
+  quyen: 11;
+  maMucNguon: string;
+  tieuDeHan: string;
+  trangHanMoDau: string;
+  nenHan: string | null;
+  kyHan: string;
+  ghiChuCuoiQuyenHan: string | null;
+  phamVi: 'NGUYEN_VAN_HAN_Q11_KHONG_PHAI_ORACLE_Q10_HAY_DICH_VIET_DAY_DU';
+  duocKetLuanNgay: false;
+  duocPhepPhoChu: false;
+}
+
+/** This path does not take date, personal details or compute Q11 fact witnesses. */
+export async function layNguyenVanHanQ11(
+  maMucNguon: string,
+  signal?: AbortSignal,
+): Promise<NguyenVanHanQ11Api> {
+  if (!/^Q11:SECTION_(?:0[1-9]|[1-6]\d|7[0-3])$/.test(maMucNguon)) {
+    throw new Error('Mã mục Q11 phải từ SECTION_01 đến SECTION_73');
+  }
+  const query = new URLSearchParams({ maMucNguon });
+  const response = await fetch('/book/volumes/11/original-clauses?' + query.toString(), { signal });
+  if (!response.ok)
+    throw new Error('Không tải được nguyên văn Hán Q11 (HTTP ' + response.status + ')');
+  const result = (await response.json()) as NguyenVanHanQ11Api;
+  if (
+    result.quyen !== 11 ||
+    result.maMucNguon !== maMucNguon ||
+    result.phamVi !== 'NGUYEN_VAN_HAN_Q11_KHONG_PHAI_ORACLE_Q10_HAY_DICH_VIET_DAY_DU' ||
+    result.duocKetLuanNgay !== false ||
+    result.duocPhepPhoChu !== false ||
+    !result.tieuDeHan ||
+    !/^WYG_011-\d+[ab]$/.test(result.trangHanMoDau) ||
+    !result.kyHan?.startsWith('忌') ||
+    (result.nenHan !== null && !result.nenHan?.startsWith('宜')) ||
+    (result.nenHan === null && !result.ghiChuCuoiQuyenHan?.includes('無宜日')) ||
+    (result.nenHan !== null && result.ghiChuCuoiQuyenHan !== null)
+  ) {
+    throw new Error('Nguyên văn Q11 không khớp phạm vi nguồn Hán chưa phô chú');
+  }
+  return result;
+}
+
 /** A matched original Q11 clause is evidence, NOT a verified auspicious day. */
 export interface ChungCuNguonRuleCongKhaiQ11Api {
   maRule: string;
