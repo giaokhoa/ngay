@@ -11,6 +11,14 @@ import {
 } from '../factors/q11-monthly-verified-registry';
 import { kiemTraYeuToTheoChiThangDaKhoa } from '../factors/monthly-source-proof';
 import { layDacTaNguonQ5MoRong, kiemTraNguonQ5MoRong } from '../factors/q5-extended-source-proof';
+import {
+  layDacTaCanChiQ5DaKhoaQ11,
+  kiemTraYeuToTheoCanChiQ5DaKhoa,
+} from '../factors/q5-source-can-chi-proof';
+import {
+  layDacTaNguyetPhaLienQuyenQ11,
+  kiemTraNguyetPhaTheoNguyetBieuQ20,
+} from '../factors/q20-cross-volume-monthly-break-proof';
 import { layDacTaYeuToTrucDaKhoaQ11 } from '../factors/q11-officer-verified-registry';
 import { MucNguonDungSuQ11 } from '../sources/hiep-ky-q11-73-sections';
 import { layNguyenVanHanMucQ11 } from '../sources/hiep-ky-q11-han-clause-ledger';
@@ -106,6 +114,28 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     dieuKienKy: [
       { chuHan: '血支', loai: 'YEU_TO', maYeuTo: MaYeuTo.HUYET_CHI },
       { chuHan: '血忌', loai: 'CHUA_KHOA', maDieuKienNguon: 'Q11:SECTION_38:血忌' },
+    ],
+  },
+  {
+    maMucNguon: 'Q11:SECTION_47',
+    tieuDeHan: '鼓鑄',
+    trangHanMoDau: '19b',
+    trangViet: 856,
+    nenHan: null,
+    kyHan: '忌月破平日收日劫煞災煞月煞月刑月厭四廢九焦',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: [],
+    dieuKienKy: [
+      { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
+      { chuHan: '平日', loai: 'TRUC', truc: ThapNhiTruc.BINH },
+      { chuHan: '收日', loai: 'TRUC', truc: ThapNhiTruc.THU },
+      { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
+      { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+      { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+      { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
+      { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+      { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+      { chuHan: '九焦', loai: 'YEU_TO', maYeuTo: MaYeuTo.CUU_KHAM },
     ],
   },
   {
@@ -250,6 +280,83 @@ function chungNhanDungYeuToNguon(
       throw new Error('Q11 §38 血支 không khớp dữ kiện Q4 của cùng ngày');
     }
     return known;
+  }
+
+  if (code === MaYeuTo.NGUYET_PHA) {
+    // §47 月破 is monthly Q20 opposition, NEVER the Q4 fixed officer
+    // registry or automatic Q10 exception. Việt T2 p311 (PDF p312)
+    // explicitly lists month Dần 日申; Hán Q20 WYG_019-2a.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const source = layDacTaNguyetPhaLienQuyenQ11(code);
+    if (
+      !source ||
+      source.tenHan !== '月破' ||
+      source.phuongPhap !== 'CHONG_CHI_THANG_THEO_NGUYET_BIEU'
+    ) {
+      throw new Error('Q11 §47 mất bảng 月破 Q20 độc lập với phép cân Q10');
+    }
+    const proof = kiemTraNguyetPhaTheoNguyetBieuQ20(
+      source,
+      yeuTo,
+      chiThangTheoTiet,
+      canChiNgay.chi,
+    );
+    if (!proof.daKhoaNguon) throw new Error('Q11 §47 Nguyệt Phá không đủ Q10/Q20 song bản');
+    return proof.coYeuTo;
+  }
+
+  if (code === MaYeuTo.TU_PHE) {
+    // §47 四廢: Q5 Việt I p439 / WYG_005-42a, two exact
+    // CanChi per season. Not a simple month branch or negative via
+    // missing factor. Unknown on any changing month/season Jie.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const source = layDacTaCanChiQ5DaKhoaQ11(code);
+    if (
+      !source ||
+      source.tenHan !== '四廢' ||
+      source.loai !== 'TAP_CAN_CHI_THEO_MUA' ||
+      source.dinhNghia.nguon.length !== 2 ||
+      !source.dinhNghia.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === 439,
+      ) ||
+      !source.dinhNghia.nguon.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN)
+    ) {
+      throw new Error('Q11 §47 Tứ Phế thiếu bảng 4 mùa Q5 Việt–Hán');
+    }
+    const proof = kiemTraYeuToTheoCanChiQ5DaKhoa(source, yeuTo, canChiNgay, chiThangTheoTiet);
+    if (!proof.daKhoaNguon) throw new Error('Q11 §47 Tứ Phế không khớp CanChi Q5');
+    return proof.coYeuTo;
+  }
+
+  if (code === MaYeuTo.KIEP_SAT || code === MaYeuTo.NGUYET_SAT || code === MaYeuTo.NGUYET_HINH) {
+    // §47 刼/劫煞 災煞 月煞 月刑: existing Q6 12-month
+    // registry. Each source monthly factor has different day branches.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const expected: Readonly<
+      Record<MaYeuTo.KIEP_SAT | MaYeuTo.NGUYET_SAT | MaYeuTo.NGUYET_HINH, string>
+    > = {
+      [MaYeuTo.KIEP_SAT]: '刼煞',
+      [MaYeuTo.NGUYET_SAT]: '月煞',
+      [MaYeuTo.NGUYET_HINH]: '月刑',
+    };
+    const source = layDacTaYeuToThangDaKhoaQ11(code);
+    const definition = source?.danhMuc.filter((x) => x.ma === code);
+    if (
+      !source ||
+      source.quyen !== 6 ||
+      source.tenHan !== expected[code] ||
+      definition?.length !== 1 ||
+      !definition[0]?.nguon.every(
+        (ref) => ref.daXacMinh && ref.quyen === 6 && ref.tenGoc === expected[code],
+      ) ||
+      !definition[0]?.nguon.some((ref) => ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1) ||
+      !definition[0]?.nguon.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN)
+    ) {
+      throw new Error('Q11 §47 thiếu bảng Q6 Kiếp/Nguyệt Sát/Nguyệt Hình');
+    }
+    const proof = kiemTraYeuToTheoChiThangDaKhoa(source, yeuTo, chiThangTheoTiet, canChiNgay.chi);
+    if (!proof.daKhoaNguon) throw new Error('Q11 §47 Kị Q6 không khớp cùng ngày');
+    return proof.coYeuTo;
   }
 
   if (code === MaYeuTo.TAI_SAT) {
@@ -521,7 +628,7 @@ export function chungNhanTronMenhDeNguonQ11(
         )?.chuHanNguon !==
           (['Q11:SECTION_30', 'Q11:SECTION_67'].includes(contract.maMucNguon)
             ? '遠迴乘船渡水無宜日'
-            : contract.maMucNguon === 'Q11:SECTION_48'
+            : ['Q11:SECTION_47', 'Q11:SECTION_48'].includes(contract.maMucNguon)
               ? '鼓鑄苫蓋無宜日'
               : '療目針刺無宜日'))) ||
     (contract.phepBienDich === 'RULE_GOC'
@@ -531,7 +638,9 @@ export function chungNhanTronMenhDeNguonQ11(
       : muc.coVerticalHienTai !== false ||
         muc.maVerticalHienTai !== undefined ||
         rules.length !== 0 ||
-        !['Q11:SECTION_30', 'Q11:SECTION_38', 'Q11:SECTION_48'].includes(contract.maMucNguon))
+        !['Q11:SECTION_30', 'Q11:SECTION_38', 'Q11:SECTION_47', 'Q11:SECTION_48'].includes(
+          contract.maMucNguon,
+        ))
   ) {
     throw new Error('Mục Q11 đã khóa không còn đúng toàn văn Hán–Việt và bộ rule gốc');
   }

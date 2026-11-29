@@ -1,5 +1,7 @@
 # D4 — §38 針刺 (Châm cứu): văn bản gốc đã khóa, Huyết Kị chưa có oracle ngày
 
+> **Cập nhật §47 (29/11/2026):** [Đúc đồ §47 đã khóa mười Kị nguồn Q4/Q5/Q6/Q20](d4-q11-casting-section-47.md); mốc hiện là **9/73 Q11 đủ văn bản**, **8/73 Q11 đủ điều kiện trên ngày không giao tiết**. §38 còn thiếu oracle Huyết Kị, Q10 **0/31 full-day oracle**. Các số liệu bên dưới là mốc hoàn thành trước đó.
+
 > **Cập nhật mốc §67 (29/11/2026):** [Đi thuyền vượt sông nước §67 đã khóa đủ năm Kị Q4/Q5/Q6 và câu nguồn không có Nên](d4-q11-cross-water-section-67.md); toàn hệ thống hiện **8/73 mục đủ văn bản Việt–Hán**, **7/73 mục đủ mệnh đề Q11 trên ngày không giao tiết**. §38 vẫn thiếu Huyết Kị, Q10 **0/31 full-day oracle** không đổi. Số liệu cũ trong bài là mốc lịch sử khi hoàn thành từng mục.
 
 > **Cập nhật sau §48 (29/11/2026):** [§48 苫蓋 đã khóa Kị 天火/午日 qua Q6 Tai Sát và Hán/Việt Q10](d4-q11-roof-cover-section-48.md), đưa mốc toàn hệ thống lên **7/73 mục đủ văn bản Việt–Hán**, **6/73 mục đủ điều kiện nguồn Q11 trên ngày không giao tiết**, nhưng **31/31 khoản Q10 vẫn chưa full-day oracle**. Số liệu cũ bên dưới là mốc khi hoàn thành riêng mục này.

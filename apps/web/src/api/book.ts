@@ -730,6 +730,27 @@ const originalNguonTronMucQ11: Readonly<
       { chuHan: '血忌', loai: 'CHUA_KHOA', ma: 'Q11:SECTION_38:血忌' },
     ],
   },
+  'Q11:SECTION_47': {
+    name: '鼓鑄',
+    hanPage: '19b',
+    vietPage: 856,
+    nen: null,
+    ky: '忌月破平日收日劫煞災煞月煞月刑月厭四廢九焦',
+    sourceOnly: true,
+    yi: [],
+    ji: [
+      { chuHan: '月破', loai: 'YEU_TO', ma: 'NGUYET_PHA' },
+      { chuHan: '平日', loai: 'TRUC', ma: 'BINH' },
+      { chuHan: '收日', loai: 'TRUC', ma: 'THU' },
+      { chuHan: '劫煞', loai: 'YEU_TO', ma: 'KIEP_SAT' },
+      { chuHan: '災煞', loai: 'YEU_TO', ma: 'TAI_SAT' },
+      { chuHan: '月煞', loai: 'YEU_TO', ma: 'NGUYET_SAT' },
+      { chuHan: '月刑', loai: 'YEU_TO', ma: 'NGUYET_HINH' },
+      { chuHan: '月厭', loai: 'YEU_TO', ma: 'NGUYET_YEM' },
+      { chuHan: '四廢', loai: 'YEU_TO', ma: 'TU_PHE' },
+      { chuHan: '九焦', loai: 'YEU_TO', ma: 'CUU_KHAM' },
+    ],
+  },
   'Q11:SECTION_48': {
     name: '苫蓋',
     hanPage: '19b',
@@ -842,7 +863,7 @@ export function kiemTraChungNhanTronNguonQ11(
   if (complete !== certificate.daKhoaToanBoMucQ11TrongNgay) return false;
   if (source.sourceOnly) {
     if (certificate.cacMenhDeNen.length !== 0) return false;
-    if (maMucNguon === 'Q11:SECTION_30' || maMucNguon === 'Q11:SECTION_48') {
+    if (['Q11:SECTION_30', 'Q11:SECTION_47', 'Q11:SECTION_48'].includes(maMucNguon)) {
       // Both Q4 月厭 and Q6 歸忌 have 12-month original oracles.
       // Certificate may be complete ON THE DAY, never a Q10 verdict.
       return (
@@ -886,7 +907,7 @@ function kiemTraVetTronMucQ11(detail: NonNullable<ChungCuNgayQ11Api['chiTietMucD
       detail.soDieuKienNenNguon === 0 &&
       detail.soDieuKienKyNguon === 0 &&
       detail.lyDoChuaDuKetLuan.includes('Q11_CHUA_CO_CROSSWALK') &&
-      (['Q11:SECTION_30', 'Q11:SECTION_48'].includes(detail.maMucNguon)
+      (['Q11:SECTION_30', 'Q11:SECTION_47', 'Q11:SECTION_48'].includes(detail.maMucNguon)
         ? cert.daKhoaToanBoMucQ11TrongNgay ||
           detail.lyDoChuaDuKetLuan.includes('Q11_CHUA_KHOA_TOAN_BO_MENH_DE')
         : !cert.daKhoaToanBoMucQ11TrongNgay &&
@@ -1125,7 +1146,7 @@ export async function layChungCuNguonQ11TheoNgay(
         row.duocKetLuanNgay !== false,
     ) ||
     !Array.isArray(result.mucDaKhoaTronNguonQ11) ||
-    result.mucDaKhoaTronNguonQ11.length > 7 ||
+    result.mucDaKhoaTronNguonQ11.length > 8 ||
     new Set(result.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).size !==
       result.mucDaKhoaTronNguonQ11.length ||
     result.mucDaKhoaTronNguonQ11.some(

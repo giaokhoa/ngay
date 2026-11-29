@@ -306,6 +306,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
       'Q11:SECTION_30': [], // source-only 遠迴; Q4 月厭, Q6 歸忌 verified without vertical
       'Q11:SECTION_37': QUY_TAC_CHUA_MAT,
       'Q11:SECTION_38': [],
+      'Q11:SECTION_47': [], // 鼓鑄; Q4/Q5/Q6/Q20 ten original Ji, no vertical
       'Q11:SECTION_48': [], // 苫蓋, Q10 天火=Q6 災煞 plus 午日; no vertical
       'Q11:SECTION_59': QUY_TAC_QUET_DON_NHA_CUA,
       'Q11:SECTION_64': QUY_TAC_TROC_NA_BAT_BO,
@@ -349,7 +350,11 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
                 : 'OTHER:' + c.maRule,
           )
           .sort();
-      if (['Q11:SECTION_30', 'Q11:SECTION_38', 'Q11:SECTION_48'].includes(row.maMucNguon)) {
+      if (
+        ['Q11:SECTION_30', 'Q11:SECTION_38', 'Q11:SECTION_47', 'Q11:SECTION_48'].includes(
+          row.maMucNguon,
+        )
+      ) {
         // This original heading has NO legacy activity adapter. A source
         // certificate is allowed, but any rule Yi/Ji witness is fabricated.
         if (
@@ -359,7 +364,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
           row.kyCoChungCu.length ||
           (row.maMucNguon === 'Q11:SECTION_38' && expectedWholeSource.daKhoaToanBoMucQ11TrongNgay)
         ) {
-          throw new Error('Q11 §30/38/48 nguồn không vertical không thể giả rule hoặc phô chú');
+          throw new Error('Q11 §30/38/47/48 nguồn không vertical không thể giả rule hoặc phô chú');
         }
       } else if (
         JSON.stringify(expected(expectedWholeSource.cacMenhDeNen)) !==
