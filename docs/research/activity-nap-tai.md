@@ -7,7 +7,7 @@ Status: ORACLE_TESTED / PRODUCTION
 Nguồn exact:
 
 - Việt Tập I p.857 (working scan PDF page 864), mục **Nạp tiền của**;
-- Hán Q11 `WYG_011-21a`, mục `納財`.
+- Hán Q11 `WYG_011-20b..21a`, mục `納財` (mở đầu tại 20b, nội dung còn sang 21a).
 
 ### Nên — 12 mục
 
@@ -17,7 +17,7 @@ Mẫu Thương, Thiên Nguyện, Nguyệt Ân, Tứ Tướng, Thời Đức, Dâ
 
 Nguyệt Phá, Đại Hao, Bình nhật, Kiếp Sát, Tai Sát, Nguyệt Sát, Nguyệt Hình, Nguyệt Hại, Nguyệt Yếm, Đại Thời, Thiên Lại, Tiểu Hao, Tứ Hao, Tứ Phế, Tứ Cùng, Cửu Không.
 
-Việt p.857 và Hán `WYG_011-21a` khớp trực tiếp 12/16; không có discrepancy mới.
+Việt p.857–858 và Hán `WYG_011-20b..21a` khớp trực tiếp 12/16; không có discrepancy mới.
 
 ## Q10 semantics
 
