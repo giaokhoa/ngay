@@ -45,7 +45,9 @@ const matches = (source: readonly MenhDeDaDoiChieuGocQ11[]) =>
           ? 'YEU_TO:' + x.maYeuTo
           : x.loai === 'CHI_NGAY'
             ? 'CHI_NGAY:' + x.chi
-            : 'CHUA_KHOA:' + x.maDieuKienNguon,
+            : x.loai === 'CAN_NGAY'
+              ? 'CAN_NGAY:' + x.can
+              : 'CHUA_KHOA:' + x.maDieuKienNguon,
     )
     .sort();
 const traces = (source: readonly ReturnType<typeof row>['nenCoChungCu'][number][]) =>
@@ -222,6 +224,8 @@ describe('D4 three COMPLETE bilingual Q11 original-source sections through ONE m
         'Q11:SECTION_38',
         'Q11:SECTION_47',
         'Q11:SECTION_48',
+        'Q11:SECTION_49',
+        'Q11:SECTION_50',
         'Q11:SECTION_59',
         'Q11:SECTION_64',
         'Q11:SECTION_67',
@@ -435,6 +439,8 @@ describe('D4 three COMPLETE bilingual Q11 original-source sections through ONE m
       'Q11:SECTION_37',
       'Q11:SECTION_47',
       'Q11:SECTION_48',
+      'Q11:SECTION_49',
+      'Q11:SECTION_50',
       'Q11:SECTION_59',
       'Q11:SECTION_64',
       'Q11:SECTION_67',

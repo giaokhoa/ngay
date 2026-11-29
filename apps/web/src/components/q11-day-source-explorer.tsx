@@ -71,9 +71,11 @@ export function ChungNhanNguonTronMucQ11({
                 ? 'Trực ' + row.truc
                 : row.loai === 'CHI_NGAY'
                   ? 'Chi ngày ' + row.chi
-                  : row.loai === 'YEU_TO'
-                    ? 'Yếu tố ' + row.maYeuTo
-                    : 'Chưa có oracle ngày ' + row.maDieuKienNguon) +
+                  : row.loai === 'CAN_NGAY'
+                    ? 'Can ngày ' + row.can
+                    : row.loai === 'YEU_TO'
+                      ? 'Yếu tố ' + row.maYeuTo
+                      : 'Chưa có oracle ngày ' + row.maDieuKienNguon) +
               ': ' +
               meaning[row.ketQuaDieuKien]}
           </li>
@@ -96,9 +98,11 @@ export function ChungNhanNguonTronMucQ11({
                   ? 'Trực ' + row.truc
                   : row.loai === 'CHI_NGAY'
                     ? 'Chi ngày ' + row.chi
-                    : row.loai === 'YEU_TO'
-                      ? 'Yếu tố ' + row.maYeuTo
-                      : 'Chưa có oracle ngày ' + row.maDieuKienNguon) +
+                    : row.loai === 'CAN_NGAY'
+                      ? 'Can ngày ' + row.can
+                      : row.loai === 'YEU_TO'
+                        ? 'Yếu tố ' + row.maYeuTo
+                        : 'Chưa có oracle ngày ' + row.maDieuKienNguon) +
                 ': ' +
                 meaning[row.ketQuaDieuKien]}
             </li>

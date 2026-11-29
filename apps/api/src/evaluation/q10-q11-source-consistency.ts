@@ -313,7 +313,9 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
       'Q11:SECTION_37': QUY_TAC_CHUA_MAT,
       'Q11:SECTION_38': [],
       'Q11:SECTION_47': [], // 鼓鑄; Q4/Q5/Q6/Q20 ten original Ji, no vertical
-      'Q11:SECTION_48': [], // 苫蓋, Q10 天火=Q6 災煞 plus 午日; no vertical
+      'Q11:SECTION_48': [],
+      'Q11:SECTION_49': [], // 經絡, 5 Yi/11 Ji, last 庚日 stable Can-day
+      'Q11:SECTION_50': [], // 醞釀, 4 Yi/11 Ji, last 辛日 stable Can-day // 苫蓋, Q10 天火=Q6 災煞 plus 午日; no vertical
       'Q11:SECTION_59': QUY_TAC_QUET_DON_NHA_CUA,
       'Q11:SECTION_64': QUY_TAC_TROC_NA_BAT_BO,
       'Q11:SECTION_67': QUY_TAC_DI_THUYEN_VUOT_SONG_NUOC,
@@ -343,7 +345,9 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
                 ? 'YEU_TO:' + c.maYeuTo
                 : c.loai === 'CHI_NGAY'
                   ? 'CHI_NGAY:' + c.chi
-                  : 'CHUA_KHOA:' + c.maDieuKienNguon,
+                  : c.loai === 'CAN_NGAY'
+                    ? 'CAN_NGAY:' + c.can
+                    : 'CHUA_KHOA:' + c.maDieuKienNguon,
           )
           .sort();
       const actual = (traces: readonly (typeof row.nenCoChungCu)[number][]) =>
@@ -368,6 +372,8 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
           'Q11:SECTION_38',
           'Q11:SECTION_47',
           'Q11:SECTION_48',
+          'Q11:SECTION_49',
+          'Q11:SECTION_50',
         ].includes(row.maMucNguon)
       ) {
         // This original heading has NO legacy activity adapter. A source
@@ -380,7 +386,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
           (row.maMucNguon === 'Q11:SECTION_38' && expectedWholeSource.daKhoaToanBoMucQ11TrongNgay)
         ) {
           throw new Error(
-            'Q11 §7/11/13/14/30/38/47/48 nguồn không vertical không thể giả rule hoặc phô chú',
+            'Q11 §7/11/13/14/30/38/47/48/49/50 nguồn không vertical không thể giả rule hoặc phô chú',
           );
         }
       } else if (
