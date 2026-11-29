@@ -1,7 +1,6 @@
-import {
-  LIEN_KET_PHO_CHU_CANONICAL,
-  LienKetPhoChuCoDieuKien,
-} from '../sources/hiep-ky-q10-q11-canonical';
+import { LienKetPhoChuCoDieuKien } from '../sources/hiep-ky-q10-q11-canonical';
+import { DANH_MUC_73_DUNG_SU_Q11 } from '../sources/hiep-ky-q11-73-sections';
+import { LIEN_KET_PHO_CHU_THEO_MUC_NGUON_Q11 } from './q10-q11-source-link-graph';
 
 /**
  * D4 SHADOW PROOF của 4 khoản Q10 PC19/22/24/25.
@@ -68,12 +67,27 @@ function dungDieuKien(
 /**
  * Tất cả điều kiện SOURCE được đánh giá từ INPUT bất biến, không từ
  * kết quả đã chuyển: tránh suy dây chuyền vòng lặp của PC22.
- * Dùng đúng typed canonical Q11 IDs, không dùng tên label / route.
+ * Dùng đúng mã Q11:SECTION_XX trong danh mục 73 mục nguyên thư;\n * legacy Q11:CAU_PHUC chỉ còn là adapter một chiều, không được vào lõi.
  */
 export function thuPhoChuLienThongQ10(
   dauVao: readonly TrangThaiTruocLienThongQ10[],
-  lienKet: readonly LienKetPhoChuCoDieuKien[] = LIEN_KET_PHO_CHU_CANONICAL,
+  lienKet: readonly LienKetPhoChuCoDieuKien[] = LIEN_KET_PHO_CHU_THEO_MUC_NGUON_Q11,
 ): KetQuaThuPhoChuLienThong {
+  const idsNguonQ11 = new Set(DANH_MUC_73_DUNG_SU_Q11.map((muc) => muc.maMucNguon));
+  // Both original Yi/Ji source facts and Q10 cross-use annotations MUST use
+  // exactly ONE book identity. The old Q11:KHAI_THI namespace belongs only
+  // to an explicit migration adapter, never to this rule interpreter.
+  for (const input of dauVao) {
+    if (!idsNguonQ11.has(input.maDungSu)) {
+      throw new Error('Không phải mã SECTION nguồn Q11: ' + input.maDungSu);
+    }
+  }
+  for (const relation of lienKet) {
+    if (!idsNguonQ11.has(relation.maDungSuNguon) || !idsNguonQ11.has(relation.maDungSuDich)) {
+      throw new Error('Quan hệ Q10 không dùng mã SECTION nguồn Q11');
+    }
+  }
+
   const identity = new Map(dauVao.map((item) => [item.maDungSu, item]));
   if (identity.size !== dauVao.length) {
     throw new Error('Trùng ID Dụng sự trong lần đánh giá phô chú');

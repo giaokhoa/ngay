@@ -108,8 +108,8 @@ describe('D4: một kernel phô chú Q10 SHADOW, dùng source IDs Q11 và trace 
     expect(motViec(result, 3)).toMatchObject({ coKyGoc: true, chuKy: false });
     expect(result.vetLienThong).toContainEqual({
       maKhoanQ10: 'Q10:PHO_CHU_12',
-      maDungSuNguon: 'Q11:CAU_PHUC',
-      maDungSuDich: 'Q11:CAU_TU',
+      maDungSuNguon: 'Q11:SECTION_02',
+      maDungSuDich: 'Q11:SECTION_03',
       ketQua: 'LUOC_CHU_KY',
     });
     const reverse = thuKernelPhoChuQ10Shadow([
@@ -177,8 +177,8 @@ describe('D4: một kernel phô chú Q10 SHADOW, dùng source IDs Q11 và trace 
     });
     expect(res.vetLienThong).toContainEqual({
       maKhoanQ10: 'Q10:PHO_CHU_25',
-      maDungSuNguon: 'Q11:AN_TANG',
-      maDungSuDich: 'Q11:KHAI_TOAN',
+      maDungSuNguon: 'Q11:SECTION_72',
+      maDungSuDich: 'Q11:SECTION_73',
       ketQua: 'LUOC_CHU_KY',
     });
   });

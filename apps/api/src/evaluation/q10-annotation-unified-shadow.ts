@@ -1,8 +1,8 @@
 import {
-  LIEN_KET_PHO_CHU_CANONICAL,
-  MUC_DUNG_SU_LIEN_KET_Q10_Q11,
-} from '../sources/hiep-ky-q10-q11-canonical';
-import { DANH_MUC_73_DUNG_SU_Q11, kiemTraDanhMuc73Q11 } from '../sources/hiep-ky-q11-73-sections';
+  DANH_BA_Q10_Q11_THEO_73_MUC,
+  LIEN_KET_PHO_CHU_THEO_MUC_NGUON_Q11,
+} from './q10-q11-source-link-graph';
+import { kiemTraDanhMuc73Q11 } from '../sources/hiep-ky-q11-73-sections';
 import {
   DauVetPhoChuLienThong,
   TrangThaiTruocLienThongQ10,
@@ -210,12 +210,6 @@ export interface KetQuaThuKernelPhoChuQ10 {
   phamVi: 'SHADOW_Q10_PC02_14_16_17_19_20_22_24_25_27_28_CO_GIOI_HAN';
 }
 
-function timMucNguonTuQ11Vertical(maVertical: string): string {
-  const match = DANH_MUC_73_DUNG_SU_Q11.filter((item) => item.maVerticalHienTai === maVertical);
-  if (match.length !== 1) throw new Error(`Không có crosswalk unique Q11 section: ${maVertical}`);
-  return match[0]!.maMucNguon;
-}
-
 function canBangChoLienThong(row: DuKienPhoChuQ10): TrangThaiTruocLienThongQ10['tinhTrangCanBang'] {
   if (row.phepCan === 'CAT_HUNG_CAN_BANG_CO_NEN') return 'CAT_HUNG_CAN_BANG_CO_NEN';
   if (row.phepCan === 'CAT_HUNG_CAN_BANG_KHONG_CHU') return 'CAT_HUNG_CAN_BANG_KHONG_CHU_KY';
@@ -245,17 +239,14 @@ export function thuKernelPhoChuQ10Shadow(
 
   const khoanDau = thuPhoChuNenKyQ10(inputs, nguCan);
   const bySourceId = new Map(khoanDau.trangThai.map((row) => [row.maMucNguon, row]));
-  const byCanonicalId = new Map<string, string>();
-
   const inputLienThong: TrangThaiTruocLienThongQ10[] = [];
-  for (const muc of MUC_DUNG_SU_LIEN_KET_Q10_Q11) {
-    const maSection = timMucNguonTuQ11Vertical(muc.maVerticalHienTai);
-    const row = bySourceId.get(maSection);
+  for (const muc of DANH_BA_Q10_Q11_THEO_73_MUC) {
+    const row = bySourceId.get(muc.maMucNguon);
     if (!row) continue;
 
-    byCanonicalId.set(muc.ma, maSection);
     inputLienThong.push({
-      maDungSu: muc.ma,
+      // ONE Q11 source-identity namespace inside the book-led kernel.
+      maDungSu: muc.maMucNguon,
       daKhoaNguon: row.daKhoaNguon && row.phepCan !== 'CHUA_KHOA_PHEP_CAN',
       coKyGoc: row.coKyGoc,
       chuKy: row.chuKy,
@@ -267,14 +258,12 @@ export function thuKernelPhoChuQ10Shadow(
     });
   }
 
-  const lienThong = thuPhoChuLienThongQ10(inputLienThong, LIEN_KET_PHO_CHU_CANONICAL);
+  const lienThong = thuPhoChuLienThongQ10(inputLienThong, LIEN_KET_PHO_CHU_THEO_MUC_NGUON_Q11);
   const finalBySection = new Map(khoanDau.trangThai.map((row) => [row.maMucNguon, { ...row }]));
 
   for (const row of lienThong.trangThai) {
-    const maSection = byCanonicalId.get(row.maDungSu);
-    if (!maSection) throw new Error(`Mất crosswalk canonical Q11: ${row.maDungSu}`);
-    const original = finalBySection.get(maSection);
-    if (!original) throw new Error(`Mất section trong phép Q10: ${maSection}`);
+    const original = finalBySection.get(row.maDungSu);
+    if (!original) throw new Error('Mất SECTION nguồn gốc Q11 trong phép Q10: ' + row.maDungSu);
     // Only transfer the annotation decision. Never transfer status as
     // a good-day verdict or delete raw Nên/Kị source facts.
     original.chuKy = row.chuKy;

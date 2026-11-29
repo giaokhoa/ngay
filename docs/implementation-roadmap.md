@@ -186,6 +186,8 @@ Prototype không thay thế verification của engine.
 5. REST adapter versioned cho calendar, annotations, lookup, selection
    search, source trace. API con cũ chưa xóa.
 
+**TIẾN ĐỘ D4 Q10/Q11 MỘT DANH TÍNH MỤC NGUYÊN THƯ (29/11/2026):** [Bỏ lớp alias Q11:CAU_PHUC/Q11:KHAI_THI khỏi mọi pass của kernel phô chú; 11 mã cũ chiếu về 11 mục nguồn, 13 quan hệ đi bằng Q11:SECTION_XX và Hán Q10 PC12/19/22/24/25](research/d4-q10-q11-original-section-identity.md). Giữ Q10 SHADOW và source readiness; không tạo thêm một bộ luận/việc.
+
 **TIẾN ĐỘ D1/D4/D8 HÁN Q10 31 KHOẢN ĐIỀU LỆ (29/11/2026):** [Checksum WYG gốc, kiểm từng chữ cả 31 khoản/30 凡 + một đoạn kết, ghi rõ PC23 Hán-only, form đọc nguồn dưới nhóm Nghi kị](research/d1-q10-31-verbatim-han-integrity.md). **Không** nâng 0/31 Q10 full-oracle thành hoàn thành vì chỉ xác minh chữ Hán; không đổi shadow/runtime.
 
 **TIẾN ĐỘ D1/D4/D8 NGUYÊN VĂN HÁN Q11 73 MỤC (29/11/2026):** [Bản chép nguồn Hán 73/73 mục Nên/Kị với checksum, trang WYG, sáu mục không có dòng 宜 riêng và lời kết chung; một API + form đọc chữ gốc không cần ngày](research/d1-q11-73-verbatim-han-clauses.md). Đây là độ đủ **chữ Hán**, không phải full oracle Việt–Hán từng mệnh đề hay Q10. Cả 73 vẫn chặn verdict.
