@@ -2,6 +2,8 @@ import { NgayDanSu, phanTichNgayDanSu, soSanhNgayDanSu } from '../calendar/civil
 import { DANH_MUC_73_DUNG_SU_Q11 } from '../sources/hiep-ky-q11-73-sections';
 import { lapBoChungCuNguonQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
 import { ChungCuTungRuleQ11 } from './q11-native-fact-witness';
+import { lapCongNguonKetLuanQ10Q11, TinhTrangDuNguonTheoMucQ10Q11 } from './q10-q11-readiness-gate';
+import { kiemKeRuleNguonQ11 } from './q11-source-coverage-audit';
 
 /**
  * Date→book activities and book activity→candidate dates are TWO VIEWS
@@ -18,6 +20,8 @@ export interface ChungCuNguonTheoNgayQ11 {
   maMucCoChungCuKyNguon: readonly string[];
   /** Sparse book-ordered source traces. These are RAW matched Yi/Ji rules, not annotations. */
   chiTietMucCoChungCuNguon: readonly ChungCuTungRuleQ11[];
+  /** Source/readiness blockers for the same sparse source-positive Q11 sections. */
+  congNguonMucCoChungCu: readonly TinhTrangDuNguonTheoMucQ10Q11[];
   /** Crosswalk absence is UNKNOWN, never a verified absence of auspiciousness. */
   soMucChuaCoQuyTacNguon: number;
   /** The status is never a calendar/day-selection verdict. */
@@ -40,6 +44,8 @@ export interface ChungCuNguonTheoViecQ11 {
     ngayDanSu: NgayDanSu;
     mucNguon: ChungCuTungRuleQ11;
   }[];
+  /** All dates retain the source-admission blockers for this ONE Q11 section. */
+  congNguonTheoNgay: readonly { ngayDanSu: NgayDanSu; congNguon: TinhTrangDuNguonTheoMucQ10Q11 }[];
   /**
    * ALL dates stay undecided: a matching raw Yi rule is NOT a verified
    * auspicious date, and a missing Yi witness is NOT a verified negative.
@@ -96,12 +102,20 @@ export function traChungCuHaiChieuQ11(
     lapBoChungCuNguonQ10Q11TheoNgay(ngay, muiGio, dichVu.lich, dichVu.yeuTo, dichVu.quyTac),
   );
 
+  // One rule inventory for the entire range, NOT 73 independent evaluators
+  // and NOT a second factor/calendar pass per activity.
+  const audit = kiemKeRuleNguonQ11(dichVu.quyTac);
+  const gates = bundles.map((bundle) => lapCongNguonKetLuanQ10Q11(bundle, audit));
+
   const theoNgay: ChungCuNguonTheoNgayQ11[] = bundles.map((bundle, i) => ({
     ngayDanSu: ngayDanSu[i]!,
     maMucCoChungCuNenNguon: bundle.q11.maMucCoNenChungCu,
     maMucCoChungCuKyNguon: bundle.q11.maMucCoKyChungCu,
     chiTietMucCoChungCuNguon: bundle.q11.theoMuc.filter(
       (row) => row.nenCoChungCu.length > 0 || row.kyCoChungCu.length > 0,
+    ),
+    congNguonMucCoChungCu: gates[i]!.theoMuc.filter(
+      (row) => row.soRuleCoNenNguonTungDieuKien > 0 || row.soRuleCoKyNguonTungDieuKien > 0,
     ),
     soMucChuaCoQuyTacNguon: bundle.q11.maMucChuaCoNguonRule.length,
     trangThai: 'CHUNG_CU_TUNG_RULE_Q11_CHUA_CAN_Q10',
@@ -121,6 +135,11 @@ export function traChungCuHaiChieuQ11(
           const mucNguon = bundle.q11.theoMuc.find((row) => row.maMucNguon === muc.maMucNguon);
           if (!mucNguon) throw new Error('Mục Q11 biến mất khỏi chỉ mục nguồn');
           return { ngayDanSu: ngayDanSu[i]!, mucNguon };
+        }),
+        congNguonTheoNgay: gates.map((gate, i) => {
+          const congNguon = gate.theoMuc.find((row) => row.maMucNguon === muc.maMucNguon);
+          if (!congNguon) throw new Error('Mục Q11 mất cổng kiểm chứng nguồn');
+          return { ngayDanSu: ngayDanSu[i]!, congNguon };
         }),
         ngayChuaDuChungCuKetLuan: [...ngayDanSu],
       }

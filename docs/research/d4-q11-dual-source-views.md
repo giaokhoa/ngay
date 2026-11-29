@@ -29,6 +29,10 @@ Phép tra hai chiều còn chiếu **cùng các bản ghi `ChungCuTungRuleQ11` �
 
 Điều này chỉ phục vụ kiểm thử/giải thích chứng cứ **source-only shadow**, không phải phép hợp nhất 31 khoản Q10 hay đường public trả ngày tốt. Test kiểm cùng mã rule, cùng hai nguồn, thứ tự mục và 30 lần tính factor cho 30 ngày; không có verdict.
 
+## Cổng chưa đủ chứng cứ Q10/Q11
+
+Hai chiều đã gắn **cùng một bộ xác minh khả năng kết luận** [D4 source-readiness gate](d4-q10-q11-source-readiness-gate.md) từ mỗi bundle nguồn: `theoNgay[].congNguonMucCoChungCu` chỉ liệt kê mục có raw witness và lý do bị chặn; `theoViec.congNguonTheoNgay` giữ **mọi ngày** được tra, cả những ngày chưa có witness. Các bản ghi cùng ngày/mục dùng **cùng object gate**, một lần kiểm kê rule cho toàn khoảng và một lần tính thần sát cho mỗi ngày. Cổng không dùng phương pháp lấy ngày tốt từ một rule Nên, và vẫn chặn đủ Q10 31 khoản/PC23 Hán-only.
+
 ## Bằng chứng kiểm thử
 
 9 tests \`q11-dual-source-query.spec.ts\`:
