@@ -62,7 +62,7 @@ export interface KetQuaPhoChuNenKyQ10 {
   trangThai: readonly DuKienPhoChuQ10[];
   vet: readonly VetPhoChuCoNguonQ10[];
   /** This is never a production rule activation or a day-selection decision. */
-  phamVi: 'SHADOW_Q10_KHOAN_02_13_CO_GIOI_HAN';
+  phamVi: 'SHADOW_Q10_KHOAN_02_14_CO_GIOI_HAN';
 }
 
 /** Q10 PC06 lists exactly these 8 original-book usages. */
@@ -152,6 +152,20 @@ export const KHOAN_CAN_TACH_TAC_VU_Q10 = [
     chanRuntime: true,
   },
 ] as const;
+
+/**
+ * Q10 PC14, deliberately conservative: the Han clause lists several 忌
+ * usages without fixing the conjunction/disjunction semantics for software.
+ * Only the INTERSECTION (both book sections with proven annotated 忌)
+ * is admitted to the SHADOW proof. One taboo alone must NOT activate it.
+ * 襲爵受封 is an alias in Q11 §8, not a third source-section ID.
+ */
+export const TO_HOP_KY_THAN_TRONG_PC14 = {
+  maKhoan: 'Q10:PHO_CHU_14',
+  maDungSuKy: ['Q11:SECTION_08', 'Q11:SECTION_10'],
+  maNenBiChan: 'Q11:SECTION_09',
+  scope: 'GIAO_HAI_KY_DA_KHOA_KHONG_SUY_HOAC',
+} as const;
 
 const CAT_THAN_06 = new Set<string>(MUC_Q11_KHOAN_06);
 const MUC_Q11 = new Set<string>(DANH_MUC_73_DUNG_SU_Q11.map((m) => m.maMucNguon));
@@ -304,9 +318,41 @@ export function thuPhoChuNenKyQ10(
     }
   }
 
+  // PC14: admit only the proven intersection of BOTH source Kị facts.
+  // Do NOT interpret the list in the Han clause as OR, add a new section
+  // for 襲爵受封, or let merely raw/omitted Kị trigger this suppression.
+  const boNguonPC14 = TO_HOP_KY_THAN_TRONG_PC14.maDungSuKy.map((id) => map.get(id));
+  if (boNguonPC14.some(Boolean)) {
+    const dichPC14 = map.get(TO_HOP_KY_THAN_TRONG_PC14.maNenBiChan);
+    if (
+      !dichPC14?.daKhoaNguon ||
+      dichPC14.phepCan === 'CHUA_KHOA_PHEP_CAN' ||
+      boNguonPC14.some((row) => !row?.daKhoaNguon || row.phepCan === 'CHUA_KHOA_PHEP_CAN')
+    ) {
+      log(
+        TO_HOP_KY_THAN_TRONG_PC14.maKhoan,
+        TO_HOP_KY_THAN_TRONG_PC14.maNenBiChan,
+        'CHUA_KHOA_NGU_CAN',
+      );
+    } else if (boNguonPC14.some((row) => !row?.coKyGoc || !row.chuKy) || !dichPC14.chuNen) {
+      log(
+        TO_HOP_KY_THAN_TRONG_PC14.maKhoan,
+        TO_HOP_KY_THAN_TRONG_PC14.maNenBiChan,
+        'KHONG_DU_DIEU_KIEN',
+      );
+    } else {
+      dichPC14.chuNen = false;
+      log(
+        TO_HOP_KY_THAN_TRONG_PC14.maKhoan,
+        TO_HOP_KY_THAN_TRONG_PC14.maNenBiChan,
+        'LUOC_CHU_NEN_KHI_KY_NGUON',
+      );
+    }
+  }
+
   return {
     trangThai: [...map.values()],
     vet,
-    phamVi: 'SHADOW_Q10_KHOAN_02_13_CO_GIOI_HAN',
+    phamVi: 'SHADOW_Q10_KHOAN_02_14_CO_GIOI_HAN',
   };
 }

@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q10 PC14 có giới hạn:** [Chỉ giao hai Kị §8/§10 đã kiểm thì không chú Nên §9, không tự suy phép OR](research/d4-q10-pc14-conservative-intersection.md). Không đủ oracle ngày.
+
 > **D4 Q10 một ngữ cảnh có kiểu:** [Hợp đồng `NguCanPhoChuQ10` chung cho PC07/15/16/27, không tăng tham số theo mỗi khoản](research/d4-q10-single-context-contract.md). Không chạy oracle ngày trong shadow.
 
 > **D4 Q10 PC27:** [Ngày Khai chỉ hạn chế chữ Nên ở Phá thổ/An táng/Khải toản, giữ nguyên Kị vì thiếu oracle cho 遇忌](research/d4-q10-pc27-open-day-partial.md). Chưa đầy đủ khoản 27.
