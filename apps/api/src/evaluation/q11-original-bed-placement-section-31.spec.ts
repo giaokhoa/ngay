@@ -392,7 +392,7 @@ describe('D4 original §31 安牀 Kê giường: one 危日 Yi, 14 independent Q
       const b = get(date);
       const r = row(b);
       const proof = r.chungNhanTronMenhDeNguon!;
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(25);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(27);
       expect(proof.cacMenhDeNen.map((x) => x.chuHan)).toEqual(['危日']);
       expect(proof.cacMenhDeKy.map((x) => x.chuHan)).toEqual(HANS);
       expect(r.daKhoaToanBoMucQ11).toBe(false);

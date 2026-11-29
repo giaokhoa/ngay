@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q11 §§51–52 KHAI TRƯƠNG / LẬP KHẾ ƯỚC GIAO DỊCH — 6/7 Nghi, 19 Kị:** [Việt T1 p857/PDF864, Hán WYG_011-20a/20b; Q4 大耗=Phá p321/小耗=Chấp p319, Q5 四耗 Can Chi mùa p436–437, 五合 Dần/Mão và 五離 Thân/Dậu](research/d4-q11-commerce-sections-51-52.md). Cùng 38 vertical, không engine mới; 720 tổ hợp/365 ngày/36 giao tiết. §52 giữ hai điều kiện cố định khi giao tiết. **27/73 Q11 full-text, 15/73 full source ngày ổn định phổ quát + bảy mục có điều kiện; Q10 0/31 full-day**, không phán ngày.
+
 > **D4 Q11 §§4/5 DÂNG SỚ / DÂNG BIỂU CHƯƠNG — 9/11 NGHI, 15 KỊ:** [Việt T1 trang 845/PDF852, Hán WYG_011-6b/7a, Nguyệt Không Q5 p402, Phúc Đức Q4 p308, Giải Thần Q5 p462](research/d4-q11-memorials-sections-04-05.md). §4 giữ nhan đề gốc Hán có ngoặc (上冊受封同/); §5 thêm 月空/解神. **臨日 vẫn UNKNOWN độc lập**, không mượn 王日. 720 tổ hợp/365 ngày/36 giao tiết. **25/73 Q11 đủ chữ, 13/73 đủ ngày ổn định phổ quát + bảy mục có điều kiện, Q10 0/31 full-day**, không kết luận ngày.
 
 > **D4 Q11 §45 DỰNG CỘT, CẤT XÀ — 11 NGHI/14 KỊ:** [Việt T1 tr.855–856/PDF862–863, Hán WYG_011-18b](research/d4-q11-raise-beams-section-45.md). Tam Hợp hai Chi/tháng, Ngũ Mộ Q5 Can Chi/tháng; 720 tổ hợp/365 ngày/36 giao tiết. **Thiên Đức/Hợp UNKNOWN ở bốn tháng phương quẻ; 23/73 Q11 đủ chữ, 13/73 đủ phép nguồn phổ quát ngày ổn định + bảy mục có điều kiện trong tám tháng; Q10 0/31 full-day**, không chọn ngày.
