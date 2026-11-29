@@ -46,6 +46,7 @@ import {
   ChungCuMenhDeCoPhamViNguonQ11,
   danhGiaCauNguonCoPhamViQ11,
 } from './q11-source-proposition';
+import { layCauGhepNguonQ11, CauGhepNguonQ11 } from './q11-compound-source-proposition';
 import { timLyDoChuaDuNguPhapChoRuleNguonQ11 } from './q11-source-grammar-boundary';
 import {
   chungNhanTronMenhDeNguonQ11,
@@ -116,6 +117,8 @@ export interface ChungCuTungRuleQ11 {
   tenHan: string;
   /** Source text *with subactivity scopes*; not promoted to raw Yi/Ji. */
   menhDeCoPhamVi: readonly ChungCuMenhDeCoPhamViNguonQ11[];
+  /** 原書 又…與…併者: both grouped sources preserved, not an admitted Yi. */
+  menhDeToHop: readonly CauGhepNguonQ11[];
   /** Whole ORIGINAL Q11 source section when independently certified; Q10 NOT yet annotated. */
   chungNhanTronMenhDeNguon: ChungNhanTronMenhDeNguonQ11 | null;
   /** Proof of individual positive Q11 rule matches ONLY. No full-day yes/no. */
@@ -551,6 +554,7 @@ export function layChungCuTungRuleNguonQ11(
     tenHan: muc.tenHan,
     chungNhanTronMenhDeNguon,
     menhDeCoPhamVi: danhGiaCauNguonCoPhamViQ11(muc.maMucNguon, { canChiNgay }),
+    menhDeToHop: layCauGhepNguonQ11(muc.maMucNguon),
     nenCoChungCu: nen,
     kyCoChungCu: ky,
     soRuleChuaDuNguon,

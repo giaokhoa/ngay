@@ -26,6 +26,8 @@ export interface ChungCuNguonTheoNgayQ11 {
   congNguonMucCoChungCu: readonly TinhTrangDuNguonTheoMucQ10Q11[];
   /** Distinct from raw Yi/Ji: original scoped source clauses needing semantics. */
   chiTietMucCoMenhDePhamVi: readonly ChungCuTungRuleQ11[];
+  /** Four source-only grouped Yi clauses; no inferred positive Yi. */
+  chiTietMucCoCauGhep: readonly ChungCuTungRuleQ11[];
   /** Whole original Q11 section source certificates; Q10 remains UNVERIFIED. */
   mucDaKhoaTronNguonQ11: readonly ChungCuTungRuleQ11[];
   /** PC08 original Hán Q10→Q11 §56 link, never applied as an annotation. */
@@ -133,6 +135,7 @@ export function traChungCuHaiChieuQ11(
       (row) => row.nenCoChungCu.length > 0 || row.kyCoChungCu.length > 0,
     ),
     chiTietMucCoMenhDePhamVi: bundle.q11.theoMuc.filter((row) => row.menhDeCoPhamVi.length > 0),
+    chiTietMucCoCauGhep: bundle.q11.theoMuc.filter((row) => row.menhDeToHop.length > 0),
     mucDaKhoaTronNguonQ11: bundle.q11.theoMuc.filter(
       (row) => row.chungNhanTronMenhDeNguon?.daKhoaToanBoMucQ11TrongNgay === true,
     ),

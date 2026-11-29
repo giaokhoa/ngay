@@ -2,6 +2,8 @@
 
 > **D4 NGUYÊN MỤC KHÔNG CÓ VERTICAL VÀ CHƯA KHÓA ORACLE:** [§38 針刺 Châm cứu, Tập I tr.854 / Hán WYG_011-16b: không Nên, Kị 血支 (Huyết Chi=Bế Q4) và 血忌 (Huyết Kị còn UNKNOWN)](research/d4-q11-unmapped-source-only-section-38.md). Có **5/73 trọn chữ Nên/Kị hai bản**, **chỉ 4/73 đủ kiểm tất cả điều kiện Q11 trên ngày ổn định**, không có ngày được kết luận do Q10 còn thiếu. Không tạo vertical thứ 39.
 
+> **D4 CÂU GHÉP Q11 4 MỤC — CHỈ CẤU TRÚC NGUỒN:** [§6/9/12/46 `又…與…併者` đối chiếu đúng trang Việt 845/846/847/856 và Hán WYG 7b/8a/9a/19a, giữ hai nhóm điều kiện và UNKNOWN](research/d4-q11-compound-source-clauses.md). Chưa phát Nên độc lập từ câu ghép, **không** nâng 5/73 mục khóa văn bản hay 4/73 mục đủ mệnh đề trong ngày, không mở quyền chọn ngày.
+
 > **D4 4/73 MỤC Q11 CHỨNG NHẬN TRỌN NGUYÊN MỆNH ĐỀ:** [§37 療目 Chữa mắt, bản Việt T1 tr.854 và Hán WYG_011-16b: KHÔNG CÓ NÊN, duy nhất Kị Bế; lời kết Hán 療目針刺無宜日](research/d4-q11-negative-only-section-37.md). Cùng một bộ giải Q11+Q10, không đảo phủ định Kị thành Nên; tất cả 31 khoản Q10 vẫn bị khóa phán quyết.
 
 > **D4 3/73 MỤC Q11 CHỨNG NHẬN TRỌN NGUYÊN MỆNH ĐỀ:** [Cùng một compiler cho Nhập học §17, Quét dọn nhà cửa §59 và Tróc nã §64, chứng bản Việt/Hán và đầy đủ Nên/Kị; Q5 除神 và Q6 往亡 kiểm riêng](research/d4-q11-full-source-mixed-59-64.md). Cả ba vẫn chưa đủ phép cân Q10; không cho phép kết luận ngày.

@@ -34,3 +34,5 @@ Bản chép nguyên văn **Q11 §55/68/71**, Việt Tập I trang in 858/861/862
 Đối chiếu [nguyên văn 73 mục](d1-q11-73-verbatim-han-clauses.md), [dấu hiệu ngữ pháp](d4-q11-original-han-grammar-ledger.md), [sửa ranh Thổ Vượng](d4-q11-earth-reign-witness.md), [Q10/Q11 cùng ngày](d4-q10-q11-source-consistency-gate.md).
 
 **Đã thử một phép đọc có cấu trúc mà không phá cổng:** [Điều kiện nguồn `止宜/止忌` §8/56/58](d4-q11-scoped-source-propositions.md) nay giữ tên việc con và TRUE/FALSE/UNKNOWN theo đúng cặp Can/Chi hoặc thiếu oracle. Dù điều kiện khớp, Q11 raw Yi/Ji và phô chú Q10 vẫn không được mở.
+
+**Bước tiếp (câu ghép):** [§6/9/12/46 đã giữ cấu trúc hai vế `又…與…併者` trong một source proposition](d4-q11-compound-source-clauses.md), với `CHUA_KHOA` cho logic nội bộ từng nhóm. Cổng chặn các token đơn lẻ vẫn bắt buộc; chưa phát raw Nên hoặc chọn ngày.

@@ -52,6 +52,47 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     expect(result).not.toHaveProperty('ngayCoTheChon');
   });
 
+  it('§6/9/12/46 source-only compounds expose distinct grouped clauses, not four artificial Nên', () => {
+    const date = '2026-11-29';
+    const summary = ctrl().xemChungCuNgay(date, tz);
+    const ids = ['Q11:SECTION_06', 'Q11:SECTION_09', 'Q11:SECTION_12', 'Q11:SECTION_46'];
+    expect(summary.mucCoCauGhep.map((x) => x.maMucNguon)).toEqual(ids);
+    expect(
+      summary.mucCoCauGhep.every(
+        (x) =>
+          x.soCauGhep === 1 &&
+          x.duocKetLuanNgay === false &&
+          x.trangThai === 'CO_CAU_GHEP_CHUA_KHOA_TOAN_TU',
+      ),
+    ).toBe(true);
+    for (const id of ids) {
+      const result = ctrl().xemChungCuNgay(date, tz, id);
+      const proof = result.chiTietMucDaChon!;
+      expect(proof.menhDeToHop).toHaveLength(1);
+      expect(proof.menhDeToHop[0]).toMatchObject({
+        maMucNguon: id,
+        phiaVanBanHan: 'YI',
+        dauHieuGhep: '又_與_併者',
+        ketQuaDieuKien: 'CHUA_DU_CHUNG_CU',
+        duocKetLuanNgay: false,
+      });
+      expect(proof.menhDeToHop[0]!.dieuKien).toMatchObject({
+        loai: 'VA',
+        cac: [{ loai: 'CHUA_KHOA' }, { loai: 'CHUA_KHOA' }],
+      });
+      expect(proof.chungNhanTronMenhDeNguon).toBeNull();
+      expect(proof.lyDoChuaDuKetLuan).toContain('Q11_NGUON_CO_TO_HOP_CHUA_CO_ORACLE');
+      expect(proof.lyDoChuaDuKetLuan).toContain('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE');
+      expect(result.duocKetLuanNgay).toBe(false);
+      expect(result).not.toHaveProperty('ngayTot');
+    }
+    // §12 has NO legacy vertical: the grouped clause is source-only.
+    const sourceOnly = ctrl().xemChungCuNgay(date, tz, 'Q11:SECTION_12');
+    expect(sourceOnly.chiTietMucDaChon!.nenNguonTungRule).toEqual([]);
+    expect(sourceOnly.chiTietMucDaChon!.kyNguonTungRule).toEqual([]);
+    expect(sourceOnly.chiTietMucDaChon!.menhDeToHop[0]!.trangViet).toBe(847);
+  });
+
   it('§17 入學 certifies BOTH original Hán/Viet Q11 conditions without issuing Q10 verdict', () => {
     const data = ctrl().xemChungCuNgay('2026-11-29', tz, 'Q11:SECTION_17');
     const proof = data.chiTietMucDaChon!;

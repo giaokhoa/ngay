@@ -289,6 +289,110 @@ export type MenhDeNguonDaKhoaQ11Api = (
   ketQuaDieuKien: 'KHOP_DIEU_KIEN' | 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
 };
 
+export interface CauGhepNguonQ11Api {
+  maMucNguon: string;
+  tenHan: string;
+  trangViet: number;
+  trangHanMoDau: string;
+  phiaVanBanHan: 'YI';
+  chuHanNguon: string;
+  viTriTrongDoanNen: number;
+  nhomTruoc: { chuHan: string; cacThanhPhanHan: readonly string[]; viTriTrongDoanNen: number };
+  nhomSau: { chuHan: string; cacThanhPhanHan: readonly string[]; viTriTrongDoanNen: number };
+  dauHieuGhep: '又_與_併者';
+  dieuKien: { loai: 'VA'; cac: readonly { loai: 'CHUA_KHOA'; maDieuKienNguon: string }[] };
+  ketQuaDieuKien: 'CHUA_DU_CHUNG_CU';
+  phamVi: 'CU_PHAP_GHEP_HAN_CHUA_KHOA_TOAN_TU_TRONG_NHOM';
+  duocKetLuanNgay: false;
+}
+
+/** Independent client verification of exact pinned four Hán clauses; never
+ * turn grouping into source Yi or a day recommendation. */
+const CAU_GHEP_GOC_Q11: readonly {
+  ma: string;
+  han: string;
+  pageHan: string;
+  pageViet: number;
+  offset: number;
+  truoc: readonly string[];
+  sau: readonly string[];
+}[] = [
+  {
+    ma: 'Q11:SECTION_06',
+    han: '頒詔',
+    pageHan: '7b',
+    pageViet: 845,
+    offset: 19,
+    truoc: ['天恩'],
+    sau: ['驛馬', '天馬', '建日'],
+  },
+  {
+    ma: 'Q11:SECTION_09',
+    han: '詔命公卿招賢',
+    pageHan: '8a',
+    pageViet: 846,
+    offset: 21,
+    truoc: ['月恩', '四相', '時徳', '吉期', '天喜'],
+    sau: ['驛馬', '天馬'],
+  },
+  {
+    ma: 'Q11:SECTION_12',
+    han: '宣政事',
+    pageHan: '9a',
+    pageViet: 847,
+    offset: 19,
+    truoc: ['天恩'],
+    sau: ['驛馬', '天馬', '建日'],
+  },
+  {
+    ma: 'Q11:SECTION_46',
+    han: '修倉庫',
+    pageHan: '19a',
+    pageViet: 856,
+    offset: 19,
+    truoc: ['收日', '母倉', '六合', '五富', '天倉'],
+    sau: ['月徳', '四相', '時徳', '開日'],
+  },
+];
+
+export function kiemTraCauGhepNguonQ11(
+  maMucNguon: string,
+  rows: readonly CauGhepNguonQ11Api[],
+): boolean {
+  const required = CAU_GHEP_GOC_Q11.find((x) => x.ma === maMucNguon);
+  if (!Array.isArray(rows) || rows.length !== (required ? 1 : 0)) return false;
+  if (!required) return true;
+  const row = rows[0]!;
+  const truoc = required.truoc.join('');
+  const sau = required.sau.join('');
+  return (
+    row.maMucNguon === required.ma &&
+    row.tenHan === required.han &&
+    row.trangHanMoDau === required.pageHan &&
+    row.trangViet === required.pageViet &&
+    row.phiaVanBanHan === 'YI' &&
+    row.dauHieuGhep === '又_與_併者' &&
+    row.chuHanNguon === '又' + truoc + '與' + sau + '併者' &&
+    row.viTriTrongDoanNen === required.offset &&
+    row.nhomTruoc?.chuHan === truoc &&
+    JSON.stringify(row.nhomTruoc.cacThanhPhanHan) === JSON.stringify(required.truoc) &&
+    row.nhomTruoc.viTriTrongDoanNen === required.offset + 1 &&
+    row.nhomSau?.chuHan === sau &&
+    JSON.stringify(row.nhomSau.cacThanhPhanHan) === JSON.stringify(required.sau) &&
+    row.nhomSau.viTriTrongDoanNen === required.offset + 1 + truoc.length + 1 &&
+    row.dieuKien?.loai === 'VA' &&
+    Array.isArray(row.dieuKien.cac) &&
+    row.dieuKien.cac.length === 2 &&
+    row.dieuKien.cac[0]?.loai === 'CHUA_KHOA' &&
+    row.dieuKien.cac[0]?.maDieuKienNguon === maMucNguon + ':NHOM_TRUOC' &&
+    row.dieuKien.cac[1]?.loai === 'CHUA_KHOA' &&
+    row.dieuKien.cac[1]?.maDieuKienNguon === maMucNguon + ':NHOM_SAU' &&
+    row.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU' &&
+    row.phamVi === 'CU_PHAP_GHEP_HAN_CHUA_KHOA_TOAN_TU_TRONG_NHOM' &&
+    row.duocKetLuanNgay === false
+  );
+}
+
 export interface ChungNhanTronMenhDeNguonQ11Api {
   maMucNguon: string;
   tenHan: string;
@@ -329,6 +433,13 @@ export interface ChungCuNgayQ11Api {
     trangThai: 'CO_CAU_DIEU_KIEN_CON_CHUA_KHOA_NGU_NGHIA';
     duocKetLuanNgay: false;
   }[];
+  mucCoCauGhep: readonly {
+    maMucNguon: string;
+    tenHan: string;
+    soCauGhep: number;
+    trangThai: 'CO_CAU_GHEP_CHUA_KHOA_TOAN_TU';
+    duocKetLuanNgay: false;
+  }[];
   mucDaKhoaTronNguonQ11: readonly {
     maMucNguon: string;
     tenHan: string;
@@ -341,6 +452,7 @@ export interface ChungCuNgayQ11Api {
         nenNguonTungRule: readonly ChungCuNguonRuleCongKhaiQ11Api[];
         kyNguonTungRule: readonly ChungCuNguonRuleCongKhaiQ11Api[];
         menhDeCoPhamVi: readonly MenhDeCoPhamViQ11Api[];
+        menhDeToHop: readonly CauGhepNguonQ11Api[];
         lienHeNguonQ10TheoViecCon: readonly QuanHeNguonPhamViQ10Q11Api[];
         chungNhanTronMenhDeNguon: ChungNhanTronMenhDeNguonQ11Api | null;
         soRuleChuaDuNguon: number;
@@ -692,6 +804,16 @@ export async function layChungCuNguonQ11TheoNgay(
     result.duocKetLuanNgay !== false ||
     !Array.isArray(result.mucCoChungCuTungRule) ||
     !Array.isArray(result.mucCoCauPhamVi) ||
+    !Array.isArray(result.mucCoCauGhep) ||
+    JSON.stringify(result.mucCoCauGhep.map((x) => x.maMucNguon)) !==
+      JSON.stringify(CAU_GHEP_GOC_Q11.map((x) => x.ma)) ||
+    result.mucCoCauGhep.some(
+      (row, i) =>
+        row.tenHan !== CAU_GHEP_GOC_Q11[i]?.han ||
+        row.soCauGhep !== 1 ||
+        row.trangThai !== 'CO_CAU_GHEP_CHUA_KHOA_TOAN_TU' ||
+        row.duocKetLuanNgay !== false,
+    ) ||
     !Array.isArray(result.mucDaKhoaTronNguonQ11) ||
     result.mucDaKhoaTronNguonQ11.length > 4 ||
     new Set(result.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).size !==
@@ -730,6 +852,15 @@ export async function layChungCuNguonQ11TheoNgay(
           result.chiTietMucDaChon.menhDeCoPhamVi,
           result.chiTietMucDaChon.lienHeNguonQ10TheoViecCon,
         ))) ||
+    (result.chiTietMucDaChon &&
+      (!kiemTraCauGhepNguonQ11(
+        result.chiTietMucDaChon.maMucNguon,
+        result.chiTietMucDaChon.menhDeToHop,
+      ) ||
+        (result.chiTietMucDaChon.menhDeToHop.length > 0 &&
+          !result.chiTietMucDaChon.lyDoChuaDuKetLuan.includes(
+            'Q11_NGUON_CO_TO_HOP_CHUA_CO_ORACLE',
+          )))) ||
     (result.chiTietMucDaChon &&
       (!Array.isArray(result.chiTietMucDaChon.menhDeCoPhamVi) ||
         !kiemTraCauCoPhamViCuaMucQ11(
