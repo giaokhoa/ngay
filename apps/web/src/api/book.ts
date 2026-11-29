@@ -1114,6 +1114,26 @@ const originalNguonTronMucQ11: Readonly<
       { chuHan: '午日', loai: 'CHI_NGAY', ma: 'NGO' },
     ],
   },
+  'Q11:SECTION_39': {
+    name: '裁製',
+    hanPage: '17a',
+    vietPage: 854,
+    nen: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳王日三合滿日開日復日',
+    ky: '忌月破平日收日劫煞災煞月煞月刑月厭四廢',
+    yi: [
+      ...HANH_CHINH_NEN_Q11.slice(0, 10),
+      { chuHan: '三合', loai: 'YEU_TO', ma: 'TAM_HOP' },
+      { chuHan: '滿日', loai: 'TRUC', ma: 'MAN' },
+      { chuHan: '開日', loai: 'TRUC', ma: 'KHAI' },
+      { chuHan: '復日', loai: 'YEU_TO', ma: 'PHUC_NHAT' },
+    ],
+    ji: [
+      ...HANH_CHINH_KY_Q11.slice(0, 3),
+      ...HANH_CHINH_KY_Q11.slice(5, 9),
+      { chuHan: '月厭', loai: 'YEU_TO', ma: 'NGUYET_YEM' },
+      { chuHan: '四廢', loai: 'YEU_TO', ma: 'TU_PHE' },
+    ],
+  },
   'Q11:SECTION_45': {
     name: '豎柱上梁',
     hanPage: '18b',
@@ -1365,6 +1385,30 @@ export function kiemTraChungNhanTronNguonQ11(
   // early return. A forged 滿日 Yi together with 平日/收日 Ji is impossible.
   if (clauses.filter((c) => c.loai === 'TRUC' && c.ketQuaDieuKien === 'KHOP_DIEU_KIEN').length > 1)
     return false;
+  if (maMucNguon === 'Q11:SECTION_39') {
+    // Tailoring has 14 Yi/9 Ji; Q5 TianDe & TianDeHop are
+    // directions in four months only. 復日 is month-stem based,
+    // and not a literal fixed-day Yi at a changing-month Jie.
+    const unknownYi = certificate.cacMenhDeNen.flatMap((x, i) =>
+      x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU' ? [i] : [],
+    );
+    const unknownJi = certificate.cacMenhDeKy.filter(
+      (x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU',
+    ).length;
+    if (complete)
+      return (
+        unknownYi.length === 0 &&
+        unknownJi === 0 &&
+        certificate.trangThai === 'DA_KHOA_MENH_DE_TRONG_NGAY'
+      );
+    if (certificate.trangThai === 'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO')
+      return unknownYi.length === 2 && unknownYi[0] === 0 && unknownYi[1] === 2 && unknownJi === 0;
+    return (
+      certificate.trangThai === 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET' &&
+      unknownYi.length === 14 &&
+      unknownJi === 9
+    );
+  }
   if (source.sourceOnly) {
     // One original 十二建除 officer per day: even a source-only heading
     // must reject a forged simultaneous Bình, Thu and Bế.
@@ -1912,7 +1956,7 @@ export async function layChungCuNguonQ11TheoNgay(
         row.duocKetLuanNgay !== false,
     ) ||
     !Array.isArray(result.mucDaKhoaTronNguonQ11) ||
-    result.mucDaKhoaTronNguonQ11.length > 24 ||
+    result.mucDaKhoaTronNguonQ11.length > 25 ||
     new Set(result.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).size !==
       result.mucDaKhoaTronNguonQ11.length ||
     result.mucDaKhoaTronNguonQ11.some(
