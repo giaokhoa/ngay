@@ -12,6 +12,7 @@ import { DINH_NGHIA_BLOCKER_CUOI_HOI_QUYEN_6 } from './q6-wedding-blocker-defini
 import { DINH_NGHIA_CAC_THAN_TE_TU_QUYEN_6 } from './q6-ritual-factor-definitions';
 import { DINH_NGHIA_DU_HOA } from './q6-du-hoa-definition';
 import { DINH_NGHIA_QUY_KY } from './moving-factor-definitions';
+import { DINH_NGHIA_AM_DUONG_DUC_Q6 } from './q6-yin-yang-virtue-definitions';
 import { DINH_NGHIA_THO_PHU_TIN } from './earthwork-factor-definitions';
 
 /**
@@ -99,6 +100,17 @@ export function layDacTaYeuToThangDaKhoaQ11(ma: MaYeuTo): DacTaNguonYeuToTheoChi
       quyen: 4,
       tenHan: q4Name,
       danhMuc: DINH_NGHIA_YEU_TO_QUAN_HE_THANG_QUYEN_4,
+    };
+  }
+  // Q6 陽徳/隂徳 WYG_006-48b..50a, Việt Tập I p527/p529.
+  // Each has its own month→day-branch orbit, not a Q5 virtue alias.
+  if (ma === MaYeuTo.DUONG_DUC || ma === MaYeuTo.AM_DUC) {
+    return {
+      ma,
+      ten: ma === MaYeuTo.DUONG_DUC ? 'Dương Đức' : 'Âm Đức',
+      quyen: 6,
+      tenHan: ma === MaYeuTo.DUONG_DUC ? '陽徳' : '隂徳',
+      danhMuc: DINH_NGHIA_AM_DUONG_DUC_Q6,
     };
   }
   // Q6 歸忌 WYG_006-63b/64a: 孟月丑、仲月寅、季月子.

@@ -672,8 +672,8 @@ const CHAN_CAP_NEN_11_14 = [
   { chuHan: '天恩', loai: 'YEU_TO', ma: 'THIEN_AN' },
   { chuHan: '天赦', loai: 'YEU_TO', ma: 'THIEN_XA' },
   { chuHan: '天願', loai: 'YEU_TO', ma: 'THIEN_NGUYEN' },
-  { chuHan: '陽徳', loai: 'CHUA_KHOA', ma: 'Q11:SOURCE:陽徳' },
-  { chuHan: '隂徳', loai: 'CHUA_KHOA', ma: 'Q11:SOURCE:隂徳' },
+  { chuHan: '陽徳', loai: 'YEU_TO', ma: 'DUONG_DUC' },
+  { chuHan: '隂徳', loai: 'YEU_TO', ma: 'AM_DUC' },
   { chuHan: '王日', loai: 'YEU_TO', ma: 'VUONG_NHAT' },
   { chuHan: '開日', loai: 'TRUC', ma: 'KHAI' },
 ] as const;
@@ -976,24 +976,37 @@ export function kiemTraChungNhanTronNguonQ11(
       maMucNguon === 'Q11:SECTION_11' ||
       maMucNguon === 'Q11:SECTION_14'
     ) {
-      // Both headings have the exact same eleven original Yi and 忌無,
-      // but source oracles for 陽徳/隂徳 are explicitly MISSING.
+      // Both 11/14 headings have the same Yi, including Q6 月徳:
+      // 陽徳/隂徳 now have separate Q6 month tables. Seven other
+      // named Yi still lack independently admitted whole-day oracles.
       if (complete || certificate.cacMenhDeKy.length !== 0) return false;
       if (
         maMucNguon !== 'Q11:SECTION_07' &&
-        (certificate.cacMenhDeNen[7]?.loai !== 'CHUA_KHOA' ||
-          certificate.cacMenhDeNen[8]?.loai !== 'CHUA_KHOA')
+        (certificate.cacMenhDeNen[7]?.loai !== 'YEU_TO' ||
+          certificate.cacMenhDeNen[8]?.loai !== 'YEU_TO')
       )
         return false;
-      // The seven named gods not admitted to source-day proof remain
-      // UNKNOWN. §11/14 additionally keep 陽徳 and 隂徳 UNKNOWN.
-      const admitted = maMucNguon === 'Q11:SECTION_07' ? [4, 8] : [4, 10];
+      // Seven other gods not admitted to original source-day proof
+      // remain UNKNOWN. 陽徳 and 隂徳 Q6 oracles must be known
+      // on stable dates and UNKNOWN on changing-month dates.
+      const admitted = maMucNguon === 'Q11:SECTION_07' ? [4, 8] : [4, 7, 8, 10];
+      if (
+        maMucNguon !== 'Q11:SECTION_07' &&
+        certificate.trangThai === 'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO' &&
+        [7, 8].some((i) => certificate.cacMenhDeNen[i]?.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU')
+      )
+        return false;
       if (
         certificate.cacMenhDeNen.some(
           (c, i) => !admitted.includes(i) && c.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU',
         )
       )
         return false;
+      if (certificate.trangThai === 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET') {
+        const monthly = maMucNguon === 'Q11:SECTION_07' ? [8] : [7, 8, 10];
+        if (monthly.some((i) => certificate.cacMenhDeNen[i]?.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU'))
+          return false;
+      }
       return ['CHUA_CO_ORACLE_DINH_NGAY_YEU_TO', 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET'].includes(
         certificate.trangThai,
       );

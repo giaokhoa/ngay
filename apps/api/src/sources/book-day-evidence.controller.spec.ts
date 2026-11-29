@@ -519,17 +519,20 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       expect(proof.cacMenhDeNen.slice(7, 9)).toEqual([
         expect.objectContaining({
           chuHan: '陽徳',
-          loai: 'CHUA_KHOA',
-          maDieuKienNguon: 'Q11:SOURCE:陽徳',
-          ketQuaDieuKien: 'CHUA_DU_CHUNG_CU',
+          loai: 'YEU_TO',
+          maYeuTo: 'DUONG_DUC',
         }),
         expect.objectContaining({
           chuHan: '隂徳',
-          loai: 'CHUA_KHOA',
-          maDieuKienNguon: 'Q11:SOURCE:隂徳',
-          ketQuaDieuKien: 'CHUA_DU_CHUNG_CU',
+          loai: 'YEU_TO',
+          maYeuTo: 'AM_DUC',
         }),
       ]);
+      expect(proof.cacMenhDeNen[7]?.ketQuaDieuKien).not.toBe('CHUA_DU_CHUNG_CU');
+      expect(proof.cacMenhDeNen[8]?.ketQuaDieuKien).not.toBe('CHUA_DU_CHUNG_CU');
+      expect(
+        proof.cacMenhDeNen.filter((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU'),
+      ).toHaveLength(7);
       expect(detail.lyDoChuaDuKetLuan).toContain('Q11_CHUA_KHOA_TOAN_BO_MENH_DE');
       expect(detail.lyDoChuaDuKetLuan).toContain('Q11_CHUA_CO_CROSSWALK');
       expect(detail.lyDoChuaDuKetLuan).toContain('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE');
@@ -542,6 +545,8 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       const unknown = jie.chiTietMucDaChon!.chungNhanTronMenhDeNguon!;
       expect(unknown.trangThai).toBe('CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET');
       expect(unknown.cacMenhDeNen[4]?.ketQuaDieuKien).not.toBe('CHUA_DU_CHUNG_CU');
+      expect(unknown.cacMenhDeNen[7]?.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
+      expect(unknown.cacMenhDeNen[8]?.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
       expect(unknown.cacMenhDeNen[10]?.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
       expect(unknown.cacMenhDeKy).toEqual([]);
       expect(jie.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).not.toContain(id);

@@ -1619,7 +1619,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
     );
   });
 
-  it('§11/§14: source-locked 11 Yi and 忌無 but missing Yang/Yin Đức oracles MUST remain UNKNOWN', async () => {
+  it('§11/§14: source-locked 11 Yi and 忌無 but Q6 Yang/Yin Đức source-oracles known on stable dates, seven other Yi stay UNKNOWN', async () => {
     const terms = [
       ['天徳', 'YEU_TO', 'THIEN_DUC'],
       ['月徳', 'YEU_TO', 'NGUYET_DUC'],
@@ -1628,8 +1628,8 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
       ['天恩', 'YEU_TO', 'THIEN_AN'],
       ['天赦', 'YEU_TO', 'THIEN_XA'],
       ['天願', 'YEU_TO', 'THIEN_NGUYEN'],
-      ['陽徳', 'CHUA_KHOA', 'Q11:SOURCE:陽徳'],
-      ['隂徳', 'CHUA_KHOA', 'Q11:SOURCE:隂徳'],
+      ['陽徳', 'YEU_TO', 'DUONG_DUC'],
+      ['隂徳', 'YEU_TO', 'AM_DUC'],
       ['王日', 'YEU_TO', 'VUONG_NHAT'],
       ['開日', 'TRUC', 'KHAI'],
     ] as const;
@@ -1649,14 +1649,16 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
           const ketQuaDieuKien =
             chuHan === '天恩'
               ? ('KHOP_DIEU_KIEN' as const)
-              : chuHan === '開日'
-                ? ('KHONG_KHOP_DIEU_KIEN' as const)
-                : ('CHUA_DU_CHUNG_CU' as const);
-          return type === 'CHUA_KHOA'
-            ? { chuHan, loai: 'CHUA_KHOA' as const, maDieuKienNguon: code, ketQuaDieuKien }
-            : type === 'TRUC'
-              ? { chuHan, loai: 'TRUC' as const, truc: code, ketQuaDieuKien }
-              : { chuHan, loai: 'YEU_TO' as const, maYeuTo: code, ketQuaDieuKien };
+              : chuHan === '陽徳'
+                ? ('KHOP_DIEU_KIEN' as const)
+                : chuHan === '隂徳'
+                  ? ('KHONG_KHOP_DIEU_KIEN' as const)
+                  : chuHan === '開日'
+                    ? ('KHONG_KHOP_DIEU_KIEN' as const)
+                    : ('CHUA_DU_CHUNG_CU' as const);
+          return type === 'TRUC'
+            ? { chuHan, loai: 'TRUC' as const, truc: code, ketQuaDieuKien }
+            : { chuHan, loai: 'YEU_TO' as const, maYeuTo: code, ketQuaDieuKien };
         }),
         cacMenhDeKy: [],
         soMenhDeKyGoc: 0,
@@ -1673,8 +1675,8 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
       expect(rendered).toContain('天恩');
       expect(rendered).toContain('陽徳');
       expect(rendered).toContain('隂徳');
-      expect(rendered).toContain('Q11:SOURCE:陽徳');
-      expect(rendered).toContain('Q11:SOURCE:隂徳');
+      expect(rendered).toContain('Yếu tố DUONG_DUC');
+      expect(rendered).toContain('Yếu tố AM_DUC');
       expect(rendered).toContain('tr. 847');
       expect(rendered).toContain('WYG_011-' + page);
       expect(rendered).not.toContain('Nên chọn ngày');
@@ -1736,7 +1738,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
             ...original,
             cacMenhDeNen: [
               ...original.cacMenhDeNen.slice(0, 7),
-              { ...original.cacMenhDeNen[7]!, maDieuKienNguon: 'Q11:SOURCE:陽徳_ORACLE_GIA' },
+              { ...original.cacMenhDeNen[7]!, maYeuTo: 'THIEN_DUC' },
               ...original.cacMenhDeNen.slice(8),
             ],
           },
@@ -1746,7 +1748,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
             ...original,
             cacMenhDeNen: [
               ...original.cacMenhDeNen.slice(0, 8),
-              { ...original.cacMenhDeNen[8]!, ketQuaDieuKien: 'KHONG_KHOP_DIEU_KIEN' },
+              { ...original.cacMenhDeNen[8]!, ketQuaDieuKien: 'CHUA_DU_CHUNG_CU' },
               ...original.cacMenhDeNen.slice(9),
             ],
           },
@@ -1797,7 +1799,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
       const boundary: ChungNhanTronMenhDeNguonQ11Api = {
         ...original,
         cacMenhDeNen: original.cacMenhDeNen.map((x, i) =>
-          i === 10 ? { ...x, ketQuaDieuKien: 'CHUA_DU_CHUNG_CU' } : x,
+          [7, 8, 10].includes(i) ? { ...x, ketQuaDieuKien: 'CHUA_DU_CHUNG_CU' } : x,
         ),
         trangThai: 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET',
       };
