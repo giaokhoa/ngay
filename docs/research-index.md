@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 một registry 11 bảng Q6 có oracle:** [Dùng chung nguồn tháng/Chi ngày để mở thêm 139 phép đọc rule gốc Q11; vẫn source-only, chưa có ngày tốt](research/d4-q11-q6-monthly-registry-witness.md).
+
 > **D4 kiểm kê rule Q11 đang có:** [Tách 73 mục nguồn thành 38 crosswalk/35 chưa có, phân loại rule Hán–Việt gốc, rule bổ sung Q10 và điều kiện chưa đọc](research/d4-q11-rule-implementation-coverage-audit.md). Đây không phải tỷ lệ hoàn tất sách.
 
 > **D4 hai chiều tra nguồn Q11:** [Ngày→chứng cứ Dụng sự và việc→ngày có chứng cứ từ một chỉ mục 73 mục, chưa phải ngày tốt](research/d4-q11-dual-source-views.md). Không tạo evaluator/endpoint theo việc.

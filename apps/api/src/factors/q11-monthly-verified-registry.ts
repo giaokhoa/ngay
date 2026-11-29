@@ -1,0 +1,78 @@
+import { MaYeuTo } from './domain/factor-code';
+import { DINH_NGHIA_YEU_TO_THEO_CHI_THANG } from './factor-definitions';
+import { DinhNghiaYeuToTheoChiThang } from './factor-definition';
+import { DINH_NGHIA_YEU_TO_QUAN_HE_THANG_QUYEN_4 } from './q4-shared-position-definitions';
+import { DINH_NGHIA_BLOCKER_CUOI_HOI_QUYEN_6 } from './q6-wedding-blocker-definitions';
+
+/**
+ * A SINGLE-BOOK allowlist for Q11 witnesses that can be verified against
+ * already independent Hán oracle month-branch × day-branch tables.
+ *
+ * The 11 Q6 entries have complete 12×12 Hán oracle assertions in
+ * sources/han-q6-oracle.spec.ts; Q4 月厭 and Q6 往亡 have their own oracles.
+ * This is an evidence-method registry, NOT a second factor calculator.
+ *
+ * The Hán spellings are intentionally static: do not derive an expected
+ * name from the very source refs under verification.
+ */
+const Q6_11_HAN_IDENTITIES: Readonly<Partial<Record<MaYeuTo, string>>> = {
+  [MaYeuTo.TAM_HOP]: '三合',
+  [MaYeuTo.DICH_MA]: '驛馬',
+  [MaYeuTo.KIEP_SAT]: '刼煞',
+  [MaYeuTo.TAI_SAT]: '災煞',
+  [MaYeuTo.NGUYET_SAT]: '月煞',
+  [MaYeuTo.NGUYET_HINH]: '月刑',
+  [MaYeuTo.NGUYET_HAI]: '月害',
+  [MaYeuTo.LUC_HOP]: '六合',
+  [MaYeuTo.NGU_PHU]: '五富',
+  [MaYeuTo.THIEN_THUONG]: '天倉',
+  [MaYeuTo.THIEN_TAC]: '天賊',
+};
+
+export interface DacTaNguonYeuToTheoChiThangQ11 {
+  ma: MaYeuTo;
+  ten: string;
+  quyen: 4 | 6;
+  tenHan: string;
+  danhMuc: readonly DinhNghiaYeuToTheoChiThang[];
+}
+
+/**
+ * Source and rule-admission share this one allowlist. Never infer that all
+ * other Q4/5/6 factors have a usable independent oracle just because the
+ * factor service currently reports them.
+ */
+export function layDacTaYeuToThangDaKhoaQ11(ma: MaYeuTo): DacTaNguonYeuToTheoChiThangQ11 | null {
+  if (ma === MaYeuTo.NGUYET_YEM) {
+    return {
+      ma,
+      ten: 'Nguyệt Yếm',
+      quyen: 4,
+      tenHan: '月厭',
+      danhMuc: DINH_NGHIA_YEU_TO_QUAN_HE_THANG_QUYEN_4,
+    };
+  }
+  if (ma === MaYeuTo.VANG_VONG) {
+    return {
+      ma,
+      ten: 'Vãng Vong',
+      quyen: 6,
+      tenHan: '往亡',
+      danhMuc: DINH_NGHIA_BLOCKER_CUOI_HOI_QUYEN_6,
+    };
+  }
+  const tenHan = Q6_11_HAN_IDENTITIES[ma];
+  if (!tenHan) return null;
+  return {
+    ma,
+    ten: ma,
+    quyen: 6,
+    tenHan,
+    danhMuc: DINH_NGHIA_YEU_TO_THEO_CHI_THANG,
+  };
+}
+
+/** For inventory and regression tests; always original-book identities. */
+export const MA_11_YEU_TO_THANG_QUYEN_6_DA_CO_ORACLE: readonly MaYeuTo[] = Object.freeze(
+  Object.keys(Q6_11_HAN_IDENTITIES) as MaYeuTo[],
+);
