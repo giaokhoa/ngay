@@ -785,24 +785,110 @@ function chungNhanDungYeuToNguon(
     return proof.coYeuTo;
   }
 
-  // §11 and §14 source-text contracts transcribe all eleven Yi,
-  // but we do NOT yet have independently admitted original-day oracles
-  // for seven other distinct names. Never infer a negative by absence
-  // in the factor pass or borrow a similar god's monthly formula.
-  // 天恩 (§13, Q5) and 開日 (Q4 officer) are handled independently.
   if (
-    [
-      MaYeuTo.THIEN_DUC,
-      MaYeuTo.NGUYET_DUC,
-      MaYeuTo.THIEN_DUC_HOP,
-      MaYeuTo.NGUYET_DUC_HOP,
-      MaYeuTo.THIEN_XA,
-      MaYeuTo.THIEN_NGUYEN,
-      MaYeuTo.VUONG_NHAT,
-    ].includes(code)
+    code === MaYeuTo.THIEN_DUC ||
+    code === MaYeuTo.NGUYET_DUC ||
+    code === MaYeuTo.THIEN_DUC_HOP ||
+    code === MaYeuTo.NGUYET_DUC_HOP ||
+    code === MaYeuTo.THIEN_XA ||
+    code === MaYeuTo.THIEN_NGUYEN ||
+    code === MaYeuTo.VUONG_NHAT
   ) {
-    return undefined;
+    // Exactly seven Q5 Yi of Q11 §7/11/14. Their definitions already
+    // have separate 12-month / seasonal bilingual source proof, including
+    // negative results. Do NOT infer day predicates from an absent factor.
+    // Q5 天德/天德合 have FOUR directional-trigram-only months
+    // (Mão, Ngọ, Dậu, Tý), not a Can-day: coPhepDocNgay=false there.
+    // On a changing-month Jie the entire local civil day stays unknown.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const expected: Readonly<
+      Record<
+        | MaYeuTo.THIEN_DUC
+        | MaYeuTo.NGUYET_DUC
+        | MaYeuTo.THIEN_DUC_HOP
+        | MaYeuTo.NGUYET_DUC_HOP
+        | MaYeuTo.THIEN_XA
+        | MaYeuTo.THIEN_NGUYEN
+        | MaYeuTo.VUONG_NHAT,
+        { tenHan: string; page: number; method: string }
+      >
+    > = {
+      [MaYeuTo.THIEN_DUC]: {
+        tenHan: '天德',
+        page: 387,
+        method: 'CAN_NGAY_VA_PHUONG_QUAI',
+      },
+      [MaYeuTo.NGUYET_DUC]: {
+        tenHan: '月德',
+        page: 395,
+        method: 'CAN_NGAY_THEO_CHI_THANG',
+      },
+      [MaYeuTo.THIEN_DUC_HOP]: {
+        tenHan: '天德合',
+        page: 398,
+        method: 'CAN_NGAY_THEO_CHI_THANG',
+      },
+      [MaYeuTo.NGUYET_DUC_HOP]: {
+        tenHan: '月德合',
+        page: 400,
+        method: 'CAN_NGAY_THEO_CHI_THANG',
+      },
+      [MaYeuTo.THIEN_XA]: {
+        tenHan: '天赦',
+        page: 407,
+        method: 'CAN_CHI_THEO_MUA',
+      },
+      [MaYeuTo.THIEN_NGUYEN]: {
+        tenHan: '天願',
+        page: 411,
+        method: 'CAN_CHI_THEO_CHI_THANG',
+      },
+      [MaYeuTo.VUONG_NHAT]: {
+        tenHan: '王日',
+        page: 426,
+        method: 'CHI_NGAY_THEO_MUA',
+      },
+    };
+    const source = layDacTaNguonQ5MoRong(code);
+    const original = source?.dinhNghia;
+    const spec = expected[code];
+    if (
+      !source ||
+      !original ||
+      source.ma !== code ||
+      source.tenHan !== spec.tenHan ||
+      source.phuongPhap !== spec.method ||
+      !source.canChiThangRequired ||
+      original.nguon.length !== 2 ||
+      !original.nguon.every(
+        (ref) => ref.daXacMinh && ref.quyen === 5 && ref.tenGoc === spec.tenHan,
+      ) ||
+      !original.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === spec.page,
+      ) ||
+      !original.nguon.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN)
+    ) {
+      throw new Error('Q11 §7/11/14 thiếu oracle Q5 gốc cho Nghi ' + code);
+    }
+    const proof = kiemTraNguonQ5MoRong(source, yeuTo, canChiNgay, chiThangTheoTiet);
+    if (!proof.daKhoaNguon) {
+      throw new Error('Q11 §7/11/14 oracle Q5 không đủ nguồn: ' + code);
+    }
+    if (
+      (code === MaYeuTo.THIEN_DUC || code === MaYeuTo.THIEN_DUC_HOP) &&
+      [DiaChi.MAO, DiaChi.NGO, DiaChi.DAU, DiaChi.TY].includes(chiThangTheoTiet) &&
+      proof.coPhepDocNgay
+    ) {
+      throw new Error('Q11 Q5 Thiên Đức ở bốn tháng quẻ phương không phải Can ngày');
+    }
+    // The Q5 compass trigram is NOT a day. Explicitly preserve UNKNOWN
+    // even if the factor-pass list lacks 天德 / 天德合 in these months.
+    return proof.coPhepDocNgay ? proof.coYeuTo : undefined;
   }
+
+  // All named factors in the original source-locked Q11 headings
+  // must be admitted above with their own bilingual day proof.
+  // Do not fall back to a similarly named god or to absence-as-negative.
   throw new Error('Q11 chưa có phép đọc yếu tố gốc trong chứng nhận trọn mục');
 }
 

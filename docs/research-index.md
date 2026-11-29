@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q5 BẢY NGHI Q11 §§7/11/14 — NGÀY KHÔNG PHẢI PHƯƠNG QUẺ:** [Đồ hình Việt T1 in 387/PDF394 (Thiên Đức), in 398/PDF405 (Thiên Đức Hợp), cùng Q5 p395/400/407/411/426](research/d4-q5-seven-yi-original-oracles.md). **Bốn tháng Mão/Ngọ/Dậu/Tý:** Thiên Đức và Thiên Đức Hợp UNKNOWN, không suy phủ định Nghi. Tám tháng khác thêm 3 mục đủ mệnh đề Q11 trên ngày ổn định (**13/73 theo tháng, không phổ quát**); vẫn **14/73 đủ chữ, 10/73 đủ mệnh đề phổ quát ngày ổn định, Q10 0/31 full-day**. Không phán chọn ngày.
+
 > **D4 Q6 DƯƠNG ĐỨC/ÂM ĐỨC — HAI ORACLE NGUỒN NẠP GIÁP CÀN/KHÔN:** [Đã mở Việt T1 p527/PDF534 và p529/PDF536, Hán WYG_006-48b..50a: tháng Dần khởi Tuất thuận sáu dương và Dậu nghịch sáu âm](research/d4-q6-yang-yin-virtue-original-oracles.md). §§11/14 nay đọc được hai Nghi theo ngày, 720 tổ hợp/365 ngày/36 giao tiết. **14/73 Q11 đủ chữ, 10/73 đủ mọi mệnh đề ngày ổn định; Q10 0/31**. Còn 7 Nghi UNKNOWN.
 
 > **D4 Q11 §7 覃恩肆赦 / ÂN SÂU, ĐẠI XÁ — 9 NGHI, VÔ KỊ, CHƯA ĐỦ ORACLE:** [Việt T1 tr.845/PDF p852, Hán WYG_011-7b: exact 宜天徳…天願王日開日 và 忌無](research/d4-q11-amnesty-section-07.md). Thiên Ân Q5, Khai Nhật Q4 kiểm được, 7 Nghi khác UNKNOWN. 720 tổ hợp/365 ngày/36 giao tiết; **14/73 đủ chữ Q11, vẫn 10/73 đủ ngày không giao tiết, Q10 0/31 full-day**.

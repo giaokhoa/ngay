@@ -976,40 +976,29 @@ export function kiemTraChungNhanTronNguonQ11(
       maMucNguon === 'Q11:SECTION_11' ||
       maMucNguon === 'Q11:SECTION_14'
     ) {
-      // Both 11/14 headings have the same Yi, including Q6 月徳:
-      // 陽徳/隂徳 now have separate Q6 month tables. Seven other
-      // named Yi still lack independently admitted whole-day oracles.
-      if (complete || certificate.cacMenhDeKy.length !== 0) return false;
-      if (
-        maMucNguon !== 'Q11:SECTION_07' &&
-        (certificate.cacMenhDeNen[7]?.loai !== 'YEU_TO' ||
-          certificate.cacMenhDeNen[8]?.loai !== 'YEU_TO')
-      )
-        return false;
-      // Seven other gods not admitted to original source-day proof
-      // remain UNKNOWN. 陽徳 and 隂徳 Q6 oracles must be known
-      // on stable dates and UNKNOWN on changing-month dates.
-      const admitted = maMucNguon === 'Q11:SECTION_07' ? [4, 8] : [4, 7, 8, 10];
-      if (
-        maMucNguon !== 'Q11:SECTION_07' &&
-        certificate.trangThai === 'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO' &&
-        [7, 8].some((i) => certificate.cacMenhDeNen[i]?.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU')
-      )
-        return false;
-      if (
-        certificate.cacMenhDeNen.some(
-          (c, i) => !admitted.includes(i) && c.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU',
-        )
-      )
-        return false;
-      if (certificate.trangThai === 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET') {
-        const monthly = maMucNguon === 'Q11:SECTION_07' ? [8] : [7, 8, 10];
-        if (monthly.some((i) => certificate.cacMenhDeNen[i]?.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU'))
-          return false;
-      }
-      return ['CHUA_CO_ORACLE_DINH_NGAY_YEU_TO', 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET'].includes(
-        certificate.trangThai,
+      // The seven original Q5 Yi predicates have verified month/season
+      // oracles. Two (天徳 / 天徳合) only describe DIRECTIONAL TRIGRAMS
+      // in Mão/Ngọ/Dậu/Tý months: never infer a missing day stem
+      // as a negative Yi. The fixed Q5 天恩 is decidable even at Jie.
+      // This is still a Q11 source certificate only, NEVER a Q10 verdict.
+      const clauses = certificate.cacMenhDeNen;
+      if (certificate.cacMenhDeKy.length) return false;
+      const unknown = clauses.flatMap((c, i) =>
+        c.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU' ? [i] : [],
       );
+      if (complete) {
+        return unknown.length === 0 && certificate.trangThai === 'DA_KHOA_MENH_DE_TRONG_NGAY';
+      }
+      if (certificate.trangThai === 'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO') {
+        return unknown.length === 2 && unknown[0] === 0 && unknown[1] === 2;
+      }
+      if (certificate.trangThai === 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET') {
+        return (
+          clauses[4]?.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU' &&
+          clauses.every((c, i) => i === 4 || c.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU')
+        );
+      }
+      return false;
     }
     if (maMucNguon === 'Q11:SECTION_38') {
       // 血忌 has NO verified source calendar oracle; never complete.
@@ -1307,7 +1296,7 @@ export async function layChungCuNguonQ11TheoNgay(
         row.duocKetLuanNgay !== false,
     ) ||
     !Array.isArray(result.mucDaKhoaTronNguonQ11) ||
-    result.mucDaKhoaTronNguonQ11.length > 10 ||
+    result.mucDaKhoaTronNguonQ11.length > 13 ||
     new Set(result.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).size !==
       result.mucDaKhoaTronNguonQ11.length ||
     result.mucDaKhoaTronNguonQ11.some(

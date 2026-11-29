@@ -1442,7 +1442,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
     );
   });
 
-  it('§7 覃恩肆赦: nine original Yi, 忌無, seven unverified oracles never become day advice', async () => {
+  it('§7 覃恩肆赦: nine verified Q11 source Yi, 忌無, no Q10 day-selection verdict', async () => {
     const clauses = [
       ['天徳', 'YEU_TO', 'THIEN_DUC'],
       ['月徳', 'YEU_TO', 'NGUYET_DUC'],
@@ -1475,10 +1475,20 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
       cacMenhDeKy: [],
       soMenhDeKyGoc: 0,
       daKhoaVanBanHaiChungBan: true,
-      daKhoaToanBoMucQ11TrongNgay: false,
-      trangThai: 'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO',
+      daKhoaToanBoMucQ11TrongNgay: true,
+      trangThai: 'DA_KHOA_MENH_DE_TRONG_NGAY',
       duocKetLuanNgay: false,
     };
+    // Certified normal-day source: all nine Q11 Yi predicates have Q5/Q4
+    // calendar oracles in the eight non-trigram months.
+    Object.assign(cert, {
+      cacMenhDeNen: cert.cacMenhDeNen.map((x, i) => ({
+        ...x,
+        ketQuaDieuKien: i === 4 ? 'KHOP_DIEU_KIEN' : 'KHONG_KHOP_DIEU_KIEN',
+      })),
+      trangThai: 'DA_KHOA_MENH_DE_TRONG_NGAY',
+      daKhoaToanBoMucQ11TrongNgay: true,
+    });
     const html = renderToStaticMarkup(<ChungNhanNguonTronMucQ11 chungNhan={cert} />);
     expect(html).toContain('宜天徳月徳天徳合月徳合天恩天赦天願王日開日');
     expect(html).toContain('忌無');
@@ -1500,7 +1510,14 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
       mucCoCauGhep: TOM_TAT_CAU_GHEP,
       mucCoCauPhamVi: [],
       lienHeNgayCanChiQ10Q11: pc09Pc11RootLinks,
-      mucDaKhoaTronNguonQ11: [],
+      mucDaKhoaTronNguonQ11: [
+        {
+          maMucNguon: 'Q11:SECTION_07',
+          tenHan: '覃恩肆赦',
+          daKhoaTronNguonQ11: true,
+          duocKetLuanNgay: false,
+        },
+      ],
       soMucChuaCoCrosswalk: 35,
       maKhoanQ10BiChanNguon: ['Q10:PHO_CHU_23'],
       chiTietMucDaChon: {
@@ -1519,13 +1536,23 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
         chungNhanTronMenhDeNguon: cert,
         soRuleChuaDuNguon: 0,
         soRuleChuaDuPhuongPhap: 0,
-        lyDoChuaDuKetLuan: [
-          'Q11_CHUA_CO_CROSSWALK',
-          'Q11_CHUA_KHOA_TOAN_BO_MENH_DE',
-          'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
-        ],
+        lyDoChuaDuKetLuan: ['Q11_CHUA_CO_CROSSWALK', 'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE'],
       },
     };
+    Object.assign(base, {
+      mucDaKhoaTronNguonQ11: [
+        {
+          maMucNguon: 'Q11:SECTION_07',
+          tenHan: '覃恩肆赦',
+          daKhoaTronNguonQ11: true,
+          duocKetLuanNgay: false,
+        },
+      ],
+    });
+    base.chiTietMucDaChon.lyDoChuaDuKetLuan = [
+      'Q11_CHUA_CO_CROSSWALK',
+      'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
+    ];
     const fetcher = vi.fn().mockResolvedValue({ ok: true, json: async () => base });
     vi.stubGlobal('fetch', fetcher);
     const accepted = await layChungCuNguonQ11TheoNgay('2026-11-29', 'Q11:SECTION_07');
@@ -1539,7 +1566,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
         cert: {
           ...cert,
           cacMenhDeNen: [
-            { ...cert.cacMenhDeNen[0]!, ketQuaDieuKien: 'KHOP_DIEU_KIEN' },
+            { ...cert.cacMenhDeNen[0]!, ketQuaDieuKien: 'CHUA_DU_CHUNG_CU' },
             ...cert.cacMenhDeNen.slice(1),
           ],
         },
@@ -1557,20 +1584,13 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
       {
         cert: {
           ...cert,
-          daKhoaToanBoMucQ11TrongNgay: true,
-          trangThai: 'DA_KHOA_MENH_DE_TRONG_NGAY',
+          daKhoaToanBoMucQ11TrongNgay: false,
+          trangThai: 'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO',
         },
       },
       { cert: { ...cert, duocKetLuanNgay: true } },
       {
-        root: [
-          {
-            maMucNguon: 'Q11:SECTION_07',
-            tenHan: '覃恩肆赦',
-            daKhoaTronNguonQ11: true,
-            duocKetLuanNgay: false,
-          },
-        ],
+        root: [],
       },
       { detail: { nenNguonTungRule: [{ maRule: 'FAKE_YI' }] } },
     ]) {
@@ -1593,14 +1613,22 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
     const boundary: ChungNhanTronMenhDeNguonQ11Api = {
       ...cert,
       cacMenhDeNen: cert.cacMenhDeNen.map((x, i) =>
-        i === 8 ? { ...x, ketQuaDieuKien: 'CHUA_DU_CHUNG_CU' } : x,
+        i === 4 ? x : { ...x, ketQuaDieuKien: 'CHUA_DU_CHUNG_CU' },
       ),
       trangThai: 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET',
     };
+    Object.assign(boundary, {
+      cacMenhDeNen: cert.cacMenhDeNen.map((x, i) =>
+        i === 4 ? x : { ...x, ketQuaDieuKien: 'CHUA_DU_CHUNG_CU' },
+      ),
+      daKhoaToanBoMucQ11TrongNgay: false,
+      trangThai: 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET',
+    });
     fetcher.mockResolvedValueOnce({
       ok: true,
       json: async () => ({
         ...base,
+        mucDaKhoaTronNguonQ11: [],
         chiTietMucDaChon: {
           ...base.chiTietMucDaChon,
           chungNhanTronMenhDeNguon: boundary,
@@ -1619,7 +1647,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
     );
   });
 
-  it('§11/§14: source-locked 11 Yi and 忌無 but Q6 Yang/Yin Đức source-oracles known on stable dates, seven other Yi stay UNKNOWN', async () => {
+  it('§11/§14: 11 Yi Q5/Q6 proven on stable non-trigram days, 忌無 never issues day selection', async () => {
     const terms = [
       ['天徳', 'YEU_TO', 'THIEN_DUC'],
       ['月徳', 'YEU_TO', 'NGUYET_DUC'],
@@ -1663,10 +1691,18 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
         cacMenhDeKy: [],
         soMenhDeKyGoc: 0,
         daKhoaVanBanHaiChungBan: true,
-        trangThai: 'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO',
-        daKhoaToanBoMucQ11TrongNgay: false,
+        trangThai: 'DA_KHOA_MENH_DE_TRONG_NGAY',
+        daKhoaToanBoMucQ11TrongNgay: true,
         duocKetLuanNgay: false,
       };
+      Object.assign(original, {
+        cacMenhDeNen: original.cacMenhDeNen.map((x, i) => ({
+          ...x,
+          ketQuaDieuKien: i === 4 || i === 7 ? 'KHOP_DIEU_KIEN' : 'KHONG_KHOP_DIEU_KIEN',
+        })),
+        trangThai: 'DA_KHOA_MENH_DE_TRONG_NGAY',
+        daKhoaToanBoMucQ11TrongNgay: true,
+      });
       const rendered = renderToStaticMarkup(<ChungNhanNguonTronMucQ11 chungNhan={original} />);
       expect(rendered).toContain('忌無');
       expect(rendered).toContain('Không có dòng Kị riêng');
@@ -1692,7 +1728,14 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
         mucCoCauGhep: TOM_TAT_CAU_GHEP,
         mucCoCauPhamVi: [],
         lienHeNgayCanChiQ10Q11: pc09Pc11RootLinks,
-        mucDaKhoaTronNguonQ11: [],
+        mucDaKhoaTronNguonQ11: [
+          {
+            maMucNguon: id,
+            tenHan: han,
+            daKhoaTronNguonQ11: true,
+            duocKetLuanNgay: false,
+          },
+        ],
         soMucChuaCoCrosswalk: 35,
         maKhoanQ10BiChanNguon: ['Q10:PHO_CHU_23'],
         chiTietMucDaChon: {
@@ -1711,13 +1754,23 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
           chungNhanTronMenhDeNguon: original,
           soRuleChuaDuNguon: 0,
           soRuleChuaDuPhuongPhap: 0,
-          lyDoChuaDuKetLuan: [
-            'Q11_CHUA_CO_CROSSWALK',
-            'Q11_CHUA_KHOA_TOAN_BO_MENH_DE',
-            'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
-          ],
+          lyDoChuaDuKetLuan: ['Q11_CHUA_CO_CROSSWALK', 'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE'],
         },
       };
+      Object.assign(payload, {
+        mucDaKhoaTronNguonQ11: [
+          {
+            maMucNguon: id,
+            tenHan: han,
+            daKhoaTronNguonQ11: true,
+            duocKetLuanNgay: false,
+          },
+        ],
+      });
+      payload.chiTietMucDaChon.lyDoChuaDuKetLuan = [
+        'Q11_CHUA_CO_CROSSWALK',
+        'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
+      ];
       const fetcher = vi.fn().mockResolvedValue({ ok: true, json: async () => payload });
       vi.stubGlobal('fetch', fetcher);
       const accepted = await layChungCuNguonQ11TheoNgay('2026-11-29', id);
@@ -1725,7 +1778,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
         true,
       );
       expect(accepted.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.daKhoaToanBoMucQ11TrongNgay).toBe(
-        false,
+        true,
       );
       expect(accepted.duocKetLuanNgay).toBe(false);
 
@@ -1769,13 +1822,13 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
         {
           cert: {
             ...original,
-            daKhoaToanBoMucQ11TrongNgay: true,
-            trangThai: 'DA_KHOA_MENH_DE_TRONG_NGAY',
+            daKhoaToanBoMucQ11TrongNgay: false,
+            trangThai: 'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO',
           },
         },
         { cert: { ...original, duocKetLuanNgay: true } },
         {
-          root: [{ maMucNguon: id, tenHan: han, daKhoaTronNguonQ11: true, duocKetLuanNgay: false }],
+          root: [],
         },
         { detail: { nenNguonTungRule: [{ maRule: 'FORGED_YI' }] } },
         { detail: { lyDoChuaDuKetLuan: ['Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE'] } },
@@ -1798,15 +1851,24 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
       }
       const boundary: ChungNhanTronMenhDeNguonQ11Api = {
         ...original,
+        daKhoaToanBoMucQ11TrongNgay: false,
         cacMenhDeNen: original.cacMenhDeNen.map((x, i) =>
-          [7, 8, 10].includes(i) ? { ...x, ketQuaDieuKien: 'CHUA_DU_CHUNG_CU' } : x,
+          i === 4 ? x : { ...x, ketQuaDieuKien: 'CHUA_DU_CHUNG_CU' },
         ),
         trangThai: 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET',
       };
+      Object.assign(boundary, {
+        cacMenhDeNen: original.cacMenhDeNen.map((x, i) =>
+          i === 4 ? x : { ...x, ketQuaDieuKien: 'CHUA_DU_CHUNG_CU' },
+        ),
+        daKhoaToanBoMucQ11TrongNgay: false,
+        trangThai: 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET',
+      });
       fetcher.mockResolvedValueOnce({
         ok: true,
         json: async () => ({
           ...payload,
+          mucDaKhoaTronNguonQ11: [],
           chiTietMucDaChon: {
             ...payload.chiTietMucDaChon,
             chungNhanTronMenhDeNguon: boundary,

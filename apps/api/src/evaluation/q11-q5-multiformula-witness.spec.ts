@@ -178,6 +178,12 @@ function oracle(
       readable: true,
     };
   }
+  // Q5 天德合 has no day stem in the same four source months
+  // where 天德 is a directional trigram. The absent mapping is
+  // an UNKNOWN day oracle, not a certified false Yi predicate.
+  if (ma === MaYeuTo.THIEN_DUC_HOP && month in QUAI_TD) {
+    return { match: false, readable: false };
+  }
   if (
     ma === MaYeuTo.NGUYET_DUC ||
     ma === MaYeuTo.THIEN_DUC_HOP ||

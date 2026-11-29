@@ -1,5 +1,7 @@
 # D4 — Q11 §11 và §14: cùng mười một Nghi, Vô kị; trọn văn bản nhưng thiếu oracle ngày
 
+> **Cập nhật bảy Nghi Q5 (29/11/2026):** [Bảy oracle Q5 đã được nối vào cùng compiler Q11](d4-q5-seven-yi-original-oracles.md). §§7/11/14 đủ các Nghi riêng Q11 trên ngày không giao tiết thuộc tám tháng có Can ngày; Mão/Ngọ/Dậu/Tý có phương quẻ Thiên Đức, không có Can ngày cho Thiên Đức Hợp, nên UNKNOWN. Những đoạn nói bảy Nghi còn thiếu bên dưới là mốc nghiên cứu cũ. **Q10 0/31 full-day**, không có quyền chọn ngày.
+
 **Ngày 29/11/2026:** **13/73** mục Q11 khóa văn bản Việt–Hán; **10/73** mục đủ tất cả điều kiện nguồn trên ngày không giao tiết (không tăng ở bước này). §38 Huyết Kị chưa có oracle. **Q10 0/31 khoản full-day oracle**; chưa có quyền kết luận ngày.
 
 ## Hai mục, hai chứng bản
