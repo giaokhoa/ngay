@@ -188,6 +188,8 @@ Prototype không thay thế verification của engine.
 
 **D4 §38 KHÔNG CÓ VERTICAL VẪN ĐỌC NGUỒN, KHÔNG ĐƯỢC PHÁN NGÀY (29/11/2026):** [§38 針刺 Châm cứu, Việt T1 tr.854/Hán WYG_011-16b không có Nên, Kị 血支/血忌; Huyết Chi đọc theo Bế Q4, Huyết Kị giữ UNKNOWN do thiếu công thức nguồn](research/d4-q11-unmapped-source-only-section-38.md). **5/73 full bilingual TEXT**, **4/73 đầy đủ Q11 dated predicates**, 35 heading chưa có vertical, không cộng sai thành 39. 31 khoản Q10 vẫn chưa full-day oracle, chưa có ngày đáng chọn.
 
+**D4 KHOẢNG TIẾT KHÍ SOURCE-ONLY (29/11/2026):** [§63/65/66 sau/trước Lập Đông/Lập Xuân, Sương Giáng/Lập Xuân, Vũ Thủy/Lập Hạ](research/d4-q11-seasonal-source-intervals.md); đã đọc ảnh exact Việt T1 tr.860/Hán Q11 WYG_011-23b/24a, mở phép chứng minh cửa sổ tiết qua năm và ba trạng thái trên ngày/múi giờ. Chưa nối API/bundle, chưa suy Nên từ các Trực/Chi còn kèm theo, 5/73 full text và 4/73 full dated predicates không thay đổi.
+
 **D4 CẤU TRÚC CÂU GHÉP Q11 (29/11/2026):** [Đã đọc trực tiếp trang Việt T1 in 845/846/847/856 và Hán WYG 7b/8a/9a/19a cho bốn câu `又…與…併者` §6/9/12/46](research/d4-q11-compound-source-clauses.md). Một parser giữ đúng hai nhóm/offset/toán tử cùng ghép, AST hai nhóm UNKNOWN vì thiếu oracle phép gộp nội bộ; kiểm hai chiều và web/API fail-closed. Không sinh raw Nên mới; **4/73 đủ điều kiện theo ngày** và **5/73 khóa đủ văn bản nguồn Q11**, Q10 0/31.
 
 **D4 CÚ PHÁP NGUỒN KHÔNG CÓ NÊN (29/11/2026):** [§37 療目 được kiểm trọn nguyên văn Việt/Hán: không có Nên (Hán lời kết 無宜日), chỉ có Kị 閉日, bản Việt T1 tr.854; cùng Q4/10/11 Trực và cổng ba trạng thái](research/d4-q11-negative-only-section-37.md). Tổng 4/73 original Q11 sections đủ source-only, 69 chưa đủ; không tạo Nên khi hết Kị, 31 Q10 vẫn chưa đủ để khuyên chọn ngày.
