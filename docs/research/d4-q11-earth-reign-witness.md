@@ -1,38 +1,31 @@
-# D4 Q11 — Thổ Vượng dụng sự (`土王用事後`) theo bốn khoảng 18 ngày trước Tứ Lập
+# D4 — Sửa ranh chứng cứ Thổ vượng: **Q1 đang trong 18 ngày** ≠ **Q11 土王用事後**
 
-**Trạng thái:** raw source witness theo từng quy tắc Q11, không phải phán quyết ngày Nên/Kị sau Q10.
+**Trạng thái: ĐÃ SỬA FAIL-CLOSED.** Phép tính Q1 vẫn đúng phạm vi lịch dân sự; chứng cứ Kị Quyển 11 **không còn được tạo sai** từ cờ “đang Thổ vượng”. Không mở phán quyết ngày.
 
-## Nguồn sách và quy ước dân sự đã khóa
+## Hai mệnh đề khác nhau trong cùng hệ sách
 
-- **Hán Quyển 1**: `惟土居無所定乃於四立之前各旺一十八日`; bản Việt Tập I, trang in **83** nói Thổ vượng trước bốn tiết Lập, mỗi kỳ **18 ngày**, bốn kỳ tổng 72 ngày.
-- **Q11 `§55 修置産室`** (Sửa buồng sản phụ), Việt Tập I trang in **858**, Hán `WYG_011-21b`: Kị `土王用事後`.
-- **Q11 `§71 破土`** (Phá thổ), Việt Tập I trang in **862**, Hán `WYG_011-25b`: Kị `土王用事後` **ngay trong nguồn Quyển 11**, không được gán nhầm thành bổ sung riêng của Q10.
-- **Q11 `§68 栽種`** (Trồng trọt), Việt Tập I trang in **861**, Hán `WYG_011-24a`: có Kị Thổ vượng theo bộ rule nguồn Q11.
-- Nguồn và giới hạn lịch sử đã phân tích ở [nghiên cứu Thổ Vượng](tho-vuong.md). Các lịch pháp cổ có phép tính giờ/khắc riêng; **không được pha hệ Thụ Thời/Đại Thống với hiện đại rồi tuyên bố đó là công thức nguyên bản**.
+- **Quyển 1:** `惟土居無所定乃於四立之前各旺一十八日`. Bản Việt Tập I trang in **83**. Nêu bốn kỳ Thổ vượng, mỗi kỳ 18 ngày **trước** bốn tiết Lập. `TinhLichService.tinhCacKhoangThoVuong` chuyển sang khoảng ngày dân sự IANA `[ngày Lập − 18, ngày Lập)`. Đây là chứng cứ **đang trong kỳ** theo quy ước ngày của dự án.
+- **Quyển 11:** §55 `修置産室`, §68 `栽種`, §71 `破土` và nhiều mục khác ghi Kị `土王用事後` (**sau Thổ vượng**), không phải `土王用事中` (**trong Thổ vượng**). Nguyên văn Hán đã pin `KR3g0051_011.txt`, lần lượt tại WYG_011-21b, 24a, 25b; các bản Việt Tập I in trang 858, 861, 862. [Sổ ngữ pháp 73 mục](d4-q11-original-han-grammar-ledger.md) nhận diện `土王用事後` tại **15 mục**.
+- Các lịch pháp cổ và phép chuyển mốc sang ngày dân sự cần đối chiếu từng bước; **không đủ bằng chứng để đồng nhất chữ “後” với boolean `dangThoVuong=true`**. Đây là **sai nghĩa**, không phải chỉ thiếu một oracle cát/hung.
 
-**Quy ước dự án** đã khóa: dùng thời điểm Tứ Lập từ bộ tính tiết khí hiện tại, đổi sang **ngày dân sự theo múi giờ IANA**, kỳ Thổ Vượng là **[ngày Lập − 18, ngày Lập)**. Ngày Lập **không** nằm trong kỳ; đây là **cách biểu diễn lịch dân sự**, không đồng nghĩa bản gốc quy định mọi thời điểm trong ngày Lập bằng ranh giới trùng khít.
+## Sửa ngay trong lõi
 
-## Một chứng cứ lịch cho cùng bộ Q10/Q11
+- `ChungCuThoVuongQ11` vẫn chứa **đúng bốn khoảng** Q1 và nguồn ngày/múi giờ để kiểm chứng, từ chối chứng cứ giả: thiếu kỳ, sai thứ tự, sai độ dài, cờ boolean mâu thuẫn.
+- `q11-source-grammar-boundary.ts` đối chiếu ngay **chữ Hán `土王用事後` và offset** với điều kiện `THO_VUONG`; báo `AFTER_EARTH_REIGN_NOT_DURING_18_DAYS`. `q11-native-fact-witness.ts` **không phát raw Kị** từ trạng thái “đang” cả trong lẫn ngoài kỳ; tăng `soRuleChuaDuPhuongPhap`. Ngày “không trong kỳ” cũng **không tự chứng minh không Kị**.
+- `q10-q11-source-consistency.ts` từ chối cả bản bundle bị sửa để **bơm một raw Kị giả**, ngay khi chuỗi chữ Hán/nguồn Q11 và ngày lịch có vẻ khớp. Ngữ pháp nguồn là cổng bắt buộc sau chứng cứ lịch, không chỉ là cảnh báo UI.
+- Với cùng ngữ pháp chưa khóa, `又…與…併者` không được tách thành Nên đơn lẻ; `止宜/止忌` không mở Nên/Kị khi chưa chọn phạm vi công việc; khoảng tiết khí §63/65/66 không được đọc như một ngày Trực độc lập trước khi xác định mùa; ghi chú dẫn PC10 không tự phát Kị mới.
+- Hai truy vấn **ngày→việc** và **việc→ngày** vẫn đi qua **một** source bundle/cùng cổng và không có kết luận ngày tốt/xấu.
 
-Mở rộng **chính** `layChungCuTungRuleNguonQ11` và `lapChiMucChungCuNguonQ11` bằng `ChungCuThoVuongQ11`, **không tạo evaluator hoạt động**:
+## Bộ oracle / hồi quy
 
-- `lapBoChungCuNguonQ10Q11TheoNgay` lấy bốn `KhoangThoVuong` bằng **`TinhLichService.tinhCacKhoangThoVuong` đã có** và boolean từ `lich.dangThoVuong`. Hai kết quả phải cùng ngày/múi giờ và **khớp**; mâu thuẫn thì fail closed.
-- Dữ kiện nguồn gồm `ngayDanSu`, `muiGio`, `dangThoVuong` và **đúng bốn khoảng Tứ Lập** theo thứ tự, mỗi khoảng **18 ngày dân sự**. Thiếu kỳ, kỳ không đúng thứ tự/độ dài, boolean sai hoặc múi giờ rỗng → từ chối.
-- Với một rule Q11 gốc có `dieuKien.loai === 'THO_VUONG'`, chỉ tạo **chứng cứ Kị dương tính** khi ngày nằm trong một khoảng đã khóa; trace có `loaiDieuKien:'THO_VUONG'`, `dangThoVuong:true`, `nguonLich:['LICH:THO_VUONG_18_NGAY_TRUOC_TU_LAP']` và **nguồn Hán–Việt Quyển 11 riêng cho đúng Dụng sự**.
-- Không có proof thì ghi thiếu phương pháp. Không nằm trong bốn khoảng thì không có witness **cho quy tắc đó**, **không được suy toàn bộ ngày không Kị**. Rule pha thêm nguồn Q10 không thể làm một nguồn Q11 gốc.
-- Chỉ mục 73 mục, các chứng cứ Trực/Can–Chi/ngày âm/sao Q4/Q5/Q6 và phép tính factor **một lần/ngày** được giữ nguyên.
+Các tests kiểm:
 
-## Kiểm thử và giới hạn
+1. Ranh 4 kỳ Thổ vượng năm 2026 ở **ba múi giờ** và ngày kề trước/sau kỳ. Phép tính Q1 đúng nhưng **raw witness Q11 cho chữ “後” luôn UNKNOWN**, không lấy trong kỳ làm Kị.
+2. §55/68/71 có đúng nguyên văn Hán và refs Q11, không còn nhãn Kị phát nhầm; nguồn giả/thiếu lịch bị chặn.
+3. Hai hướng tra ngày/việc không biến 18 ngày Q1 thành 18 ngày Kị Q11.
+4. Ngữ pháp ghép `又`, hạn việc `止`, khoảng tiết khí, nguồn dẫn Q10 vẫn cần bằng chứng riêng. Cổng kiểm nhất quán không nhận witness giả mạo.
+5. Toàn bộ `daKhoaToanBoMucQ11=false`, Q10 phô chú vẫn thiếu full oracle, production legacy không thay.
 
-8 tests `q11-earth-reign-witness.spec.ts`:
+**Tiếp theo để thật sự tính chữ “sau”:** phải đối chiếu Q1, các ghi chú Q5/Q10/Q11 và bản Việt về mốc bắt đầu/kết thúc của “後”, xử lý ngày giao tiết và múi giờ bằng oracle độc lập, rồi mới được mở phương pháp nguồn. Không lấy phép kéo dài hoặc lật cờ 18 ngày làm lời giải mặc định.
 
-- Ngày Thổ vượng thật 20/01/2026: raw Kị của **§55, §71 và §68**, mỗi nguồn Q11 Hán+Việt đúng section.
-- Với **bốn Tứ Lập năm 2026 ở ba múi giờ** Việt Nam, Los Angeles, Auckland: mọi khoảng đúng 18 ngày, đầu kỳ và ngày trước Lập nằm trong kỳ; **ngày Lập và ngày trước đầu kỳ** không nằm trong kỳ.
-- Ngày ngoài kỳ không có raw witness, không trở thành ngày tốt.
-- Rule có source Q10 xen vào sẽ bị từ chối, không mạo danh Q11.
-- Không cung cấp dữ kiện Thổ Vượng → không tự suy từ tháng; chứng cứ có kỳ thiếu, sai độ dài, sai thứ tự hoặc boolean không khớp đều bị chặn.
-- Tra việc→ngày dùng **cùng** chỉ mục trên nhiều ngày, không có một bộ chọn riêng. Raw Q11 vẫn `daKhoaToanBoMucQ11:false` và chưa qua Q10 `鋪註條例`.
-
-**Chưa hoàn tất:** tất cả điều kiện nguồn Q11, phép cân cát–hung Q10 và các ngoại lệ thuộc 31 khoản. Đây không phải xác nhận toàn bộ lịch chọn ngày đã đúng; không nối `calendar/date-selection` production và không áp Q33/Q34 khi thiếu ngữ cảnh.
-
-Xem [bundle một ngày Q10/Q11](d4-q10-q11-one-day-source-bundle.md), [nguồn ngày âm Q11](d4-q11-lunar-day-witness.md), [nghiên cứu Thổ Vượng](tho-vuong.md).
+Nguồn liên quan: [Thổ vượng tổng quan](tho-vuong.md), [ngữ pháp Q11](d4-q11-original-han-grammar-ledger.md), [Q10/Q11 cùng ngày](d4-q10-q11-source-consistency-gate.md).

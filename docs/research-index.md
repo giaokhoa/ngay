@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 CỔNG NGỮ PHÁP NGĂN NGÀY SAI:** [Không phát Nên/Kị đơn lẻ từ 又…與…併者, 止宜/止忌, ranh tiết khí; sửa Q11 土王用事後 “sau” ≠ Q1 đang trong 18 ngày](research/d4-q11-source-grammar-boundary.md). Ở source kernel và kiểm nhất quán, không chỉ UI.
+
 > **D4 cú pháp Hán 73 mục Q11:** [Một ledger dấu hiệu 又…與…併者, 止宜/止忌, 土王用事後, khoảng tiết khí, lời kết sáu mục không có 宜, 忌無 và chú dẫn Q10; có offset chữ nguồn và lý do UNKNOWN theo từng mục](research/d4-q11-original-han-grammar-ledger.md). Chưa tự biên dịch ngữ nghĩa hay ngoại lệ.
 
 > **D4 cổng nguyên chữ Hán từng rule Q11:** [So đúng token/alias Hán trên đúng phía 宜/忌 và đúng mục 73, có vị trí chữ nguồn để tra cứu](research/d4-q11-original-han-lexeme-guard.md); kiểm toàn bộ 614 rule code đã đọc được, không tự đủ cú pháp 又/止/後 hoặc 31 phép cân Q10.
@@ -52,7 +54,7 @@
 
 > **D4 kiểm nhất quán nguồn Q10/Q11:** [Một cổng fail-closed cho 73 mục, thần sát, Trực, Can Chi, ngày âm, Thổ vượng trong cùng ngày](research/d4-q10-q11-source-consistency-gate.md). Không nâng source-positive thành verdict.
 
-> **D4 Q11 Thổ Vượng nguồn:** [Kị gốc 土王用事後 §55/§71/§68 theo 18 ngày trước bốn Lập, múi giờ dân sự](research/d4-q11-earth-reign-witness.md), vẫn chỉ source-positive chưa cân Q10.
+> **D4 Q11 Thổ Vượng nguồn:** [SỬA: Q1 đang trong 18 ngày trước bốn Lập khác chữ Q11 土王用事後 là sau Thổ vượng; chặn raw Kị sai ở §55/§71/§68 và 15 mục Hán có mốc “後”](research/d4-q11-earth-reign-witness.md).
 
 > **D4 Q11 ngày âm theo Sóc:** [Chứng cứ Kị ngày âm của §34/§35 từ lịch thiên văn dùng chung, chống khai sai ngày Sóc và múi giờ](research/d4-q11-lunar-day-witness.md); chưa phải Kị sau Q10.
 

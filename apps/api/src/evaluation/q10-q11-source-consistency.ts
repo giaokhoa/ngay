@@ -22,6 +22,8 @@ import { layDacTaYeuToThangDaKhoaQ11 } from '../factors/q11-monthly-verified-reg
 import { layDacTaYeuToTrucDaKhoaQ11 } from '../factors/q11-officer-verified-registry';
 import { YeuToNgay } from '../factors/domain/day-factor';
 import { DANH_MUC_73_DUNG_SU_Q11 } from '../sources/hiep-ky-q11-73-sections';
+import { layNguyenVanHanMucQ11 } from '../sources/hiep-ky-q11-han-clause-ledger';
+import { timLyDoChuaDuNguPhapNguonQ11 } from './q11-source-grammar-boundary';
 import type { BoChungCuQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
 
 /**
@@ -109,6 +111,26 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
       throw new Error('Chỉ mục chứng cứ Q11 không đồng bộ với từng mục');
     }
     for (const trace of [...row.nenCoChungCu, ...row.kyCoChungCu]) {
+      const lexical = trace.chuHanCuaDieuKien;
+      const originalText = layNguyenVanHanMucQ11(row.maMucNguon);
+      const sourceSide = trace.tacDong === 'NEN' ? originalText?.nenHan : originalText?.kyHan;
+      if (
+        !lexical ||
+        !sourceSide ||
+        lexical.maMucNguon !== row.maMucNguon ||
+        lexical.tacDong !== trace.tacDong ||
+        lexical.phamVi !== 'TRICH_CHU_NGUON_HAN_CHUA_PHAI_DU_PHEP_LUAN' ||
+        !Number.isInteger(lexical.viTriTrongDoan) ||
+        lexical.viTriTrongDoan < 0 ||
+        sourceSide.slice(
+          lexical.viTriTrongDoan,
+          lexical.viTriTrongDoan + lexical.chuNguonHan.length,
+        ) !== lexical.chuNguonHan ||
+        timLyDoChuaDuNguPhapNguonQ11(row.maMucNguon, trace.tacDong, trace.loaiDieuKien, lexical) !==
+          null
+      ) {
+        throw new Error('Q11 raw witness vượt cổng ngữ pháp nguyên thư');
+      }
       if (
         !trace.nguonQ11.length ||
         trace.nguonQ11.some(

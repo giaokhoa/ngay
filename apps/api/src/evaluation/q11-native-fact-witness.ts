@@ -42,6 +42,7 @@ import {
 } from '../sources/hiep-ky-q11-73-sections';
 import { LoaiNguon, ThamChieuNguon } from '../sources/source-reference';
 import { DoanChungCuVanBanHanQ11, timChuHanChoRuleNguonQ11 } from './q11-original-lexical-proof';
+import { timLyDoChuaDuNguPhapChoRuleNguonQ11 } from './q11-source-grammar-boundary';
 
 /**
  * Month branch witness MUST be supplied by a source-locked solar-term
@@ -131,8 +132,9 @@ export interface ChungCuTungRuleQ11 {
  * original Q11 rules for a fixed day stem/branch from the SAME shared
  * civil-date Can-Chi calculation. Lunar-month day-number rules are
  * sourced from the SAME local new-moon ephemeris when a lunar witness
- * is supplied. It also admits Q11 土王用事後 with one verified 18-day
- * local civil-date window before each Lập. It cannot prove NEGATIVE
+ * is supplied. Q1's 18 days BEFORE each Lập are NOT the original
+ * Q11 土王用事後 AFTER marker: this ambiguous source grammar is held
+ * UNKNOWN, never admitted as raw Ji. It cannot prove NEGATIVE
  * absence, remaining complex Q11 rules, completeness or Q10 precedence.
  */
 export function layChungCuTungRuleNguonQ11(
@@ -167,6 +169,17 @@ export function layChungCuTungRuleNguonQ11(
     const chuHanCuaDieuKien = timChuHanChoRuleNguonQ11(muc.maMucNguon, rule);
     if (!chuHanCuaDieuKien) {
       soRuleChuaDuNguon += 1;
+      continue;
+    }
+    const chanNguPhap = timLyDoChuaDuNguPhapChoRuleNguonQ11(
+      muc.maMucNguon,
+      rule,
+      chuHanCuaDieuKien,
+    );
+    if (chanNguPhap && rule.dieuKien.loai !== 'THO_VUONG') {
+      // Conjunction/scoped subactivity/seasonal interval/PC10 note is
+      // not a standalone positive original-book Yi or Ji proposition.
+      soRuleChuaDuPhuongPhap += 1;
       continue;
     }
     // Q4 建除 (Twelve Officers): source-verified Q11 TRUC rules are
@@ -254,10 +267,11 @@ export function layChungCuTungRuleNguonQ11(
       else if (rule.tacDong === TacDongDungSu.KY) ky.push(trace);
       continue;
     }
-    // Q11 土王用事後. This is a CIVIL-DAY convention already source-locked
-    // from Hán Q1: four periods of 18 days preceding each of the four Lập.
-    // It is not a generic malicious factor and must not be inferred from
-    // the existence of a day rule without a checked calendar witness.
+    // Q1 source-locked civil-day 18-day intervals BEFORE the four Lập.
+    // Q11's 土王用事後 is explicitly AFTER; this Q1 witness must NEVER
+    // be automatically promoted to Q11 Ji. Keep validating the claimed
+    // Q1 intervals, but withhold Q11 source interpretation until the
+    // AFTER boundary and all local-day edge cases are independently proved.
     if (rule.dieuKien.loai === 'THO_VUONG') {
       if (!thoVuong) {
         soRuleChuaDuPhuongPhap += 1;
@@ -291,6 +305,13 @@ export function layChungCuTungRuleNguonQ11(
       );
       if (batDau18Ngay !== thoVuong.dangThoVuong) {
         throw new Error('Thổ Vượng Q11 không khớp các khoảng bốn Lập');
+      }
+      if (chanNguPhap === 'AFTER_EARTH_REIGN_NOT_DURING_18_DAYS') {
+        // The 18 days BEFORE a Lập are verified Q1 calendar data, but the
+        // original Q11 wording is 土王用事後 (AFTER that period).
+        // Do not label the wrong days as original-book Ji.
+        soRuleChuaDuPhuongPhap += 1;
+        continue;
       }
       if (!batDau18Ngay) continue;
       const trace: DauVetDieuKienNguonQ11 = {

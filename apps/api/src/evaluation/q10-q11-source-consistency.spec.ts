@@ -11,8 +11,10 @@ import { TietKhi } from '../calendar/domain/solar-term';
 import { TinhThoVuongService } from '../calendar/earth-reign.service';
 import { TinhTietKhiService } from '../calendar/solar-term.service';
 import { MaYeuTo } from '../factors/domain/factor-code';
+import { DANH_MUC_73_DUNG_SU_Q11 } from '../sources/hiep-ky-q11-73-sections';
 import { TinhYeuToNgayService } from '../factors/factors.service';
 import { lapBoChungCuNguonQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
+import { timChuHanChoRuleNguonQ11 } from './q11-original-lexical-proof';
 import { kiemTraTinhNhatQuanNguonQ10Q11 } from './q10-q11-source-consistency';
 
 const solar = new TinhTietKhiService();
@@ -110,16 +112,44 @@ describe('D4 — Q10/Q11 cùng ngày không được mâu thuẫn chứng cứ, 
     );
   });
 
-  it('Q11 đánh dấu Kị Thổ Vượng nhưng source lịch phủ nhận => fail closed', () => {
+  it('a forged Q11 土王用事後 Ji based only on the Q1 during-18-day flag is rejected', () => {
     const value = source('2026-01-20');
+    expect(value.proof.thoVuong.dangThoVuong).toBe(true);
     expect(locate(value.proof, 55).kyCoChungCu.some((x) => x.loaiDieuKien === 'THO_VUONG')).toBe(
-      true,
+      false,
     );
-    const f = structuredClone(value.proof);
-    Object.assign(f.thoVuong, { dangThoVuong: false });
-    expect(() => kiemTraTinhNhatQuanNguonQ10Q11(f, value.canChi, value.factorList)).toThrow(
-      'Q11 Thổ Vượng không khớp lịch nguồn',
+    // Locate by the actual existing vertical instead of copying a rule from
+    // a different original Q11 source section.
+    const original = DANH_MUC_73_DUNG_SU_Q11[54]!;
+    const exact = activities
+      .layQuyTac(original.maVerticalHienTai!)
+      .find((r) => r.dieuKien.loai === 'THO_VUONG')!;
+    expect(exact).toBeDefined();
+    const lexeme = timChuHanChoRuleNguonQ11(original.maMucNguon, exact)!;
+    expect(lexeme.chuNguonHan).toBe('土王用事後');
+    const forged = structuredClone(value.proof);
+    const forgedClause = {
+      maRule: exact.ma,
+      loaiDieuKien: 'THO_VUONG',
+      dangThoVuong: true,
+      tacDong: exact.tacDong,
+      nguonQ11: exact.nguon,
+      nguonYeuTo: [],
+      nguonLich: ['LICH:THO_VUONG_18_NGAY_TRUOC_TU_LAP'],
+      chuHanCuaDieuKien: lexeme,
+    };
+    Object.assign(locate(forged, 55), {
+      kyCoChungCu: [...locate(forged, 55).kyCoChungCu, forgedClause],
+    });
+    if (!forged.q11.maMucCoKyChungCu.includes(original.maMucNguon)) {
+      Object.assign(forged.q11, {
+        maMucCoKyChungCu: [...forged.q11.maMucCoKyChungCu, original.maMucNguon],
+      });
+    }
+    expect(() => kiemTraTinhNhatQuanNguonQ10Q11(forged, value.canChi, value.factorList)).toThrow(
+      'Q11 raw witness vượt cổng ngữ pháp nguyên thư',
     );
+    expect(locate(value.proof, 55).soRuleChuaDuPhuongPhap).toBeGreaterThan(0);
   });
 
   it('Q11 có raw trace của Ô phệ mà danh sách thần sát từ lần tính chung không có => từ chối', () => {
