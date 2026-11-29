@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q11 Thập nhị Trực gốc:** [Quy tắc Kiến trừ Q4 cho Nên Chấp/Thu và Kị Bình/Thu của các mục Q11, không suy ngày tốt](research/d4-q11-twelve-officer-witness.md), bảo vệ ngày giao tiết.
+
 > **D4 một ngày, một nguồn Q10/Q11:** [Lấy factor một lần để dựng chứng cứ lịch Q10 + chỉ mục 73 Dụng sự Q11, không tạo verdict từ raw rule chưa cân](research/d4-q10-q11-one-day-source-bundle.md).
 
 > **D4 Q11 Kị theo tháng thực:** [Nguyệt yếm Q4, Vãng vong Q6 là raw Kị từng rule, giữ guard giao tiết và không trộn supplement Q10 vào nguyên văn Q11](research/d4-q11-month-factor-witness.md).

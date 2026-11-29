@@ -180,6 +180,8 @@ Prototype không thay thế verification của engine.
 5. REST adapter versioned cho calendar, annotations, lookup, selection
    search, source trace. API con cũ chưa xóa.
 
+**TIẾN ĐỘ D4 Q11 TRỰC (29/11/2026):** [Chứng cứ nguồn Q11 theo Thập nhị Trực 建除 Q4, chung index 73 mục](research/d4-q11-twelve-officer-witness.md), không xác minh cả ngày giao tiết đổi Chi tháng; chưa dùng làm verdict.
+
 **TIẾN ĐỘ D4 Q10/Q11 ONE-DAY SOURCE (29/11/2026):** [Một ngày, một lần tính thần sát Q4/5/6, cấp đồng thời Q10 context và 73 Q11 source witnesses](research/d4-q10-q11-one-day-source-bundle.md), không đưa trạng thái raw chưa cân vào production.
 
 **TIẾN ĐỘ D4 Q11 THÁNG/TIẾT (29/11/2026):** [Nguồn Kị Q11 thực từ 月厭 Q4 và 往亡 Q6, cùng verifier neutral với Q10](research/d4-q11-month-factor-witness.md), ngày giao tiết chưa khẳng định cả ngày, Q11 source refs không được pha supplement Q10.

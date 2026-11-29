@@ -3,6 +3,8 @@ import { DungSuService } from '../activities/activities.service';
 import { CanChi } from '../calendar/domain/sexagenary-cycle';
 import { DiaChi } from '../calendar/domain/earthly-branch';
 import { TietKhi } from '../calendar/domain/solar-term';
+import { ThapNhiTruc } from '../calendar/domain/twelve-officer';
+import { tinhThapNhiTruc } from '../calendar/twelve-officer';
 import { DINH_NGHIA_O_PHE, DINH_NGHIA_O_PHE_DOI } from '../factors/an-tang-factor-definitions';
 import { kiemTraYeuToTheoChiThangDaKhoa } from '../factors/monthly-source-proof';
 import { DINH_NGHIA_YEU_TO_QUAN_HE_THANG_QUYEN_4 } from '../factors/q4-shared-position-definitions';
@@ -26,13 +28,23 @@ export interface ChungCuChiThangQ11 {
   tietKhiDoiChiThangTrongNgay: readonly TietKhi[];
 }
 
-export interface DauVetYeuToNguonQ11 {
+/**
+ * A single independently matched Q11 condition, not a final 宜/忌 verdict.
+ * Q4 建除 twelve-officer witnesses intentionally do not invent factor refs.
+ */
+export interface DauVetDieuKienNguonQ11 {
   maRule: string;
-  maYeuTo: MaYeuTo;
+  loaiDieuKien: 'YEU_TO' | 'TRUC';
+  maYeuTo?: MaYeuTo;
+  maTruc?: ThapNhiTruc;
   tacDong: TacDongDungSu;
   nguonQ11: readonly ThamChieuNguon[];
   nguonYeuTo: readonly ThamChieuNguon[];
+  nguonLich?: readonly ['Q4:建除十二神'];
 }
+
+/** Prior API name retained for existing witness consumers. */
+export type DauVetYeuToNguonQ11 = DauVetDieuKienNguonQ11;
 
 export interface ChungCuTungRuleQ11 {
   maMucNguon: string;
@@ -58,8 +70,9 @@ export interface ChungCuTungRuleQ11 {
  * This stage admits independently checked Q5 fixed Can-Chi factors
  * 鳴吠/鳴吠對. With a verified solar-term month witness, it can ALSO
  * admit Q4 月厭 and Q6 往亡 from their pinned 12×12 tables. Even with
- * both classes, this cannot prove NEGATIVE absence, other Q11 rules,
- * completeness or Q10 weighing/precedence.
+ * both classes, it admits Q4 建除 twelve-officer source rules only when
+ * the entire day's solar-term month branch is stable. It cannot prove
+ * NEGATIVE absence, other Q11 rules, completeness or Q10 precedence.
  */
 export function layChungCuTungRuleNguonQ11(
   muc: MucNguonDungSuQ11,
@@ -83,6 +96,28 @@ export function layChungCuTungRuleNguonQ11(
 
     if (!sourceRuleQ11DaKhoa(rule.nguon, muc.tenHan)) {
       soRuleChuaDuNguon += 1;
+      continue;
+    }
+    // Q4 建除 (Twelve Officers): source-verified Q11 TRUC rules are
+    // day-specific only when the month branch does NOT change at Jie.
+    if (rule.dieuKien.loai === 'TRUC') {
+      if (!chiThang || chiThang.tietKhiDoiChiThangTrongNgay.length > 0) {
+        soRuleChuaDuPhuongPhap += 1;
+        continue;
+      }
+      const truc = tinhThapNhiTruc(chiThang.chiThangTheoTiet, canChiNgay.chi);
+      if (truc !== rule.dieuKien.truc) continue;
+      const trace: DauVetDieuKienNguonQ11 = {
+        maRule: rule.ma,
+        loaiDieuKien: 'TRUC',
+        maTruc: truc,
+        tacDong: rule.tacDong,
+        nguonQ11: rule.nguon,
+        nguonYeuTo: [],
+        nguonLich: ['Q4:建除十二神'],
+      };
+      if (rule.tacDong === TacDongDungSu.NEN) nen.push(trace);
+      else if (rule.tacDong === TacDongDungSu.KY) ky.push(trace);
       continue;
     }
     if (rule.dieuKien.loai !== 'YEU_TO') {
@@ -161,6 +196,7 @@ export function layChungCuTungRuleNguonQ11(
 
     const trace: DauVetYeuToNguonQ11 = {
       maRule: rule.ma,
+      loaiDieuKien: 'YEU_TO',
       maYeuTo: code,
       tacDong: rule.tacDong,
       nguonQ11: rule.nguon,
