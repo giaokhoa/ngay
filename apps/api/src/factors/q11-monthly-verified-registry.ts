@@ -1,6 +1,8 @@
 import { MaYeuTo } from './domain/factor-code';
+import { DINH_NGHIA_GIAI_THAN } from './q5-giai-than-definition';
+import { DINH_NGHIA_NGU_LY } from './q5-fixed-branch-factor-definitions';
 import { DINH_NGHIA_YEU_TO_THEO_CHI_THANG } from './factor-definitions';
-import { DinhNghiaYeuToTheoChiThang } from './factor-definition';
+import { DinhNghiaYeuToTheoChiThang, DinhNghiaYeuToChiNgayCoDinh } from './factor-definition';
 import { DINH_NGHIA_YEU_TO_QUAN_HE_THANG_QUYEN_4 } from './q4-shared-position-definitions';
 import { DINH_NGHIA_BLOCKER_CUOI_HOI_QUYEN_6 } from './q6-wedding-blocker-definitions';
 
@@ -32,7 +34,7 @@ const Q6_11_HAN_IDENTITIES: Readonly<Partial<Record<MaYeuTo, string>>> = {
 export interface DacTaNguonYeuToTheoChiThangQ11 {
   ma: MaYeuTo;
   ten: string;
-  quyen: 4 | 6;
+  quyen: 4 | 5 | 6;
   tenHan: string;
   danhMuc: readonly DinhNghiaYeuToTheoChiThang[];
 }
@@ -50,6 +52,15 @@ export function layDacTaYeuToThangDaKhoaQ11(ma: MaYeuTo): DacTaNguonYeuToTheoChi
       quyen: 4,
       tenHan: '月厭',
       danhMuc: DINH_NGHIA_YEU_TO_QUAN_HE_THANG_QUYEN_4,
+    };
+  }
+  if (ma === MaYeuTo.GIAI_THAN) {
+    return {
+      ma,
+      ten: 'Giải Thần',
+      quyen: 5,
+      tenHan: '解神',
+      danhMuc: [DINH_NGHIA_GIAI_THAN],
     };
   }
   if (ma === MaYeuTo.VANG_VONG) {
@@ -76,3 +87,8 @@ export function layDacTaYeuToThangDaKhoaQ11(ma: MaYeuTo): DacTaNguonYeuToTheoChi
 export const MA_11_YEU_TO_THANG_QUYEN_6_DA_CO_ORACLE: readonly MaYeuTo[] = Object.freeze(
   Object.keys(Q6_11_HAN_IDENTITIES) as MaYeuTo[],
 );
+
+/** Q5 五離, alias 除神, is fixed to 申酉 day branches (not month based). */
+export function layDinhNghiaChiNgayQ5DaKhoaQ11(ma: MaYeuTo): DinhNghiaYeuToChiNgayCoDinh | null {
+  return ma === MaYeuTo.NGU_LY ? DINH_NGHIA_NGU_LY : null;
+}

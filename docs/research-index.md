@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 chứng cứ Q5 dùng chung:** [Giải Thần theo 12 tháng và Trừ Thần/Ngũ Ly theo hai Chi Thân/Dậu, đối chiếu Hán–Việt §33 Tắm gội; còn Phục/Xã](research/d4-q5-shared-witness.md). Thêm 13 rule code có phương pháp nguồn, không mở Q10/date verdict.
+
 > **D4 22 thần sát Q4 theo Kiến trừ:** [Một nguồn Trực–thần sát có oracle 12×12 để mở thêm 39 rule gốc Q11, không biến witness thành ngày tốt](research/d4-q11-q4-officer-factor-witness.md).
 
 > **D4 một registry 11 bảng Q6 có oracle:** [Dùng chung nguồn tháng/Chi ngày để mở thêm 139 phép đọc rule gốc Q11; vẫn source-only, chưa có ngày tốt](research/d4-q11-q6-monthly-registry-witness.md).

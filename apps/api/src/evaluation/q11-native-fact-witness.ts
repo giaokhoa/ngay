@@ -12,7 +12,10 @@ import { DINH_NGHIA_O_PHE, DINH_NGHIA_O_PHE_DOI } from '../factors/an-tang-facto
 import { kiemTraYeuToTheoChiThangDaKhoa } from '../factors/monthly-source-proof';
 import { kiemTraYeuToTheoTrucDaKhoa } from '../factors/officer-source-proof';
 import { layDacTaYeuToTrucDaKhoaQ11 } from '../factors/q11-officer-verified-registry';
-import { layDacTaYeuToThangDaKhoaQ11 } from '../factors/q11-monthly-verified-registry';
+import {
+  layDacTaYeuToThangDaKhoaQ11,
+  layDinhNghiaChiNgayQ5DaKhoaQ11,
+} from '../factors/q11-monthly-verified-registry';
 import { MaYeuTo } from '../factors/domain/factor-code';
 import { YeuToNgay } from '../factors/domain/day-factor';
 import {
@@ -278,10 +281,11 @@ export function layChungCuTungRuleNguonQ11(
     }
 
     const code = rule.dieuKien.ma;
-    const q5 = code === MaYeuTo.O_PHE || code === MaYeuTo.O_PHE_DOI;
+    const q5CanChi = code === MaYeuTo.O_PHE || code === MaYeuTo.O_PHE_DOI;
+    const q5ChiNgay = layDinhNghiaChiNgayQ5DaKhoaQ11(code);
     const monthlySpec = layDacTaYeuToThangDaKhoaQ11(code);
     const officerSpec = layDacTaYeuToTrucDaKhoaQ11(code);
-    if (!q5 && !monthlySpec && !officerSpec) {
+    if (!q5CanChi && !q5ChiNgay && !monthlySpec && !officerSpec) {
       soRuleChuaDuPhuongPhap += 1;
       continue;
     }
@@ -305,11 +309,14 @@ export function layChungCuTungRuleNguonQ11(
     if (matching.length > 1) throw new Error('Trùng factor Q11: ' + code);
     const factor = matching[0];
 
-    if (q5) {
-      const dinhNghia = code === MaYeuTo.O_PHE ? DINH_NGHIA_O_PHE : DINH_NGHIA_O_PHE_DOI;
-      const shouldMatch = dinhNghia.canChiNgay.some(
-        (cc) => cc.can === canChiNgay.can && cc.chi === canChiNgay.chi,
-      );
+    if (q5CanChi || q5ChiNgay) {
+      const dinhNghia =
+        q5ChiNgay ?? (code === MaYeuTo.O_PHE ? DINH_NGHIA_O_PHE : DINH_NGHIA_O_PHE_DOI);
+      const shouldMatch = q5ChiNgay
+        ? q5ChiNgay.chiNgay.includes(canChiNgay.chi)
+        : (code === MaYeuTo.O_PHE ? DINH_NGHIA_O_PHE : DINH_NGHIA_O_PHE_DOI).canChiNgay.some(
+            (cc) => cc.can === canChiNgay.can && cc.chi === canChiNgay.chi,
+          );
       if (Boolean(factor) !== shouldMatch) {
         throw new Error('Factor Q5 không khớp bảng Can Chi gốc: ' + code);
       }

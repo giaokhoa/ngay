@@ -29,6 +29,10 @@ Các bất biến:
 - Các đề mục chưa có crosswalk (§12 `宣政事`, §13 `布政事`, §56/58) vẫn giữ **UNKNOWN**, không đồng nghĩa không Nên/Kị.
 - Phạm vi trả về được khóa: `KIEM_KE_RULE_DA_CO_KHONG_PHAI_DO_PHU_HAN_Q11_HAY_ORACLE_NGAY`.
 
+## Cập nhật theo các registry đã có oracle (29/11/2026)
+
+11 bảng Q6, 22 factor Q4 theo Trực và hai phép nguồn Q5 (Giải Thần, Ngũ Ly/Trừ Thần) đã đưa số **rule trong code có phép đọc** lên **338/624 rule có nguồn gốc Q11**; **286** rule code Q11 chưa có method, **141** rule code không chứng minh được nguồn gốc nguyên bản Q11. Mọi mục vẫn **chưa được chứng nhận đủ nguyên văn**, và không phát hành ngày tốt. [Chi tiết Q5](d4-q5-shared-witness.md), [chi tiết Q6](d4-q11-q6-monthly-registry-witness.md).
+
 ## Kiểm thử và bước kế tiếp
 
 8 tests trong `q11-source-coverage-audit.spec.ts` đối chiếu danh mục 73, phân hoạch 38/35, số đếm các nhóm, bổ sung Q10, source admission, phương pháp được đọc và thiếu phương pháp, rule trùng/sai hoạt động và source bị chỉnh sửa/không xác minh. Bộ test **không** tạo một ngày tốt, không cộng điểm và không tuyên bố các quy tắc hiện có bao trùm toàn văn.
