@@ -1,6 +1,7 @@
 import { NgayDanSu, phanTichNgayDanSu, soSanhNgayDanSu } from '../calendar/civil-date';
 import { DANH_MUC_73_DUNG_SU_Q11 } from '../sources/hiep-ky-q11-73-sections';
 import { lapBoChungCuNguonQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
+import { ChungCuTungRuleQ11 } from './q11-native-fact-witness';
 
 /**
  * Date→book activities and book activity→candidate dates are TWO VIEWS
@@ -15,6 +16,8 @@ export interface ChungCuNguonTheoNgayQ11 {
   maMucCoChungCuNenNguon: readonly string[];
   /** At least one independently source-verified Q11 original Ji rule matched. */
   maMucCoChungCuKyNguon: readonly string[];
+  /** Sparse book-ordered source traces. These are RAW matched Yi/Ji rules, not annotations. */
+  chiTietMucCoChungCuNguon: readonly ChungCuTungRuleQ11[];
   /** Crosswalk absence is UNKNOWN, never a verified absence of auspiciousness. */
   soMucChuaCoQuyTacNguon: number;
   /** The status is never a calendar/day-selection verdict. */
@@ -28,6 +31,15 @@ export interface ChungCuNguonTheoViecQ11 {
   ngayCoChungCuNenNguon: readonly NgayDanSu[];
   /** Dates with at least one matching raw source-positive Ji witness. */
   ngayCoChungCuKyNguon: readonly NgayDanSu[];
+  /**
+   * Every input day, including days WITHOUT matched witnesses, keeps its
+   * original Q11 row with rule/source/condition trace and explicit unknowns.
+   * This is a projection of the SAME daily index; no second evaluator.
+   */
+  chiTietChungCuTheoNgay: readonly {
+    ngayDanSu: NgayDanSu;
+    mucNguon: ChungCuTungRuleQ11;
+  }[];
   /**
    * ALL dates stay undecided: a matching raw Yi rule is NOT a verified
    * auspicious date, and a missing Yi witness is NOT a verified negative.
@@ -88,6 +100,9 @@ export function traChungCuHaiChieuQ11(
     ngayDanSu: ngayDanSu[i]!,
     maMucCoChungCuNenNguon: bundle.q11.maMucCoNenChungCu,
     maMucCoChungCuKyNguon: bundle.q11.maMucCoKyChungCu,
+    chiTietMucCoChungCuNguon: bundle.q11.theoMuc.filter(
+      (row) => row.nenCoChungCu.length > 0 || row.kyCoChungCu.length > 0,
+    ),
     soMucChuaCoQuyTacNguon: bundle.q11.maMucChuaCoNguonRule.length,
     trangThai: 'CHUNG_CU_TUNG_RULE_Q11_CHUA_CAN_Q10',
   }));
@@ -102,6 +117,11 @@ export function traChungCuHaiChieuQ11(
         ngayCoChungCuKyNguon: theoNgay
           .filter((row) => row.maMucCoChungCuKyNguon.includes(muc.maMucNguon))
           .map((row) => row.ngayDanSu),
+        chiTietChungCuTheoNgay: bundles.map((bundle, i) => {
+          const mucNguon = bundle.q11.theoMuc.find((row) => row.maMucNguon === muc.maMucNguon);
+          if (!mucNguon) throw new Error('Mục Q11 biến mất khỏi chỉ mục nguồn');
+          return { ngayDanSu: ngayDanSu[i]!, mucNguon };
+        }),
         ngayChuaDuChungCuKetLuan: [...ngayDanSu],
       }
     : null;

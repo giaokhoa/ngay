@@ -182,6 +182,8 @@ Prototype không thay thế verification của engine.
 
 **TIẾN ĐỘ D4 KIỂM KÊ Q11 (29/11/2026):** [Kiểm kê rule đã có theo 73 mục, source Q11 đã khóa/nguồn ngoài Q11 và method được đọc/chưa được đọc](research/d4-q11-rule-implementation-coverage-audit.md); không suy số rule code thành phần trăm hoàn tất sách.
 
+**TIẾN ĐỘ D4 SOURCE TRACE HAI CHIỀU (29/11/2026):** [Cả tra ngày→việc và việc→ngày cùng mang theo chứng cứ từng rule Q11 Việt–Hán](research/d4-q11-dual-source-views.md), chỉ lọc cùng kết quả nguồn đã tính; một lần factor/ngày, không cấp ngày tốt khi thiếu Q10.
+
 **TIẾN ĐỘ D4 HAI CHIỀU TRA NGUỒN Q11 (29/11/2026):** [Hai cách tra cùng index 73 mục/1 factor pass cho mỗi ngày](research/d4-q11-dual-source-views.md); nguồn raw từng rule không được biến thành ngày chọn.
 
 **TIẾN ĐỘ D4 CONSISTENCY (29/11/2026):** [Cổng từ chối chứng cứ Q10/Q11 mâu thuẫn về ngày, múi giờ, thần sát, Trực, Sóc và Thổ vượng](research/d4-q10-q11-source-consistency-gate.md); không thăng cấp Q11 chưa đủ nguồn.
