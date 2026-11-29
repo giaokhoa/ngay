@@ -369,7 +369,7 @@ export function layChungCuTungRuleNguonQ11(
   };
 }
 
-function sourceRuleQ11DaKhoa(refs: readonly ThamChieuNguon[], tenHan: string): boolean {
+export function sourceRuleQ11DaKhoa(refs: readonly ThamChieuNguon[], tenHan: string): boolean {
   return (
     refs.length >= 2 &&
     refs.every((ref) => ref.quyen === 11 && ref.daXacMinh && ref.tenGoc === tenHan) &&

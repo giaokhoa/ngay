@@ -31,4 +31,5 @@ Hán Quyển 11 nói: \`鋪註萬年書則以事為經以神為緯選擇吉日�
 
 **Chặn bật production**: Q11 mới có chứng cứ từng rule của Q4–Q6, Trực, Can/Chi ngày, âm lịch và Thổ vượng; nhiều quy tắc/hợp điều kiện còn chưa có oracle. Q10 31 điều lệ, cân cát–hung/ngoại lệ \`遇德猶忌\` chưa hoàn thiện. Chỉ khi nguồn Nên/Kị gốc được giải và kiểm độc lập mới có cơ sở gắn nhãn ngày chọn.
 
-Xem [chỉ mục nguyên sách 73 Q11](d4-q11-one-book-index.md), [một bundle nguồn mỗi ngày](d4-q10-q11-one-day-source-bundle.md), [cổng nhất quán Q10/Q11](d4-q10-q11-source-consistency-gate.md) và [quyết định kiến trúc book-led](../decisions/0013-book-led-core-flows.md).
+Xem [kiểm kê rule/source Q11 chưa đủ](d4-q11-rule-implementation-coverage-audit.md),
+[chỉ mục nguyên sách 73 Q11](d4-q11-one-book-index.md), [một bundle nguồn mỗi ngày](d4-q10-q11-one-day-source-bundle.md), [cổng nhất quán Q10/Q11](d4-q10-q11-source-consistency-gate.md) và [quyết định kiến trúc book-led](../decisions/0013-book-led-core-flows.md).
