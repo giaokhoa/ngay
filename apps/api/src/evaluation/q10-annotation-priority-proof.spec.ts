@@ -5,6 +5,8 @@ import { layMucNguonQ11 } from '../sources/hiep-ky-q11-73-sections';
 import {
   DuKienPhoChuQ10,
   MUC_Q11_KHOAN_06,
+  KHOAN_CAN_TACH_TAC_VU_Q10,
+  QUAN_HE_CHAN_NEN_Q10,
   UU_TIEN_CHU_NEN_Q10,
   thuPhoChuNenKyQ10,
 } from './q10-annotation-priority-proof';
@@ -52,7 +54,7 @@ describe('D4 shadow — Q10 鋪註條例 khoản 02–06 theo đúng nguồn', (
       lyDo: 'CAT_THANG_KHONG_CHU_KY',
     });
     expect(input.chuKy).toBe(true);
-    expect(result.phamVi).toBe('SHADOW_Q10_KHOAN_02_06');
+    expect(result.phamVi).toBe('SHADOW_Q10_KHOAN_02_11_CO_GIOI_HAN');
   });
 
   it('PC04: gặp Đức vẫn Kị thì giữ Kị kể cả cát thắng', () => {
@@ -186,5 +188,116 @@ describe('D4 shadow — Q10 鋪註條例 khoản 02–06 theo đúng nguồn', (
     const keyed = (rows: readonly DuKienPhoChuQ10[]) =>
       [...rows].sort((a, b) => a.maMucNguon.localeCompare(b.maMucNguon));
     expect(keyed(one)).toEqual(keyed(two));
+  });
+});
+
+describe('D4 Q10 PC07–11: chỉ dùng điều kiện đã khóa, chặn nhóm việc chưa được tách', () => {
+  it('giữ nguyên lời sách PC07–11 theo Hán bản, không lấy chuỗi gộp làm một việc', () => {
+    const source = (n: number) => DIEU_LE_PHO_CHU_Q10.find((cl) => cl.so === n)?.nguyenVanHan;
+    expect(source(7)).toContain('天狗寅日忌祭祀不註宜求福祈嗣');
+    expect(source(8)).toContain('夘日忌穿井不註宜開渠壬日忌開渠不註宜穿井');
+    expect(source(9)).toContain('巳日忌出行不註宜出師遣使');
+    expect(source(10)).toContain('酉日忌宴㑹亦不註宜慶賜賞賀');
+    expect(source(11)).toContain('丁日忌剃頭亦不註宜整容');
+  });
+
+  it('PC07: đã xác minh điều kiện 天狗寅日 và Kị tế tự -> không chú Nên cầu phúc/cầu tự', () => {
+    const res = thuPhoChuNenKyQ10(
+      [mk(1, { phepCan: 'THEO_KY_KHONG_THEO_NEN', theoKyKhongTheoNghi: true }), mk(2), mk(3)],
+      [{ maKhoan: 'Q10:PHO_CHU_07', daKhoaNguCan: true }],
+    );
+    expect(tim(res, 1)).toMatchObject({ chuKy: true, coKyGoc: true });
+    expect(tim(res, 2)).toMatchObject({ chuNen: false, coNenGoc: true });
+    expect(tim(res, 3)).toMatchObject({ chuNen: false, coNenGoc: true });
+    expect(
+      res.vet.filter(
+        (e) => e.maKhoan === 'Q10:PHO_CHU_07' && e.lyDo === 'LUOC_CHU_NEN_KHI_KY_NGUON',
+      ),
+    ).toHaveLength(2);
+  });
+
+  it('PC10: ngày Dậu có Kị yến hội -> chỉ lược Nên khánh thưởng, không xóa Kị yến hội', () => {
+    const res = thuPhoChuNenKyQ10(
+      [mk(16, { phepCan: 'THEO_KY_KHONG_THEO_NEN', theoKyKhongTheoNghi: true }), mk(15)],
+      [{ maKhoan: 'Q10:PHO_CHU_10', daKhoaNguCan: true }],
+    );
+    expect(tim(res, 16)?.chuKy).toBe(true);
+    expect(tim(res, 15)?.chuNen).toBe(false);
+    expect(tim(res, 15)?.coNenGoc).toBe(true);
+    expect(res.vet).toContainEqual({
+      maKhoan: 'Q10:PHO_CHU_10',
+      maMucNguon: 'Q11:SECTION_15',
+      lyDo: 'LUOC_CHU_NEN_KHI_KY_NGUON',
+    });
+  });
+
+  it('PC07/10 không tự chạy vì thiếu một condition input mặc định', () => {
+    const input = [
+      mk(1, { phepCan: 'THEO_KY_KHONG_THEO_NEN', theoKyKhongTheoNghi: true }),
+      mk(2),
+      mk(3),
+    ];
+    const res = thuPhoChuNenKyQ10(input);
+    expect(tim(res, 2)?.chuNen).toBe(true);
+    expect(tim(res, 3)?.chuNen).toBe(true);
+    expect(res.vet.some((x) => x.maKhoan === 'Q10:PHO_CHU_07')).toBe(false);
+  });
+
+  it('trigger chưa khóa hoặc nguồn không còn ghi Kị thì giữ nguyên Nên', () => {
+    const input = [
+      mk(1, { phepCan: 'THEO_KY_KHONG_THEO_NEN', theoKyKhongTheoNghi: true }),
+      mk(2),
+      mk(3),
+    ];
+    const uncertain = thuPhoChuNenKyQ10(input, [
+      { maKhoan: 'Q10:PHO_CHU_07', daKhoaNguCan: false },
+    ]);
+    expect(tim(uncertain, 2)?.chuNen).toBe(true);
+    expect(uncertain.vet.some((v) => v.lyDo === 'CHUA_KHOA_NGU_CAN')).toBe(true);
+
+    const sourceSuppressed = thuPhoChuNenKyQ10(
+      [mk(1), mk(2), mk(3)],
+      [{ maKhoan: 'Q10:PHO_CHU_07', daKhoaNguCan: true }],
+    );
+    expect(tim(sourceSuppressed, 1)?.chuKy).toBe(false);
+    expect(tim(sourceSuppressed, 2)?.chuNen).toBe(true);
+  });
+
+  it('không tạo target Q11 nếu không có trạng thái verified của việc đó', () => {
+    const res = thuPhoChuNenKyQ10(
+      [mk(16, { phepCan: 'THEO_KY_KHONG_THEO_NEN', theoKyKhongTheoNghi: true })],
+      [{ maKhoan: 'Q10:PHO_CHU_10', daKhoaNguCan: true }],
+    );
+    expect(res.trangThai).toHaveLength(1);
+    expect(res.vet).toContainEqual({
+      maKhoan: 'Q10:PHO_CHU_10',
+      maMucNguon: 'Q11:SECTION_15',
+      lyDo: 'CHUA_KHOA_NGU_CAN',
+    });
+  });
+
+  it('PC08/09/11 phải tách hành vi con trước khi chạy, không map tùy tiện vào section gộp', () => {
+    expect(KHOAN_CAN_TACH_TAC_VU_Q10.map((item) => item.maKhoan)).toEqual([
+      'Q10:PHO_CHU_08',
+      'Q10:PHO_CHU_09',
+      'Q10:PHO_CHU_11',
+    ]);
+    expect(KHOAN_CAN_TACH_TAC_VU_Q10.every((item) => item.chanRuntime)).toBe(true);
+    expect(KHOAN_CAN_TACH_TAC_VU_Q10[0]?.nhomHan).toEqual(['開渠', '穿井']);
+    expect(KHOAN_CAN_TACH_TAC_VU_Q10[2]?.nhomHan).toEqual(['剃頭', '整容']);
+    expect(QUAN_HE_CHAN_NEN_Q10).toHaveLength(2);
+    expect(QUAN_HE_CHAN_NEN_Q10[0]?.maNenBiChan).toEqual(['Q11:SECTION_02', 'Q11:SECTION_03']);
+  });
+
+  it('triggers Q10 không được cấp hai lần cho một quy tắc', () => {
+    expect(() =>
+      thuPhoChuNenKyQ10(
+        [mk(15)],
+        [
+          { maKhoan: 'Q10:PHO_CHU_10', daKhoaNguCan: false },
+          { maKhoan: 'Q10:PHO_CHU_10', daKhoaNguCan: true },
+        ],
+      ),
+    ).toThrow('Trùng trigger Q10');
   });
 });

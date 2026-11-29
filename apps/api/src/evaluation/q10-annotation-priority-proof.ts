@@ -17,6 +17,7 @@ export type PhepCanCatHungQ10 =
   | 'CAT_THANG_HUNG_THEO_NEN'
   | 'CAT_HUNG_CAN_BANG_KHONG_CHU'
   | 'CAT_HUNG_CAN_BANG_CO_NEN'
+  | 'THEO_KY_KHONG_THEO_NEN'
   | 'CHUA_KHOA_PHEP_CAN';
 
 export interface DuKienPhoChuQ10 {
@@ -40,6 +41,9 @@ export type LyDoPhoChuQ10 =
   | 'CAT_THANG_KHONG_CHU_KY'
   | 'CAT_HUNG_CAN_KHONG_CHU'
   | 'CAT_HUNG_CAN_CO_NEN_RIENG'
+  | 'THEO_KY_CHU_KY'
+  | 'LUOC_CHU_NEN_KHI_KY_NGUON'
+  | 'CHUA_KHOA_NGU_CAN'
   | 'CAT_THAN_KHOAN_06_KHONG_CHU_KY'
   | 'DUC_VAN_KY_GIU_KY'
   | 'THEO_KY_GIU_KY'
@@ -58,7 +62,7 @@ export interface KetQuaPhoChuNenKyQ10 {
   trangThai: readonly DuKienPhoChuQ10[];
   vet: readonly VetPhoChuCoNguonQ10[];
   /** This is never a production rule activation or a day-selection decision. */
-  phamVi: 'SHADOW_Q10_KHOAN_02_06';
+  phamVi: 'SHADOW_Q10_KHOAN_02_11_CO_GIOI_HAN';
 }
 
 /** Q10 PC06 lists exactly these 8 original-book usages. */
@@ -87,6 +91,58 @@ export const UU_TIEN_CHU_NEN_Q10 = [
   },
 ] as const;
 
+/**
+ * PC07/PC10 suppress an 宜 note when a specifically related taboo is active.
+ * These booleans MUST be supplied by a separately source-locked condition
+ * engine; the raw clause does NOT license guessing Tian Gou / Yin or You dates.
+ */
+export type KhoanChanNenQ10 = 'Q10:PHO_CHU_07' | 'Q10:PHO_CHU_10';
+export interface NguCanKhoaQ10 {
+  maKhoan: KhoanChanNenQ10;
+  daKhoaNguCan: boolean;
+}
+
+export const QUAN_HE_CHAN_NEN_Q10 = [
+  {
+    maKhoan: 'Q10:PHO_CHU_07',
+    maKyNguon: 'Q11:SECTION_01', // 祭祀
+    maNenBiChan: ['Q11:SECTION_02', 'Q11:SECTION_03'], // Q10 求福/祈嗣, Q11 祈福/求嗣
+    dieuKienNguonHan: '天狗寅日忌祭祀',
+  },
+  {
+    maKhoan: 'Q10:PHO_CHU_10',
+    maKyNguon: 'Q11:SECTION_16', // 宴會
+    maNenBiChan: ['Q11:SECTION_15'], // 慶賜賞賀
+    dieuKienNguonHan: '酉日忌宴㑹',
+  },
+] as const;
+
+/**
+ * PC08/09/11 refer to sub-actions within combined Q11 sections.
+ * They remain source inventory ONLY until split IDs + AND/OR conditions
+ * have been checked against the Vietnamese and Han originals.
+ */
+export const KHOAN_CAN_TACH_TAC_VU_Q10 = [
+  {
+    maKhoan: 'Q10:PHO_CHU_08',
+    nhomHan: ['開渠', '穿井'],
+    maMucNguonLienQuan: ['Q11:SECTION_56'],
+    chanRuntime: true,
+  },
+  {
+    maKhoan: 'Q10:PHO_CHU_09',
+    nhomHan: ['出行', '出師', '遣使'],
+    maMucNguonLienQuan: ['Q11:SECTION_19', 'Q11:SECTION_22'],
+    chanRuntime: true,
+  },
+  {
+    maKhoan: 'Q10:PHO_CHU_11',
+    nhomHan: ['剃頭', '整容'],
+    maMucNguonLienQuan: ['Q11:SECTION_34'],
+    chanRuntime: true,
+  },
+] as const;
+
 const CAT_THAN_06 = new Set<string>(MUC_Q11_KHOAN_06);
 const MUC_Q11 = new Set<string>(DANH_MUC_73_DUNG_SU_Q11.map((m) => m.maMucNguon));
 
@@ -107,6 +163,13 @@ function kiemTraDauVao(inputs: readonly DuKienPhoChuQ10[]): void {
     ) {
       throw new Error(`Phép cân có Nên hiện chỉ khóa theo Q10 khoản 25: ${row.maMucNguon}`);
     }
+    if (
+      row.daKhoaNguon &&
+      row.phepCan === 'THEO_KY_KHONG_THEO_NEN' &&
+      (!row.theoKyKhongTheoNghi || !row.coKyGoc)
+    ) {
+      throw new Error(`Theo Kị không theo Nên phải có chứng cứ Kị: ${row.maMucNguon}`);
+    }
     if (row.daKhoaNguon && row.chuNen && !row.coNenGoc) {
       throw new Error(`Không được ghi Nên thiếu chứng cứ nguồn: ${row.maMucNguon}`);
     }
@@ -122,8 +185,16 @@ function kiemTraDauVao(inputs: readonly DuKienPhoChuQ10[]): void {
   }
 }
 
-export function thuPhoChuNenKyQ10(inputs: readonly DuKienPhoChuQ10[]): KetQuaPhoChuNenKyQ10 {
+export function thuPhoChuNenKyQ10(
+  inputs: readonly DuKienPhoChuQ10[],
+  nguCan: readonly NguCanKhoaQ10[] = [],
+): KetQuaPhoChuNenKyQ10 {
   kiemTraDauVao(inputs);
+  const unique = new Set(nguCan.map((item) => item.maKhoan));
+  if (unique.size !== nguCan.length) throw new Error('Trùng trigger Q10');
+  if (nguCan.some((item) => !QUAN_HE_CHAN_NEN_Q10.some((rule) => rule.maKhoan === item.maKhoan))) {
+    throw new Error('Trigger Q10 chưa có phép biên dịch nguồn');
+  }
   const map = new Map(inputs.map((row) => [row.maMucNguon, { ...row }]));
   const vet: VetPhoChuCoNguonQ10[] = [];
 
@@ -144,6 +215,10 @@ export function thuPhoChuNenKyQ10(inputs: readonly DuKienPhoChuQ10[]): KetQuaPho
       row.chuNen = false;
       row.chuKy = false;
       log('Q10:PHO_CHU_05', row.maMucNguon, 'CAT_HUNG_CAN_KHONG_CHU');
+    } else if (row.phepCan === 'THEO_KY_KHONG_THEO_NEN') {
+      row.chuNen = false;
+      row.chuKy = row.coKyGoc;
+      log('Q10:PHO_CHU_01', row.maMucNguon, 'THEO_KY_CHU_KY');
     } else {
       // Q10-25 explicitly allows balanced days with 宜安葬/宜啟攢.
       // No generic PC05 suppression here; the target relation decides what 忌 to omit.
@@ -190,9 +265,35 @@ export function thuPhoChuNenKyQ10(inputs: readonly DuKienPhoChuQ10[]): KetQuaPho
     }
   }
 
+  // PC07 and PC10: a verified taboo of source activity can suppress only
+  // the stated 宜 annotation(s) of related targets. Does NOT erase raw 宜/忌.
+  for (const rule of QUAN_HE_CHAN_NEN_Q10) {
+    const nguCanDaGui = nguCan.find((item) => item.maKhoan === rule.maKhoan);
+    if (!nguCanDaGui) continue;
+
+    const nguon = map.get(rule.maKyNguon);
+    for (const maDich of rule.maNenBiChan) {
+      const dich = map.get(maDich);
+      if (
+        !nguCanDaGui.daKhoaNguCan ||
+        !nguon?.daKhoaNguon ||
+        !dich?.daKhoaNguon ||
+        nguon.phepCan === 'CHUA_KHOA_PHEP_CAN' ||
+        dich.phepCan === 'CHUA_KHOA_PHEP_CAN'
+      ) {
+        log(rule.maKhoan, maDich, 'CHUA_KHOA_NGU_CAN');
+      } else if (!nguon.coKyGoc || !nguon.chuKy || !dich.chuNen) {
+        log(rule.maKhoan, maDich, 'KHONG_DU_DIEU_KIEN');
+      } else {
+        dich.chuNen = false;
+        log(rule.maKhoan, maDich, 'LUOC_CHU_NEN_KHI_KY_NGUON');
+      }
+    }
+  }
+
   return {
     trangThai: [...map.values()],
     vet,
-    phamVi: 'SHADOW_Q10_KHOAN_02_06',
+    phamVi: 'SHADOW_Q10_KHOAN_02_11_CO_GIOI_HAN',
   };
 }
