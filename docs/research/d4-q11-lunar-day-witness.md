@@ -35,4 +35,5 @@ Các điều kiện Q11 còn lại (phần việc con, Thổ vượng, Sóc–Hu
 
 **Chưa có:** full Q11 nguyên bản và full 31 điều lệ Q10, phép cân cát–hung và Q33/Q34 theo ngữ cảnh. Không dùng witness `NGAY_AM` để tự tạo `DuKienPhoChuQ10` có `daKhoaNguon=true`.
 
-Xem [Can Chi ngày Q11](d4-q11-day-stem-branch-witness.md), [Thập nhị Trực Q11](d4-q11-twelve-officer-witness.md), [bundle cùng ngày Q10/Q11](d4-q10-q11-one-day-source-bundle.md).
+Xem [Thổ Vượng nguồn Q11 theo Tứ Lập](d4-q11-earth-reign-witness.md),
+[Can Chi ngày Q11](d4-q11-day-stem-branch-witness.md), [Thập nhị Trực Q11](d4-q11-twelve-officer-witness.md), [bundle cùng ngày Q10/Q11](d4-q10-q11-one-day-source-bundle.md).
