@@ -30,4 +30,5 @@ Cùng object `NguCanPhoChuQ10` nay có thể chứa **chứng cứ ngày Khai PC
 
 **Vẫn chỉ SHADOW:** Các Q11 source facts trong test PC15 được cấp bằng fixture tổng hợp; date/factor oracle không tự động suy ra `宜宣政事` của ngày ấy. Chưa giải full Q10/11 precedence, PC16 Nguyệt yếm, PC28 ngoại lệ Kị, và không thay các API production `calendar/date-selection`.
 
-Xem [chứng cứ PC27 ngày thực](d4-q10-pc27-real-day-evidence.md), [Q10 PC15 projection](d4-q10-pc15-annotation-rename.md), [context Q10 dùng chung](d4-q10-single-context-contract.md).
+Xem [cùng factor service hiện cấp Nguyệt yếm PC16 có nguồn Q4](d4-q10-pc16-real-day-evidence.md),
+[chứng cứ PC27 ngày thực](d4-q10-pc27-real-day-evidence.md), [Q10 PC15 projection](d4-q10-pc15-annotation-rename.md), [context Q10 dùng chung](d4-q10-single-context-contract.md).

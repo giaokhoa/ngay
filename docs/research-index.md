@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q10 Nguyệt yếm ngày thực:** [Dùng bộ thần sát Q4/Hán–Việt, chứng cứ PC16 trong cùng context PC15/PC27](research/d4-q10-pc16-real-day-evidence.md). Chưa tự tạo Nên Q11.
+
 > **D4 Q10 Vãng vong ngày thực:** [Dùng factor service Q6, oracle 12×12, source Việt–Hán để cấp PC15 vào cùng ngày Khai PC27](research/d4-q10-pc15-real-day-evidence.md). Không dựng Nên nguồn Q11.
 
 > **D4 chứng cứ ngày Khai thực tế:** [Dùng cùng calendar service + Q4 12×12, bảo vệ ngày giao tiết không xác minh cả ngày](research/d4-q10-pc27-real-day-evidence.md). Chỉ cấp context PC27, chưa có Q11 facts thực tế.
