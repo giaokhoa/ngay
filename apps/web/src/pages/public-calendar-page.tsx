@@ -9,6 +9,7 @@ import {
   layKiemKeCodeNguonQ11,
   layDanhMucHiepKy,
 } from '../api/book';
+import { TraChungCuNguonQ11TheoNgay } from '../components/q11-day-source-explorer';
 import { DuKienNgayLichApi, DuKienThangLichApi, layDuKienThang } from '../api/calendar';
 import { DUONG_DAN } from '../routes';
 
@@ -493,6 +494,7 @@ export function TrangTraCuu() {
                               'Đang tải kiểm kê quy tắc đã mã hóa; không phải kết luận theo ngày…'}
                           </p>
                         )}
+                        <TraChungCuNguonQ11TheoNgay muc={mucQ11.muc} />
                         <ol>
                           {mucQ11.muc.map((muc, i) => (
                             <li key={muc.maMucNguon}>

@@ -72,6 +72,96 @@ export async function layKiemKeCodeNguonQ11(
   return data;
 }
 
+/** A matched original Q11 clause is evidence, NOT a verified auspicious day. */
+export interface ChungCuNguonRuleCongKhaiQ11Api {
+  maRule: string;
+  loaiDieuKien: string;
+  maYeuTo?: string;
+  tacDong: 'NEN' | 'KY';
+  nguonQ11: readonly {
+    loaiNguon: string;
+    quyen: number;
+    trang?: number;
+    muc?: string;
+    tenGoc?: string;
+    ghiChu?: string;
+    daXacMinh: boolean;
+  }[];
+  nguonYeuTo: readonly {
+    loaiNguon: string;
+    quyen: number;
+    trang?: number;
+    tenGoc?: string;
+    ghiChu?: string;
+    daXacMinh: boolean;
+  }[];
+  nguonLich?: readonly string[];
+}
+export interface MucChungCuTheoNgayQ11Api {
+  maMucNguon: string;
+  tenHan: string;
+  soDieuKienNenNguon: number;
+  soDieuKienKyNguon: number;
+  duocKetLuanNgay: false;
+}
+export interface ChungCuNgayQ11Api {
+  ngayDanSu: string;
+  muiGio: string;
+  phamVi: 'CHUNG_CU_NGUON_GOC_Q11_CHUA_PHO_CHU_Q10';
+  trangThaiKetLuan: 'CHUA_DU_CHUNG_CU_KET_LUAN_THEO_SACH';
+  duocKetLuanNgay: false;
+  mucCoChungCuTungRule: readonly MucChungCuTheoNgayQ11Api[];
+  soMucChuaCoCrosswalk: number;
+  chiTietMucDaChon:
+    | (MucChungCuTheoNgayQ11Api & {
+        nenNguonTungRule: readonly ChungCuNguonRuleCongKhaiQ11Api[];
+        kyNguonTungRule: readonly ChungCuNguonRuleCongKhaiQ11Api[];
+        soRuleChuaDuNguon: number;
+        soRuleChuaDuPhuongPhap: number;
+        lyDoChuaDuKetLuan: readonly string[];
+      })
+    | null;
+  maKhoanQ10BiChanNguon: readonly string[];
+}
+export async function layChungCuNguonQ11TheoNgay(
+  ngayDanSu: string,
+  maMucNguon?: string,
+  muiGio = 'Asia/Ho_Chi_Minh',
+  signal?: AbortSignal,
+): Promise<ChungCuNgayQ11Api> {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ngayDanSu)) {
+    throw new Error('Ngày phải có định dạng YYYY-MM-DD');
+  }
+  const search = new URLSearchParams({ ngayDanSu, muiGio });
+  if (maMucNguon) search.set('maMucNguon', maMucNguon);
+  const response = await fetch('/book/volumes/11/day-source-evidence?' + search.toString(), {
+    signal,
+  });
+  if (!response.ok) throw new Error(`Không tra được chứng cứ ngày (HTTP ${response.status})`);
+  const result = (await response.json()) as ChungCuNgayQ11Api;
+  if (
+    result.ngayDanSu !== ngayDanSu ||
+    result.muiGio !== muiGio ||
+    result.phamVi !== 'CHUNG_CU_NGUON_GOC_Q11_CHUA_PHO_CHU_Q10' ||
+    result.trangThaiKetLuan !== 'CHUA_DU_CHUNG_CU_KET_LUAN_THEO_SACH' ||
+    result.duocKetLuanNgay !== false ||
+    !Array.isArray(result.mucCoChungCuTungRule) ||
+    !Array.isArray(result.maKhoanQ10BiChanNguon) ||
+    !Number.isInteger(result.soMucChuaCoCrosswalk) ||
+    result.mucCoChungCuTungRule.some(
+      (row) => row.duocKetLuanNgay !== false || row.soDieuKienNenNguon + row.soDieuKienKyNguon <= 0,
+    ) ||
+    (maMucNguon && result.chiTietMucDaChon?.maMucNguon !== maMucNguon) ||
+    (!maMucNguon && result.chiTietMucDaChon !== null) ||
+    (result.chiTietMucDaChon &&
+      (result.chiTietMucDaChon.duocKetLuanNgay !== false ||
+        !Array.isArray(result.chiTietMucDaChon.lyDoChuaDuKetLuan) ||
+        result.chiTietMucDaChon.lyDoChuaDuKetLuan.length < 2))
+  )
+    throw new Error('Kết quả nguồn Q11 không xác nhận trạng thái chưa đủ kết luận');
+  return result;
+}
+
 /** Cùng một tác phẩm Hiệp Kỷ, trạng thái nguồn lấy từ registry API. */
 export interface QuyenCongKhaiApi {
   quyen: number;

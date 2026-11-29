@@ -9,6 +9,7 @@ import { SucKhoeController } from './health/health.controller';
 import { KhoTriThucModule } from './knowledge/knowledge.module';
 import { QuanSatModule } from './observability/observability.module';
 import { SachHiepKyController } from './sources/book-public.controller';
+import { ChungCuNguonQ11CongKhaiController } from './sources/book-day-evidence.controller';
 import { TrangThaiTrienKhaiNguonController } from './sources/book-implementation-evidence.controller';
 
 @Module({
@@ -21,6 +22,11 @@ import { TrangThaiTrienKhaiNguonController } from './sources/book-implementation
     KhoTriThucModule,
     QuanSatModule,
   ],
-  controllers: [SucKhoeController, SachHiepKyController, TrangThaiTrienKhaiNguonController],
+  controllers: [
+    SucKhoeController,
+    SachHiepKyController,
+    TrangThaiTrienKhaiNguonController,
+    ChungCuNguonQ11CongKhaiController,
+  ],
 })
 export class UngDungModule {}
