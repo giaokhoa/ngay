@@ -43,11 +43,13 @@ trang in **839** (Dụng sự), Hán pinned Q10 `鋪註條例`
    gồm ba trạng thái UNKNOWN/VERIFIED_NO/VERIFIED_YES để chặn chú Nên
    ở bốn nhóm công vụ và đổi chữ **Tuyên** thành **Bố** nếu đủ Nên.
    Cả hai là projection chú lịch, không tạo Nên gốc.
-7. Chỉ trả `chuKy`/phô chú được sửa vào source-section
+7. PC27 hạn chế chú Nên Phá thổ/An táng/Khải toản khi ngày Khai
+   đã xác minh; **không xóa Kị** vì ngoại lệ 遇忌 chưa được khóa.
+8. Chỉ trả `chuKy`/phô chú được sửa vào source-section
    record; `coNenGoc`, `coKyGoc`, `daKhoaNguon`,
    `phepCan` giữ nguyên. Tách dấu vết **nền, canonical-use,
    source-section**, điều kiện Nguyệt yếm và phép đổi nhãn để tránh nhập nhằng ID.
-8. `giuKyChuyenBiet` hiện được nối **chỉ từ 遇德猶忌**.
+9. `giuKyChuyenBiet` hiện được nối **chỉ từ 遇德猶忌**.
    “Theo Kị không theo Nên” thông thường không tự
    coi là một Kị chuyên biệt bất khả vượt; PC23 `專忌`
    còn cần phép xác minh độc lập.
