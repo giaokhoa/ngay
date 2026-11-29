@@ -521,7 +521,9 @@ export function layChungCuTungRuleNguonQ11(
             ? 'TRUC:' + trace.maTruc
             : trace.loaiDieuKien === 'YEU_TO'
               ? 'YEU_TO:' + trace.maYeuTo
-              : 'OTHER:' + trace.maRule,
+              : trace.loaiDieuKien === 'CHI_NGAY'
+                ? 'CHI_NGAY:' + trace.maChiNgay
+                : 'OTHER:' + trace.maRule,
         )
         .sort();
     if (!muc.maVerticalHienTai) {
