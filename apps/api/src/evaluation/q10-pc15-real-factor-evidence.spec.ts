@@ -54,7 +54,7 @@ describe('Q10 PC15: ngày thực tế → Vãng Vong Q6 → đổi nhãn trong m
         ),
       ).toBe(true);
       expect(day.nguCan.ngayKhaiPC27).toEqual(day.ngay.nguCan.ngayKhaiPC27);
-      expect(day.phamVi).toBe('CHUNG_CU_LICH_Q10_PC15_PC27_CHUA_PHO_CHU_Q11');
+      expect(day.phamVi).toBe('CHUNG_CU_LICH_Q10_PC15_PC16_PC27_CHUA_PHO_CHU_Q11');
       expect(day).not.toHaveProperty('ngayTot');
     }
   });
@@ -89,7 +89,7 @@ describe('Q10 PC15: ngày thực tế → Vãng Vong Q6 → đổi nhãn trong m
     expect(day).toBeDefined();
     expect(day?.nguCan.doiNhan).toBeUndefined();
     const out = thuKernelPhoChuQ10Shadow([tao(12)], day!.nguCan);
-    expect(out.vetDoiNhanNen).toEqual([]);
+    expect(out.vetDoiNhanNen.filter((x) => x.maKhoan === 'Q10:PHO_CHU_15')).toEqual([]);
     expect(out.trangThai[0]?.chuNen).toBe(true);
   });
 
@@ -103,7 +103,11 @@ describe('Q10 PC15: ngày thực tế → Vãng Vong Q6 → đổi nhãn trong m
       expect(day.vangVong.tinhTrang).toBe('CHUA_XAC_MINH_GIAO_TIET');
       expect(day.nguCan.doiNhan).toBeUndefined();
       expect(day.nguCan.ngayKhaiPC27?.tinhTrang).toBe('CHUA_XAC_MINH');
-      expect(thuKernelPhoChuQ10Shadow([tao(12)], day.nguCan).vetDoiNhanNen).toEqual([]);
+      expect(
+        thuKernelPhoChuQ10Shadow([tao(12)], day.nguCan).vetDoiNhanNen.filter(
+          (x) => x.maKhoan === 'Q10:PHO_CHU_15',
+        ),
+      ).toEqual([]);
     }
   });
 

@@ -61,6 +61,7 @@ Q11 gộp, và oracle độc lập cho ngày cụ thể.
 không có đường nào tự lấy từ production. Tất cả vẫn
 **SHADOW**; không sửa API trả kết luận chọn ngày.
 
-Xem [31 clause Q10](d1-q10-pho-chu-clause-matrix.md),
+Xem [bộ dựng chứng cứ Nguyệt yếm từ ngày thực](d4-q10-pc16-real-day-evidence.md),
+[31 clause Q10](d1-q10-pho-chu-clause-matrix.md),
 [projection PC15](d4-q10-pc15-annotation-rename.md),
 [kernel shadow chung](d4-unified-annotation-shadow.md).
