@@ -188,6 +188,8 @@ Prototype không thay thế verification của engine.
 
 **D4 HỢP NHẤT PHẠM VI NGÀY Q10 PC09/PC11 (29/11/2026):** [Dùng cùng AST Can/Chi ngày Q10/Q11 để chứng minh nguyên văn ngày Tỵ Kị xuất hành → không chú Nên xuất sư/khiển sứ, ngày Đinh Kị cạo tóc → không chú Nên chỉnh dung](research/d4-q10-pc09-pc11-source-day-scope.md). 3 liên hệ từ 2 khoản Phô chú, giữ việc con ở §19/22/34, một calendar/factor pass/ngày và chiếu hai chiều. **Không kích hoạt** bỏ chú Nên khi Q10 còn thiếu phép cân/ngoại lệ toàn sách.
 
+**D4 PC10 NGÀY DẬU KỊ YẾN TIỆC (29/11/2026):** [Việt T1 tr.835/848, Hán Q10 74b và Q11 §§15/16](research/d4-q10-pc10-banquet-award-source-day-scope.md). Cùng kernel PC09/10/11, bốn quan hệ từ ba khoản, 60 Can Chi và 365 ngày; chưa thực thi phô chú. Q11 7/73 full text; 6/73 full dated stable; Q10 0/31 full-day.
+
 **D4 §48 DỌI, LỢP NÓC NHÀ TRANH — CHỨNG MINH Q10/Q6/Q11 (29/11/2026):** [Q11 Việt T1 tr.856/Hán WYG_011-19b: Kị 天火 + 午日, không Nên; Q10 Tai Sát–Thiên Hỏa Việt p800/Hán WYG_010-40b, Q6 Tai Sát Việt p486](research/d4-q11-roof-cover-section-48.md). Một compiler nguồn chung thêm điều kiện `CHI_NGAY`; 720 tổ hợp, 365 ngày, 36 mốc giao tiết theo 3 zone; mọi Kị nguyên gốc không nâng thành phán ngày. **7/73 full Q11 text, 6/73 full dated Q11 predicates ổn định, Q10 0/31 full-day oracle**.
 
 **D4 §30 TỪ XA VỀ — CÙNG MỘT COMPILER ĐÃ ĐỦ NGUỒN Q11 (29/11/2026):** [Việt T1 tr.852, Hán Q11 WYG_011-15a: không Nên, Kị 月厭 Q4/歸忌 Q6; đối chiếu nguồn bảng hai quyển](research/d4-q11-return-home-section-30.md). 720 cặp tháng×Can Chi, 365 ngày, giao tiết 3 zone; 0 raw rule/vertical giả, 0 ngày phán. **6/73 Q11 đủ song bản**, **5/73 đủ ngày ổn định**, **Q10 0/31 full-day oracle**.

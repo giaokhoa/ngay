@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q10 PC10 NGÀY DẬU / YẾN TIỆC — CHÚC MỪNG:** [Việt T1 tr.835 và 848; Hán WYG_010-74b / Q11 §§15–16](research/d4-q10-pc10-banquet-award-source-day-scope.md). Có bốn quan hệ ở cùng kernel PC09/10/11, nhưng chỉ là chứng cứ ngày và phạm vi; không thực thi bỏ Nên hay chọn ngày.
+
 > **D4 §48 苫蓋 — DỌI, LỢP NÓC NHÀ TRANH:** [Việt T1 p856, Hán Q11 WYG_011-19b: Kị 天火/Thiên Hỏa và 午日/Ngọ nhật; Q10 Việt p800/Hán 40b đồng nhất việc và tên Tai Sát; Q6 Việt p486 khóa bảng tháng/ngày](research/d4-q11-roof-cover-section-48.md). **7/73 Q11 trọn văn bản**, **6/73 đủ điều kiện nguồn trên ngày ổn định**, 0/31 Q10 full-day oracle. Không tạo vertical mới hoặc cho ngày tốt từ vắng Kị.
 
 > **D4 §30 遠迴 / TỪ XA VỀ — FULL Q11 NGUỒN KHÔNG VERTICAL:** [Việt T1 p852, Hán Q11 WYG_011-15a: không có dòng Nên, chỉ Kị 月厭 Q4 và 歸忌 Q6; cả hai bảng Việt/Hán đã khóa, 720 trường hợp + 365 ngày + giao tiết ba múi giờ](research/d4-q11-return-home-section-30.md). **6/73 trọn chữ Q11**, **5/73 đủ các điều kiện Q11 trong ngày ổn định**, Q10 **0/31 full-day oracle**, không khuyên chọn ngày. Lời kết Hán nói rõ `除所忌之外無日不宜也` nhưng không mở quyền phô chú.

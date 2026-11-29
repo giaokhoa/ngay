@@ -397,19 +397,19 @@ export function kiemTraCauGhepNguonQ11(
 /** Q10 PC09 and PC11 are source-day predicates with explicit SUBACTIVITY
  * scope. They have NO permission to delete original Yi or choose a day. */
 export interface QuanHeCanChiNguonPC09PC11Api {
-  maKhoanQ10: 'Q10:PHO_CHU_09' | 'Q10:PHO_CHU_11';
-  maMucKyNguonQ11: 'Q11:SECTION_19' | 'Q11:SECTION_34';
-  maMucDichQ11: 'Q11:SECTION_19' | 'Q11:SECTION_22' | 'Q11:SECTION_34';
-  viecConKyHan: '出行' | '剃頭';
-  viecConDichKhongChuNenHan: '出師' | '遣使' | '整容';
+  maKhoanQ10: 'Q10:PHO_CHU_09' | 'Q10:PHO_CHU_10' | 'Q10:PHO_CHU_11';
+  maMucKyNguonQ11: 'Q11:SECTION_19' | 'Q11:SECTION_16' | 'Q11:SECTION_34';
+  maMucDichQ11: 'Q11:SECTION_19' | 'Q11:SECTION_22' | 'Q11:SECTION_15' | 'Q11:SECTION_34';
+  viecConKyHan: '出行' | '宴㑹' | '剃頭';
+  viecConDichKhongChuNenHan: '出師' | '遣使' | '慶賜賞賀' | '整容';
   chuThaoTacQ10Han: string;
   viTriThaoTacTrongKhoanQ10: number;
-  chuDieuKienKyQ11Han: '巳日' | '丁日';
+  chuDieuKienKyQ11Han: '巳日' | '酉日' | '丁日';
   viTriTrongDoanKyQ11: number;
-  dieuKien: { loai: 'CHI_NGAY'; chi: 'TI' } | { loai: 'CAN_NGAY'; can: 'DINH' };
+  dieuKien: { loai: 'CHI_NGAY'; chi: 'TI' | 'DAU' } | { loai: 'CAN_NGAY'; can: 'DINH' };
   ketQuaDieuKienNgayNguon: 'KHOP_DIEU_KIEN' | 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
   trangHanQ10: '74a' | '74b';
-  trangHanQ11: '11a' | '15b';
+  trangHanQ11: '11a' | '10b' | '15b';
   trangVietQ10: 835;
   phamVi: 'PC09_PC11_CHI_DOI_CHIEU_NGAY_VA_PHAM_VI_CHUA_PHO_CHU';
   duocPhepBoChuNen: false;
@@ -927,12 +927,12 @@ function kiemTraVetTronMucQ11(detail: NonNullable<ChungCuNgayQ11Api['chiTietMucD
 
 /**
  * Original Q10 CanChi scoped operations: exactly three target-edges
- * from TWO original Hán Q10 paragraphs and TWO original Q11 Ji tokens.
+ * from THREE original Hán Q10 paragraphs and THREE original Q11 Ji tokens.
  * Source-check only: even a TRUE Chi-Tỵ / Can-Đinh does NOT execute
  * an annotation or create a raw Ji for a new activity.
  */
 export function kiemTraQuanHePC09PC11(rows: readonly QuanHeCanChiNguonPC09PC11Api[]): boolean {
-  if (!Array.isArray(rows) || rows.length !== 3) return false;
+  if (!Array.isArray(rows) || rows.length !== 4) return false;
   const originals = [
     {
       q10: 'Q10:PHO_CHU_09',
@@ -961,6 +961,20 @@ export function kiemTraQuanHePC09PC11(rows: readonly QuanHeCanChiNguonPC09PC11Ap
       sourceJi: '忌月破平日收日閉日劫煞災煞月煞月刑月厭大時天吏天賊四廢五墓往亡巳日',
       condition: { loai: 'CHI_NGAY', chi: 'TI' },
       sourceText: '凡巳日忌出行不註宜出師遣使',
+    },
+    {
+      q10: 'Q10:PHO_CHU_10',
+      source: 'Q11:SECTION_16',
+      target: 'Q11:SECTION_15',
+      viecKy: '宴㑹',
+      viecDich: '慶賜賞賀',
+      token: '酉日',
+      hanQ10: '74b',
+      hanQ11: '10b',
+      operation: '酉日忌宴㑹亦不註宜慶賜賞賀',
+      sourceJi: '忌月破平日收日閉日劫煞災煞月煞月刑月害月厭四廢五離酉日',
+      condition: { loai: 'CHI_NGAY', chi: 'DAU' },
+      sourceText: '凡酉日忌宴㑹亦不註宜慶賜賞賀',
     },
     {
       q10: 'Q10:PHO_CHU_11',

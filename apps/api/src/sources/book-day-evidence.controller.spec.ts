@@ -173,13 +173,14 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     );
   });
 
-  it('Q10 PC09/11 on one day yields exactly 3 source-scoped non-annotation operations, projected by original Q11 section', () => {
+  it('Q10 PC09/10/11 on one day yields exactly 4 source-scoped no-Yi operations via original Q11 sections', () => {
     const date = '2026-11-29';
     const base = ctrl().xemChungCuNgay(date, tz);
-    expect(base.lienHeNgayCanChiQ10Q11).toHaveLength(3);
+    expect(base.lienHeNgayCanChiQ10Q11).toHaveLength(4);
     expect(base.lienHeNgayCanChiQ10Q11.map((x) => x.maKhoanQ10)).toEqual([
       'Q10:PHO_CHU_09',
       'Q10:PHO_CHU_09',
+      'Q10:PHO_CHU_10',
       'Q10:PHO_CHU_11',
     ]);
     expect(
@@ -188,6 +189,7 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     for (const [id, operation, subactivity] of [
       ['Q11:SECTION_19', 'Q10:PHO_CHU_09', '遣使'],
       ['Q11:SECTION_22', 'Q10:PHO_CHU_09', '出師'],
+      ['Q11:SECTION_15', 'Q10:PHO_CHU_10', '慶賜賞賀'],
       ['Q11:SECTION_34', 'Q10:PHO_CHU_11', '整容'],
     ] as const) {
       const out = ctrl().xemChungCuNgay(date, tz, id);
@@ -836,6 +838,7 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
     for (const [id, operation] of [
       ['Q11:SECTION_19', 'Q10:PHO_CHU_09'],
       ['Q11:SECTION_22', 'Q10:PHO_CHU_09'],
+      ['Q11:SECTION_15', 'Q10:PHO_CHU_10'],
       ['Q11:SECTION_34', 'Q10:PHO_CHU_11'],
     ] as const) {
       const res = await fetch(
@@ -847,7 +850,7 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
       const data = (await res.json()) as ReturnType<
         ChungCuNguonQ11CongKhaiController['xemChungCuNgay']
       >;
-      expect(data.lienHeNgayCanChiQ10Q11).toHaveLength(3);
+      expect(data.lienHeNgayCanChiQ10Q11).toHaveLength(4);
       expect(data.chiTietMucDaChon?.lienHeKhongChuNenPC09PC11).toEqual([
         expect.objectContaining({
           maKhoanQ10: operation,

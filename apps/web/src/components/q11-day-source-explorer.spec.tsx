@@ -144,6 +144,25 @@ const pc09Base = {
   duocPhepBoChuNen: false,
   duocKetLuanNgay: false,
 } as const;
+const pc10Base = {
+  maKhoanQ10: 'Q10:PHO_CHU_10',
+  maMucKyNguonQ11: 'Q11:SECTION_16',
+  maMucDichQ11: 'Q11:SECTION_15',
+  viecConKyHan: '宴㑹',
+  viecConDichKhongChuNenHan: '慶賜賞賀',
+  chuThaoTacQ10Han: '酉日忌宴㑹亦不註宜慶賜賞賀',
+  viTriThaoTacTrongKhoanQ10: 1,
+  chuDieuKienKyQ11Han: '酉日',
+  viTriTrongDoanKyQ11: '忌月破平日收日閉日劫煞災煞月煞月刑月害月厭四廢五離酉日'.lastIndexOf('酉日'),
+  dieuKien: { loai: 'CHI_NGAY', chi: 'DAU' },
+  ketQuaDieuKienNgayNguon: 'KHONG_KHOP_DIEU_KIEN',
+  trangHanQ10: '74b',
+  trangHanQ11: '10b',
+  trangVietQ10: 835,
+  phamVi: 'PC09_PC11_CHI_DOI_CHIEU_NGAY_VA_PHAM_VI_CHUA_PHO_CHU',
+  duocPhepBoChuNen: false,
+  duocKetLuanNgay: false,
+} as const;
 const pc11Base = {
   maKhoanQ10: 'Q10:PHO_CHU_11',
   maMucKyNguonQ11: 'Q11:SECTION_34',
@@ -170,6 +189,7 @@ const pc09Pc11RootLinks = [
     maMucDichQ11: 'Q11:SECTION_19' as const,
     viecConDichKhongChuNenHan: '遣使' as const,
   },
+  pc10Base,
   pc11Base,
 ] as const;
 
@@ -1552,6 +1572,100 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
     );
   });
 
+  it('Q10 PC10 酉日: Ji banquet §16 never authorizes suppressing Yi celebration §15', async () => {
+    const proof = [pc10Base];
+    const html = renderToStaticMarkup(<ChungCuQuanHePC09PC11Q10Q11 lienHe={proof} />);
+    expect(html).toContain('Liên hệ Phô chú Quyển 10 khoản 09/10/11');
+    expect(html).toContain('酉日忌宴㑹亦不註宜慶賜賞賀');
+    expect(html).toContain('酉日');
+    expect(html).toContain('宴㑹');
+    expect(html).toContain('慶賜賞賀');
+    expect(html).toContain('không được xóa chú Nên hoặc kết luận chọn ngày');
+    expect(html).not.toContain('Nên chọn ngày');
+    const payload = {
+      ngayDanSu: '2026-11-29',
+      muiGio: 'Asia/Ho_Chi_Minh',
+      phamVi: 'CHUNG_CU_NGUON_GOC_Q11_CHUA_PHO_CHU_Q10',
+      trangThaiKetLuan: 'CHUA_DU_CHUNG_CU_KET_LUAN_THEO_SACH',
+      duocKetLuanNgay: false,
+      mucCoChungCuTungRule: [],
+      mucCoKhoangTiet: TOM_TAT_KHOANG_TIET,
+      mucCoCauGhep: TOM_TAT_CAU_GHEP,
+      mucCoCauPhamVi: [],
+      lienHeNgayCanChiQ10Q11: pc09Pc11RootLinks,
+      mucDaKhoaTronNguonQ11: [],
+      soMucChuaCoCrosswalk: 35,
+      maKhoanQ10BiChanNguon: ['Q10:PHO_CHU_23'],
+      chiTietMucDaChon: {
+        maMucNguon: 'Q11:SECTION_15',
+        tenHan: '慶賜賞賀',
+        soDieuKienNenNguon: 0,
+        soDieuKienKyNguon: 0,
+        duocKetLuanNgay: false,
+        nenNguonTungRule: [],
+        kyNguonTungRule: [],
+        khoangTietNguonQ11: null,
+        menhDeCoPhamVi: [],
+        menhDeToHop: [],
+        lienHeNguonQ10TheoViecCon: [],
+        lienHeKhongChuNenPC09PC11: proof,
+        chungNhanTronMenhDeNguon: null,
+        soRuleChuaDuNguon: 0,
+        soRuleChuaDuPhuongPhap: 0,
+        lyDoChuaDuKetLuan: [
+          'Q11_CHUA_KHOA_TOAN_BO_MENH_DE',
+          'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
+        ],
+      },
+    };
+    const fetcher = vi.fn().mockResolvedValue({ ok: true, json: async () => payload });
+    vi.stubGlobal('fetch', fetcher);
+    const result = await layChungCuNguonQ11TheoNgay('2026-11-29', 'Q11:SECTION_15');
+    expect(result.chiTietMucDaChon?.lienHeKhongChuNenPC09PC11).toEqual(proof);
+    expect(result.duocKetLuanNgay).toBe(false);
+    for (const altered of [
+      { ...pc10Base, chuThaoTacQ10Han: '酉日宜慶賜賞賀' },
+      { ...pc10Base, chuDieuKienKyQ11Han: '午日' },
+      { ...pc10Base, viTriThaoTacTrongKhoanQ10: 0 },
+      { ...pc10Base, viTriTrongDoanKyQ11: 0 },
+      { ...pc10Base, dieuKien: { loai: 'CHI_NGAY', chi: 'TI' } },
+      { ...pc10Base, duocPhepBoChuNen: true },
+      { ...pc10Base, duocKetLuanNgay: true },
+      { ...pc10Base, maMucKyNguonQ11: 'Q11:SECTION_15' },
+    ]) {
+      fetcher.mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          ...payload,
+          lienHeNgayCanChiQ10Q11: [
+            pc09Pc11RootLinks[0],
+            pc09Pc11RootLinks[1],
+            altered,
+            pc09Pc11RootLinks[3],
+          ],
+          chiTietMucDaChon: {
+            ...payload.chiTietMucDaChon,
+            lienHeKhongChuNenPC09PC11: [altered],
+          },
+        }),
+      });
+      await expect(layChungCuNguonQ11TheoNgay('2026-11-29', 'Q11:SECTION_15')).rejects.toThrow(
+        'chưa đủ kết luận',
+      );
+    }
+    fetcher.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({
+        ...payload,
+        lienHeNgayCanChiQ10Q11: pc09Pc11RootLinks.slice(0, 3),
+        chiTietMucDaChon: { ...payload.chiTietMucDaChon, lienHeKhongChuNenPC09PC11: [] },
+      }),
+    });
+    await expect(layChungCuNguonQ11TheoNgay('2026-11-29', 'Q11:SECTION_15')).rejects.toThrow(
+      'chưa đủ kết luận',
+    );
+  });
+
   it('Q10 PC09 and PC11 render source-locked subactivity scopes without ever suppressing Yi or selecting a day', async () => {
     const originalIds = [
       ['Q11:SECTION_19', '遣使', '巳日'],
@@ -1562,7 +1676,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
       const one = pc09Pc11RootLinks.filter((x) => x.maMucDichQ11 === id);
       expect(one).toHaveLength(1);
       const html = renderToStaticMarkup(<ChungCuQuanHePC09PC11Q10Q11 lienHe={one} />);
-      expect(html).toContain('Liên hệ Phô chú Quyển 10 khoản 09/11');
+      expect(html).toContain('Liên hệ Phô chú Quyển 10 khoản 09/10/11');
       expect(html).toContain('Không được phép phô chú');
       expect(html).toContain('không được xóa chú Nên');
       expect(html).toContain('không được xóa chú Nên hoặc kết luận chọn ngày');
