@@ -128,10 +128,27 @@ describe('D4 book-led: ngày→chứng cứ việc và việc→ngày cùng MỘ
         for (const vet of [...muc.nenCoChungCu, ...muc.kyCoChungCu]) {
           soVetCoNguon++;
           expect(vet.maRule).toBeTruthy();
-          expect(vet.nguonQ11.every((ref) => ref.quyen === 11 && ref.daXacMinh)).toBe(true);
-          expect(vet.nguonQ11.map((ref) => ref.loaiNguon)).toContain(LoaiNguon.BAN_VIET);
-          expect(vet.nguonQ11.map((ref) => ref.loaiNguon)).toContain(LoaiNguon.HAN_BAN);
-          expect(vet.nguonQ11.every((ref) => ref.tenGoc === muc.tenHan)).toBe(true);
+          const q11Refs = vet.nguonQ11.filter((ref) => ref.quyen === 11);
+          const otherRefs = vet.nguonQ11.filter((ref) => ref.quyen !== 11);
+          expect(q11Refs).toHaveLength(2);
+          expect(q11Refs.every((ref) => ref.daXacMinh && ref.tenGoc === muc.tenHan)).toBe(true);
+          expect(q11Refs.map((ref) => ref.loaiNguon)).toContain(LoaiNguon.BAN_VIET);
+          expect(q11Refs.map((ref) => ref.loaiNguon)).toContain(LoaiNguon.HAN_BAN);
+          if (otherRefs.length) {
+            // Exact §18 丑日 Hán Q10 百忌日 is a separate cross-volume
+            // reference, not a counterfeit or a replacement for either Q11 witness.
+            expect(muc.maMucNguon).toBe('Q11:SECTION_18');
+            expect(vet.maRule).toBe('QUAN_DAI_KY_NGAY_SUU');
+            expect(otherRefs).toEqual([
+              expect.objectContaining({
+                quyen: 10,
+                loaiNguon: LoaiNguon.HAN_BAN,
+                muc: '百忌日',
+                tenGoc: '丑日忌冠帶',
+                daXacMinh: true,
+              }),
+            ]);
+          }
           if (vet.loaiDieuKien === 'YEU_TO') expect(vet.nguonYeuTo.length).toBeGreaterThan(0);
         }
       }

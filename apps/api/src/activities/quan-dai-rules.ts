@@ -22,6 +22,8 @@ const NGUON_Q11: readonly ThamChieuNguon[] = [
     muc: '冠帶',
     tenGoc: '冠帶',
     daXacMinh: true,
+    ghiChu:
+      'Hán WYG_011-11a: nguyên văn 宜定日 / 忌月破平日收日劫煞災煞月煞月刑月厭大時天吏四廢五墓丑日; không có 閉日. Giữ riêng sai khác bản Việt p848.',
   },
 ];
 
