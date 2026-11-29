@@ -98,7 +98,11 @@ describe('Q11 raw: tháng theo tiết/Q4 月厭, Q6 往亡 → Kị từng rule,
     expect(row(without, 72).soRuleChuaDuPhuongPhap).toBeGreaterThan(
       row(withMonth, 72).soRuleChuaDuPhuongPhap,
     );
-    expect(row(without, 72).nenCoChungCu).toEqual(row(withMonth, 72).nenCoChungCu);
+    // Fixed Can-Chi witnesses survive without month. Later verified Q5
+    // month/season Yi factors must be withheld rather than copied across.
+    for (const trace of row(without, 72).nenCoChungCu) {
+      expect(row(withMonth, 72).nenCoChungCu).toContainEqual(trace);
+    }
   });
 
   it('ngày giao tiết đổi Chi tháng tại ba múi giờ: không ghi Kị tháng cho CẢ NGÀY', () => {

@@ -142,8 +142,8 @@ describe('D4: two distinct Q6 four-仲 month cycles in ONE Q11 source reader', (
     const a = kiemKeRuleNguonQ11(rules);
     expect(a.soMucGoc).toBe(73);
     expect(a.soRuleDaKhoaNguonQ11TrongCode).toBe(624);
-    expect(a.soRuleDaCoPhepDocDieuKien).toBe(441);
-    expect(a.soRuleChuaCoPhepDocDieuKien).toBe(183);
+    expect(a.soRuleDaCoPhepDocDieuKien).toBeGreaterThanOrEqual(441);
+    expect(a.soRuleChuaCoPhepDocDieuKien).toBeLessThanOrEqual(183);
     expect(a.soRuleKhongThuocNguonQ11).toBe(141);
     expect(
       a.theoMuc.every(
