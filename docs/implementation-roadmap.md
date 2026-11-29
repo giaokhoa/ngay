@@ -186,6 +186,8 @@ Prototype không thay thế verification của engine.
 5. REST adapter versioned cho calendar, annotations, lookup, selection
    search, source trace. API con cũ chưa xóa.
 
+**TIẾN ĐỘ D4 Q4/Q5 8 YẾU TỐ THÁNG–MÙA (29/11/2026):** [Thiên Cẩu (chỉ ngày Tuất tháng Thân), Địa Hỏa, Yếm Đối, Chiêu Diêu, Cửu Khảm, Bát Phong theo bảng hiệu đính, Xúc Thủy Long và Ngũ Hư](research/d4-q4-q5-month-season-families.md). Dùng chung nguồn verifier và một lần factor/ngày; thêm 9 rule code source-read 604→613, chưa đủ nguyên sách/Q10.
+
 **TIẾN ĐỘ D4 Q5 7 CÔNG THỨC (29/11/2026):** [Dân/Vương Nhật theo mùa, Phục Nhật theo Can tháng, Tứ Hao theo Can Chi mùa, Cửu Không theo Chi tháng và hai ngày cố định Trọng Nhật/Ngũ Hợp](research/d4-q5-seven-formulas-source.md). Mở thêm 24 code rule nguồn Q11 580→604, còn 20; KHÔNG đồng nhất code với toàn bộ sách.
 
 **TIẾN ĐỘ D4 Q6 ĐỊA NANG 按 ĐÍNH CHÍNH (29/11/2026):** [Hán Q6 55a–58a / Việt T1 pp540–541: dùng bảng hai Can Chi theo tháng đã hiệu đính, không lấy bảng Lịch lệ 23 chữ sai](research/d4-q6-dianang-corrected-monthly.md). 573→580 code rule nguồn Q11 có method; chưa đủ Q10/73 mục để chọn ngày.
