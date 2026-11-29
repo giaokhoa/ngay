@@ -1,4 +1,9 @@
 import { DANH_MUC_73_DUNG_SU_Q11 } from '../sources/hiep-ky-q11-73-sections';
+import {
+  ChungCuChuThaoTacPhoChuQ10,
+  kiemTraChuNguonCuaCacThaoTacQ10,
+  kiemTraVetThaoTacGocQ10,
+} from './q10-original-action-proof';
 
 /**
  * D4 SHADOW evaluator for Q10 鋪註條例 clauses 02–06.
@@ -61,6 +66,8 @@ export interface KetQuaPhoChuNenKyQ10 {
   /** All original factual evidence is preserved. Only chuNen/chuKy can change. */
   trangThai: readonly DuKienPhoChuQ10[];
   vet: readonly VetPhoChuCoNguonQ10[];
+  /** Exact original Hán token of a source operation, NOT authorization to annotate. */
+  vetChuNguonThaoTac: readonly ChungCuChuThaoTacPhoChuQ10[];
   /** This is never a production rule activation or a day-selection decision. */
   phamVi: 'SHADOW_Q10_KHOAN_02_14_CO_GIOI_HAN';
 }
@@ -223,13 +230,23 @@ export function thuPhoChuNenKyQ10(
   const vet: VetPhoChuCoNguonQ10[] = [];
 
   const log = (maKhoan: string, maMucNguon: string, lyDo: LyDoPhoChuQ10) => {
-    vet.push({ maKhoan, maMucNguon, lyDo });
+    const trace = { maKhoan, maMucNguon, lyDo };
+    kiemTraVetThaoTacGocQ10(trace);
+    vet.push(trace);
   };
 
   for (const original of inputs) {
     const row = map.get(original.maMucNguon)!;
     if (!row.daKhoaNguon || row.phepCan === 'CHUA_KHOA_PHEP_CAN') {
       log('Q10:PHO_CHU_01', row.maMucNguon, 'CHUA_KHOA');
+      continue;
+    }
+    // PC25 explicitly covers the special balanced-Yi relation only.
+    // It DOES NOT contain 遇徳猶忌/仍註忌: never borrow that exception
+    // from PC04/PC05 or mislabel an unproved Ji as "proven by PC25".
+    if (row.phepCan === 'CAT_HUNG_CAN_BANG_CO_NEN' && row.ducVanKy) {
+      row.phepCan = 'CHUA_KHOA_PHEP_CAN';
+      log('Q10:PHO_CHU_25', row.maMucNguon, 'CHUA_KHOA_NGU_CAN');
       continue;
     }
     if (row.phepCan === 'CAT_THANG_HUNG_THEO_NEN') {
@@ -255,18 +272,19 @@ export function thuPhoChuNenKyQ10(
     }
 
     // Source-specific exceptions AFTER normal suppression: Kị overrides.
-    if (row.ducVanKy) {
+    // In THEO_KY_KHONG_THEO_NEN the original Ji was already retained;
+    // do not falsely attribute that decision to the PC04 exception,
+    // which only applies after 吉足勝凶/從宜不從忌.
+    if (row.ducVanKy && row.phepCan !== 'THEO_KY_KHONG_THEO_NEN') {
       row.chuKy = true;
       log(
-        row.phepCan === 'CAT_HUNG_CAN_BANG_KHONG_CHU'
-          ? 'Q10:PHO_CHU_05'
-          : row.phepCan === 'CAT_HUNG_CAN_BANG_CO_NEN'
-            ? 'Q10:PHO_CHU_25'
-            : 'Q10:PHO_CHU_04',
+        row.phepCan === 'CAT_HUNG_CAN_BANG_KHONG_CHU' ? 'Q10:PHO_CHU_05' : 'Q10:PHO_CHU_04',
         row.maMucNguon,
         'DUC_VAN_KY_GIU_KY',
       );
-    } else if (row.theoKyKhongTheoNghi && CAT_THAN_06.has(row.maMucNguon)) {
+    } else if (row.coCatThanKhoan06 && row.theoKyKhongTheoNghi && CAT_THAN_06.has(row.maMucNguon)) {
+      // PC06's exception requires its very own qualified auspicious-day
+      // trigger. "Theo Kị" alone cannot manufacture a PC06 operation.
       row.chuKy = true;
       log('Q10:PHO_CHU_06', row.maMucNguon, 'THEO_KY_GIU_KY');
     }
@@ -353,6 +371,7 @@ export function thuPhoChuNenKyQ10(
   return {
     trangThai: [...map.values()],
     vet,
+    vetChuNguonThaoTac: kiemTraChuNguonCuaCacThaoTacQ10(vet),
     phamVi: 'SHADOW_Q10_KHOAN_02_14_CO_GIOI_HAN',
   };
 }

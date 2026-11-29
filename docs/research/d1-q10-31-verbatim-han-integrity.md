@@ -17,6 +17,8 @@
 
 **Liên thông đã chứng nhận mệnh đề nguồn, chưa phô chú:** [PC08 liên kết hai việc con §56 Q11 theo đúng nguyên văn Hán và cùng Can Chi, không mở thao tác lược chú Nên](d4-q10-pc08-q11-56-source-condition-link.md).
 
+**Cổng thao tác Q10 không mượn ngoại lệ:** [Phân biệt PC25 `有宜安葬/有宜啟攢` với PC04/05 `遇徳猶忌`, và kiểm chữ từng thao tác source-SHADOW trước khi ghi trace](d4-q10-annotation-action-source-proof.md). Cùng một khoản Hán có thể cần nhiều điều kiện và ngoại lệ, không thể cộng Nên/Kị ngang nhau.
+
 ## Điều gì vẫn chưa hoàn tất
 
 **31/31 chữ Hán khớp hoàn toàn ≠ 31/31 oracle luật cân.** `Q10` vẫn **0/31 khoản đủ oracle trên ngày thực**, còn các yêu cầu:
