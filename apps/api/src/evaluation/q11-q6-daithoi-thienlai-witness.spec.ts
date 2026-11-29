@@ -141,10 +141,10 @@ describe('D4: two distinct Q6 four-仲 month cycles in ONE Q11 source reader', (
   it('coded coverage admits 33 Q11 rules (408→441), NOT 33 complete book clauses', () => {
     const a = kiemKeRuleNguonQ11(rules);
     expect(a.soMucGoc).toBe(73);
-    expect(a.soRuleDaKhoaNguonQ11TrongCode).toBe(624);
+    expect(a.soRuleDaKhoaNguonQ11TrongCode).toBe(655);
     expect(a.soRuleDaCoPhepDocDieuKien).toBeGreaterThanOrEqual(441);
     expect(a.soRuleChuaCoPhepDocDieuKien).toBeLessThanOrEqual(183);
-    expect(a.soRuleKhongThuocNguonQ11).toBe(141);
+    expect(a.soRuleKhongThuocNguonQ11).toBe(110);
     expect(
       a.theoMuc.every(
         (row) =>

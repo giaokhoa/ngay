@@ -3,6 +3,8 @@ import { TinhLichService } from '../calendar/calendar.service';
 import { QUY_TAC_NHAP_HOC } from '../activities/nhap-hoc-rules';
 import { QUY_TAC_KHAI_TRUONG } from '../activities/khai-truong-rules';
 import { QUY_TAC_LAP_KHE_UOC_GIAO_DICH } from '../activities/lap-khe-uoc-giao-dich-rules';
+import { QUY_TAC_KHANH_THUONG } from '../activities/khanh-thuong-rules';
+import { QUY_TAC_YEN_HOI } from '../activities/yen-hoi-rules';
 import { QUY_TAC_AN_GIUONG } from '../activities/an-giuong-rules';
 import { QUY_TAC_CHUA_MAT } from '../activities/chua-mat-rules';
 import { QUY_TAC_DI_THUYEN_VUOT_SONG_NUOC } from '../activities/di-thuyen-vuot-song-nuoc-rules';
@@ -317,6 +319,8 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
       'Q11:SECTION_25': [], // marriage betrothal, 14 original Yi/20 Ji
       'Q11:SECTION_26': [],
       'Q11:SECTION_28': [], // 進人口 7 Yi, 17 Ji, distinct 死神/九空/天倉 // marriage inquiry, 12 Yi/20 Ji // same + 六儀 Q4 source method // 行惠愛雪寃枉緩刑獄 shares exactly same Q11 Yi, 忌無 // Q11 布政事, source-only 1 Yi + 10 Ji; no legacy vertical
+      'Q11:SECTION_15': QUY_TAC_KHANH_THUONG, // PC10 remains cross-section source-only
+      'Q11:SECTION_16': QUY_TAC_YEN_HOI, // 酉日 Ji independently fixed day branch
       'Q11:SECTION_17': QUY_TAC_NHAP_HOC,
       'Q11:SECTION_31': QUY_TAC_AN_GIUONG, // Q11 安牀 one Yi + 14 Ji, includes 申日
       'Q11:SECTION_30': [], // source-only 遠迴; Q4 月厭, Q6 歸忌 verified without vertical

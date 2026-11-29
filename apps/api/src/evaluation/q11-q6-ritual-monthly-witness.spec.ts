@@ -249,10 +249,10 @@ describe('D4 original Q6: seven additional month→Chi fact tables, one Q11 sour
     expect(audit.soMucGoc).toBe(73);
     expect(audit.soMucCoCrosswalk).toBe(38);
     expect(audit.soRuleTongTrongCode).toBe(765);
-    expect(audit.soRuleDaKhoaNguonQ11TrongCode).toBe(624);
+    expect(audit.soRuleDaKhoaNguonQ11TrongCode).toBe(655);
     expect(audit.soRuleDaCoPhepDocDieuKien).toBeGreaterThanOrEqual(573);
     expect(audit.soRuleChuaCoPhepDocDieuKien).toBeLessThanOrEqual(51);
-    expect(audit.soRuleKhongThuocNguonQ11).toBe(141);
+    expect(audit.soRuleKhongThuocNguonQ11).toBe(110);
     expect(audit.theoMuc.every((x) => x.trangThai !== ('HOAN_THANH_NGUYEN_SACH' as string))).toBe(
       true,
     );

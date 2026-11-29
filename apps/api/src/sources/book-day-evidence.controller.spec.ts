@@ -139,6 +139,8 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       'Q11:SECTION_11',
       'Q11:SECTION_13',
       'Q11:SECTION_14',
+      'Q11:SECTION_15',
+      'Q11:SECTION_16',
       'Q11:SECTION_17',
       'Q11:SECTION_25',
       'Q11:SECTION_26',
@@ -709,6 +711,107 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       expect(atJie.cacMenhDeKy.every((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU')).toBe(true);
       expect(atJie.trangThai).toBe('CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET');
       expect(atJie.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+      expect(boundary.duocKetLuanNgay).toBe(false);
+    }
+  });
+
+  it('§15/§16 celebration/banquet: original 15/18 Yi, 12/13 Ji and PC10 never annotates a date', () => {
+    for (const h of [
+      {
+        id: 'Q11:SECTION_15',
+        han: '慶賜賞賀',
+        page: '10a',
+        yi: 15,
+        ji: 12,
+        nen: '宜天徳月徳天徳合月徳合天恩天赦天願月恩四相時徳王日三合福徳天喜開日',
+        ky: '忌月破平日收日閉日劫煞災煞月煞月刑月害月厭四廢五離',
+      },
+      {
+        id: 'Q11:SECTION_16',
+        han: '宴會',
+        page: '10b',
+        yi: 18,
+        ji: 13,
+        nen: '宜天徳月徳天徳合月徳合天恩天赦天願月恩四相時徳王日民日三合福徳天喜開日六合五合',
+        ky: '忌月破平日收日閉日劫煞災煞月煞月刑月害月厭四廢五離酉日',
+      },
+    ] as const) {
+      const response = ctrl().xemChungCuNgay('2026-11-29', tz, h.id);
+      const row = response.chiTietMucDaChon!,
+        cert = row.chungNhanTronMenhDeNguon!;
+      expect(row).toMatchObject({
+        maMucNguon: h.id,
+        tenHan: h.han,
+        soRuleChuaDuNguon: 0,
+        duocKetLuanNgay: false,
+      });
+      expect(cert).toMatchObject({
+        maMucNguon: h.id,
+        tenHan: h.han,
+        trangHanMoDau: h.page,
+        trangViet: 848,
+        chuHanNen: h.nen,
+        chuHanKy: h.ky,
+        soMenhDeKyGoc: h.ji,
+        daKhoaVanBanHaiChungBan: true,
+        daKhoaToanBoMucQ11TrongNgay: true,
+        trangThai: 'DA_KHOA_MENH_DE_TRONG_NGAY',
+        duocKetLuanNgay: false,
+      });
+      expect(cert.cacMenhDeNen).toHaveLength(h.yi);
+      expect(cert.cacMenhDeKy).toHaveLength(h.ji);
+      expect(
+        [...cert.cacMenhDeNen, ...cert.cacMenhDeKy].every(
+          (x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU',
+        ),
+      ).toBe(true);
+      expect(row.soDieuKienNenNguon).toBe(row.nenNguonTungRule.length);
+      expect(row.soDieuKienKyNguon).toBe(row.kyNguonTungRule.length);
+      expect(row.lyDoChuaDuKetLuan).toContain('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE');
+      expect(response.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).toContain(h.id);
+      expect(response.duocKetLuanNgay).toBe(false);
+      expect(response).not.toHaveProperty('ngayTot');
+      if (h.id === 'Q11:SECTION_15') {
+        expect(row.lienHeKhongChuNenPC09PC11).toHaveLength(1);
+        expect(row.lienHeKhongChuNenPC09PC11[0]).toMatchObject({
+          maKhoanQ10: 'Q10:PHO_CHU_10',
+          maMucDichQ11: h.id,
+          viecConDichKhongChuNenHan: '慶賜賞賀',
+          duocPhepBoChuNen: false,
+          duocKetLuanNgay: false,
+        });
+      }
+
+      const directional = ctrl().xemChungCuNgay('2026-03-25', tz, h.id);
+      const t = directional.chiTietMucDaChon!.chungNhanTronMenhDeNguon!;
+      expect(t.trangThai).toBe('CHUA_CO_ORACLE_DINH_NGAY_YEU_TO');
+      expect(t.cacMenhDeNen.filter((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU')).toHaveLength(2);
+      expect(t.cacMenhDeKy.every((x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU')).toBe(true);
+      expect(t.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+      expect(directional.duocKetLuanNgay).toBe(false);
+
+      const date = tinhNgayDanSuTaiMuiGio(terms.tinhThoiDiemTietKhi(2026, TietKhi.LAP_DONG), tz);
+      const boundary = ctrl().xemChungCuNgay(date, tz, h.id);
+      const atJie = boundary.chiTietMucDaChon!.chungNhanTronMenhDeNguon!;
+      const fixedYi = h.id === 'Q11:SECTION_16' ? [4, 17] : [4];
+      const fixedJi = h.id === 'Q11:SECTION_16' ? [11, 12] : [11];
+      expect(
+        atJie.cacMenhDeNen.every((x, i) =>
+          fixedYi.includes(i)
+            ? x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU'
+            : x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU',
+        ),
+      ).toBe(true);
+      expect(
+        atJie.cacMenhDeKy.every((x, i) =>
+          fixedJi.includes(i)
+            ? x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU'
+            : x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU',
+        ),
+      ).toBe(true);
+      expect(atJie.trangThai).toBe('CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET');
+      expect(atJie.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+      expect(boundary.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).not.toContain(h.id);
       expect(boundary.duocKetLuanNgay).toBe(false);
     }
   });
@@ -1919,7 +2022,7 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
     >;
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanNen).toBe('宜成日開日');
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanKy).toBe('忌無');
-    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(22);
+    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(24);
     expect(fullResponse.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
       'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
     );
@@ -1943,6 +2046,18 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
         '忌月破平日收日滿日閉日劫煞災煞月煞月刑月厭大時天吏四廢',
       ],
       ['Q11:SECTION_07', '覃恩肆赦', '宜天徳月徳天徳合月徳合天恩天赦天願王日開日', '忌無'],
+      [
+        'Q11:SECTION_15',
+        '慶賜賞賀',
+        '宜天徳月徳天徳合月徳合天恩天赦天願月恩四相時徳王日三合福徳天喜開日',
+        '忌月破平日收日閉日劫煞災煞月煞月刑月害月厭四廢五離',
+      ],
+      [
+        'Q11:SECTION_16',
+        '宴會',
+        '宜天徳月徳天徳合月徳合天恩天赦天願月恩四相時徳王日民日三合福徳天喜開日六合五合',
+        '忌月破平日收日閉日劫煞災煞月煞月刑月害月厭四廢五離酉日',
+      ],
       [
         'Q11:SECTION_51',
         '開市',

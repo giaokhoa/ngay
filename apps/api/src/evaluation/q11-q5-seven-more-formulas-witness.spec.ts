@@ -257,10 +257,10 @@ describe('D4 Q5: seven verified formulas, one Q11 source reader without per-use 
     const audit = kiemKeRuleNguonQ11(rules);
     expect(audit.soMucGoc).toBe(73);
     expect(audit.soMucCoCrosswalk).toBe(38);
-    expect(audit.soRuleDaKhoaNguonQ11TrongCode).toBe(624);
+    expect(audit.soRuleDaKhoaNguonQ11TrongCode).toBe(655);
     expect(audit.soRuleDaCoPhepDocDieuKien).toBeGreaterThanOrEqual(604);
     expect(audit.soRuleChuaCoPhepDocDieuKien).toBeLessThanOrEqual(20);
-    expect(audit.soRuleKhongThuocNguonQ11).toBe(141);
+    expect(audit.soRuleKhongThuocNguonQ11).toBe(110);
     expect(
       audit.theoMuc.every((x) =>
         ['CHUA_CO_CROSSWALK', 'CO_CROSSWALK_CHUA_DU_73_MUC_ORACLE'].includes(x.trangThai),
@@ -304,11 +304,13 @@ describe('D4 Q5: seven verified formulas, one Q11 source reader without per-use 
       const d = day(date);
       const fact = d.yeuTo.find((x) => x.ma === ma)!;
       const { muc, rule } = original(ma);
-      // 五合 has no older standalone validated test-rule source: the
-      // production §52 is now fully certified. Its complete 26-rule
-      // original contract MUST be passed or the compiler rejects it.
-      const auditedRules =
-        muc.maMucNguon === 'Q11:SECTION_52' ? rules.layQuyTac(muc.maVerticalHienTai!) : [rule];
+      // §52 is now joined by certified §§15/16. For any certified
+      // original whole section the exact FULL source rule contract
+      // is mandatory, even when exercising a single Q5 factor.
+      const certified = ['Q11:SECTION_15', 'Q11:SECTION_16', 'Q11:SECTION_52'].includes(
+        muc.maMucNguon,
+      );
+      const auditedRules = certified ? rules.layQuyTac(muc.maVerticalHienTai!) : [rule];
       const month = { chiThangTheoTiet: d.chiThang, tietKhiDoiChiThangTrongNgay: [] };
       expect(() =>
         layChungCuTungRuleNguonQ11(
@@ -325,9 +327,9 @@ describe('D4 Q5: seven verified formulas, one Q11 source reader without per-use 
       const forged = d.yeuTo.map((x) =>
         x.ma === ma ? { ...x, nguon: x.nguon.map((r) => ({ ...r, daXacMinh: false })) } : x,
       );
-      if (muc.maMucNguon === 'Q11:SECTION_52') {
-        // A complete certified original heading cannot fall back to
-        // partial witnesses when 五合 loses its primary source.
+      if (certified) {
+        // A complete original heading must fail closed when its
+        // source-backed Yi/Ji factor loses primary provenance.
         expect(() =>
           layChungCuTungRuleNguonQ11(muc, auditedRules, forged, d.canChi, month),
         ).toThrow();
