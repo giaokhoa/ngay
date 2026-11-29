@@ -173,6 +173,15 @@ export async function layNguyenVanHanQ11(
 /** A matched original Q11 clause is evidence, NOT a verified auspicious day. */
 export interface ChungCuNguonRuleCongKhaiQ11Api {
   maRule: string;
+  /** Exact span from the original Hán 宜 or 忌 paragraph. Still not a complete rule oracle. */
+  chuHanCuaDieuKien: {
+    maMucNguon: string;
+    tacDong: 'NEN' | 'KY';
+    chuNguonHan: string;
+    viTriTrongDoan: number;
+    hinhThuc: 'TEN_GOC' | 'DI_THE_CHU' | 'TEN_KHAC_NGUON_GOC' | 'CU_PHAP_NGAY_TRUC';
+    phamVi: 'TRICH_CHU_NGUON_HAN_CHUA_PHAI_DU_PHEP_LUAN';
+  };
   loaiDieuKien: string;
   maYeuTo?: string;
   tacDong: 'NEN' | 'KY';
@@ -251,6 +260,20 @@ export async function layChungCuNguonQ11TheoNgay(
     ) ||
     (maMucNguon && result.chiTietMucDaChon?.maMucNguon !== maMucNguon) ||
     (!maMucNguon && result.chiTietMucDaChon !== null) ||
+    (result.chiTietMucDaChon &&
+      [
+        ...result.chiTietMucDaChon.nenNguonTungRule,
+        ...result.chiTietMucDaChon.kyNguonTungRule,
+      ].some(
+        (rule) =>
+          !rule.chuHanCuaDieuKien ||
+          rule.chuHanCuaDieuKien.maMucNguon !== result.chiTietMucDaChon!.maMucNguon ||
+          rule.chuHanCuaDieuKien.tacDong !== rule.tacDong ||
+          rule.chuHanCuaDieuKien.phamVi !== 'TRICH_CHU_NGUON_HAN_CHUA_PHAI_DU_PHEP_LUAN' ||
+          !rule.chuHanCuaDieuKien.chuNguonHan ||
+          !Number.isInteger(rule.chuHanCuaDieuKien.viTriTrongDoan) ||
+          rule.chuHanCuaDieuKien.viTriTrongDoan < 0,
+      )) ||
     (result.chiTietMucDaChon &&
       (result.chiTietMucDaChon.duocKetLuanNgay !== false ||
         !Array.isArray(result.chiTietMucDaChon.lyDoChuaDuKetLuan) ||

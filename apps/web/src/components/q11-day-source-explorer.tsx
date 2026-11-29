@@ -158,6 +158,9 @@ export function TraChungCuNguonQ11TheoNgay({ muc }: { muc: readonly MucNguonQ11[
                     </strong>
                     : {rule.maRule} · {rule.loaiDieuKien}
                     {rule.maYeuTo ? ' · ' + rule.maYeuTo : ''}
+                    {' · Đối chiếu chữ Hán (' + rule.chuHanCuaDieuKien.hinhThuc + '): '}
+                    <span lang="zh-Hant">{rule.chuHanCuaDieuKien.chuNguonHan}</span>
+                    {' (chỉ xác nhận chữ nguồn, chưa đủ phép luận)'}
                     {' · Nguồn: '}
                     {rule.nguonQ11
                       .map(

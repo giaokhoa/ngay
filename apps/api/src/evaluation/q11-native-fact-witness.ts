@@ -41,6 +41,7 @@ import {
   kiemTraDanhMuc73Q11,
 } from '../sources/hiep-ky-q11-73-sections';
 import { LoaiNguon, ThamChieuNguon } from '../sources/source-reference';
+import { DoanChungCuVanBanHanQ11, timChuHanChoRuleNguonQ11 } from './q11-original-lexical-proof';
 
 /**
  * Month branch witness MUST be supplied by a source-locked solar-term
@@ -88,6 +89,8 @@ export interface DauVetDieuKienNguonQ11 {
   dangThoVuong?: true;
   tacDong: TacDongDungSu;
   nguonQ11: readonly ThamChieuNguon[];
+  /** The ACTUAL matched Yi or Ji Hán lexeme, not just a Q11 section label. */
+  chuHanCuaDieuKien: DoanChungCuVanBanHanQ11;
   nguonYeuTo: readonly ThamChieuNguon[];
   nguonLich?:
     | readonly ['Q4:建除十二神']
@@ -158,6 +161,14 @@ export function layChungCuTungRuleNguonQ11(
       soRuleChuaDuNguon += 1;
       continue;
     }
+    // A verified section reference alone does NOT prove the rule's factor
+    // occurs on the original Yi/Ji side. Lexical matching is independent
+    // from the Q4/Q5/Q6 formula oracle, and still NOT compound-rule logic.
+    const chuHanCuaDieuKien = timChuHanChoRuleNguonQ11(muc.maMucNguon, rule);
+    if (!chuHanCuaDieuKien) {
+      soRuleChuaDuNguon += 1;
+      continue;
+    }
     // Q4 建除 (Twelve Officers): source-verified Q11 TRUC rules are
     // day-specific only when the month branch does NOT change at Jie.
     if (rule.dieuKien.loai === 'TRUC') {
@@ -169,6 +180,7 @@ export function layChungCuTungRuleNguonQ11(
       if (truc !== rule.dieuKien.truc) continue;
       const trace: DauVetDieuKienNguonQ11 = {
         maRule: rule.ma,
+        chuHanCuaDieuKien,
         loaiDieuKien: 'TRUC',
         maTruc: truc,
         tacDong: rule.tacDong,
@@ -191,6 +203,7 @@ export function layChungCuTungRuleNguonQ11(
       if (!match) continue;
       const trace: DauVetDieuKienNguonQ11 = {
         maRule: rule.ma,
+        chuHanCuaDieuKien,
         loaiDieuKien: rule.dieuKien.loai,
         ...(rule.dieuKien.loai === 'CHI_NGAY'
           ? { maChiNgay: canChiNgay.chi }
@@ -229,6 +242,7 @@ export function layChungCuTungRuleNguonQ11(
       if (rule.dieuKien.ngay !== ngayAm.ngayTrongThang) continue;
       const trace: DauVetDieuKienNguonQ11 = {
         maRule: rule.ma,
+        chuHanCuaDieuKien,
         loaiDieuKien: 'NGAY_AM',
         maNgayAm: ngayAm.ngayTrongThang,
         tacDong: rule.tacDong,
@@ -281,6 +295,7 @@ export function layChungCuTungRuleNguonQ11(
       if (!batDau18Ngay) continue;
       const trace: DauVetDieuKienNguonQ11 = {
         maRule: rule.ma,
+        chuHanCuaDieuKien,
         loaiDieuKien: 'THO_VUONG',
         dangThoVuong: true,
         tacDong: rule.tacDong,
@@ -427,6 +442,7 @@ export function layChungCuTungRuleNguonQ11(
 
     const trace: DauVetYeuToNguonQ11 = {
       maRule: rule.ma,
+      chuHanCuaDieuKien,
       loaiDieuKien: 'YEU_TO',
       maYeuTo: code,
       tacDong: rule.tacDong,

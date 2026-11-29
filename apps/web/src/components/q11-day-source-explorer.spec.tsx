@@ -76,6 +76,59 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
     expect(fetchMock.mock.calls[0]?.[0]).toContain('maMucNguon=Q11%3ASECTION_12');
   });
 
+  it('rejects a fabricated rule with no matching original Hán character span', async () => {
+    const fakeTrace = {
+      maRule: 'CAU_Y_NEN_THIEN_HAU',
+      maYeuTo: 'DICH_MA',
+      loaiDieuKien: 'YEU_TO',
+      tacDong: 'NEN',
+      chuHanCuaDieuKien: {
+        maMucNguon: 'Q11:SECTION_12', // forged: response asks for section 36
+        tacDong: 'NEN',
+        chuNguonHan: '天后',
+        viTriTrongDoan: 11,
+        hinhThuc: 'TEN_KHAC_NGUON_GOC',
+        phamVi: 'TRICH_CHU_NGUON_HAN_CHUA_PHAI_DU_PHEP_LUAN',
+      },
+      nguonQ11: [],
+      nguonYeuTo: [],
+    };
+    const payload = {
+      ngayDanSu: '2026-11-29',
+      muiGio: 'Asia/Ho_Chi_Minh',
+      phamVi: 'CHUNG_CU_NGUON_GOC_Q11_CHUA_PHO_CHU_Q10',
+      trangThaiKetLuan: 'CHUA_DU_CHUNG_CU_KET_LUAN_THEO_SACH',
+      duocKetLuanNgay: false,
+      mucCoChungCuTungRule: [],
+      soMucChuaCoCrosswalk: 35,
+      chiTietMucDaChon: {
+        maMucNguon: 'Q11:SECTION_36',
+        tenHan: '求醫療病',
+        soDieuKienNenNguon: 1,
+        soDieuKienKyNguon: 0,
+        duocKetLuanNgay: false,
+        nenNguonTungRule: [fakeTrace],
+        kyNguonTungRule: [],
+        soRuleChuaDuNguon: 0,
+        soRuleChuaDuPhuongPhap: 0,
+        lyDoChuaDuKetLuan: [
+          'Q11_CHUA_KHOA_TOAN_BO_MENH_DE',
+          'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
+        ],
+      },
+      maKhoanQ10BiChanNguon: ['Q10:PHO_CHU_23'],
+    };
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => payload });
+    vi.stubGlobal('fetch', fetchMock);
+    await expect(layChungCuNguonQ11TheoNgay('2026-11-29', 'Q11:SECTION_36')).rejects.toThrow(
+      'chưa đủ kết luận',
+    );
+    fakeTrace.chuHanCuaDieuKien.maMucNguon = 'Q11:SECTION_36';
+    const okay = await layChungCuNguonQ11TheoNgay('2026-11-29', 'Q11:SECTION_36');
+    expect(okay.chiTietMucDaChon?.nenNguonTungRule[0]?.chuHanCuaDieuKien.chuNguonHan).toBe('天后');
+    expect(okay.duocKetLuanNgay).toBe(false);
+  });
+
   it('rejects the source response when it attempts to claim a selected day or has a mismatched section', async () => {
     const payload = {
       ngayDanSu: '2026-11-29',
