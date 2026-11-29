@@ -7,7 +7,7 @@ import { LoaiNguon, ThamChieuNguon } from './source-reference';
  * Một tập liên kết Q10/Q11 đã xác minh chữ nguồn, KHÔNG phải toàn bộ
  * 73 mục Q11 hoặc một engine Q11 mới.
  *
- * Q10 鋪註條例 PC19/22/24/25 tại WYG_010-75b..76b.
+ * Q10 鋪註條例 PC12 ở WYG_010-74b, PC19/22/24/25 tại WYG_010-75b..76b.
  * Q11 用事 nguồn canonical của mỗi việc được giữ riêng.
  * Quan hệ có scope và ngoại lệ, không bật vào runtime hiện tại.
  */
@@ -23,6 +23,26 @@ export interface MucDungSuLienKet {
 }
 
 export const MUC_DUNG_SU_LIEN_KET_Q10_Q11: readonly MucDungSuLienKet[] = [
+  {
+    ma: 'Q11:CAU_PHUC',
+    tenHan: '祈福',
+    tenViet: 'Cầu phúc',
+    aliasHan: ['祈福'],
+    quyen: 11,
+    trangViet: 844,
+    trangHan: '6a',
+    maVerticalHienTai: LoaiCongViec.CAU_PHUC,
+  },
+  {
+    ma: 'Q11:CAU_TU',
+    tenHan: '求嗣',
+    tenViet: 'Cầu tự',
+    aliasHan: ['求嗣'],
+    quyen: 11,
+    trangViet: 845,
+    trangHan: '6b',
+    maVerticalHienTai: LoaiCongViec.CAU_TU,
+  },
   {
     ma: 'Q11:KHAI_THI',
     tenHan: '開市',
@@ -168,13 +188,14 @@ export interface LienKetPhoChuCoDieuKien {
 }
 
 const KHOAN_DA_XET = new Set([
+  'Q10:PHO_CHU_12',
   'Q10:PHO_CHU_19',
   'Q10:PHO_CHU_22',
   'Q10:PHO_CHU_24',
   'Q10:PHO_CHU_25',
 ]);
 
-/** 9 hướng liên kết từ Q10 PC19,22,24,25 → chính ID Q11. */
+/** 13 hướng Q10 PC12/19/22/24/25 → cùng canonical ID Q11. */
 export const LIEN_KET_PHO_CHU_CANONICAL: readonly LienKetPhoChuCoDieuKien[] =
   LIEN_THONG_DUNG_SU_Q10.filter((link) => KHOAN_DA_XET.has(link.maDieuLe)).flatMap((link) => {
     const nguon = timMucDungSuQ11TheoHan(link.nguonDungSuHan);
@@ -214,8 +235,8 @@ export function kiemTraLienKetPhoChuCanonical(): readonly string[] {
       aliasDaCo.add(alias);
     }
   }
-  if (LIEN_KET_PHO_CHU_CANONICAL.length !== 12) {
-    // PC19 2, PC22 3×2, PC24 2, PC25 2 = 12 directed edges;
+  if (LIEN_KET_PHO_CHU_CANONICAL.length !== 13) {
+    // PC12 1, PC19 2, PC22 3×2, PC24 2, PC25 2 = 13 directed edges;
     // each Q10 triangle edge has a separate canonical target.
     loi.push(`Số hướng liên kết canonical: ${LIEN_KET_PHO_CHU_CANONICAL.length}`);
   }

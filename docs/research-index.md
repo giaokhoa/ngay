@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 PC12:** [Cầu phúc → Cầu tự, một chiều, 13 cạnh/11 canonical Q11 IDs trong cùng shadow kernel](research/d4-q10-pc12-cau-phuc-cau-tu.md). Runtime chưa bật.
+
 > **D4 một shadow kernel:** [Gộp PC02–11 có giới hạn với liên thông PC19/22/24/25, giữ Kị gốc và hai trạng thái cân bằng](research/d4-unified-annotation-shadow.md). Chưa có independent date oracle.
 
 > **D4 PC07–11:** [Chặn ghi Nên khi Kị liên quan theo nguồn; 3 khoản chặn do chưa tách việc con](research/d4-q10-conditional-no-nen.md). Chưa bật production.
