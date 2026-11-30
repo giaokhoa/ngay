@@ -1,5 +1,7 @@
 # D4 — Q11 §65 畋獵 / Săn bắt: thời vụ kết hợp và 7 Kị theo nguyên văn
 
+> **Cập nhật D4 30/11/2026:** [Cổng phủ định điều kiện cần của câu Nghi mùa vụ ghép](d4-q11-seasonal-negative-necessary-proof.md) trả KHONG_KHOP_DIEU_KIEN **chỉ khi** ngoài cửa sổ mùa hoặc Trực/Chi chắc chắn không khớp. Nếu có thể khớp thì vẫn CHUA_DU_CHUNG_CU; không biến lời phủ định một câu Nghi thành ngày xấu, không mở Q10 Nên/Kị toàn ngày. Những đoạn “Nghi luôn UNKNOWN” bên dưới là mô tả chứng nhận nguyên thư trước khi bổ sung chứng cứ phủ định riêng này.
+
 **Nguồn đã xem trực tiếp:** bản Việt Tập I, trang in **860** (PDF toàn tập **867**); Hán Quyển 11 `KR3g0051_WYG_011-23b`. §65 hiện **không có vertical/production rules**, nên toàn bộ hợp đồng dùng `VAN_BAN_KHONG_VERTICAL`, một nguồn Q11 có chứng chữ, tuyệt đối **không** thành bộ chọn ngày mới.
 
 ## Nghi có điều kiện kết hợp, không phải ba Nghi độc lập

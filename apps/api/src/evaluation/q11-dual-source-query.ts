@@ -4,6 +4,7 @@ import { lapBoChungCuNguonQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
 import { QuanHeNguonCoPhamViQ10Q11 } from './q10-q11-scoped-clause-crosswalk';
 import { QuanHeNgayKhongChuNenQ10Q11 } from './q10-q11-pc09-pc11-source-day-clauses';
 import { ChungCuKhoangTietNguonQ11 } from './q11-seasonal-source-interval';
+import { ChungCuPhuDinhNghiMuaVuQ11 } from './q11-seasonal-necessary-predicate';
 import { ChungCuTungRuleQ11 } from './q11-native-fact-witness';
 import { ChungNhanTronMenhDeNguonQ11 } from './q11-original-section-closure';
 import { lapCongNguonKetLuanQ10Q11, TinhTrangDuNguonTheoMucQ10Q11 } from './q10-q11-readiness-gate';
@@ -32,6 +33,8 @@ export interface ChungCuNguonTheoNgayQ11 {
   chiTietMucCoCauGhep: readonly ChungCuTungRuleQ11[];
   /** Q11 §63/65/66 source-only temporal operands, not Yi/Ji matches. */
   chiTietKhoangTietNguon: readonly ChungCuKhoangTietNguonQ11[];
+  /** Three source-only NEGATIVE necessary-condition proofs, NEVER a positive Yi. */
+  chiTietPhuDinhNghiMuaVu: readonly ChungCuPhuDinhNghiMuaVuQ11[];
   /** Whole original Q11 section source certificates; Q10 remains UNVERIFIED. */
   mucDaKhoaTronNguonQ11: readonly ChungCuTungRuleQ11[];
   /** PC08 original Hán Q10→Q11 §56 link, never applied as an annotation. */
@@ -77,6 +80,10 @@ export interface ChungCuNguonTheoViecQ11 {
   khoangTietNguonTheoNgay: readonly {
     ngayDanSu: NgayDanSu;
     chungCu: ChungCuKhoangTietNguonQ11 | null;
+  }[];
+  phuDinhNghiMuaVuTheoNgay: readonly {
+    ngayDanSu: NgayDanSu;
+    chungCu: ChungCuPhuDinhNghiMuaVuQ11 | null;
   }[];
   chungNhanNguonQ11TheoNgay: readonly {
     ngayDanSu: NgayDanSu;
@@ -153,6 +160,7 @@ export function traChungCuHaiChieuQ11(
     chiTietMucCoMenhDePhamVi: bundle.q11.theoMuc.filter((row) => row.menhDeCoPhamVi.length > 0),
     chiTietMucCoCauGhep: bundle.q11.theoMuc.filter((row) => row.menhDeToHop.length > 0),
     chiTietKhoangTietNguon: bundle.khoangTietNguonQ11,
+    chiTietPhuDinhNghiMuaVu: bundle.phuDinhNghiMuaVuQ11,
     mucDaKhoaTronNguonQ11: bundle.q11.theoMuc.filter(
       (row) => row.chungNhanTronMenhDeNguon?.daKhoaToanBoMucQ11TrongNgay === true,
     ),
@@ -189,6 +197,11 @@ export function traChungCuHaiChieuQ11(
           ngayDanSu: ngayDanSu[i]!,
           chungCu:
             bundle.khoangTietNguonQ11.find((row) => row.maMucNguon === muc.maMucNguon) ?? null,
+        })),
+        phuDinhNghiMuaVuTheoNgay: bundles.map((bundle, i) => ({
+          ngayDanSu: ngayDanSu[i]!,
+          chungCu:
+            bundle.phuDinhNghiMuaVuQ11.find((row) => row.maMucNguon === muc.maMucNguon) ?? null,
         })),
         chungNhanNguonQ11TheoNgay: bundles.map((bundle, i) => ({
           ngayDanSu: ngayDanSu[i]!,

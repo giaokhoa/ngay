@@ -14,6 +14,10 @@ import {
 } from './q11-seasonal-source-interval';
 import { kiemTraTinhNhatQuanNguonQ10Q11 } from './q10-q11-source-consistency';
 import {
+  ChungCuPhuDinhNghiMuaVuQ11,
+  phuDinhNghiMuaVuQ11TheoNguon,
+} from './q11-seasonal-necessary-predicate';
+import {
   ChungCuSauKhoanQ10ConLai,
   doiChieuSauKhoanNguonConLaiQ10TheoNgay,
 } from './q10-remaining-source-day-bridges';
@@ -119,6 +123,8 @@ export interface BoChungCuQ10Q11TheoNgay {
   lienHeNgayCanChiQ10Q11: readonly QuanHeNgayKhongChuNenQ10Q11[];
   /** Three exact original Q11 seasonal source operands, NOT admitted original Yi. */
   khoangTietNguonQ11: readonly ChungCuKhoangTietNguonQ11[];
+  /** Narrow Q11 seasonal Yi non-match proof, NEVER a positive date verdict. */
+  phuDinhNghiMuaVuQ11: readonly ChungCuPhuDinhNghiMuaVuQ11[];
   /** Source of the Q11 lunar-day rule match: new moon on LOCAL civil date. */
   ngayAm: Readonly<ChungCuNgayAmQ11>;
   /** Q1 four 18-day periods, existing project civil-date convention. */
@@ -217,12 +223,19 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
   const lienHePhamViQ10Q11 = doiChieuQuanHePhamViQ10Q11({ canChiNgay }, q11Scope.menhDeCoPhamVi);
   const lienHeNgayCanChiQ10Q11 = doiChieuPC09PC11TheoNgayNguonQ10Q11({ canChiNgay });
   const khoangTietNguonQ11 = lapChungCuKhoangTietNguonQ11(ngayDanSu, muiGio, lich);
+  const phuDinhNghiMuaVuQ11 = phuDinhNghiMuaVuQ11TheoNguon(
+    khoangTietNguonQ11,
+    canChiNgay,
+    q10.ngay.chiThangTaiGiuaNgay,
+    q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0,
+  );
   const sourceBundle: BoChungCuQ10Q11TheoNgay = {
     q10,
     q11,
     lienHePhamViQ10Q11,
     lienHeNgayCanChiQ10Q11,
     khoangTietNguonQ11,
+    phuDinhNghiMuaVuQ11,
     ngayAm,
     thoVuong,
     soLanTinhYeuToNgay: 1,

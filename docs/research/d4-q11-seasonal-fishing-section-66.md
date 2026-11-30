@@ -1,5 +1,7 @@
 # D4 — Q11 §66 取魚 / Đánh bắt cá: Nghi mùa vụ kết hợp và 12 Kị nguồn
 
+> **Cập nhật D4 30/11/2026:** [Cổng phủ định điều kiện cần của câu Nghi mùa vụ ghép](d4-q11-seasonal-negative-necessary-proof.md) trả KHONG_KHOP_DIEU_KIEN **chỉ khi** ngoài cửa sổ mùa hoặc Trực/Chi chắc chắn không khớp. Nếu có thể khớp thì vẫn CHUA_DU_CHUNG_CU; không biến lời phủ định một câu Nghi thành ngày xấu, không mở Q10 Nên/Kị toàn ngày. Những đoạn “Nghi luôn UNKNOWN” bên dưới là mô tả chứng nhận nguyên thư trước khi bổ sung chứng cứ phủ định riêng này.
+
 **Đối chiếu nguyên bản**: Việt Tập I trang in **860–861** (PDF toàn tập **867–868**), Hán Quyển 11 `KR3g0051_WYG_011-24a`. Không có vertical `取魚` trong production; do đó đây là chứng nhận **văn bản nguồn**, không sinh thêm bộ lọc ngày.
 
 ## Một mệnh đề Nghi kết hợp, không phải ba ngày Nghi vô điều kiện

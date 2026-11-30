@@ -1,5 +1,7 @@
 # D4 — Q11 §63 伐木: Chặt cây, đốn gỗ, Nghi thời vụ ghép UNKNOWN
 
+> **Cập nhật D4 30/11/2026:** [Cổng phủ định điều kiện cần của câu Nghi mùa vụ ghép](d4-q11-seasonal-negative-necessary-proof.md) trả KHONG_KHOP_DIEU_KIEN **chỉ khi** ngoài cửa sổ mùa hoặc Trực/Chi chắc chắn không khớp. Nếu có thể khớp thì vẫn CHUA_DU_CHUNG_CU; không biến lời phủ định một câu Nghi thành ngày xấu, không mở Q10 Nên/Kị toàn ngày. Những đoạn “Nghi luôn UNKNOWN” bên dưới là mô tả chứng nhận nguyên thư trước khi bổ sung chứng cứ phủ định riêng này.
+
 **Mốc nguồn: 30/11/2026.** Giữ nguyên một Q10/Q11 source kernel; không tạo vertical, không thêm legacy rule, không hứa phán ngày.
 
 ## Văn bản và ý nghĩa bắt buộc

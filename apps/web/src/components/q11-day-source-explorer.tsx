@@ -10,6 +10,7 @@ import type {
   ChungNhanTronMenhDeNguonQ11Api,
   CauGhepNguonQ11Api,
   KhoangTietNguonQ11Api,
+  PhuDinhNghiMuaVuQ11Api,
 } from '../api/book';
 
 type MucNguonQ11 = { maMucNguon: string; tieuDeHan: string };
@@ -187,6 +188,33 @@ export function ChungCuKhoangTietNguonQ11({ chungCu }: { chungCu: KhoangTietNguo
         Chỉ chứng nhận điều kiện khoảng thời gian; chưa đủ phép cân Quyển 10, không được kết luận
         ngày tốt/xấu.
       </strong>
+    </div>
+  );
+}
+
+/** Negative-only conjunctive Yi source proof; NEVER a day good/bad label. */
+export function ChungCuPhuDinhNghiMuaVuQ11({
+  chungCu,
+}: {
+  chungCu: PhuDinhNghiMuaVuQ11Api | null | undefined;
+}) {
+  if (!chungCu) return null;
+  return (
+    <div className="lk-q11-seasonal-source">
+      <strong>Đối chiếu điều kiện cần của mệnh đề Nghi gốc:</strong>
+      <p lang="zh-Hant">{chungCu.chuHanNghiNguon}</p>
+      <p>
+        {chungCu.ketQuaToanMenhDe === 'KHONG_KHOP_DIEU_KIEN'
+          ? 'Có chứng cứ loại trừ mệnh đề Nghi mùa vụ này trên ngày được tra.'
+          : 'Chưa đủ chứng cứ để khẳng định hoặc phủ định toàn mệnh đề Nghi mùa vụ.'}
+      </p>
+      <p>
+        Điều kiện khoảng: {chungCu.dieuKienKhoang}; điều kiện Trực/Chi ngày: {chungCu.dieuKienNgay}.
+      </p>
+      <p>
+        Không khớp một mệnh đề Nghi không có nghĩa ngày xấu; khớp điều kiện cần cũng không có nghĩa
+        ngày tốt. Quyển 10 chưa đủ phép cân để kết luận.
+      </p>
     </div>
   );
 }
@@ -511,6 +539,7 @@ export function TraChungCuNguonQ11TheoNgay({ muc }: { muc: readonly MucNguonQ11[
                 <ChungCuCauNguonCoPhamViQ11 menhDe={ketQua.chiTietMucDaChon.menhDeCoPhamVi} />
                 <ChungCuCauGhepNguonQ11 menhDe={ketQua.chiTietMucDaChon.menhDeToHop} />
                 <ChungCuKhoangTietNguonQ11 chungCu={ketQua.chiTietMucDaChon.khoangTietNguonQ11} />
+                <ChungCuPhuDinhNghiMuaVuQ11 chungCu={ketQua.chiTietMucDaChon.phuDinhNghiMuaVuQ11} />
                 <ChungCuLienHePhamViQ10Q11
                   lienHe={ketQua.chiTietMucDaChon.lienHeNguonQ10TheoViecCon}
                 />

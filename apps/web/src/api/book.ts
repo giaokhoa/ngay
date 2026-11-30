@@ -422,6 +422,17 @@ export interface QuanHeCanChiNguonPC09PC11Api {
   duocKetLuanNgay: false;
 }
 
+/** Proof only that a seasonal Yi CANNOT match when a necessary predicate fails. */
+export interface PhuDinhNghiMuaVuQ11Api {
+  maMucNguon: 'Q11:SECTION_63' | 'Q11:SECTION_65' | 'Q11:SECTION_66';
+  chuHanNghiNguon: string;
+  dieuKienKhoang: 'KHOP_DIEU_KIEN' | 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
+  dieuKienNgay: 'KHOP_DIEU_KIEN' | 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
+  ketQuaToanMenhDe: 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
+  phamVi: 'CHI_PHU_DINH_NGHI_GHEP_KHI_CO_CHUNG_CU';
+  duocKetLuanNgay: false;
+}
+
 export interface KhoangTietNguonQ11Api {
   maMucNguon: string;
   tenHan: string;
@@ -472,6 +483,36 @@ const KHOANG_TIET_GOC_Q11 = [
     crossYear: false,
   },
 ] as const;
+
+const Q11_YI_GHEP_THOI_VU = {
+  'Q11:SECTION_63': '宜立冬後立春前危日午日申日',
+  'Q11:SECTION_65': '宜霜降後立春前執日危日收日',
+  'Q11:SECTION_66': '宜雨水後立夏前執日危日收日',
+} as const;
+
+/** A forged false/unknown season, invented Nên or wrong day witness is rejected. */
+export function kiemTraPhuDinhNghiMuaVuQ11(
+  maMucNguon: string,
+  seasonal: KhoangTietNguonQ11Api | null,
+  row: PhuDinhNghiMuaVuQ11Api | null,
+): boolean {
+  const source = Q11_YI_GHEP_THOI_VU[maMucNguon as keyof typeof Q11_YI_GHEP_THOI_VU];
+  if (!source) return row === null;
+  if (!seasonal || !row) return false;
+  const state = ['KHOP_DIEU_KIEN', 'KHONG_KHOP_DIEU_KIEN', 'CHUA_DU_CHUNG_CU'];
+  if (
+    row.maMucNguon !== maMucNguon ||
+    row.chuHanNghiNguon !== source ||
+    row.dieuKienKhoang !== seasonal.ketQuaKhoang ||
+    !state.includes(row.dieuKienNgay) ||
+    row.phamVi !== 'CHI_PHU_DINH_NGHI_GHEP_KHI_CO_CHUNG_CU' ||
+    row.duocKetLuanNgay !== false
+  )
+    return false;
+  const falseBySource =
+    row.dieuKienKhoang === 'KHONG_KHOP_DIEU_KIEN' || row.dieuKienNgay === 'KHONG_KHOP_DIEU_KIEN';
+  return row.ketQuaToanMenhDe === (falseBySource ? 'KHONG_KHOP_DIEU_KIEN' : 'CHUA_DU_CHUNG_CU');
+}
 
 export function kiemTraKhoangTietNguonQ11(
   maMucNguon: string,
@@ -595,6 +636,7 @@ export interface ChungCuNgayQ11Api {
         menhDeCoPhamVi: readonly MenhDeCoPhamViQ11Api[];
         menhDeToHop: readonly CauGhepNguonQ11Api[];
         khoangTietNguonQ11: KhoangTietNguonQ11Api | null;
+        phuDinhNghiMuaVuQ11?: PhuDinhNghiMuaVuQ11Api | null;
         lienHeNguonQ10TheoViecCon: readonly QuanHeNguonPhamViQ10Q11Api[];
         lienHeKhongChuNenPC09PC11: readonly QuanHeCanChiNguonPC09PC11Api[];
         chungNhanTronMenhDeNguon: ChungNhanTronMenhDeNguonQ11Api | null;
@@ -2031,6 +2073,13 @@ export async function layChungCuNguonQ11TheoNgay(
           ) ||
             result.mucCoKhoangTiet.find((x) => x.maMucNguon === result.chiTietMucDaChon!.maMucNguon)
               ?.ketQuaKhoang !== result.chiTietMucDaChon.khoangTietNguonQ11.ketQuaKhoang)))) ||
+    (result.chiTietMucDaChon &&
+      result.chiTietMucDaChon.phuDinhNghiMuaVuQ11 !== undefined &&
+      !kiemTraPhuDinhNghiMuaVuQ11(
+        result.chiTietMucDaChon.maMucNguon,
+        result.chiTietMucDaChon.khoangTietNguonQ11,
+        result.chiTietMucDaChon.phuDinhNghiMuaVuQ11,
+      )) ||
     (result.chiTietMucDaChon &&
       (!kiemTraCauGhepNguonQ11(
         result.chiTietMucDaChon.maMucNguon,
