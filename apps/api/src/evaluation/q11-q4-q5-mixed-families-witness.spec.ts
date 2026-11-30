@@ -243,10 +243,10 @@ describe('D4: Q4 source aliases + Q5 seasonal water voyage, all share Q11 source
   it('Q11 code audit 604→613 source-ready individual rules; still no 73 full oracles', () => {
     const r = kiemKeRuleNguonQ11(rules);
     expect(r.soMucGoc).toBe(73);
-    expect(r.soRuleDaKhoaNguonQ11TrongCode).toBe(697);
+    expect(r.soRuleDaKhoaNguonQ11TrongCode).toBe(698);
     expect(r.soRuleDaCoPhepDocDieuKien).toBeGreaterThanOrEqual(613);
     expect(r.soRuleChuaCoPhepDocDieuKien).toBeLessThanOrEqual(11);
-    expect(r.soRuleKhongThuocNguonQ11).toBe(68);
+    expect(r.soRuleKhongThuocNguonQ11).toBe(67);
     expect(
       r.theoMuc.every((sec) =>
         ['CHUA_CO_CROSSWALK', 'CO_CROSSWALK_CHUA_DU_73_MUC_ORACLE'].includes(sec.trangThai),
@@ -312,7 +312,9 @@ describe('D4: Q4 source aliases + Q5 seasonal water voyage, all share Q11 source
       // §67 and §54 are now FULL original-source certificates, so forged
       // single-rule subsets invalidate the WHOLE Q11 section instead of
       // returning a partial raw witness. Uncertified headings stay tri-state.
-      if (['Q11:SECTION_67', 'Q11:SECTION_54'].includes(sec.maMucNguon)) {
+      if (['Q11:SECTION_01', 'Q11:SECTION_67', 'Q11:SECTION_54'].includes(sec.maMucNguon)) {
+        // §1 天狗 now source-complete: the deliberately ONE-rule call
+        // is invalid even before the corrupted Q4 factor can be used.
         expect(() => layChungCuTungRuleNguonQ11(sec, [rule], forged, d.canChi, ctx)).toThrow(
           'Mục Q11 đã khóa không còn đúng toàn văn Hán–Việt và bộ rule gốc',
         );

@@ -249,10 +249,10 @@ describe('D4 original Q6: seven additional month→Chi fact tables, one Q11 sour
     expect(audit.soMucGoc).toBe(73);
     expect(audit.soMucCoCrosswalk).toBe(38);
     expect(audit.soRuleTongTrongCode).toBe(765);
-    expect(audit.soRuleDaKhoaNguonQ11TrongCode).toBe(697);
+    expect(audit.soRuleDaKhoaNguonQ11TrongCode).toBe(698);
     expect(audit.soRuleDaCoPhepDocDieuKien).toBeGreaterThanOrEqual(573);
     expect(audit.soRuleChuaCoPhepDocDieuKien).toBeLessThanOrEqual(51);
-    expect(audit.soRuleKhongThuocNguonQ11).toBe(68);
+    expect(audit.soRuleKhongThuocNguonQ11).toBe(67);
     expect(audit.theoMuc.every((x) => x.trangThai !== ('HOAN_THANH_NGUYEN_SACH' as string))).toBe(
       true,
     );
@@ -276,7 +276,29 @@ describe('D4 original Q6: seven additional month→Chi fact tables, one Q11 sour
         if (traces.length) observed.add(ma);
         for (const trace of traces) {
           expect(trace.nguonYeuTo.every((r) => r.quyen === 6 && r.daXacMinh)).toBe(true);
-          expect(trace.nguonQ11.every((r) => r.quyen === 11 && r.daXacMinh)).toBe(true);
+          if (trace.maRule === 'TE_TU_NEN_PHUC_SINH') {
+            // Original Hán Q11 祭祀 prints 福生, but Việt Q11 p844
+            // omits it. Exactly two Hán refs: the Q11 clause and
+            // independent Q6 Phúc Sinh month→day method.
+            expect(trace.nguonQ11).toEqual([
+              expect.objectContaining({
+                loaiNguon: LoaiNguon.HAN_BAN,
+                quyen: 11,
+                tenGoc: '祭祀',
+                daXacMinh: true,
+              }),
+              expect.objectContaining({
+                loaiNguon: LoaiNguon.HAN_BAN,
+                quyen: 6,
+                tenGoc: '福生',
+                daXacMinh: true,
+              }),
+            ]);
+            expect(trace.nguonQ11[0]?.ghiChu).toContain('WYG_011-6a');
+            expect(trace.nguonQ11[1]?.ghiChu).toContain('WYG_006-40b..41a');
+          } else {
+            expect(trace.nguonQ11.every((r) => r.quyen === 11 && r.daXacMinh)).toBe(true);
+          }
         }
       }
       expect(b.q11.theoMuc.every((r) => r.daKhoaToanBoMucQ11 === false)).toBe(true);
@@ -308,7 +330,9 @@ describe('D4 original Q6: seven additional month→Chi fact tables, one Q11 sour
       const corrupt = d.list.map((x) =>
         x.ma === ma ? { ...x, nguon: x.nguon.map((r) => ({ ...r, daXacMinh: false })) } : x,
       );
-      if (['Q11:SECTION_41', 'Q11:SECTION_44'].includes(muc.maMucNguon)) {
+      if (['Q11:SECTION_01', 'Q11:SECTION_41', 'Q11:SECTION_44'].includes(muc.maMucNguon)) {
+        // §1 Phúc Sinh uses TWO Hán references and WHOLE-source
+        // certification; a borrowed one-rule subset now fails closed.
         // Whole-original §41/§44 certification now refuses a single-rule
         // subset before any lesser source witness could be emitted.
         expect(() => layChungCuTungRuleNguonQ11(muc, [rule], corrupt, d.canChi, ctx)).toThrow(

@@ -1,6 +1,6 @@
 import { QuyTacDungSu, TacDongDungSu } from '../activities/activity-rule';
 import { CanChi } from '../calendar/domain/sexagenary-cycle';
-import { DiaChi } from '../calendar/domain/earthly-branch';
+import { DIA_CHI_THEO_THU_TU, DiaChi } from '../calendar/domain/earthly-branch';
 import { ThienCan } from '../calendar/domain/heavenly-stem';
 import { ThapNhiTruc } from '../calendar/domain/twelve-officer';
 import { tinhThapNhiTruc } from '../calendar/twelve-officer';
@@ -283,7 +283,35 @@ const HON_NHAN_KY_CO_BAN_Q11: readonly MenhDeGocQ11[] = Object.freeze([
   { chuHan: '八專', loai: 'YEU_TO', maYeuTo: MaYeuTo.BAT_CHUYEN },
 ]);
 
+const NGUON_NEN_CUNG_TE_Q11: readonly MenhDeGocQ11[] = Object.freeze([
+  ...NGUON_NEN_HANH_CHINH_CHUNG_Q11.slice(0, 9),
+  { chuHan: '天巫', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_VU },
+  { chuHan: '開日', loai: 'TRUC', truc: ThapNhiTruc.KHAI },
+  { chuHan: '普護', loai: 'YEU_TO', maYeuTo: MaYeuTo.PHO_HO },
+  { chuHan: '福生', loai: 'YEU_TO', maYeuTo: MaYeuTo.PHUC_SINH },
+  { chuHan: '聖心', loai: 'YEU_TO', maYeuTo: MaYeuTo.THANH_TAM },
+  { chuHan: '益後', loai: 'YEU_TO', maYeuTo: MaYeuTo.ICH_HAU },
+  { chuHan: '續世', loai: 'YEU_TO', maYeuTo: MaYeuTo.TUC_THE },
+]);
+
 const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.freeze([
+  {
+    // Việt I p844/PDF851 explicitly omits 福生 in Yi, while
+    // Hán Q11 WYG_011-6a includes it. The existing source rule
+    // holds TWO Hán refs (Q11+independent Q6), NEVER fake Việt Yi.
+    maMucNguon: 'Q11:SECTION_01',
+    tieuDeHan: '祭祀',
+    trangHanMoDau: '6a',
+    trangViet: 844,
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳天巫開日普護福生聖心益後續世',
+    kyHan: '忌天狗寅日',
+    phepBienDich: 'RULE_GOC',
+    dieuKienNen: NGUON_NEN_CUNG_TE_Q11,
+    dieuKienKy: [
+      { chuHan: '天狗', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_CAU },
+      { chuHan: '寅日', loai: 'CHI_NGAY', chi: DiaChi.DAN },
+    ],
+  },
   {
     maMucNguon: 'Q11:SECTION_04',
     tieuDeHan: '上冊進表章(上冊受封同/)',
@@ -1748,6 +1776,110 @@ function chungNhanDungYeuToNguon(
   const { chiThangTheoTiet, canChiNgay, yeuTo } = context;
   const found = yeuTo.filter((x) => x.ma === code);
   if (found.length > 1) throw new Error('Q11 trùng yếu tố khi chứng nhận toàn mệnh đề nguồn');
+
+  if (code === MaYeuTo.THIEN_VU) {
+    // Q4 天巫 is exactly the 滿-day officer shared position (Việt
+    // I p308), independently proven in the Q4 source table. NOT an
+    // extra Q6 monthly spirit or an absence-as-negative test.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const spec = layDacTaYeuToTrucDaKhoaQ11(code);
+    const entries = spec?.danhMuc.filter((x) => x.ma === code);
+    const entry = entries?.[0];
+    if (
+      !spec ||
+      spec.quyen !== 4 ||
+      spec.tenHan !== '天巫' ||
+      entries?.length !== 1 ||
+      entry?.viTri.length !== 1 ||
+      entry.viTri[0]?.truc !== ThapNhiTruc.MAN ||
+      entry.viTri[0]?.chiThangApDung ||
+      entry.nguon.length !== 2 ||
+      !entry.nguon.every((ref) => ref.daXacMinh && ref.quyen === 4 && ref.tenGoc === '天巫') ||
+      !entry.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === 308,
+      ) ||
+      !entry.nguon.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN)
+    )
+      throw new Error('Q11 §1 天巫 chưa có bảng nguồn Trực Mãn Q4 p308');
+    const proof = kiemTraYeuToTheoTrucDaKhoa(spec, yeuTo, chiThangTheoTiet, canChiNgay.chi);
+    if (!proof.daKhoaNguon) throw new Error('Q11 §1 天巫 trái bảng Q4 Trực Mãn');
+    return proof.coYeuTo;
+  }
+  if (code === MaYeuTo.THIEN_CAU) {
+    // Q4 天狗 only 申-month 戌-day; eleven OTHER months have NO
+    // Tian Gou position. This is the original Q4 oracle, not a generic
+    // every-month 滿日 Ji; both true and false have independent proof.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const spec = layDacTaYeuToThangDaKhoaQ11(code);
+    const entries = spec?.danhMuc.filter((x) => x.ma === code);
+    const entry = entries?.[0];
+    if (
+      !spec ||
+      spec.quyen !== 4 ||
+      spec.tenHan !== '天狗' ||
+      entries?.length !== 1 ||
+      entry?.nguon.length !== 2 ||
+      !entry.nguon.every((ref) => ref.daXacMinh && ref.quyen === 4 && ref.tenGoc === '天狗') ||
+      !entry.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === 311,
+      ) ||
+      !entry.nguon.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN) ||
+      entry.chiNgayTheoChiThang[DiaChi.THAN]?.length !== 1 ||
+      entry.chiNgayTheoChiThang[DiaChi.THAN][0] !== DiaChi.TUAT ||
+      DIA_CHI_THEO_THU_TU.some(
+        (m) => m !== DiaChi.THAN && entry.chiNgayTheoChiThang[m].length !== 0,
+      )
+    )
+      throw new Error('Q11 §1 天狗 thiếu bảng Q4 申月戌日, 11 tháng khác trống');
+    const proof = kiemTraYeuToTheoChiThangDaKhoa(spec, yeuTo, chiThangTheoTiet, canChiNgay.chi);
+    if (!proof.daKhoaNguon) throw new Error('Q11 §1 天狗 trái nguồn tháng–Chi Q4');
+    return proof.coYeuTo;
+  }
+  if (
+    code === MaYeuTo.PHO_HO ||
+    code === MaYeuTo.PHUC_SINH ||
+    code === MaYeuTo.THANH_TAM ||
+    code === MaYeuTo.ICH_HAU ||
+    code === MaYeuTo.TUC_THE
+  ) {
+    // Five SEPARATE Q6 ritual source oracles, not one fabricated star
+    // and not the Vietnamese omission of 福生 in Q11 p844.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const expected: Readonly<
+      Record<
+        MaYeuTo.PHO_HO | MaYeuTo.PHUC_SINH | MaYeuTo.THANH_TAM | MaYeuTo.ICH_HAU | MaYeuTo.TUC_THE,
+        { han: string; page: number; anchor: string }
+      >
+    > = {
+      [MaYeuTo.PHO_HO]: { han: '普䕶', page: 516, anchor: 'WYG_006-39b..40a' },
+      [MaYeuTo.PHUC_SINH]: { han: '福生', page: 517, anchor: 'WYG_006-40b..41a' },
+      [MaYeuTo.THANH_TAM]: { han: '聖心', page: 518, anchor: 'WYG_006-41b..42a' },
+      [MaYeuTo.ICH_HAU]: { han: '益後', page: 520, anchor: 'WYG_006-43b..44a' },
+      [MaYeuTo.TUC_THE]: { han: '續世', page: 522, anchor: 'WYG_006-44b..45a' },
+    };
+    const target = expected[code];
+    const spec = layDacTaYeuToThangDaKhoaQ11(code);
+    const entries = spec?.danhMuc.filter((x) => x.ma === code);
+    const entry = entries?.[0];
+    if (
+      !spec ||
+      spec.quyen !== 6 ||
+      spec.tenHan !== target.han ||
+      entries?.length !== 1 ||
+      entry?.nguon.length !== 2 ||
+      !entry.nguon.every((ref) => ref.daXacMinh && ref.quyen === 6 && ref.tenGoc === target.han) ||
+      !entry.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === target.page,
+      ) ||
+      !entry.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.HAN_BAN && ref.ghiChu?.includes(target.anchor),
+      )
+    )
+      throw new Error('Q11 §1 Q6 ritual ' + target.han + ' thiếu chứng bản Việt–Hán riêng');
+    const proof = kiemTraYeuToTheoChiThangDaKhoa(spec, yeuTo, chiThangTheoTiet, canChiNgay.chi);
+    if (!proof.daKhoaNguon) throw new Error('Q11 §1 Q6 ritual ' + target.han + ' trái bảng gốc');
+    return proof.coYeuTo;
+  }
 
   if (
     code === MaYeuTo.TAM_HOP ||
@@ -3381,6 +3513,29 @@ export function chungNhanTronMenhDeNguonQ11(
       otherRefs[0]?.muc === '百忌日' &&
       otherRefs[0]?.tenGoc === '丑日忌冠帶' &&
       otherRefs[0]?.daXacMinh === true;
+    // ONLY §1 福生 Yi is omitted in Việt I p844 but present in
+    // Hán Q11 WYG_011-6a AND independently defined by Hán Q6 40b.
+    // Require exactly the TWO real Hán references. Never forge a
+    // Vietnamese p844 Phúc Sinh ref or waive this in other sections.
+    const phucSinh01HaiHan =
+      contract.maMucNguon === 'Q11:SECTION_01' &&
+      contract.tieuDeHan === '祭祀' &&
+      contract.nenHan ===
+        '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳天巫開日普護福生聖心益後續世' &&
+      expected?.chuHan === '福生' &&
+      expected.tacDong === TacDongDungSu.NEN &&
+      q11Refs.length === 1 &&
+      q11Refs[0]?.loaiNguon === LoaiNguon.HAN_BAN &&
+      q11Refs[0]?.tenGoc === '祭祀' &&
+      q11Refs[0]?.daXacMinh === true &&
+      q11Refs[0]?.ghiChu?.includes('WYG_011-6a') === true &&
+      otherRefs.length === 1 &&
+      otherRefs[0]?.loaiNguon === LoaiNguon.HAN_BAN &&
+      otherRefs[0]?.quyen === 6 &&
+      otherRefs[0]?.muc === '福生' &&
+      otherRefs[0]?.tenGoc === '福生' &&
+      otherRefs[0]?.daXacMinh === true &&
+      otherRefs[0]?.ghiChu?.includes('WYG_006-40b..41a') === true;
     const binhNhatChiCoHaiHan =
       contract.maMucNguon === 'Q11:SECTION_60' &&
       contract.tieuDeHan === '修飾垣墻' &&
@@ -3420,7 +3575,7 @@ export function chungNhanTronMenhDeNguonQ11(
       !expected ||
       !matched ||
       matched.chuNguonHan !== expected.chuHan ||
-      !(binhThuongSongBan || binhNhatChiCoHaiHan)
+      !(binhThuongSongBan || binhNhatChiCoHaiHan || phucSinh01HaiHan)
     ) {
       throw new Error('Q11 toàn mục không chứng minh mệnh đề gốc với song bản Việt–Hán');
     }

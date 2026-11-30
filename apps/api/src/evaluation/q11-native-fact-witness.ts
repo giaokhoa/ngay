@@ -591,6 +591,24 @@ export function sourceRuleQ11DaKhoa(refs: readonly ThamChieuNguon[], tenHan: str
     extraRefs[0]?.muc === '百忌日' &&
     extraRefs[0]?.tenGoc === '丑日忌冠帶' &&
     extraRefs[0]?.daXacMinh === true;
+  // §1 祭祀 福生 appears in original Hán Q11 p6a and has an
+  // independent original Q6 method, but Việt T1 p844 omits it.
+  // Exactly these two Hán refs are legitimate, never a fake Việt Yi.
+  const phucSinh01HaiHan =
+    tenHan === '祭祀' &&
+    refs.length === 2 &&
+    originalRefs.length === 1 &&
+    extraRefs.length === 1 &&
+    originalRefs[0]?.loaiNguon === LoaiNguon.HAN_BAN &&
+    originalRefs[0]?.tenGoc === '祭祀' &&
+    originalRefs[0]?.daXacMinh === true &&
+    originalRefs[0]?.ghiChu?.includes('WYG_011-6a') === true &&
+    extraRefs[0]?.loaiNguon === LoaiNguon.HAN_BAN &&
+    extraRefs[0]?.quyen === 6 &&
+    extraRefs[0]?.muc === '福生' &&
+    extraRefs[0]?.tenGoc === '福生' &&
+    extraRefs[0]?.daXacMinh === true &&
+    extraRefs[0]?.ghiChu?.includes('WYG_006-40b..41a') === true;
   // §60 平日 Yi is uniquely omitted by the Vietnamese Q11 p859.
   // Original Hán Q11 and an INDEPENDENT Q10 平日 instruction both
   // expressly permit 修飾垣墻; keep the omission, DO NOT fake Việt Yi.
@@ -611,6 +629,7 @@ export function sourceRuleQ11DaKhoa(refs: readonly ThamChieuNguon[], tenHan: str
     extraRefs[0]?.ghiChu?.includes('WYG_010-19a') === true;
   return (
     yi60ChiCoHaiHan ||
+    phucSinh01HaiHan ||
     (originalRefs.length >= 2 &&
       (extraRefs.length === 0 || extraQ10Suu) &&
       originalRefs.every((ref) => ref.daXacMinh && ref.tenGoc === tenHan) &&

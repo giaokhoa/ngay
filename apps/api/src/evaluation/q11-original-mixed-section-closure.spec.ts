@@ -213,6 +213,7 @@ describe('D4 three COMPLETE bilingual Q11 original-source sections through ONE m
       const out = bundle(date);
       const fullRows = out.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null);
       expect(fullRows.map((x) => x.maMucNguon)).toEqual([
+        'Q11:SECTION_01',
         'Q11:SECTION_04',
         'Q11:SECTION_05',
         'Q11:SECTION_06',
@@ -482,6 +483,7 @@ describe('D4 three COMPLETE bilingual Q11 original-source sections through ONE m
       (x) => x.chungNhanTronMenhDeNguon?.daKhoaToanBoMucQ11TrongNgay,
     );
     expect(cert.map((x) => x.maMucNguon)).toEqual([
+      'Q11:SECTION_01', // 16 original Hán Yi/2 Ji now decidable on this stable date
       'Q11:SECTION_07',
       'Q11:SECTION_10',
       'Q11:SECTION_11',

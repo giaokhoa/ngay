@@ -281,7 +281,7 @@ describe('D4 Q11 §46 修倉庫 joined Yi & §56 開渠穿井 scoped Ji: source-
       const day = congNgayDanSu('2026-01-01', i),
         b = bundle(day);
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(59);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(60);
       const for46 = row(b, 46),
         for56 = row(b, 56);
       for (const c of [for46, for56]) {
