@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { layChungCuTuongChuQ33, type ChungCuTuongChuQ33Api } from '../api/q33-source-evidence';
+import {
+  traPhamViNguonTuTaoQ33,
+  type KetQuaPhanLoaiTuTaoQ33Api,
+  type YeuCauPhanLoaiTuTaoQ33,
+} from '../api/q33-construction-scope';
 
 /**
  * D8: read original Q33 textual evidence; the input is a row of the BOOK,
@@ -12,10 +17,59 @@ export function TraBangTuongChuQ33() {
   const [loi, setLoi] = useState<string | null>(null);
   const [dangTai, setDangTai] = useState(false);
   const active = useRef<AbortController | null>(null);
+  const sourceScopeRequest = useRef<AbortController | null>(null);
+  const [loaiTuTao, setLoaiTuTao] = useState<'LAM_MOI' | 'SUA_NHA_DANG_O'>('LAM_MOI');
+  const [viTri, setViTri] = useState<'CHUA_RO' | 'PHIA_SAU' | 'PHIA_TRUOC' | 'KHAC'>('CHUA_RO');
+  const [nhaHaiPhia, setNhaHaiPhia] = useState(false);
+  const [ketQuaTuTao, setKetQuaTuTao] = useState<KetQuaPhanLoaiTuTaoQ33Api | null>(null);
+  const [loiTuTao, setLoiTuTao] = useState<string | null>(null);
+  const [dangTraNguon, setDangTraNguon] = useState(false);
 
-  useEffect(() => () => active.current?.abort(), []);
+  useEffect(
+    () => () => {
+      active.current?.abort();
+      sourceScopeRequest.current?.abort();
+    },
+    [],
+  );
+
+  function datLaiTraCuuTuTao() {
+    sourceScopeRequest.current?.abort();
+    setKetQuaTuTao(null);
+    setLoiTuTao(null);
+    setDangTraNguon(false);
+  }
+
+  async function traMenhDeTuTao() {
+    if (!nguon) return;
+    sourceScopeRequest.current?.abort();
+    const controller = new AbortController();
+    sourceScopeRequest.current = controller;
+    setKetQuaTuTao(null);
+    setLoiTuTao(null);
+    setDangTraNguon(true);
+    const input: YeuCauPhanLoaiTuTaoQ33 =
+      loaiTuTao === 'LAM_MOI'
+        ? { loai: 'LAM_MOI' }
+        : {
+            loai: 'SUA_NHA_DANG_O',
+            ...(viTri === 'CHUA_RO' ? {} : { viTriTuSua: viTri }),
+            nhaHaiPhia,
+          };
+    try {
+      const result = await traPhamViNguonTuTaoQ33(input, nguon, controller.signal);
+      if (!controller.signal.aborted) setKetQuaTuTao(result);
+    } catch (error) {
+      if (!controller.signal.aborted) {
+        setLoiTuTao(error instanceof Error ? error.message : 'Không đọc được ngữ cảnh tu tạo Q33');
+      }
+    } finally {
+      if (!controller.signal.aborted) setDangTraNguon(false);
+    }
+  }
 
   async function docNguon() {
+    datLaiTraCuuTuTao();
     active.current?.abort();
     const controller = new AbortController();
     active.current = controller;
@@ -43,7 +97,7 @@ export function TraBangTuongChuQ33() {
       <p>
         Đọc 60 cặp Can Chi theo bảng gốc Việt–Hán và bốn mệnh đề đứng trước bảng. Đây là
         <strong> chứng cứ nguyên thư, không phải phép chọn ngày</strong>. Không yêu cầu ngày sinh,
-        năm sinh hoặc phương hướng của người dùng.
+        năm sinh hoặc góc hướng la bàn của người dùng.
       </p>
       <button type="button" onClick={docNguon} disabled={dangTai}>
         {dangTai ? 'Đang đọc nguồn Q33…' : 'Đọc bảng nguyên thư Q33'}
@@ -132,6 +186,91 @@ export function TraBangTuongChuQ33() {
                   </li>
                 ))}
               </ol>
+            </details>
+            <details>
+              <summary>Tra mệnh đề xây mới hoặc tu sửa — không chọn ngày</summary>
+              <p>
+                Chọn bối cảnh <strong>để đọc đúng câu gốc Quyển 33</strong>, không phải tính hướng
+                tốt, ngày tốt hoặc nhập thông tin tuổi/ngày sinh.
+              </p>
+              <label htmlFor="lk-q33-construction-kind">Loại công việc trên thực tế</label>
+              <select
+                id="lk-q33-construction-kind"
+                value={loaiTuTao}
+                onChange={(event) => {
+                  datLaiTraCuuTuTao();
+                  setLoaiTuTao(event.target.value as 'LAM_MOI' | 'SUA_NHA_DANG_O');
+                }}
+              >
+                <option value="LAM_MOI">Xây mới / khai sơn lập hướng</option>
+                <option value="SUA_NHA_DANG_O">Sửa nhà đang sử dụng</option>
+              </select>
+              {loaiTuTao === 'SUA_NHA_DANG_O' && (
+                <>
+                  <label htmlFor="lk-q33-construction-location">Chỗ sửa nằm ở đâu?</label>
+                  <select
+                    id="lk-q33-construction-location"
+                    value={viTri}
+                    onChange={(event) => {
+                      datLaiTraCuuTuTao();
+                      setViTri(event.target.value as typeof viTri);
+                    }}
+                  >
+                    <option value="CHUA_RO">Chưa xác định vị trí — chưa đủ ngữ cảnh</option>
+                    <option value="PHIA_SAU">Phía sau nhà cũ (tu sơn)</option>
+                    <option value="PHIA_TRUOC">Phía trước nhà cũ (tu hướng)</option>
+                    <option value="KHAC">Vị trí khác — cần xác minh thêm</option>
+                  </select>
+                  <label htmlFor="lk-q33-construction-central">
+                    <input
+                      id="lk-q33-construction-central"
+                      type="checkbox"
+                      checked={nhaHaiPhia}
+                      onChange={(event) => {
+                        datLaiTraCuuTuTao();
+                        setNhaHaiPhia(event.target.checked);
+                      }}
+                    />
+                    Cả trước và sau chỗ sửa đều có nhà (xét thêm Trung cung)
+                  </label>
+                </>
+              )}
+              <button type="button" onClick={traMenhDeTuTao} disabled={dangTraNguon}>
+                {dangTraNguon ? 'Đang đối chiếu mệnh đề sách…' : 'Tra những mệnh đề sách cần đọc'}
+              </button>
+              <div aria-live="polite">
+                {loiTuTao && <p role="alert">Không kiểm được mệnh đề tu tạo: {loiTuTao}</p>}
+                {ketQuaTuTao && (
+                  <div>
+                    <p>
+                      <strong>Trạng thái nguồn: {ketQuaTuTao.tinhHuongNguon}</strong>. Số câu cần
+                      đọc: {ketQuaTuTao.soMenhDePhaiDoc}.
+                    </p>
+                    {ketQuaTuTao.thieuNguCanh.length > 0 && (
+                      <p role="note">
+                        Còn thiếu vị trí tu sửa thực tế. Không tự chọn tu sơn hoặc tu hướng.
+                      </p>
+                    )}
+                    <ol>
+                      {ketQuaTuTao.menhDeNguonPhaiDoc.map((item) => (
+                        <li key={item.id}>
+                          <strong>{item.ten}</strong>
+                          <p>{item.dieuKienNguon}</p>
+                          <p lang="zh-Hant">{item.trichHan}</p>
+                          <small>
+                            Việt trang {item.trangViet} / PDF {item.trangPdfViet}; Hán{' '}
+                            {item.trangHan}
+                          </small>
+                        </li>
+                      ))}
+                    </ol>
+                    <p role="note">
+                      Cần thêm chứng cứ Q2/Q3/Q8/Q10 và hướng thực tế trước khi xem xét điều kiện
+                      ngày. <strong>Không được phép kết luận Nên/Kị hoặc chọn ngày.</strong>
+                    </p>
+                  </div>
+                )}
+              </div>
             </details>
             <details>
               <summary>Tám mệnh đề tu phương — ba nhóm nguồn và điều kiện loại trừ</summary>

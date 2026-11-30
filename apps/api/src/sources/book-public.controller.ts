@@ -1,4 +1,13 @@
-import { BadRequestException, Controller, Get, Param, Query } from '@nestjs/common';
+import {
+  BadRequestException,
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  Param,
+  Post,
+  Query,
+} from '@nestjs/common';
 
 import { DANH_MUC_73_DUNG_SU_Q11, kiemTraDanhMuc73Q11 } from './hiep-ky-q11-73-sections';
 import { layNguyenVanHanMucQ11, LOI_KET_CHUNG_HAN_Q11 } from './hiep-ky-q11-han-clause-ledger';
@@ -13,7 +22,11 @@ import {
   kiemTraMenhDeMoBangQ33,
 } from './hiep-ky-q33-opening-conditions';
 import { HAN_CORPUS_MANIFEST } from './han-source-manifest';
-import { MENH_DE_TU_TAO_Q33, kiemTraMenhDeTuTaoQ33 } from './hiep-ky-q33-construction-scope';
+import {
+  MENH_DE_TU_TAO_Q33,
+  kiemTraMenhDeTuTaoQ33,
+  phanLoaiNguonTuTaoQ33,
+} from './hiep-ky-q33-construction-scope';
 import { MENH_DE_TU_PHUONG_Q33, kiemTraMenhDeTuPhuongQ33 } from './hiep-ky-q33-direction-source';
 import { taoPhienBanKhoNguonHiepKy } from './hiep-ky-source-build-revision';
 import { layDauHieuNguPhapHanMucQ11 } from '../evaluation/q11-original-grammar-ledger';
@@ -158,6 +171,46 @@ export class SachHiepKyController {
       phamVi: 'NGUYEN_VAN_HAN_Q11_KHONG_PHAI_ORACLE_Q10_HAY_DICH_VIET_DAY_DU' as const,
       duocKetLuanNgay: false as const,
       duocPhepPhoChu: false as const,
+    };
+  }
+
+  /**
+   * D1.5 intake. Only classifies which ORIGINAL Q33 construction passages
+   * must be read for a spatial context; NEVER chooses a date or direction.
+   * POST because inputs describe a repair site, not static public index;
+   * caller year of birth, DOB, angle, place and calendar date are NOT read.
+   */
+  @Post('volumes/33/construction-source-scope')
+  @HttpCode(200)
+  phanLoaiChungCuTuTaoQ33(@Body() body: unknown) {
+    const classified = phanLoaiNguonTuTaoQ33(body);
+    if (classified.loai === 'LOI_CAU_TRUC') {
+      throw new BadRequestException(
+        'Chỉ nhận loai LAM_MOI hoặc SUA_NHA_DANG_O; sửa nhà cần viTriTuSua và boolean nhaHaiPhia. Không nhận ngày/năm sinh.',
+      );
+    }
+    const errors = kiemTraMenhDeTuTaoQ33();
+    if (errors.length) throw new Error('Nguồn tu tạo Q33 chưa đạt kiểm toán: ' + errors.join('; '));
+    const clauses = classified.maMenhDePhaiDoc.map((id) => {
+      const source = MENH_DE_TU_TAO_Q33.find((row) => row.id === id);
+      if (!source || source.duocPhepKetLuanNgay !== false) {
+        throw new Error('Q33 mất chữ nguồn hoặc gán kết luận ngày không phép: ' + id);
+      }
+      return source;
+    });
+    return {
+      quyen: 33 as const,
+      phamVi: 'CHI_PHAN_LOAI_MENH_DE_TU_TAO_KHONG_CHON_NGAY' as const,
+      tinhHuongNguon: classified.loai,
+      maMenhDePhaiDoc: classified.maMenhDePhaiDoc,
+      soMenhDePhaiDoc: clauses.length,
+      menhDeNguonPhaiDoc: clauses,
+      thieuNguCanh:
+        classified.loai === 'CHUA_KHOA_PHAM_VI_THUC_TE'
+          ? (['viTriTuSua'] as const)
+          : ([] as readonly string[]),
+      canBoSungNguonQ2Q3Q8Q10: true as const,
+      duocPhepKetLuanNgay: false as const,
     };
   }
 

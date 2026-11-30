@@ -32,6 +32,8 @@ Kết quả chỉ là **`maMenhDePhaiDoc`** để tra nguồn; mọi nhánh `duo
 
 **Chưa đạt:** D1.5/D7 full profile và phép không gian; D4/D5 toàn phần; 0/31 Q10 full-day oracle. Các quy tắc ở đây là nguồn có điều kiện, không phải lời khuyên xây nhà hoặc ngày tốt.
 
+**Luồng tra cứu bối cảnh ở API/UI:** [D1.5 Q33 construction-source-scope](d1-q33-construction-context-source-reader.md) đã gắn phép phân loại này vào POST nguồn và form reader, không cần DOB/ngày dân sự. Đây **không** phải phép chọn ngày.
+
 ## Đưa nguồn vào cùng tra cứu nguyên thư Q33
 
 Mục Q33 trong \`GET /book/volumes/33/source-evidence\` có thêm chính tám mệnh đề này (cùng với 60 cặp tương chủ + bốn mệnh đề trước bảng), không mở evaluator mới. Giao diện **Tra cứu → Quyển 33** cho đọc cả tám đoạn bằng hai nguồn Việt–Hán. Client fail-closed với ID/folio/chữ Hán/scope/trang, không cho một thay đổi “thêm oracle chọn ngày” đi qua. Build \`sourceRegistryRevision\` có tính toàn bộ tám đoạn; bối cảnh chọn ngày vẫn cần Q2/Q3/Q8/Q10/Q33–34 nên chưa khẳng định ngày tốt.
