@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { Link, useNavigate, useParams } from 'react-router';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 
 import {
   DanhMucDungSuQ11Api,
@@ -368,6 +368,7 @@ const NHOM_SACH = [
 ] as const;
 
 export function TrangTraCuu() {
+  const [thamSoNguon] = useSearchParams();
   const [danhMuc, setDanhMuc] = useState<DanhMucSachApi | null>(null);
   const [mucQ11, setMucQ11] = useState<DanhMucDungSuQ11Api | null>(null);
   const [kiemKeCode, setKiemKeCode] = useState<KiemKeCodeNguonQ10Q11Api | null>(null);
@@ -419,6 +420,10 @@ export function TrangTraCuu() {
       });
     return () => controller.abort();
   }, [lanTaiLai]);
+
+  const mucNguonDuongDan = thamSoNguon.get('maMucNguon') ?? '';
+  const mucNguonHopLe =
+    mucQ11?.muc.find((row) => row.maMucNguon === mucNguonDuongDan)?.maMucNguon ?? '';
 
   return (
     <div className="lk-app">
@@ -473,7 +478,7 @@ export function TrangTraCuu() {
                   </details>
                 )}
                 {nhom?.ma === 'DUNG_SU' && (
-                  <details className="lk-q11-index">
+                  <details className="lk-q11-index" open={Boolean(mucNguonHopLe)}>
                     <summary>Tra 73 mục nội dung Q11</summary>
                     <p>
                       Đây là mục lục sách, không phải 73 công cụ độc lập hoặc 73 kết luận chọn ngày.
@@ -503,7 +508,7 @@ export function TrangTraCuu() {
                               'Đang tải kiểm kê quy tắc đã mã hóa; không phải kết luận theo ngày…'}
                           </p>
                         )}
-                        <TraNguyenVanHanQ11 muc={mucQ11.muc} />
+                        <TraNguyenVanHanQ11 muc={mucQ11.muc} maMucMacDinh={mucNguonHopLe} />
                         <TraChungCuNguonQ11TheoNgay muc={mucQ11.muc} />
                         <ol>
                           {mucQ11.muc.map((muc, i) => (

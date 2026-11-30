@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 
 import { layNguyenVanHanQ11 } from '../api/book';
 import type { NguyenVanHanQ11Api } from '../api/book';
+import { xacNhanMucNguonTuDuongDan } from '../api/source-deep-links';
 
 type MucHanQ11 = { maMucNguon: string; tieuDeHan: string };
 
@@ -10,8 +11,17 @@ type MucHanQ11 = { maMucNguon: string; tieuDeHan: string };
  * Source-study only: one SELECTED Hán paragraph out of 73, not 73
  * activity evaluators. Does not require a calendar date or DOB.
  */
-export function TraNguyenVanHanQ11({ muc }: { muc: readonly MucHanQ11[] }) {
-  const [maMucNguon, setMaMucNguon] = useState('');
+export function TraNguyenVanHanQ11({
+  muc,
+  maMucMacDinh,
+}: {
+  muc: readonly MucHanQ11[];
+  maMucMacDinh?: string;
+}) {
+  // A URL default is derived directly from the current book index.
+  // User edits override it; no effect-triggered state reset or extra fetch.
+  const [mucNguoiDungChon, setMucNguoiDungChon] = useState<string | null>(null);
+  const maMucNguon = mucNguoiDungChon ?? xacNhanMucNguonTuDuongDan(maMucMacDinh ?? '', muc) ?? '';
   const [source, setSource] = useState<NguyenVanHanQ11Api | null>(null);
   const [loi, setLoi] = useState<string | null>(null);
   const [dangTai, setDangTai] = useState(false);
@@ -54,7 +64,7 @@ export function TraNguyenVanHanQ11({ muc }: { muc: readonly MucHanQ11[] }) {
           required
           value={maMucNguon}
           onChange={(event) => {
-            setMaMucNguon(event.target.value);
+            setMucNguoiDungChon(event.target.value);
             setSource(null);
             setLoi(null);
           }}
