@@ -1,5 +1,7 @@
 # Research Index
 
+> **D6 PARITY REGISTRY Q11 THẬT VỚI 38 ROUTES:** [Dùng 73 mục gốc API và 38 URL frontend, không phải fixture giả](research/d6-real-backend-q11-catalog-parity.md). 3 test, 35 mục chưa vertical vẫn source-only; chưa migrate evaluator và **D6 Gate CHƯA ĐẠT**.
+
 > **D7 Q3 HOÀNG PHAN / 豹尾 — ALIAS VÀ SAI KHÁC NGUỒN:** [4 tam hợp, Hán WYG_003-36b..38a, Việt T1 p254–256](research/d7-q3-huangfan-baowei-source-aliases.md). Hán 豹尾, bản Việt in CẨU VĨ; Hán 38a ghi 己 thay vì 巳, giữ nguyên hai nguồn. 6 tests; chặn đếm lặp tên cùng ô Q3, không luận ngày. **D7 Gate CHƯA ĐẠT**.
 
 > **D7 Q3 QUAN PHÙ / SÚC QUAN / BẠCH HỔ — ANNUAL SPATIAL:** [Quan Phù và Súc Quan +4 chi, Bạch Hổ −4 chi, song bản Việt T1 p250–253/Hán WYG_003-33b..35b](research/d7-q3-guanfu-sucquan-baihu-source-only.md). Cùng ô nhưng khác việc; 6 tests, không nhập Q4/day factor hay phán ngày tốt/xấu. **D7 gate CHƯA ĐẠT**.
