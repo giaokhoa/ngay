@@ -1,0 +1,120 @@
+import { useEffect, useRef, useState } from 'react';
+
+import { layChungCuTuongChuQ33, type ChungCuTuongChuQ33Api } from '../api/q33-source-evidence';
+
+/**
+ * D8: read original Q33 textual evidence; the input is a row of the BOOK,
+ * not a person's year of birth or a request to select a date.
+ */
+export function TraBangTuongChuQ33() {
+  const [nguon, setNguon] = useState<ChungCuTuongChuQ33Api | null>(null);
+  const [dongDangXem, setDongDangXem] = useState(0);
+  const [loi, setLoi] = useState<string | null>(null);
+  const [dangTai, setDangTai] = useState(false);
+  const active = useRef<AbortController | null>(null);
+
+  useEffect(() => () => active.current?.abort(), []);
+
+  async function docNguon() {
+    active.current?.abort();
+    const controller = new AbortController();
+    active.current = controller;
+    setLoi(null);
+    setNguon(null);
+    setDangTai(true);
+    setDongDangXem(0);
+    try {
+      const value = await layChungCuTuongChuQ33(controller.signal);
+      if (!controller.signal.aborted) setNguon(value);
+    } catch (error) {
+      if (!controller.signal.aborted) {
+        setLoi(error instanceof Error ? error.message : 'Không đọc được bản Q33');
+      }
+    } finally {
+      if (!controller.signal.aborted) setDangTai(false);
+    }
+  }
+
+  const row = nguon?.bang60Cap[dongDangXem] ?? null;
+
+  return (
+    <section className="lk-han-source-reader" aria-labelledby="lk-q33-source-heading">
+      <h4 id="lk-q33-source-heading">Đối chiếu bảng tương chủ Quyển 33</h4>
+      <p>
+        Đọc 60 cặp Can Chi theo bảng gốc Việt–Hán và bốn mệnh đề đứng trước bảng. Đây là
+        <strong> chứng cứ nguyên thư, không phải phép chọn ngày</strong>. Không yêu cầu ngày sinh,
+        năm sinh hoặc phương hướng của người dùng.
+      </p>
+      <button type="button" onClick={docNguon} disabled={dangTai}>
+        {dangTai ? 'Đang đọc nguồn Q33…' : 'Đọc bảng nguyên thư Q33'}
+      </button>
+      <div aria-live="polite">
+        {loi && <p role="alert">Không kiểm tra được nguồn Q33: {loi}</p>}
+        {nguon && (
+          <div className="lk-q11-han-source-result">
+            <p>
+              <strong>
+                {nguon.soDongDaDoiChieuHan} / {nguon.soDongBangViet}
+              </strong>{' '}
+              cặp đã đối chiếu Hán; <strong>0</strong> cặp được phép kết luận ngày. Hán Quyển 33, tờ
+              WYG_032-38b–39b; Việt Tập II trang in 739–740.
+            </p>
+            <label htmlFor="lk-q33-source-pair">Chọn một dòng in trong nguyên thư</label>
+            <select
+              id="lk-q33-source-pair"
+              value={dongDangXem}
+              onChange={(event) => setDongDangXem(Number(event.target.value))}
+            >
+              {nguon.bang60Cap.map((item, i) => (
+                <option key={item.namSinhCanChi} value={i}>
+                  {i + 1}. {item.namSinhCanChi} → {item.canChiDuocNeuLaKi}
+                </option>
+              ))}
+            </select>
+            {row && (
+              <div className="lk-scope" aria-live="polite">
+                <h5>
+                  Bản Việt: {row.namSinhCanChi} → {row.canChiDuocNeuLaKi}
+                </h5>
+                <p>
+                  Tập II trang in {row.trangInViet} / trang PDF {row.trangPdfViet}. Trạng thái: đã
+                  đối chiếu từng cặp trong Hán bản.
+                </p>
+                <p lang="zh-Hant" className="lk-q11-han-original-paragraph">
+                  {row.doiChieuHan?.trichHan}
+                </p>
+                <p>Hán: {row.doiChieuHan?.folio} · không phải kết luận Nên/Kị toàn ngày.</p>
+              </div>
+            )}
+            <details>
+              <summary>Bốn mệnh đề nằm trước bảng — giới hạn và khác biệt hai bản</summary>
+              <ol>
+                {nguon.menhDeTruocBang.map((item) => (
+                  <li key={item.id}>
+                    <strong>{item.tenViet}</strong>
+                    <p lang="zh-Hant">{item.trichHan.join(' … ')}</p>
+                    <small>
+                      {item.phamVi === 'RIENG_AN_TANG'
+                        ? 'Phạm vi: riêng an táng'
+                        : item.phamVi === 'NAM_THANG_NGAY_GIO'
+                          ? 'Phạm vi văn bản: năm, tháng, ngày, giờ'
+                          : 'Phạm vi: vì sao bảng 60 không liệt kê hai loại xung khác'}
+                      {item.trangThaiDoiChieu === 'HAN_NOI_RO_HON_BAN_VIET'
+                        ? ' · Bản Hán diễn đạt rõ hơn bản Việt'
+                        : ''}
+                    </small>
+                  </li>
+                ))}
+              </ol>
+            </details>
+            <p role="note">
+              <strong>Không có trong bảng không đồng nghĩa an toàn.</strong>{' '}
+              {nguon.gioiHan.join(' · ')}. Chưa có oracle Q10/Q11 và kiểm chứng ngoại lệ đủ để phán
+              chọn ngày.
+            </p>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

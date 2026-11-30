@@ -22,3 +22,13 @@ Controller gọi cả hai audit dữ liệu `kiemTraBang60CapQ33` và `kiemTraMe
 - TypeScript/lint và focused Vitest đạt. GitHub CI vẫn **tắt theo yêu cầu người dùng**; không ghi đây là PR đã merge, không báo D8 hoặc D4 hoàn thành.
 
 **Chưa đạt:** oracle ngày Q10 0/31, điều kiện chuyên sâu Q33–34, quy tắc cân Phô chú Q10, deep link đến từng đoạn và chứng minh quyết định selection cùng calendar. D1/D8 vẫn **PARTIAL**.
+
+## Giao diện tra cứu nguyên thư (frontend)
+
+- **Tra cứu → nhóm Lợi dụng → Quyển 33:** phần tra có nhãn \`TraBangTuongChuQ33\`, gọi cùng endpoint \`/book/volumes/33/source-evidence\` **chỉ khi người dùng chọn “Đọc bảng nguyên thư Q33”**; không tự lấy dữ liệu ở lần render ban đầu.
+- Thay vì yêu cầu một năm sinh cá nhân, người dùng chọn **dòng trong nguyên thư** bằng bộ chọn chứa 60 dòng. Xem theo cặp Việt và chữ Hán nguyên văn, trang in/PDF và folio \`WYG_032-38b/39a/39b\`. Bốn mệnh đề trước bảng là phần đọc riêng, giữ phạm vi **riêng an táng** khi cần.
+- Client fail-closed: đúng **60/60 cặp, 4/4 mệnh đề, hai trục Hán–Việt và 0 oracle**, miền lục thập hoa giáp, Can Chi Hán chữ **夘**, nguồn/tờ, thiếu nhóm, sai scope và danh tính chứng bản; sau đó **tự tính WebCrypto SHA-256 trên cả 60 dòng Việt theo thứ tự nguyên bản**, so với fingerprint pinned. Chỉ gắn nhãn SHA chuẩn mà thay cặp không thể đánh lừa client.
+- Không sinh Nên/Kị, xếp hạng ngày hoặc kết luận người dùng; không DOB hay năm sinh trong URL. Nếu thiếu \`crypto.subtle\`, lỗi mạng hoặc bản nguồn không hợp lệ thì **không hiển thị chứng cứ giả**. Các request cũ được hủy khi có request mới hoặc unmount.
+- Bộ kiểm thử web: **7 contract tests** (bao gồm đổi chỗ hai đáp án vẫn đúng cấu trúc nhưng bị SHA từ chối), **2 SSR** (chưa tự fetch khi render) và **4 test trang lịch/trang tra cứu** đã đạt. Typecheck/lint đạt. Không chạy full CI khi CI GitHub bị tắt theo yêu cầu.
+
+**Chưa có:** đối chiếu trọn Q33–34 để áp dụng theo một ngày, Q10 31/31 full-day oracle (đang 0/31), bản thể hiện tương tác cùng D4. Đây là reader nguồn D8 **partial**.
