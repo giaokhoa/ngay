@@ -20,6 +20,7 @@ const NGUON_Q11: readonly ThamChieuNguon[] = [
     muc: '嫁娶',
     tenGoc: '嫁娶',
     daXacMinh: true,
+    ghiChu: 'WYG_011-14a: 宜 10 tên, 忌 20 tên, 亥日 Kị riêng.',
   },
 ];
 
