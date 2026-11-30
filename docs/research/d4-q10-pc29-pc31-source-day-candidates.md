@@ -1,0 +1,24 @@
+# D4 — Q10 PC29–31: ứng viên nguồn theo ngày, không phải phán quyết
+
+**Ngày đối chiếu: 30/11/2026. Phạm vi: Q10 WYG_010-76b..77a; Q4 WYG_010-48b; chưa có oracle toàn phần Q10.**
+
+## Chứng cứ phân tầng
+
+- **PC29, Hán 76b / Việt Tập I p837:** `凡天吏大時不以死敗論者遇四廢嵗薄逐陣仍以死敗論`. Có các danh từ Thiên Lại, Đại Thời, Tứ Phế, Tuế Bạc, Trục Trận; **không** thể suy rằng một yếu tố riêng đủ đổi phân loại tử/bại. Không có đầu ra phán Kị.
+- **PC30, Hán 77a / Việt Tập I p837:** `凡嵗薄逐陣日所宜事照月厭所忌刪所忌仍從本日`. Bảng Q4 `NGAY_TUE_BAC_TRUC_TRAN_Q4` (WYG_010-48b) có **8 tổ hợp** chi tháng theo tiết khí × Can Chi ngày. Bộ so khớp thuần túy chỉ phát hiện hàng nguồn **tại giữa ngày**; gặp tiết khí đổi tháng không chứng nhận cả ngày. Không xóa Kị.
+- **PC31, Hán 77a / Việt Tập I p837:** `二月甲戌四月丙申六月甲子七月戊申八月庚辰九月辛夘十月甲子十二月甲子徳合與赦願所㑹之辰諸事不忌`. Tách giữ nguyên **tám cụm**, kể cả chữ gốc `夘` và ba lần `甲子`. Chỉ đối chiếu **Can Chi ngày**; kết quả có thể chứa nhiều _tháng ứng viên_, không phải kết luận trùng ngày gốc. Không cấp quyền “mọi việc không Kị”.
+
+## Lý do chưa thể kết luận
+
+`tinhThongTinNgayAm` trong `apps/api/src/calendar/lunar-day.ts` hiện trả về **ngày trong tháng âm** và các ngày sóc, **không có số tháng âm, năm âm hoặc tháng nhuận được chứng thực**. `chiThangTaiGiuaNgay` lại là **tháng theo tiết khí**, không được lấy thay cho tháng âm PC31. Ngoài ra phép đồng hội Đức Hợp/Xá/Nguyện, nghĩa ngoại lệ tử/bại, phép cân Nguyệt Yếm và thứ tự xóa Kị vẫn chưa có oracle độc lập để bật kết luận theo sách.
+
+`q10-pc29-pc31-source-candidates.ts` không gọi lại factor service, không tính thêm lịch và không sinh Nên/Kị. Đầu ra có `duocKetLuanNgay:false`, `duocXoaKy:false`, `duocBoTatCaKy:false` và trạng thái thiếu oracle rõ ràng. Một kernel chung Q10/Q11 chép ứng viên vào `nguonSauKhoanConLaiQ10.ungVienPC29PC31`; anti-forgery gate tính lại, so sánh toàn bộ ứng viên, chặn thăng cấp giả.
+
+## Kiểm thử
+
+- 60 Can Chi so với **6 mẫu ngày riêng**, tổng **8 cụm Hán** theo đúng nguyên bản; một ngày Giáp Tý chỉ là ứng viên cho **ba** tháng.
+- **8 hàng Q4** được đối chiếu bằng mẫu độc lập, tháng không khớp phải trả danh sách trống; ngày giao tiết vẫn **chưa được** công nhận toàn ngày.
+- **365 ngày dân sự 2026**, không biến ứng viên thành kết luận hoặc xóa Kị.
+- Kernel Q10/Q11 đầy đủ 73 Q11 source sections và cổng chống chứng cứ giả vẫn chạy; không tạo thêm API phán ngày hoặc vertical mới.
+
+**Trạng thái:** Tiến độ source-day evidence và bảo vệ hợp đồng; **D4, D5, D6 gate vẫn chưa đạt**.

@@ -2,6 +2,10 @@ import { DANH_MUC_73_DUNG_SU_Q11 } from '../sources/hiep-ky-q11-73-sections';
 import { DIEU_LE_PHO_CHU_Q10, MUC_NGUON_PHO_CHU_Q10 } from '../sources/hiep-ky-q10-pho-chu';
 import { layNguyenVanHanMucQ11 } from '../sources/hiep-ky-q11-han-clause-ledger';
 import { LoaiNguon } from '../sources/source-reference';
+import {
+  doiChieuUngVienNguonPC29PC31TheoNgay,
+  UngVienNgayPC29PC31,
+} from './q10-pc29-pc31-source-candidates';
 import type { BoChungCuQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
 import type { MenhDeDaDoiChieuGocQ11 } from './q11-original-section-closure';
 
@@ -97,6 +101,8 @@ export interface ChungCuSauKhoanQ10ConLai {
     soKyDocDuoc: number;
     daKhoaVanBanHaiChungBan: true;
   }[];
+  /** PC29–31: source-day candidates from the same Q10 date; NOT annotation. */
+  ungVienPC29PC31: Readonly<UngVienNgayPC29PC31>;
   duocKetLuanNgay: false;
 }
 
@@ -335,6 +341,12 @@ export function doiChieuSauKhoanNguonConLaiQ10TheoNgay(
       duocPhepTuyenBoMoiViecKhongKy: false,
     },
     q11LienQuan: rows,
+    ungVienPC29PC31: doiChieuUngVienNguonPC29PC31TheoNgay(
+      b.q10.ngay.ngayDanSu,
+      b.q10.ngay.chiThangTaiGiuaNgay,
+      b.q10.ngay.chiNgay,
+      b.q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0,
+    ),
     duocKetLuanNgay: false,
   };
 }
