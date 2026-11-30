@@ -14,6 +14,10 @@ import {
 } from './q11-seasonal-source-interval';
 import { kiemTraTinhNhatQuanNguonQ10Q11 } from './q10-q11-source-consistency';
 import {
+  ChungCuPC07TeTuCauPhucCauTu,
+  doiChieuPC07TeTuCauPhucCauTuTheoNgay,
+} from './q10-pc07-q11-prayer-source-day';
+import {
   ChungCuPC12CauPhucCauTuTrongNgay,
   doiChieuPC12CauPhucCauTuTheoNgayNguon,
 } from './q10-pc12-q11-day-source-bridge';
@@ -33,6 +37,8 @@ export interface BoChungCuQ10Q11TheoNgay {
   q10: ChungCuPhoChuQ10TuNgay;
   /** All 73 source sections, with POSITIVE original-rule witnesses only. */
   q11: ChiMucChungCuNguonQ11;
+  /** PC07: two separate original §1 operands, combination unparsed, Yi remains untouched. */
+  quanHeTeTuCauPhucCauTuPC07: Readonly<ChungCuPC07TeTuCauPhucCauTu>;
   /** Q10 PC12 + Q11 §2/§3 one-way link; no Q10 day-balancing oracle. */
   quanHeCauPhucCauTuPC12: Readonly<ChungCuPC12CauPhucCauTuTrongNgay>;
   /** Q10 PC08 cross-usage original grammar, NOT a Yi/Ji annotation. */
@@ -149,6 +155,12 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
     thoVuong,
     soLanTinhYeuToNgay: 1,
     phamVi: 'D4_SOURCE_EVIDENCE_ONLY_NO_Q10_BALANCE_OR_DATE_VERDICT',
+    quanHeTeTuCauPhucCauTuPC07: doiChieuPC07TeTuCauPhucCauTuTheoNgay({
+      q10,
+      q11,
+      soLanTinhYeuToNgay: 1,
+      phamVi: 'D4_SOURCE_EVIDENCE_ONLY_NO_Q10_BALANCE_OR_DATE_VERDICT',
+    }),
     quanHeCauPhucCauTuPC12: doiChieuPC12CauPhucCauTuTheoNgayNguon({
       q10,
       q11,

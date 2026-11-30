@@ -94,3 +94,36 @@ source status hay API kết luận.
 Xem [Q10 priority PC02–06](d4-q10-priority-proof.md),
 [Q10 clause registry](d1-q10-pho-chu-clause-matrix.md),
 [Q11 73 sections](d1-q11-73-han-source-index.md).
+
+## 5. PC07 source-day bridge (30/11/2026)
+
+Module q10-pc07-q11-prayer-source-day.ts nhận **một** bundle Q10/Q11
+từ cùng kernel và đối chiếu đúng nguồn:
+
+- Hán Q10 WYG_010-74a, Việt Tập I p835/PDF842:
+  凡天狗寅日忌祭祀不註宜求福祈嗣. Nguồn Kị Q11 §1 祭祀 (Việt p844,
+  Hán WYG_011-6a) có **2 mệnh đề gốc** 天狗 và 寅日; đích
+  §2 祈福 (16 Nghi/14 Kị + chú Q10 UNKNOWN) và §3 求嗣
+  (12 Nghi/14 Kị), cùng Việt p844/Hán 6a–6b. Cạnh là **§1 → §2/§3**,
+  không hoán đổi hướng hoặc dùng việc khác thay nguồn.
+- Bảng Q4 **Thiên Cẩu 天狗** Việt Tập I p311 và Hán Q4 chỉ có một
+  vị trí: **tháng 申/Thân, ngày 戌/Tuất**; mười một tháng còn lại
+  không có vị trí này. Riêng 寅日 là Chi ngày Dần, không phải
+  cách viết khác của Thiên Cẩu. Test **12 tháng × 60 Can Chi**
+  chứng minh hai điều kiện nguồn độc lập; tại ngày giao tiết, Thiên
+  Cẩu UNKNOWN cho _toàn bộ ngày dân sự_, còn Chi Dần vẫn đọc được.
+- Câu Hán nối liền **天狗寅日** không có dấu phân tách điều kiện.
+  Không được suy ra AND, OR hay một factor tổng hợp; câu không
+  có **oracle ngữ pháp để lược Nên**. Trường trả về
+  nguPhapKetHop=CHUA_KHOA_TO_HOP_THIEN_CAU_VA_NGAY_DAN,
+  duocPhepBoChuNen=false, duocKetLuanNgay=false.
+  Kị nguyên văn của Tế tự và các mục đích §2/§3 giữ nguyên.
+- Kiểm chứng nguồn Q10 và chứng nhận nguyên văn cả ba mục Q11,
+  kiểm **365 ngày thực năm 2026**, **12 Jie ×3 múi giờ IANA**,
+  một lần tính thần sát/ngày, từ chối giả trang/nhan đề/mệnh đề,
+  trạng thái true/false Thiên Cẩu hoặc quyền lược Nên giả. Một
+  kiểm tra độc lập trong kiemTraTinhNhatQuanNguonQ10Q11 so sánh
+  lại kết quả trên chính bundle nguồn, **không** tính lịch hai lần.
+- Đây là chứng cứ ngày của hai toán hạng và quan hệ nguồn,
+  KHÔNG phải phép ngoại lệ Phô chú PC07 đầy đủ. Tổng khoản Q10
+  có quyền phô chú ngày thực vẫn **0/31**, không cấp quyền chọn ngày.
