@@ -505,6 +505,8 @@ không có thêm 38 bộ logic riêng mới. Các hoạt động có nguồn ch�
 
 ## D7 — Specialized selection theo sách (P1/P2 theo source readiness)
 
+**TIẾN ĐỘ D7 Q3 QUAN PHÙ/SÚC QUAN/BẠCH HỔ (30/11/2026):** [Hán WYG_003-33b..35b và Việt T1 p250–253: niên thần trước +4, sau −4 chi](research/d7-q3-guanfu-sucquan-baihu-source-only.md). 12 × 24 ô nguồn; cùng vị trí Quan Phù/Súc Quan không đồng nghĩa cùng việc, KHÔNG trộn lớp thần sát ngày Q4. 6 test mới; **D7 Gate CHƯA ĐẠT**.
+
 **TIẾN ĐỘ D7 Q3 TANG MÔN/THÁI ÂM–ĐIẾU KHÁCH (30/11/2026):** [Hán WYG_003-28b..30b và Việt T1 p243–244: trước hai chi/sau hai chi](research/d7-q3-tang-mon-thai-am-dieu-khach-source.md). 12×24 kiểm tra ô sơn, KHÔNG trộn Thái Âm Q3 với 四利三元 vì cùng tên khác vị, thiếu phương giữ UNKNOWN. Chưa định năm dân sự/độ/Q10 verdict. 5 test, **D7 Gate CHƯA ĐẠT**.
 
 **TIẾN ĐỘ D7 Q3 THÁI TUẾ/TUẾ PHÁ (30/11/2026):** [Hán WYG_003-13b..17a SHA pin và Việt T1 p222–227, 12 chi năm → cặp sơn đối Q2](research/d7-q3-thai-tue-sue-pha-annual-spatial-source.md). Đúng layer annual/spatial; không bịa ranh đổi năm, không DOB/độ, 5 test mới. Q3 mới source-lock hai mục, **D7 Gate CHƯA ĐẠT**.

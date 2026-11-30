@@ -8,7 +8,7 @@ import { laChiNamQ3Han, type ChiNamQ3Han } from './q3-annual-thai-tue-sue-pha';
  * T1 Vietnamese PDF p249/p250 (printed 243/244).
  * Q3 太隂 is NOT the same Tai Yin used by 四利三元: "同名不同位".
  */
-const CHI_12_THEO_VONG_Q3 = SON_24_THEO_VONG_Q2.filter(
+export const CHI_12_THEO_VONG_Q3 = SON_24_THEO_VONG_Q2.filter(
   (son) => nhomSonQ2(son) === 'DIA_CHI',
 ) as readonly ChiNamQ3Han[];
 

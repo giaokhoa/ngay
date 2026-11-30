@@ -1,5 +1,7 @@
 # Research Index
 
+> **D7 Q3 QUAN PHÙ / SÚC QUAN / BẠCH HỔ — ANNUAL SPATIAL:** [Quan Phù và Súc Quan +4 chi, Bạch Hổ −4 chi, song bản Việt T1 p250–253/Hán WYG_003-33b..35b](research/d7-q3-guanfu-sucquan-baihu-source-only.md). Cùng ô nhưng khác việc; 6 tests, không nhập Q4/day factor hay phán ngày tốt/xấu. **D7 gate CHƯA ĐẠT**.
+
 > **D7 Q3 TANG MÔN, THÁI ÂM/ĐIẾU KHÁCH (NIÊN THẦN):** [Vị trí trước/sau Thái Tuế hai chi, Việt T1 p243–244/Hán WYG_003-28b..30b](research/d7-q3-tang-mon-thai-am-dieu-khach-source.md). Giữ Thái Âm Q3 KHÁC phép 四利三元 同名不同位. 5 tests, không phán ngày; **D7 gate CHƯA ĐẠT**.
 
 > **D7 Q3 THÁI TUẾ/TUẾ PHÁ — ANNUAL SPATIAL SOURCE-ONLY:** [12 chi năm → hai ô đối vị Q2, Hán WYG_003-13b..17a và Việt T1 p222–227](research/d7-q3-thai-tue-sue-pha-annual-spatial-source.md). Chỉ kiểm đồng vị, không nhận DOB/năm dân sự, không phán ngày/hướng tốt/xấu. 5 tests. **D7 gate CHƯA ĐẠT**.
