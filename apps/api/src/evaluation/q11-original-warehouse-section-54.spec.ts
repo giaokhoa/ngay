@@ -215,7 +215,7 @@ describe('D4 Q11 §54 開倉庫出貨財: five Yi and 23 original Ji lexemes but
         r = row(b),
         cert = r.chungNhanTronMenhDeNguon!;
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(65);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(66);
       expect(cert.cacMenhDeNen).toHaveLength(5);
       expect(cert.cacMenhDeKy.map((x) => x.chuHan)).toEqual(ji);
       expect(cert.cacMenhDeKy[8]!.ketQuaDieuKien).toBe(cert.cacMenhDeKy[9]!.ketQuaDieuKien);
