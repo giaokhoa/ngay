@@ -128,9 +128,11 @@ describe('Q11: chứng cứ Nên/Kị gốc TỪNG rule cho 3 section táng, ch�
       ...rule,
       nguon: [...rule.nguon, { ...rule.nguon[0]!, quyen: 10 }],
     };
-    const res = layChungCuTungRuleNguonQ11(q11(72), [fake], day.yeuTo, day.canChi);
-    expect(res.nenCoChungCu).toEqual([]);
-    expect(res.soRuleChuaDuNguon).toBe(1);
+    // §72 now requires all 24 original-rule witnesses. A forged
+    // single-rule Q10 ref is rejected by the WHOLE source contract.
+    expect(() => layChungCuTungRuleNguonQ11(q11(72), [fake], day.yeuTo, day.canChi)).toThrow(
+      'Mục Q11 đã khóa không còn đúng toàn văn',
+    );
   });
 
   it('factor được trả đúng tên nhưng không khớp ngày Can Chi Q5 => fail closed', () => {
@@ -160,14 +162,16 @@ describe('Q11: chứng cứ Nên/Kị gốc TỪNG rule cho 3 section táng, ch�
         ? { ...x, nguon: x.nguon.map((ref) => ({ ...ref, daXacMinh: false })) }
         : x,
     );
-    const res = layChungCuTungRuleNguonQ11(
-      q11(72),
-      dungSu.layQuyTac(LoaiCongViec.AN_TANG),
-      tampered,
-      day.canChi,
-    );
-    expect(res.nenCoChungCu).toEqual([]);
-    expect(res.soRuleChuaDuNguon).toBeGreaterThan(0);
+    // A falsified unverified Q5 factor cannot silently downgrade
+    // §72's complete original text certificate to partial evidence.
+    expect(() =>
+      layChungCuTungRuleNguonQ11(
+        q11(72),
+        dungSu.layQuyTac(LoaiCongViec.AN_TANG),
+        tampered,
+        day.canChi,
+      ),
+    ).toThrow('Nguồn Q11 đã khóa toàn mục khác dấu vết');
   });
 
   it('duplicate Q11 rule / factor cấm tạo hai chứng cứ dương tính cho một identity', () => {
@@ -207,13 +211,15 @@ describe('Q11: chứng cứ Nên/Kị gốc TỪNG rule cho 3 section táng, ch�
       daKhoaToanBoMucQ11TrongNgay: false,
       duocKetLuanNgay: false,
     });
-    const wrongVertical = layChungCuTungRuleNguonQ11(
-      q11(72),
-      dungSu.layQuyTac(LoaiCongViec.PHA_VO_DAT),
-      day.yeuTo,
-      day.canChi,
-    );
-    expect(wrongVertical.nenCoChungCu).toEqual([]);
-    expect(wrongVertical.daKhoaToanBoMucQ11).toBe(false);
+    // Foreign §71 excavation rules must be rejected by complete
+    // original §72 安葬 source, not silently treated as absent Yi.
+    expect(() =>
+      layChungCuTungRuleNguonQ11(
+        q11(72),
+        dungSu.layQuyTac(LoaiCongViec.PHA_VO_DAT),
+        day.yeuTo,
+        day.canChi,
+      ),
+    ).toThrow('Mục Q11 đã khóa không còn đúng toàn văn');
   });
 });

@@ -220,9 +220,16 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     expect(data).not.toHaveProperty('ngayTot');
 
     const unrelated = ctrl().xemChungCuNgay('2026-11-29', tz, 'Q11:SECTION_72');
-    expect(unrelated.chiTietMucDaChon?.chungNhanTronMenhDeNguon).toBeNull();
-    expect(unrelated.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
+    expect(unrelated.chiTietMucDaChon?.chungNhanTronMenhDeNguon).toMatchObject({
+      daKhoaVanBanHaiChungBan: true,
+      daKhoaToanBoMucQ11TrongNgay: true,
+      duocKetLuanNgay: false,
+    });
+    expect(unrelated.chiTietMucDaChon?.lyDoChuaDuKetLuan).not.toContain(
       'Q11_CHUA_KHOA_TOAN_BO_MENH_DE',
+    );
+    expect(unrelated.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
+      'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
     );
   });
 
@@ -1855,7 +1862,12 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     expect(detail.maMucNguon).toBe('Q11:SECTION_72');
     expect(detail.tenHan).toBe('安葬');
     expect(detail.duocKetLuanNgay).toBe(false);
-    expect(detail.lyDoChuaDuKetLuan).toContain('Q11_CHUA_KHOA_TOAN_BO_MENH_DE');
+    expect(detail.chungNhanTronMenhDeNguon).toMatchObject({
+      daKhoaVanBanHaiChungBan: true,
+      daKhoaToanBoMucQ11TrongNgay: true,
+      duocKetLuanNgay: false,
+    });
+    expect(detail.lyDoChuaDuKetLuan).not.toContain('Q11_CHUA_KHOA_TOAN_BO_MENH_DE');
     expect(detail.lyDoChuaDuKetLuan).toContain('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE');
     const traces = [...detail.nenNguonTungRule, ...detail.kyNguonTungRule];
     for (const trace of traces) {

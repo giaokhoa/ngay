@@ -50,7 +50,9 @@ describe('D4 one proof gate for Q10/Q11: raw witnesses NEVER become original-boo
     const x = row(found!, 72);
     expect(x.maMucNguon).toBe('Q11:SECTION_72');
     expect(x.tenHan).toBe('安葬');
-    expect(x.lyDoChan).toContain('Q11_CHUA_KHOA_TOAN_BO_MENH_DE');
+    // §72 source predicates are now all readable on this stable day,
+    // but Q10 priority and full-day exceptions remain unknown.
+    expect(x.lyDoChan).not.toContain('Q11_CHUA_KHOA_TOAN_BO_MENH_DE');
     expect(x.lyDoChan).toContain('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE');
     expect(x.soRuleCoPhepDocTrongCode).toBeGreaterThan(0);
     expect(x.duocPhepPhoChu).toBe(false);
@@ -146,7 +148,12 @@ describe('D4 one proof gate for Q10/Q11: raw witnesses NEVER become original-boo
     expect(spy).toHaveBeenCalledTimes(30);
     const sourceGate = result.theoViec!.congNguonTheoNgay;
     expect(sourceGate.map((x) => x.ngayDanSu)).toEqual(days);
-    expect(sourceGate.every((x) => x.congNguon.lyDoChan.length >= 2)).toBe(true);
+    expect(sourceGate.every((x) => x.congNguon.lyDoChan.length >= 1)).toBe(true);
+    expect(
+      sourceGate.every((x) =>
+        x.congNguon.lyDoChan.includes('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE'),
+      ),
+    ).toBe(true);
     for (const item of sourceGate) {
       const onDay = result.theoNgay.find((x) => x.ngayDanSu === item.ngayDanSu)!;
       const matching = onDay.congNguonMucCoChungCu.find((x) => x.maMucNguon === 'Q11:SECTION_72');
