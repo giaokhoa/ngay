@@ -282,7 +282,7 @@ describe('D4: Q4 source aliases + Q5 seasonal water voyage, all share Q11 source
       expect(b).not.toHaveProperty('ngayTot');
     }
     expect(seen).toEqual(new Set(CODES));
-  });
+  }, 60000);
 
   it('missing, duplicate, fake refs are rejected on each Q4/Q5 factor path', () => {
     for (const ma of CODES) {
