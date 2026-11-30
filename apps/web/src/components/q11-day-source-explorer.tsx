@@ -498,6 +498,13 @@ export function TraChungCuNguonQ11TheoNgay({ muc }: { muc: readonly MucNguonQ11[
                   {ketQua.chiTietMucDaChon.soRuleChuaDuPhuongPhap} quy tắc code chưa có phương pháp
                   đọc, {ketQua.chiTietMucDaChon.soRuleChuaDuNguon} quy tắc code chưa đủ nguồn.
                 </p>
+                {ketQua.ketQuaLuanSachTheoMuc && (
+                  <p>
+                    <strong>Kết luận Hiệp Kỷ (ba trục):</strong> chưa khóa đủ chứng cứ, chưa phô chú
+                    Quyển 10, chưa thể chọn hoặc loại ngày. Bản mã nguồn Q10/Q11:{' '}
+                    <code>{ketQua.ketQuaLuanSachTheoMuc.ruleRevision}</code>.
+                  </p>
+                )}
                 <ChungNhanNguonTronMucQ11
                   chungNhan={ketQua.chiTietMucDaChon.chungNhanTronMenhDeNguon}
                 />

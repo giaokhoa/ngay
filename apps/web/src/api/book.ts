@@ -1,3 +1,5 @@
+import { kiemTraOutcomeNguonQ11ChuaDuKetLuan } from './book-outcome';
+import type { KetQuaLuanSachTheoMucApi } from './book-outcome';
 import { xacNhanDanhMucQ11TuApi } from './canonical-legacy-crosswalk';
 
 /** Cổng metadata triển khai CODE, KHÔNG là độ phủ câu nguyên sách hay Nên/Kị theo ngày. */
@@ -546,6 +548,11 @@ export interface MucChungCuTheoNgayQ11Api {
   duocKetLuanNgay: false;
 }
 export interface ChungCuNgayQ11Api {
+  /**
+   * Book three-axis outcome added by D4 API. Optional only for older client
+   * fixtures/read-only deployments; presence is always validated fail closed.
+   */
+  ketQuaLuanSachTheoMuc?: KetQuaLuanSachTheoMucApi | null;
   ngayDanSu: string;
   muiGio: string;
   phamVi: 'CHUNG_CU_NGUON_GOC_Q11_CHUA_PHO_CHU_Q10';
@@ -1980,6 +1987,15 @@ export async function layChungCuNguonQ11TheoNgay(
     result.mucCoChungCuTungRule.some(
       (row) => row.duocKetLuanNgay !== false || row.soDieuKienNenNguon + row.soDieuKienKyNguon <= 0,
     ) ||
+    (result.ketQuaLuanSachTheoMuc !== undefined &&
+      (maMucNguon
+        ? !kiemTraOutcomeNguonQ11ChuaDuKetLuan(
+            result.ketQuaLuanSachTheoMuc,
+            maMucNguon,
+            ngayDanSu,
+            result.chiTietMucDaChon?.lyDoChuaDuKetLuan ?? [],
+          )
+        : result.ketQuaLuanSachTheoMuc !== null)) ||
     (maMucNguon && result.chiTietMucDaChon?.maMucNguon !== maMucNguon) ||
     (!maMucNguon && result.chiTietMucDaChon !== null) ||
     (result.chiTietMucDaChon &&
