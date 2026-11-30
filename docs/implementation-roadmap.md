@@ -108,6 +108,8 @@ canonical upload và Hán bản pin, không copy từ đối thủ.
 
 **TIẾN ĐỘ D1.5–D1.6 (29/11/2026):** [Hồ sơ ngữ cảnh và hợp đồng outcome ba chiều](research/d1-context-outcome-contract.md) đã có type/schema, validation và tests; chưa kết nối evaluator production. Lịch thường không DOB, Q33 tương chủ hỏi đúng năm sinh/vai trò, chuyên sâu còn chặn nguồn; `KHONG_CHU` khác `CHUA_KET_LUAN`.
 
+**D1.7 RUNTIME BOOT GATE (30/11/2026):** [Registry nguồn thống nhất được kiểm tra fail-closed trước Nest startup](research/d1-unified-source-registry-runtime-startup.md): 36 quyển, 31 Q10, 73 Q11, Q36 và Q33 60 cặp/4 mệnh đề cùng phân hoạch Việt–Hán. Không cấp phép evaluator D4, không coi kiểm tra cấu trúc là oracle; **D1.7 vẫn PARTIAL**.
+
 **TIẾN ĐỘ D1.7 (29/11/2026):** [Cổng kiểm tra rule trước khi kích hoạt](research/d1-rule-admission-gate.md) nối 36 quyển/Q10/Q36, yêu cầu oracle độc lập và chặn claim bị Q36 bác; đã test nhưng **chưa được gọi bởi runtime compiler/evaluator**. D1.7 vẫn **PARTIAL**, không báo D1 hoàn thành.
 
 **Mẫu cơ chế nạp:** tác giả **không** chép cả PDF vào mã nguồn hoặc

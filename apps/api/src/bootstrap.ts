@@ -2,6 +2,7 @@ import { INestApplication } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 
 import { UngDungModule } from './app.module';
+import { xacNhanRegistryHiepKyTruocKhoiDong } from './book-source-startup-guard';
 import { docCauHinhRuntime } from './runtime-config';
 
 export interface TuyChonTaoUngDung {
@@ -9,6 +10,9 @@ export interface TuyChonTaoUngDung {
 }
 
 export async function taoUngDung(tuyChon: TuyChonTaoUngDung = {}): Promise<INestApplication> {
+  // Source revision integrity is a startup prerequisite for ALL routes.
+  // This is structure validation, NOT a way to enable source-only Yi/Ji rules.
+  xacNhanRegistryHiepKyTruocKhoiDong();
   const ungDung = await NestFactory.create(UngDungModule);
 
   ungDung.useSecurityHeaders();
