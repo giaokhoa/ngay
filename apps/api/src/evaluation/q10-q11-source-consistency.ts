@@ -1,6 +1,7 @@
 import { CanChi } from '../calendar/domain/sexagenary-cycle';
 import { TinhLichService } from '../calendar/calendar.service';
 import { QUY_TAC_NHAP_HOC } from '../activities/nhap-hoc-rules';
+import { QUY_TAC_TAM_GOI } from '../activities/tam-goi-rules';
 import { QUY_TAC_QUAN_DAI } from '../activities/quan-dai-rules';
 import { QUY_TAC_MAY_DO } from '../activities/may-do-rules';
 import { QUY_TAC_KHAI_TRUONG } from '../activities/khai-truong-rules';
@@ -327,6 +328,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
       'Q11:SECTION_17': QUY_TAC_NHAP_HOC,
       'Q11:SECTION_18': QUY_TAC_QUAN_DAI, // Hán-only exact Bế discrepancy; Q10 百忌日 Sửu preserved
       'Q11:SECTION_31': QUY_TAC_AN_GIUONG, // Q11 安牀 one Yi + 14 Ji, includes 申日
+      'Q11:SECTION_33': QUY_TAC_TAM_GOI, // 伏社日 source-locked but Q12 tie-break UNKNOWN
       'Q11:SECTION_30': [], // source-only 遠迴; Q4 月厭, Q6 歸忌 verified without vertical
       'Q11:SECTION_37': QUY_TAC_CHUA_MAT,
       'Q11:SECTION_38': [],

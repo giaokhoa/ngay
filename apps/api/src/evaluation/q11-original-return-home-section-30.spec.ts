@@ -203,7 +203,7 @@ describe('D4 original §30 遠迴 Từ xa về: NO Yi and exactly 月厭 + 歸�
       const b = source(date);
       const x = row(b);
       const cert = x.chungNhanTronMenhDeNguon!;
-      expect(b.q11.theoMuc.filter((r) => r.chungNhanTronMenhDeNguon)).toHaveLength(37);
+      expect(b.q11.theoMuc.filter((r) => r.chungNhanTronMenhDeNguon)).toHaveLength(38);
       expect(x.nenCoChungCu).toEqual([]);
       expect(x.kyCoChungCu).toEqual([]);
       expect(x.soRuleChuaDuNguon).toBe(0);

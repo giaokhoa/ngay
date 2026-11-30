@@ -731,6 +731,26 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     ],
   },
   {
+    // Hán WYG_011-15b / Việt T1 p853, PDF860: exactly five Yi and
+    // one Ji. 伏社日 has an original Q12 source-order disagreement;
+    // do NOT convert the legacy Phục/Xã factor into a Q11 day oracle.
+    maMucNguon: 'Q11:SECTION_33',
+    tieuDeHan: '沐浴',
+    trangHanMoDau: '15b',
+    trangViet: 853,
+    nenHan: '宜除日解神除神亥子日',
+    kyHan: '忌伏社日',
+    phepBienDich: 'RULE_GOC',
+    dieuKienNen: [
+      { chuHan: '除日', loai: 'TRUC', truc: ThapNhiTruc.TRU },
+      { chuHan: '解神', loai: 'YEU_TO', maYeuTo: MaYeuTo.GIAI_THAN },
+      { chuHan: '除神', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_LY },
+      { chuHan: '亥子日', loai: 'CHI_NGAY', chi: DiaChi.HOI },
+      { chuHan: '子日', loai: 'CHI_NGAY', chi: DiaChi.TY },
+    ],
+    dieuKienKy: [{ chuHan: '伏社', loai: 'YEU_TO', maYeuTo: MaYeuTo.PHUC_XA }],
+  },
+  {
     maMucNguon: 'Q11:SECTION_37',
     tieuDeHan: '療目',
     trangHanMoDau: '16b',
@@ -1972,6 +1992,15 @@ function chungNhanDungYeuToNguon(
     // The Q5 compass trigram is NOT a day. Explicitly preserve UNKNOWN
     // even if the factor-pass list lacks 天德 / 天德合 in these months.
     return proof.coPhepDocNgay ? proof.coYeuTo : undefined;
+  }
+
+  if (code === MaYeuTo.PHUC_XA) {
+    // Q10/Q11/Q12 伏社: Q12 二分前後近戊 and the legacy fifth 戊
+    // after Lập have an unresolved choice/tie-break. This is an EXACT
+    // original §33 Ji text, but not an authenticated civil-day predicate.
+    // Neither a missing factor nor the legacy during-Thổ-vượng flag
+    // can yield true/false without an independently proved day oracle.
+    return undefined;
   }
 
   if (code === MaYeuTo.MAU_THUONG) {
