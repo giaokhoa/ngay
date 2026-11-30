@@ -52,3 +52,31 @@ kỹ trước khi mã hóa. Không đẩy các khoản này vào phép PC12.
 Xem [Q10 clause inventory](d1-q10-pho-chu-clause-matrix.md),
 [canonical graph](d1-q10-q11-canonical-links.md) và
 [unified shadow kernel](d4-unified-annotation-shadow.md).
+
+## Source-day bridge §2–§3 (30/11/2026, Q10 chưa được cấp phép phô chú)
+
+Module q10-pc12-q11-day-source-bridge.ts liên kết **một bundle chứng cứ ngày**
+với **Q10 PC12 Hán WYG_010-74b, Việt Tập I p836**, đúng nguyên văn
+凡吉凶相抵不註忌祈福亦不註忌求嗣. Cạnh duy nhất **§2 祈福 → §3 求嗣**
+được kiểm lại bằng **hai chứng nhận toàn văn nguồn Q11**:
+§2 Việt p844/Hán 6a có **16 Nghi, 14 Kị gốc + một chú Q10 UNKNOWN**;
+§3 cùng trang Việt p844/Hán 6b có **12 Nghi/14 Kị gốc**.
+Chỉ tiêu soMenhDeKyGoc của §2 nay **14**, không cộng chú
+(又忌禄空上朔等日/見鋪註條例餘倣此) thành điều Kị nguyên tử thứ 15.
+
+- Không tạo bộ tính ngày thứ hai: kernel Q10/Q11 vẫn gọi thần sát **đúng
+  một lần**, thêm trường nguồn quanHeCauPhucCauTuPC12 vào bundle read-only.
+- Điều kiện Q10 **吉凶相抵** chưa có oracle xác định cân cát–hung trên
+  ngày dân sự, nên tinhTrangCanBang=CHUA_CO_ORACLE_CAN_CAT_HUNG_Q10,
+  duocPhepPhoChu=false, duocKetLuanNgay=false. **Giữ nguyên**
+  Kị Cầu tự ở lớp nguyên văn; không lấy việc §2 hoặc §3 có Nên/Kị làm
+  chứng đã cân để lược Kị.
+- kiemTraTinhNhatQuanNguonQ10Q11 tái lập cùng chứng cứ và từ chối
+  nếu ngày, nguồn, hướng cạnh, số mệnh đề, trang Việt/Hán, chú
+  CHUA_KHOA hoặc output bị giả để chuyển từ UNKNOWN sang lược Kị.
+- Kiểm thử **365 ngày thực năm 2026**, **12 Jie × 3 múi giờ IANA**,
+  chứng một lượt tính yếu tố/ngày, nguồn giả và trạng thái giả;
+  không có output ngayTot, chuKy hoặc xác nhận chọn ngày.
+- Đây là **đóng gói quan hệ nguồn theo ngày**, không phải khóa toàn
+  khoản PC12 hay tăng **0/31** phép Phô chú Q10 đầy đủ. Mọi logic cân
+  cát–hung và ngoại lệ tiếp tục bị chặn trước runtime.

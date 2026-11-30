@@ -4516,7 +4516,7 @@ export function chungNhanTronMenhDeNguonQ11(
     chuHanKy: contract.kyHan,
     cacMenhDeNen,
     cacMenhDeKy,
-    soMenhDeKyGoc: contract.dieuKienKy.length,
+    soMenhDeKyGoc: contract.dieuKienKy.length - soMenhDePhuChuKhongLaRule,
     daKhoaVanBanHaiChungBan: true,
     trangThai: daKhoaToanBoMucQ11TrongNgay
       ? 'DA_KHOA_MENH_DE_TRONG_NGAY'

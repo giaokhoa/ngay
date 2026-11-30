@@ -78,6 +78,7 @@ import {
 import { sourceRuleQ11DaKhoa } from './q11-native-fact-witness';
 import { doiChieuQuanHePhamViQ10Q11 } from './q10-q11-scoped-clause-crosswalk';
 import { doiChieuPC09PC11TheoNgayNguonQ10Q11 } from './q10-q11-pc09-pc11-source-day-clauses';
+import { doiChieuPC12CauPhucCauTuTheoNgayNguon } from './q10-pc12-q11-day-source-bridge';
 
 /**
  * Verifies that a single-day source bundle cannot contradict itself across
@@ -523,6 +524,12 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
         throw new Error('Q11 chứng nhận toàn mục lệch chứng cứ Nên/Kị cùng ngày');
       }
     }
+  }
+  // Q10 PC12 links two complete original Q11 headings, but the relation
+  // is a one-way SOURCE proof; it never grants balance/annotation output.
+  const pc12 = doiChieuPC12CauPhucCauTuTheoNgayNguon(bundle);
+  if (JSON.stringify(pc12) !== JSON.stringify(bundle.quanHeCauPhucCauTuPC12)) {
+    throw new Error('Q10 PC12 có quan hệ nguồn Cầu phúc → Cầu tự sai hoặc giả kết luận phô chú');
   }
   // First validate ALL Q11 raw/scoped source clauses, then their Q10 cross-link.
   const section56 = q11.theoMuc[55]!;
