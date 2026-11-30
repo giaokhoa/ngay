@@ -446,6 +446,8 @@ Prototype không thay thế verification của engine.
 
 ## D5 — Ra một sản phẩm dùng được, thay vì 38 trang rời (P0)
 
+**TIẾN ĐỘ D5 SOURCE-RANGE J1/J2 (30/11/2026):** [Một kernel Q10/Q11 cho việc→khoảng và mở lại ngày→nguồn](research/d5-shared-source-range-j1-j2.md). API chung Q11 73 mục, 1–31 ngày cùng tháng, một factor pass/ngày; UI /chon-ngay có form nguồn trước legacy, không DOB, 6 API + 7 web tests. Không lọc ngày ứng viên hay phán tốt/xấu; 0/31 oracle Q10, **D4/D5 gate CHƯA ĐẠT**.
+
 **TIẾN ĐỘ D5 LEGACY SAFETY (29/11/2026):** [Mọi API chọn ngày cũ gắn nguồn đánh giá `LEGACY_RULES_NOT_FULL_HIEP_KY_PHO_CHU` và trạng thái thiếu chứng cứ, một cảnh báo UI chung trên 38 route/tổng quan](research/d5-legacy-outcome-scope.md). Không xóa điểm số/route cũ, không gọi chúng là kết luận đã qua Q10/Q11 đầy đủ; lịch công khai không ngày sinh tiếp tục độc lập.
 
 **D5.1** Đưa calendar API và giao diện lịch tháng/ngày không DOB

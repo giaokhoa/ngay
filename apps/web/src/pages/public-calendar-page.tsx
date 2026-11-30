@@ -12,6 +12,7 @@ import {
 import { TraChungCuNguonQ11TheoNgay } from '../components/q11-day-source-explorer';
 import { TraNguyenVanHanQ11 } from '../components/q11-han-source-explorer';
 import { TraNguyenVanHanQ10 } from '../components/q10-han-source-explorer';
+import { TraChungCuTheoViecTrongKhoang } from '../components/activity-source-range';
 import { DuKienNgayLichApi, DuKienThangLichApi, layDuKienThang } from '../api/calendar';
 import { DUONG_DAN } from '../routes';
 
@@ -619,6 +620,7 @@ export function TrangChonNgayChuyenTiep({ children }: { children: ReactNode }) {
           Phần chọn ngày hiện còn sử dụng giao diện cũ theo từng công việc. Hệ thống đang chuyển
           sang bộ luận chung Q10/Q11; không suy các xếp hạng tổng hợp thành mức tốt/xấu tuyệt đối.
         </div>
+        <TraChungCuTheoViecTrongKhoang />
       </div>
       {children}
     </>
