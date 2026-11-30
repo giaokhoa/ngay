@@ -60,3 +60,14 @@ các clause Q10 18/21/23/26–31, và oracle
 Xem [nghiên cứu PC13](d4-q10-pc13-taboo-source.md),
 [mục nguồn Q11](d1-q11-73-han-source-index.md),
 [ngữ cảnh chứng cứ chung](d4-q10-single-context-contract.md).
+
+## 4. Chứng cứ ngày thực không cấp phép lược Nên (30/11/2026)
+
+Kernel D4 xuất ba mục Q11 §8, §9, §10 với
+13–14–13 mệnh đề Kị gốc theo ngày. Chứng này
+không gắn trạng thái cân cát–hung vào Kị;
+không thay điều kiện **giao hai Kị đã được phép
+chú** của shadow. Alias 襲爵受封 chỉ nằm §8.
+Tất cả ngày thực gồm giao tiết vẫn
+duocPhepBoChuNen=false, duocKetLuanNgay=false.
+Xem [PC13 source-day bridge](d4-q10-pc13-taboo-source.md).
