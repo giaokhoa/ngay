@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { HAN_CORPUS_MANIFEST } from './han-source-manifest';
 import { LoaiNguon, type ThamChieuNguon } from './source-reference';
 
@@ -192,6 +193,21 @@ export function traCapTuongChuTrongBangQ33(
     : { loai: 'KHONG_TIM_THAY_CAP_TRONG_BANG_Q33', duocPhepKetLuanNgay: false };
 }
 
+/**
+ * Independent pinned transcript checksum. Unlike branch opposition this also
+ * catches a different but structurally valid tuple or silent order edits.
+ * Constant was fixed from direct visual transcription, not recomputed here.
+ * This does NOT certify independent Han source.
+ */
+export const BANG_60_TUONG_CHU_VIET_SHA256 =
+  'cfc18c7c443e89ebee892ca4751bbfe3a44e0115b30deaffef50cce5fd9ca221';
+
+export function fingerprintBangTuongChuQ33(rows: readonly CapBangXungTuongChuQ33[]): string {
+  return createHash('sha256')
+    .update(rows.map((row) => row.namSinhCanChi + '>' + row.canChiDuocNeuLaKi).join('\n'), 'utf8')
+    .digest('hex');
+}
+
 /** D1 source-audit: no fabricated readings or claim of oracle admission. */
 export function kiemTraBang60CapQ33(
   rows: readonly CapBangXungTuongChuQ33[] = BANG_60_CAP_TUONG_CHU_Q33,
@@ -200,6 +216,9 @@ export function kiemTraBang60CapQ33(
   const han = HAN_CORPUS_MANIFEST.find((x) => x.quyen === 33);
   if (!han || han.tep !== 'KR3g0051_032.txt' || !/^[a-f0-9]{64}$/.test(han.sha256)) {
     loi.push('Thiếu manifest Hán Q33 có SHA256 đã ghim');
+  }
+  if (fingerprintBangTuongChuQ33(rows) !== BANG_60_TUONG_CHU_VIET_SHA256) {
+    loi.push('Fingerprint 60 cặp tương chủ Q33 đã thay đổi so với bản Việt đã chép');
   }
   const valid = danhSach60CanChi();
   if (rows.length !== 60) loi.push('Bảng Q33 phải có đúng 60 bản mệnh');

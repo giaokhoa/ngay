@@ -31,6 +31,18 @@ describe('Q33 60 source-table rows read directly from Tập II printed pp739–7
     expect(kiemTraBang60CapQ33()).toEqual([]);
   });
 
+  it('runtime audit pins exact 60 ordered source rows, not only branch opposition', () => {
+    expect(kiemTraBang60CapQ33()).toEqual([]);
+    // Can Chi and opposite branch remain valid; the source evidence changed.
+    const changed = altered(0, { canChiDuocNeuLaKi: 'Canh Ngọ' });
+    expect(kiemTraBang60CapQ33(changed)).toContain(
+      'Fingerprint 60 cặp tương chủ Q33 đã thay đổi so với bản Việt đã chép',
+    );
+    expect(kiemTraBang60CapQ33(BANG_60_CAP_TUONG_CHU_Q33.slice().reverse())).toContain(
+      'Fingerprint 60 cặp tương chủ Q33 đã thay đổi so với bản Việt đã chép',
+    );
+  });
+
   it('locks the 60 manually transcribed rows in printed column order against silent edits', () => {
     const text = BANG_60_CAP_TUONG_CHU_Q33.map(
       (row) => row.namSinhCanChi + '>' + row.canChiDuocNeuLaKi,

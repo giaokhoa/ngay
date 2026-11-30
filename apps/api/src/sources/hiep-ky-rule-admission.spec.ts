@@ -13,6 +13,8 @@ describe('D1.7 — cổng nạp rule của một hệ thống Hiệp Kỷ', () =
       soMucDungSuNguonQ11: 73,
       soLinkLienThongChoRuntime: 0,
       soHeadingBienNguyDaDinhVi: 27,
+      soCapTuongChuQ33DaDocViet: 60,
+      soCapTuongChuQ33DuocPhepKetLuanNgay: 0,
       loi: [],
     });
   });
@@ -101,6 +103,75 @@ describe('D1.7 — cổng nạp rule của một hệ thống Hiệp Kỷ', () =
     expect(result.lyDoChan).toContain(
       'Mục Biện ngụy dùng để phản biện, không thể làm nguồn duy nhất của rule chọn ngày',
     );
+  });
+
+  it('Q33 source-only 60-pair witness permits RESEARCH, always blocks ACTIVATE', () => {
+    for (const capTuongChuQ33 of [
+      { namSinhCanChi: 'Giáp Tý', canChiDangXet: 'Mậu Ngọ' },
+      { namSinhCanChi: 'Mậu Ngọ', canChiDangXet: 'Bính Tý' },
+      { namSinhCanChi: 'Nhâm Dần', canChiDangXet: 'Bính Thân' },
+    ]) {
+      const research = thamDinhRuleHiepKy({
+        ma: 'TEST_Q33_SOURCE_READING',
+        maMucNguon: 'Q11:KHAI_THI',
+        capTuongChuQ33,
+        mucDich: 'NGHIEN_CUU',
+      });
+      expect(research.duocKichHoat).toBe(false);
+      expect(research.lyDoChan).toEqual([]);
+      expect(research.dongNguonTuongChuQ33).toMatchObject({
+        ...capTuongChuQ33,
+        phamVi: 'CAC_CAP_MENH_CAN_CHI_KI_GHI_TRONG_SACH',
+        duocPhepKetLuanNgay: false,
+        thamChieu: {
+          tap: 2,
+          quyen: 33,
+          daXacMinh: true,
+        },
+      });
+      const activate = thamDinhRuleHiepKy({
+        ma: 'WRONG_Q33_MERGE',
+        maMucNguon: 'Q11:KHAI_THI',
+        capTuongChuQ33,
+        mucDich: 'KICH_HOAT',
+      });
+      expect(activate.duocKichHoat).toBe(false);
+      expect(activate.lyDoChan).toContain(
+        'Bảng Q33 chỉ xác nhận cặp văn bản Việt; thiếu đối chiếu Hán từng dòng và oracle Q10/Q11 để luận ngày',
+      );
+      expect(activate.dongNguonTuongChuQ33?.duocPhepKetLuanNgay).toBe(false);
+    }
+  });
+
+  it('unknown, forged or reversed Q33 pair does not pass even as a research citation', () => {
+    for (const capTuongChuQ33 of [
+      { namSinhCanChi: 'Giáp Tý', canChiDangXet: 'Bính Ngọ' },
+      { namSinhCanChi: 'Mậu Ngọ', canChiDangXet: 'Giáp Tý' },
+      { namSinhCanChi: 'Giáp Mão', canChiDangXet: 'Mậu Ngọ' },
+      { namSinhCanChi: 'Giáp Tý', canChiDangXet: 'Mậu Ngọ', duocPhepKetLuanNgay: true },
+      { namSinhCanChi: 1984, canChiDangXet: 'Mậu Ngọ' },
+      { namSinhCanChi: 'Giáp Tý', canChiDangXet: undefined },
+      null,
+    ]) {
+      const research = thamDinhRuleHiepKy({
+        ma: 'WRONG_SOURCE_Q33',
+        maMucNguon: 'Q11:KHAI_THI',
+        capTuongChuQ33: capTuongChuQ33 as never,
+        mucDich: 'NGHIEN_CUU',
+      });
+      expect(research.duocKichHoat).toBe(false);
+      expect(research.lyDoChan.length).toBeGreaterThan(0);
+      expect(research).not.toHaveProperty('dongNguonTuongChuQ33');
+    }
+  });
+
+  it('does not demand birth year or Q33 for ordinary activity when no source evidence requested', () => {
+    const ordinary = thamDinhRuleHiepKy({
+      ma: 'NO_DOB_FOR_ORDINARY_USER',
+      maMucNguon: 'Q11:KHAI_THI',
+      mucDich: 'NGHIEN_CUU',
+    });
+    expect(ordinary).toEqual({ duocKichHoat: false, lyDoChan: [] });
   });
 
   it('mục nguồn không nằm trong registry hoặc ma rule rỗng đều bị từ chối', () => {

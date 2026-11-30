@@ -1,4 +1,10 @@
 import { HAN_CORPUS_MANIFEST } from './han-source-manifest';
+import {
+  BANG_60_CAP_TUONG_CHU_Q33,
+  kiemTraBang60CapQ33,
+  traCapTuongChuTrongBangQ33,
+  type CapBangXungTuongChuQ33,
+} from './hiep-ky-q33-60-tuong-chu-pairs';
 import { DANH_MUC_73_DUNG_SU_Q11, kiemTraDanhMuc73Q11 } from './hiep-ky-q11-73-sections';
 import {
   HO_SO_MUC_DUNG_SU_LIEN_KET,
@@ -29,12 +35,16 @@ export interface DeXuatQuyTacHiepKy {
   ma: string;
   maMucNguon: string;
   maMenhDe?: string;
+  /** Optional source-table witness. Not enough to admit a day-selection rule. */
+  capTuongChuQ33?: { namSinhCanChi: string; canChiDangXet: string };
   mucDich: 'NGHIEN_CUU' | 'KICH_HOAT';
 }
 
 export interface KetQuaThamDinhRule {
   duocKichHoat: boolean;
   lyDoChan: readonly string[];
+  /** Exact source row only when found; never an approval or Ji verdict. */
+  dongNguonTuongChuQ33?: CapBangXungTuongChuQ33;
 }
 
 export const CAC_MUC_CO_HO_SO_MAY = [
@@ -45,6 +55,39 @@ export const CAC_MUC_CO_HO_SO_MAY = [
 
 export function thamDinhRuleHiepKy(deXuat: DeXuatQuyTacHiepKy): KetQuaThamDinhRule {
   const loi: string[] = [];
+  let dongNguonTuongChuQ33: CapBangXungTuongChuQ33 | undefined;
+
+  if (deXuat.capTuongChuQ33 !== undefined) {
+    const cap: unknown = deXuat.capTuongChuQ33;
+    if (
+      !cap ||
+      typeof cap !== 'object' ||
+      Array.isArray(cap) ||
+      Object.keys(cap).some((key) => !['namSinhCanChi', 'canChiDangXet'].includes(key)) ||
+      typeof (cap as { namSinhCanChi?: unknown }).namSinhCanChi !== 'string' ||
+      typeof (cap as { canChiDangXet?: unknown }).canChiDangXet !== 'string'
+    ) {
+      loi.push('Cặp bản mệnh Q33 không đúng cấu trúc nguồn');
+    } else {
+      const { namSinhCanChi, canChiDangXet } = cap as {
+        namSinhCanChi: string;
+        canChiDangXet: string;
+      };
+      const trace = traCapTuongChuTrongBangQ33(namSinhCanChi, canChiDangXet);
+      if (trace.loai === 'CAN_CHI_KHONG_HOP_LE') {
+        loi.push('Cặp bản mệnh Q33 không thuộc lục thập hoa giáp');
+      } else if (trace.loai === 'KHONG_TIM_THAY_CAP_TRONG_BANG_Q33') {
+        loi.push('Cặp tương chủ Q33 không có trong 60 dòng đã đọc; không tự suy từ Can Chi');
+      } else {
+        dongNguonTuongChuQ33 = trace.dong;
+        if (deXuat.mucDich === 'KICH_HOAT') {
+          loi.push(
+            'Bảng Q33 chỉ xác nhận cặp văn bản Việt; thiếu đối chiếu Hán từng dòng và oracle Q10/Q11 để luận ngày',
+          );
+        }
+      }
+    }
+  }
 
   if (!deXuat.ma.trim()) loi.push('Rule thiếu mã ổn định');
   const muc = CAC_MUC_CO_HO_SO_MAY.find((item) => item.ma === deXuat.maMucNguon);
@@ -74,7 +117,11 @@ export function thamDinhRuleHiepKy(deXuat: DeXuatQuyTacHiepKy): KetQuaThamDinhRu
     }
   }
 
-  return { duocKichHoat: deXuat.mucDich === 'KICH_HOAT' && loi.length === 0, lyDoChan: loi };
+  return {
+    duocKichHoat: deXuat.mucDich === 'KICH_HOAT' && loi.length === 0,
+    lyDoChan: loi,
+    ...(dongNguonTuongChuQ33 ? { dongNguonTuongChuQ33 } : {}),
+  };
 }
 
 /** Chẩn đoán trạng thái, không trả score phần trăm "đã hoàn thành sách". */
@@ -87,6 +134,9 @@ export interface BaoCaoCauTrucHiepKy {
   soMucDungSuNguonQ11: number;
   soLinkLienThongChoRuntime: number;
   soHeadingBienNguyDaDinhVi: number;
+  /** Number of Vietnamese-only Q33 source rows; not a score of 36 volumes. */
+  soCapTuongChuQ33DaDocViet: number;
+  soCapTuongChuQ33DuocPhepKetLuanNgay: number;
   loi: readonly string[];
 }
 
@@ -104,12 +154,17 @@ export function lapBaoCaoCauTrucHiepKy(): BaoCaoCauTrucHiepKy {
     soMucDungSuNguonQ11: DANH_MUC_73_DUNG_SU_Q11.length,
     soLinkLienThongChoRuntime: LIEN_THONG_DUNG_SU_Q10.filter((link) => link.choPhepRuntime).length,
     soHeadingBienNguyDaDinhVi: DE_MUC_BIEN_NGUY_Q36.length,
+    soCapTuongChuQ33DaDocViet: BANG_60_CAP_TUONG_CHU_Q33.length,
+    soCapTuongChuQ33DuocPhepKetLuanNgay: BANG_60_CAP_TUONG_CHU_Q33.filter(
+      (row) => row.duocPhepKetLuanNgay !== false,
+    ).length,
     loi: [
       ...kiemTraCauTrucHiepKy(),
       ...kiemTraMaTranPhoChuQ10(),
       ...kiemTraLienKetPhoChuCanonical(),
       ...kiemTraDanhMuc73Q11(),
       ...kiemTraDanhMucBienNguyQ36(),
+      ...kiemTraBang60CapQ33(),
     ],
   };
 }
