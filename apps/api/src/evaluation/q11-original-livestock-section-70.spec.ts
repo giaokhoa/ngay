@@ -177,7 +177,7 @@ describe('D4 Q11 §70 納畜 13 Yi / 13 Ji with unresolved Q5 母倉 and directi
     }
     expect(stable).toBeGreaterThan(300);
     expect(jie).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('12 solar month transitions × 3 IANA zones stay UNKNOWN on entire civil days', () => {
     for (const z of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'])

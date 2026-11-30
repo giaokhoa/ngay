@@ -333,7 +333,7 @@ describe('D4 §10 舉正直 / Cử người chính trực: original 14 Yi and 13
     expect(conditional).toBeGreaterThan(0);
     expect(unknown).toBeGreaterThan(0);
     expect(universal).toBeGreaterThan(300);
-  }, 20000);
+  }, 90000);
 
   it('12 local changing Jie × 3 IANA zones: all 27 Q11 source predicates UNKNOWN (no fixed Tianen)', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {

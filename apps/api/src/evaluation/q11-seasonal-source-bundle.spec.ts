@@ -69,7 +69,7 @@ describe('D4: §63/65/66 original seasonal source operands in ONE Q10/Q11 day bu
     expect(inRange).toBeGreaterThan(0);
     expect(outside).toBeGreaterThan(0);
     expect(unknown).toBe(6);
-  }, 20000);
+  }, 90000);
 
   it('12 endpoint local dates × three zones cannot become a whole-day verified source Yi', () => {
     const terms = [

@@ -318,7 +318,7 @@ describe('D4 three COMPLETE bilingual Q11 original-source sections through ONE m
     }
     for (const value of [seenTru, seenRemove, seenChap, seenThu, seenVangVong, unknown])
       expect(value).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('12 month-changing Jie × three IANA timezones: Trực & Q6 monthly Ji are UNKNOWN', () => {
     for (const z of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {

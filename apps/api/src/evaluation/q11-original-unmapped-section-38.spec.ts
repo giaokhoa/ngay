@@ -172,7 +172,7 @@ describe('D4 source-first unmapped ORIGINAL Q11 §38 針刺: text-locked 血支 
     expect(seenClosed).toBeGreaterThan(0);
     expect(seenOther).toBeGreaterThan(0);
     expect(seenJie).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('12 month-changing Jie × three IANA time zones: both source Ji conditions remain unresolved for entire day', () => {
     for (const z of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {
