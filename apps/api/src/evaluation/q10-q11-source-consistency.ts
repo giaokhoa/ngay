@@ -90,6 +90,7 @@ import { doiChieuPC26BoTuongLapLoTheoNgay } from './q10-pc26-wall-activity-scope
 import { doiChieuPC02PC03UuTienNghiTheoNgay } from './q10-pc02-pc03-priority-source-day';
 import { doiChieuPC18NgoaiLeCuoiHoiTheoNgay } from './q10-pc18-wedding-exception-source-day';
 import { doiChieuPC04PC06NgoaiLeNguonTheoNgay } from './q10-pc04-pc06-exception-source-day';
+import { doiChieuPC21XayDungNguonTheoNgay } from './q10-pc21-construction-source-day';
 
 /**
  * Verifies that a single-day source bundle cannot contradict itself across
@@ -535,6 +536,12 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
         throw new Error('Q11 chứng nhận toàn mục lệch chứng cứ Nên/Kị cùng ngày');
       }
     }
+  }
+  // PC21 lists fourteen lexical targets but thirteen Q11 headings.
+  // Never grant automatic Ji suppression to either grouped source/target.
+  const pc21 = doiChieuPC21XayDungNguonTheoNgay(bundle);
+  if (JSON.stringify(pc21) !== JSON.stringify(bundle.nhomXayDungPC21)) {
+    throw new Error('Q10 PC21 giả 2 nguồn, 14 tên/13 mục hoặc tự lược Kị');
   }
   // PC04/05/06: raw Ji and virtue names are not Q10 balancing
   // evidence. Check against forged suppression/override permissions.
