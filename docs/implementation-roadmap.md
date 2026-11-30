@@ -133,7 +133,7 @@ chưa có nguồn và thiếu ngữ cảnh. Không tự quy thành trọng số.
 
 **D1.7:** cổng nạp luật kiểm cặp nguồn chỉ ở chế độ NGHIÊN CỨU, từ chối source pair giả/đảo chiều và mọi yêu cầu KÍCH HOẠT; sổ theo dõi 60 dòng Việt và 0 dòng được phán ngày tách biệt.
 
-**D1 Q33 TRƯỚC BẢNG 60 CẶP (30/11/2026):** [Đọc trực tiếp Tập II tr. in 739/PDF742 và Hán WYG_032-38a: hai loại xung không liệt bảng, một điều kiện Nạp âm riêng an táng, và sai khác Việt/Hán 故不列表](research/d1-q33-opening-three-clashes-source.md). Bốn mệnh đề nguồn có scope và ví dụ, nối vào D1.7, **không** coi không thấy trong bảng 60 là ngày an toàn; đủ văn bản ≠ full-day oracle.
+**D1 Q33 TRƯỚC BẢNG 60 CẶP (30/11/2026):** [Đọc trực tiếp Tập II tr. in 739/PDF742 và Hán WYG_032-38a: hai loại xung không liệt bảng, một điều kiện Nạp âm riêng an táng, và sai khác Việt/Hán 故不列表](research/d1-q33-opening-three-clashes-source.md). Bốn mệnh đề nguồn có scope và ví dụ, nối vào D1.7; source lookup gộp bảng 60 + ví dụ tiền bảng để không mất chứng cứ, **không** coi không thấy trong bảng 60 là ngày an toàn; đủ văn bản ≠ full-day oracle.
 
 ## D2 — Chuyển phần tính và bảng sách theo năng lực dùng chung (P0)
 

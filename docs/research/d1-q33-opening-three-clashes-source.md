@@ -21,4 +21,16 @@
 - `kiemTraMenhDeMoBangQ33` chặn mất/trùng ID, bịa câu Hán, giả phạm vi, sai nguồn và khai sai một ví dụ là có/không có trong bảng 60. Test đọc **chính xác** chứng bản Hán ở tờ WYG_032-38a và so với bốn trích Hán đã khóa.
 - Báo cáo năng lực phân biệt **4 mệnh đề đã có bản Việt–Hán** với **0 mệnh đề đủ điều kiện phán ngày**, không gộp tỷ lệ này thành tiến độ hoàn tất toàn sách.
 
+## D1 source lookup hai lớp, không có âm tính giả
+
+Hàm \`traDauVetTuongChuQ33(namSinhCanChi, canChiDangXet)\` kết hợp **hai lớp chứng cứ Q33 có văn bản**: bảng 60 cặp (đủ đôi nguồn Việt–Hán) và **các ví dụ được ghi ngay trước bảng** (có khi không xuất hiện trong bảng). Giao diện giá trị trả về có \`dongBang60\` và \`menhDeTruocBang\` riêng để không trộn mệnh đề định tính với bảng liệt kê. Trạng thái \`CHUA_TIM_THAY_DAU_VET_TRONG_PHAM_VI_DA_NHAP\` tuyệt đối không có nghĩa “không Kị”, và \`duocPhepKetLuanNgay=false\` bất biến. Điểm minh họa:
+
+- Giáp Tý → Mậu Ngọ: có trong bảng 60, không có trong các ví dụ dẫn trước.
+- Giáp Tý → Canh Ngọ: có ví dụ **thiên khắc địa xung**, **không có trong bảng 60**.
+- Giáp Tý → Giáp Ngọ: có ví dụ **thiên tựa / 天比 địa xung**, **không có trong bảng 60**.
+- Mậu Ngọ → Bính Tý: có **cả** bảng 60 và ví dụ **Nạp âm ngày táng**; scope ví dụ vẫn chỉ là an táng, không áp sang việc khác.
+- Cặp không thấy trong cả hai phạm vi nhập: trả **chưa tìm thấy chứng cứ**, không trả kết luận an toàn. Không tự suy chiều ngược.
+
+Có kiểm thử trọn **60/60 cặp** và cả các trường hợp ví dụ không có trong bảng, chiều đảo, Can Chi sai. Chức năng là **source lookup** để D1/D8 sau này dùng chung, không mở endpoint hay công thức chọn ngày mới.
+
 **Không được suy ra:** một cặp vắng trong 60 dòng thì an toàn; gặp thiên khắc địa xung thì tự động loại một ngày; Nạp âm khi an táng áp dụng cho khai trương; hay Hán `天比` có thể sửa thẳng tên in “thiên tựa” của bản Việt. Chưa triển khai công thức tổng hợp Can Chi–Nạp âm và phép phân giải ưu tiên Q10.
