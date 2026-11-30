@@ -14,6 +14,10 @@ import {
 } from './q11-seasonal-source-interval';
 import { kiemTraTinhNhatQuanNguonQ10Q11 } from './q10-q11-source-consistency';
 import {
+  ChungCuPC22ThuongMai,
+  doiChieuPC22ThuongMaiTheoNgay,
+} from './q10-pc22-commercial-source-day';
+import {
   ChungCuPC24PC25TheoNgay,
   doiChieuPC24PC25NguonTheoNgay,
 } from './q10-pc24-pc25-livestock-burial-source-day';
@@ -57,6 +61,8 @@ export interface BoChungCuQ10Q11TheoNgay {
   q10: ChungCuPhoChuQ10TuNgay;
   /** All 73 source sections, with POSITIVE original-rule witnesses only. */
   q11: ChiMucChungCuNguonQ11;
+  /** PC22: six commercial links and THREE original Yi/Ji lines, never PC23. */
+  quanHeThuongMaiPC22: Readonly<ChungCuPC22ThuongMai>;
   /** PC24/25: livestock no-Ji balancing vs burial WITH-Yi balancing, both UNKNOWN. */
   quanHePC24PC25: Readonly<ChungCuPC24PC25TheoNgay>;
   /** PC19: §29↔§31 both source directions, no balancing or Đức-override permission. */
@@ -185,6 +191,12 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
     thoVuong,
     soLanTinhYeuToNgay: 1,
     phamVi: 'D4_SOURCE_EVIDENCE_ONLY_NO_Q10_BALANCE_OR_DATE_VERDICT',
+    quanHeThuongMaiPC22: doiChieuPC22ThuongMaiTheoNgay({
+      q10,
+      q11,
+      soLanTinhYeuToNgay: 1,
+      phamVi: 'D4_SOURCE_EVIDENCE_ONLY_NO_Q10_BALANCE_OR_DATE_VERDICT',
+    }),
     quanHePC24PC25: doiChieuPC24PC25NguonTheoNgay({
       q10,
       q11,
