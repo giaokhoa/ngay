@@ -39,7 +39,7 @@ export const MUC_DUNG_SU_LIEN_KET_Q10_Q11: readonly MucDungSuLienKet[] = [
     tenViet: 'Cầu tự',
     aliasHan: ['求嗣'],
     quyen: 11,
-    trangViet: 845,
+    trangViet: 844,
     trangHan: '6b',
     maVerticalHienTai: LoaiCongViec.CAU_TU,
   },
