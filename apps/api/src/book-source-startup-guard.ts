@@ -1,4 +1,8 @@
 import { lapBaoCaoCauTrucHiepKy, type BaoCaoCauTrucHiepKy } from './sources/hiep-ky-rule-admission';
+import {
+  kiemTraQuyTacDiSanTruocKhoiDong,
+  type BaoCaoQuyTacLegacyTruocKhoiDong,
+} from './activities/legacy-source-structure-audit';
 
 /**
  * D1.7 real runtime entry gate. A local unit test of the registry is
@@ -9,8 +13,18 @@ import { lapBaoCaoCauTrucHiepKy, type BaoCaoCauTrucHiepKy } from './sources/hiep
  */
 export function xacNhanRegistryHiepKyTruocKhoiDong(
   baoCao: BaoCaoCauTrucHiepKy = lapBaoCaoCauTrucHiepKy(),
+  legacy: BaoCaoQuyTacLegacyTruocKhoiDong = kiemTraQuyTacDiSanTruocKhoiDong(),
 ): void {
-  const errors: string[] = [...baoCao.loi];
+  const errors: string[] = [...baoCao.loi, ...legacy.loi];
+  if (
+    legacy.soVerticalHienTai !== 38 ||
+    legacy.soVerticalDaKiemCauTruc !== 38 ||
+    legacy.phamVi !== 'DI_SAN_CHI_KIEM_CAU_TRUC_KHONG_PHAI_ORACLE_Q10_Q11' ||
+    legacy.soQuyTacDuocCapOracleQ10 !== 0 ||
+    legacy.soQuyTacDaKiemCauTruc <= 0
+  ) {
+    errors.push('Sai phạm vi hoặc số nghiệp vụ kiểm toán quy tắc di sản');
+  }
   if (baoCao.soQuyen !== 36) errors.push('Sai số quyển tác phẩm Hiệp Kỷ (phải là 36)');
   if (baoCao.soKhoanPhoChuDaDinhVi !== 31) {
     errors.push('Sai kiểm kê 31 khoản Phô chú Q10');

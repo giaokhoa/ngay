@@ -79,6 +79,34 @@ describe('D1.7: one Hiệp Kỷ source registry is ACTUALLY checked before HTTP 
     }
   });
 
+  it('pre-start gate rejects an injected corrupted legacy rule catalog', () => {
+    const structural = {
+      soVerticalHienTai: 38,
+      soVerticalDaKiemCauTruc: 38,
+      soQuyTacDaKiemCauTruc: 500,
+      phamVi: 'DI_SAN_CHI_KIEM_CAU_TRUC_KHONG_PHAI_ORACLE_Q10_Q11' as const,
+      soQuyTacDuocCapOracleQ10: 0 as const,
+      loi: ['Rule ID trùng, sai tên hoặc sai vertical AN_TANG'],
+    };
+    expect(() => xacNhanRegistryHiepKyTruocKhoiDong(genuine, structural)).toThrow(
+      'BOOK_SOURCE_REGISTRY_STARTUP_BLOCKED: Rule ID trùng',
+    );
+    const clean = { ...structural, loi: [] };
+    expect(() => xacNhanRegistryHiepKyTruocKhoiDong(genuine, clean)).not.toThrow();
+    expect(() =>
+      xacNhanRegistryHiepKyTruocKhoiDong(genuine, {
+        ...clean,
+        soVerticalHienTai: 37,
+      }),
+    ).toThrow('Sai phạm vi hoặc số nghiệp vụ');
+    expect(() =>
+      xacNhanRegistryHiepKyTruocKhoiDong(genuine, {
+        ...clean,
+        soQuyTacDuocCapOracleQ10: 1 as never,
+      }),
+    ).toThrow('Sai phạm vi hoặc số nghiệp vụ');
+  });
+
   it('does not claim source coverage means Q10 final Yi/Ji completeness', () => {
     expect(genuine.soCapTuongChuQ33DaDoiChieuHan).toBe(60);
     expect(genuine.soCapTuongChuQ33DuocPhepKetLuanNgay).toBe(0);
