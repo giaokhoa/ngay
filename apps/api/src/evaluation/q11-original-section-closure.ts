@@ -23,6 +23,7 @@ import {
   kiemTraNguyetPhaTheoNguyetBieuQ20,
 } from '../factors/q20-cross-volume-monthly-break-proof';
 import { layDacTaYeuToTrucDaKhoaQ11 } from '../factors/q11-officer-verified-registry';
+import { DINH_NGHIA_O_PHE_DOI } from '../factors/an-tang-factor-definitions';
 import {
   layDacTaDiaNangQ6DaKhoa,
   kiemTraDiaNangQ6TheoBangDinhChinh,
@@ -330,6 +331,34 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     dieuKienKy: [
       { chuHan: '天狗', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_CAU },
       { chuHan: '寅日', loai: 'CHI_NGAY', chi: DiaChi.DAN },
+    ],
+  },
+  {
+    // Việt T1 p862/PDF869 / Hán WYG_011-26a: ONE Yi
+    // 鳴吠對 and 14 Ji, including separate 復日 and 重日.
+    maMucNguon: 'Q11:SECTION_73',
+    tieuDeHan: '啓攢',
+    trangHanMoDau: '26a',
+    trangViet: 862,
+    nenHan: '宜鳴吠對',
+    kyHan: '忌月建月破平日收日劫煞災煞月煞月刑月害月厭四廢五墓復日重日',
+    phepBienDich: 'RULE_GOC',
+    dieuKienNen: [{ chuHan: '鳴吠對', loai: 'YEU_TO', maYeuTo: MaYeuTo.O_PHE_DOI }],
+    dieuKienKy: [
+      { chuHan: '月建', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_KIEN },
+      { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
+      { chuHan: '平日', loai: 'TRUC', truc: ThapNhiTruc.BINH },
+      { chuHan: '收日', loai: 'TRUC', truc: ThapNhiTruc.THU },
+      { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
+      { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+      { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+      { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
+      { chuHan: '月害', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HAI },
+      { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+      { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+      { chuHan: '五墓', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_MO },
+      { chuHan: '復日', loai: 'YEU_TO', maYeuTo: MaYeuTo.PHUC_NHAT },
+      { chuHan: '重日', loai: 'YEU_TO', maYeuTo: MaYeuTo.TRONG_NHAT },
     ],
   },
   {
@@ -1899,6 +1928,62 @@ function chungNhanDungYeuToNguon(
     const proof = kiemTraYeuToTheoChiThangDaKhoa(spec, yeuTo, chiThangTheoTiet, canChiNgay.chi);
     if (!proof.daKhoaNguon) throw new Error('Q11 §32 遊禍 trái bảng tháng–chi Q6');
     return proof.coYeuTo;
+  }
+
+  if (code === MaYeuTo.O_PHE_DOI) {
+    // Q5 鳴吠對: corrected 立成 table of EXACTLY eleven CanChi
+    // (Việt T1 p470 + Hán Q5 起例/立成), not popular older ten-day
+    // lists. Q11 §73 ONE Yi uses this independent fixed table.
+    const entry = DINH_NGHIA_O_PHE_DOI;
+    if (
+      entry.ma !== MaYeuTo.O_PHE_DOI ||
+      entry.canChiNgay.length !== 11 ||
+      entry.nguon.length !== 2 ||
+      !entry.nguon.every((ref) => ref.daXacMinh && ref.quyen === 5 && ref.tenGoc === '鳴吠對') ||
+      !entry.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === 470,
+      ) ||
+      !entry.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.HAN_BAN && ref.ghiChu?.includes('Q5 起例/立成'),
+      ) ||
+      entry.canChiNgay.some((pair, i) =>
+        entry.canChiNgay.some(
+          (other, j) => i !== j && pair.can === other.can && pair.chi === other.chi,
+        ),
+      )
+    )
+      throw new Error('Q11 §73 鳴吠對 thiếu bảng 11 CanChi Q5 song bản');
+    const expected = entry.canChiNgay.some(
+      (pair) => pair.can === canChiNgay.can && pair.chi === canChiNgay.chi,
+    );
+    if (Boolean(found.length) !== expected)
+      throw new Error('Q11 §73 鳴吠對 trái bảng 11 ngày Q5 nguyên bản');
+    return expected;
+  }
+  if (code === MaYeuTo.TRONG_NHAT) {
+    // Q5 重日, exact fixed 巳亥 day branches. Not the month-based
+    // 復日 (Phục nhật), even though both are original funerary Ji.
+    const entry = layDinhNghiaChiNgayQ5DaKhoaQ11(code);
+    if (
+      !entry ||
+      entry.ma !== code ||
+      entry.chiNgay.length !== 2 ||
+      !entry.chiNgay.includes(DiaChi.TI) ||
+      !entry.chiNgay.includes(DiaChi.HOI) ||
+      entry.nguon.length !== 2 ||
+      !entry.nguon.every((ref) => ref.daXacMinh && ref.quyen === 5 && ref.tenGoc === '重日') ||
+      !entry.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === 458,
+      ) ||
+      !entry.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.HAN_BAN && ref.ghiChu?.includes('重日者巳亥二日'),
+      )
+    )
+      throw new Error('Q11 §73 重日 chưa có nguồn Q5 cố định 巳亥');
+    const expected = entry.chiNgay.includes(canChiNgay.chi);
+    if (Boolean(found.length) !== expected)
+      throw new Error('Q11 §73 重日 trái phép Q5 Chi ngày cố định');
+    return expected;
   }
 
   if (code === MaYeuTo.THIEN_VU) {

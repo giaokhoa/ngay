@@ -230,7 +230,7 @@ describe('Q11 §39 裁製(裁衣同/): 14 Yi, 9 Ji, existing production MAY_DO v
       const date = congNgayDanSu('2026-01-01', i),
         b = bundle(date);
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(63);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(64);
       const month = b.q10.ngay.chiThangTaiGiuaNgay,
         pair = lich.tinhCanChiNgay(date);
       const changing = b.q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0;
