@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q11 §29 DI CHUYỂN / DỜI BẾP (般移〈移徙同〉):** [Việt T1 p852/PDF859, Hán WYG_011-14b](research/d4-q11-relocation-section-29.md). **14 Nghi/15 Kị**, Q6 Dịch Mã **tháng Dần/Thân** khác Thiên Mã **tháng Dần/Ngọ** và Quy Kị **tháng Dần/Sửu**, cả ba bảng 12 tháng nguồn riêng; không dùng Q10 Quy Kị để quyết ngày. 720/365/36 Jie/29 hai chiều; **68/73 full text, 20 stable-day universal +14 conditional, Q10 0/31** sau merge, không sửa 765 rule.
+
 > **D4 Q11 §68 TRỒNG TRỌT (栽種):** [Việt T1 p861/PDF868, Hán WYG_011-24a](research/d4-q11-sowing-section-68.md). **13 Nghi/21 Kị** chính xác, `地火` Q4 p347 cùng vị trí `月厭` nhưng là thần nguồn khác; `土府` Q4 ≠ `土符` Q6, `死神` Bình ≠ `死氣` Định; Ất nhật cố định. **母倉 Q5** và Kị **土王用事後** (SAU Thổ Vượng ≠ ĐANG) còn UNKNOWN. 720/365/36 Jie/29 hai chiều, 34 production rules không đổi; sau merge **67/73 full text, 20 stable-day universal +13 conditional, Q10 0/31**; không chọn ngày.
 
 > **D4 Q11 §71 PHÁ, VỠ ĐẤT (破土):** [Việt T1 p862/PDF869, Hán WYG_011-25a, Q5 Ô Phệ và Ô Phệ Đối](research/d4-q11-excavation-section-71.md). **2 Nghi/18 Kị**, Ô Phệ 13 CanChi ≠ Ô Phệ Đối 11, `土王用事後` là **SAU** Thổ Vượng, không được nhận Q1 flag **ĐANG** Thổ Vượng; luôn UNKNOWN cho đến khi có oracle kỳ sau. 720/365/36 Jie/29 hai chiều; **66/73 Q11 full-text, 20 universal stable-day +13 conditional, Q10 0/31** sau merge, không chọn ngày, 765 production rules giữ nguyên.

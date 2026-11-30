@@ -143,7 +143,7 @@ describe('D4 — §37 療目 has NO ORIGINAL 宜, EXACTLY ONE 忌閉日; no inve
         q37 = row(day);
       const cert = q37.chungNhanTronMenhDeNguon!;
       expect(cert).toBeDefined();
-      expect(day.q11.theoMuc.filter((r) => r.chungNhanTronMenhDeNguon !== null)).toHaveLength(67);
+      expect(day.q11.theoMuc.filter((r) => r.chungNhanTronMenhDeNguon !== null)).toHaveLength(68);
       expect(cert.cacMenhDeNen).toEqual([]);
       expect(q37.nenCoChungCu).toEqual([]);
       expect(cert.soMenhDeKyGoc).toBe(1);

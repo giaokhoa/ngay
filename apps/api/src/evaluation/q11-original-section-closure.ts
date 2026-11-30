@@ -24,6 +24,7 @@ import {
 } from '../factors/q20-cross-volume-monthly-break-proof';
 import { layDacTaYeuToTrucDaKhoaQ11 } from '../factors/q11-officer-verified-registry';
 import { DINH_NGHIA_O_PHE, DINH_NGHIA_O_PHE_DOI } from '../factors/an-tang-factor-definitions';
+import { DINH_NGHIA_THIEN_MA } from '../factors/moving-factor-definitions';
 import {
   layDacTaDiaNangQ6DaKhoa,
   kiemTraDiaNangQ6TheoBangDinhChinh,
@@ -1451,6 +1452,44 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     ],
   },
   {
+    // Hán WYG_011-14b, Việt I printed p852/PDF859.
+    // 般移(移徙同/) is one heading and one current DI_CHUYEN vertical.
+    // Distinct 驛馬 (Q6) and 天馬 (Q6) Yi, never an alias.
+    maMucNguon: 'Q11:SECTION_29',
+    tieuDeHan: '般移(移徙同/)',
+    tenHanMucHienThi: '般移',
+    trangHanMoDau: '14b',
+    trangViet: 852,
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳民日驛馬天馬成日開日',
+    kyHan: '忌月破平日收日閉日劫煞災煞月煞月刑月厭大時天吏四廢五墓歸忌往亡',
+    phepBienDich: 'RULE_GOC',
+    dieuKienNen: [
+      ...NGUON_NEN_HANH_CHINH_CHUNG_Q11.slice(0, 9),
+      { chuHan: '民日', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAN_NHAT },
+      { chuHan: '驛馬', loai: 'YEU_TO', maYeuTo: MaYeuTo.DICH_MA },
+      { chuHan: '天馬', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_MA },
+      { chuHan: '成日', loai: 'TRUC', truc: ThapNhiTruc.THANH },
+      { chuHan: '開日', loai: 'TRUC', truc: ThapNhiTruc.KHAI },
+    ],
+    dieuKienKy: [
+      { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
+      { chuHan: '平日', loai: 'TRUC', truc: ThapNhiTruc.BINH },
+      { chuHan: '收日', loai: 'TRUC', truc: ThapNhiTruc.THU },
+      { chuHan: '閉日', loai: 'TRUC', truc: ThapNhiTruc.BE },
+      { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
+      { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+      { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+      { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
+      { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+      { chuHan: '大時', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAI_THOI },
+      { chuHan: '天吏', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_LAI },
+      { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+      { chuHan: '五墓', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_MO },
+      { chuHan: '歸忌', loai: 'YEU_TO', maYeuTo: MaYeuTo.QUY_KY },
+      { chuHan: '往亡', loai: 'YEU_TO', maYeuTo: MaYeuTo.VANG_VONG },
+    ],
+  },
+  {
     maMucNguon: 'Q11:SECTION_30',
     tieuDeHan: '遠迴',
     trangHanMoDau: '15a',
@@ -2140,6 +2179,57 @@ function chungNhanDungYeuToNguon(
     const proof = kiemTraYeuToTheoChiThangDaKhoa(spec, yeuTo, chiThangTheoTiet, canChiNgay.chi);
     if (!proof.daKhoaNguon) throw new Error('Q11 §68 地火 không khớp bảng Q4');
     return proof.coYeuTo;
+  }
+
+  if (code === MaYeuTo.DICH_MA) {
+    // Original Q6 驛馬 (Việt I p481, source-month table) is distinct
+    // from 天馬: first spring month 驛馬=申 vs 天馬=午. One Q6 oracle
+    // from factor-definitions and separate 12x12 source scan.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const doc = layDacTaYeuToThangDaKhoaQ11(code);
+    const entry = doc?.danhMuc.filter((x) => x.ma === code)?.[0];
+    if (
+      !doc ||
+      doc.quyen !== 6 ||
+      doc.tenHan !== '驛馬' ||
+      doc.danhMuc.filter((x) => x.ma === code).length !== 1 ||
+      !entry ||
+      entry.nguon.length !== 2 ||
+      !entry.nguon.every((ref) => ref.quyen === 6 && ref.daXacMinh && ref.tenGoc === '驛馬') ||
+      !entry.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === 481,
+      ) ||
+      !entry.nguon.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN)
+    )
+      throw new Error('Q11 §29 驛馬 thiếu bảng Q6 song bản Việt 481');
+    const proof = kiemTraYeuToTheoChiThangDaKhoa(doc, yeuTo, chiThangTheoTiet, canChiNgay.chi);
+    if (!proof.daKhoaNguon) throw new Error('Q11 §29 驛馬 sai bảng tháng–chi Q6 nguyên bản');
+    return proof.coYeuTo;
+  }
+
+  if (code === MaYeuTo.THIEN_MA) {
+    // Original Q6 天馬 正月起午順行六陽辰 (Việt I p532).
+    // Twelve monthly-branch positions have an independent 12x12
+    // original oracle in moving-factors.spec.ts. NOT 驛馬,
+    // whose first spring month is 申, not 天馬's 午.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const source = DINH_NGHIA_THIEN_MA;
+    if (
+      source.ma !== code ||
+      source.nguon.length !== 2 ||
+      !source.nguon.every((ref) => ref.daXacMinh && ref.quyen === 6 && ref.tenGoc === '天馬') ||
+      !source.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === 532,
+      ) ||
+      !source.nguon.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN)
+    )
+      throw new Error('Q11 §29 天馬 không có bảng Q6 song bản trang 532');
+    const expected = source.chiNgayTheoChiThang[chiThangTheoTiet];
+    if (!expected || expected.length !== 1) throw new Error('Q11 §29 天馬 không đủ bảng 12 tháng');
+    const correct = expected.includes(canChiNgay.chi);
+    if (Boolean(found.length) !== correct)
+      throw new Error('Q11 §29 天馬 trái bảng Q6 tháng–chi nguyên bản');
+    return correct;
   }
 
   if (code === MaYeuTo.THIEN_VU) {

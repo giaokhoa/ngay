@@ -10,15 +10,16 @@ const NGUON_Q11: readonly ThamChieuNguon[] = [
     quyen: 11,
     trang: 852,
     muc: 'Di chuyển (dời bếp)',
-    tenGoc: '般移〈移徙同〉',
+    tenGoc: '般移',
     daXacMinh: true,
   },
   {
     loaiNguon: LoaiNguon.HAN_BAN,
     quyen: 11,
     muc: '般移〈移徙同〉',
-    tenGoc: '般移〈移徙同〉',
+    tenGoc: '般移',
     daXacMinh: true,
+    ghiChu: 'WYG_011-14b: 宜 14 mục/Kị 15 mục, 驛馬 và 天馬 độc lập.',
   },
 ];
 

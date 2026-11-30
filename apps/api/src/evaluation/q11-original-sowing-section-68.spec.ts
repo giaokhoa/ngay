@@ -207,7 +207,7 @@ describe('D4 Q11 §68 栽種 Trồng trọt: 13 Yi/21 Ji, independent 地火, �
         r = row(b),
         proof = r.chungNhanTronMenhDeNguon!;
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(67);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(68);
       expect(proof.cacMenhDeNen).toHaveLength(13);
       expect(proof.cacMenhDeKy).toHaveLength(21);
       expect(proof.cacMenhDeNen[5]!.ketQuaDieuKien).toBe(unknown);
