@@ -89,6 +89,7 @@ import { doiChieuPC22ThuongMaiTheoNgay } from './q10-pc22-commercial-source-day'
 import { doiChieuPC26BoTuongLapLoTheoNgay } from './q10-pc26-wall-activity-scope-day';
 import { doiChieuPC02PC03UuTienNghiTheoNgay } from './q10-pc02-pc03-priority-source-day';
 import { doiChieuPC18NgoaiLeCuoiHoiTheoNgay } from './q10-pc18-wedding-exception-source-day';
+import { doiChieuPC04PC06NgoaiLeNguonTheoNgay } from './q10-pc04-pc06-exception-source-day';
 
 /**
  * Verifies that a single-day source bundle cannot contradict itself across
@@ -534,6 +535,12 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
         throw new Error('Q11 chứng nhận toàn mục lệch chứng cứ Nên/Kị cùng ngày');
       }
     }
+  }
+  // PC04/05/06: raw Ji and virtue names are not Q10 balancing
+  // evidence. Check against forged suppression/override permissions.
+  const pc04pc06 = doiChieuPC04PC06NgoaiLeNguonTheoNgay(bundle);
+  if (JSON.stringify(pc04pc06) !== JSON.stringify(bundle.ngoaiLeGiuKyPC04PC06)) {
+    throw new Error('Q10 PC04/05/06 giả tiền đề cân, 8 đích hoặc quyền ghi Kị');
   }
   // PC18 has six target Ji links AND three special wedding exceptions.
   // Never suppress Ji using a raw 不將 Yi or any original Ji status.

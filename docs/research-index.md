@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q10 PC04–06 NGOẠI LỆ GIỮ KỊ VÀ 8 VIỆC CÁT THẦN:** [Hán WYG_010-73b–74a/Việt p835, tám mục Q11 §28/31/49/50/51/52/53/54](research/d4-q10-pc04-pc06-virtue-ji-exceptions-day.md). PC04 cát thắng, PC05 cát–hung cân, PC06 tám đích và hai ngoại lệ Đức vẫn Kị/Theo Kị không theo Nghi. Dị tự Q10 醖釀 khác chữ Q11 醞釀 nhưng cùng §50. 720 tháng–CanChi, 365 ngày, 36 Jie×3 IANA; không bỏ Kị/chọn ngày, **Q10 0/31**.
+
 > **D4 Q10 PC18 GIÁ THÚ — SÁU ĐÍCH VÀ NGOẠI LỆ KHÔNG RÚT GỌN:** [Q10 Hán WYG_010-75a–75b/Việt p836, Q11 §§18/25/26/27/28/29/31](research/d4-q10-pc18-wedding-exception-source-day.md). Không đảo PC17. Q11 §27 10 Nghi/20 Kị, giữ riêng Bất Tương và năm Kị 亥日/厭對/八專/四忌/四窮; thiếu oracle cân, Đức vẫn Kị và phép từng việc. 720 tháng–CanChi, 365 ngày, 36 Jie×3 IANA. Không lược Kị/chọn ngày, **Q10 0/31**.
 
 > **D4 Q10 PC02/03 GỘP NGHI — CHỈ KHI HAI NÊN SAU CÂN ĐỀU CÓ:** [Q10 Hán WYG_010-73b/Việt p835; Q11 §12/13 Hán 9a/9b, §40/41 Hán 17a/17b](research/d4-q10-pc02-pc03-priority-yi-source-day.md). PC02 giữ §12 thay §13; PC03 giữ §40 thay §41; bốn chứng thư Q11 (9/11, 1/10, 6/18, 6/18). Mệnh đề tổ hợp §12 và 土王用事後 §40/41 chưa đọc được; 720 tháng–CanChi, 365 ngày, 36 Jie×3 IANA, không tự lược Nghi. Q10 vẫn **0/31**.
