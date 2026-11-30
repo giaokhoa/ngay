@@ -120,7 +120,8 @@ describe('D1.7 — cổng nạp rule của một hệ thống Hiệp Kỷ', () =
       expect(research.duocKichHoat).toBe(false);
       expect(research.lyDoChan).toEqual([]);
       expect(research.dongNguonTuongChuQ33).toMatchObject({
-        ...capTuongChuQ33,
+        namSinhCanChi: capTuongChuQ33.namSinhCanChi,
+        canChiDuocNeuLaKi: capTuongChuQ33.canChiDangXet,
         phamVi: 'CAC_CAP_MENH_CAN_CHI_KI_GHI_TRONG_SACH',
         duocPhepKetLuanNgay: false,
         thamChieu: {
