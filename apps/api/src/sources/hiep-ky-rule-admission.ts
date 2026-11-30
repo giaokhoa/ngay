@@ -82,7 +82,7 @@ export function thamDinhRuleHiepKy(deXuat: DeXuatQuyTacHiepKy): KetQuaThamDinhRu
         dongNguonTuongChuQ33 = trace.dong;
         if (deXuat.mucDich === 'KICH_HOAT') {
           loi.push(
-            'Bảng Q33 chỉ xác nhận cặp văn bản Việt; thiếu đối chiếu Hán từng dòng và oracle Q10/Q11 để luận ngày',
+            'Bảng Q33 đã đối chiếu cặp Việt–Hán; vẫn thiếu oracle Q10/Q11 và ngoại lệ Q33 để luận ngày',
           );
         }
       }

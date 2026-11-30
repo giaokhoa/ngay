@@ -14,7 +14,7 @@ Ngày đọc trực tiếp: 30/11/2026. Nguồn là ảnh scan **Tập II, trang
 
 ## Mức đối chiếu
 
-- **Đã đọc bản Việt** đúng từng trang in 739–740; **chưa kiểm tra đối chiếu bản Hán theo từng cặp**. Manifest Hán Quyển 33 (`KR3g0051_032.txt`) được ghim, nhưng việc có SHA của cả quyển **không thay** việc đọc nguyên văn từng dòng.
+- **Đã đọc và đối chiếu cả hai bản**: Việt Tập II trang in 739–740/PDF 742–743 và Hán \`論相主\` quyển 33, tờ **WYG_032-38b (24 cặp), 39a (24 cặp), 39b (12 cặp)**. SHA-256 archive Hán \`KR3g0051_032.txt\` là \`adef32b89b2d117ec9800a0fef043ee40471db459561852de661f0d44acb5b87\`, khớp manifest từng byte. **Đủ 60/60 cặp hai nguồn**, có test độc lập đọc nguyên văn archive, kể cả chữ **夘** in gốc cho Mão. **Thứ tự Hán và thứ tự hai cột bảng Việt khác nhau**, phải khớp theo cặp sinh niên → cặp kị, không dựa vị trí mảng.
 - Không coi 60 dòng này là 60 oracle hoàn chỉnh. Chưa kiểm chứng các ngoại lệ, thứ tự ưu tiên Q10, quan hệ với dụng sự Q11, Long/Sơn/Hướng Q2/Q3/Q8 và phép dụng Q33–34. Không cấp kết luận theo ngày hoặc chọn ngày.
 - Mọi nhập liệu sinh niên phải đi qua luồng hồ sơ đã nguồn hóa (một chủ nhà tu tạo, người mất an táng); không tự đòi ngày sinh hoặc lọc theo giới tính.
 
@@ -24,8 +24,8 @@ Ngày đọc trực tiếp: 30/11/2026. Nguồn là ảnh scan **Tập II, trang
 
 Sau khi chuyển 60 dòng, cổng nạp luật dùng cùng một tra cứu \`traCapTuongChuTrongBangQ33\` thay vì xây bộ điều kiện theo từng loại dụng sự. Lời đề xuất quy tắc có thể kèm \`capTuongChuQ33\` với **hai trường** \`namSinhCanChi\`, \`canChiDangXet\`.
 
-- **Nghiên cứu:** chỉ khi hai Can Chi có trong lục thập hoa giáp, đúng **cặp và chiều** của dòng bản Việt, hệ thống mới trả đúng \`dongNguonTuongChuQ33\` (quyển, trang, trạng thái chưa được phép kết luận). Thiếu cặp hoặc giả cấu trúc sẽ bị từ chối ngay cả như một citation.
-- **Kích hoạt:** dù có dòng văn bản thật, vẫn bắt buộc trả lý do chặn: thiếu đối chiếu Hán từng dòng, ngoại lệ và oracle Q10/Q11; không tự coi một chữ **kị** là Kị toàn ngày.
+- **Nghiên cứu:** chỉ khi hai Can Chi có trong lục thập hoa giáp, đúng **cặp và chiều** của cả dòng bản Việt và Hán, hệ thống mới trả đúng \`dongNguonTuongChuQ33\` (quyển, trang, trạng thái chưa được phép kết luận). Thiếu cặp hoặc giả cấu trúc sẽ bị từ chối ngay cả như một citation.
+- **Kích hoạt:** dù có dòng văn bản thật, vẫn bắt buộc trả lý do chặn: dù đã đối chiếu Hán từng dòng, vẫn thiếu ngoại lệ và oracle Q10/Q11; không tự coi một chữ **kị** là Kị toàn ngày.
 - **Dữ liệu đầu vào:** không bắt năm sinh khi người dùng tra ngày thông thường; chi tiết 60 cặp chỉ dùng khi nghiên cứu/đề xuất nguồn tương chủ, không được lưu hoặc xuất thông tin cá nhân.
 - **Bản kê riêng:** \`soCapTuongChuQ33DaDocViet=60\`, \`soCapTuongChuQ33DuocPhepKetLuanNgay=0\`. Hai trục không gộp thành một tỷ lệ phần trăm hoàn thành quyển.
 - **Độc lập sửa lỗi:** hàm kiểm toán runtime cũng kiểm SHA256 bản chép tay 60 cặp theo thứ tự, ngoài 60 khóa Can Chi duy nhất và quan hệ xung chi. Một cặp khác cùng xung chi, hoặc hoán vị thứ tự, không còn lọt qua nếu ai sửa dữ liệu mà chưa đọc lại nguồn và cập nhật dấu vết.

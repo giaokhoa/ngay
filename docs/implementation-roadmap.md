@@ -129,7 +129,11 @@ chưa có nguồn và thiếu ngữ cảnh. Không tự quy thành trọng số.
 
 **D1.5–D1.7 CONTEXT→OUTCOME (30/11/2026):** [Cổng đánh giá input Q33 và outcome ba trục source-locked](research/d1-d5-context-outcome-adapter.md) phân biệt lỗi cấu trúc, thiếu ngữ cảnh và thiếu nguồn/oracle; kiểm tra ngày Q11, revision Q10/Q11, chặn vai trò trùng, không chọn ngầm năm sinh. Chưa nối searchCandidates, không mở phán Nên/Kị.
 
-**D1 Q33 60 CẶP NGUYÊN VĂN (30/11/2026):** [Đọc trực tiếp Tập II trang in 739–740/PDF 742–743, chuyển trọn 28+32 dòng bảng cặp Can Chi tương chủ thành dữ liệu nguồn có kiểm tra trang, lục thập hoa giáp, xung chi và fingerprint](research/d1-q33-60-xung-pairs-viet-p739-740.md). Chỉ trả lời bảng có ghi cặp đó hay không, **không** nâng “kị” nguồn thành Kị toàn ngày; Hán từng dòng còn phải đối chiếu. Không OCR đại trà.\n\n## D2 — Chuyển phần tính và bảng sách theo năng lực dùng chung (P0) **D1.7:** cổng nạp luật kiểm cặp nguồn chỉ ở chế độ NGHIÊN CỨU, từ chối source pair giả/đảo chiều và mọi yêu cầu KÍCH HOẠT; sổ theo dõi 60 dòng Việt và 0 dòng được phán ngày tách biệt.
+**D1 Q33 60 CẶP NGUYÊN VĂN (30/11/2026):** [Đọc trực tiếp Tập II trang in 739–740/PDF 742–743, chuyển trọn 28+32 dòng bảng cặp Can Chi tương chủ thành dữ liệu nguồn có kiểm tra trang, lục thập hoa giáp, xung chi và fingerprint](research/d1-q33-60-xung-pairs-viet-p739-740.md). Chỉ trả lời bảng có ghi cặp đó hay không, **không** nâng “kị” nguồn thành Kị toàn ngày; đã đối chiếu Hán từng cặp WYG_032-38b..39b SHA256 pinned, chưa oracle ngày. Không OCR đại trà.
+
+## D2 — Chuyển phần tính và bảng sách theo năng lực dùng chung (P0)
+
+**D1.7:** cổng nạp luật kiểm cặp nguồn chỉ ở chế độ NGHIÊN CỨU, từ chối source pair giả/đảo chiều và mọi yêu cầu KÍCH HOẠT; sổ theo dõi 60 dòng Việt và 0 dòng được phán ngày tách biệt.
 
 **Chỉ code phần cần thiết cho D5 trước**, nhưng thiết kế đủ mở
 cho 36 quyển. Mỗi task khai báo phụ thuộc và phạm vi source-verified.

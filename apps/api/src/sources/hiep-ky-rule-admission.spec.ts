@@ -138,7 +138,7 @@ describe('D1.7 — cổng nạp rule của một hệ thống Hiệp Kỷ', () =
       });
       expect(activate.duocKichHoat).toBe(false);
       expect(activate.lyDoChan).toContain(
-        'Bảng Q33 chỉ xác nhận cặp văn bản Việt; thiếu đối chiếu Hán từng dòng và oracle Q10/Q11 để luận ngày',
+        'Bảng Q33 đã đối chiếu cặp Việt–Hán; vẫn thiếu oracle Q10/Q11 và ngoại lệ Q33 để luận ngày',
       );
       expect(activate.dongNguonTuongChuQ33?.duocPhepKetLuanNgay).toBe(false);
     }

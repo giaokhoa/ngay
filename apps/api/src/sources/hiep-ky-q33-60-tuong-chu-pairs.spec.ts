@@ -173,7 +173,14 @@ describe('Q33 60 source-table rows read directly from Tập II printed pp739–7
         trang: row.trangInViet,
         daXacMinh: true,
       });
-      expect(row.thamChieu.ghiChu).toContain('chưa đối chiếu từng dòng');
+      expect(row.thamChieu.ghiChu).toContain('đã đối chiếu từng cặp');
+      expect(row.doiChieuHan).not.toBeNull();
+      expect(row.thamChieuHan).toMatchObject({
+        loaiNguon: LoaiNguon.HAN_BAN,
+        quyen: 33,
+        muc: '論相主',
+        daXacMinh: true,
+      });
       expect(row.thamChieu.ghiChu).not.toContain('đã chốt Hán');
     }
   });
@@ -200,7 +207,8 @@ describe('Q33 60 source-table rows read directly from Tập II printed pp739–7
       expect(lookup.loai).toBe('CO_CAP_TRONG_VAN_BAN_Q33');
       expect(lookup.duocPhepKetLuanNgay).toBe(false);
       if (lookup.loai === 'CO_CAP_TRONG_VAN_BAN_Q33') {
-        expect(lookup.dong.thamChieu.ghiChu).toContain('chưa đối chiếu từng dòng');
+        expect(lookup.dong.thamChieu.ghiChu).toContain('đã đối chiếu từng cặp');
+        expect(lookup.dong.doiChieuHan?.trichHan).toContain('忌');
       }
     }
   });

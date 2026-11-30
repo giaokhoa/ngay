@@ -1,5 +1,10 @@
 import { createHash } from 'node:crypto';
 import { HAN_CORPUS_MANIFEST } from './han-source-manifest';
+import {
+  BANG_60_TUONG_CHU_HAN_Q33,
+  timDungDongHanTheoCapQ33,
+  type DongBangHanTuongChuQ33,
+} from './hiep-ky-q33-60-han-witness';
 import { LoaiNguon, type ThamChieuNguon } from './source-reference';
 
 /**
@@ -21,6 +26,9 @@ export interface CapBangXungTuongChuQ33 {
   trangInViet: 739 | 740;
   trangPdfViet: 742 | 743;
   thamChieu: ThamChieuNguon;
+  /** Precise Han source row. null means the bilingual source admission fails. */
+  doiChieuHan: DongBangHanTuongChuQ33 | null;
+  thamChieuHan: ThamChieuNguon | null;
   /** Literal source-table membership, not a conclusive calendar judgment. */
   phamVi: LoaiBangQ33;
   duocPhepKetLuanNgay: false;
@@ -146,17 +154,29 @@ function nguonTrang(trangInViet: 739 | 740): ThamChieuNguon {
       (trangInViet + 3) +
       ', in tr. ' +
       trangInViet +
-      '; chưa đối chiếu từng dòng với nguyên chữ Hán',
+      '; đã đối chiếu từng cặp với văn bản Hán WYG_032-38b..39b',
   };
 }
 
 function dongBang(pair: readonly [string, string], trangInViet: 739 | 740): CapBangXungTuongChuQ33 {
+  const han = timDungDongHanTheoCapQ33(pair[0], pair[1]);
   return {
     namSinhCanChi: pair[0],
     canChiDuocNeuLaKi: pair[1],
     trangInViet,
     trangPdfViet: (trangInViet + 3) as 742 | 743,
     thamChieu: nguonTrang(trangInViet),
+    doiChieuHan: han,
+    thamChieuHan: han
+      ? {
+          loaiNguon: LoaiNguon.HAN_BAN,
+          quyen: 33,
+          muc: '論相主',
+          tenGoc: '論相主',
+          daXacMinh: true,
+          ghiChu: han.folio + ': ' + han.trichHan,
+        }
+      : null,
     phamVi: 'CAC_CAP_MENH_CAN_CHI_KI_GHI_TRONG_SACH',
     duocPhepKetLuanNgay: false,
   };
@@ -214,8 +234,18 @@ export function kiemTraBang60CapQ33(
 ): readonly string[] {
   const loi: string[] = [];
   const han = HAN_CORPUS_MANIFEST.find((x) => x.quyen === 33);
-  if (!han || han.tep !== 'KR3g0051_032.txt' || !/^[a-f0-9]{64}$/.test(han.sha256)) {
+  if (
+    !han ||
+    han.tep !== 'KR3g0051_032.txt' ||
+    han.sha256 !== 'adef32b89b2d117ec9800a0fef043ee40471db459561852de661f0d44acb5b87'
+  ) {
     loi.push('Thiếu manifest Hán Q33 có SHA256 đã ghim');
+  }
+  if (
+    BANG_60_TUONG_CHU_HAN_Q33.length !== 60 ||
+    new Set(BANG_60_TUONG_CHU_HAN_Q33.map((row) => row.canChiMenhHan)).size !== 60
+  ) {
+    loi.push('Bảng chữ Hán Q33 không đủ 60 cặp độc lập');
   }
   if (fingerprintBangTuongChuQ33(rows) !== BANG_60_TUONG_CHU_VIET_SHA256) {
     loi.push('Fingerprint 60 cặp tương chủ Q33 đã thay đổi so với bản Việt đã chép');
@@ -246,6 +276,25 @@ export function kiemTraBang60CapQ33(
       row.thamChieu.daXacMinh !== true
     ) {
       loi.push('Dòng Q33 sai nguồn hoặc trang ' + row.namSinhCanChi);
+    }
+    const expectedHan = timDungDongHanTheoCapQ33(row.namSinhCanChi, row.canChiDuocNeuLaKi);
+    if (
+      !expectedHan ||
+      !row.doiChieuHan ||
+      row.doiChieuHan.canChiMenhHan !== expectedHan.canChiMenhHan ||
+      row.doiChieuHan.canChiKiHan !== expectedHan.canChiKiHan ||
+      row.doiChieuHan.trichHan !== expectedHan.trichHan ||
+      row.doiChieuHan.folio !== expectedHan.folio ||
+      row.doiChieuHan.trichHan !==
+        row.doiChieuHan.canChiMenhHan + '忌' + row.doiChieuHan.canChiKiHan ||
+      !row.thamChieuHan ||
+      row.thamChieuHan.loaiNguon !== LoaiNguon.HAN_BAN ||
+      row.thamChieuHan.quyen !== 33 ||
+      row.thamChieuHan.muc !== '論相主' ||
+      row.thamChieuHan.daXacMinh !== true ||
+      row.thamChieuHan.ghiChu !== expectedHan.folio + ': ' + expectedHan.trichHan
+    ) {
+      loi.push('Cặp tương chủ Q33 không khớp nguyên chữ Hán đã ghim: ' + row.namSinhCanChi);
     }
     if (
       row.duocPhepKetLuanNgay !== false ||
