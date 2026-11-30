@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q11 §72 AN TÁNG (安葬):** [Việt T1 p862/PDF869, Hán WYG_011-25b, Q5 Ô Phệ 13 CanChi](research/d4-q11-burial-section-72.md). **8 Nghi/16 Kị** nguyên bản, Ô Phệ `鳴吠` **13 Can Chi** khác Ô Phệ Đối `鳴吠對` **11 Can Chi** §73, và Phục Nhật theo Can tháng ≠ Trọng Nhật Tỵ/Hợi. Q5 Thiên Đức quẻ 4 tháng UNKNOWN; 720/365/36 Jie/29 hai chiều, không đổi 24 rule, không chọn ngày. Sau merge **65/73 Q11 full text, 20/73 stable-day universal +13 conditional, Q10 0/31**.
+
 > **D4 Q11 §73 CẢI TÁNG (KHAI TOẢN):** [Việt T1 p862/PDF869, Hán WYG_011-26a, Q5 Ô Phệ Đối và Phục Nhật/Trọng Nhật](research/d4-q11-reinterment-section-73.md). **1 Nghi Ô Phệ Đối /14 Kị**, 11 CanChi Ô Phệ Đối Q5 đã hiệu chỉnh (khác Ô Phệ 13 CanChi), Phục Nhật đổi Thiên Can theo tháng ≠ Trọng Nhật Chi Tỵ/Hợi cố định. 720/365/36 Jie/29 hai chiều, nguồn toàn văn giữ riêng §71/§72/§73, Q10 vẫn không cho phép chọn ngày. **64/73 full text, 20/73 universal stable-day +12 conditional, Q10 0/31** sau merge; 765 code rules giữ nguyên.
 
 > **D4 Q11 §32 GIẢI TRỪ / 解除:** [Việt T1 p852–853/PDF859–860; Hán WYG_011-15a; Q10 Thiên Nguyện, Q6 遊禍 p499](research/d4-q11-release-section-32.md). Hán có **12 Nghi/15 Kị**, bản Việt **thêm Thiên Nguyện Nghi** phải giữ discrepancy và không cho thành Hán Yi; Q4 `死神` Bình ≠ Q4 `死氣` Định, Q6 Du Họa có bảng riêng 12 tháng. 720/365/36 Jie/29 hai chiều; không tạo phép chọn ngày. Sau merge **63/73 full-text Q11, 19 stable-day universal +12 conditional, Q10 0/31**, 765 production rules không đổi.

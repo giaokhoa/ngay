@@ -93,14 +93,14 @@ describe('D4 SOURCE-CHAR gate: Q11 section ref alone is not a Hán Yi/Ji clause 
       dieuKien: { loai: 'YEU_TO' as const, ma: MaYeuTo.XUC_THUY_LONG },
     };
     expect(timChuHanChoRuleNguonQ11(section.maMucNguon, wrongFactor)).toBeNull();
-    const missingSource = layChungCuTungRuleNguonQ11(section, [wrongSide], [], {
-      can: 'GIAP' as never,
-      chi: DiaChi.TY,
-    });
-    expect(missingSource.nenCoChungCu).toEqual([]);
-    expect(missingSource.kyCoChungCu).toEqual([]);
-    expect(missingSource.soRuleChuaDuNguon).toBe(1);
-    expect(missingSource.daKhoaToanBoMucQ11).toBe(false);
+    // §72 has a full original-source contract. A one-rule wrong-side
+    // forgery must now throw rather than yield an empty trace.
+    expect(() =>
+      layChungCuTungRuleNguonQ11(section, [wrongSide], [], {
+        can: 'GIAP' as never,
+        chi: DiaChi.TY,
+      }),
+    ).toThrow('Mục Q11 đã khóa không còn đúng toàn văn');
   });
 
   it('a Q11 source paragraph without an Yi line never fabricates Yi from a Ji factor', () => {

@@ -160,15 +160,17 @@ describe('Q11 raw: tháng theo tiết/Q4 月厭, Q6 往亡 → Kị từng rule,
         ? { ...factor, nguon: factor.nguon.map((src) => ({ ...src, daXacMinh: false })) }
         : factor,
     );
-    const r = layChungCuTungRuleNguonQ11(
-      lookup(72),
-      dungSu.layQuyTac(LoaiCongViec.AN_TANG),
-      altered,
-      d.canChi,
-      d.context,
-    );
-    expect(r.kyCoChungCu.some((x) => x.maYeuTo === MaYeuTo.NGUYET_YEM)).toBe(false);
-    expect(r.soRuleChuaDuNguon).toBeGreaterThan(0);
+    // Tampering a VERIFIED Q4 factor in source-complete §72 now
+    // fails hard; missing evidence must never become source-negative.
+    expect(() =>
+      layChungCuTungRuleNguonQ11(
+        lookup(72),
+        dungSu.layQuyTac(LoaiCongViec.AN_TANG),
+        altered,
+        d.canChi,
+        d.context,
+      ),
+    ).toThrow('không khớp công thức song bản');
   });
 
   it('Q11 §19 xuất hành: Nguyệt yếm bổ sung từ Q10 KHÔNG được mạo nhận là Kị gốc Việt Q11', () => {

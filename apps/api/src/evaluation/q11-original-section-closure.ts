@@ -23,7 +23,7 @@ import {
   kiemTraNguyetPhaTheoNguyetBieuQ20,
 } from '../factors/q20-cross-volume-monthly-break-proof';
 import { layDacTaYeuToTrucDaKhoaQ11 } from '../factors/q11-officer-verified-registry';
-import { DINH_NGHIA_O_PHE_DOI } from '../factors/an-tang-factor-definitions';
+import { DINH_NGHIA_O_PHE, DINH_NGHIA_O_PHE_DOI } from '../factors/an-tang-factor-definitions';
 import {
   layDacTaDiaNangQ6DaKhoa,
   kiemTraDiaNangQ6TheoBangDinhChinh,
@@ -331,6 +331,41 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     dieuKienKy: [
       { chuHan: '天狗', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_CAU },
       { chuHan: '寅日', loai: 'CHI_NGAY', chi: DiaChi.DAN },
+    ],
+  },
+  {
+    // Việt T1 p862/PDF869, Hán WYG_011-25b. Burial has TWO
+    // more Yi than generic virtues: 六合 (Q6) and original 鳴吠
+    // (Q5 thirteen CanChi), not the §73 11-day 鳴吠對 name.
+    maMucNguon: 'Q11:SECTION_72',
+    tieuDeHan: '安葬',
+    trangHanMoDau: '25b',
+    trangViet: 862,
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願六合鳴吠',
+    kyHan: '忌月建月破平日收日劫煞災煞月煞月刑月害月厭四廢四忌四窮五墓復日重日',
+    phepBienDich: 'RULE_GOC',
+    dieuKienNen: [
+      ...NGUON_NEN_HANH_CHINH_CHUNG_Q11.slice(0, 6),
+      { chuHan: '六合', loai: 'YEU_TO', maYeuTo: MaYeuTo.LUC_HOP },
+      { chuHan: '鳴吠', loai: 'YEU_TO', maYeuTo: MaYeuTo.O_PHE },
+    ],
+    dieuKienKy: [
+      { chuHan: '月建', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_KIEN },
+      { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
+      { chuHan: '平日', loai: 'TRUC', truc: ThapNhiTruc.BINH },
+      { chuHan: '收日', loai: 'TRUC', truc: ThapNhiTruc.THU },
+      { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
+      { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+      { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+      { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
+      { chuHan: '月害', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HAI },
+      { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+      { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+      { chuHan: '四忌', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_KY },
+      { chuHan: '四窮', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_CUNG },
+      { chuHan: '五墓', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_MO },
+      { chuHan: '復日', loai: 'YEU_TO', maYeuTo: MaYeuTo.PHUC_NHAT },
+      { chuHan: '重日', loai: 'YEU_TO', maYeuTo: MaYeuTo.TRONG_NHAT },
     ],
   },
   {
@@ -1930,16 +1965,20 @@ function chungNhanDungYeuToNguon(
     return proof.coYeuTo;
   }
 
-  if (code === MaYeuTo.O_PHE_DOI) {
-    // Q5 鳴吠對: corrected 立成 table of EXACTLY eleven CanChi
+  if (code === MaYeuTo.O_PHE || code === MaYeuTo.O_PHE_DOI) {
+    // Q5 鳴吠 exactly THIRTEEN CanChi (burial §72), while
+    // Q5 鳴吠對 exactly ELEVEN CanChi (reinterment §73). NEVER
+    // alias the two original Lập thành corrected source tables.
     // (Việt T1 p470 + Hán Q5 起例/立成), not popular older ten-day
     // lists. Q11 §73 ONE Yi uses this independent fixed table.
-    const entry = DINH_NGHIA_O_PHE_DOI;
+    const entry = code === MaYeuTo.O_PHE ? DINH_NGHIA_O_PHE : DINH_NGHIA_O_PHE_DOI;
+    const origHan = code === MaYeuTo.O_PHE ? '鳴吠' : '鳴吠對';
+    const expectedSize = code === MaYeuTo.O_PHE ? 13 : 11;
     if (
-      entry.ma !== MaYeuTo.O_PHE_DOI ||
-      entry.canChiNgay.length !== 11 ||
+      entry.ma !== code ||
+      entry.canChiNgay.length !== expectedSize ||
       entry.nguon.length !== 2 ||
-      !entry.nguon.every((ref) => ref.daXacMinh && ref.quyen === 5 && ref.tenGoc === '鳴吠對') ||
+      !entry.nguon.every((ref) => ref.daXacMinh && ref.quyen === 5 && ref.tenGoc === origHan) ||
       !entry.nguon.some(
         (ref) => ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === 470,
       ) ||
@@ -1952,12 +1991,12 @@ function chungNhanDungYeuToNguon(
         ),
       )
     )
-      throw new Error('Q11 §73 鳴吠對 thiếu bảng 11 CanChi Q5 song bản');
+      throw new Error('Q11 §72/73 鳴吠/鳴吠對 thiếu bảng 13/11 CanChi Q5 song bản');
     const expected = entry.canChiNgay.some(
       (pair) => pair.can === canChiNgay.can && pair.chi === canChiNgay.chi,
     );
     if (Boolean(found.length) !== expected)
-      throw new Error('Q11 §73 鳴吠對 trái bảng 11 ngày Q5 nguyên bản');
+      throw new Error('Q11 §72/73 鳴吠/鳴吠對 trái bảng 13/11 CanChi Q5 nguyên bản');
     return expected;
   }
   if (code === MaYeuTo.TRONG_NHAT) {
