@@ -57,7 +57,9 @@ export const QUY_TAC_DONG_THO: readonly QuyTacDungSu[] = taoTapQuyTac(
   KY_CONG_VIEC_DAT,
   855,
   'Khởi tạo động thổ - tu tạo',
-  '興造動土〈修造同〉',
+  '興造動土',
+  '興造動土(修造同/)',
+  '18a',
 );
 
 export const QUY_TAC_SUA_CUNG_THAT: readonly QuyTacDungSu[] = taoTapQuyTac(
@@ -67,6 +69,8 @@ export const QUY_TAC_SUA_CUNG_THAT: readonly QuyTacDungSu[] = taoTapQuyTac(
   854,
   'Sửa cung thất',
   '修宮室',
+  '修宮室',
+  '17b',
 );
 
 function taoTapQuyTac(
@@ -76,8 +80,10 @@ function taoTapQuyTac(
   trang: number,
   muc: string,
   tenGoc: string,
+  tieuDeHanGoc: string,
+  trangHan: string,
 ): readonly QuyTacDungSu[] {
-  const nguon = taoNguonQuyen11(trang, muc, tenGoc);
+  const nguon = taoNguonQuyen11(trang, muc, tenGoc, tieuDeHanGoc, trangHan);
   return [
     ...nen.map((dieuKien, index) => ({
       ma: congViec + '_NEN_' + String(index + 1).padStart(2, '0'),
@@ -96,7 +102,13 @@ function taoTapQuyTac(
   ];
 }
 
-function taoNguonQuyen11(trang: number, muc: string, tenGoc: string): readonly ThamChieuNguon[] {
+function taoNguonQuyen11(
+  trang: number,
+  muc: string,
+  tenGoc: string,
+  tieuDeHanGoc: string,
+  trangHan: string,
+): readonly ThamChieuNguon[] {
   return [
     {
       loaiNguon: LoaiNguon.BAN_VIET,
@@ -110,9 +122,12 @@ function taoNguonQuyen11(trang: number, muc: string, tenGoc: string): readonly T
     {
       loaiNguon: LoaiNguon.HAN_BAN,
       quyen: 11,
-      muc: tenGoc,
+      muc: tieuDeHanGoc,
       tenGoc,
       daXacMinh: true,
+      ghiChu:
+        `Đối chiếu trực tiếp Hán KR3g0051_WYG_011-${trangHan}, ${tieuDeHanGoc}; ` +
+        'giữ nghĩa 土王用事後 SAU Thổ Vượng, không tính từ Q1 DURING',
     },
   ];
 }

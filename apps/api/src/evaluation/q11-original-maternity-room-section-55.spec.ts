@@ -176,7 +176,7 @@ describe('D4 Q11 §55 修置産室 Bố trí/sửa sang buồng sản phụ: one
         r = row(b),
         cert = r.chungNhanTronMenhDeNguon!;
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(48);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(50);
       expect(cert.cacMenhDeNen).toHaveLength(1);
       expect(cert.cacMenhDeKy.map((x) => x.chuHan)).toEqual(Ji);
       expect(cert.cacMenhDeKy[20]!.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
@@ -272,9 +272,9 @@ describe('D4 Q11 §55 修置産室 Bố trí/sửa sang buồng sản phụ: one
   it('Q11 source audit still counts exactly 765 unchanged legacy rules; certification not a second selector', () => {
     const a = kiemKeRuleNguonQ11(rules);
     expect(a.soRuleTongTrongCode).toBe(765);
-    expect(a.soRuleDaKhoaNguonQ11TrongCode).toBe(668);
-    expect(a.soRuleDaCoPhepDocDieuKien).toBe(658);
-    expect(a.soRuleKhongThuocNguonQ11).toBe(97);
+    expect(a.soRuleDaKhoaNguonQ11TrongCode).toBe(697);
+    expect(a.soRuleDaCoPhepDocDieuKien).toBe(687);
+    expect(a.soRuleKhongThuocNguonQ11).toBe(68);
     expect(a.soRuleChuaCoPhepDocDieuKien).toBe(10);
   });
 });

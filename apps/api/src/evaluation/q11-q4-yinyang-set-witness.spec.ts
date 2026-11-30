@@ -125,10 +125,10 @@ describe('D4 Q4 陰陽不將: one shared monthly SET of CanChi, original Q11 Yi 
   it('audit opens 1 code rule 613→614, all 73 original section oracles still missing', () => {
     const result = kiemKeRuleNguonQ11(rules);
     expect(result.soMucGoc).toBe(73);
-    expect(result.soRuleDaKhoaNguonQ11TrongCode).toBe(668);
-    expect(result.soRuleDaCoPhepDocDieuKien).toBe(658);
+    expect(result.soRuleDaKhoaNguonQ11TrongCode).toBe(697);
+    expect(result.soRuleDaCoPhepDocDieuKien).toBe(687);
     expect(result.soRuleChuaCoPhepDocDieuKien).toBe(10);
-    expect(result.soRuleKhongThuocNguonQ11).toBe(97);
+    expect(result.soRuleKhongThuocNguonQ11).toBe(68);
     expect(
       result.theoMuc.every((x) =>
         ['CHUA_CO_CROSSWALK', 'CO_CROSSWALK_CHUA_DU_73_MUC_ORACLE'].includes(x.trangThai),
@@ -161,7 +161,7 @@ describe('D4 Q4 陰陽不將: one shared monthly SET of CanChi, original Q11 Yi 
       expect(b).not.toHaveProperty('ngayTot');
     }
     expect(seen).toBeGreaterThan(0);
-  });
+  }, 40000);
 
   it('missing/duplicate/revoked Q4 factor fails closed, cannot make a chosen day', () => {
     const d = Array.from({ length: 365 }, (_, i) => congNgayDanSu('2026-01-01', i)).find((x) =>

@@ -458,6 +458,62 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     ],
   },
   {
+    // Việt I p854/PDF861, Hán WYG_011-17b: 修宮室 6 Yi, 18 Ji.
+    // Last 土王用事後 is AFTER and ALWAYS unknown without a source oracle.
+    maMucNguon: 'Q11:SECTION_41',
+    tieuDeHan: '修宮室',
+    trangHanMoDau: '17b',
+    trangViet: 854,
+    nenHan: '宜月恩四相時徳三合福徳開日',
+    kyHan: '忌月建土府月破平日收日閉日劫煞災煞月煞月刑月厭大時天吏四廢五墓土符地囊土王用事後',
+    phepBienDich: 'RULE_GOC',
+    dieuKienNen: [
+      ...NGUON_NEN_HANH_CHINH_CHUNG_Q11.slice(6, 9),
+      { chuHan: '三合', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAM_HOP },
+      { chuHan: '福徳', loai: 'YEU_TO', maYeuTo: MaYeuTo.PHUC_DUC },
+      { chuHan: '開日', loai: 'TRUC', truc: ThapNhiTruc.KHAI },
+    ],
+    dieuKienKy: [
+      // Legacy production implements Q4 月建 through its verified
+      // monthly officer-factor alias (not the explicit TRUC literal).
+      { chuHan: '月建', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_KIEN },
+      ...NGUON_KY_XAY_DUNG_Q11.slice(1),
+      {
+        chuHan: '土王用事後',
+        loai: 'THO_VUONG',
+        maDieuKienNguon: 'Q11:SECTION_41:AFTER_EARTH_REIGN',
+      },
+    ],
+  },
+  {
+    // Việt I p855/PDF862, Hán WYG_011-18a. Original header
+    // 興造動土(修造同/) is LONGER than activity display name 興造動土.
+    maMucNguon: 'Q11:SECTION_44',
+    tieuDeHan: '興造動土(修造同/)',
+    tenHanMucHienThi: '興造動土',
+    trangHanMoDau: '18a',
+    trangViet: 855,
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳三合開日',
+    kyHan: '忌月建土府月破平日收日閉日劫煞災煞月煞月刑月厭大時天吏四廢五墓土符地囊土王用事後',
+    phepBienDich: 'RULE_GOC',
+    dieuKienNen: [
+      ...NGUON_NEN_HANH_CHINH_CHUNG_Q11.slice(0, 9),
+      { chuHan: '三合', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAM_HOP },
+      { chuHan: '開日', loai: 'TRUC', truc: ThapNhiTruc.KHAI },
+    ],
+    dieuKienKy: [
+      // Legacy production implements Q4 月建 through its verified
+      // monthly officer-factor alias (not the explicit TRUC literal).
+      { chuHan: '月建', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_KIEN },
+      ...NGUON_KY_XAY_DUNG_Q11.slice(1),
+      {
+        chuHan: '土王用事後',
+        loai: 'THO_VUONG',
+        maDieuKienNguon: 'Q11:SECTION_44:AFTER_EARTH_REIGN',
+      },
+    ],
+  },
+  {
     maMucNguon: 'Q11:SECTION_45',
     tieuDeHan: '豎柱上梁',
     trangHanMoDau: '18b',
@@ -2682,6 +2738,32 @@ export function chungNhanTronMenhDeNguonQ11(
                   marker.chuHanNguon === '土王用事後',
               ),
           ) ||
+          // Two already-existing production verticals with exact
+          // source Hán 18 Ji (including final AFTER, never Q1 DURING).
+          (
+            [
+              ['Q11:SECTION_41', '修宮室', '17b'],
+              ['Q11:SECTION_44', '興造動土(修造同/)', '18a'],
+            ] as const
+          ).some(
+            ([id, hanTitle, hanPage]) =>
+              contract.maMucNguon === id &&
+              contract.tieuDeHan === hanTitle &&
+              contract.trangHanMoDau === hanPage &&
+              contract.phepBienDich === 'RULE_GOC' &&
+              x === 'SAU_THO_VUONG' &&
+              contract.kyHan ===
+                '忌月建土府月破平日收日閉日劫煞災煞月煞月刑月厭大時天吏四廢五墓土符地囊土王用事後' &&
+              contract.dieuKienKy.length === 18 &&
+              contract.dieuKienKy[17]?.loai === 'THO_VUONG' &&
+              contract.dieuKienKy[17]?.chuHan === '土王用事後' &&
+              layDauHieuNguPhapHanMucQ11(id)?.dauHieu.some(
+                (marker) =>
+                  marker.loai === 'SAU_THO_VUONG' &&
+                  marker.phia === 'JI' &&
+                  marker.chuHanNguon === '土王用事後',
+              ),
+          ) ||
           (contract.maMucNguon === 'Q11:SECTION_55' &&
             x === 'SAU_THO_VUONG' &&
             contract.kyHan ===
@@ -2950,7 +3032,7 @@ export function chungNhanTronMenhDeNguonQ11(
         (ref) =>
           ref.loaiNguon === LoaiNguon.HAN_BAN &&
           ref.ghiChu?.includes('WYG_011-' + contract.trangHanMoDau) &&
-          (!['Q11:SECTION_16', 'Q11:SECTION_39'].includes(contract.maMucNguon) ||
+          (!['Q11:SECTION_16', 'Q11:SECTION_39', 'Q11:SECTION_44'].includes(contract.maMucNguon) ||
             ref.muc === contract.tieuDeHan),
       );
     if (
