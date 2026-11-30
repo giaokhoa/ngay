@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q11 §27 CƯỚI HỎI (嫁娶):** [Việt T1 p851/PDF858, Hán WYG_011-14a, Q4 Âm Dương Bất Tương và Yếm Đối](research/d4-q11-wedding-section-27.md). **10 Nghi/20 Kị** đúng gốc, `不將` là tập **CanChi 12×60** Q4 p356–358, `厭對` độc lập với `月厭` Q4 p353; `八專` Q5 năm CanChi và 亥日 vẫn rõ trên Jie. 720/365/36 Jie/29 hai chiều; sau merge **69/73 full text Q11, 20 stable-day universal +15 conditional, Q10 0/31**, kiểm toán 765 rule **727/717/38/10** không thay đổi.
+
 > **D4 Q11 §29 DI CHUYỂN / DỜI BẾP (般移〈移徙同〉):** [Việt T1 p852/PDF859, Hán WYG_011-14b](research/d4-q11-relocation-section-29.md). **14 Nghi/15 Kị**, Q6 Dịch Mã **tháng Dần/Thân** khác Thiên Mã **tháng Dần/Ngọ** và Quy Kị **tháng Dần/Sửu**, cả ba bảng 12 tháng nguồn riêng; không dùng Q10 Quy Kị để quyết ngày. 720/365/36 Jie/29 hai chiều; **68/73 full text, 20 stable-day universal +14 conditional, Q10 0/31** sau merge. 765 rule không đổi; **audit code chuyển 698→727 Q11-locked / 688→717 readable / 67→38 outside, 10 unresolved**.
 
 > **D4 Q11 §68 TRỒNG TRỌT (栽種):** [Việt T1 p861/PDF868, Hán WYG_011-24a](research/d4-q11-sowing-section-68.md). **13 Nghi/21 Kị** chính xác, `地火` Q4 p347 cùng vị trí `月厭` nhưng là thần nguồn khác; `土府` Q4 ≠ `土符` Q6, `死神` Bình ≠ `死氣` Định; Ất nhật cố định. **母倉 Q5** và Kị **土王用事後** (SAU Thổ Vượng ≠ ĐANG) còn UNKNOWN. 720/365/36 Jie/29 hai chiều, 34 production rules không đổi; sau merge **67/73 full text, 20 stable-day universal +13 conditional, Q10 0/31**; không chọn ngày.
