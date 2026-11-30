@@ -1,5 +1,7 @@
 # Research Index
 
+> **D6 38 LEGACY ROUTES → MỘT CATALOG Q11:** [Ánh xạ source-only, deep-link tháng và giữ đường cũ](research/d6-legacy-canonical-source-links.md). 38/73 mục có vertical, 35/73 không; một mã/route chỉ một source ID, không DOB, không tạo evaluator hoặc phán ngày. **D6 gate CHƯA ĐẠT**.
+
 > **D5 J1/J2 CHUNG CHỨNG CỨ NGUỒN (CHƯA CHỌN NGÀY):** [Tra một việc Q11 trong khoảng 1–31 ngày và mở từng ngày lịch](research/d5-shared-source-range-j1-j2.md). Một kernel hai chiều, 73 mục; mỗi ngày 1 factor pass, giữ UNKNOWN khi 0 Nghi nguồn, không DOB, không xếp hạng. 6 API + 7 web tests. **D4/D5 gate CHƯA ĐẠT**, Q10 oracle 0/31.
 
 > **D4 Q10 SÁU KHOẢN CÒN LẠI PC01/23/28–31: HOÀN TẤT 31/31 NGUỒN, KHÔNG CHỌN NGÀY:** [Quyển 10 Hán WYG_010-73b..77a; Việt T1 p835–837 ngoại trừ PC23](research/d4-q10-remaining-six-source-clauses.md). PC01 thứ tự tra–cân–ghi; PC23 bị lược Việt, giữ 專忌; PC28 Tứ Kị/Tứ Cùng/鳴吠/鳴吠對 với Q11 §71–73; PC29/30 chết–bại và 月厭; PC31 có tám cặp tháng–CanChi chữ Hán 九月辛夘 và kết 德合/赦願. 720 tháng–CanChi, 365 ngày, 36 Jie×3 IANA, một factor pass. **31/31 chứng cứ nguồn, 0/31 oracle chọn ngày cuối**.

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 
 import { layDanhMucDungSuQ11, type DanhMucDungSuQ11Api } from '../api/book';
 import {
@@ -22,10 +22,12 @@ function homNayTaiVietNam(): string {
 
 /** J1↔J2 source-only lookup: never ranks/suggests a date before Q10 oracle. */
 export function TraChungCuTheoViecTrongKhoang() {
+  const [params] = useSearchParams();
+  const [maMucTuDuongDan] = useState(() => params.get('maMucNguon') ?? '');
   const [ngayHomNay] = useState(homNayTaiVietNam);
-  const [tuNgay, setTuNgay] = useState(ngayHomNay);
-  const [denNgay, setDenNgay] = useState(ngayHomNay);
-  const [maMucNguon, setMaMucNguon] = useState('');
+  const [tuNgay, setTuNgay] = useState(() => params.get('tuNgay') ?? ngayHomNay);
+  const [denNgay, setDenNgay] = useState(() => params.get('denNgay') ?? ngayHomNay);
+  const [maMucNguon, setMaMucNguon] = useState(maMucTuDuongDan);
   const [danhMuc, setDanhMuc] = useState<DanhMucDungSuQ11Api | null>(null);
   const [loi, setLoi] = useState<string | null>(null);
   const [ketQua, setKetQua] = useState<ChungCuNguonKhoangTheoViecQ11Api | null>(null);
@@ -36,7 +38,13 @@ export function TraChungCuTheoViecTrongKhoang() {
     const abort = new AbortController();
     layDanhMucDungSuQ11(abort.signal)
       .then((catalog) => {
-        if (!abort.signal.aborted) setDanhMuc(catalog);
+        if (!abort.signal.aborted) {
+          setDanhMuc(catalog);
+          if (maMucTuDuongDan && !catalog.muc.some((row) => row.maMucNguon === maMucTuDuongDan)) {
+            setMaMucNguon('');
+            setLoi('Đường dẫn yêu cầu mục không có trong 73 đề mục nguồn');
+          }
+        }
       })
       .catch((error: unknown) => {
         if (!abort.signal.aborted) {
@@ -47,7 +55,7 @@ export function TraChungCuTheoViecTrongKhoang() {
       abort.abort();
       active.current?.abort();
     };
-  }, []);
+  }, [maMucTuDuongDan]);
 
   function doiInput(sua: () => void) {
     active.current?.abort();
