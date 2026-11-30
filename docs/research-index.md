@@ -1,5 +1,7 @@
 # Research Index
 
+> **D7 Q3 HOÀNG PHAN / 豹尾 — ALIAS VÀ SAI KHÁC NGUỒN:** [4 tam hợp, Hán WYG_003-36b..38a, Việt T1 p254–256](research/d7-q3-huangfan-baowei-source-aliases.md). Hán 豹尾, bản Việt in CẨU VĨ; Hán 38a ghi 己 thay vì 巳, giữ nguyên hai nguồn. 6 tests; chặn đếm lặp tên cùng ô Q3, không luận ngày. **D7 Gate CHƯA ĐẠT**.
+
 > **D7 Q3 QUAN PHÙ / SÚC QUAN / BẠCH HỔ — ANNUAL SPATIAL:** [Quan Phù và Súc Quan +4 chi, Bạch Hổ −4 chi, song bản Việt T1 p250–253/Hán WYG_003-33b..35b](research/d7-q3-guanfu-sucquan-baihu-source-only.md). Cùng ô nhưng khác việc; 6 tests, không nhập Q4/day factor hay phán ngày tốt/xấu. **D7 gate CHƯA ĐẠT**.
 
 > **D7 Q3 TANG MÔN, THÁI ÂM/ĐIẾU KHÁCH (NIÊN THẦN):** [Vị trí trước/sau Thái Tuế hai chi, Việt T1 p243–244/Hán WYG_003-28b..30b](research/d7-q3-tang-mon-thai-am-dieu-khach-source.md). Giữ Thái Âm Q3 KHÁC phép 四利三元 同名不同位. 5 tests, không phán ngày; **D7 gate CHƯA ĐẠT**.
