@@ -12,6 +12,7 @@ import { QUY_TAC_TE_TU } from '../activities/te-tu-rules';
 import { QUY_TAC_GIAI_TRU } from '../activities/giai-tru-rules';
 import { QUY_TAC_CAI_TANG_KHAI_TOAN } from '../activities/cai-tang-khai-toan-rules';
 import { QUY_TAC_AN_TANG } from '../activities/an-tang-rules';
+import { QUY_TAC_PHA_VO_DAT } from '../activities/pha-vo-dat-rules';
 import { QUY_TAC_CHINH_DUNG_CAT_TOC } from '../activities/chinh-dung-cat-toc-rules';
 import { QUY_TAC_SUA_MONG_TAY_CHAN } from '../activities/sua-mong-tay-chan-rules';
 import { QUY_TAC_DONG_THO, QUY_TAC_SUA_CUNG_THAT } from '../activities/earthwork-rules';
@@ -329,6 +330,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
     const bookContracts: Readonly<Record<string, readonly QuyTacDungSu[]>> = {
       'Q11:SECTION_01': QUY_TAC_TE_TU, // 16 Yi: 15 bilingual + one Hán-only 福生 (Q6 corroboration); two Ji
       'Q11:SECTION_32': QUY_TAC_GIAI_TRU, // Hán 12 Yi/15 Ji; Việt extra 天願 is excluded by original Q11 + Q10
+      'Q11:SECTION_71': QUY_TAC_PHA_VO_DAT, // Hán 2 Yi/18 Ji, both 鳴吠/鳴吠對; 土王用事後 UNKNOWN
       'Q11:SECTION_72': QUY_TAC_AN_TANG, // Hán 8 Yi/16 Ji, Q5 鳴吠 13 CanChi DISTINCT from §73
       'Q11:SECTION_73': QUY_TAC_CAI_TANG_KHAI_TOAN, // Hán 1 Yi/14 Ji, Q5 鳴吠對 11 CanChi and 復日≠重日
       'Q11:SECTION_34': QUY_TAC_CHINH_DUNG_CAT_TOC, // 3 Yi/10 Ji with 12,15 lunar days

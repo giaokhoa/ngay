@@ -210,7 +210,7 @@ describe('D4 Q11 §72 安葬 An táng: original 8 Yi/16 Ji, Q5 鳴吠 13 CanChi 
         b = bundle(date),
         cert = row(b).chungNhanTronMenhDeNguon!;
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(65);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(66);
       expect(cert.cacMenhDeNen).toHaveLength(8);
       expect(cert.cacMenhDeKy).toHaveLength(16);
       expect(cert.duocKetLuanNgay).toBe(false);

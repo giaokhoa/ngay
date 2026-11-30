@@ -266,7 +266,7 @@ describe('D4 Q11 §01 祭祀 Cúng tế: 16 Yi, 2 Ji; 福生 Hán-only Q11+Q6 an
         b = bundle(date),
         cert = row(b).chungNhanTronMenhDeNguon!;
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(65);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(66);
       expect(cert.cacMenhDeNen.map((x) => x.chuHan)).toEqual(yi);
       expect(cert.cacMenhDeKy.map((x) => x.chuHan)).toEqual(ji);
       expect(cert.cacMenhDeKy[1]!.ketQuaDieuKien).toBe(

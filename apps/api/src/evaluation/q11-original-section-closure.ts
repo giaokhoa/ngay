@@ -334,6 +334,46 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     ],
   },
   {
+    // Việt T1 printed p862/PDF869, Hán WYG_011-25a.
+    // Distinct §71 破土 with BOTH 鳴吠 and 鳴吠對, 18 original Ji.
+    // Last 土王用事後 is AFTER Thổ Vượng, never Q1 DURING flag.
+    maMucNguon: 'Q11:SECTION_71',
+    tieuDeHan: '破土',
+    trangHanMoDau: '25a',
+    trangViet: 862,
+    nenHan: '宜鳴吠鳴吠對',
+    kyHan: '忌月建土府月破平日收日劫煞災煞月煞月刑月害月厭四廢五墓土符地囊復日重日土王用事後',
+    phepBienDich: 'RULE_GOC',
+    dieuKienNen: [
+      { chuHan: '鳴吠', loai: 'YEU_TO', maYeuTo: MaYeuTo.O_PHE },
+      { chuHan: '鳴吠對', loai: 'YEU_TO', maYeuTo: MaYeuTo.O_PHE_DOI },
+    ],
+    dieuKienKy: [
+      { chuHan: '月建', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_KIEN },
+      { chuHan: '土府', loai: 'YEU_TO', maYeuTo: MaYeuTo.THO_PHU },
+      { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
+      { chuHan: '平日', loai: 'TRUC', truc: ThapNhiTruc.BINH },
+      { chuHan: '收日', loai: 'TRUC', truc: ThapNhiTruc.THU },
+      { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
+      { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+      { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+      { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
+      { chuHan: '月害', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HAI },
+      { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+      { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+      { chuHan: '五墓', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_MO },
+      { chuHan: '土符', loai: 'YEU_TO', maYeuTo: MaYeuTo.THO_PHU_TIN },
+      { chuHan: '地囊', loai: 'YEU_TO', maYeuTo: MaYeuTo.DIA_NANG },
+      { chuHan: '復日', loai: 'YEU_TO', maYeuTo: MaYeuTo.PHUC_NHAT },
+      { chuHan: '重日', loai: 'YEU_TO', maYeuTo: MaYeuTo.TRONG_NHAT },
+      {
+        chuHan: '土王用事後',
+        loai: 'THO_VUONG',
+        maDieuKienNguon: 'Q11:SECTION_71:AFTER_EARTH_REIGN',
+      },
+    ],
+  },
+  {
     // Việt T1 p862/PDF869, Hán WYG_011-25b. Burial has TWO
     // more Yi than generic virtues: 六合 (Q6) and original 鳴吠
     // (Q5 thirteen CanChi), not the §73 11-day 鳴吠對 name.
@@ -3579,6 +3619,19 @@ export function chungNhanTronMenhDeNguonQ11(
             contract.dieuKienKy.length === 11 &&
             contract.dieuKienKy[10]?.loai === 'THO_VUONG' &&
             contract.dieuKienKy[10]?.chuHan === '土王用事後' &&
+            layDauHieuNguPhapHanMucQ11(muc.maMucNguon)?.dauHieu.some(
+              (marker) =>
+                marker.loai === 'SAU_THO_VUONG' &&
+                marker.phia === 'JI' &&
+                marker.chuHanNguon === '土王用事後',
+            )) ||
+          (contract.maMucNguon === 'Q11:SECTION_71' &&
+            x === 'SAU_THO_VUONG' &&
+            contract.kyHan ===
+              '忌月建土府月破平日收日劫煞災煞月煞月刑月害月厭四廢五墓土符地囊復日重日土王用事後' &&
+            contract.dieuKienKy.length === 18 &&
+            contract.dieuKienKy[17]?.loai === 'THO_VUONG' &&
+            contract.dieuKienKy[17]?.chuHan === '土王用事後' &&
             layDauHieuNguPhapHanMucQ11(muc.maMucNguon)?.dauHieu.some(
               (marker) =>
                 marker.loai === 'SAU_THO_VUONG' &&

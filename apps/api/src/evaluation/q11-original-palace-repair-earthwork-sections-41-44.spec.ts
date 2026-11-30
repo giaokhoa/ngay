@@ -226,7 +226,7 @@ describe('D4 Q11 §41 修宮室 & §44 興造動土(修造同/): exact 6/18 and 
       const day = congNgayDanSu('2026-01-01', i),
         b = bundle(day);
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(65);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(66);
       for (const c of cases) {
         const r = row(b, c.n),
           cert = r.chungNhanTronMenhDeNguon!;
