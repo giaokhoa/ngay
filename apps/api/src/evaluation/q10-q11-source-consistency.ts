@@ -6,6 +6,7 @@ import { QUY_TAC_SUA_SANG_DUONG_SA } from '../activities/sua-sang-duong-sa-rules
 import { QUY_TAC_PHA_NHA_HUY_TUONG } from '../activities/pha-nha-huy-tuong-rules';
 import { QUY_TAC_DAT_COI_XAY_GIA } from '../activities/dat-coi-xay-gia-rules';
 import { QUY_TAC_SUA_BUONG_SAN_PHU } from '../activities/sua-buong-san-phu-rules';
+import { QUY_TAC_MO_KHO_XUAT_HANG_TIEN } from '../activities/mo-kho-xuat-hang-tien-rules';
 import { QUY_TAC_QUAN_DAI } from '../activities/quan-dai-rules';
 import { QUY_TAC_MAY_DO } from '../activities/may-do-rules';
 import { QUY_TAC_KHAI_TRUONG } from '../activities/khai-truong-rules';
@@ -53,7 +54,10 @@ import {
   lapChungCuKhoangTietNguonQ11,
 } from './q11-seasonal-source-interval';
 import { danhGiaCauNguonCoPhamViQ11 } from './q11-source-proposition';
-import { chungNhanTronMenhDeNguonQ11 } from './q11-original-section-closure';
+import {
+  chungNhanTronMenhDeNguonQ11,
+  gopDiDanhDuongTinhNguonQ11,
+} from './q11-original-section-closure';
 import { sourceRuleQ11DaKhoa } from './q11-native-fact-witness';
 import { doiChieuQuanHePhamViQ10Q11 } from './q10-q11-scoped-clause-crosswalk';
 import { doiChieuPC09PC11TheoNgayNguonQ10Q11 } from './q10-q11-pc09-pc11-source-day-clauses';
@@ -348,6 +352,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
       'Q11:SECTION_59': QUY_TAC_QUET_DON_NHA_CUA,
       'Q11:SECTION_64': QUY_TAC_TROC_NA_BAT_BO,
       'Q11:SECTION_67': QUY_TAC_DI_THUYEN_VUOT_SONG_NUOC,
+      'Q11:SECTION_54': QUY_TAC_MO_KHO_XUAT_HANG_TIEN, // 月煞+月虚 Q10 same source factor; 23 Ji/22 rules
       'Q11:SECTION_55': QUY_TAC_SUA_BUONG_SAN_PHU, // 1 Khai / 21 Ji, 死神 != 死氣; AFTER UNKNOWN
       'Q11:SECTION_57': QUY_TAC_DAT_COI_XAY_GIA, // Q6 三合 + Q4 開, 11 Ji; AFTER 土王 UNKNOWN
       'Q11:SECTION_58': [], // 止忌補垣 scoped subactivity and 土王後 UNKNOWN, no vertical
@@ -398,7 +403,9 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
                 ? 'YEU_TO:' + c.maYeuTo
                 : c.loaiDieuKien === 'CHI_NGAY'
                   ? 'CHI_NGAY:' + c.maChiNgay
-                  : 'OTHER:' + c.maRule,
+                  : c.loaiDieuKien === 'CAN_NGAY'
+                    ? 'CAN_NGAY:' + c.maCanNgay
+                    : 'OTHER:' + c.maRule,
           )
           .sort();
       if (
@@ -442,10 +449,12 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
           );
         }
       } else if (
-        JSON.stringify(expected(expectedWholeSource.cacMenhDeNen)) !==
-          JSON.stringify(actual(row.nenCoChungCu)) ||
-        JSON.stringify(expected(expectedWholeSource.cacMenhDeKy)) !==
-          JSON.stringify(actual(row.kyCoChungCu))
+        JSON.stringify(
+          gopDiDanhDuongTinhNguonQ11(row.maMucNguon, expected(expectedWholeSource.cacMenhDeNen)),
+        ) !== JSON.stringify(actual(row.nenCoChungCu)) ||
+        JSON.stringify(
+          gopDiDanhDuongTinhNguonQ11(row.maMucNguon, expected(expectedWholeSource.cacMenhDeKy)),
+        ) !== JSON.stringify(actual(row.kyCoChungCu))
       ) {
         throw new Error('Q11 chứng nhận toàn mục lệch chứng cứ Nên/Kị cùng ngày');
       }

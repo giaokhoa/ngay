@@ -275,7 +275,7 @@ describe('Q11 §§15/16 original celebration/banquet 15/18 Yi, 12/13 Ji; Q10 PC1
       const date = congNgayDanSu('2026-01-01', i),
         b = bundle(date);
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(43);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(44);
       const month = b.q10.ngay.chiThangTaiGiuaNgay;
       const pair = lich.tinhCanChiNgay(date);
       const source = factors.tinh({

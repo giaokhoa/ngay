@@ -258,7 +258,7 @@ describe('D4 §11/§14 Vietnamese p847 + Q11 Hán 9a/9b: 11 Yi, 忌無, never in
     for (let i = 0; i < 365; i++) {
       const date = congNgayDanSu('2026-01-01', i);
       const b = bundle(date);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(43);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(44);
       expect(b.soLanTinhYeuToNgay).toBe(1);
       for (const t of TARGETS) {
         const r = b.q11.theoMuc[t.index]!;

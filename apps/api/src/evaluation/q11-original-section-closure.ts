@@ -465,6 +465,53 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     ],
   },
   {
+    // Exact Việt I p858/PDF865 and Q11 Hán WYG_011-21a.
+    // Q11 prints 月煞 then 月虚 separately, but original Q10 WYG_010-41b
+    // identifies 月煞(月虛/) at ONE factor position (and preserves the
+    // additional warehouse-specific Ji). Preserve BOTH original lexemes
+    // without introducing a second code rule or double-counting the Ji.
+    maMucNguon: 'Q11:SECTION_54',
+    tieuDeHan: '開倉庫出貨財',
+    trangHanMoDau: '21a',
+    trangViet: 858,
+    nenHan: '宜月恩四相時徳滿日五富',
+    kyHan:
+      '忌月建月破大耗平日收日閉日劫煞災煞月煞月虚月刑月害月厭大時天吏小耗天賊四耗四廢四窮五虚九空甲日',
+    phepBienDich: 'RULE_GOC',
+    dieuKienNen: [
+      { chuHan: '月恩', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_AN },
+      { chuHan: '四相', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_TUONG },
+      { chuHan: '時徳', loai: 'YEU_TO', maYeuTo: MaYeuTo.THOI_DUC },
+      { chuHan: '滿日', loai: 'TRUC', truc: ThapNhiTruc.MAN },
+      { chuHan: '五富', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_PHU },
+    ],
+    dieuKienKy: [
+      { chuHan: '月建', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_KIEN },
+      { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
+      { chuHan: '大耗', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAI_HAO },
+      { chuHan: '平日', loai: 'TRUC', truc: ThapNhiTruc.BINH },
+      { chuHan: '收日', loai: 'TRUC', truc: ThapNhiTruc.THU },
+      { chuHan: '閉日', loai: 'TRUC', truc: ThapNhiTruc.BE },
+      { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
+      { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+      { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+      { chuHan: '月虚', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+      { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
+      { chuHan: '月害', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HAI },
+      { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+      { chuHan: '大時', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAI_THOI },
+      { chuHan: '天吏', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_LAI },
+      { chuHan: '小耗', loai: 'YEU_TO', maYeuTo: MaYeuTo.TIEU_HAO },
+      { chuHan: '天賊', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_TAC },
+      { chuHan: '四耗', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_HAO },
+      { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+      { chuHan: '四窮', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_CUNG },
+      { chuHan: '五虚', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_HU },
+      { chuHan: '九空', loai: 'YEU_TO', maYeuTo: MaYeuTo.CUU_KHONG },
+      { chuHan: '甲日', loai: 'CAN_NGAY', can: ThienCan.GIAP },
+    ],
+  },
+  {
     // Việt T1 p857–858/PDF864–865 and Hán WYG_011-20b..21a:
     // all 12 Yi and 16 Ji are bilingual text certified. 母倉 stays UNKNOWN
     // because Q5 土王後 has no admitted independent whole-day oracle (ADR).
@@ -2205,6 +2252,64 @@ function chungNhanDungYeuToNguon(
     return proof.coYeuTo;
   }
 
+  if (code === MaYeuTo.NGU_HU) {
+    // Q5 五虚, Việt I p444–445 / Hán WYG_005-47b..48a:
+    // Spring 巳酉丑; Summer 申子辰; Autumn 亥卯未; Winter 寅午戌.
+    // This season→three-day-Chi oracle is NOT Q10 五虚 precedence.
+    // Missing factor must never be interpreted as a source negative.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const spec = layDacTaNguonQ5MoRong(code);
+    const refs = spec?.dinhNghia.nguon;
+    if (
+      !spec ||
+      spec.tenHan !== '五虚' ||
+      spec.phuongPhap !== 'TAP_CHI_NGAY_THEO_MUA' ||
+      !spec.canChiThangRequired ||
+      refs?.length !== 2 ||
+      !refs.every((ref) => ref.daXacMinh && ref.quyen === 5 && ref.tenGoc === '五虚') ||
+      !refs.some(
+        (ref) => ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === 444,
+      ) ||
+      !refs.some(
+        (ref) => ref.loaiNguon === LoaiNguon.HAN_BAN && ref.ghiChu?.includes('WYG_005-47b..48a'),
+      )
+    ) {
+      throw new Error('Q11 §54 五虚 thiếu bảng Q5 mùa–Chi nguyên gốc');
+    }
+    const proof = kiemTraNguonQ5MoRong(spec, yeuTo, canChiNgay, chiThangTheoTiet);
+    if (!proof.daKhoaNguon || !proof.coPhepDocNgay) {
+      throw new Error('Q11 §54 五虚 trái nguồn Q5 hay không đủ phép đọc ngày');
+    }
+    return proof.coYeuTo;
+  }
+
+  if (code === MaYeuTo.THIEN_TAC) {
+    // Q6 天賊 (Việt I p510): a standalone 12-month day-branch table.
+    // Q10 WYG_010-56b additionally says 開倉庫出貨財 remains Ji even
+    // with virtue. That is Q10 precedence, NOT an extra Q11 rule.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const spec = layDacTaYeuToThangDaKhoaQ11(code);
+    const matches = spec?.danhMuc.filter((item) => item.ma === code);
+    const original = matches?.[0];
+    if (
+      !spec ||
+      spec.quyen !== 6 ||
+      spec.tenHan !== '天賊' ||
+      matches?.length !== 1 ||
+      original?.nguon.length !== 2 ||
+      !original.nguon.every((ref) => ref.daXacMinh && ref.quyen === 6 && ref.tenGoc === '天賊') ||
+      !original.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === 510,
+      ) ||
+      !original.nguon.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN)
+    ) {
+      throw new Error('Q11 §54 天賊 thiếu phép đọc Q6 riêng, Việt I p510');
+    }
+    const proof = kiemTraYeuToTheoChiThangDaKhoa(spec, yeuTo, chiThangTheoTiet, canChiNgay.chi);
+    if (!proof.daKhoaNguon) throw new Error('Q11 §54 天賊 trái bảng Q6');
+    return proof.coYeuTo;
+  }
+
   if (code === MaYeuTo.TU_KHI) {
     // §55 死氣 Tử Khí = Trực ĐỊNH (Q4 Vietnamese p316), distinct
     // from 死神 Tử Thần = Trực BÌNH (Q4 p312). Both require exact
@@ -2254,7 +2359,7 @@ function chungNhanDungYeuToNguon(
   // All named factors in the original source-locked Q11 headings
   // must be admitted above with their own bilingual day proof.
   // Do not fall back to a similarly named god or to absence-as-negative.
-  throw new Error('Q11 chưa có phép đọc yếu tố gốc trong chứng nhận trọn mục');
+  throw new Error('Q11 chưa có phép đọc yếu tố gốc trong chứng nhận trọn mục: ' + code);
 }
 
 function chungNhanDieuKien(
@@ -2330,6 +2435,58 @@ function chungNhanDieuKien(
  * from the legacy code count. A certified source section with an UNKNOWN
  * seasonal or factor leaf remains incomplete FOR THE WHOLE CIVIL DAY.
  */
+/**
+ * The ONE explicit Q11 lexical alias approved by original Q10: Q11 §54
+ * separately prints 月煞 and 月虚, but Q10 WYG_010-41b has 月煞(月虛/)
+ * and 又為月虛忌修倉庫開倉庫出貨財. One Q6 month→branch oracle and one
+ * existing NGUYET_SAT rule cover BOTH original Ji names; never silently
+ * delete the second source clause or double its production contribution.
+ * This exception is locked to the exact whole Hán text and clause indices.
+ */
+function laCapNguyetSatNguyetHuGoc54(contract: MucNguonDaKhoaBienDichQ11): boolean {
+  return (
+    contract.maMucNguon === 'Q11:SECTION_54' &&
+    contract.tieuDeHan === '開倉庫出貨財' &&
+    contract.nenHan === '宜月恩四相時徳滿日五富' &&
+    contract.kyHan ===
+      '忌月建月破大耗平日收日閉日劫煞災煞月煞月虚月刑月害月厭大時天吏小耗天賊四耗四廢四窮五虚九空甲日' &&
+    contract.dieuKienNen.length === 5 &&
+    contract.dieuKienKy.length === 23 &&
+    contract.dieuKienKy[8]?.loai === 'YEU_TO' &&
+    contract.dieuKienKy[8].chuHan === '月煞' &&
+    contract.dieuKienKy[8].maYeuTo === MaYeuTo.NGUYET_SAT &&
+    contract.dieuKienKy[9]?.loai === 'YEU_TO' &&
+    contract.dieuKienKy[9].chuHan === '月虚' &&
+    contract.dieuKienKy[9].maYeuTo === MaYeuTo.NGUYET_SAT
+  );
+}
+
+/**
+ * ONLY Q11 §54 emits two original positive Ji lexemes 月煞 + 月虚 for
+ * one canonical Q6 day predicate. Q10 WYG_010-41b declares the alias
+ * 月煞(月虛/), including warehouse-specific source semantics.
+ *
+ * Both source clauses survive in `cacMenhDeKy` with original wording.
+ * At the independent rule-trace boundary they denote ONE underlying
+ * positive factor, so require exactly 0 or 2 alias names on the
+ * certificate side, but exactly 0 or 1 raw contribution on the rule side.
+ * All other headings preserve original multiplicity and fail closed.
+ */
+export function gopDiDanhDuongTinhNguonQ11(
+  maMucNguon: string,
+  identities: readonly string[],
+): string[] {
+  if (maMucNguon !== 'Q11:SECTION_54') return [...identities].sort();
+  const alias = 'YEU_TO:' + MaYeuTo.NGUYET_SAT;
+  const soCauNguonCungViTri = identities.filter((key) => key === alias).length;
+  if (soCauNguonCungViTri !== 0 && soCauNguonCungViTri !== 2) {
+    throw new Error('Q11 §54 không chứng minh đúng hai tên gốc 月煞/月虚 cùng vị trí');
+  }
+  const matches = identities.filter((key) => key !== alias);
+  if (soCauNguonCungViTri === 2) matches.push(alias);
+  return matches.sort();
+}
+
 export function chungNhanTronMenhDeNguonQ11(
   muc: Readonly<MucNguonDungSuQ11>,
   rules: readonly QuyTacDungSu[],
@@ -2337,6 +2494,7 @@ export function chungNhanTronMenhDeNguonQ11(
 ): ChungNhanTronMenhDeNguonQ11 | null {
   const contract = MUC_DA_DOI_CHIEU_VAN_BAN.find((x) => x.maMucNguon === muc.maMucNguon);
   if (!contract) return null;
+  const soTenBiGopViDiDanh = laCapNguyetSatNguyetHuGoc54(contract) ? 1 : 0;
   const han = layNguyenVanHanMucQ11(muc.maMucNguon);
   if (
     !han ||
@@ -2489,7 +2647,8 @@ export function chungNhanTronMenhDeNguonQ11(
     (contract.phepBienDich === 'RULE_GOC'
       ? !muc.coVerticalHienTai ||
         !muc.maVerticalHienTai ||
-        rules.length !== contract.dieuKienNen.length + contract.dieuKienKy.length
+        rules.length !==
+          contract.dieuKienNen.length + contract.dieuKienKy.length - soTenBiGopViDiDanh
       : muc.coVerticalHienTai !== false ||
         muc.maVerticalHienTai !== undefined ||
         rules.length !== 0 ||
@@ -2608,7 +2767,10 @@ export function chungNhanTronMenhDeNguonQ11(
       throw new Error('Q11 toàn mục không chứng minh mệnh đề gốc với song bản Việt–Hán');
     }
   }
-  if (contract.phepBienDich === 'RULE_GOC' && seenOriginalClauses.size !== clauses.length) {
+  if (
+    contract.phepBienDich === 'RULE_GOC' &&
+    seenOriginalClauses.size !== clauses.length - soTenBiGopViDiDanh
+  ) {
     throw new Error('Q11 thiếu một mệnh đề nguồn gốc dù đủ số rule');
   }
   const stable = Boolean(context && context.tietKhiDoiChiThangTrongNgay.length === 0);

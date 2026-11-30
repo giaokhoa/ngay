@@ -50,6 +50,7 @@ import { layCauGhepNguonQ11, CauGhepNguonQ11 } from './q11-compound-source-propo
 import { timLyDoChuaDuNguPhapChoRuleNguonQ11 } from './q11-source-grammar-boundary';
 import {
   chungNhanTronMenhDeNguonQ11,
+  gopDiDanhDuongTinhNguonQ11,
   ChungNhanTronMenhDeNguonQ11,
 } from './q11-original-section-closure';
 
@@ -502,20 +503,22 @@ export function layChungCuTungRuleNguonQ11(
     const expectedFor = (
       clauses: readonly import('./q11-original-section-closure').MenhDeDaDoiChieuGocQ11[],
     ) =>
-      clauses
-        .filter((clause) => clause.ketQuaDieuKien === 'KHOP_DIEU_KIEN')
-        .map((clause) =>
-          clause.loai === 'TRUC'
-            ? 'TRUC:' + clause.truc
-            : clause.loai === 'YEU_TO'
-              ? 'YEU_TO:' + clause.maYeuTo
-              : clause.loai === 'CHI_NGAY'
-                ? 'CHI_NGAY:' + clause.chi
-                : clause.loai === 'CAN_NGAY'
-                  ? 'CAN_NGAY:' + clause.can
-                  : 'CHUA_KHOA:' + clause.maDieuKienNguon,
-        )
-        .sort();
+      gopDiDanhDuongTinhNguonQ11(
+        muc.maMucNguon,
+        clauses
+          .filter((clause) => clause.ketQuaDieuKien === 'KHOP_DIEU_KIEN')
+          .map((clause) =>
+            clause.loai === 'TRUC'
+              ? 'TRUC:' + clause.truc
+              : clause.loai === 'YEU_TO'
+                ? 'YEU_TO:' + clause.maYeuTo
+                : clause.loai === 'CHI_NGAY'
+                  ? 'CHI_NGAY:' + clause.chi
+                  : clause.loai === 'CAN_NGAY'
+                    ? 'CAN_NGAY:' + clause.can
+                    : 'CHUA_KHOA:' + clause.maDieuKienNguon,
+          ),
+      );
     const actualFor = (traces: readonly DauVetYeuToNguonQ11[]) =>
       traces
         .map((trace) =>
@@ -525,7 +528,9 @@ export function layChungCuTungRuleNguonQ11(
               ? 'YEU_TO:' + trace.maYeuTo
               : trace.loaiDieuKien === 'CHI_NGAY'
                 ? 'CHI_NGAY:' + trace.maChiNgay
-                : 'OTHER:' + trace.maRule,
+                : trace.loaiDieuKien === 'CAN_NGAY'
+                  ? 'CAN_NGAY:' + trace.maCanNgay
+                  : 'OTHER:' + trace.maRule,
         )
         .sort();
     if (!muc.maVerticalHienTai) {
