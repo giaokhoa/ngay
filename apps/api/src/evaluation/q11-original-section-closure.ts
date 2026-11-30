@@ -138,6 +138,29 @@ const NGUON_KY_HANH_CHINH_CHUNG_Q11: readonly MenhDeGocQ11[] = Object.freeze([
   { chuHan: '天吏', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_LAI },
   { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
 ]);
+// Reusable exact original Q11 earthwork Ji sequence (before the
+// per-heading final 土王用事後): ordering and distinct 土府 vs 土符 are
+// source clauses, not generic good/bad-day rankings.
+const NGUON_KY_XAY_DUNG_Q11: readonly MenhDeGocQ11[] = Object.freeze([
+  { chuHan: '月建', loai: 'TRUC', truc: ThapNhiTruc.KIEN },
+  { chuHan: '土府', loai: 'YEU_TO', maYeuTo: MaYeuTo.THO_PHU },
+  { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
+  { chuHan: '平日', loai: 'TRUC', truc: ThapNhiTruc.BINH },
+  { chuHan: '收日', loai: 'TRUC', truc: ThapNhiTruc.THU },
+  { chuHan: '閉日', loai: 'TRUC', truc: ThapNhiTruc.BE },
+  { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
+  { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+  { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+  { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
+  { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+  { chuHan: '大時', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAI_THOI },
+  { chuHan: '天吏', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_LAI },
+  { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+  { chuHan: '五墓', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_MO },
+  { chuHan: '土符', loai: 'YEU_TO', maYeuTo: MaYeuTo.THO_PHU_TIN },
+  { chuHan: '地囊', loai: 'YEU_TO', maYeuTo: MaYeuTo.DIA_NANG },
+]);
+
 const NGUON_NEN_QUAN_NHIEM_Q11: readonly MenhDeGocQ11[] = Object.freeze([
   ...NGUON_NEN_HANH_CHINH_CHUNG_Q11.slice(0, 10),
   { chuHan: '官日', loai: 'CHUA_KHOA', maDieuKienNguon: 'Q11:SOURCE:官日' },
@@ -364,6 +387,74 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
       ...NGUON_KY_HANH_CHINH_CHUNG_Q11.slice(5, 9),
       { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
       { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+    ],
+  },
+  {
+    // Việt I p854/PDF861 & Hán WYG_011-17a, exactly 6 Yi/18 Ji.
+    // No production vertical. The LAST Ji 土王用事後 remains UNKNOWN.
+    maMucNguon: 'Q11:SECTION_40',
+    tieuDeHan: '營建宮室',
+    trangHanMoDau: '17a',
+    trangViet: 854,
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願',
+    kyHan: '忌月建土府月破平日收日閉日劫煞災煞月煞月刑月厭大時天吏四廢五墓土符地囊土王用事後',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: NGUON_NEN_HANH_CHINH_CHUNG_Q11.slice(0, 6),
+    dieuKienKy: [
+      ...NGUON_KY_XAY_DUNG_Q11,
+      {
+        chuHan: '土王用事後',
+        loai: 'THO_VUONG',
+        maDieuKienNguon: 'Q11:SECTION_40:AFTER_EARTH_REIGN',
+      },
+    ],
+  },
+  {
+    // Việt I p855/PDF862 & Hán WYG_011-17b: 12 Yi/17 Ji.
+    // One original Ji 閉日 is ABSENT here, unlike §40 and §44.
+    maMucNguon: 'Q11:SECTION_42',
+    tieuDeHan: '繕城郭',
+    trangHanMoDau: '17b',
+    trangViet: 855,
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳三合福徳開日',
+    kyHan: '忌月建土府月破平日收日劫煞災煞月煞月刑月厭大時天吏四廢五墓土符地囊土王用事後',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: [
+      ...NGUON_NEN_HANH_CHINH_CHUNG_Q11.slice(0, 9),
+      { chuHan: '三合', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAM_HOP },
+      { chuHan: '福徳', loai: 'YEU_TO', maYeuTo: MaYeuTo.PHUC_DUC },
+      { chuHan: '開日', loai: 'TRUC', truc: ThapNhiTruc.KHAI },
+    ],
+    dieuKienKy: [
+      ...NGUON_KY_XAY_DUNG_Q11.filter((x) => x.chuHan !== '閉日'),
+      {
+        chuHan: '土王用事後',
+        loai: 'THO_VUONG',
+        maDieuKienNguon: 'Q11:SECTION_42:AFTER_EARTH_REIGN',
+      },
+    ],
+  },
+  {
+    // Việt I p855/PDF862 & Hán WYG_011-18a: two Q4 officer Yi
+    // 成日/Bế and fifteen Ji; not one AND operator or a date verdict.
+    maMucNguon: 'Q11:SECTION_43',
+    tieuDeHan: '築隄防',
+    trangHanMoDau: '18a',
+    trangViet: 855,
+    nenHan: '宜成日閉日',
+    kyHan: '忌土府月破平日收日劫煞災煞月煞月刑月厭大時天吏四廢土符地囊土王用事後',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: [
+      { chuHan: '成日', loai: 'TRUC', truc: ThapNhiTruc.THANH },
+      { chuHan: '閉日', loai: 'TRUC', truc: ThapNhiTruc.BE },
+    ],
+    dieuKienKy: [
+      ...NGUON_KY_XAY_DUNG_Q11.filter((x) => !['月建', '閉日', '五墓'].includes(x.chuHan)),
+      {
+        chuHan: '土王用事後',
+        loai: 'THO_VUONG',
+        maDieuKienNguon: 'Q11:SECTION_43:AFTER_EARTH_REIGN',
+      },
     ],
   },
   {
@@ -2555,6 +2646,42 @@ export function chungNhanTronMenhDeNguonQ11(
           // §57 has exact source Ji AFTER Thổ Vượng, not DURING.
           // §58 止忌補垣 restricts a subactivity. The Q11 source text
           // may be certified ONLY as un-applied evidence; no blanket Ji.
+          // Exact source-only §40/42/43 earthwork AFTER marker;
+          // every original clause string and count is pinned per heading.
+          (
+            [
+              [
+                'Q11:SECTION_40',
+                '忌月建土府月破平日收日閉日劫煞災煞月煞月刑月厭大時天吏四廢五墓土符地囊土王用事後',
+                18,
+              ],
+              [
+                'Q11:SECTION_42',
+                '忌月建土府月破平日收日劫煞災煞月煞月刑月厭大時天吏四廢五墓土符地囊土王用事後',
+                17,
+              ],
+              [
+                'Q11:SECTION_43',
+                '忌土府月破平日收日劫煞災煞月煞月刑月厭大時天吏四廢土符地囊土王用事後',
+                15,
+              ],
+            ] as const
+          ).some(
+            ([id, hanJi, count]) =>
+              contract.maMucNguon === id &&
+              x === 'SAU_THO_VUONG' &&
+              contract.phepBienDich === 'VAN_BAN_KHONG_VERTICAL' &&
+              contract.kyHan === hanJi &&
+              contract.dieuKienKy.length === count &&
+              contract.dieuKienKy[count - 1]?.loai === 'THO_VUONG' &&
+              contract.dieuKienKy[count - 1]?.chuHan === '土王用事後' &&
+              layDauHieuNguPhapHanMucQ11(id)?.dauHieu.some(
+                (marker) =>
+                  marker.loai === 'SAU_THO_VUONG' &&
+                  marker.phia === 'JI' &&
+                  marker.chuHanNguon === '土王用事後',
+              ),
+          ) ||
           (contract.maMucNguon === 'Q11:SECTION_55' &&
             x === 'SAU_THO_VUONG' &&
             contract.kyHan ===
@@ -2712,6 +2839,9 @@ export function chungNhanTronMenhDeNguonQ11(
           'Q11:SECTION_28',
           'Q11:SECTION_30',
           'Q11:SECTION_38',
+          'Q11:SECTION_40', // Hán/Viet p854, source-only AFTER UNKNOWN
+          'Q11:SECTION_42', // fortifications p855, source-only
+          'Q11:SECTION_43', // dikes p855, source-only
           'Q11:SECTION_45',
           'Q11:SECTION_47',
           'Q11:SECTION_48',

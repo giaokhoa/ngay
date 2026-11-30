@@ -341,6 +341,9 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
       'Q11:SECTION_30': [], // source-only 遠迴; Q4 月厭, Q6 歸忌 verified without vertical
       'Q11:SECTION_37': QUY_TAC_CHUA_MAT,
       'Q11:SECTION_38': [],
+      'Q11:SECTION_40': [], // building palaces: 6 Yi, 18 Ji, after Thổ Vượng UNKNOWN
+      'Q11:SECTION_42': [], // repairing city walls: 12 Yi/17 Ji source only
+      'Q11:SECTION_43': [], // repairing dikes: 2 Yi/15 Ji source only
       'Q11:SECTION_45': [], // 豎柱上梁: 11 Yi/14 Ji, two trigram-month UNKNOWN
       'Q11:SECTION_47': [], // 鼓鑄; Q4/Q5/Q6/Q20 ten original Ji, no vertical
       'Q11:SECTION_48': [],
@@ -426,6 +429,9 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
           'Q11:SECTION_28',
           'Q11:SECTION_30',
           'Q11:SECTION_38',
+          'Q11:SECTION_40', // no vertical, source-only after Thổ Vượng unknown
+          'Q11:SECTION_42',
+          'Q11:SECTION_43',
           'Q11:SECTION_45',
           'Q11:SECTION_47',
           'Q11:SECTION_48',
