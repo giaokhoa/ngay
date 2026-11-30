@@ -75,6 +75,20 @@ export const SAI_KHAC_NGUON_HAN: readonly SaiKhacNguonHan[] = [
       'Không dùng Bế nhật như blocker Quan đới. Production theo Hán Q11 và Q10 Việt/Hán đồng thuận; giữ p.848 như discrepancy source có regression, không normalize ngầm bản scan Việt.',
   },
   {
+    ma: 'Q11_PHA_NHA_GLYPH_HUAI',
+    loai: 'TRANSCRIPTION_GLYPH',
+    quyen: 11,
+    muc: '破屋壊垣',
+    anchorHan: 'KR3g0051_WYG_011-23a',
+    moTa:
+      'Q11 Hán WYG_011-23a ghi 破屋壊垣 (壊); chữ 壞 trong legacy rules và ' +
+      'nhiều đoạn Hán Quyển 10 là dị thể glyph, không phải hai hoạt động khác nhau. ' +
+      'Việt Tập I p860 ghi “Phá nhà, hủy tường”.',
+    chinhSachProduction:
+      'Chứng nguồn Q11 khóa tên Hán chính xác 破屋壊垣; không gộp ngầm toàn cục ' +
+      '壊/壞 hay thay đổi nghĩa các điều kiện Nghi/Kị, Q10 vẫn dùng chữ nguồn riêng.',
+  },
+  {
     ma: 'Q11_CHAT_CAY_VIET_THIEU_NGUYET_YEM',
     loai: 'VIET_HAN_NOI_DUNG',
     quyen: 11,
