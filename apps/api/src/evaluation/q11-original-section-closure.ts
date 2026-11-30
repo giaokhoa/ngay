@@ -24,6 +24,10 @@ import {
 } from '../factors/q20-cross-volume-monthly-break-proof';
 import { layDacTaYeuToTrucDaKhoaQ11 } from '../factors/q11-officer-verified-registry';
 import { DINH_NGHIA_O_PHE, DINH_NGHIA_O_PHE_DOI } from '../factors/an-tang-factor-definitions';
+import {
+  layDacTaTapCanChiTheoChiThangQ11,
+  kiemTraTapCanChiTheoChiThangQ11,
+} from '../factors/q4-monthly-can-chi-set-source-proof';
 import { DINH_NGHIA_THIEN_MA } from '../factors/moving-factor-definitions';
 import {
   layDacTaDiaNangQ6DaKhoa,
@@ -1415,6 +1419,47 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     dieuKienKy: HON_NHAN_KY_CO_BAN_Q11,
   },
   {
+    // Hán Q11 WYG_011-14a / Việt T1 p851 PDF858. The original
+    // 不將 Yi is Q4 陰陽不將 (12×60 CanChi), not an invented
+    // lucky-day override. 亥日 final Ji is a fixed branch day.
+    maMucNguon: 'Q11:SECTION_27',
+    tieuDeHan: '嫁娶',
+    trangHanMoDau: '14a',
+    trangViet: 851,
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願三合天喜六合不將',
+    kyHan: '忌月破平日收日閉日劫煞災煞月煞月刑月害月厭厭對大時天吏四廢四忌四窮五墓往亡八專亥日',
+    phepBienDich: 'RULE_GOC',
+    dieuKienNen: [
+      ...NGUON_NEN_HANH_CHINH_CHUNG_Q11.slice(0, 6),
+      { chuHan: '三合', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAM_HOP },
+      { chuHan: '天喜', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_HY },
+      { chuHan: '六合', loai: 'YEU_TO', maYeuTo: MaYeuTo.LUC_HOP },
+      { chuHan: '不將', loai: 'YEU_TO', maYeuTo: MaYeuTo.BAT_TUONG },
+    ],
+    dieuKienKy: [
+      { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
+      { chuHan: '平日', loai: 'TRUC', truc: ThapNhiTruc.BINH },
+      { chuHan: '收日', loai: 'TRUC', truc: ThapNhiTruc.THU },
+      { chuHan: '閉日', loai: 'TRUC', truc: ThapNhiTruc.BE },
+      { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
+      { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+      { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+      { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
+      { chuHan: '月害', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HAI },
+      { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+      { chuHan: '厭對', loai: 'YEU_TO', maYeuTo: MaYeuTo.YEM_DOI },
+      { chuHan: '大時', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAI_THOI },
+      { chuHan: '天吏', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_LAI },
+      { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+      { chuHan: '四忌', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_KY },
+      { chuHan: '四窮', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_CUNG },
+      { chuHan: '五墓', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_MO },
+      { chuHan: '往亡', loai: 'YEU_TO', maYeuTo: MaYeuTo.VANG_VONG },
+      { chuHan: '八專', loai: 'YEU_TO', maYeuTo: MaYeuTo.BAT_CHUYEN },
+      { chuHan: '亥日', loai: 'CHI_NGAY', chi: DiaChi.HOI },
+    ],
+  },
+  {
     maMucNguon: 'Q11:SECTION_28',
     tieuDeHan: '進人口',
     trangHanMoDau: '14a',
@@ -2230,6 +2275,44 @@ function chungNhanDungYeuToNguon(
     if (Boolean(found.length) !== correct)
       throw new Error('Q11 §29 天馬 trái bảng Q6 tháng–chi nguyên bản');
     return correct;
+  }
+
+  if (code === MaYeuTo.BAT_TUONG) {
+    // Q4 陰陽不將 / 不將: original full 12-month × CanChi sets,
+    // Việt I p356–358 / Hán Q4. Q10 wedding prioritization is
+    // a different source issue and not covered by this Yi leaf.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const source = layDacTaTapCanChiTheoChiThangQ11(code);
+    if (!source || source.quyen !== 4 || source.tenHan !== '陰陽不將')
+      throw new Error('Q11 §27 不將 thiếu bảng CanChi Q4 song bản');
+    const proof = kiemTraTapCanChiTheoChiThangQ11(source, yeuTo, chiThangTheoTiet, canChiNgay);
+    if (!proof.daKhoaNguon) throw new Error('Q11 §27 不將 Q4 không khớp bảng gốc');
+    return proof.coYeuTo;
+  }
+  if (code === MaYeuTo.YEM_DOI) {
+    // Q4 厭對 (Việt I p353) is the opposite monthly-position
+    // table to 月厭. Two original Ji names are NOT one Ji.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const source = layDacTaYeuToThangDaKhoaQ11(code);
+    const defs = source?.danhMuc.filter((x) => x.ma === code);
+    const def = defs?.[0];
+    if (
+      !source ||
+      source.quyen !== 4 ||
+      source.tenHan !== '厭對' ||
+      defs?.length !== 1 ||
+      !def ||
+      def.nguon.length !== 2 ||
+      !def.nguon.every((ref) => ref.quyen === 4 && ref.tenGoc === '厭對' && ref.daXacMinh) ||
+      !def.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === 353,
+      ) ||
+      !def.nguon.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN)
+    )
+      throw new Error('Q11 §27 厭對 thiếu bảng Q4 song bản p353');
+    const proof = kiemTraYeuToTheoChiThangDaKhoa(source, yeuTo, chiThangTheoTiet, canChiNgay.chi);
+    if (!proof.daKhoaNguon) throw new Error('Q11 §27 厭對 trái bảng Q4');
+    return proof.coYeuTo;
   }
 
   if (code === MaYeuTo.THIEN_VU) {
