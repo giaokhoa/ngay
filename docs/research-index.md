@@ -1,5 +1,7 @@
 # Research Index
 
+> **D7 Q3 TANG MÔN, THÁI ÂM/ĐIẾU KHÁCH (NIÊN THẦN):** [Vị trí trước/sau Thái Tuế hai chi, Việt T1 p243–244/Hán WYG_003-28b..30b](research/d7-q3-tang-mon-thai-am-dieu-khach-source.md). Giữ Thái Âm Q3 KHÁC phép 四利三元 同名不同位. 5 tests, không phán ngày; **D7 gate CHƯA ĐẠT**.
+
 > **D7 Q3 THÁI TUẾ/TUẾ PHÁ — ANNUAL SPATIAL SOURCE-ONLY:** [12 chi năm → hai ô đối vị Q2, Hán WYG_003-13b..17a và Việt T1 p222–227](research/d7-q3-thai-tue-sue-pha-annual-spatial-source.md). Chỉ kiểm đồng vị, không nhận DOB/năm dân sự, không phán ngày/hướng tốt/xấu. 5 tests. **D7 gate CHƯA ĐẠT**.
 
 > **D7 Q2 TÁM CUNG BA SƠN HÁN–VIỆT ĐÃ ĐỐI:** [Việt Tập I PDF148–149/p147–148; Hán WYG_002-2b..3a pin SHA256](research/d7-q2-eight-palaces-dual-original.md). 8 cung ×3 sơn, đối hướng nguồn; bảo tồn sai khác Hán 戊巳 / Việt Mậu Kỷ, không hiệu đính giả. 12 test Q2, không độ la bàn, không kết luận phương/ngày. **D7 Gate CHƯA ĐẠT**.
