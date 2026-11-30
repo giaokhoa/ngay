@@ -190,6 +190,8 @@ Prototype không thay thế verification của engine.
 
 **D4 Q11 §66 ĐÁNH BẮT CÁ / 取魚 — MỘT NGHI MÙA VỤ KẾT HỢP, 12 KỊ (29/11/2026):** [Việt T1 p860–861/PDF867–868, Hán WYG_011-24a](research/d4-q11-seasonal-fishing-section-66.md). Không vertical; Nghi `雨水後立夏前執日危日收日` giữ UNKNOWN ở cấp toàn mệnh đề; Kị Sinh Khí chưa đủ phép, Xúc Thủy Long theo Chi ngày vẫn biết khi Jie. 720/365/36 Jie/6 biên mùa/29 hai chiều, một factor pass. **36/73 full-text, 16/73 full-source universal ngày ổn định + 10 conditional, Q10 0/31 full-day**; không chọn ngày.
 
+**D4 Q10 PC24/25 SOURCE-DAY (30/11/2026):** [Hai tiền đề cân nguồn Q10 WYG_010-76a–76b/Việt p837](research/d4-q10-pc24-pc25-source-day.md). PC24 §69 Mục dưỡng ↔ §70 Nạp súc cần cân không chú Kị; PC25 §72 An táng ↔ §73 Khải toàn cần cân **có Nghi**. Q11 Hán §§69/70 có 13 Nghi/13 Kị, §72 có 8 Nghi/16 Kị, §73 có 1 Nghi/14 Kị; 鳴吠 và 鳴吠對 không gộp. 720 tháng×CanChi, 365 ngày, 36 Jie×3 IANA; một factor pass; **không phô chú/chọn ngày**, Q10 **0/31** toàn phép.
+
 **D4 Q10 PC19 SOURCE-DAY (30/11/2026):** [Q10 p836/WYG_010-75b, hai chiều §29 般移 ↔ §31 安牀](research/d4-q10-pc19-reciprocal-source-day.md). Q11 Việt p852, Hán 14b/15a; §29 14 Nghi/15 Kị với Dịch Mã khác Thiên Mã, §31 1 Nghi/14 Kị (申日). 720 tháng–CanChi, 365 ngày, 36 Jie×3 IANA; cát–hung và ngoại lệ Đức vẫn Kị chưa có oracle. Không lược Kị/chọn ngày; **Q10 0/31**.
 
 **D4 Q10 PC17/20 SOURCE-DAY (30/11/2026):** [Hán WYG_010-75a/75b, Việt T1 p836](research/d4-q10-pc17-pc20-source-relations.md). PC17 §25 Kết hôn nhân → 4 đích §18/§26/§27/§28; PC20 §32 Giải trừ → 2 đích §34/§35. 8 chứng nhận Q11, không san phẳng sai khác Việt/Hán §18/§32. 365 ngày/36 giao tiết×3 IANA, một factor pass. Chưa oracle cân cát–hung/Đức vẫn Kị, không lược Kị/chọn ngày; **Q10 0/31**.
