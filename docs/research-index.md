@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q10 SÁU KHOẢN CÒN LẠI PC01/23/28–31: HOÀN TẤT 31/31 NGUỒN, KHÔNG CHỌN NGÀY:** [Quyển 10 Hán WYG_010-73b..77a; Việt T1 p835–837 ngoại trừ PC23](research/d4-q10-remaining-six-source-clauses.md). PC01 thứ tự tra–cân–ghi; PC23 bị lược Việt, giữ 專忌; PC28 Tứ Kị/Tứ Cùng/鳴吠/鳴吠對 với Q11 §71–73; PC29/30 chết–bại và 月厭; PC31 có tám cặp tháng–CanChi chữ Hán 九月辛夘 và kết 德合/赦願. 720 tháng–CanChi, 365 ngày, 36 Jie×3 IANA, một factor pass. **31/31 chứng cứ nguồn, 0/31 oracle chọn ngày cuối**.
+
 > **D4 Q10 PC21 HAI NGUỒN XÂY DỰNG — 14 TÊN ĐÍCH/13 MỤC Q11:** [Hán WYG_010-75b–76a/Việt p836](research/d4-q10-pc21-construction-group-source-day.md). §44 修造動土 + §45 豎柱上梁 là cụm nguồn chưa khóa AND/OR; 14 đích Hán có 開渠/穿井 cùng §56. Tổng 15 Q11 heading nguyên thư; hai mục §47/§48 có 0 Nghi, giữ alias/glyph khác và Kị Thổ Vượng SAU UNKNOWN. 720 tháng–CanChi, 365 ngày, 36 Jie×3 IANA; **không bỏ Kị/chọn ngày, Q10 0/31**.
 
 > **D4 Q10 PC04–06 NGOẠI LỆ GIỮ KỊ VÀ 8 VIỆC CÁT THẦN:** [Hán WYG_010-73b–74a/Việt p835, tám mục Q11 §28/31/49/50/51/52/53/54](research/d4-q10-pc04-pc06-virtue-ji-exceptions-day.md). PC04 cát thắng, PC05 cát–hung cân, PC06 tám đích và hai ngoại lệ Đức vẫn Kị/Theo Kị không theo Nghi. Dị tự Q10 醖釀 khác chữ Q11 醞釀 nhưng cùng §50. 720 tháng–CanChi, 365 ngày, 36 Jie×3 IANA; không bỏ Kị/chọn ngày, **Q10 0/31**.

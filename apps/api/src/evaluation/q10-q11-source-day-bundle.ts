@@ -14,6 +14,10 @@ import {
 } from './q11-seasonal-source-interval';
 import { kiemTraTinhNhatQuanNguonQ10Q11 } from './q10-q11-source-consistency';
 import {
+  ChungCuSauKhoanQ10ConLai,
+  doiChieuSauKhoanNguonConLaiQ10TheoNgay,
+} from './q10-remaining-source-day-bridges';
+import {
   ChungCuPC21XayDungTheoNgay,
   doiChieuPC21XayDungNguonTheoNgay,
 } from './q10-pc21-construction-source-day';
@@ -81,6 +85,8 @@ export interface BoChungCuQ10Q11TheoNgay {
   q10: ChungCuPhoChuQ10TuNgay;
   /** All 73 source sections, with POSITIVE original-rule witnesses only. */
   q11: ChiMucChungCuNguonQ11;
+  /** PC01, PC23, PC28–31 finish Q10 TEXT/partial-source inventory; never day verdicts. */
+  nguonSauKhoanConLaiQ10: Readonly<ChungCuSauKhoanQ10ConLai>;
   /** PC21: two-source grouped Hán clause, 14 lexical destinations but 13 Q11 sections. */
   nhomXayDungPC21: Readonly<ChungCuPC21XayDungTheoNgay>;
   /** PC04/05/06: opposite balance preconditions, 8 Q11 scope names, exceptions unresolved. */
@@ -221,6 +227,12 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
     thoVuong,
     soLanTinhYeuToNgay: 1,
     phamVi: 'D4_SOURCE_EVIDENCE_ONLY_NO_Q10_BALANCE_OR_DATE_VERDICT',
+    nguonSauKhoanConLaiQ10: doiChieuSauKhoanNguonConLaiQ10TheoNgay({
+      q10,
+      q11,
+      soLanTinhYeuToNgay: 1,
+      phamVi: 'D4_SOURCE_EVIDENCE_ONLY_NO_Q10_BALANCE_OR_DATE_VERDICT',
+    }),
     nhomXayDungPC21: doiChieuPC21XayDungNguonTheoNgay({
       q10,
       q11,
