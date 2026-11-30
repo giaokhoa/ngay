@@ -80,9 +80,9 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
         loai: 'VA',
         cac: [{ loai: 'CHUA_KHOA' }, { loai: 'CHUA_KHOA' }],
       });
-      if (id === 'Q11:SECTION_46') {
-        // §46 has an exact original-text certificate, NOT a positive
-        // standalone Yi: the joined clause remains source-only UNKNOWN.
+      if (ids.includes(id)) {
+        // §6/§9/§12/§46 have original-text certificates, NOT positive
+        // standalone Yi for the joined 又…與…併者 clause (still UNKNOWN).
         expect(proof.chungNhanTronMenhDeNguon).toMatchObject({
           daKhoaVanBanHaiChungBan: true,
           daKhoaToanBoMucQ11TrongNgay: false,

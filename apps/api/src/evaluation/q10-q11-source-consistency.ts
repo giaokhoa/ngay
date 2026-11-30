@@ -323,6 +323,10 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
     const bookContracts: Readonly<Record<string, readonly QuyTacDungSu[]>> = {
       'Q11:SECTION_04': [], // 上冊進表章 one unknown 臨日 Yi
       'Q11:SECTION_05': [], // 上表章 adds 月空/解神 Q5, 臨日 still unknown
+      'Q11:SECTION_06': [], // ban chiếu: 8 independent Yi + 1 joined group
+      'Q11:SECTION_08': [], // 14 Yi + scoped three 官/守/相日 for investiture only
+      'Q11:SECTION_09': [], // chiếu công khanh: 9 Yi + 1 original joined group
+      'Q11:SECTION_12': [], // tuyên chính sự: independent Yi plus joined group
       'Q11:SECTION_07': [], // 覃恩肆赦, nine Yi, no Ji; seven unknown Q5 day oracles
       'Q11:SECTION_10': [], // 舉正直 14 Yi + 13 Ji, Q5 trigrams four months UNKNOWN
       'Q11:SECTION_11': [], // chẩn cấp cô nhi; 11 Yi, no Ji, two Yi oracles absent
@@ -422,9 +426,13 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
         [
           'Q11:SECTION_04',
           'Q11:SECTION_05',
+          'Q11:SECTION_06', // standalone original source-only joined Yi
           'Q11:SECTION_07',
+          'Q11:SECTION_08', // independent scoped appointment-only Yi
+          'Q11:SECTION_09',
           'Q11:SECTION_10',
           'Q11:SECTION_11',
+          'Q11:SECTION_12', // original source-only joined Yi
           'Q11:SECTION_13',
           'Q11:SECTION_14',
           'Q11:SECTION_23',

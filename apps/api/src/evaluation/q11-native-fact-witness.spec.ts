@@ -188,14 +188,25 @@ describe('Q11: chứng cứ Nên/Kị gốc TỪNG rule cho 3 section táng, ch�
   it('mục Q11 không có vertical hoặc dùng quy tắc vertical khác: không tạo identity giả', () => {
     const day = ngayThuc('2026-11-29');
     const noVertical: MucNguonDungSuQ11 = q11(12);
-    const noVerticalProof = layChungCuTungRuleNguonQ11(
-      noVertical,
-      dungSu.layQuyTac(LoaiCongViec.AN_TANG),
-      day.yeuTo,
-      day.canChi,
-    );
+    // §12 now certifies its ENTIRE original source TEXT. A batch of
+    // foreign An Táng rules must fail closed instead of silently
+    // pretending to be a source-only §12 proof with zero traces.
+    expect(() =>
+      layChungCuTungRuleNguonQ11(
+        noVertical,
+        dungSu.layQuyTac(LoaiCongViec.AN_TANG),
+        day.yeuTo,
+        day.canChi,
+      ),
+    ).toThrow('Mục Q11 đã khóa không còn đúng toàn văn');
+    const noVerticalProof = layChungCuTungRuleNguonQ11(noVertical, [], day.yeuTo, day.canChi);
     expect(noVerticalProof.nenCoChungCu).toEqual([]);
     expect(noVerticalProof.kyCoChungCu).toEqual([]);
+    expect(noVerticalProof.chungNhanTronMenhDeNguon).toMatchObject({
+      daKhoaVanBanHaiChungBan: true,
+      daKhoaToanBoMucQ11TrongNgay: false,
+      duocKetLuanNgay: false,
+    });
     const wrongVertical = layChungCuTungRuleNguonQ11(
       q11(72),
       dungSu.layQuyTac(LoaiCongViec.PHA_VO_DAT),

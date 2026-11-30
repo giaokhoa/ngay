@@ -30,6 +30,8 @@ import { MucNguonDungSuQ11 } from '../sources/hiep-ky-q11-73-sections';
 import { layNguyenVanHanMucQ11 } from '../sources/hiep-ky-q11-han-clause-ledger';
 import { LoaiNguon } from '../sources/source-reference';
 import { timChuHanChoRuleNguonQ11 } from './q11-original-lexical-proof';
+import { layCauGhepNguonQ11 } from './q11-compound-source-proposition';
+import { layCauNguonCoPhamViQ11 } from './q11-source-proposition';
 import { canhBaoNguPhapNguonQ11, layDauHieuNguPhapHanMucQ11 } from './q11-original-grammar-ledger';
 import { docBieuThucDieuKienNguon, KetQuaDieuKienNguon } from './source-condition';
 
@@ -267,6 +269,105 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     dieuKienKy: KY_DANG_SO_CHUNG_Q11,
   },
 
+  {
+    // Exact Việt T1 p845/PDF852, Hán WYG_011-7b. Two levels:
+    // 8 individual Yi + ONE original joined 又/與/併者 Yi, UNKNOWN.
+    maMucNguon: 'Q11:SECTION_06',
+    tieuDeHan: '頒詔',
+    trangHanMoDau: '7b',
+    trangViet: 845,
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願王日開日又天恩與驛馬天馬建日併者',
+    kyHan: '忌月破平日收日閉日劫煞災煞月煞月刑月厭四廢往亡',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: [
+      ...NGUON_NEN_HANH_CHINH_CHUNG_Q11.slice(0, 6),
+      { chuHan: '王日', loai: 'YEU_TO', maYeuTo: MaYeuTo.VUONG_NHAT },
+      { chuHan: '開日', loai: 'TRUC', truc: ThapNhiTruc.KHAI },
+      {
+        chuHan: '又天恩與驛馬天馬建日併者',
+        loai: 'CHUA_KHOA',
+        maDieuKienNguon: 'Q11:SECTION_06:JOINED_YI',
+      },
+    ],
+    dieuKienKy: [
+      ...NGUON_KY_HANH_CHINH_CHUNG_Q11.filter((x) => !['滿日', '大時', '天吏'].includes(x.chuHan)),
+      { chuHan: '往亡', loai: 'YEU_TO', maYeuTo: MaYeuTo.VANG_VONG },
+    ],
+  },
+  {
+    // Exact Việt T1 p846/PDF853, Hán WYG_011-8a.
+    // 官日守日相日止宜襲爵受封 = scoped appointment Yi, not 3
+    // general independent permissions for 施恩封拜.
+    maMucNguon: 'Q11:SECTION_08',
+    tieuDeHan: '施恩封拜(襲爵受封同/)',
+    tenHanMucHienThi: '施恩封拜',
+    trangHanMoDau: '8a',
+    trangViet: 846,
+    nenHan:
+      '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳王日建日吉期天喜開日官日守日相日止宜襲爵受封',
+    kyHan: '忌月破平日收日滿日閉日劫煞災煞月煞月刑月厭大時天吏四廢',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: [
+      ...NGUON_NEN_HANH_CHINH_CHUNG_Q11,
+      {
+        chuHan: '官日守日相日止宜襲爵受封',
+        loai: 'CHUA_KHOA',
+        maDieuKienNguon: 'Q11:SECTION_08:SCOPED_YI',
+      },
+    ],
+    dieuKienKy: NGUON_KY_HANH_CHINH_CHUNG_Q11,
+  },
+  {
+    // Exact Việt T1 p846/PDF853, Hán WYG_011-8a.
+    // 9 independent Yi + ONE original 又/與/併者 Yi group.
+    maMucNguon: 'Q11:SECTION_09',
+    tieuDeHan: '詔命公卿招賢',
+    trangHanMoDau: '8a',
+    trangViet: 846,
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願王日建日開日又月恩四相時徳吉期天喜與驛馬天馬併者',
+    kyHan: '忌月破平日收日滿日閉日劫煞災煞月煞月刑月厭大時天吏四廢往亡',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: [
+      ...NGUON_NEN_HANH_CHINH_CHUNG_Q11.slice(0, 6),
+      { chuHan: '王日', loai: 'YEU_TO', maYeuTo: MaYeuTo.VUONG_NHAT },
+      { chuHan: '建日', loai: 'TRUC', truc: ThapNhiTruc.KIEN },
+      { chuHan: '開日', loai: 'TRUC', truc: ThapNhiTruc.KHAI },
+      {
+        chuHan: '又月恩四相時徳吉期天喜與驛馬天馬併者',
+        loai: 'CHUA_KHOA',
+        maDieuKienNguon: 'Q11:SECTION_09:JOINED_YI',
+      },
+    ],
+    dieuKienKy: [
+      ...NGUON_KY_HANH_CHINH_CHUNG_Q11,
+      { chuHan: '往亡', loai: 'YEU_TO', maYeuTo: MaYeuTo.VANG_VONG },
+    ],
+  },
+  {
+    // Exact Việt T1 p847/PDF854, Hán WYG_011-9a.
+    // 同 §06 lexical content but own Hán/Viet provenance and §12 ID.
+    maMucNguon: 'Q11:SECTION_12',
+    tieuDeHan: '宣政事',
+    trangHanMoDau: '9a',
+    trangViet: 847,
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願王日開日又天恩與驛馬天馬建日併者',
+    kyHan: '忌月破平日收日閉日劫煞災煞月煞月刑月厭四廢往亡',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: [
+      ...NGUON_NEN_HANH_CHINH_CHUNG_Q11.slice(0, 6),
+      { chuHan: '王日', loai: 'YEU_TO', maYeuTo: MaYeuTo.VUONG_NHAT },
+      { chuHan: '開日', loai: 'TRUC', truc: ThapNhiTruc.KHAI },
+      {
+        chuHan: '又天恩與驛馬天馬建日併者',
+        loai: 'CHUA_KHOA',
+        maDieuKienNguon: 'Q11:SECTION_12:JOINED_YI',
+      },
+    ],
+    dieuKienKy: [
+      ...NGUON_KY_HANH_CHINH_CHUNG_Q11.filter((x) => !['滿日', '大時', '天吏'].includes(x.chuHan)),
+      { chuHan: '往亡', loai: 'YEU_TO', maYeuTo: MaYeuTo.VANG_VONG },
+    ],
+  },
   {
     maMucNguon: 'Q11:SECTION_07',
     tieuDeHan: '覃恩肆赦',
@@ -2854,6 +2955,40 @@ export function chungNhanTronMenhDeNguonQ11(
                   marker.chuHanNguon === '土王用事後',
               ),
           ) ||
+          // §6/9/12: exact original 又...與...併者 groups, already
+          // independently evidenced by q11-compound-source-proposition.
+          (['Q11:SECTION_06', 'Q11:SECTION_09', 'Q11:SECTION_12'].includes(contract.maMucNguon) &&
+            x === 'TO_HOP_DIEU_KIEN_VOI_NHAU' &&
+            contract.phepBienDich === 'VAN_BAN_KHONG_VERTICAL' &&
+            layCauGhepNguonQ11(contract.maMucNguon).length === 1 &&
+            contract.dieuKienNen.at(-1)?.loai === 'CHUA_KHOA' &&
+            contract.dieuKienNen.at(-1)?.chuHan ===
+              layCauGhepNguonQ11(contract.maMucNguon)[0]?.chuHanNguon &&
+            layDauHieuNguPhapHanMucQ11(contract.maMucNguon)?.dauHieu.some(
+              (marker) =>
+                marker.loai === 'TO_HOP_DIEU_KIEN_VOI_NHAU' &&
+                marker.phia === 'YI' &&
+                marker.chuHanNguon === layCauGhepNguonQ11(contract.maMucNguon)[0]?.chuHanNguon,
+            )) ||
+          // §8: 官日守日相日 are Yi ONLY for subactivity 襲爵受封,
+          // NOT general source Yi for the whole 施恩封拜 heading.
+          (contract.maMucNguon === 'Q11:SECTION_08' &&
+            x === 'GIOI_HAN_CHI_RIENG_VIEC' &&
+            contract.phepBienDich === 'VAN_BAN_KHONG_VERTICAL' &&
+            contract.tieuDeHan === '施恩封拜(襲爵受封同/)' &&
+            contract.nenHan ===
+              '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳王日建日吉期天喜開日官日守日相日止宜襲爵受封' &&
+            contract.dieuKienNen.length === 15 &&
+            contract.dieuKienNen[14]?.loai === 'CHUA_KHOA' &&
+            contract.dieuKienNen[14]?.chuHan === '官日守日相日止宜襲爵受封' &&
+            layCauNguonCoPhamViQ11(contract.maMucNguon).length === 1 &&
+            layCauNguonCoPhamViQ11(contract.maMucNguon)[0]?.chuHanNguon === '止宜襲爵受封' &&
+            layDauHieuNguPhapHanMucQ11(contract.maMucNguon)?.dauHieu.some(
+              (marker) =>
+                marker.loai === 'GIOI_HAN_CHI_RIENG_VIEC' &&
+                marker.phia === 'YI' &&
+                marker.chuHanNguon === '止宜襲爵受封',
+            )) ||
           // §46 repairs warehouses: one additional ORIGINAL Yi group
           // 又 A 與 B 併者 must stay a SINGLE UNKNOWN conjunction.
           (contract.maMucNguon === 'Q11:SECTION_46' &&
@@ -3053,9 +3188,14 @@ export function chungNhanTronMenhDeNguonQ11(
         ![
           'Q11:SECTION_04',
           'Q11:SECTION_05',
+          'Q11:SECTION_06', // linked Yi 又/與/併者 source-only
           'Q11:SECTION_07',
+          'Q11:SECTION_08', // 官日守日相日 止宜襲爵受封 scoped subactivity
+          'Q11:SECTION_09', // linked Yi
+
           'Q11:SECTION_10',
           'Q11:SECTION_11',
+          'Q11:SECTION_12', // same joined Yi pattern with own p847 provenance
           'Q11:SECTION_13',
           'Q11:SECTION_14',
           'Q11:SECTION_23',
