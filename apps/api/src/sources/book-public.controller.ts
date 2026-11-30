@@ -3,6 +3,16 @@ import { BadRequestException, Controller, Get, Param, Query } from '@nestjs/comm
 import { DANH_MUC_73_DUNG_SU_Q11, kiemTraDanhMuc73Q11 } from './hiep-ky-q11-73-sections';
 import { layNguyenVanHanMucQ11, LOI_KET_CHUNG_HAN_Q11 } from './hiep-ky-q11-han-clause-ledger';
 import { DIEU_LE_PHO_CHU_Q10, MUC_NGUON_PHO_CHU_Q10 } from './hiep-ky-q10-pho-chu';
+import {
+  BANG_60_CAP_TUONG_CHU_Q33,
+  BANG_60_TUONG_CHU_VIET_SHA256,
+  kiemTraBang60CapQ33,
+} from './hiep-ky-q33-60-tuong-chu-pairs';
+import {
+  MENH_DE_MO_BANG_TUONG_CHU_Q33,
+  kiemTraMenhDeMoBangQ33,
+} from './hiep-ky-q33-opening-conditions';
+import { HAN_CORPUS_MANIFEST } from './han-source-manifest';
 import { layDauHieuNguPhapHanMucQ11 } from '../evaluation/q11-original-grammar-ledger';
 import {
   HO_SO_36_QUYEN_HIEP_KY,
@@ -145,6 +155,48 @@ export class SachHiepKyController {
       phamVi: 'NGUYEN_VAN_HAN_Q11_KHONG_PHAI_ORACLE_Q10_HAY_DICH_VIET_DAY_DU' as const,
       duocKetLuanNgay: false as const,
       duocPhepPhoChu: false as const,
+    };
+  }
+
+  /**
+   * Q33 source catalogue for research ONLY, no user-specific calendar input.
+   * Deliberately returns all original printed pairs and four pre-table clauses,
+   * so a consumer cannot mistake 'not in the 60-row list' for 'safe'.
+   * No year-of-birth, DOB, IP-derived place or personal query in this URL.
+   */
+  @Get('volumes/33/source-evidence')
+  chungCuTuongChuQ33() {
+    const errors = [...kiemTraBang60CapQ33(), ...kiemTraMenhDeMoBangQ33()];
+    if (errors.length) {
+      throw new Error('Q33 canonical source audit failed: ' + errors.join('; '));
+    }
+    const han = HAN_CORPUS_MANIFEST.find((x) => x.quyen === 33);
+    if (!han || han.sha256 !== 'adef32b89b2d117ec9800a0fef043ee40471db459561852de661f0d44acb5b87') {
+      throw new Error('Q33 Han witness manifest revision invalid');
+    }
+    return {
+      quyen: 33 as const,
+      muc: '論相主' as const,
+      tapViet: 2 as const,
+      phamVi: 'NGUON_GOC_Q33_CHUA_DU_ORACLE_NGAY' as const,
+      soDongBangViet: BANG_60_CAP_TUONG_CHU_Q33.length,
+      soDongDaDoiChieuHan: BANG_60_CAP_TUONG_CHU_Q33.filter(
+        (row) => row.doiChieuHan && row.thamChieuHan?.daXacMinh,
+      ).length,
+      soMenhDeTruocBang: MENH_DE_MO_BANG_TUONG_CHU_Q33.length,
+      soDongDuocPhepKetLuanNgay: 0 as const,
+      soMenhDeDuocPhepKetLuanNgay: 0 as const,
+      fingerprintBangVietSha256: BANG_60_TUONG_CHU_VIET_SHA256,
+      nguonHanSha256: han.sha256,
+      /** Source is informational only; this is not a Gregorian date verdict. */
+      gioiHan: [
+        'Nguồn chữ không phải oracle chọn ngày; không xác nhận Nên/Kị toàn ngày',
+        'Không thấy cặp trong bảng 60 KHÔNG có nghĩa an toàn: xem mệnh đề trước bảng',
+        'Điều kiện Nạp âm về ngày táng không được tự mở sang việc khác',
+      ],
+      bang60Cap: BANG_60_CAP_TUONG_CHU_Q33,
+      menhDeTruocBang: MENH_DE_MO_BANG_TUONG_CHU_Q33,
+      duocPhepKetLuanNgay: false as const,
     };
   }
 
