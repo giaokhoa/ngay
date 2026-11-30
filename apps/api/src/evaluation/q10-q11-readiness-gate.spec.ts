@@ -79,11 +79,14 @@ describe('D4 one proof gate for Q10/Q11: raw witnesses NEVER become original-boo
     expect(x.duocKetLuanNgay).toBe(false);
   });
 
-  it('§19 Q10 supplemental rule not misrepresented as original Q11', () => {
+  it('§19 Hán Q11 月厭 Ji is source-locked with independent Q10 refs, never a whole-day verdict', () => {
     const x = row('2026-11-29', 19);
-    expect(x.maRuleKhongThuocNguonGoc).toContain('XUAT_HANH_Q10_KY_NGUYET_YEM');
-    expect(x.lyDoChan).toContain('Q11_CON_RULE_KHONG_THUOC_NGUON_GOC');
+    expect(x.maRuleKhongThuocNguonGoc).not.toContain('XUAT_HANH_Q10_KY_NGUYET_YEM');
+    expect(x.soRuleCoNguonQ11DaKhoaTrongCode).toBe(32);
+    expect(x.lyDoChan).not.toContain('Q11_CON_RULE_KHONG_THUOC_NGUON_GOC');
+    expect(x.lyDoChan).toContain('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE');
     expect(x.duocPhepPhoChu).toBe(false);
+    expect(x.duocKetLuanNgay).toBe(false);
   });
 
   it('forged source-complete flag, Q11 ID order, raw lists, or date mismatch fail closed', () => {

@@ -179,6 +179,38 @@ describe('D4 book-led: ngày→chứng cứ việc và việc→ngày cùng MỘ
               }),
             ]);
             expect(otherRefs[0]?.ghiChu).toContain('WYG_006-40b..41a');
+          } else if (
+            muc.maMucNguon === 'Q11:SECTION_19' &&
+            vet.maRule === 'XUAT_HANH_Q10_KY_NGUYET_YEM'
+          ) {
+            // Việt Q11 p849 omits 月厭: Hán Q11 plus two Q10
+            // attest the source Ji. Never invent a Việt Q11 ref.
+            expect(q11Refs).toEqual([
+              expect.objectContaining({
+                quyen: 11,
+                loaiNguon: LoaiNguon.HAN_BAN,
+                tenGoc: '行幸遣使',
+                daXacMinh: true,
+              }),
+            ]);
+            expect(q11Refs[0]?.ghiChu).toContain('WYG_011-11a');
+            expect(otherRefs).toEqual([
+              expect.objectContaining({
+                quyen: 10,
+                loaiNguon: LoaiNguon.BAN_VIET,
+                tap: 1,
+                trang: 806,
+                tenGoc: '月厭',
+                daXacMinh: true,
+              }),
+              expect.objectContaining({
+                quyen: 10,
+                loaiNguon: LoaiNguon.HAN_BAN,
+                muc: '月厭',
+                tenGoc: '月厭',
+                daXacMinh: true,
+              }),
+            ]);
           } else {
             expect(q11Refs).toHaveLength(2);
             expect(q11Refs.every((ref) => ref.daXacMinh && ref.tenGoc === muc.tenHan)).toBe(true);

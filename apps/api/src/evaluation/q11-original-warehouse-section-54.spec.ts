@@ -215,7 +215,7 @@ describe('D4 Q11 §54 開倉庫出貨財: five Yi and 23 original Ji lexemes but
         r = row(b),
         cert = r.chungNhanTronMenhDeNguon!;
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(69);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(70);
       expect(cert.cacMenhDeNen).toHaveLength(5);
       expect(cert.cacMenhDeKy.map((x) => x.chuHan)).toEqual(ji);
       expect(cert.cacMenhDeKy[8]!.ketQuaDieuKien).toBe(cert.cacMenhDeKy[9]!.ketQuaDieuKien);
@@ -338,9 +338,9 @@ describe('D4 Q11 §54 開倉庫出貨財: five Yi and 23 original Ji lexemes but
   it('765 legacy code rule audit is unchanged; source certification is NOT Q10 full-day precedence', () => {
     const audit = kiemKeRuleNguonQ11(rules);
     expect(audit.soRuleTongTrongCode).toBe(765);
-    expect(audit.soRuleDaKhoaNguonQ11TrongCode).toBe(727);
-    expect(audit.soRuleDaCoPhepDocDieuKien).toBe(717);
-    expect(audit.soRuleKhongThuocNguonQ11).toBe(38);
+    expect(audit.soRuleDaKhoaNguonQ11TrongCode).toBe(759);
+    expect(audit.soRuleDaCoPhepDocDieuKien).toBe(749);
+    expect(audit.soRuleKhongThuocNguonQ11).toBe(6);
     expect(audit.soRuleChuaCoPhepDocDieuKien).toBe(10);
   });
 });

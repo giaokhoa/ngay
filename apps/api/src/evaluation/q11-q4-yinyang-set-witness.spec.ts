@@ -125,10 +125,10 @@ describe('D4 Q4 陰陽不將: one shared monthly SET of CanChi, original Q11 Yi 
   it('audit opens 1 code rule 613→614, all 73 original section oracles still missing', () => {
     const result = kiemKeRuleNguonQ11(rules);
     expect(result.soMucGoc).toBe(73);
-    expect(result.soRuleDaKhoaNguonQ11TrongCode).toBe(727);
-    expect(result.soRuleDaCoPhepDocDieuKien).toBe(717);
+    expect(result.soRuleDaKhoaNguonQ11TrongCode).toBe(759);
+    expect(result.soRuleDaCoPhepDocDieuKien).toBe(749);
     expect(result.soRuleChuaCoPhepDocDieuKien).toBe(10);
-    expect(result.soRuleKhongThuocNguonQ11).toBe(38);
+    expect(result.soRuleKhongThuocNguonQ11).toBe(6);
     expect(
       result.theoMuc.every((x) =>
         ['CHUA_CO_CROSSWALK', 'CO_CROSSWALK_CHUA_DU_73_MUC_ORACLE'].includes(x.trangThai),
@@ -188,17 +188,16 @@ describe('D4 Q4 陰陽不將: one shared monthly SET of CanChi, original Q11 Yi 
     const res = kiemTraTapCanChiTheoChiThangQ11(spec, corrupt, input.month, input.canChi);
     expect(res.daKhoaNguon).toBe(false);
     const { muc, rule } = original();
-    // §27 now has the exact WHOLE 10 Yi/20 Ji original source
-    // certificate. Injecting a ONE-rule subset cannot evade that
-    // certificate, regardless of forged/missing Q4 source factors.
+    // §27 is now a COMPLETE original-source contract: a deliberately
+    // one-rule subset is forbidden before a forged Q4 factor can be used.
     expect(() =>
       layChungCuTungRuleNguonQ11(muc, [rule], corrupt, input.canChi, {
         chiThangTheoTiet: input.month,
         tietKhiDoiChiThangTrongNgay: [],
       }),
-    ).toThrow('Mục Q11 đã khóa không còn đúng toàn văn');
+    ).toThrow('Mục Q11 đã khóa không còn đúng toàn văn Hán–Việt và bộ rule gốc');
     expect(() => layChungCuTungRuleNguonQ11(muc, [rule], input.list, input.canChi)).toThrow(
-      'Mục Q11 đã khóa không còn đúng toàn văn',
+      'Mục Q11 đã khóa không còn đúng toàn văn Hán–Việt và bộ rule gốc',
     );
   });
 

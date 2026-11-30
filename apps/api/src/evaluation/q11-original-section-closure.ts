@@ -1419,6 +1419,46 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     dieuKienKy: HON_NHAN_KY_CO_BAN_Q11,
   },
   {
+    // Hán Q11 WYG_011-11a: 16 Yi/16 Ji includes 月厭.
+    // Việt Q11 p849/PDF856 omits 月厭; Q10 Việt p806 and
+    // Q10 Hán 月厭 independently prohibit royal travel.
+    maMucNguon: 'Q11:SECTION_19',
+    tieuDeHan: '行幸遣使(出行同/)',
+    tenHanMucHienThi: '行幸遣使',
+    trangHanMoDau: '11a',
+    trangViet: 849,
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳王日驛馬天馬建日吉期天喜開日',
+    kyHan: '忌月破平日收日閉日劫煞災煞月煞月刑月厭大時天吏天賊四廢五墓往亡巳日',
+    phepBienDich: 'RULE_GOC',
+    dieuKienNen: [
+      ...NGUON_NEN_HANH_CHINH_CHUNG_Q11.slice(0, 10),
+      { chuHan: '驛馬', loai: 'YEU_TO', maYeuTo: MaYeuTo.DICH_MA },
+      { chuHan: '天馬', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_MA },
+      { chuHan: '建日', loai: 'TRUC', truc: ThapNhiTruc.KIEN },
+      { chuHan: '吉期', loai: 'YEU_TO', maYeuTo: MaYeuTo.CAT_KY },
+      { chuHan: '天喜', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_HY },
+      { chuHan: '開日', loai: 'TRUC', truc: ThapNhiTruc.KHAI },
+    ],
+    dieuKienKy: [
+      { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
+      { chuHan: '平日', loai: 'TRUC', truc: ThapNhiTruc.BINH },
+      { chuHan: '收日', loai: 'TRUC', truc: ThapNhiTruc.THU },
+      { chuHan: '閉日', loai: 'TRUC', truc: ThapNhiTruc.BE },
+      { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
+      { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+      { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+      { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
+      { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+      { chuHan: '大時', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAI_THOI },
+      { chuHan: '天吏', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_LAI },
+      { chuHan: '天賊', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_TAC },
+      { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+      { chuHan: '五墓', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_MO },
+      { chuHan: '往亡', loai: 'YEU_TO', maYeuTo: MaYeuTo.VANG_VONG },
+      { chuHan: '巳日', loai: 'CHI_NGAY', chi: DiaChi.TI },
+    ],
+  },
+  {
     // Hán Q11 WYG_011-14a / Việt T1 p851 PDF858. The original
     // 不將 Yi is Q4 陰陽不將 (12×60 CanChi), not an invented
     // lucky-day override. 亥日 final Ji is a fixed branch day.
@@ -4125,6 +4165,32 @@ export function chungNhanTronMenhDeNguonQ11(
       otherRefs[0]?.tenGoc === '福生' &&
       otherRefs[0]?.daXacMinh === true &&
       otherRefs[0]?.ghiChu?.includes('WYG_006-40b..41a') === true;
+    // ONLY §19 Hán Q11 has 月厭 but Việt Q11 p849 omits it.
+    // Require a real original Hán Q11 Ji PLUS independent two
+    // Q10 references. No forged Vietnamese Q11 p849 reference.
+    const nguyetYem19HanQ11Q10 =
+      contract.maMucNguon === 'Q11:SECTION_19' &&
+      contract.tieuDeHan === '行幸遣使(出行同/)' &&
+      contract.kyHan === '忌月破平日收日閉日劫煞災煞月煞月刑月厭大時天吏天賊四廢五墓往亡巳日' &&
+      expected?.chuHan === '月厭' &&
+      expected.tacDong === TacDongDungSu.KY &&
+      rule.ma === 'XUAT_HANH_Q10_KY_NGUYET_YEM' &&
+      q11Refs.length === 1 &&
+      q11Refs[0]?.loaiNguon === LoaiNguon.HAN_BAN &&
+      q11Refs[0]?.tenGoc === '行幸遣使' &&
+      q11Refs[0]?.muc === '行幸遣使〈出行同〉' &&
+      q11Refs[0]?.daXacMinh === true &&
+      q11Refs[0]?.ghiChu?.includes('WYG_011-11a') === true &&
+      otherRefs.length === 2 &&
+      otherRefs.every((ref) => ref.daXacMinh && ref.quyen === 10 && ref.tenGoc === '月厭') &&
+      otherRefs.some(
+        (ref) =>
+          ref.loaiNguon === LoaiNguon.BAN_VIET &&
+          ref.tap === 1 &&
+          ref.trang === 806 &&
+          ref.muc === 'Nguyệt Yếm - Địa Hỏa',
+      ) &&
+      otherRefs.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN && ref.muc === '月厭');
     const binhNhatChiCoHaiHan =
       contract.maMucNguon === 'Q11:SECTION_60' &&
       contract.tieuDeHan === '修飾垣墻' &&
@@ -4164,7 +4230,7 @@ export function chungNhanTronMenhDeNguonQ11(
       !expected ||
       !matched ||
       matched.chuNguonHan !== expected.chuHan ||
-      !(binhThuongSongBan || binhNhatChiCoHaiHan || phucSinh01HaiHan)
+      !(binhThuongSongBan || binhNhatChiCoHaiHan || phucSinh01HaiHan || nguyetYem19HanQ11Q10)
     ) {
       throw new Error('Q11 toàn mục không chứng minh mệnh đề gốc với song bản Việt–Hán');
     }
