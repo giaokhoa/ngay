@@ -139,7 +139,20 @@ describe('D4 一個原書 kernel: 4 source-only compound 又…與…併者 clau
       for (const row of compound) {
         expect(row.menhDeToHop).toEqual(layCauGhepNguonQ11(row.maMucNguon));
         expect(row.menhDeToHop[0]?.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
-        expect(row.chungNhanTronMenhDeNguon).toBeNull();
+        if (row.maMucNguon === 'Q11:SECTION_46') {
+          // §46 now has all original Yi/Ji lexemes source-text locked,
+          // but the grouped 又…與…併者 Yi is STILL UNKNOWN: no raw Yi.
+          expect(row.chungNhanTronMenhDeNguon).toMatchObject({
+            daKhoaVanBanHaiChungBan: true,
+            daKhoaToanBoMucQ11TrongNgay: false,
+            duocKetLuanNgay: false,
+          });
+          expect(row.chungNhanTronMenhDeNguon?.cacMenhDeNen.at(-1)?.ketQuaDieuKien).toBe(
+            'CHUA_DU_CHUNG_CU',
+          );
+        } else {
+          expect(row.chungNhanTronMenhDeNguon).toBeNull();
+        }
         expect(row.daKhoaToanBoMucQ11).toBe(false);
         expect(row.menhDeToHop[0]?.duocKetLuanNgay).toBe(false);
       }

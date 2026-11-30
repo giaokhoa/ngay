@@ -80,7 +80,20 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
         loai: 'VA',
         cac: [{ loai: 'CHUA_KHOA' }, { loai: 'CHUA_KHOA' }],
       });
-      expect(proof.chungNhanTronMenhDeNguon).toBeNull();
+      if (id === 'Q11:SECTION_46') {
+        // §46 has an exact original-text certificate, NOT a positive
+        // standalone Yi: the joined clause remains source-only UNKNOWN.
+        expect(proof.chungNhanTronMenhDeNguon).toMatchObject({
+          daKhoaVanBanHaiChungBan: true,
+          daKhoaToanBoMucQ11TrongNgay: false,
+          duocKetLuanNgay: false,
+        });
+        expect(proof.chungNhanTronMenhDeNguon?.cacMenhDeNen.at(-1)?.ketQuaDieuKien).toBe(
+          'CHUA_DU_CHUNG_CU',
+        );
+      } else {
+        expect(proof.chungNhanTronMenhDeNguon).toBeNull();
+      }
       expect(proof.lyDoChuaDuKetLuan).toContain('Q11_NGUON_CO_TO_HOP_CHUA_CO_ORACLE');
       expect(proof.lyDoChuaDuKetLuan).toContain('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE');
       expect(result.duocKetLuanNgay).toBe(false);

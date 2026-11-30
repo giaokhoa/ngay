@@ -347,6 +347,8 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
       'Q11:SECTION_40': [], // building palaces: 6 Yi, 18 Ji, after Thổ Vượng UNKNOWN
       'Q11:SECTION_42': [], // repairing city walls: 12 Yi/17 Ji source only
       'Q11:SECTION_43': [], // repairing dikes: 2 Yi/15 Ji source only
+      'Q11:SECTION_46': [], // repair storehouses: joined Yi + 24 root Ji source only
+      'Q11:SECTION_56': [], // open channel/dig well: TWO scoped Ji + 14 common Ji source only
       'Q11:SECTION_45': [], // 豎柱上梁: 11 Yi/14 Ji, two trigram-month UNKNOWN
       'Q11:SECTION_47': [], // 鼓鑄; Q4/Q5/Q6/Q20 ten original Ji, no vertical
       'Q11:SECTION_48': [],
@@ -436,10 +438,12 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
           'Q11:SECTION_42',
           'Q11:SECTION_43',
           'Q11:SECTION_45',
+          'Q11:SECTION_46', // source-only joined Yi
           'Q11:SECTION_47',
           'Q11:SECTION_48',
           'Q11:SECTION_49',
           'Q11:SECTION_50',
+          'Q11:SECTION_56', // source-only two scoped subactivity Ji
           'Q11:SECTION_58', // scoped Ji 止忌補垣, source-only no legacy vertical
           'Q11:SECTION_63', // seasonal compound unknown, no vertical
           'Q11:SECTION_65', // temporal Yi stays a whole-season UNKNOWN; no source Yi raw adapter
