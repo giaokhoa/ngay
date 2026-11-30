@@ -86,6 +86,7 @@ import { doiChieuPC17PC20NguonTheoNgay } from './q10-pc17-pc20-source-day-bridge
 import { doiChieuPC19DiChuyenAnGiuongTheoNgay } from './q10-pc19-relocation-bed-source-day';
 import { doiChieuPC24PC25NguonTheoNgay } from './q10-pc24-pc25-livestock-burial-source-day';
 import { doiChieuPC22ThuongMaiTheoNgay } from './q10-pc22-commercial-source-day';
+import { doiChieuPC26BoTuongLapLoTheoNgay } from './q10-pc26-wall-activity-scope-day';
 
 /**
  * Verifies that a single-day source bundle cannot contradict itself across
@@ -531,6 +532,12 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
         throw new Error('Q11 chứng nhận toàn mục lệch chứng cứ Nên/Kị cùng ngày');
       }
     }
+  }
+  // PC26 says Ji only for wall repair and no annotated Yi for sealing
+  // holes; §58 is ONE grouped Hán heading, not two new activities.
+  const pc26 = doiChieuPC26BoTuongLapLoTheoNgay(bundle);
+  if (JSON.stringify(pc26) !== JSON.stringify(bundle.phamViTuongVaLoPC26)) {
+    throw new Error('Q10 PC26 bị giả phạm vi Bổ viên/Sắc huyệt hoặc quyền ghi Nghi/Kị');
   }
   // PC22 transmits NO source-only Ji to a day verdict. PC23 is a
   // distinct Hán-only, Việt-omitted clause and MUST remain barred.
