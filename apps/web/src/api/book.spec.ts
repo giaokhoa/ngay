@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { DUONG_DAN } from '../routes';
 
 import { layDanhMucDungSuQ11, layDanhMucHiepKy, layKiemKeCodeNguonQ11 } from './book';
 
@@ -50,7 +51,19 @@ describe('Public book catalog API client', () => {
         soMucChuaCoVertical: 35,
         muc: Array.from({ length: 73 }, (_, i) => ({
           so: i + 1,
+          maMucNguon: 'Q11:SECTION_' + String(i + 1).padStart(2, '0'),
+          tieuDeHan: 'Mục nguồn ' + (i + 1),
+          tenHan: 'Nguồn ' + (i + 1),
+          trangHanMoDau: '6a',
           coVerticalHienTai: i < 38,
+          ...(i < 38
+            ? {
+                maVerticalHienTai: Object.keys(DUONG_DAN).filter(
+                  (key) =>
+                    !['TRANG_CHU', 'LICH', 'LICH_NGAY', 'CHON_NGAY', 'TRA_CUU'].includes(key),
+                )[i],
+              }
+            : {}),
         })),
       }),
     });
@@ -156,5 +169,70 @@ describe('Public book catalog API client', () => {
   it('hiển thị lỗi HTTP thật', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 503 }));
     await expect(layDanhMucHiepKy()).rejects.toThrow('HTTP 503');
+  });
+});
+
+describe('D6 Q11 public catalog ingress rejects fabricated source identities before UI', () => {
+  const nav = new Set(['TRANG_CHU', 'LICH', 'LICH_NGAY', 'CHON_NGAY', 'TRA_CUU']);
+  const verticals = Object.keys(DUONG_DAN).filter((key) => !nav.has(key));
+  const good = () => ({
+    quyen: 11,
+    loai: 'MUC_LUC_NGUON_KHONG_PHAI_RULE_CHON_NGAY',
+    soMuc: 73,
+    soMucCoVertical: 38,
+    soMucChuaCoVertical: 35,
+    muc: Array.from({ length: 73 }, (_, i) => ({
+      so: i + 1,
+      maMucNguon: 'Q11:SECTION_' + String(i + 1).padStart(2, '0'),
+      tieuDeHan: 'Bản mục nguyên thư ' + (i + 1),
+      tenHan: 'Nguồn nguyên thư ' + (i + 1),
+      trangHanMoDau: '6a',
+      coVerticalHienTai: i < 38,
+      maVerticalHienTai: i < 38 ? verticals[i] : undefined,
+    })),
+  });
+
+  it('accepts one exact structural catalog while preserving 35 source-only headings', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => good() }));
+    const data = await layDanhMucDungSuQ11();
+    expect(data.muc).toHaveLength(73);
+    expect(data.muc.filter((row) => row.coVerticalHienTai)).toHaveLength(38);
+    expect(data.muc.filter((row) => !row.coVerticalHienTai)).toHaveLength(35);
+  });
+
+  it('rejects fake row IDs, duplicated/unknown routes, false flags, invalid source page and counts', async () => {
+    const mutators: Array<(x: ReturnType<typeof good>) => void> = [
+      (x) => {
+        x.muc[4]!.maMucNguon = 'Q11:SECTION_01';
+      },
+      (x) => {
+        x.muc[1]!.maVerticalHienTai = verticals[0];
+      },
+      (x) => {
+        x.muc[1]!.maVerticalHienTai = 'FORGED_ROUTE';
+      },
+      (x) => {
+        x.muc[1]!.coVerticalHienTai = false;
+      },
+      (x) => {
+        x.muc[0]!.trangHanMoDau = 'WYG_011-6a';
+      },
+      (x) => {
+        x.muc[0]!.tenHan = '';
+      },
+      (x) => {
+        x.soMucCoVertical = 37;
+        x.soMucChuaCoVertical = 36;
+      },
+      (x) => {
+        Object.assign(x, { muc: { length: 73 } });
+      },
+    ];
+    for (const mutate of mutators) {
+      const bad = good();
+      mutate(bad);
+      vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => bad }));
+      await expect(layDanhMucDungSuQ11()).rejects.toThrow();
+    }
   });
 });

@@ -480,6 +480,8 @@ Nếu sách chưa hỗ trợ phép chọn giờ, ghi `DATE_ONLY`.
 
 ## D6 — Chuẩn hóa 38 mục Q11 đang có thành dữ liệu chung (P1)
 
+**TIẾN ĐỘ D6 Q11 CATALOG INGRESS (30/11/2026):** [Một cổng validate 73 IDs và 38 unique route identities ở cả API import lẫn legacy source adapter](research/d6-q11-ingress-catalog-validation.md); kiểm payload giả, thiếu tên Hán, sai trang nguồn, route trùng. Không thêm evaluator, **D6 Gate CHƯA ĐẠT**.
+
 **TIẾN ĐỘ D6 ROUTER REGISTRATION (30/11/2026):** [Kiểm khai báo createBrowserRouter thật qua AST, 43 đường dẫn gồm 38 Q11 vertical + 5 điều hướng, renderer/import hợp lệ](research/d6-router-real-registration-import-parity.md). Test chống route thiếu/trùng, component không import hoặc sai mã Q11. Không chứng nhận evaluator, **D6 Gate CHƯA ĐẠT**.
 
 **TIẾN ĐỘ D6 REAL-CATALOG PARITY (30/11/2026):** [3 integration tests đối chiếu trực tiếp registry 73 mục Q11 backend với 38 route frontend thực](research/d6-real-backend-q11-catalog-parity.md), 35 mục không vertical giữ nguồn-only; chống gán nhầm vertical không chỉ giả lập 38 mục đầu. Không chuyển evaluator, **D6 Gate CHƯA ĐẠT**.

@@ -1,3 +1,5 @@
+import { xacNhanDanhMucQ11TuApi } from './canonical-legacy-crosswalk';
+
 /** Cổng metadata triển khai CODE, KHÔNG là độ phủ câu nguyên sách hay Nên/Kị theo ngày. */
 export interface DongKiemKeCodeNguonQ11Api {
   maMucNguon: string;
@@ -2139,6 +2141,7 @@ export async function layDanhMucDungSuQ11(signal?: AbortSignal): Promise<DanhMuc
     data.muc.filter((m) => m.coVerticalHienTai).length !== data.soMucCoVertical
   )
     throw new Error('Mục lục Q11 không khớp 73 sections nguyên thư');
+  xacNhanDanhMucQ11TuApi(data);
   return data;
 }
 

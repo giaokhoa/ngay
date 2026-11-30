@@ -16,6 +16,8 @@
 
 > **D8 DEEP LINK ĐẾN ĐÚNG MỤC HÁN Q11:** [D5/D6 việc → nguyên văn Q11 qua query an toàn](research/d8-q11-source-deep-link-j1-j2.md). Chỉ prefills 01–73 theo catalog đã pin, không tự fetch/tạo verdict hay mang DOB, 4 bài chống giả; **D8 Gate CHƯA ĐẠT**.
 
+> **D6 Q11 CATALOG API INGRESS:** [Kiểm 73 IDs thực, 38 vertical không trùng và 35 source-only trước khi public UI dùng payload](research/d6-q11-ingress-catalog-validation.md). Chặn dữ liệu giả/route giả, không tăng mức oracle chọn ngày.
+
 > **D6 43 ROUTES THỰC + IMPORT CONTRACT:** [Test AST createBrowserRouter, 38 vertical gắn registry Q11 nguyên bản + 5 route điều hướng](research/d6-router-real-registration-import-parity.md). Chặn route thiếu, trùng, sai mã và renderer không import; đây là coverage định tuyến, không phải phô chú đã qua oracle.
 
 > **D6 38 LEGACY ROUTES → MỘT CATALOG Q11:** [Ánh xạ source-only, deep-link tháng và giữ đường cũ](research/d6-legacy-canonical-source-links.md). 38/73 mục có vertical, 35/73 không; một mã/route chỉ một source ID, không DOB, không tạo evaluator hoặc phán ngày. **D6 gate CHƯA ĐẠT**.
