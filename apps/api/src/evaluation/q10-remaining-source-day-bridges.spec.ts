@@ -94,6 +94,17 @@ describe('D4 Q10 final six source-bridges: 31/31 texts, 0/31 Q10 final annotatio
     ]);
     expect(source.pc31.nguyenVanKhongBatDauBangPhan).toBe(true);
     expect(source.pc31.duocPhepTuyenBoMoiViecKhongKy).toBe(false);
+    expect(source.ungVienPC29PC31).toMatchObject({
+      ngayDanSu: '2026-11-29',
+      pc29: { duocThayDoiPhanLoai: false },
+      pc30: { nguonBang: 'Q4:WYG_010-48b', duocXoaKy: false },
+      pc31: {
+        thangAm: 'CHUA_CO_CHUNG_CU_THANG_AM_VA_THANG_NHUAN',
+        vanTuNguyenBan: '九月辛夘',
+        duocBoTatCaKy: false,
+      },
+      duocKetLuanNgay: false,
+    });
     expect(source.duocKetLuanNgay).toBe(false);
     expect(source).not.toHaveProperty('ngayTot');
   });
@@ -205,6 +216,9 @@ describe('D4 Q10 final six source-bridges: 31/31 texts, 0/31 Q10 final annotatio
       expect(c.pc29.duocPhepThayPhanLoaiKy).toBe(false);
       expect(c.pc30.duocPhepBoChuKy).toBe(false);
       expect(c.pc31.duocPhepTuyenBoMoiViecKhongKy).toBe(false);
+      expect(c.ungVienPC29PC31.pc30.duocXoaKy).toBe(false);
+      expect(c.ungVienPC29PC31.pc31.duocBoTatCaKy).toBe(false);
+      expect(c.ungVienPC29PC31.duocKetLuanNgay).toBe(false);
       expect(c.q11LienQuan).toHaveLength(6);
       for (const row of c.q11LienQuan) {
         expect(row.nghiNguon).toHaveLength(row.soNghiGoc);
@@ -292,6 +306,10 @@ describe('D4 Q10 final six source-bridges: 31/31 texts, 0/31 Q10 final annotatio
     Object.assign(fabricated.nguonSauKhoanConLaiQ10.pc23, {
       banViet: 'DA_DOI_CHIEU_VIET_HAN',
       duocPhepBoChuKy: true,
+    });
+    Object.assign(fabricated.nguonSauKhoanConLaiQ10.ungVienPC29PC31.pc31, {
+      thangAm: 'DA_CHUNG_NHAN_THANG_AM',
+      duocBoTatCaKy: true,
     });
     const canChi = calendar.tinhCanChiNgay('2026-11-29');
     const f = factors.tinh({

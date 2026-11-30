@@ -190,6 +190,8 @@ Prototype không thay thế verification của engine.
 
 **D4 Q11 §66 ĐÁNH BẮT CÁ / 取魚 — MỘT NGHI MÙA VỤ KẾT HỢP, 12 KỊ (29/11/2026):** [Việt T1 p860–861/PDF867–868, Hán WYG_011-24a](research/d4-q11-seasonal-fishing-section-66.md). Không vertical; Nghi `雨水後立夏前執日危日收日` giữ UNKNOWN ở cấp toàn mệnh đề; Kị Sinh Khí chưa đủ phép, Xúc Thủy Long theo Chi ngày vẫn biết khi Jie. 720/365/36 Jie/6 biên mùa/29 hai chiều, một factor pass. **36/73 full-text, 16/73 full-source universal ngày ổn định + 10 conditional, Q10 0/31 full-day**; không chọn ngày.
 
+**TIẾN ĐỘ D4 PC29–31 ỨNG VIÊN NGÀY (30/11/2026):** [Bảng Q4 tám hàng Tuế Bạc/Trục Trận + tám cụm Hán PC31 theo Can Chi ngày](research/d4-q10-pc29-pc31-source-day-candidates.md). Không đồng nhất Chi tháng theo tiết với tháng âm PC31, không suy ngày giao tiết, không bỏ Kị hay đổi tử/bại; 5 test mới/365 ngày, Q10 vẫn 0/31 oracle cuối. **D4 gate CHƯA ĐẠT**.
+
 **D4 Q10 FINAL SIX SOURCE-DAY (30/11/2026):** [PC01/PC23/PC28–31 và sáu đề mục nguồn Q11](research/d4-q10-remaining-six-source-clauses.md). PC23 bị lược Việt, Hán WYG_010-76a và 專忌 chưa oracle; PC31 không bắt đầu 凡, có 8 cặp tháng–CanChi nguyên chữ 九月辛夘 và yêu cầu 德合與赦願, chưa có lịch ngày/ngoại lệ đủ chứng. PC28 giữ 四忌/四窮 và 鳴吠/鳴吠對 riêng. 720 tháng–CanChi, 365 ngày, 36 Jie×3 IANA, một factor pass; **31/31 khoản có chứng cứ nguồn, 0/31 được phép chọn ngày cuối**.
 
 **D4 Q10 PC21 SOURCE-DAY (30/11/2026):** [Hán WYG_010-75b–76a/Việt p836, hai nguồn Q11 §44/45 và 14 tên đích ánh xạ 13 heading](research/d4-q10-pc21-construction-group-source-day.md). Giữ đúng bốn dị chữ Hán, §56 khai mương/đào giếng và §58 Bổ viên là scoped Ji; §47/§48 không có Nghi gốc, nhiều mục 土王用事後 vẫn UNKNOWN. Không đoán AND/OR nguồn nhóm, cân cát–hung hoặc ngoại lệ Đức vẫn Kị. 720 tháng×CanChi, 365 ngày, 36 Jie×3 IANA, một factor pass; **không lược Kị/chọn ngày, Q10 0/31**.
@@ -478,6 +480,12 @@ Nếu sách chưa hỗ trợ phép chọn giờ, ghi `DATE_ONLY`.
 
 ## D6 — Chuẩn hóa 38 mục Q11 đang có thành dữ liệu chung (P1)
 
+**TIẾN ĐỘ D6 Q11 CATALOG INGRESS (30/11/2026):** [Một cổng validate 73 IDs và 38 unique route identities ở cả API import lẫn legacy source adapter](research/d6-q11-ingress-catalog-validation.md); kiểm payload giả, thiếu tên Hán, sai trang nguồn, route trùng. Không thêm evaluator, **D6 Gate CHƯA ĐẠT**.
+
+**TIẾN ĐỘ D6 ROUTER REGISTRATION (30/11/2026):** [Kiểm khai báo createBrowserRouter thật qua AST, 43 đường dẫn gồm 38 Q11 vertical + 5 điều hướng, renderer/import hợp lệ](research/d6-router-real-registration-import-parity.md). Test chống route thiếu/trùng, component không import hoặc sai mã Q11. Không chứng nhận evaluator, **D6 Gate CHƯA ĐẠT**.
+
+**TIẾN ĐỘ D6 REAL-CATALOG PARITY (30/11/2026):** [3 integration tests đối chiếu trực tiếp registry 73 mục Q11 backend với 38 route frontend thực](research/d6-real-backend-q11-catalog-parity.md), 35 mục không vertical giữ nguồn-only; chống gán nhầm vertical không chỉ giả lập 38 mục đầu. Không chuyển evaluator, **D6 Gate CHƯA ĐẠT**.
+
 **TIẾN ĐỘ D6 CANONICAL LEGACY LINK (30/11/2026):** [Cùng một catalog 73 Q11 để ánh xạ 38 legacy routes tới source-only J1/J2](research/d6-legacy-canonical-source-links.md). Giữ URL cũ, deep link tháng/ID nguồn không DOB, tháng 28/29/30/31 ngày. Chặn mã trùng/không có route và tuyệt đối không chấm ngày từ source match. Đây là bước liên kết, **D6 Gate vẫn CHƯA ĐẠT** vì chưa có shared production evaluator và dual-run oracle.
 
 Không sửa 38 mục cùng lúc. **Chuyển theo nhóm phụ thuộc Q10**:
@@ -504,6 +512,18 @@ không có thêm 38 bộ logic riêng mới. Các hoạt động có nguồn ch�
 được gắn partial/blocked, không ép passed.
 
 ## D7 — Specialized selection theo sách (P1/P2 theo source readiness)
+
+**TIẾN ĐỘ D7 Q3 HOÀNG PHAN/豹尾 ALIAS (30/11/2026):** [Việt T1 p254–256 / Hán WYG_003-36b..38a, 4 tam hợp và đối xung, không đếm lặp niên thần cùng ô](research/d7-q3-huangfan-baowei-source-aliases.md). Bảo tồn sai khác chữ Hán 豹尾 / Việt CẨU VĨ và Hán 己 / chi 巳, không tự hiệu đính; 6 test mới, không sinh Kị ngày. **D7 Gate CHƯA ĐẠT**.
+
+**TIẾN ĐỘ D7 Q3 QUAN PHÙ/SÚC QUAN/BẠCH HỔ (30/11/2026):** [Hán WYG_003-33b..35b và Việt T1 p250–253: niên thần trước +4, sau −4 chi](research/d7-q3-guanfu-sucquan-baihu-source-only.md). 12 × 24 ô nguồn; cùng vị trí Quan Phù/Súc Quan không đồng nghĩa cùng việc, KHÔNG trộn lớp thần sát ngày Q4. 6 test mới; **D7 Gate CHƯA ĐẠT**.
+
+**TIẾN ĐỘ D7 Q3 TANG MÔN/THÁI ÂM–ĐIẾU KHÁCH (30/11/2026):** [Hán WYG_003-28b..30b và Việt T1 p243–244: trước hai chi/sau hai chi](research/d7-q3-tang-mon-thai-am-dieu-khach-source.md). 12×24 kiểm tra ô sơn, KHÔNG trộn Thái Âm Q3 với 四利三元 vì cùng tên khác vị, thiếu phương giữ UNKNOWN. Chưa định năm dân sự/độ/Q10 verdict. 5 test, **D7 Gate CHƯA ĐẠT**.
+
+**TIẾN ĐỘ D7 Q3 THÁI TUẾ/TUẾ PHÁ (30/11/2026):** [Hán WYG_003-13b..17a SHA pin và Việt T1 p222–227, 12 chi năm → cặp sơn đối Q2](research/d7-q3-thai-tue-sue-pha-annual-spatial-source.md). Đúng layer annual/spatial; không bịa ranh đổi năm, không DOB/độ, 5 test mới. Q3 mới source-lock hai mục, **D7 Gate CHƯA ĐẠT**.
+
+**TIẾN ĐỘ D7 Q2 TÁM CUNG BA SƠN HÁN–VIỆT (30/11/2026):** [WYG_002-2b..3a nguồn Hán Kanripo SHA256 pin + Việt T1 PDF148–149/p147–148](research/d7-q2-eight-palaces-dual-original.md). Đã kiểm trực tiếp 8 cung ×3 sơn và đối hướng, bảo toàn đúng chênh lệch Hán 戊巳 / Việt Mậu Kỷ, không tự sửa nguồn. 12 test cho 24 sơn+8 cung, không tính độ hay hiệu lực ngày. **D7 Gate CHƯA ĐẠT**.
+
+**TIẾN ĐỘ D7 Q2 24 SƠN / NGỮ CẢNH KHÔNG GIAN (30/11/2026):** [Đọc trực tiếp hình Quyển 2 Việt T1 PDF148/trang in147](research/d7-q2-24-mountain-source-only-context.md). Đã thêm mô hình 24 sơn, 12 đối hướng, 4 duy/8 can/12 chi và fail-closed khi thiếu hướng, sai chữ, cặp không đối; không gán độ, date factor hoặc ngày tốt/xấu. Hán Q2 chưa đối chứng từng cặp, Q3/Q8/Q14–19/Q32–34 chưa đủ. **D7 Gate CHƯA ĐẠT**.
 
 D7 là **năng lực phức hợp**, không phải “Q11 động thổ + một field
 hướng”. Đi theo dependency thật:

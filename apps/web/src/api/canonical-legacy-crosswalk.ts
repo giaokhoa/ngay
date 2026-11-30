@@ -7,13 +7,17 @@ const ROUTES_NGUON = new Set(['TRANG_CHU', 'LICH', 'LICH_NGAY', 'CHON_NGAY', 'TR
  * for 38 legacy verticals. Do not copy 38 names into another registry
  * or invent a date-selection verdict for a legacy route.
  */
-export function timMucNguonQ11TheoVertical(
-  danhMuc: Readonly<DanhMucDungSuQ11Api>,
-  maVertical: string,
-): string | null {
+/**
+ * Runtime API boundary: every public 73-section payload is validated before
+ * either UI rendering or legacy deep-link mapping. This verifies IDs, shapes,
+ * and 38 registered route identities; it does NOT certify original Q11 rules.
+ */
+export function xacNhanDanhMucQ11TuApi(danhMuc: Readonly<DanhMucDungSuQ11Api>): void {
   if (
     danhMuc.quyen !== 11 ||
+    danhMuc.loai !== 'MUC_LUC_NGUON_KHONG_PHAI_RULE_CHON_NGAY' ||
     danhMuc.soMuc !== 73 ||
+    !Array.isArray(danhMuc.muc) ||
     danhMuc.muc.length !== 73 ||
     danhMuc.soMucCoVertical !== 38 ||
     danhMuc.soMucChuaCoVertical !== 35
@@ -26,9 +30,16 @@ export function timMucNguonQ11TheoVertical(
       muc.so !== index + 1 ||
       muc.maMucNguon !== 'Q11:SECTION_' + String(index + 1).padStart(2, '0') ||
       ids.has(muc.maMucNguon) ||
+      typeof muc.tenHan !== 'string' ||
+      !muc.tenHan.trim() ||
+      typeof muc.tieuDeHan !== 'string' ||
+      !muc.tieuDeHan.trim() ||
+      typeof muc.trangHanMoDau !== 'string' ||
+      !/^\d+[ab]$/.test(muc.trangHanMoDau) ||
+      typeof muc.coVerticalHienTai !== 'boolean' ||
       muc.coVerticalHienTai !== Boolean(muc.maVerticalHienTai)
     ) {
-      throw new Error('Mục lục Q11 giả định danh/ordinal hoặc cờ vertical');
+      throw new Error('Mục lục Q11 giả định danh/ordinal, chứng cứ nguồn hoặc cờ vertical');
     }
     ids.add(muc.maMucNguon);
     if (muc.maVerticalHienTai) {
@@ -43,6 +54,13 @@ export function timMucNguonQ11TheoVertical(
     }
   }
   if (codes.size !== 38) throw new Error('Không đủ 38 đường dẫn legacy đã đối chiếu Q11');
+}
+
+export function timMucNguonQ11TheoVertical(
+  danhMuc: Readonly<DanhMucDungSuQ11Api>,
+  maVertical: string,
+): string | null {
+  xacNhanDanhMucQ11TuApi(danhMuc);
   return danhMuc.muc.find((row) => row.maVerticalHienTai === maVertical)?.maMucNguon ?? null;
 }
 

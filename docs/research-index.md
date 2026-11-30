@@ -1,10 +1,30 @@
 # Research Index
 
+> **D6 PARITY REGISTRY Q11 THẬT VỚI 38 ROUTES:** [Dùng 73 mục gốc API và 38 URL frontend, không phải fixture giả](research/d6-real-backend-q11-catalog-parity.md). 3 test, 35 mục chưa vertical vẫn source-only; chưa migrate evaluator và **D6 Gate CHƯA ĐẠT**.
+
+> **D7 Q3 HOÀNG PHAN / 豹尾 — ALIAS VÀ SAI KHÁC NGUỒN:** [4 tam hợp, Hán WYG_003-36b..38a, Việt T1 p254–256](research/d7-q3-huangfan-baowei-source-aliases.md). Hán 豹尾, bản Việt in CẨU VĨ; Hán 38a ghi 己 thay vì 巳, giữ nguyên hai nguồn. 6 tests; chặn đếm lặp tên cùng ô Q3, không luận ngày. **D7 Gate CHƯA ĐẠT**.
+
+> **D7 Q3 QUAN PHÙ / SÚC QUAN / BẠCH HỔ — ANNUAL SPATIAL:** [Quan Phù và Súc Quan +4 chi, Bạch Hổ −4 chi, song bản Việt T1 p250–253/Hán WYG_003-33b..35b](research/d7-q3-guanfu-sucquan-baihu-source-only.md). Cùng ô nhưng khác việc; 6 tests, không nhập Q4/day factor hay phán ngày tốt/xấu. **D7 gate CHƯA ĐẠT**.
+
+> **D7 Q3 TANG MÔN, THÁI ÂM/ĐIẾU KHÁCH (NIÊN THẦN):** [Vị trí trước/sau Thái Tuế hai chi, Việt T1 p243–244/Hán WYG_003-28b..30b](research/d7-q3-tang-mon-thai-am-dieu-khach-source.md). Giữ Thái Âm Q3 KHÁC phép 四利三元 同名不同位. 5 tests, không phán ngày; **D7 gate CHƯA ĐẠT**.
+
+> **D7 Q3 THÁI TUẾ/TUẾ PHÁ — ANNUAL SPATIAL SOURCE-ONLY:** [12 chi năm → hai ô đối vị Q2, Hán WYG_003-13b..17a và Việt T1 p222–227](research/d7-q3-thai-tue-sue-pha-annual-spatial-source.md). Chỉ kiểm đồng vị, không nhận DOB/năm dân sự, không phán ngày/hướng tốt/xấu. 5 tests. **D7 gate CHƯA ĐẠT**.
+
+> **D7 Q2 TÁM CUNG BA SƠN HÁN–VIỆT ĐÃ ĐỐI:** [Việt Tập I PDF148–149/p147–148; Hán WYG_002-2b..3a pin SHA256](research/d7-q2-eight-palaces-dual-original.md). 8 cung ×3 sơn, đối hướng nguồn; bảo tồn sai khác Hán 戊巳 / Việt Mậu Kỷ, không hiệu đính giả. 12 test Q2, không độ la bàn, không kết luận phương/ngày. **D7 Gate CHƯA ĐẠT**.
+
+> **D7 Q2 24 SƠN–HƯỚNG ĐỐI VỊ, CHỈ NGUỒN VIỆT:** [Tập I PDF148/in p147, hình 24 phương vị](research/d7-q2-24-mountain-source-only-context.md). Định danh 4 duy+8 can+12 chi, đúng 12 cặp sơn/hướng, không tự gán độ la bàn hay tốt/xấu; Hán WYG_002 chưa đối chứng từng cặp. **D7 Gate CHƯA ĐẠT**.
+
 > **D8 DEEP LINK ĐẾN ĐÚNG MỤC HÁN Q11:** [D5/D6 việc → nguyên văn Q11 qua query an toàn](research/d8-q11-source-deep-link-j1-j2.md). Chỉ prefills 01–73 theo catalog đã pin, không tự fetch/tạo verdict hay mang DOB, 4 bài chống giả; **D8 Gate CHƯA ĐẠT**.
+
+> **D6 Q11 CATALOG API INGRESS:** [Kiểm 73 IDs thực, 38 vertical không trùng và 35 source-only trước khi public UI dùng payload](research/d6-q11-ingress-catalog-validation.md). Chặn dữ liệu giả/route giả, không tăng mức oracle chọn ngày.
+
+> **D6 43 ROUTES THỰC + IMPORT CONTRACT:** [Test AST createBrowserRouter, 38 vertical gắn registry Q11 nguyên bản + 5 route điều hướng](research/d6-router-real-registration-import-parity.md). Chặn route thiếu, trùng, sai mã và renderer không import; đây là coverage định tuyến, không phải phô chú đã qua oracle.
 
 > **D6 38 LEGACY ROUTES → MỘT CATALOG Q11:** [Ánh xạ source-only, deep-link tháng và giữ đường cũ](research/d6-legacy-canonical-source-links.md). 38/73 mục có vertical, 35/73 không; một mã/route chỉ một source ID, không DOB, không tạo evaluator hoặc phán ngày. **D6 gate CHƯA ĐẠT**.
 
 > **D5 J1/J2 CHUNG CHỨNG CỨ NGUỒN (CHƯA CHỌN NGÀY):** [Tra một việc Q11 trong khoảng 1–31 ngày và mở từng ngày lịch](research/d5-shared-source-range-j1-j2.md). Một kernel hai chiều, 73 mục; mỗi ngày 1 factor pass, giữ UNKNOWN khi 0 Nghi nguồn, không DOB, không xếp hạng. 6 API + 7 web tests. **D4/D5 gate CHƯA ĐẠT**, Q10 oracle 0/31.
+
+> **D4 Q10 PC29–31 — ỨNG VIÊN NGUỒN, KHÔNG CHỌN NGÀY:** [Bảng Q4 Tuế Bạc/Trục Trận, tám cụm Hán PC31 theo Can Chi ngày, không giả tháng âm](research/d4-q10-pc29-pc31-source-day-candidates.md). 60 Can Chi, 8 hàng Q4, 365 ngày; chưa có tháng âm/tháng nhuận hoặc oracle Đức Hợp–Xá–Nguyện, không xóa Kị hoặc tuyên bố mọi việc không Kị.
 
 > **D4 Q10 SÁU KHOẢN CÒN LẠI PC01/23/28–31: HOÀN TẤT 31/31 NGUỒN, KHÔNG CHỌN NGÀY:** [Quyển 10 Hán WYG_010-73b..77a; Việt T1 p835–837 ngoại trừ PC23](research/d4-q10-remaining-six-source-clauses.md). PC01 thứ tự tra–cân–ghi; PC23 bị lược Việt, giữ 專忌; PC28 Tứ Kị/Tứ Cùng/鳴吠/鳴吠對 với Q11 §71–73; PC29/30 chết–bại và 月厭; PC31 có tám cặp tháng–CanChi chữ Hán 九月辛夘 và kết 德合/赦願. 720 tháng–CanChi, 365 ngày, 36 Jie×3 IANA, một factor pass. **31/31 chứng cứ nguồn, 0/31 oracle chọn ngày cuối**.
 
