@@ -352,10 +352,10 @@ describe('D4 Q5 ten independently Hán-oracled factor types on ONE 73-section Q1
     const report = kiemKeRuleNguonQ11(rules);
     expect(report.soMucGoc).toBe(73);
     expect(report.soMucCoCrosswalk).toBe(38);
-    expect(report.soRuleDaKhoaNguonQ11TrongCode).toBe(667);
+    expect(report.soRuleDaKhoaNguonQ11TrongCode).toBe(668);
     expect(report.soRuleDaCoPhepDocDieuKien).toBeGreaterThanOrEqual(551);
     expect(report.soRuleChuaCoPhepDocDieuKien).toBeLessThanOrEqual(73);
-    expect(report.soRuleKhongThuocNguonQ11).toBe(98);
+    expect(report.soRuleKhongThuocNguonQ11).toBe(97);
     expect(
       report.theoMuc.every((r) =>
         ['CHUA_CO_CROSSWALK', 'CO_CROSSWALK_CHUA_DU_73_MUC_ORACLE'].includes(r.trangThai),

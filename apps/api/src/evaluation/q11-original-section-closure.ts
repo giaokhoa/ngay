@@ -1093,6 +1093,39 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     ],
   },
   {
+    // Hán Q11 WYG_011-22b..23a has 1 Yi 平日, 11 Ji; Việt I
+    // p859/PDF866 omits the Yi line completely. This exact discrepancy
+    // is already locked in Q11_TRANG_TRI_TUONG_VIET_THIEU_BINH_NHAT.
+    // Hán Q10 WYG_010-19a independently confirms 宜修飾垣墻平治道塗.
+    // NEVER fabricate Vietnamese Yi provenance; only the §60 Yi can
+    // use precisely these TWO Hán ref witnesses; 11 Ji remain bilingual.
+    maMucNguon: 'Q11:SECTION_60',
+    tieuDeHan: '修飾垣墻',
+    trangHanMoDau: '22b',
+    trangViet: 859,
+    nenHan: '宜平日',
+    kyHan: '忌土府月破劫煞災煞月煞月刑月厭四廢土符地囊土王用事後',
+    phepBienDich: 'RULE_GOC',
+    dieuKienNen: [{ chuHan: '平日', loai: 'TRUC', truc: ThapNhiTruc.BINH }],
+    dieuKienKy: [
+      { chuHan: '土府', loai: 'YEU_TO', maYeuTo: MaYeuTo.THO_PHU },
+      { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
+      { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
+      { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+      { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+      { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
+      { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+      { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+      { chuHan: '土符', loai: 'YEU_TO', maYeuTo: MaYeuTo.THO_PHU_TIN },
+      { chuHan: '地囊', loai: 'YEU_TO', maYeuTo: MaYeuTo.DIA_NANG },
+      {
+        chuHan: '土王用事後',
+        loai: 'THO_VUONG',
+        maDieuKienNguon: 'Q11:SECTION_60:AFTER_EARTH_REIGN',
+      },
+    ],
+  },
+  {
     // Original Hán WYG_011-23a spells the heading with 壊, while
     // older legacy/Q10 text often has 壞. One Q11 source identity.
     // Last Ji 土王用事後 is AFTER Q1's period, deliberately UNKNOWN.
@@ -2581,6 +2614,18 @@ export function chungNhanTronMenhDeNguonQ11(
                 marker.phia === 'JI' &&
                 marker.chuHanNguon === '土王用事後',
             )) ||
+          (contract.maMucNguon === 'Q11:SECTION_60' &&
+            x === 'SAU_THO_VUONG' &&
+            contract.kyHan === '忌土府月破劫煞災煞月煞月刑月厭四廢土符地囊土王用事後' &&
+            contract.dieuKienKy.length === 11 &&
+            contract.dieuKienKy[10]?.loai === 'THO_VUONG' &&
+            contract.dieuKienKy[10]?.chuHan === '土王用事後' &&
+            layDauHieuNguPhapHanMucQ11(muc.maMucNguon)?.dauHieu.some(
+              (marker) =>
+                marker.loai === 'SAU_THO_VUONG' &&
+                marker.phia === 'JI' &&
+                marker.chuHanNguon === '土王用事後',
+            )) ||
           (contract.maMucNguon === 'Q11:SECTION_61' &&
             x === 'SAU_THO_VUONG' &&
             contract.kyHan === '忌土府月厭土符地囊土王用事後' &&
@@ -2743,26 +2788,46 @@ export function chungNhanTronMenhDeNguonQ11(
       otherRefs[0]?.muc === '百忌日' &&
       otherRefs[0]?.tenGoc === '丑日忌冠帶' &&
       otherRefs[0]?.daXacMinh === true;
-    if (
-      !expected ||
-      !matched ||
-      matched.chuNguonHan !== expected.chuHan ||
-      q11Refs.length !== 2 ||
-      !(otherRefs.length === 0 || extraQ10Suu) ||
-      !q11Refs.every(
+    const binhNhatChiCoHaiHan =
+      contract.maMucNguon === 'Q11:SECTION_60' &&
+      contract.tieuDeHan === '修飾垣墻' &&
+      expected?.chuHan === '平日' &&
+      expected.tacDong === TacDongDungSu.NEN &&
+      contract.nenHan === '宜平日' &&
+      q11Refs.length === 1 &&
+      q11Refs[0]?.loaiNguon === LoaiNguon.HAN_BAN &&
+      q11Refs[0]?.daXacMinh === true &&
+      q11Refs[0]?.tenGoc === '修飾垣墻' &&
+      q11Refs[0]?.ghiChu?.includes('WYG_011-22b') === true &&
+      otherRefs.length === 1 &&
+      otherRefs[0]?.loaiNguon === LoaiNguon.HAN_BAN &&
+      otherRefs[0]?.quyen === 10 &&
+      otherRefs[0]?.muc === '平日' &&
+      otherRefs[0]?.tenGoc === '平日' &&
+      otherRefs[0]?.daXacMinh === true &&
+      otherRefs[0]?.ghiChu?.includes('WYG_010-19a') === true;
+    const binhThuongSongBan =
+      q11Refs.length === 2 &&
+      (otherRefs.length === 0 || extraQ10Suu) &&
+      q11Refs.every(
         (ref) => ref.daXacMinh && ref.tenGoc === (contract.tenHanMucHienThi ?? contract.tieuDeHan),
-      ) ||
-      !q11Refs.some(
+      ) &&
+      q11Refs.some(
         (ref) =>
           ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === contract.trangViet,
-      ) ||
-      !q11Refs.some(
+      ) &&
+      q11Refs.some(
         (ref) =>
           ref.loaiNguon === LoaiNguon.HAN_BAN &&
           ref.ghiChu?.includes('WYG_011-' + contract.trangHanMoDau) &&
           (!['Q11:SECTION_16', 'Q11:SECTION_39'].includes(contract.maMucNguon) ||
             ref.muc === contract.tieuDeHan),
-      )
+      );
+    if (
+      !expected ||
+      !matched ||
+      matched.chuNguonHan !== expected.chuHan ||
+      !(binhThuongSongBan || binhNhatChiCoHaiHan)
     ) {
       throw new Error('Q11 toàn mục không chứng minh mệnh đề gốc với song bản Việt–Hán');
     }

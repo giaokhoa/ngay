@@ -591,12 +591,31 @@ export function sourceRuleQ11DaKhoa(refs: readonly ThamChieuNguon[], tenHan: str
     extraRefs[0]?.muc === '百忌日' &&
     extraRefs[0]?.tenGoc === '丑日忌冠帶' &&
     extraRefs[0]?.daXacMinh === true;
+  // §60 平日 Yi is uniquely omitted by the Vietnamese Q11 p859.
+  // Original Hán Q11 and an INDEPENDENT Q10 平日 instruction both
+  // expressly permit 修飾垣墻; keep the omission, DO NOT fake Việt Yi.
+  const yi60ChiCoHaiHan =
+    tenHan === '修飾垣墻' &&
+    refs.length === 2 &&
+    originalRefs.length === 1 &&
+    extraRefs.length === 1 &&
+    originalRefs[0]?.loaiNguon === LoaiNguon.HAN_BAN &&
+    originalRefs[0]?.tenGoc === '修飾垣墻' &&
+    originalRefs[0]?.daXacMinh === true &&
+    originalRefs[0]?.ghiChu?.includes('WYG_011-22b') === true &&
+    extraRefs[0]?.loaiNguon === LoaiNguon.HAN_BAN &&
+    extraRefs[0]?.quyen === 10 &&
+    extraRefs[0]?.muc === '平日' &&
+    extraRefs[0]?.tenGoc === '平日' &&
+    extraRefs[0]?.daXacMinh === true &&
+    extraRefs[0]?.ghiChu?.includes('WYG_010-19a') === true;
   return (
-    originalRefs.length >= 2 &&
-    (extraRefs.length === 0 || extraQ10Suu) &&
-    originalRefs.every((ref) => ref.daXacMinh && ref.tenGoc === tenHan) &&
-    originalRefs.some((ref) => ref.loaiNguon === LoaiNguon.BAN_VIET) &&
-    originalRefs.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN)
+    yi60ChiCoHaiHan ||
+    (originalRefs.length >= 2 &&
+      (extraRefs.length === 0 || extraQ10Suu) &&
+      originalRefs.every((ref) => ref.daXacMinh && ref.tenGoc === tenHan) &&
+      originalRefs.some((ref) => ref.loaiNguon === LoaiNguon.BAN_VIET) &&
+      originalRefs.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN))
   );
 }
 

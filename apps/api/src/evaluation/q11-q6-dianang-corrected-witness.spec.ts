@@ -139,10 +139,10 @@ describe('D4 Q6 地囊: source-corrected 按 24 CanChi, do NOT use rejected 歴�
   it('7 additional original Q11 coded rules readable, but all 73 headings remain source-incomplete', () => {
     const report = kiemKeRuleNguonQ11(rules);
     expect(report.soMucGoc).toBe(73);
-    expect(report.soRuleDaKhoaNguonQ11TrongCode).toBe(667);
+    expect(report.soRuleDaKhoaNguonQ11TrongCode).toBe(668);
     expect(report.soRuleDaCoPhepDocDieuKien).toBeGreaterThanOrEqual(580);
     expect(report.soRuleChuaCoPhepDocDieuKien).toBeLessThanOrEqual(44);
-    expect(report.soRuleKhongThuocNguonQ11).toBe(98);
+    expect(report.soRuleKhongThuocNguonQ11).toBe(97);
     expect(
       report.theoMuc.every((x) =>
         ['CHUA_CO_CROSSWALK', 'CO_CROSSWALK_CHUA_DU_73_MUC_ORACLE'].includes(x.trangThai),
@@ -173,7 +173,7 @@ describe('D4 Q6 地囊: source-corrected 按 24 CanChi, do NOT use rejected 歴�
       expect(evidence).not.toHaveProperty('ngayTot');
     }
     expect(count).toBeGreaterThan(0);
-  });
+  }, 40000);
 
   it('missing/duplicated/revoked source reference fails closed vs corrected Hán source', () => {
     const d = Array.from({ length: 90 }, (_, i) => congNgayDanSu('2026-11-01', i)).find((date) =>

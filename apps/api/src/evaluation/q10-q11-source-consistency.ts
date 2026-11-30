@@ -7,6 +7,7 @@ import { QUY_TAC_PHA_NHA_HUY_TUONG } from '../activities/pha-nha-huy-tuong-rules
 import { QUY_TAC_DAT_COI_XAY_GIA } from '../activities/dat-coi-xay-gia-rules';
 import { QUY_TAC_SUA_BUONG_SAN_PHU } from '../activities/sua-buong-san-phu-rules';
 import { QUY_TAC_MO_KHO_XUAT_HANG_TIEN } from '../activities/mo-kho-xuat-hang-tien-rules';
+import { QUY_TAC_TRANG_TRI_TUONG } from '../activities/trang-tri-tuong-rules';
 import { QUY_TAC_QUAN_DAI } from '../activities/quan-dai-rules';
 import { QUY_TAC_MAY_DO } from '../activities/may-do-rules';
 import { QUY_TAC_KHAI_TRUONG } from '../activities/khai-truong-rules';
@@ -356,6 +357,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
       'Q11:SECTION_55': QUY_TAC_SUA_BUONG_SAN_PHU, // 1 Khai / 21 Ji, 死神 != 死氣; AFTER UNKNOWN
       'Q11:SECTION_57': QUY_TAC_DAT_COI_XAY_GIA, // Q6 三合 + Q4 開, 11 Ji; AFTER 土王 UNKNOWN
       'Q11:SECTION_58': [], // 止忌補垣 scoped subactivity and 土王後 UNKNOWN, no vertical
+      'Q11:SECTION_60': QUY_TAC_TRANG_TRI_TUONG, // Hán Q11+Q10 Bình Yi, Việt omits Yi; after 土王 UNKNOWN
       'Q11:SECTION_61': QUY_TAC_SUA_SANG_DUONG_SA, // Q4 土府, Q6 土符/地囊; AFTER 土王 UNKNOWN
       'Q11:SECTION_62': QUY_TAC_PHA_NHA_HUY_TUONG, // 壊/壞 glyph, Q20 月破 Yi, 後 UNKNOWN
       'Q11:SECTION_63': [], // 立冬後立春前 AND 危/午/申: source-only composite UNKNOWN
