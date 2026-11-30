@@ -17,6 +17,8 @@ describe('D1.7 — cổng nạp rule của một hệ thống Hiệp Kỷ', () =
       soCapTuongChuQ33DaDoiChieuHan: 60,
       soCapTuongChuQ33ChuaDoiChieuHan: 0,
       soCapTuongChuQ33DuocPhepKetLuanNgay: 0,
+      soMenhDeMoBangQ33DaDoiChieu: 4,
+      soMenhDeMoBangQ33DuocPhepKetLuanNgay: 0,
       loi: [],
     });
   });
@@ -31,6 +33,49 @@ describe('D1.7 — cổng nạp rule của một hệ thống Hiệp Kỷ', () =
       report.soCapTuongChuQ33DuocPhepKetLuanNgay,
     );
     expect(report.loi).toEqual([]);
+  });
+
+  it('Q33 trước bảng: hai loại xung không liệt trong bảng 60 vẫn có nguồn, không thể giả là an toàn', () => {
+    for (const maMenhDeMoBangQ33 of [
+      'Q33:TRUOC_BANG:THIEN_KHAC_DIA_XUNG',
+      'Q33:TRUOC_BANG:THIEN_TUA_DIA_XUNG',
+      'Q33:TRUOC_BANG:TANG_NAP_AM_KHAC_HOA_MENH',
+      'Q33:TRUOC_BANG:HAN_KHONG_LIET_HAI_LOAI',
+    ]) {
+      const research = thamDinhRuleHiepKy({
+        ma: 'SOURCE_ONLY_Q33',
+        maMucNguon: 'Q11:KHAI_THI',
+        maMenhDeMoBangQ33,
+        mucDich: 'NGHIEN_CUU',
+      });
+      expect(research.duocKichHoat).toBe(false);
+      expect(research.lyDoChan).toEqual([]);
+      expect(research.menhDeMoBangQ33?.id).toBe(maMenhDeMoBangQ33);
+      expect(research.menhDeMoBangQ33?.duocPhepKetLuanNgay).toBe(false);
+      const activate = thamDinhRuleHiepKy({
+        ma: 'FORGED_GOOD_DAY',
+        maMucNguon: 'Q11:KHAI_THI',
+        maMenhDeMoBangQ33,
+        mucDich: 'KICH_HOAT',
+      });
+      expect(activate.duocKichHoat).toBe(false);
+      expect(activate.lyDoChan).toContain(
+        'Q33 trước bảng chỉ có mệnh đề chữ Việt–Hán; chưa có oracle Q10/Q11 và ngoại lệ để phán ngày',
+      );
+    }
+  });
+
+  it('unknown statement Q33 before 60-row table is blocked even for research', () => {
+    const bad = thamDinhRuleHiepKy({
+      ma: 'FAKE_Q33_STATEMENT',
+      maMucNguon: 'Q11:KHAI_THI',
+      maMenhDeMoBangQ33: 'Q33:TRUOC_BANG:IMPROVISED',
+      mucDich: 'NGHIEN_CUU',
+    });
+    expect(bad.duocKichHoat).toBe(false);
+    expect(bad.lyDoChan).toContain(
+      'Mệnh đề Q33 trước bảng chưa có nguồn đã đọc: Q33:TRUOC_BANG:IMPROVISED',
+    );
   });
 
   it('nhận diện mục Q11 canonical nhưng vẫn chặn kích hoạt khi chưa test Q10 chung', () => {

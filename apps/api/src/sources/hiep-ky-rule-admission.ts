@@ -1,5 +1,11 @@
 import { HAN_CORPUS_MANIFEST } from './han-source-manifest';
 import {
+  MENH_DE_MO_BANG_TUONG_CHU_Q33,
+  kiemTraMenhDeMoBangQ33,
+  traViDuMoBangQ33,
+  type MenhDeMoBangQ33,
+} from './hiep-ky-q33-opening-conditions';
+import {
   BANG_60_CAP_TUONG_CHU_Q33,
   kiemTraBang60CapQ33,
   traCapTuongChuTrongBangQ33,
@@ -37,6 +43,8 @@ export interface DeXuatQuyTacHiepKy {
   maMenhDe?: string;
   /** Optional source-table witness. Not enough to admit a day-selection rule. */
   capTuongChuQ33?: { namSinhCanChi: string; canChiDangXet: string };
+  /** Q33 relation mentioned BEFORE the 60-row table; always source-only. */
+  maMenhDeMoBangQ33?: string;
   mucDich: 'NGHIEN_CUU' | 'KICH_HOAT';
 }
 
@@ -45,6 +53,8 @@ export interface KetQuaThamDinhRule {
   lyDoChan: readonly string[];
   /** Exact source row only when found; never an approval or Ji verdict. */
   dongNguonTuongChuQ33?: CapBangXungTuongChuQ33;
+  /** Verified textual source, never independent Yi/Ji/day evidence. */
+  menhDeMoBangQ33?: MenhDeMoBangQ33;
 }
 
 export const CAC_MUC_CO_HO_SO_MAY = [
@@ -56,6 +66,25 @@ export const CAC_MUC_CO_HO_SO_MAY = [
 export function thamDinhRuleHiepKy(deXuat: DeXuatQuyTacHiepKy): KetQuaThamDinhRule {
   const loi: string[] = [];
   let dongNguonTuongChuQ33: CapBangXungTuongChuQ33 | undefined;
+  let menhDeMoBangQ33: MenhDeMoBangQ33 | undefined;
+
+  if (deXuat.maMenhDeMoBangQ33 !== undefined) {
+    if (typeof deXuat.maMenhDeMoBangQ33 !== 'string') {
+      loi.push('Mã mệnh đề Q33 trước bảng không phải văn bản');
+    } else {
+      const source = traViDuMoBangQ33(deXuat.maMenhDeMoBangQ33).menhDe;
+      if (source === null) {
+        loi.push('Mệnh đề Q33 trước bảng chưa có nguồn đã đọc: ' + deXuat.maMenhDeMoBangQ33);
+      } else {
+        menhDeMoBangQ33 = source;
+        if (deXuat.mucDich === 'KICH_HOAT') {
+          loi.push(
+            'Q33 trước bảng chỉ có mệnh đề chữ Việt–Hán; chưa có oracle Q10/Q11 và ngoại lệ để phán ngày',
+          );
+        }
+      }
+    }
+  }
 
   if (deXuat.capTuongChuQ33 !== undefined) {
     const cap: unknown = deXuat.capTuongChuQ33;
@@ -121,6 +150,7 @@ export function thamDinhRuleHiepKy(deXuat: DeXuatQuyTacHiepKy): KetQuaThamDinhRu
     duocKichHoat: deXuat.mucDich === 'KICH_HOAT' && loi.length === 0,
     lyDoChan: loi,
     ...(dongNguonTuongChuQ33 ? { dongNguonTuongChuQ33 } : {}),
+    ...(menhDeMoBangQ33 ? { menhDeMoBangQ33 } : {}),
   };
 }
 
@@ -142,6 +172,9 @@ export interface BaoCaoCauTrucHiepKy {
   soCapTuongChuQ33ChuaDoiChieuHan: number;
   /** Actual whole-day oracle admission, not a text-coverage count. */
   soCapTuongChuQ33DuocPhepKetLuanNgay: number;
+  /** Q33 three contextual premises + one Hán/Viet scope discrepancy. */
+  soMenhDeMoBangQ33DaDoiChieu: number;
+  soMenhDeMoBangQ33DuocPhepKetLuanNgay: number;
   loi: readonly string[];
 }
 
@@ -169,6 +202,10 @@ export function lapBaoCaoCauTrucHiepKy(): BaoCaoCauTrucHiepKy {
     soCapTuongChuQ33DuocPhepKetLuanNgay: BANG_60_CAP_TUONG_CHU_Q33.filter(
       (row) => row.duocPhepKetLuanNgay !== false,
     ).length,
+    soMenhDeMoBangQ33DaDoiChieu: MENH_DE_MO_BANG_TUONG_CHU_Q33.length,
+    soMenhDeMoBangQ33DuocPhepKetLuanNgay: MENH_DE_MO_BANG_TUONG_CHU_Q33.filter(
+      (row) => row.duocPhepKetLuanNgay !== false,
+    ).length,
     loi: [
       ...kiemTraCauTrucHiepKy(),
       ...kiemTraMaTranPhoChuQ10(),
@@ -176,6 +213,7 @@ export function lapBaoCaoCauTrucHiepKy(): BaoCaoCauTrucHiepKy {
       ...kiemTraDanhMuc73Q11(),
       ...kiemTraDanhMucBienNguyQ36(),
       ...kiemTraBang60CapQ33(),
+      ...kiemTraMenhDeMoBangQ33(),
     ],
   };
 }
