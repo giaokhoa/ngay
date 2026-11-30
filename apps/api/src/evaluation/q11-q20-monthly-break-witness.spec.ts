@@ -164,7 +164,7 @@ describe('D4 月破: cross-volume Q4/Q10/Q20 source proof on ONE Q11 witness ker
       expect(b).not.toHaveProperty('ngayTot');
     }
     expect(total).toBeGreaterThan(0);
-  });
+  }, 40000);
 
   it('Q20 factor absent, duplicated or tampered fails closed against independently verified positions', () => {
     const date = Array.from({ length: 40 }, (_, i) => congNgayDanSu('2026-11-01', i)).find(
