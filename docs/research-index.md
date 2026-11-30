@@ -1,5 +1,7 @@
 # Research Index
 
+> **D8 DEEP LINK ĐẾN ĐÚNG MỤC HÁN Q11:** [D5/D6 việc → nguyên văn Q11 qua query an toàn](research/d8-q11-source-deep-link-j1-j2.md). Chỉ prefills 01–73 theo catalog đã pin, không tự fetch/tạo verdict hay mang DOB, 4 bài chống giả; **D8 Gate CHƯA ĐẠT**.
+
 > **D6 38 LEGACY ROUTES → MỘT CATALOG Q11:** [Ánh xạ source-only, deep-link tháng và giữ đường cũ](research/d6-legacy-canonical-source-links.md). 38/73 mục có vertical, 35/73 không; một mã/route chỉ một source ID, không DOB, không tạo evaluator hoặc phán ngày. **D6 gate CHƯA ĐẠT**.
 
 > **D5 J1/J2 CHUNG CHỨNG CỨ NGUỒN (CHƯA CHỌN NGÀY):** [Tra một việc Q11 trong khoảng 1–31 ngày và mở từng ngày lịch](research/d5-shared-source-range-j1-j2.md). Một kernel hai chiều, 73 mục; mỗi ngày 1 factor pass, giữ UNKNOWN khi 0 Nghi nguồn, không DOB, không xếp hạng. 6 API + 7 web tests. **D4/D5 gate CHƯA ĐẠT**, Q10 oracle 0/31.

@@ -6,7 +6,7 @@ import {
   layChungCuNguonQ11TheoKhoang,
   type ChungCuNguonKhoangTheoViecQ11Api,
 } from '../api/source-range';
-import { DUONG_DAN } from '../routes';
+import { taoDuongDanNguyenVanQ11 } from '../api/source-deep-links';
 
 function homNayTaiVietNam(): string {
   const parts = new Intl.DateTimeFormat('en-CA', {
@@ -173,7 +173,7 @@ export function TraChungCuTheoViecTrongKhoang() {
             ))}
           </ol>
           <p>
-            <Link to={DUONG_DAN.TRA_CUU}>Đọc nguyên văn và sai khác nguồn Việt–Hán</Link>
+            <Link to={taoDuongDanNguyenVanQ11(ketQua.maMucNguon)}>Đọc nguyên văn đúng mục Q11</Link>
             {' · '}Mở từng ngày để xem dữ kiện lịch pháp, không suy ngày tốt từ số dấu vết.
           </p>
         </div>

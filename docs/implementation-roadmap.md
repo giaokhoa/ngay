@@ -528,6 +528,8 @@ profile đạt gate, còn lại hiển thị nghiên cứu/chưa hỗ trợ.
 
 ## D8 — Tra cứu nguồn, Phụ lục và Biện ngụy (P1/P2)
 
+**TIẾN ĐỘ D8 ORIGINAL SOURCE DEEP LINK (30/11/2026):** [J2 việc/khoảng → đúng mục nguyên thư Q11](research/d8-q11-source-deep-link-j1-j2.md). Query chỉ định 01–73 được đối chiếu với catalog, preselect reader Hán không gọi API cho đến khi bấm đọc; không chuyển chữ gốc thành kết luận Q10, không DOB, không fabricated ID. D8 Gate **CHƯA ĐẠT**.
+
 **TIẾN ĐỘ D8 TRA NGÀY CHỨNG CỨ GỐC (29/11/2026):** [Một ngày → các mục có witness nguyên bản, chọn mục → trace điều kiện và tham chiếu Việt–Hán cùng lý do Q10/Q11 chưa kết luận](research/d8-q11-one-day-original-source-explorer.md). API chỉ tra source-only, gắn vào trang Tra cứu nguyên thư, 1 factor/ngày, không thêm bộ luận chọn ngày.
 
 **TIẾN ĐỘ D8 IMPLEMENTATION EVIDENCE (29/11/2026):** [Tra cứu công khai 73 Q11 bằng dữ kiện kiểm kê code/tham chiếu nguồn, Q10 31 khoản và trạng thái bị chặn](research/d8-q10-q11-public-implementation-evidence.md). Dùng cùng registry nguồn, 1 API metadata mới, không mở 73 evaluators hay hứa hẹn ngày tốt khi nguồn chưa đủ.
