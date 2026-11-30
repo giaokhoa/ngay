@@ -91,6 +91,7 @@ import { doiChieuPC02PC03UuTienNghiTheoNgay } from './q10-pc02-pc03-priority-sou
 import { doiChieuPC18NgoaiLeCuoiHoiTheoNgay } from './q10-pc18-wedding-exception-source-day';
 import { doiChieuPC04PC06NgoaiLeNguonTheoNgay } from './q10-pc04-pc06-exception-source-day';
 import { doiChieuPC21XayDungNguonTheoNgay } from './q10-pc21-construction-source-day';
+import { doiChieuSauKhoanNguonConLaiQ10TheoNgay } from './q10-remaining-source-day-bridges';
 
 /**
  * Verifies that a single-day source bundle cannot contradict itself across
@@ -536,6 +537,12 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
         throw new Error('Q11 chứng nhận toàn mục lệch chứng cứ Nên/Kị cùng ngày');
       }
     }
+  }
+  // PC23 lacks a Vietnamese clause. PC31 is an unapproved all-Ji override;
+  // neither Q11 raw witnesses nor lunar names license a day verdict.
+  const six = doiChieuSauKhoanNguonConLaiQ10TheoNgay(bundle);
+  if (JSON.stringify(six) !== JSON.stringify(bundle.nguonSauKhoanConLaiQ10)) {
+    throw new Error('Q10 PC01/23/28–31 giả dữ liệu 31 khoản nguồn hoặc quyền xóa Kị');
   }
   // PC21 lists fourteen lexical targets but thirteen Q11 headings.
   // Never grant automatic Ji suppression to either grouped source/target.
