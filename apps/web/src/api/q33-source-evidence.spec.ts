@@ -7,6 +7,7 @@ import {
 } from '../../../api/src/sources/hiep-ky-q33-60-tuong-chu-pairs';
 import { MENH_DE_MO_BANG_TUONG_CHU_Q33 } from '../../../api/src/sources/hiep-ky-q33-opening-conditions';
 import { HAN_CORPUS_MANIFEST } from '../../../api/src/sources/han-source-manifest';
+import { taoPhienBanKhoNguonHiepKy } from '../../../api/src/sources/hiep-ky-source-build-revision';
 import { kiemTraChungCuTuongChuQ33, layChungCuTuongChuQ33 } from './q33-source-evidence';
 
 afterEach(() => vi.unstubAllGlobals());
@@ -24,6 +25,7 @@ function genuinePayload() {
     soMenhDeDuocPhepKetLuanNgay: 0,
     fingerprintBangVietSha256: BANG_60_TUONG_CHU_VIET_SHA256,
     nguonHanSha256: HAN_CORPUS_MANIFEST.find((x) => x.quyen === 33)!.sha256,
+    phienBanKhoNguon: taoPhienBanKhoNguonHiepKy().maPhienBan,
     gioiHan: [
       'Không thấy cặp trong bảng 60 KHÔNG có nghĩa an toàn: xem mệnh đề trước bảng',
       'Nguồn chữ không phải oracle chọn ngày; không xác nhận Nên/Kị toàn ngày',
@@ -104,6 +106,7 @@ describe('D8 Q33 public book API fail closed client, no DOB and no autonomous da
       { ...original, phamVi: 'Q33_FULL_VERIFIED_GOOD_DAY' },
       { ...original, soDongDaDoiChieuHan: 59 },
       { ...original, nguonHanSha256: '0'.repeat(64) },
+      { ...original, phienBanKhoNguon: 'HIEP_KY_SOURCE_REGISTRY_V1:' + 'Z'.repeat(64) },
       { ...original, fingerprintBangVietSha256: 'f'.repeat(64) },
       { ...original, ngayTot: true },
       { ...original, bang60Cap: original.bang60Cap.slice(1) },

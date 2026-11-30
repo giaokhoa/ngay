@@ -1,0 +1,93 @@
+import { createHash } from 'node:crypto';
+
+import { DungSuService } from '../activities/activities.service';
+import { LoaiCongViec } from '../activities/activity-rule';
+import { kiemTraQuyTacDiSanTruocKhoiDong } from '../activities/legacy-source-structure-audit';
+import { HAN_CORPUS_MANIFEST } from './han-source-manifest';
+import { TAP_VIET_HIEP_KY } from './hiep-ky-registry';
+import { DIEU_LE_PHO_CHU_Q10, MUC_NGUON_PHO_CHU_Q10 } from './hiep-ky-q10-pho-chu';
+import { DANH_MUC_73_DUNG_SU_Q11 } from './hiep-ky-q11-73-sections';
+import { BANG_60_CAP_TUONG_CHU_Q33, kiemTraBang60CapQ33 } from './hiep-ky-q33-60-tuong-chu-pairs';
+import {
+  MENH_DE_MO_BANG_TUONG_CHU_Q33,
+  kiemTraMenhDeMoBangQ33,
+} from './hiep-ky-q33-opening-conditions';
+import { DE_MUC_BIEN_NGUY_Q36, MENH_DE_BI_BAC_BO_Q36 } from './hiep-ky-q36-bien-nguy';
+
+/**
+ * D1.7: content-derived build revision for THIS SOURCE REGISTRY and current
+ * legacy rule arrays. It is not a cryptographic signature and does not cover
+ * executable engine functions or grant an independent Q10 full-day oracle.
+ *
+ * All objects are static, JSON-only data; never serialize birth years,
+ * request bodies, calendar dates or user profiles into a build fingerprint.
+ */
+export interface PhienBanKhoNguonHiepKy {
+  maPhienBan: string;
+  fingerprintSha256: string;
+  schema: 'HIEP_KY_SOURCE_REGISTRY_V1';
+  soQuyen: 36;
+  soKhoanQ10: 31;
+  soMucQ11: 73;
+  soCapTuongChuQ33: 60;
+  soMenhDeTruocBangQ33: 4;
+  soVerticalDiSan: 38;
+  /** NEVER infer full-day decision rights from having versioned text. */
+  duocPhepKetLuanNgay: false;
+}
+
+export function taoPhienBanKhoNguonHiepKy(
+  service: Pick<DungSuService, 'layQuyTac'> = new DungSuService(),
+): PhienBanKhoNguonHiepKy {
+  const legacy = kiemTraQuyTacDiSanTruocKhoiDong(service);
+  const errors = [...legacy.loi, ...kiemTraBang60CapQ33(), ...kiemTraMenhDeMoBangQ33()];
+  if (
+    errors.length ||
+    HAN_CORPUS_MANIFEST.length !== 36 ||
+    DIEU_LE_PHO_CHU_Q10.length !== 31 ||
+    MUC_NGUON_PHO_CHU_Q10.length !== 31 ||
+    DANH_MUC_73_DUNG_SU_Q11.length !== 73 ||
+    BANG_60_CAP_TUONG_CHU_Q33.length !== 60 ||
+    MENH_DE_MO_BANG_TUONG_CHU_Q33.length !== 4 ||
+    legacy.soVerticalHienTai !== 38
+  ) {
+    throw new Error(
+      'Không thể tạo sourceRegistryRevision từ registry chưa qua audit: ' + errors.join('; '),
+    );
+  }
+  const canonical = {
+    schema: 'HIEP_KY_SOURCE_REGISTRY_V1',
+    banViet: TAP_VIET_HIEP_KY,
+    banHan: HAN_CORPUS_MANIFEST.map((row) => [
+      row.quyen,
+      row.tep,
+      row.revision,
+      row.sha256,
+      row.nguon,
+      row.trangThai,
+    ]),
+    dieuLeHanhVanQ10: DIEU_LE_PHO_CHU_Q10,
+    trangThaiKhoanQ10: MUC_NGUON_PHO_CHU_Q10,
+    deMucQ11: DANH_MUC_73_DUNG_SU_Q11,
+    bangQ33: BANG_60_CAP_TUONG_CHU_Q33,
+    menhDeQ33TruocBang: MENH_DE_MO_BANG_TUONG_CHU_Q33,
+    deMucQ36: DE_MUC_BIEN_NGUY_Q36,
+    menhDeBiBacQ36: MENH_DE_BI_BAC_BO_Q36,
+    legacySourceRules: Object.values(LoaiCongViec)
+      .sort()
+      .map((ma) => [ma, service.layQuyTac(ma)]),
+  };
+  const digest = createHash('sha256').update(JSON.stringify(canonical), 'utf8').digest('hex');
+  return {
+    maPhienBan: 'HIEP_KY_SOURCE_REGISTRY_V1:' + digest,
+    fingerprintSha256: digest,
+    schema: 'HIEP_KY_SOURCE_REGISTRY_V1',
+    soQuyen: 36,
+    soKhoanQ10: 31,
+    soMucQ11: 73,
+    soCapTuongChuQ33: 60,
+    soMenhDeTruocBangQ33: 4,
+    soVerticalDiSan: 38,
+    duocPhepKetLuanNgay: false,
+  };
+}

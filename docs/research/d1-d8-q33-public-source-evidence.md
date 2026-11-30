@@ -15,6 +15,8 @@ Controller gọi cả hai audit dữ liệu `kiemTraBang60CapQ33` và `kiemTraMe
 
 Đây là **GET toàn bảng công khai, không có tham số DOB/năm sinh cá nhân**, không chạm hệ thống người dùng và không nhận POST. Hệ thống có thể dùng dữ liệu để nghiên cứu trích dẫn sách; **không** được lấy một chữ “kị” từ Q33 để kết luận Kị của một ngày dân sự.
 
+**Phiên bản nguồn của build:** API thêm \`phienBanKhoNguon=HIEP_KY_SOURCE_REGISTRY_V1:<SHA256>\` tính từ tất cả bảng nguồn đang code và các mảng rule di sản; xem [định nghĩa phạm vi version](d1-source-registry-build-revision.md). Đây **không phải** Q10 oracle hay chữ ký chống giả dữ liệu. Client tiếp tục kiểm fingerprint gốc Việt độc lập.
+
 ## Kiểm chứng
 
 - Unit test giới hạn 60/60 cặp, 4/4 mệnh đề, nguồn, hai chiều đối chiếu, tất cả outcome false.

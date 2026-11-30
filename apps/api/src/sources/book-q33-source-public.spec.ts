@@ -57,6 +57,8 @@ describe('D1/D8 Q33 60 original source pairs + preceding textual clauses via SAM
       doiChieuHan: { folio: 'WYG_032-39b', trichHan: '癸亥忌丁巳' },
     });
     expect(result.fingerprintBangVietSha256).toMatch(/^[0-9a-f]{64}$/);
+    expect(result.phienBanKhoNguon).toMatch(/^HIEP_KY_SOURCE_REGISTRY_V1:[0-9a-f]{64}$/);
+    expect(result.phienBanKhoNguon).not.toBe(result.fingerprintBangVietSha256);
     expect(JSON.stringify(result)).not.toContain('namSinhCaNhan');
   });
 

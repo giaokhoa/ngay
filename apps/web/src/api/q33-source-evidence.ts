@@ -49,6 +49,8 @@ export interface ChungCuTuongChuQ33Api {
   soMenhDeDuocPhepKetLuanNgay: 0;
   fingerprintBangVietSha256: string;
   nguonHanSha256: string;
+  /** Build source registry fingerprint, separate from whole-day ruleRevision. */
+  phienBanKhoNguon: string;
   gioiHan: readonly string[];
   bang60Cap: readonly DongBangTuongChuQ33Api[];
   menhDeTruocBang: readonly MenhDeTruocBangQ33Api[];
@@ -115,6 +117,8 @@ export function kiemTraChungCuTuongChuQ33(data: unknown): data is ChungCuTuongCh
     data.soMenhDeDuocPhepKetLuanNgay !== 0 ||
     data.duocPhepKetLuanNgay !== false ||
     data.nguonHanSha256 !== PINNED_HAN_SHA ||
+    typeof data.phienBanKhoNguon !== 'string' ||
+    !/^HIEP_KY_SOURCE_REGISTRY_V1:[a-f0-9]{64}$/.test(data.phienBanKhoNguon) ||
     data.fingerprintBangVietSha256 !== PINNED_VIET_SHA ||
     !Array.isArray(data.gioiHan) ||
     data.gioiHan.length < 3 ||

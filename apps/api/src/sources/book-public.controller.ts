@@ -13,6 +13,7 @@ import {
   kiemTraMenhDeMoBangQ33,
 } from './hiep-ky-q33-opening-conditions';
 import { HAN_CORPUS_MANIFEST } from './han-source-manifest';
+import { taoPhienBanKhoNguonHiepKy } from './hiep-ky-source-build-revision';
 import { layDauHieuNguPhapHanMucQ11 } from '../evaluation/q11-original-grammar-ledger';
 import {
   HO_SO_36_QUYEN_HIEP_KY,
@@ -188,6 +189,8 @@ export class SachHiepKyController {
       soMenhDeDuocPhepKetLuanNgay: 0 as const,
       fingerprintBangVietSha256: BANG_60_TUONG_CHU_VIET_SHA256,
       nguonHanSha256: han.sha256,
+      /** CONTENT revision for source + legacy definitions, not a Q10 day oracle. */
+      phienBanKhoNguon: taoPhienBanKhoNguonHiepKy().maPhienBan,
       /** Source is informational only; this is not a Gregorian date verdict. */
       gioiHan: [
         'Nguồn chữ không phải oracle chọn ngày; không xác nhận Nên/Kị toàn ngày',

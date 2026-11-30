@@ -59,6 +59,12 @@ export function TraBangTuongChuQ33() {
               cặp đã đối chiếu Hán; <strong>0</strong> cặp được phép kết luận ngày. Hán Quyển 33, tờ
               WYG_032-38b–39b; Việt Tập II trang in 739–740.
             </p>
+            <p>
+              <small>
+                Phiên bản kho nguồn: {nguon.phienBanKhoNguon.slice(-16)} (đuôi SHA-256, không phải
+                chứng nhận oracle ngày)
+              </small>
+            </p>
             <label htmlFor="lk-q33-source-pair">Chọn một dòng in trong nguyên thư</label>
             <select
               id="lk-q33-source-pair"
