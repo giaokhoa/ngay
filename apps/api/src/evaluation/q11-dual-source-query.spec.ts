@@ -130,24 +130,52 @@ describe('D4 book-led: ngày→chứng cứ việc và việc→ngày cùng MỘ
           expect(vet.maRule).toBeTruthy();
           const q11Refs = vet.nguonQ11.filter((ref) => ref.quyen === 11);
           const otherRefs = vet.nguonQ11.filter((ref) => ref.quyen !== 11);
-          expect(q11Refs).toHaveLength(2);
-          expect(q11Refs.every((ref) => ref.daXacMinh && ref.tenGoc === muc.tenHan)).toBe(true);
-          expect(q11Refs.map((ref) => ref.loaiNguon)).toContain(LoaiNguon.BAN_VIET);
-          expect(q11Refs.map((ref) => ref.loaiNguon)).toContain(LoaiNguon.HAN_BAN);
-          if (otherRefs.length) {
-            // Exact §18 丑日 Hán Q10 百忌日 is a separate cross-volume
-            // reference, not a counterfeit or a replacement for either Q11 witness.
-            expect(muc.maMucNguon).toBe('Q11:SECTION_18');
-            expect(vet.maRule).toBe('QUAN_DAI_KY_NGAY_SUU');
+          if (
+            muc.maMucNguon === 'Q11:SECTION_60' &&
+            vet.maRule === 'TRANG_TRI_TUONG_NEN_BINH_NHAT'
+          ) {
+            // Exact Việt T1 p859 OMITS the Yi 平日 line. Only the
+            // independent Hán Q11 22b and Hán Q10 19a attest it.
+            // A fabricated Vietnamese Yi reference would be unsound.
+            expect(q11Refs).toEqual([
+              expect.objectContaining({
+                quyen: 11,
+                loaiNguon: LoaiNguon.HAN_BAN,
+                tenGoc: '修飾垣墻',
+                daXacMinh: true,
+              }),
+            ]);
+            expect(q11Refs[0]?.ghiChu).toContain('WYG_011-22b');
             expect(otherRefs).toEqual([
               expect.objectContaining({
                 quyen: 10,
                 loaiNguon: LoaiNguon.HAN_BAN,
-                muc: '百忌日',
-                tenGoc: '丑日忌冠帶',
+                muc: '平日',
+                tenGoc: '平日',
                 daXacMinh: true,
               }),
             ]);
+            expect(otherRefs[0]?.ghiChu).toContain('WYG_010-19a');
+          } else {
+            expect(q11Refs).toHaveLength(2);
+            expect(q11Refs.every((ref) => ref.daXacMinh && ref.tenGoc === muc.tenHan)).toBe(true);
+            expect(q11Refs.map((ref) => ref.loaiNguon)).toContain(LoaiNguon.BAN_VIET);
+            expect(q11Refs.map((ref) => ref.loaiNguon)).toContain(LoaiNguon.HAN_BAN);
+            if (otherRefs.length) {
+              // Exact §18 丑日 Hán Q10 百忌日 separately corroborates
+              // the Chi-day source; §60 Yi is handled above.
+              expect(muc.maMucNguon).toBe('Q11:SECTION_18');
+              expect(vet.maRule).toBe('QUAN_DAI_KY_NGAY_SUU');
+              expect(otherRefs).toEqual([
+                expect.objectContaining({
+                  quyen: 10,
+                  loaiNguon: LoaiNguon.HAN_BAN,
+                  muc: '百忌日',
+                  tenGoc: '丑日忌冠帶',
+                  daXacMinh: true,
+                }),
+              ]);
+            }
           }
           if (vet.loaiDieuKien === 'YEU_TO') expect(vet.nguonYeuTo.length).toBeGreaterThan(0);
         }

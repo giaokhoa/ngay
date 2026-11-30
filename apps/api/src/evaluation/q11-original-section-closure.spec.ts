@@ -122,7 +122,7 @@ describe('D4 whole ORIGINAL Q11 clause certificate: §17 入學 from Hán + Vi�
         certificate = row(b).chungNhanTronMenhDeNguon!;
       expect(certificate).toBeDefined();
       expect(certificate.daKhoaVanBanHaiChungBan).toBe(true);
-      expect(b.q11.theoMuc.filter((r) => r.chungNhanTronMenhDeNguon !== null)).toHaveLength(44);
+      expect(b.q11.theoMuc.filter((r) => r.chungNhanTronMenhDeNguon !== null)).toHaveLength(45);
       const raw = row(b);
       const matched = raw.nenCoChungCu.filter((x) => x.loaiDieuKien === 'TRUC');
       expect(raw.nenCoChungCu).toHaveLength(matched.length);
