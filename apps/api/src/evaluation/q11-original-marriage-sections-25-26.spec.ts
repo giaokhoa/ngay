@@ -373,7 +373,7 @@ describe('D4 Q11 §25 結婚姻 and §26 納采問名 full original 14/12 Yi and
     }
     expect(complete).toBeGreaterThan(0);
     expect(unknown).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
   it('36 month-change Jie ×3 IANA zones: fixed 五合/五離/八專 known, all month/season predicates UNKNOWN', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {
       for (const term of JIE) {

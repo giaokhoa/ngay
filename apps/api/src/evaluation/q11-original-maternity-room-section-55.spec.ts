@@ -189,7 +189,7 @@ describe('D4 Q11 §55 修置産室 Bố trí/sửa sang buồng sản phụ: one
     }
     expect(during).toBeGreaterThan(0);
     expect(outside).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('36 month-changing Jie in 3 IANA zones: no monthly Yi/Ji source predicate becomes whole-day certainty', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'])

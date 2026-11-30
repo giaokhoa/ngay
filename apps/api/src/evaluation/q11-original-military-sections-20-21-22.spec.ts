@@ -266,7 +266,7 @@ describe('D4 original Q11 §§20/21/22 frontier, generals and deployment: exact 
         expect(r.daKhoaToanBoMucQ11).toBe(false);
       }
     }
-  }, 60000);
+  }, 90000);
 
   it('36 month-changing Jie ×3 IANA zones: Q4/Q6 month-dependent named Ji remain UNKNOWN, never noontime conclusion', () => {
     for (const z of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'])

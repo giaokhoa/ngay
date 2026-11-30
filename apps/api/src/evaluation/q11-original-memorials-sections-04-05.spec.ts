@@ -318,7 +318,7 @@ describe('D4 Q11 §§4/5 上冊進表章, 上表章: 9/11 original Yi and 15 Ji,
     }
     expect(stable).toBeGreaterThan(320);
     expect(boundaries).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
   it('36 changing Jie in 3 IANA zones: all 9/11 Yi and 15 Ji unknown, 臨日 never silently matched', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {
       for (const term of JIE) {

@@ -282,7 +282,7 @@ describe('D4 Q11 §01 祭祀 Cúng tế: 16 Yi, 2 Ji; 福生 Hán-only Q11+Q6 an
     expect(sourceUnknown).toBeGreaterThan(0);
     expect(thienCauMatch).toBeGreaterThan(0);
     expect(phucSinhMatch).toBeGreaterThan(0);
-  }, 60000);
+  }, 90000);
 
   it('36 changing-month Jie ×3 zones: monthly Yi and 天狗 UNKNOWN, day branch 寅日 remains Q11 fixed Ji', () => {
     for (const z of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'])

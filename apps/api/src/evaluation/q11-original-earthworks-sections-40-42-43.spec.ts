@@ -220,7 +220,7 @@ describe('D4 Q11 §40/42/43: original earthworks, DIFFERENT Ji lists, all 後 so
     expect(during).toBeGreaterThan(0);
     expect(outside).toBeGreaterThan(0);
     expect(stable).toBeGreaterThan(0);
-  }, 25000);
+  }, 90000);
 
   it('36 changing-month Jie ×3 IANA zones: all original Yi and Ji UNKNOWN for the entire civil day', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'])

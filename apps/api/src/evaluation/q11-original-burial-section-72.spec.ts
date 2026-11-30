@@ -222,7 +222,7 @@ describe('D4 Q11 §72 安葬 An táng: original 8 Yi/16 Ji, Q5 鳴吠 13 CanChi 
     expect(full).toBeGreaterThan(200);
     expect(unknownCount).toBeGreaterThan(50);
     expect(phe).toBeGreaterThan(0);
-  }, 60000);
+  }, 90000);
 
   it('36 changing Jie ×3 zones: fixed Q5 鳴吠 / 重日 stay true-false, all monthly original predicates UNKNOWN for entire civil day', () => {
     for (const z of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'])

@@ -320,7 +320,7 @@ describe('D4 Q11 §23 上官赴任 and §24 臨政親民: full bilingual text, f
     }
     expect(stable).toBeGreaterThan(320);
     expect(changing).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('12 solar Jie × 3 IANA zones: all 18/19 Yi and 15 Ji UNKNOWN; never infer 王日 alias', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {

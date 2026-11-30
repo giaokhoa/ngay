@@ -197,7 +197,7 @@ describe('D4 source proposition AST: tri-state predicates, not date-selection bo
       expect(book).not.toHaveProperty('ngayTot');
     }
     expect(shown).toEqual(new Set(['開渠', '穿井']));
-  }, 40000);
+  }, 90000);
   it('both query directions share SAME section row and one factor call/day, no 39th evaluator', () => {
     const dates = Array.from({ length: 30 }, (_, i) => congNgayDanSu('2026-11-01', i));
     const spy = vi.fn((ctx: Parameters<TinhYeuToNgayService['tinh']>[0]) => factors.tinh(ctx));

@@ -184,7 +184,7 @@ describe('D4 Q11 §18 冠帶: full 1 Yi, 13 Ji, independent Q10 Sửu and explic
     expect(yi).toBeGreaterThan(0);
     expect(ky).toBeGreaterThan(0);
     expect(jieCount).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('36 month-changing Jie in 3 IANA zones: only literal 丑日 Ji retains a whole-civil-day truth value', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {

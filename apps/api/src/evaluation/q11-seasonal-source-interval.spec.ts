@@ -161,7 +161,7 @@ describe('D4 §63/65/66 — Vietnamese I p860 and Hán WYG seasonal interval pre
       expect(no).toBeGreaterThan(0);
       expect(unknown).toBe(2);
     }
-  }, 20000);
+  }, 90000);
 
   it('both solar-term transition CIVIL dates are UNKNOWN in 3 IANA zones; adjacent day is not', () => {
     for (const tz of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {

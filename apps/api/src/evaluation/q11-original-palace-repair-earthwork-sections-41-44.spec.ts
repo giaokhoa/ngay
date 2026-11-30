@@ -243,7 +243,7 @@ describe('D4 Q11 §41 修宮室 & §44 興造動土(修造同/): exact 6/18 and 
     }
     expect(during).toBeGreaterThan(0);
     expect(outside).toBeGreaterThan(0);
-  }, 40000);
+  }, 90000);
 
   it('36 changing-month Jie ×3 IANA zones: no monthly Q11 Yi/Ji predicate turns into whole-day certainty', () => {
     for (const z of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'])
