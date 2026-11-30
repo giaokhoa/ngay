@@ -121,7 +121,20 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       ketQuaToanMenhDe: 'CHUA_DU_CHUNG_CU',
       duocKetLuanNgay: false,
     });
-    expect(detail.chungNhanTronMenhDeNguon).toBeNull();
+    expect(detail.chungNhanTronMenhDeNguon).toMatchObject({
+      maMucNguon: 'Q11:SECTION_63',
+      daKhoaVanBanHaiChungBan: true,
+      chuHanNen: '宜立冬後立春前危日午日申日',
+      chuHanKy: '忌月建月破月厭生氣',
+      daKhoaToanBoMucQ11TrongNgay: false,
+      duocKetLuanNgay: false,
+    });
+    expect(detail.chungNhanTronMenhDeNguon?.cacMenhDeNen[0]?.ketQuaDieuKien).toBe(
+      'CHUA_DU_CHUNG_CU',
+    );
+    expect(detail.chungNhanTronMenhDeNguon?.cacMenhDeKy[3]?.ketQuaDieuKien).toBe(
+      'CHUA_DU_CHUNG_CU',
+    );
     expect(detail.lyDoChuaDuKetLuan).toContain('Q11_NGUON_CO_KHOANG_TIET_KHI_CHUA_CO_ORACLE');
     expect(detail.lyDoChuaDuKetLuan).toContain('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE');
     expect(response.duocKetLuanNgay).toBe(false);

@@ -340,7 +340,7 @@ describe('D4 Q11 §25 結婚姻 and §26 納采問名 full original 14/12 Yi and
       const b = bundle(date);
       const month = b.q10.ngay.chiThangTaiGiuaNgay;
       const changing = b.q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0;
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(36);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(37);
       expect(b.soLanTinhYeuToNgay).toBe(1);
       const day = lich.tinhCanChiNgay(date);
       const factorsNow = factors.tinh({
