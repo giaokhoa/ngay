@@ -309,10 +309,10 @@ describe('D4: Q4 source aliases + Q5 seasonal water voyage, all share Q11 source
       const forged = d.yeuTo.map((f) =>
         f.ma === ma ? { ...f, nguon: f.nguon.map((ref) => ({ ...ref, daXacMinh: false })) } : f,
       );
-      // §67 is now a FULL original-source certificate, so forged refs
-      // invalidate the *whole* Q11 clause rather than returning only an
-      // insufficient raw witness. Uncertified headings remain tri-state.
-      if (sec.maMucNguon === 'Q11:SECTION_67') {
+      // §67 and §54 are now FULL original-source certificates, so forged
+      // single-rule subsets invalidate the WHOLE Q11 section instead of
+      // returning a partial raw witness. Uncertified headings stay tri-state.
+      if (['Q11:SECTION_67', 'Q11:SECTION_54'].includes(sec.maMucNguon)) {
         expect(() => layChungCuTungRuleNguonQ11(sec, [rule], forged, d.canChi, ctx)).toThrow(
           'Mục Q11 đã khóa không còn đúng toàn văn Hán–Việt và bộ rule gốc',
         );

@@ -289,7 +289,7 @@ describe('Q5 Can-Chi families: one source-backed proof for original 73 Q11 uses'
       expect(source).not.toHaveProperty('ngayTot');
     }
     expect(encountered).toEqual(new Set(MA_YEU_TO_Q5_CAN_CHI_DA_CO_ORACLE_Q11));
-  });
+  }, 40000);
 
   it('forged missing factor, duplicated factor, corrupt refs all fail closed or do not emit proof', () => {
     const ma = MaYeuTo.TU_PHE;

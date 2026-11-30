@@ -170,6 +170,7 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       'Q11:SECTION_50',
       'Q11:SECTION_51',
       'Q11:SECTION_52',
+      'Q11:SECTION_54',
       'Q11:SECTION_59',
       'Q11:SECTION_64',
       'Q11:SECTION_67',
@@ -2119,7 +2120,7 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
     >;
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanNen).toBe('宜成日開日');
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanKy).toBe('忌無');
-    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(26);
+    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(27);
     expect(fullResponse.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
       'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
     );

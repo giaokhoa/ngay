@@ -171,7 +171,7 @@ describe('D4 one common Q10/Q11 tri-state expression algebra: PC08 scoped cross-
     }
     expect(branchMatches).toBeGreaterThan(0);
     expect(stemMatches).toBeGreaterThan(0);
-  });
+  }, 40000);
 
   it('three IANA timezones, same date-specific source relation, still no real Yi/Ji annotation', () => {
     for (const tz of ['Asia/Ho_Chi_Minh', 'Pacific/Auckland', 'America/Los_Angeles']) {

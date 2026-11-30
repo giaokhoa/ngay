@@ -176,7 +176,7 @@ describe('D4 Q11 §55 修置産室 Bố trí/sửa sang buồng sản phụ: one
         r = row(b),
         cert = r.chungNhanTronMenhDeNguon!;
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(43);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(44);
       expect(cert.cacMenhDeNen).toHaveLength(1);
       expect(cert.cacMenhDeKy.map((x) => x.chuHan)).toEqual(Ji);
       expect(cert.cacMenhDeKy[20]!.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
