@@ -133,7 +133,7 @@ describe('D4 Q11 §61 平治道塗: 1 Yi Bình, 5 Ji; 土王用事後 always UNK
         r = row(b),
         cert = r.chungNhanTronMenhDeNguon!;
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(59);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(60);
       expect(cert.cacMenhDeNen).toHaveLength(1);
       expect(cert.cacMenhDeKy.map((x) => x.chuHan)).toEqual(ji);
       expect(cert.cacMenhDeKy[4]!.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');

@@ -8,6 +8,7 @@ import { QUY_TAC_DAT_COI_XAY_GIA } from '../activities/dat-coi-xay-gia-rules';
 import { QUY_TAC_SUA_BUONG_SAN_PHU } from '../activities/sua-buong-san-phu-rules';
 import { QUY_TAC_MO_KHO_XUAT_HANG_TIEN } from '../activities/mo-kho-xuat-hang-tien-rules';
 import { QUY_TAC_TRANG_TRI_TUONG } from '../activities/trang-tri-tuong-rules';
+import { QUY_TAC_TE_TU } from '../activities/te-tu-rules';
 import { QUY_TAC_DONG_THO, QUY_TAC_SUA_CUNG_THAT } from '../activities/earthwork-rules';
 import { QUY_TAC_QUAN_DAI } from '../activities/quan-dai-rules';
 import { QUY_TAC_MAY_DO } from '../activities/may-do-rules';
@@ -321,6 +322,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
     // Only explicitly and independently certified original-source headings
     // can carry full-clause proof; all other Q11 headings MUST remain null.
     const bookContracts: Readonly<Record<string, readonly QuyTacDungSu[]>> = {
+      'Q11:SECTION_01': QUY_TAC_TE_TU, // 16 Yi: 15 bilingual + one Hán-only 福生 (Q6 corroboration); two Ji
       'Q11:SECTION_04': [], // 上冊進表章 one unknown 臨日 Yi
       'Q11:SECTION_05': [], // 上表章 adds 月空/解神 Q5, 臨日 still unknown
       'Q11:SECTION_06': [], // ban chiếu: 8 independent Yi + 1 joined group
