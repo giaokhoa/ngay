@@ -49,6 +49,10 @@ describe('D1.3b — canonical Q11 + phép liên thông Q10 có phạm vi và ngo
       choPhepRuntime: false,
     });
     expect(timMucDungSuQ11TheoHan('祈福')?.maVerticalHienTai).toBe(LoaiCongViec.CAU_PHUC);
+    // Both original Q11 §2 祈福 and §3 求嗣 are printed on Việt T1
+    // p844 (PDF scan 851), even though Hán starts on 6a / 6b.
+    expect(timMucDungSuQ11TheoHan('祈福')?.trangViet).toBe(844);
+    expect(timMucDungSuQ11TheoHan('求嗣')?.trangViet).toBe(844);
     expect(timMucDungSuQ11TheoHan('求嗣')?.maVerticalHienTai).toBe(LoaiCongViec.CAU_TU);
   });
 

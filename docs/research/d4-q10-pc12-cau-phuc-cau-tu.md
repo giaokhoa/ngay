@@ -16,7 +16,7 @@ hoặc xác nhận ngày tốt để cầu tự.
   WYG_011-6a, Việt Tập I trang in 844; legacy
   `LoaiCongViec.CAU_PHUC`.
 - `Q11:CAU_TU` = **求嗣**; Q11 section 3
-  WYG_011-6b, Việt Tập I trang in 845; legacy
+  WYG_011-6b, Việt Tập I trang in 844 (PDF 851, cùng trang với §2); legacy
   `LoaiCongViec.CAU_TU`.
 - Crosswalk này **tăng 9 → 11 Q11 canonical IDs** nhưng
   **không tăng** số 38 vertical đã có hay 73 source sections.

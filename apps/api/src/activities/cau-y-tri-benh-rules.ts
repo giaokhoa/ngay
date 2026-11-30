@@ -23,7 +23,7 @@ const NGUON_Q11: readonly ThamChieuNguon[] = [
     tenGoc: '求醫療病',
     daXacMinh: true,
     ghiChu:
-      'WYG_011-16b: 宜天徳月徳天徳合月徳合天赦月恩四相時徳天后除日破日天醫開日解神除神; 忌 22 mục tương ứng.',
+      'WYG_011-16a: 宜天徳月徳天徳合月徳合天赦月恩四相時徳天后除日破日天醫開日解神除神; 忌 22 mục tương ứng.',
   },
 ];
 

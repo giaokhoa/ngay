@@ -70,6 +70,7 @@ const TEN_KHAC_CUA_YEU_TO_HAN: Readonly<Partial<Record<MaYeuTo, readonly string[
   [MaYeuTo.DAI_THOI]: ['咸池'],
   [MaYeuTo.CUU_KHAM]: ['九焦'],
   [MaYeuTo.BAT_TUONG]: ['不將'],
+  [MaYeuTo.SOC_HUYEN_VONG]: ['朔弦望'], // §36 prints 望, older factor's source title has 朢
 };
 const TEN_GOC_CUA_YEU_TO_CHUA_DU_PHEP_DOC: Readonly<Partial<Record<MaYeuTo, string>>> = {
   [MaYeuTo.MAU_THUONG]: '母倉',

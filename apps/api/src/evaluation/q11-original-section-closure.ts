@@ -320,7 +320,67 @@ const NGUON_NEN_CUNG_TE_Q11: readonly MenhDeGocQ11[] = Object.freeze([
   { chuHan: '續世', loai: 'YEU_TO', maYeuTo: MaYeuTo.TUC_THE },
 ]);
 
+// §2/§3 share precisely fourteen ORIGINAL Ji. Their five existing
+// Q10/preceding-note additions are NOT extra standalone original Q11 Ji.
+// §2's parenthetical cross-reference remains an UNKNOWN source clause.
+const NGUON_KY_CAU_PHUC_CAU_TU_GOC_Q11: readonly MenhDeGocQ11[] = Object.freeze([
+  { chuHan: '月建', loai: 'TRUC', truc: ThapNhiTruc.KIEN },
+  { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
+  { chuHan: '平日', loai: 'TRUC', truc: ThapNhiTruc.BINH },
+  { chuHan: '收日', loai: 'TRUC', truc: ThapNhiTruc.THU },
+  { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
+  { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+  { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+  { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
+  { chuHan: '月害', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HAI },
+  { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+  { chuHan: '大時', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAI_THOI },
+  { chuHan: '遊禍', loai: 'YEU_TO', maYeuTo: MaYeuTo.DU_HOA },
+  { chuHan: '天吏', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_LAI },
+  { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+]);
+const PHU_CHU_Q10_CAU_PHUC_HAN = '(又忌禄空上朔等日/見鋪註條例餘倣此)';
+
 const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.freeze([
+  {
+    // Việt T1 p844/PDF851, Hán WYG_011-6a. 16 Yi and 14 named Ji.
+    // The parenthesis is a Q10 cross-reference, NOT five extra Q11 Ji.
+    maMucNguon: 'Q11:SECTION_02',
+    tieuDeHan: '祈福',
+    trangHanMoDau: '6a',
+    trangViet: 844,
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳天巫開日普護福生聖心益後續世',
+    kyHan: '忌月建月破平日收日劫煞災煞月煞月刑月害月厭大時遊禍天吏四廢' + PHU_CHU_Q10_CAU_PHUC_HAN,
+    phepBienDich: 'RULE_GOC',
+    dieuKienNen: NGUON_NEN_CUNG_TE_Q11,
+    dieuKienKy: [
+      ...NGUON_KY_CAU_PHUC_CAU_TU_GOC_Q11,
+      {
+        chuHan: PHU_CHU_Q10_CAU_PHUC_HAN,
+        loai: 'CHUA_KHOA',
+        maDieuKienNguon: 'Q11:SECTION_02:PHU_CHU_Q10_CHUA_KHOA',
+      },
+    ],
+  },
+  {
+    // §3 Việt T1 p844/PDF851 (NOT p845), Hán WYG_011-6b.
+    // Exactly twelve original Yi and fourteen Ji. The phrase 餘倣此 is
+    // printed only in §2; inherited Q10 operations are NOT original §3 Ji.
+    maMucNguon: 'Q11:SECTION_03',
+    tieuDeHan: '求嗣',
+    trangHanMoDau: '6b',
+    trangViet: 844,
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳開日益後續世',
+    kyHan: '忌月建月破平日收日劫煞災煞月煞月刑月害月厭大時遊禍天吏四廢',
+    phepBienDich: 'RULE_GOC',
+    dieuKienNen: [
+      ...NGUON_NEN_HANH_CHINH_CHUNG_Q11.slice(0, 9),
+      { chuHan: '開日', loai: 'TRUC', truc: ThapNhiTruc.KHAI },
+      { chuHan: '益後', loai: 'YEU_TO', maYeuTo: MaYeuTo.ICH_HAU },
+      { chuHan: '續世', loai: 'YEU_TO', maYeuTo: MaYeuTo.TUC_THE },
+    ],
+    dieuKienKy: NGUON_KY_CAU_PHUC_CAU_TU_GOC_Q11,
+  },
   {
     // Việt I p844/PDF851 explicitly omits 福生 in Yi, while
     // Hán Q11 WYG_011-6a includes it. The existing source rule
@@ -529,6 +589,60 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
       { chuHan: '死氣', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_KHI },
       { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
       { chuHan: '五墓', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_MO },
+    ],
+  },
+  {
+    // §36 original Hán Q11 WYG_011-16a and Việt vol I p853/PDF860.
+    // 天后 is the Q6 alias of 驛馬 (NOT a second separate factor).
+    // 朔弦望 is NOT to be guessed from a generic lunar 15-day predicate.
+    maMucNguon: 'Q11:SECTION_36',
+    tieuDeHan: '求醫療病',
+    trangHanMoDau: '16a',
+    trangViet: 853,
+    nenHan: '宜天徳月徳天徳合月徳合天赦月恩四相時徳天后除日破日天醫開日解神除神',
+    kyHan:
+      '忌月建平日死神收日滿日閉日劫煞災煞月煞月刑月害月厭大時遊禍天吏死氣四廢五墓往亡未日每月十五日朔弦望日',
+    phepBienDich: 'RULE_GOC',
+    dieuKienNen: [
+      { chuHan: '天徳', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_DUC },
+      { chuHan: '月徳', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_DUC },
+      { chuHan: '天徳合', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_DUC_HOP },
+      { chuHan: '月徳合', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_DUC_HOP },
+      { chuHan: '天赦', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_XA },
+      { chuHan: '月恩', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_AN },
+      { chuHan: '四相', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_TUONG },
+      { chuHan: '時徳', loai: 'YEU_TO', maYeuTo: MaYeuTo.THOI_DUC },
+      { chuHan: '天后', loai: 'YEU_TO', maYeuTo: MaYeuTo.DICH_MA },
+      { chuHan: '除日', loai: 'TRUC', truc: ThapNhiTruc.TRU },
+      { chuHan: '破日', loai: 'TRUC', truc: ThapNhiTruc.PHA },
+      { chuHan: '天醫', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_Y },
+      { chuHan: '開日', loai: 'TRUC', truc: ThapNhiTruc.KHAI },
+      { chuHan: '解神', loai: 'YEU_TO', maYeuTo: MaYeuTo.GIAI_THAN },
+      { chuHan: '除神', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_LY },
+    ],
+    dieuKienKy: [
+      { chuHan: '月建', loai: 'TRUC', truc: ThapNhiTruc.KIEN },
+      { chuHan: '平日', loai: 'TRUC', truc: ThapNhiTruc.BINH },
+      { chuHan: '死神', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_THAN },
+      { chuHan: '收日', loai: 'TRUC', truc: ThapNhiTruc.THU },
+      { chuHan: '滿日', loai: 'TRUC', truc: ThapNhiTruc.MAN },
+      { chuHan: '閉日', loai: 'TRUC', truc: ThapNhiTruc.BE },
+      { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
+      { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+      { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+      { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
+      { chuHan: '月害', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HAI },
+      { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+      { chuHan: '大時', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAI_THOI },
+      { chuHan: '遊禍', loai: 'YEU_TO', maYeuTo: MaYeuTo.DU_HOA },
+      { chuHan: '天吏', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_LAI },
+      { chuHan: '死氣', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_KHI },
+      { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+      { chuHan: '五墓', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_MO },
+      { chuHan: '往亡', loai: 'YEU_TO', maYeuTo: MaYeuTo.VANG_VONG },
+      { chuHan: '未日', loai: 'CHI_NGAY', chi: DiaChi.MUI },
+      { chuHan: '十五日', loai: 'NGAY_AM', ngay: 15 },
+      { chuHan: '朔弦望', loai: 'YEU_TO', maYeuTo: MaYeuTo.SOC_HUYEN_VONG },
     ],
   },
   {
@@ -3483,6 +3597,45 @@ function chungNhanDungYeuToNguon(
     return proof.coYeuTo;
   }
 
+  if (code === MaYeuTo.THIEN_Y) {
+    // Q11 §36 天醫: original Q4 天醫 is precisely Q4 建除 成日,
+    // NOT an unsourced medical star. Verified Q4 Việt I p323 and Hán
+    // monthly/officer oracle, and only readable off the Jie boundary.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const spec = layDacTaYeuToTrucDaKhoaQ11(code);
+    const matches = spec?.danhMuc.filter((entry) => entry.ma === code);
+    const source = matches?.[0];
+    if (
+      !spec ||
+      spec.quyen !== 4 ||
+      spec.tenHan !== '天醫' ||
+      matches?.length !== 1 ||
+      source?.viTri.length !== 1 ||
+      source.viTri[0]?.truc !== ThapNhiTruc.THANH ||
+      source.viTri[0]?.chiThangApDung ||
+      source.nguon.length !== 2 ||
+      !source.nguon.every((ref) => ref.daXacMinh && ref.quyen === 4 && ref.tenGoc === '天醫') ||
+      !source.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === 323,
+      ) ||
+      !source.nguon.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN)
+    ) {
+      throw new Error('Q11 §36 天醫 thiếu bảng Q4 Trực Thành và song chứng nguồn');
+    }
+    const proof = kiemTraYeuToTheoTrucDaKhoa(spec, yeuTo, chiThangTheoTiet, canChiNgay.chi);
+    if (!proof.daKhoaNguon) throw new Error('Q11 §36 天醫 trái bảng Trực Q4');
+    return proof.coYeuTo;
+  }
+
+  if (code === MaYeuTo.SOC_HUYEN_VONG) {
+    // Q11 §36 literally has 朔弦望; Q10 Việt p829 and Hán WYG_010-71a
+    // define 朔弦朢 as lunar phase geometry. The legacy factor's
+    // boolean phase flag alone is NOT yet a source-verified civil-day
+    // astronomical oracle. Keep all three phases UNKNOWN, separately
+    // from the exact 15th lunar day which has its own lunar-day witness.
+    return undefined;
+  }
+
   if (code === MaYeuTo.TU_KHI) {
     // §55 死氣 Tử Khí = Trực ĐỊNH (Q4 Vietnamese p316), distinct
     // from 死神 Tử Thần = Trực BÌNH (Q4 p312). Both require exact
@@ -3668,6 +3821,24 @@ function laCapNguyetSatNguyetHuGoc54(contract: MucNguonDaKhoaBienDichQ11): boole
  * certificate side, but exactly 0 or 1 raw contribution on the rule side.
  * All other headings preserve original multiplicity and fail closed.
  */
+/** The only five Q10/preceding-note carryover rules for each Q11 §2/§3.
+ * Not independent original Yi/Ji statements; their Q10 operation remains
+ * outside the text certificate and cannot grant a whole-day verdict. */
+export function laMaRulePhoChuQ10CauPhucCauTu(maMucNguon: string, maRule: string): boolean {
+  const prefix =
+    maMucNguon === 'Q11:SECTION_02'
+      ? 'CAU_PHUC'
+      : maMucNguon === 'Q11:SECTION_03'
+        ? 'CAU_TU'
+        : null;
+  return (
+    prefix !== null &&
+    ['VO_LOC', 'THUONG_SOC', 'TU_LY', 'TU_TUYET', 'HOI_NHAT'].some(
+      (suffix) => maRule === prefix + '_KY_' + suffix,
+    )
+  );
+}
+
 export function gopDiDanhDuongTinhNguonQ11(
   maMucNguon: string,
   identities: readonly string[],
@@ -3691,6 +3862,12 @@ export function chungNhanTronMenhDeNguonQ11(
   const contract = MUC_DA_DOI_CHIEU_VAN_BAN.find((x) => x.maMucNguon === muc.maMucNguon);
   if (!contract) return null;
   const soTenBiGopViDiDanh = laCapNguyetSatNguyetHuGoc54(contract) ? 1 : 0;
+  const cauPhucTuCoQuyTacPhoChuQ10 = ['Q11:SECTION_02', 'Q11:SECTION_03'].includes(
+    contract.maMucNguon,
+  );
+  const soRulePhoChuQ10Rieng = cauPhucTuCoQuyTacPhoChuQ10 ? 5 : 0;
+  const soMenhDePhuChuKhongLaRule = contract.maMucNguon === 'Q11:SECTION_02' ? 1 : 0;
+
   const han = layNguyenVanHanMucQ11(muc.maMucNguon);
   if (
     !han ||
@@ -3754,6 +3931,19 @@ export function chungNhanTronMenhDeNguonQ11(
                   marker.chuHanNguon === '土王用事後',
               ),
           ) ||
+          (contract.maMucNguon === 'Q11:SECTION_02' &&
+            x === 'GHI_CHU_CHIEU_Q10' &&
+            contract.kyHan.endsWith(PHU_CHU_Q10_CAU_PHUC_HAN) &&
+            contract.dieuKienNen.length === 16 &&
+            contract.dieuKienKy.length === 15 &&
+            contract.dieuKienKy[14]?.loai === 'CHUA_KHOA' &&
+            contract.dieuKienKy[14].chuHan === PHU_CHU_Q10_CAU_PHUC_HAN &&
+            layDauHieuNguPhapHanMucQ11(contract.maMucNguon)?.dauHieu.some(
+              (marker) =>
+                marker.loai === 'GHI_CHU_CHIEU_Q10' &&
+                marker.phia === 'JI' &&
+                marker.chuHanNguon === PHU_CHU_Q10_CAU_PHUC_HAN,
+            )) ||
           // Two already-existing production verticals with exact
           // source Hán 18 Ji (including final AFTER, never Q1 DURING).
           (
@@ -4030,7 +4220,11 @@ export function chungNhanTronMenhDeNguonQ11(
       ? !muc.coVerticalHienTai ||
         !muc.maVerticalHienTai ||
         rules.length !==
-          contract.dieuKienNen.length + contract.dieuKienKy.length - soTenBiGopViDiDanh
+          contract.dieuKienNen.length +
+            contract.dieuKienKy.length -
+            soTenBiGopViDiDanh -
+            soMenhDePhuChuKhongLaRule +
+            soRulePhoChuQ10Rieng
       : muc.coVerticalHienTai !== false ||
         muc.maVerticalHienTai !== undefined ||
         rules.length !== 0 ||
@@ -4082,11 +4276,72 @@ export function chungNhanTronMenhDeNguonQ11(
     ...contract.dieuKienNen.map((c) => ({ ...c, tacDong: TacDongDungSu.NEN })),
     ...contract.dieuKienKy.map((c) => ({ ...c, tacDong: TacDongDungSu.KY })),
   ];
+  const boSungKhongPhaiMenhDeGoc: Readonly<Record<string, MaYeuTo>> = {
+    VO_LOC: MaYeuTo.VO_LOC,
+    THUONG_SOC: MaYeuTo.THUONG_SOC,
+    TU_LY: MaYeuTo.TU_LY,
+    TU_TUYET: MaYeuTo.TU_TUYET,
+    HOI_NHAT: MaYeuTo.HOI_NHAT,
+  };
+  let soRulePhoChuQ10DaKiem = 0;
   for (const rule of rules) {
     if (seen.has(rule.ma) || rule.congViec !== muc.maVerticalHienTai) {
       throw new Error('Mục Q11 có rule trùng hoặc sai vertical của nguyên thư');
     }
     seen.add(rule.ma);
+    // §2/§3 have exactly five legacy Q10 supplements alongside original
+    // Q11 text. Check the WHOLE five-item set and exact source identities,
+    // but NEVER count an inherited/Q10 rule as original Q11 Yi/Ji.
+    if (cauPhucTuCoQuyTacPhoChuQ10) {
+      const prefix = contract.maMucNguon === 'Q11:SECTION_02' ? 'CAU_PHUC' : 'CAU_TU';
+      const suffix = rule.ma.startsWith(prefix + '_KY_')
+        ? rule.ma.slice((prefix + '_KY_').length)
+        : '';
+      const supplemental = boSungKhongPhaiMenhDeGoc[suffix];
+      if (supplemental) {
+        const q11Refs = rule.nguon.filter((r) => r.quyen === 11);
+        const q10Refs = rule.nguon.filter((r) => r.quyen === 10);
+        const isQ10Calendar = ['TU_LY', 'TU_TUYET', 'HOI_NHAT'].includes(suffix);
+        const ok =
+          rule.tacDong === TacDongDungSu.KY &&
+          rule.dieuKien.loai === 'YEU_TO' &&
+          rule.dieuKien.ma === supplemental &&
+          q11Refs.length === 2 &&
+          q11Refs.every((r) => r.daXacMinh && r.tenGoc === contract.tieuDeHan) &&
+          q11Refs.some(
+            (r) => r.loaiNguon === LoaiNguon.BAN_VIET && r.tap === 1 && r.trang === 844,
+          ) &&
+          q11Refs.some(
+            (r) =>
+              r.loaiNguon === LoaiNguon.HAN_BAN &&
+              r.ghiChu?.includes('WYG_011-' + contract.trangHanMoDau),
+          ) &&
+          (isQ10Calendar
+            ? q10Refs.length === 2 &&
+              q10Refs.some(
+                (r) =>
+                  r.loaiNguon === LoaiNguon.BAN_VIET &&
+                  r.tap === 1 &&
+                  r.trang === 828 &&
+                  r.daXacMinh,
+              ) &&
+              q10Refs.some(
+                (r) =>
+                  r.loaiNguon === LoaiNguon.HAN_BAN &&
+                  r.daXacMinh &&
+                  r.ghiChu?.includes('WYG_010-69a'),
+              )
+            : q10Refs.length === 0) &&
+          layDauHieuNguPhapHanMucQ11('Q11:SECTION_02')?.dauHieu.some(
+            (marker) =>
+              marker.loai === 'GHI_CHU_CHIEU_Q10' &&
+              marker.chuHanNguon === PHU_CHU_Q10_CAU_PHUC_HAN,
+          );
+        if (!ok) throw new Error('Q11 §2/§3 có phụ chú Q10 giả hoặc thiếu chứng cứ độc lập');
+        soRulePhoChuQ10DaKiem += 1;
+        continue;
+      }
+    }
     const expected = clauses.find(
       (c) =>
         c.tacDong === rule.tacDong &&
@@ -4237,7 +4492,8 @@ export function chungNhanTronMenhDeNguonQ11(
   }
   if (
     contract.phepBienDich === 'RULE_GOC' &&
-    seenOriginalClauses.size !== clauses.length - soTenBiGopViDiDanh
+    (seenOriginalClauses.size !== clauses.length - soTenBiGopViDiDanh - soMenhDePhuChuKhongLaRule ||
+      soRulePhoChuQ10DaKiem !== soRulePhoChuQ10Rieng)
   ) {
     throw new Error('Q11 thiếu một mệnh đề nguồn gốc dù đủ số rule');
   }

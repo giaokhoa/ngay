@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q11 HOÀN TẤT 73/73 VĂN BẢN §§2–3–36 (祈福/求嗣/求醫療病):** [Việt T1 p844/PDF851 và p853/PDF860, Hán WYG_011-6a/6b/16a, đối chiếu Q10 p828–829](research/d4-q11-final-sections-02-03-36.md). §2 **16 Nghi/14 Kị nguyên tố + chú Q10 UNKNOWN**, §3 **12 Nghi/14 Kị riêng** (không tự kéo 5 khoản Q10 thành nguyên thư), §36 **15 Nghi/22 Kị** (天后 = 驛馬, 天醫 Q4 Trực Thành, Sóc–Huyền–Vọng chưa đủ oracle). Đủ **73/73 nguồn văn bản**, nhưng **Q10 0/31** và nhiều ngày UNKNOWN; **không chọn ngày**.
+
 > **D4 Q11 §19 XUẤT HÀNH (行幸遣使〈出行同〉):** [Việt T1 p849/PDF856, Hán WYG_011-11a, Q10 Nguyệt Yếm Việt p806](research/d4-q11-travel-section-19.md). **Hán 16 Nghi/16 Kị, Việt 16 Nghi/15 Kị** thiếu 月厭; giữ **1 ref Hán Q11 +2 ref Q10 Việt/Hán** cho rule hiện có, tuyệt đối không giả Việt Q11. Dịch Mã Q6 ≠ Thiên Mã Q6, Tỵ nhật cố định. 720/365/36 Jie/29 hai chiều; sau merge **70/73 Q11 toàn văn, 20 universal +16 conditional, Q10 0/31**. Rule code 765 không đổi, audit **759/749/6/10**.
 
 > **D4 Q11 §27 CƯỚI HỎI (嫁娶):** [Việt T1 p851/PDF858, Hán WYG_011-14a, Q4 Âm Dương Bất Tương và Yếm Đối](research/d4-q11-wedding-section-27.md). **10 Nghi/20 Kị** đúng gốc, `不將` là tập **CanChi 12×60** Q4 p356–358, `厭對` độc lập với `月厭` Q4 p353; `八專` Q5 năm CanChi và 亥日 vẫn rõ trên Jie. 720/365/36 Jie/29 hai chiều; sau merge **69/73 full text Q11, 20 stable-day universal +15 conditional, Q10 0/31**, kiểm toán 765 rule **727/717/38/10** không thay đổi.

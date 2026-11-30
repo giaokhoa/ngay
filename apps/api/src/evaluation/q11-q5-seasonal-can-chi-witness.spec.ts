@@ -317,18 +317,23 @@ describe('Q5 Can-Chi families: one source-backed proof for original 73 Q11 uses'
     expect(kiemTraYeuToTheoCanChiQ5DaKhoa(spec, forged, f.canChi, f.month).daKhoaNguon).toBe(false);
   });
 
-  it('month-changing Jie in 3 IANA zones cannot assert seasonal/monthly witnesses', () => {
+  it('full-source §2 forbids singleton Q5 witness; Jie still admits no monthly Tứ Phế', () => {
     const { muc, rule } = sourceRule(MaYeuTo.TU_PHE);
+    expect(muc.maMucNguon).toBe('Q11:SECTION_02');
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {
       const d = tinhNgayDanSuTaiMuiGio(solar.tinhThoiDiemTietKhi(2026, TietKhi.LAP_XUAN), zone);
       const f = day(d, zone);
-      const row = layChungCuTungRuleNguonQ11(muc, [rule], f.yeuTo, f.canChi, {
-        chiThangTheoTiet: f.month,
-        tietKhiDoiChiThangTrongNgay: [TietKhi.LAP_XUAN],
-      });
-      expect(row.nenCoChungCu).toEqual([]);
-      expect(row.kyCoChungCu).toEqual([]);
-      expect(row.soRuleChuaDuPhuongPhap).toBe(1);
+      expect(() =>
+        layChungCuTungRuleNguonQ11(muc, [rule], f.yeuTo, f.canChi, {
+          chiThangTheoTiet: f.month,
+          tietKhiDoiChiThangTrongNgay: [TietKhi.LAP_XUAN],
+        }),
+      ).toThrow('Mục Q11 đã khóa không còn đúng toàn văn');
+      const source = one(d, zone);
+      expect(source.q10.ngay.tietKhiDoiChiThangTrongNgay).toContain(TietKhi.LAP_XUAN);
+      expect(
+        source.q11.theoMuc[1]!.kyCoChungCu.some((trace) => trace.maYeuTo === MaYeuTo.TU_PHE),
+      ).toBe(false);
     }
   });
 

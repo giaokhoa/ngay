@@ -256,7 +256,7 @@ describe('D4 original Hán Q11 §19 行幸遣使 出行: 16 Yi/16 Ji; Việt Q11
         b = bundle(d),
         cert = row(b).chungNhanTronMenhDeNguon!;
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(70);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(73);
       expect(cert.cacMenhDeNen).toHaveLength(16);
       expect(cert.cacMenhDeKy).toHaveLength(16);
       expect(cert.duocKetLuanNgay).toBe(false);
