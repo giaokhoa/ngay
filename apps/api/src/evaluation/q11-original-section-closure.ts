@@ -21,6 +21,10 @@ import {
   kiemTraNguyetPhaTheoNguyetBieuQ20,
 } from '../factors/q20-cross-volume-monthly-break-proof';
 import { layDacTaYeuToTrucDaKhoaQ11 } from '../factors/q11-officer-verified-registry';
+import {
+  layDacTaDiaNangQ6DaKhoa,
+  kiemTraDiaNangQ6TheoBangDinhChinh,
+} from '../factors/q6-dianang-corrected-source-proof';
 import { kiemTraYeuToTheoTrucDaKhoa } from '../factors/officer-source-proof';
 import { MucNguonDungSuQ11 } from '../sources/hiep-ky-q11-73-sections';
 import { layNguyenVanHanMucQ11 } from '../sources/hiep-ky-q11-han-clause-ledger';
@@ -39,6 +43,7 @@ export type MenhDeGocQ11 =
   | { chuHan: string; loai: 'YEU_TO'; maYeuTo: MaYeuTo }
   | { chuHan: string; loai: 'CHI_NGAY'; chi: DiaChi }
   | { chuHan: string; loai: 'CAN_NGAY'; can: ThienCan }
+  | { chuHan: string; loai: 'THO_VUONG'; maDieuKienNguon: string }
   | { chuHan: string; loai: 'CHUA_KHOA'; maDieuKienNguon: string };
 
 interface MucNguonDaKhoaBienDichQ11 {
@@ -908,6 +913,29 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
       { chuHan: '天吏', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_LAI },
       { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
       { chuHan: '五墓', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_MO },
+    ],
+  },
+  {
+    // Hán WYG_011-23a / Việt I p859, PDF866. Original Q11
+    // 土王用事後 is AFTER, not Q1's 18 days DURING Thổ Vượng.
+    maMucNguon: 'Q11:SECTION_61',
+    tieuDeHan: '平治道塗',
+    trangHanMoDau: '23a',
+    trangViet: 859,
+    nenHan: '宜平日',
+    kyHan: '忌土府月厭土符地囊土王用事後',
+    phepBienDich: 'RULE_GOC',
+    dieuKienNen: [{ chuHan: '平日', loai: 'TRUC', truc: ThapNhiTruc.BINH }],
+    dieuKienKy: [
+      { chuHan: '土府', loai: 'YEU_TO', maYeuTo: MaYeuTo.THO_PHU },
+      { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+      { chuHan: '土符', loai: 'YEU_TO', maYeuTo: MaYeuTo.THO_PHU_TIN },
+      { chuHan: '地囊', loai: 'YEU_TO', maYeuTo: MaYeuTo.DIA_NANG },
+      {
+        chuHan: '土王用事後',
+        loai: 'THO_VUONG',
+        maDieuKienNguon: 'Q11:SECTION_61:AFTER_EARTH_REIGN',
+      },
     ],
   },
   {
@@ -1994,6 +2022,41 @@ function chungNhanDungYeuToNguon(
     return proof.coPhepDocNgay ? proof.coYeuTo : undefined;
   }
 
+  if (code === MaYeuTo.THO_PHU) {
+    // Q4 土府 is a twelve-officer-position factor; it is NOT Q6 土符.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const spec = layDacTaYeuToTrucDaKhoaQ11(code);
+    if (!spec || spec.quyen !== 4 || spec.tenHan !== '土府') {
+      throw new Error('Q11 §61 土府 thiếu nguồn Q4 độc lập');
+    }
+    const proof = kiemTraYeuToTheoTrucDaKhoa(spec, yeuTo, chiThangTheoTiet, canChiNgay.chi);
+    if (!proof.daKhoaNguon) throw new Error('Q11 §61 土府 trái nguồn Q4');
+    return proof.coYeuTo;
+  }
+
+  if (code === MaYeuTo.THO_PHU_TIN) {
+    // Q6 土符 distinct from 土府, anchored by its 12-month table.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const spec = layDacTaYeuToThangDaKhoaQ11(code);
+    if (!spec || spec.quyen !== 6 || spec.tenHan !== '土符') {
+      throw new Error('Q11 §61 土符 thiếu bảng Q6 độc lập');
+    }
+    const proof = kiemTraYeuToTheoChiThangDaKhoa(spec, yeuTo, chiThangTheoTiet, canChiNgay.chi);
+    if (!proof.daKhoaNguon) throw new Error('Q11 §61 土符 trái nguồn Q6');
+    return proof.coYeuTo;
+  }
+
+  if (code === MaYeuTo.DIA_NANG) {
+    // Q6 地囊 must use the corrected 按 (2 CanChi per month),
+    // never the first transmission whose 48 glyphs contain 23 mistakes.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const spec = layDacTaDiaNangQ6DaKhoa(code);
+    if (!spec || spec.tenHan !== '地囊') throw new Error('Q11 §61 地囊 thiếu bảng 按 Q6');
+    const proof = kiemTraDiaNangQ6TheoBangDinhChinh(spec, yeuTo, chiThangTheoTiet, canChiNgay);
+    if (!proof.daKhoaNguon) throw new Error('Q11 §61 地囊 trái bảng Q6 đính chính');
+    return proof.coYeuTo;
+  }
+
   if (code === MaYeuTo.PHUC_XA) {
     // Q10/Q11/Q12 伏社: Q12 二分前後近戊 and the legacy fifth 戊
     // after Lập have an unresolved choice/tie-break. This is an EXACT
@@ -2048,6 +2111,17 @@ function chungNhanDieuKien(
       ketQuaDieuKien: docBieuThucDieuKienNguon(
         { loai: 'CHI_NGAY', chi: item.chi },
         { canChiNgay: context?.canChiNgay },
+      ),
+    };
+  }
+  if (item.loai === 'THO_VUONG') {
+    // Q11 土王用事後 denotes AFTER the Q1 18 days DURING Thổ Vượng.
+    // It is not licensed by the Q1 interval or a mere flag from legacy.
+    return {
+      ...item,
+      ketQuaDieuKien: docBieuThucDieuKienNguon(
+        { loai: 'CHUA_KHOA', maDieuKienNguon: item.maDieuKienNguon },
+        {},
       ),
     };
   }
@@ -2107,6 +2181,20 @@ export function chungNhanTronMenhDeNguonQ11(
           // Exact Q11 §65 source span is one seasonal-conjunctive
           // UNKNOWN proposition; §66 follows the same strict grammar below.
           // Other KHOANG_TIET_KHI headings still fail this contract guard.
+          // §61 records exact AFTER-Thổ-Vượng Ji but has no date
+          // oracle equating it to Q1's DURING-the-period calendar fact.
+          (contract.maMucNguon === 'Q11:SECTION_61' &&
+            x === 'SAU_THO_VUONG' &&
+            contract.kyHan === '忌土府月厭土符地囊土王用事後' &&
+            contract.dieuKienKy.length === 5 &&
+            contract.dieuKienKy[4]?.loai === 'THO_VUONG' &&
+            contract.dieuKienKy[4]?.chuHan === '土王用事後' &&
+            layDauHieuNguPhapHanMucQ11(muc.maMucNguon)?.dauHieu.some(
+              (marker) =>
+                marker.loai === 'SAU_THO_VUONG' &&
+                marker.phia === 'JI' &&
+                marker.chuHanNguon === '土王用事後',
+            )) ||
           (contract.maMucNguon === 'Q11:SECTION_63' &&
             x === 'KHOANG_TIET_KHI' &&
             contract.nenHan === '宜立冬後立春前危日午日申日' &&
@@ -2216,7 +2304,9 @@ export function chungNhanTronMenhDeNguonQ11(
               ? rule.dieuKien.loai === 'CHI_NGAY' && rule.dieuKien.chi === c.chi
               : c.loai === 'CAN_NGAY'
                 ? rule.dieuKien.loai === 'CAN_NGAY' && rule.dieuKien.can === c.can
-                : false),
+                : c.loai === 'THO_VUONG'
+                  ? rule.dieuKien.loai === 'THO_VUONG'
+                  : false),
     );
     if (expected) {
       const identity =
