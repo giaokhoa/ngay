@@ -81,6 +81,7 @@ import { doiChieuPC09PC11TheoNgayNguonQ10Q11 } from './q10-q11-pc09-pc11-source-
 import { doiChieuPC12CauPhucCauTuTheoNgayNguon } from './q10-pc12-q11-day-source-bridge';
 import { doiChieuPC07TeTuCauPhucCauTuTheoNgay } from './q10-pc07-q11-prayer-source-day';
 import { doiChieuPC10YenHoiKhanhThuongTheoNgay } from './q10-pc10-q11-banquet-awards-source-day';
+import { doiChieuPC13PC14HanhChinhTheoNgay } from './q10-pc13-pc14-administrative-source-day';
 
 /**
  * Verifies that a single-day source bundle cannot contradict itself across
@@ -526,6 +527,12 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
         throw new Error('Q11 chứng nhận toàn mục lệch chứng cứ Nên/Kị cùng ngày');
       }
     }
+  }
+  // PC13 & PC14 preserve three whole Hán–Việt source headings,
+  // including the scoped §8 alias and joined §9 Yi.
+  const pc13pc14 = doiChieuPC13PC14HanhChinhTheoNgay(bundle);
+  if (JSON.stringify(pc13pc14) !== JSON.stringify(bundle.quanHePhongChucPC13PC14)) {
+    throw new Error('Q10 PC13/14 nguồn giả, chiều phản ảnh hoặc quyền lược Nên giả');
   }
   // PC10 酉日 is a fixed-day original Ji, but the Q10 Yi-suppression
   // output is still blocked until all precedence/exception rules exist.

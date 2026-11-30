@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q10 PC13/14 PHONG CHỨC — CHỨNG CỨ §8/9/10 THEO NGÀY:** [Q10 Hán WYG_010-74b/Việt p836; Q11 §§8–10 Hán 8a–8b/Việt p846](research/d4-q10-pc13-taboo-source.md). PC13 §9 Kị → không Nên §8/§10; PC14 là tập con giao hai Kị §8+§10 **đã phép chú**, không đoán OR. Alias 襲爵受封 thuộc §8. Kiểm 720 tháng–CanChi, 365 ngày, 36 giao tiết×3 IANA; không lược Nên, Q10 **0/31**.
+
 > **D4 Q10 PC10 DẬU NGÀY — CHỨNG CỨ NGUỒN, CHƯA GHI NÊN:** [Q10 Hán WYG_010-74b, Việt T1 p835; Q11 §16 Yến hội → §15 Khánh thưởng p848](research/d4-q10-conditional-no-nen.md). Kị 酉日 cố định đọc true/false cả trên Jie, 720 tháng–CanChi, 365 ngày và 36 Jie×3 IANA. Điều khoản chính xác nhưng đầy đủ ngoại lệ Q10 vẫn chưa được khóa: duocPhepBoChuNen=false, duocKetLuanNgay=false, **Q10 vẫn 0/31**.
 
 > **D4 Q10 PC07 THIÊN CẨU–DẦN NGÀY — HAI CHỨNG CỨ, KHÔNG ĐOÁN AND/OR:** [Q10 p835/Hán WYG_010-74a, Q11 §1 祭祀 → §2 祈福/§3 求嗣, Q4 Thiên Cẩu p311](research/d4-q10-conditional-no-nen.md). Thiên Cẩu Q4 chỉ tháng Thân/ngày Tuất; 寅日 là ngày Dần riêng. Kiểm 720 tháng–CanChi, 365 ngày 2026 và 36 giao tiết/3 IANA. Chữ 天狗寅日 chưa đủ ngữ pháp phân giải, duocPhepBoChuNen=false, Q10 vẫn **0/31** phô chú ngày thực.
