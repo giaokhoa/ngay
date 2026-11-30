@@ -248,7 +248,7 @@ describe('D4 original Q11 §§20/21/22 frontier, generals and deployment: exact 
       const date = congNgayDanSu('2026-01-01', i),
         b = bundle(date);
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(62);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(63);
       for (const c of cases) {
         const r = row(b, c.n),
           proof = r.chungNhanTronMenhDeNguon!;

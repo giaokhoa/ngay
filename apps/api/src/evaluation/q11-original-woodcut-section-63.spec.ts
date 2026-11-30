@@ -136,7 +136,7 @@ describe('D4 Q11 §63 伐木: ONE winter-window conjunctive Yi and four source J
         r = row(b),
         proof = r.chungNhanTronMenhDeNguon!;
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(62);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(63);
       expect(r.nenCoChungCu).toEqual([]);
       expect(r.kyCoChungCu).toEqual([]);
       expect(proof.cacMenhDeNen[0]!.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');

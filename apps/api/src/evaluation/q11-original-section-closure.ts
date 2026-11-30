@@ -333,6 +333,45 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     ],
   },
   {
+    // Hán Q11 WYG_011-15a, Việt T1 p852–853/PDF859–860.
+    // Việt printed one EXTRA 天願 Yi, absent in the original Hán
+    // Q11; preserve discrepancy and the 12-source-rule production set.
+    maMucNguon: 'Q11:SECTION_32',
+    tieuDeHan: '解除',
+    trangHanMoDau: '15a',
+    trangViet: 852,
+    nenHan: '宜天徳月徳天徳合月徳合天赦月恩四相時徳除日開日解神除神',
+    kyHan: '忌月建平日死神收日劫煞災煞月煞月刑月厭大時遊禍天吏死氣四廢五墓',
+    phepBienDich: 'RULE_GOC',
+    dieuKienNen: [
+      ...NGUON_NEN_HANH_CHINH_CHUNG_Q11.slice(0, 5),
+      { chuHan: '月恩', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_AN },
+      { chuHan: '四相', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_TUONG },
+      { chuHan: '時徳', loai: 'YEU_TO', maYeuTo: MaYeuTo.THOI_DUC },
+      { chuHan: '除日', loai: 'TRUC', truc: ThapNhiTruc.TRU },
+      { chuHan: '開日', loai: 'TRUC', truc: ThapNhiTruc.KHAI },
+      { chuHan: '解神', loai: 'YEU_TO', maYeuTo: MaYeuTo.GIAI_THAN },
+      { chuHan: '除神', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_LY },
+    ],
+    dieuKienKy: [
+      { chuHan: '月建', loai: 'TRUC', truc: ThapNhiTruc.KIEN },
+      { chuHan: '平日', loai: 'TRUC', truc: ThapNhiTruc.BINH },
+      { chuHan: '死神', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_THAN },
+      { chuHan: '收日', loai: 'TRUC', truc: ThapNhiTruc.THU },
+      { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
+      { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+      { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+      { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
+      { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+      { chuHan: '大時', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAI_THOI },
+      { chuHan: '遊禍', loai: 'YEU_TO', maYeuTo: MaYeuTo.DU_HOA },
+      { chuHan: '天吏', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_LAI },
+      { chuHan: '死氣', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_KHI },
+      { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+      { chuHan: '五墓', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_MO },
+    ],
+  },
+  {
     // Hán WYG_011-15b and Việt vol I p853/PDF860.
     maMucNguon: 'Q11:SECTION_34',
     tieuDeHan: '整容剃頭',
@@ -1833,6 +1872,34 @@ function chungNhanDungYeuToNguon(
   const { chiThangTheoTiet, canChiNgay, yeuTo } = context;
   const found = yeuTo.filter((x) => x.ma === code);
   if (found.length > 1) throw new Error('Q11 trùng yếu tố khi chứng nhận toàn mệnh đề nguồn');
+
+  if (code === MaYeuTo.DU_HOA) {
+    // Q6 遊禍: 正月起巳逆行四孟, monthly one-of-four孟 sequence.
+    // Hán WYG_006-22b..23a, Việt T1 p499; independent 12-month
+    // oracle pinned in sources/han-q6-oracle.spec.ts.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const spec = layDacTaYeuToThangDaKhoaQ11(code);
+    const entries = spec?.danhMuc.filter((x) => x.ma === code);
+    const entry = entries?.[0];
+    if (
+      !spec ||
+      spec.quyen !== 6 ||
+      spec.tenHan !== '遊禍' ||
+      entries?.length !== 1 ||
+      entry?.nguon.length !== 2 ||
+      !entry.nguon.every((ref) => ref.daXacMinh && ref.quyen === 6 && ref.tenGoc === '遊禍') ||
+      !entry.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === 499,
+      ) ||
+      !entry.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.HAN_BAN && ref.ghiChu?.includes('WYG_006-22b..23a'),
+      )
+    )
+      throw new Error('Q11 §32 遊禍 không có đủ nguồn Q6 499/Hán 22b song bản');
+    const proof = kiemTraYeuToTheoChiThangDaKhoa(spec, yeuTo, chiThangTheoTiet, canChiNgay.chi);
+    if (!proof.daKhoaNguon) throw new Error('Q11 §32 遊禍 trái bảng tháng–chi Q6');
+    return proof.coYeuTo;
+  }
 
   if (code === MaYeuTo.THIEN_VU) {
     // Q4 天巫 is exactly the 滿-day officer shared position (Việt

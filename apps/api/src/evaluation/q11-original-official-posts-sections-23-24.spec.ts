@@ -281,7 +281,7 @@ describe('D4 Q11 §23 上官赴任 and §24 臨政親民: full bilingual text, f
     for (let i = 0; i < 365; i++) {
       const date = congNgayDanSu('2026-01-01', i);
       const b = bundle(date);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(62);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(63);
       expect(b.soLanTinhYeuToNgay).toBe(1);
       const month = b.q10.ngay.chiThangTaiGiuaNgay;
       const pair = lich.tinhCanChiNgay(date);
