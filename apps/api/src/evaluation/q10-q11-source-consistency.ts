@@ -16,6 +16,9 @@ import { QUY_TAC_PHA_VO_DAT } from '../activities/pha-vo-dat-rules';
 import { QUY_TAC_TRONG_TROT } from '../activities/trong-trot-rules';
 import { QUY_TAC_DI_CHUYEN } from '../activities/di-chuyen-rules';
 import { QUY_TAC_CUOI_HOI } from '../activities/cuoi-hoi-rules';
+import { QUY_TAC_CAU_PHUC } from '../activities/cau-phuc-rules';
+import { QUY_TAC_CAU_TU } from '../activities/cau-tu-rules';
+import { QUY_TAC_CAU_Y_TRI_BENH } from '../activities/cau-y-tri-benh-rules';
 import { QUY_TAC_XUAT_HANH } from '../activities/xuat-hanh-rules';
 import { QUY_TAC_CHINH_DUNG_CAT_TOC } from '../activities/chinh-dung-cat-toc-rules';
 import { QUY_TAC_SUA_MONG_TAY_CHAN } from '../activities/sua-mong-tay-chan-rules';
@@ -70,6 +73,7 @@ import { danhGiaCauNguonCoPhamViQ11 } from './q11-source-proposition';
 import {
   chungNhanTronMenhDeNguonQ11,
   gopDiDanhDuongTinhNguonQ11,
+  laMaRulePhoChuQ10CauPhucCauTu,
 } from './q11-original-section-closure';
 import { sourceRuleQ11DaKhoa } from './q11-native-fact-witness';
 import { doiChieuQuanHePhamViQ10Q11 } from './q10-q11-scoped-clause-crosswalk';
@@ -332,6 +336,9 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
     // Only explicitly and independently certified original-source headings
     // can carry full-clause proof; all other Q11 headings MUST remain null.
     const bookContracts: Readonly<Record<string, readonly QuyTacDungSu[]>> = {
+      'Q11:SECTION_02': QUY_TAC_CAU_PHUC, // 16 Yi/14 original Ji + Q10 marginal annotation, 5 supplements
+      'Q11:SECTION_03': QUY_TAC_CAU_TU, // 12 Yi/14 original Ji; inherited Q10 items NOT original §3 Ji
+      'Q11:SECTION_36': QUY_TAC_CAU_Y_TRI_BENH, // 15 Yi/22 Ji; 天后=驛馬, 朔弦望 != lunar 15
       'Q11:SECTION_01': QUY_TAC_TE_TU, // 16 Yi: 15 bilingual + one Hán-only 福生 (Q6 corroboration); two Ji
       'Q11:SECTION_19': QUY_TAC_XUAT_HANH, // Hán 16 Yi/16 Ji; 月厭 Hán-only and Q10 bilateral corroboration
       'Q11:SECTION_27': QUY_TAC_CUOI_HOI, // 10 Yi/20 Ji; Q4 不將 full CanChi sets, 厭對 separate
@@ -438,6 +445,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
           .sort();
       const actual = (traces: readonly (typeof row.nenCoChungCu)[number][]) =>
         traces
+          .filter((trace) => !laMaRulePhoChuQ10CauPhucCauTu(row.maMucNguon, trace.maRule))
           .map((c) =>
             c.loaiDieuKien === 'TRUC'
               ? 'TRUC:' + c.maTruc

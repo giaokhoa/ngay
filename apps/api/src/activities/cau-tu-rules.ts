@@ -8,12 +8,12 @@ const NGUON_Q11: readonly ThamChieuNguon[] = [
     loaiNguon: LoaiNguon.BAN_VIET,
     tap: 1,
     quyen: 11,
-    trang: 845,
+    trang: 844,
     muc: 'Cầu tự',
     tenGoc: '求嗣',
     daXacMinh: true,
     ghiChu:
-      'Exact scan p.845: Nên 12 mục; Kị 14 mục. Chú “Ngoài ra phỏng theo như thế” ở Cầu phúc ngay trước đó khiến Lộc Không/Thượng Sóc đẳng nhật tiếp tục áp dụng.',
+      'Exact scan p.844: Nên 12 mục; Kị 14 mục. Chú “Ngoài ra phỏng theo như thế” ở Cầu phúc ngay trước đó khiến Lộc Không/Thượng Sóc đẳng nhật tiếp tục áp dụng.',
   },
   {
     loaiNguon: LoaiNguon.HAN_BAN,

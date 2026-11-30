@@ -201,9 +201,17 @@ describe('D4: two distinct Q6 four-仲 month cycles in ONE Q11 source reader', (
       const forged = day.list.map((f) =>
         f.ma === ma ? { ...f, nguon: f.nguon.map((ref) => ({ ...ref, daXacMinh: false })) } : f,
       );
-      const result = layChungCuTungRuleNguonQ11(muc, [rule], forged, day.canChi, scope);
-      expect([...result.nenCoChungCu, ...result.kyCoChungCu]).toHaveLength(0);
-      expect(result.soRuleChuaDuNguon).toBe(1);
+      if (['Q11:SECTION_02', 'Q11:SECTION_03', 'Q11:SECTION_36'].includes(muc.maMucNguon)) {
+        // All original clauses are now certified. A stolen singleton,
+        // even with a corrupted factor, cannot impersonate a full text.
+        expect(() => layChungCuTungRuleNguonQ11(muc, [rule], forged, day.canChi, scope)).toThrow(
+          'Mục Q11 đã khóa không còn đúng toàn văn',
+        );
+      } else {
+        const result = layChungCuTungRuleNguonQ11(muc, [rule], forged, day.canChi, scope);
+        expect([...result.nenCoChungCu, ...result.kyCoChungCu]).toHaveLength(0);
+        expect(result.soRuleChuaDuNguon).toBe(1);
+      }
     }
   });
 

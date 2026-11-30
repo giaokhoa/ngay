@@ -330,7 +330,16 @@ describe('D4 original Q6: seven additional month→Chi fact tables, one Q11 sour
       const corrupt = d.list.map((x) =>
         x.ma === ma ? { ...x, nguon: x.nguon.map((r) => ({ ...r, daXacMinh: false })) } : x,
       );
-      if (['Q11:SECTION_01', 'Q11:SECTION_41', 'Q11:SECTION_44'].includes(muc.maMucNguon)) {
+      if (
+        [
+          'Q11:SECTION_01',
+          'Q11:SECTION_02',
+          'Q11:SECTION_03',
+          'Q11:SECTION_36',
+          'Q11:SECTION_41',
+          'Q11:SECTION_44',
+        ].includes(muc.maMucNguon)
+      ) {
         // §1 Phúc Sinh uses TWO Hán references and WHOLE-source
         // certification; a borrowed one-rule subset now fails closed.
         // Whole-original §41/§44 certification now refuses a single-rule

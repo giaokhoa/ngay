@@ -144,10 +144,15 @@ describe('D4: ONE oracle-locked Q6 monthly factor registry → all 73 original Q
   it('no match for a specific Q6 star means NO raw witness, not a verified absence of Ji', () => {
     const date = days().find((d) => !context(d).factorList.some((x) => x.ma === MaYeuTo.KIEP_SAT))!;
     expect(date).toBeDefined();
-    const proof = rawRule(MaYeuTo.KIEP_SAT, date);
-    expect(proof.kyCoChungCu).toEqual([]);
-    expect(proof.daKhoaToanBoMucQ11).toBe(false);
-    expect(proof).not.toHaveProperty('khongKyGoc');
+    // §2 is now a full original-source contract: never permit a
+    // singleton to masquerade as original Kị, even on a non-Kiếp day.
+    expect(() => rawRule(MaYeuTo.KIEP_SAT, date)).toThrow(
+      'Mục Q11 đã khóa không còn đúng toàn văn',
+    );
+    const full = bundle(date).q11.theoMuc[1]!;
+    expect(full.kyCoChungCu.filter((trace) => trace.maYeuTo === MaYeuTo.KIEP_SAT)).toEqual([]);
+    expect(full.daKhoaToanBoMucQ11).toBe(false);
+    expect(full).not.toHaveProperty('khongKyGoc');
   });
 
   it('a forged Q6 factor on an invalid month/day position fails closed against the 12×12 table', () => {
@@ -192,15 +197,15 @@ describe('D4: ONE oracle-locked Q6 monthly factor registry → all 73 original Q
         ? { ...x, nguon: x.nguon.map((ref) => ({ ...ref, daXacMinh: false })) }
         : x,
     );
-    const res = layChungCuTungRuleNguonQ11(
-      section(LoaiCongViec.CAU_PHUC),
-      [ruleCode(MaYeuTo.KIEP_SAT)],
-      corrupted,
-      d.canChi,
-      chiThang,
-    );
-    expect(res.kyCoChungCu).toEqual([]);
-    expect(res.soRuleChuaDuNguon).toBeGreaterThan(0);
+    expect(() =>
+      layChungCuTungRuleNguonQ11(
+        section(LoaiCongViec.CAU_PHUC),
+        [ruleCode(MaYeuTo.KIEP_SAT)],
+        corrupted,
+        d.canChi,
+        chiThang,
+      ),
+    ).toThrow('Mục Q11 đã khóa không còn đúng toàn văn');
   });
 
   it('a month-changing Jie in each of three zones prohibits ALL whole-day Q6 monthly traces', () => {
@@ -225,14 +230,16 @@ describe('D4: ONE oracle-locked Q6 monthly factor registry → all 73 original Q
     const rule = ruleCode(MaYeuTo.KIEP_SAT);
     const contaminated = { ...rule, nguon: [...rule.nguon, { ...rule.nguon[0]!, quyen: 10 }] };
     const d = context(date);
-    const proof = layChungCuTungRuleNguonQ11(
-      section(LoaiCongViec.CAU_PHUC),
-      [contaminated],
-      d.factorList,
-      d.canChi,
-      { chiThangTheoTiet: d.month, tietKhiDoiChiThangTrongNgay: [] },
-    );
-    expect(proof.kyCoChungCu).toEqual([]);
-    expect(proof.soRuleChuaDuNguon).toBe(1);
+    // Keep the complete source contract intact except for this one
+    // deliberately borrowed Q10 reference: the compiler must reject it.
+    const complete = rules
+      .layQuyTac(LoaiCongViec.CAU_PHUC)
+      .map((r) => (r.ma === rule.ma ? contaminated : r));
+    expect(() =>
+      layChungCuTungRuleNguonQ11(section(LoaiCongViec.CAU_PHUC), complete, d.factorList, d.canChi, {
+        chiThangTheoTiet: d.month,
+        tietKhiDoiChiThangTrongNgay: [],
+      }),
+    ).toThrow(/Q11/);
   });
 });

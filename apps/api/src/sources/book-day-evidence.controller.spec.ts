@@ -161,6 +161,7 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     const proof = data.chiTietMucDaChon!;
     expect(data.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).toEqual([
       'Q11:SECTION_01', // 16 Hán Yi including one Hán-only 福生, 2 Ji, source-only conclusion
+      'Q11:SECTION_03', // source-only 12 Yi/14 Ji; inherited Q10 still no day verdict
       'Q11:SECTION_07',
       'Q11:SECTION_10',
       'Q11:SECTION_11',
@@ -2154,7 +2155,7 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
     >;
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanNen).toBe('宜成日開日');
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanKy).toBe('忌無');
-    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(36);
+    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(37);
     expect(fullResponse.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
       'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
     );

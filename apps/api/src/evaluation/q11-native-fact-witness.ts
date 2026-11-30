@@ -51,6 +51,7 @@ import { timLyDoChuaDuNguPhapChoRuleNguonQ11 } from './q11-source-grammar-bounda
 import {
   chungNhanTronMenhDeNguonQ11,
   gopDiDanhDuongTinhNguonQ11,
+  laMaRulePhoChuQ10CauPhucCauTu,
   ChungNhanTronMenhDeNguonQ11,
 } from './q11-original-section-closure';
 
@@ -524,6 +525,10 @@ export function layChungCuTungRuleNguonQ11(
       );
     const actualFor = (traces: readonly DauVetYeuToNguonQ11[]) =>
       traces
+        // A Q10 carryover or preceding-note token is not a standalone
+        // original Q11 clause. Its exact identity/provenance is already
+        // checked by the whole-text compiler before this comparison.
+        .filter((trace) => !laMaRulePhoChuQ10CauPhucCauTu(muc.maMucNguon, trace.maRule))
         .map((trace) =>
           trace.loaiDieuKien === 'TRUC'
             ? 'TRUC:' + trace.maTruc
@@ -558,7 +563,12 @@ export function layChungCuTungRuleNguonQ11(
         JSON.stringify(expectedFor(chungNhanTronMenhDeNguon.cacMenhDeNen)) ||
       JSON.stringify(actualFor(ky)) !==
         JSON.stringify(expectedFor(chungNhanTronMenhDeNguon.cacMenhDeKy)) ||
-      soRuleChuaDuNguon !== 0 ||
+      soRuleChuaDuNguon !==
+        (muc.maMucNguon === 'Q11:SECTION_02'
+          ? 3 // Tứ Ly/Tứ Tuyệt/Hối: only Q10 supplements, never original Q11 words
+          : muc.maMucNguon === 'Q11:SECTION_03'
+            ? 5 // all five inherited from the preceding §2 note, absent from §3 own text
+            : 0) ||
       (chungNhanTronMenhDeNguon.daKhoaToanBoMucQ11TrongNgay && soRuleChuaDuPhuongPhap !== 0)
     ) {
       throw new Error(
