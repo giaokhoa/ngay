@@ -278,6 +278,7 @@ describe('D4 three COMPLETE bilingual Q11 original-source sections through ONE m
         'Q11:SECTION_67',
         'Q11:SECTION_69',
         'Q11:SECTION_70',
+        'Q11:SECTION_72',
         'Q11:SECTION_73',
       ]);
       for (const n of [59, 64]) {
@@ -520,6 +521,7 @@ describe('D4 three COMPLETE bilingual Q11 original-source sections through ONE m
       'Q11:SECTION_59',
       'Q11:SECTION_64',
       'Q11:SECTION_67',
+      'Q11:SECTION_72',
       'Q11:SECTION_73',
     ]);
     expect(cert.every((x) => x.daKhoaToanBoMucQ11 === false)).toBe(true);

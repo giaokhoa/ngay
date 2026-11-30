@@ -162,7 +162,7 @@ describe('D4 Q11 §58 補垣塞穴 Vá tường, lấp hố: two original Yi, tw
         r = row(b),
         cert = r.chungNhanTronMenhDeNguon!;
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(64);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(65);
       expect(r.nenCoChungCu).toEqual([]);
       expect(r.kyCoChungCu).toEqual([]);
       expect(cert.cacMenhDeNen).toHaveLength(2);

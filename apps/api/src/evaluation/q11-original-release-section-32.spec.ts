@@ -251,7 +251,7 @@ describe('D4 Q11 §32 解除 Giải trừ: Hán 12 Yi/15 Ji, Vietnamese extra �
         b = bundle(d),
         cert = row(b).chungNhanTronMenhDeNguon!;
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(64);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(65);
       expect(cert.cacMenhDeNen.map((x) => x.chuHan)).toEqual(yi);
       expect(cert.cacMenhDeKy.map((x) => x.chuHan)).toEqual(ji);
       expect(cert.duocKetLuanNgay).toBe(false);

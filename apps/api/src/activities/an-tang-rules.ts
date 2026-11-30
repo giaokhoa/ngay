@@ -23,7 +23,7 @@ const NGUON_Q11: readonly ThamChieuNguon[] = [
     quyen: 11,
     muc: '安葬',
     tenGoc: '安葬',
-    ghiChu: 'Hán Q11 khớp exact 8 宜 / 16 忌 của bản Việt.',
+    ghiChu: 'WYG_011-25b: Hán Q11 khớp exact 8 宜 / 16 忌 của bản Việt.',
     daXacMinh: true,
   },
 ];
