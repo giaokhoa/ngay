@@ -22,7 +22,7 @@ const NGUON_Q11: readonly ThamChieuNguon[] = [
     muc: '整容剃頭',
     tenGoc: '整容剃頭',
     daXacMinh: true,
-    ghiChu: 'WYG_011-16a: 宜除日解神除神; 忌月建月破劫煞災煞月煞月刑月厭丁日每月十二日十五日.',
+    ghiChu: 'WYG_011-15b: 宜除日解神除神; 忌月建月破劫煞災煞月煞月刑月厭丁日每月十二日十五日.',
   },
 ];
 
