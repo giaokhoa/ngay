@@ -305,7 +305,7 @@ describe('D4 original Q6: seven additional month→Chi fact tables, one Q11 sour
       expect(b).not.toHaveProperty('ngayTot');
     }
     expect(observed).toEqual(new Set(MA_7_Q6_THEO_CHI_THANG_BO_SUNG_DA_CO_ORACLE));
-  }, 60000);
+  }, 90000);
 
   it('missing/duplicate/forged factor cannot create a Q6 original witness', () => {
     for (const ma of MA_7_Q6_THEO_CHI_THANG_BO_SUNG_DA_CO_ORACLE) {

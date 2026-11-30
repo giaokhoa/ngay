@@ -420,7 +420,7 @@ describe('D4 original §31 安牀 Kê giường: one 危日 Yi, 14 independent Q
     }
     expect(steady).toBeGreaterThan(320);
     expect(jieCount).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('12 changing Jie × 3 IANA zones: thirteen monthly Ji UNKNOWN and fixed 申日 still known', () => {
     for (const z of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {

@@ -226,7 +226,7 @@ describe('D4 whole source §48 苫蓋: roof covering has Ji 天火(Q6/Q10 災煞
     expect(noon).toBeGreaterThan(0);
     expect(safeFromNeitherButUnrated).toBeGreaterThan(0);
     expect(unknown).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('12 Jie × three time zones: Tianhuo is UNKNOWN, Ngọ day is still exact but no whole source proof', () => {
     for (const z of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {

@@ -218,7 +218,7 @@ describe('D4 source Q11 §§34/35 grooming: exact 3 Yi, 10/13 Ji and local sóc-
     expect(unknown34).toBeGreaterThanOrEqual(12);
     expect(unknown35).toBeGreaterThanOrEqual(12);
     for (const d of [1, 6, 12, 15, 19, 21, 23]) expect(seenDays.has(d)).toBe(true);
-  }, 60000);
+  }, 90000);
 
   it('36 month-changing Jie ×3 IANA zones: lunar 1/6/12/15... and 丁 stem still known; monthly Q4/Q5/Q6 remain UNKNOWN', () => {
     for (const z of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'])

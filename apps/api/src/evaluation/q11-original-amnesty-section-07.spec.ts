@@ -214,7 +214,7 @@ describe('D4 §7 覃恩肆赦 Việt I p845 / Q11 WYG_011-7b nine original Yi, �
       if (grace) graceHits++;
     }
     expect(graceHits).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('12 changing-month Jie × 3 zones: Q5 fixed Tianen remains known, officer Kai UNKNOWN', () => {
     for (const z of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {

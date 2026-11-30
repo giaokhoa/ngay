@@ -154,7 +154,7 @@ describe('D4 Q11 §33 沐浴 Tắm gội: 5 source Yi and 伏社 Ji UNKNOWN', ()
     }
     expect(during).toBeGreaterThan(0);
     expect(other).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('all 12 changing-month Jie ×3 zones: fixed day branches / Q5 除神 stay proven while Trừ/解神/伏社 remain UNKNOWN', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'])

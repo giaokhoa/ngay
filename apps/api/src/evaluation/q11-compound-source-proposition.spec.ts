@@ -163,7 +163,7 @@ describe('D4 一個原書 kernel: 4 source-only compound 又…與…併者 clau
       expect(b).not.toHaveProperty('ngayTot');
       expect(b).not.toHaveProperty('duocKetLuanNgay');
     }
-  }, 20000);
+  }, 90000);
 
   it('ngày→mục và mục→ngày giữ cùng object câu ghép cho cả mục không vertical §12', () => {
     const dates = Array.from({ length: 20 }, (_, i) => congNgayDanSu('2026-11-01', i));

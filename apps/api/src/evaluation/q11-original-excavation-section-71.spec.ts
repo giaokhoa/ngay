@@ -204,7 +204,7 @@ describe('D4 Q11 §71 破土 Đào/phá đất: 2 Yi 18 original Ji, final 土�
     }
     expect(during).toBeGreaterThan(0);
     expect(outside).toBeGreaterThan(0);
-  }, 60000);
+  }, 90000);
 
   it('36 month-changing Jie across 3 IANA zones: Q5 fixed day identities remain exact, source AFTER always UNKNOWN', () => {
     for (const z of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'])

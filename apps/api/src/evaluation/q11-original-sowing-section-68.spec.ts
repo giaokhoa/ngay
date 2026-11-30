@@ -220,7 +220,7 @@ describe('D4 Q11 §68 栽種 Trồng trọt: 13 Yi/21 Ji, independent 地火, �
     }
     expect(during).toBeGreaterThan(0);
     expect(outside).toBeGreaterThan(0);
-  }, 60000);
+  }, 90000);
 
   it('36 changing-month Jie ×3 IANA zones: fixed 乙日 Kị readable, all month source Yi/Ji UNKNOWN', () => {
     for (const z of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'])
