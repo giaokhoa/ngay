@@ -78,6 +78,22 @@ describe('D1.5 — yêu cầu ngữ cảnh riêng theo luồng tuyển trạch',
     expect(result.biChanNguon).toBe(true);
   });
 
+  it('không chọn ngầm một năm sinh khi Q33 nhận nhiều bản ghi cùng vai trò', () => {
+    const result = kiemTraBoiCanhTuyenTrach(HO_SO_TU_TAO_CHUYEN_SAU, {
+      luong: 'TUYEN_TRACH_CHUYEN_SAU',
+      timezone: 'Asia/Ho_Chi_Minh',
+      khoang: { tuNgay: '2026-12-01', denNgay: '2026-12-20' },
+      nguoiLienQuan: [
+        { vaiTro: 'CHU_NHA', namSinh: 1978 },
+        { vaiTro: 'CHU_NHA', namSinh: 1982 },
+      ],
+      viTri: { long: 'L', son: 'S', huong: 'H' },
+    });
+    expect(result.loiCauTruc).toContain('Vai trò CHU_NHA bị lặp: không thể chọn ngầm năm sinh');
+    expect(result.thieuYeuCau).toEqual([]);
+    expect(result.biChanNguon).toBe(true);
+  });
+
   it('không chấp nhận ngày không tồn tại, khoảng đảo, TZ không hợp lệ, năm sinh sai', () => {
     const result = kiemTraBoiCanhTuyenTrach(HO_SO_TU_TAO_CHUYEN_SAU, {
       luong: 'TUYEN_TRACH_CHUYEN_SAU',

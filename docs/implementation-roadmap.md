@@ -127,6 +127,8 @@ chưa có nguồn và thiếu ngữ cảnh. Không tự quy thành trọng số.
 
 **D1/D4 WEB CONTRACT (30/11/2026):** [web kiểm fail-closed trạng thái kết luận sách ba trục nếu API cung cấp field](research/d1-d4-web-book-outcome-guard.md), hiển thị chưa kết luận trong trình tra chứng cứ Q11; giữ backward compatibility cho fixtures cũ, chưa chứng nhận full oracle.
 
+**D1.5–D1.7 CONTEXT→OUTCOME (30/11/2026):** [Cổng đánh giá input Q33 và outcome ba trục source-locked](research/d1-d5-context-outcome-adapter.md) phân biệt lỗi cấu trúc, thiếu ngữ cảnh và thiếu nguồn/oracle; kiểm tra ngày Q11, revision Q10/Q11, chặn vai trò trùng, không chọn ngầm năm sinh. Chưa nối searchCandidates, không mở phán Nên/Kị.
+
 ## D2 — Chuyển phần tính và bảng sách theo năng lực dùng chung (P0)
 
 **Chỉ code phần cần thiết cho D5 trước**, nhưng thiết kế đủ mở

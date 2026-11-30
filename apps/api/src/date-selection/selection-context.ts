@@ -151,12 +151,31 @@ export function kiemTraBoiCanhTuyenTrach(
     }
   }
 
+  // Q33 uses the year of one specific role, not an arbitrary first entry.
+  // A duplicate role makes the identity ambiguous even when the years match.
+  const vaiTroDaGap = new Set<VaiTroLienQuan>();
   for (const nguoi of boiCanh.nguoiLienQuan ?? []) {
+    if (!['CHU_NHA', 'NGUOI_MAT', 'TE_CHU'].includes(nguoi.vaiTro)) {
+      loiCauTruc.push('Vai trò tương chủ không hợp lệ');
+      continue;
+    }
+    if (vaiTroDaGap.has(nguoi.vaiTro)) {
+      loiCauTruc.push('Vai trò ' + nguoi.vaiTro + ' bị lặp: không thể chọn ngầm năm sinh');
+    }
+    vaiTroDaGap.add(nguoi.vaiTro);
     if (
       nguoi.namSinh !== undefined &&
       (!Number.isInteger(nguoi.namSinh) || nguoi.namSinh < 1 || nguoi.namSinh > 9999)
     ) {
-      loiCauTruc.push(`Năm sinh không hợp lệ cho vai trò ${nguoi.vaiTro}`);
+      loiCauTruc.push('Năm sinh không hợp lệ cho vai trò ' + nguoi.vaiTro);
+    }
+  }
+  // Blank or whitespace-only coordinates are absent input, not valid places.
+  // Keep Long, Sơn, Hướng as distinct source-level concepts (Q33/Q34).
+  for (const key of ['long', 'son', 'huong'] as const) {
+    const value = boiCanh.viTri?.[key];
+    if (value !== undefined && (typeof value !== 'string' || !value.trim())) {
+      loiCauTruc.push('Vị trí ' + key.toUpperCase() + ' không hợp lệ');
     }
   }
 
