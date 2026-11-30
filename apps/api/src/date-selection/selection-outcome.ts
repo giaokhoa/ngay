@@ -1,4 +1,8 @@
 import { ThamChieuNguon } from '../sources/source-reference';
+import { DANH_MUC_73_DUNG_SU_Q11 } from '../sources/hiep-ky-q11-73-sections';
+import { HO_SO_MUC_DUNG_SU_LIEN_KET } from '../sources/hiep-ky-q10-q11-canonical';
+import { MUC_NGUON_PHO_CHU_Q10 } from '../sources/hiep-ky-q10-pho-chu';
+import { thamDinhRuleHiepKy } from '../sources/hiep-ky-rule-admission';
 
 /** 3 trục độc lập: đã đủ chứng cứ? đã phô chú gì? có được chọn không? */
 export type TrangThaiChungMinh =
@@ -123,4 +127,57 @@ export function ketQuaChuaDuCanCu(
       gioiHanPhamVi,
     },
   };
+}
+
+/**
+ * Publication gate, separate from the three-axis SHAPE validator above.
+ * A test fixture may be internally consistent while having no actual
+ * book oracle; treating shape-valid as book-certified is unsafe.
+ *
+ * Source-only/unknown results are publishable as explicitly undecided.
+ * A final Yi/Ji, KHONG_CHU, selected or rejected day needs a real
+ * Q10 admission AND a same-day Q11/Q10 full-rule kernel certificate.
+ * The latter does not yet exist; this gate deliberately fails closed.
+ */
+export function kiemTraKetQuaLuanHiepKyTruocCongBo(ketQua: KetQuaLuanHiepKy): readonly string[] {
+  const loi = [...kiemTraKetQuaLuanHiepKy(ketQua)];
+  const coDanhMucQ11 =
+    DANH_MUC_73_DUNG_SU_Q11.some((muc) => muc.maMucNguon === ketQua.maDungSu) ||
+    HO_SO_MUC_DUNG_SU_LIEN_KET.some((muc) => muc.ma === ketQua.maDungSu);
+  if (!coDanhMucQ11) loi.push('Mã Dụng sự chưa khớp Q11 canonical hay 73 mục nguồn gốc');
+
+  const coPhanQuyetSach =
+    ketQua.trangThaiChungMinh === 'DA_KHOA_TRONG_PHAM_VI' ||
+    ketQua.phoChu.loai !== 'CHUA_KET_LUAN' ||
+    ketQua.khaNangTuyenChon === 'DU_DIEU_KIEN_TRONG_PHAM_VI' ||
+    ketQua.khaNangTuyenChon === 'BI_LOAI_TRONG_PHAM_VI';
+  if (!coPhanQuyetSach) return loi;
+
+  const maQ10 = [
+    ...new Set([
+      ...ketQua.bangChung.quyTacQ10,
+      ...(ketQua.phoChu.loai === 'CHUA_KET_LUAN' ? [] : ketQua.phoChu.quyTacQ10),
+    ]),
+  ];
+  if (!maQ10.length) loi.push('Phô chú/chọn ngày thiếu mệnh đề Q10 đã thẩm định');
+  for (const ma of maQ10) {
+    const xetNguon = thamDinhRuleHiepKy({
+      ma: 'CONG_BO_KET_LUAN_HIEP_KY',
+      maMucNguon: ma,
+      mucDich: 'KICH_HOAT',
+    });
+    if (!xetNguon.duocKichHoat) {
+      loi.push(`Q10 ${ma} chưa được nạp làm oracle: ${xetNguon.lyDoChan.join('; ')}`);
+    }
+  }
+  const chuaCoOracle = MUC_NGUON_PHO_CHU_Q10.filter(
+    (item) => item.trangThai !== 'DA_TEST_ORACLE' || !item.maOracleTests?.length,
+  );
+  if (chuaCoOracle.length > 0) {
+    loi.push(`Chưa khóa phép cân và ngoại lệ Q10: ${chuaCoOracle.length}/31 khoản chưa có oracle`);
+  }
+  // No caller-supplied "verified" flag can replace the real D4 per-day
+  // Q11+Q10 kernel. Remove this guard only WITH its independent oracle gate.
+  loi.push('Chưa có chứng nhận Q11/Q10 sau cân theo đúng ngày và Dụng sự để công bố');
+  return loi;
 }
