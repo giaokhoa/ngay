@@ -495,6 +495,7 @@ export function layChungCuTungRuleNguonQ11(
     tietKhiDoiChiThangTrongNgay: chiThang?.tietKhiDoiChiThangTrongNgay ?? ['THIEU_NGUON_CHI_THANG'],
     canChiNgay,
     yeuTo,
+    ngayAm, // SAME verified lunar civil-day witness as original raw source rules
   });
   if (chungNhanTronMenhDeNguon) {
     // Completeness is a FULL original-source claim: compare EACH admitted
@@ -516,7 +517,9 @@ export function layChungCuTungRuleNguonQ11(
                   ? 'CHI_NGAY:' + clause.chi
                   : clause.loai === 'CAN_NGAY'
                     ? 'CAN_NGAY:' + clause.can
-                    : 'CHUA_KHOA:' + clause.maDieuKienNguon,
+                    : clause.loai === 'NGAY_AM'
+                      ? 'NGAY_AM:' + clause.ngay
+                      : 'CHUA_KHOA:' + clause.maDieuKienNguon,
           ),
       );
     const actualFor = (traces: readonly DauVetYeuToNguonQ11[]) =>
@@ -530,7 +533,9 @@ export function layChungCuTungRuleNguonQ11(
                 ? 'CHI_NGAY:' + trace.maChiNgay
                 : trace.loaiDieuKien === 'CAN_NGAY'
                   ? 'CAN_NGAY:' + trace.maCanNgay
-                  : 'OTHER:' + trace.maRule,
+                  : trace.loaiDieuKien === 'NGAY_AM'
+                    ? 'NGAY_AM:' + trace.maNgayAm
+                    : 'OTHER:' + trace.maRule,
         )
         .sort();
     if (!muc.maVerticalHienTai) {

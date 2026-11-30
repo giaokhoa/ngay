@@ -9,6 +9,8 @@ import { QUY_TAC_SUA_BUONG_SAN_PHU } from '../activities/sua-buong-san-phu-rules
 import { QUY_TAC_MO_KHO_XUAT_HANG_TIEN } from '../activities/mo-kho-xuat-hang-tien-rules';
 import { QUY_TAC_TRANG_TRI_TUONG } from '../activities/trang-tri-tuong-rules';
 import { QUY_TAC_TE_TU } from '../activities/te-tu-rules';
+import { QUY_TAC_CHINH_DUNG_CAT_TOC } from '../activities/chinh-dung-cat-toc-rules';
+import { QUY_TAC_SUA_MONG_TAY_CHAN } from '../activities/sua-mong-tay-chan-rules';
 import { QUY_TAC_DONG_THO, QUY_TAC_SUA_CUNG_THAT } from '../activities/earthwork-rules';
 import { QUY_TAC_QUAN_DAI } from '../activities/quan-dai-rules';
 import { QUY_TAC_MAY_DO } from '../activities/may-do-rules';
@@ -323,6 +325,8 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
     // can carry full-clause proof; all other Q11 headings MUST remain null.
     const bookContracts: Readonly<Record<string, readonly QuyTacDungSu[]>> = {
       'Q11:SECTION_01': QUY_TAC_TE_TU, // 16 Yi: 15 bilingual + one Hán-only 福生 (Q6 corroboration); two Ji
+      'Q11:SECTION_34': QUY_TAC_CHINH_DUNG_CAT_TOC, // 3 Yi/10 Ji with 12,15 lunar days
+      'Q11:SECTION_35': QUY_TAC_SUA_MONG_TAY_CHAN, // 3 Yi/13 Ji with 1,6,15,19,21,23 lunar days
       'Q11:SECTION_04': [], // 上冊進表章 one unknown 臨日 Yi
       'Q11:SECTION_05': [], // 上表章 adds 月空/解神 Q5, 臨日 still unknown
       'Q11:SECTION_06': [], // ban chiếu: 8 independent Yi + 1 joined group
@@ -390,6 +394,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
           tietKhiDoiChiThangTrongNgay: q10.ngay.tietKhiDoiChiThangTrongNgay,
           canChiNgay,
           yeuTo: factors,
+          ngayAm, // independent verification of SAME lunar source witness
         })
       : null;
     if (JSON.stringify(row.chungNhanTronMenhDeNguon) !== JSON.stringify(expectedWholeSource)) {
@@ -410,7 +415,9 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
                   ? 'CHI_NGAY:' + c.chi
                   : c.loai === 'CAN_NGAY'
                     ? 'CAN_NGAY:' + c.can
-                    : 'CHUA_KHOA:' + c.maDieuKienNguon,
+                    : c.loai === 'NGAY_AM'
+                      ? 'NGAY_AM:' + c.ngay
+                      : 'CHUA_KHOA:' + c.maDieuKienNguon,
           )
           .sort();
       const actual = (traces: readonly (typeof row.nenCoChungCu)[number][]) =>
@@ -424,7 +431,9 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
                   ? 'CHI_NGAY:' + c.maChiNgay
                   : c.loaiDieuKien === 'CAN_NGAY'
                     ? 'CAN_NGAY:' + c.maCanNgay
-                    : 'OTHER:' + c.maRule,
+                    : c.loaiDieuKien === 'NGAY_AM'
+                      ? 'NGAY_AM:' + c.maNgayAm
+                      : 'OTHER:' + c.maRule,
           )
           .sort();
       if (

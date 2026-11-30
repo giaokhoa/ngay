@@ -134,16 +134,19 @@ describe('D4 Q11: ngày âm theo Sóc địa phương là chứng cứ nguyên b
       .layQuyTac(LoaiCongViec.CHINH_DUNG_CAT_TOC)
       .find((r) => r.dieuKien.loai === 'NGAY_AM' && r.dieuKien.ngay === 15)!;
     const source = [...rule.nguon, { ...rule.nguon[0]!, quyen: 10 }];
-    const proof = layChungCuTungRuleNguonQ11(
-      muc(34),
-      [{ ...rule, nguon: source }],
-      [],
-      lich.tinhCanChiNgay(date),
-      undefined,
-      bundle(date).ngayAm,
-    );
-    expect(proof.kyCoChungCu).toEqual([]);
-    expect(proof.soRuleChuaDuNguon).toBe(1);
+    // §34 source certificate now requires ALL 13 original Yi/Ji rules.
+    // A forged Q10 lunar reference on one borrowed rule is rejected
+    // outright, never downgraded to partial raw original evidence.
+    expect(() =>
+      layChungCuTungRuleNguonQ11(
+        muc(34),
+        [{ ...rule, nguon: source }],
+        [],
+        lich.tinhCanChiNgay(date),
+        undefined,
+        bundle(date).ngayAm,
+      ),
+    ).toThrow('Mục Q11 đã khóa không còn đúng toàn văn');
   });
 
   it('giữ một lượt tính thần sát cho Q10/Q11; ngày âm không tự sinh phán Nên/Kị cuối', () => {

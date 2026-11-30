@@ -105,9 +105,12 @@ describe('D4 Q11: Can và Chi ngày thực, chứng cứ gốc từng rule, khô
       .layQuyTac(LoaiCongViec.CHINH_DUNG_CAT_TOC)
       .find((r) => r.dieuKien.loai === 'CAN_NGAY' && r.dieuKien.can === ThienCan.DINH)!;
     const fake = { ...rule, nguon: [...rule.nguon, { ...rule.nguon[0]!, quyen: 10 }] };
-    const result = layChungCuTungRuleNguonQ11(muc(34), [fake], [], lich.tinhCanChiNgay(date));
-    expect(byCondition(result.kyCoChungCu, 'CAN_NGAY')).toEqual([]);
-    expect(result.soRuleChuaDuNguon).toBe(1);
+    // §34 now has an exact WHOLE original certificate. The forged
+    // one-rule subset + injected Q10 reference must FAIL CLOSED before
+    // any lesser individual-rule witness could be returned.
+    expect(() =>
+      layChungCuTungRuleNguonQ11(muc(34), [fake], [], lich.tinhCanChiNgay(date)),
+    ).toThrow('Mục Q11 đã khóa không còn đúng toàn văn');
   });
 
   it('ngày đổi Chi tháng Lập Xuân không làm mất dữ kiện CAN/CHI của ngày dân sự', () => {

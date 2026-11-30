@@ -1,5 +1,7 @@
 import { QuyTacDungSu, TacDongDungSu } from '../activities/activity-rule';
 import { CanChi } from '../calendar/domain/sexagenary-cycle';
+import { soSanhNgayDanSu } from '../calendar/civil-date';
+import type { ChungCuNgayAmQ11 } from './q11-native-fact-witness';
 import { DIA_CHI_THEO_THU_TU, DiaChi } from '../calendar/domain/earthly-branch';
 import { ThienCan } from '../calendar/domain/heavenly-stem';
 import { ThapNhiTruc } from '../calendar/domain/twelve-officer';
@@ -45,6 +47,7 @@ export type MenhDeGocQ11 =
   | { chuHan: string; loai: 'YEU_TO'; maYeuTo: MaYeuTo }
   | { chuHan: string; loai: 'CHI_NGAY'; chi: DiaChi }
   | { chuHan: string; loai: 'CAN_NGAY'; can: ThienCan }
+  | { chuHan: string; loai: 'NGAY_AM'; ngay: number }
   | { chuHan: string; loai: 'THO_VUONG'; maDieuKienNguon: string }
   | { chuHan: string; loai: 'CHUA_KHOA'; maDieuKienNguon: string };
 
@@ -283,6 +286,23 @@ const HON_NHAN_KY_CO_BAN_Q11: readonly MenhDeGocQ11[] = Object.freeze([
   { chuHan: '八專', loai: 'YEU_TO', maYeuTo: MaYeuTo.BAT_CHUYEN },
 ]);
 
+// §34 / §35: same original three Yi; seven shared Ji, with
+// different 丁 stem and lunar-calendar-day suffixes.
+const NGUON_NEN_CHAM_SOC_Q11: readonly MenhDeGocQ11[] = Object.freeze([
+  { chuHan: '除日', loai: 'TRUC', truc: ThapNhiTruc.TRU },
+  { chuHan: '解神', loai: 'YEU_TO', maYeuTo: MaYeuTo.GIAI_THAN },
+  { chuHan: '除神', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_LY },
+]);
+const NGUON_KY_CHAM_SOC_CHUNG_Q11: readonly MenhDeGocQ11[] = Object.freeze([
+  { chuHan: '月建', loai: 'TRUC', truc: ThapNhiTruc.KIEN },
+  { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
+  { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
+  { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+  { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+  { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
+  { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+]);
+
 const NGUON_NEN_CUNG_TE_Q11: readonly MenhDeGocQ11[] = Object.freeze([
   ...NGUON_NEN_HANH_CHINH_CHUNG_Q11.slice(0, 9),
   { chuHan: '天巫', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_VU },
@@ -310,6 +330,42 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     dieuKienKy: [
       { chuHan: '天狗', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_CAU },
       { chuHan: '寅日', loai: 'CHI_NGAY', chi: DiaChi.DAN },
+    ],
+  },
+  {
+    // Hán WYG_011-15b and Việt vol I p853/PDF860.
+    maMucNguon: 'Q11:SECTION_34',
+    tieuDeHan: '整容剃頭',
+    trangHanMoDau: '15b',
+    trangViet: 853,
+    nenHan: '宜除日解神除神',
+    kyHan: '忌月建月破劫煞災煞月煞月刑月厭丁日每月十二日十五日',
+    phepBienDich: 'RULE_GOC',
+    dieuKienNen: NGUON_NEN_CHAM_SOC_Q11,
+    dieuKienKy: [
+      ...NGUON_KY_CHAM_SOC_CHUNG_Q11,
+      { chuHan: '丁日', loai: 'CAN_NGAY', can: ThienCan.DINH },
+      { chuHan: '十二日', loai: 'NGAY_AM', ngay: 12 },
+      { chuHan: '十五日', loai: 'NGAY_AM', ngay: 15 },
+    ],
+  },
+  {
+    // Hán WYG_011-16a and Việt vol I p853/PDF860.
+    maMucNguon: 'Q11:SECTION_35',
+    tieuDeHan: '整手足甲',
+    trangHanMoDau: '16a',
+    trangViet: 853,
+    nenHan: '宜除日解神除神',
+    kyHan: '忌月建月破劫煞災煞月煞月刑月厭每月一日六日十五日十九日二十一日二十三日',
+    phepBienDich: 'RULE_GOC',
+    dieuKienNen: NGUON_NEN_CHAM_SOC_Q11,
+    dieuKienKy: [
+      ...NGUON_KY_CHAM_SOC_CHUNG_Q11,
+      ...([1, 6, 15, 19, 21, 23] as const).map((day, index) => ({
+        chuHan: (['一日', '六日', '十五日', '十九日', '二十一日', '二十三日'] as const)[index]!,
+        loai: 'NGAY_AM' as const,
+        ngay: day,
+      })),
     ],
   },
   {
@@ -1764,6 +1820,7 @@ export interface BoiCanhChungNhanGocQ11 {
   canChiNgay: Readonly<CanChi>;
   /** Canonical ONE factor pass reused from the same Q10/Q11 day bundle. */
   yeuTo?: readonly YeuToNgay[];
+  ngayAm?: Readonly<ChungCuNgayAmQ11>; // SAME local sóc-derived calendar witness; no new lunar engine
 }
 
 /** Verify both a positive and a NEGATIVE factor predicate from source
@@ -2971,6 +3028,29 @@ function chungNhanDieuKien(
       ),
     };
   }
+  if (item.loai === 'NGAY_AM') {
+    // Q11 每月十二日、十五日 etc use the SAME local civil day
+    // containing sóc as lunar 1, not a second lunar ephemeris.
+    const lunar = context?.ngayAm;
+    if (!lunar) return { ...item, ketQuaDieuKien: 'CHUA_DU_CHUNG_CU' };
+    if (
+      !Number.isInteger(lunar.ngayTrongThang) ||
+      lunar.ngayTrongThang < 1 ||
+      lunar.ngayTrongThang > 30 ||
+      !lunar.ngayDanSu ||
+      !lunar.ngaySoc ||
+      !lunar.ngaySocKeTiep ||
+      !lunar.muiGio ||
+      soSanhNgayDanSu(lunar.ngayDanSu, lunar.ngaySoc) + 1 !== lunar.ngayTrongThang ||
+      soSanhNgayDanSu(lunar.ngayDanSu, lunar.ngaySocKeTiep) >= 0
+    )
+      throw new Error('Q11 số ngày âm không khớp nguồn Sóc bản lịch chung');
+    return {
+      ...item,
+      ketQuaDieuKien:
+        lunar.ngayTrongThang === item.ngay ? 'KHOP_DIEU_KIEN' : 'KHONG_KHOP_DIEU_KIEN',
+    };
+  }
   if (item.loai === 'CAN_NGAY') {
     // Day stem stays constant across a monthly Jie. It is NOT a Q6
     // month-based factor and must never be made UNKNOWN at the boundary.
@@ -3474,9 +3554,11 @@ export function chungNhanTronMenhDeNguonQ11(
               ? rule.dieuKien.loai === 'CHI_NGAY' && rule.dieuKien.chi === c.chi
               : c.loai === 'CAN_NGAY'
                 ? rule.dieuKien.loai === 'CAN_NGAY' && rule.dieuKien.can === c.can
-                : c.loai === 'THO_VUONG'
-                  ? rule.dieuKien.loai === 'THO_VUONG'
-                  : false),
+                : c.loai === 'NGAY_AM'
+                  ? rule.dieuKien.loai === 'NGAY_AM' && rule.dieuKien.ngay === c.ngay
+                  : c.loai === 'THO_VUONG'
+                    ? rule.dieuKien.loai === 'THO_VUONG'
+                    : false),
     );
     if (expected) {
       const identity =
@@ -3492,7 +3574,9 @@ export function chungNhanTronMenhDeNguonQ11(
               ? expected.chi
               : expected.loai === 'CAN_NGAY'
                 ? expected.can
-                : expected.maDieuKienNguon);
+                : expected.loai === 'NGAY_AM'
+                  ? expected.ngay
+                  : expected.maDieuKienNguon);
       if (seenOriginalClauses.has(identity)) {
         throw new Error('Q11 trùng mệnh đề nguyên thư và bỏ sót mệnh đề khác');
       }
