@@ -85,6 +85,7 @@ import { doiChieuPC13PC14HanhChinhTheoNgay } from './q10-pc13-pc14-administrativ
 import { doiChieuPC17PC20NguonTheoNgay } from './q10-pc17-pc20-source-day-bridge';
 import { doiChieuPC19DiChuyenAnGiuongTheoNgay } from './q10-pc19-relocation-bed-source-day';
 import { doiChieuPC24PC25NguonTheoNgay } from './q10-pc24-pc25-livestock-burial-source-day';
+import { doiChieuPC22ThuongMaiTheoNgay } from './q10-pc22-commercial-source-day';
 
 /**
  * Verifies that a single-day source bundle cannot contradict itself across
@@ -530,6 +531,12 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
         throw new Error('Q11 chứng nhận toàn mục lệch chứng cứ Nên/Kị cùng ngày');
       }
     }
+  }
+  // PC22 transmits NO source-only Ji to a day verdict. PC23 is a
+  // distinct Hán-only, Việt-omitted clause and MUST remain barred.
+  const pc22 = doiChieuPC22ThuongMaiTheoNgay(bundle);
+  if (JSON.stringify(pc22) !== JSON.stringify(bundle.quanHeThuongMaiPC22)) {
+    throw new Error('Q10 PC22 có giả sáu liên kết thương mại hoặc phán quyết phô chú');
   }
   // PC24 uses balanced-no-Ji, PC25 balanced-WITH-Yi; neither
   // has a certified Q10 whole-day ranking. Check against forged output.
