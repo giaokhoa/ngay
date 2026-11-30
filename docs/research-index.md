@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q10 PC21 HAI NGUỒN XÂY DỰNG — 14 TÊN ĐÍCH/13 MỤC Q11:** [Hán WYG_010-75b–76a/Việt p836](research/d4-q10-pc21-construction-group-source-day.md). §44 修造動土 + §45 豎柱上梁 là cụm nguồn chưa khóa AND/OR; 14 đích Hán có 開渠/穿井 cùng §56. Tổng 15 Q11 heading nguyên thư; hai mục §47/§48 có 0 Nghi, giữ alias/glyph khác và Kị Thổ Vượng SAU UNKNOWN. 720 tháng–CanChi, 365 ngày, 36 Jie×3 IANA; **không bỏ Kị/chọn ngày, Q10 0/31**.
+
 > **D4 Q10 PC04–06 NGOẠI LỆ GIỮ KỊ VÀ 8 VIỆC CÁT THẦN:** [Hán WYG_010-73b–74a/Việt p835, tám mục Q11 §28/31/49/50/51/52/53/54](research/d4-q10-pc04-pc06-virtue-ji-exceptions-day.md). PC04 cát thắng, PC05 cát–hung cân, PC06 tám đích và hai ngoại lệ Đức vẫn Kị/Theo Kị không theo Nghi. Dị tự Q10 醖釀 khác chữ Q11 醞釀 nhưng cùng §50. 720 tháng–CanChi, 365 ngày, 36 Jie×3 IANA; không bỏ Kị/chọn ngày, **Q10 0/31**.
 
 > **D4 Q10 PC18 GIÁ THÚ — SÁU ĐÍCH VÀ NGOẠI LỆ KHÔNG RÚT GỌN:** [Q10 Hán WYG_010-75a–75b/Việt p836, Q11 §§18/25/26/27/28/29/31](research/d4-q10-pc18-wedding-exception-source-day.md). Không đảo PC17. Q11 §27 10 Nghi/20 Kị, giữ riêng Bất Tương và năm Kị 亥日/厭對/八專/四忌/四窮; thiếu oracle cân, Đức vẫn Kị và phép từng việc. 720 tháng–CanChi, 365 ngày, 36 Jie×3 IANA. Không lược Kị/chọn ngày, **Q10 0/31**.
