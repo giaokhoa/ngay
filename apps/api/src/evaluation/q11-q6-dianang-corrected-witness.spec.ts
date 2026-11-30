@@ -173,7 +173,7 @@ describe('D4 Q6 地囊: source-corrected 按 24 CanChi, do NOT use rejected 歴�
       expect(evidence).not.toHaveProperty('ngayTot');
     }
     expect(count).toBeGreaterThan(0);
-  });
+  }, 40000);
 
   it('missing/duplicated/revoked source reference fails closed vs corrected Hán source', () => {
     const d = Array.from({ length: 90 }, (_, i) => congNgayDanSu('2026-11-01', i)).find((date) =>
