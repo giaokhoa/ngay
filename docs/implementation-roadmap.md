@@ -168,6 +168,8 @@ Prototype không thay thế verification của engine.
 
 ## D4 — Common kernel và phép ghép trong lõi (P0)
 
+**CỔNG CÔNG BỐ D1.7/D4 (30/11/2026):** [Tách validation cấu trúc ba trục khỏi admission phát hành kết luận sách](research/d1-d4-final-outcome-publication-gate.md); fixture giả lập `DA_KHOA` không được coi là oracle, Q10 0/31 và thiếu chứng nhận Q11 theo ngày luôn chặn Nên/Kị/Không chú/tuyển ngày. Chỉ các kết quả explicit chưa kết luận được trả; **chưa tích hợp compiler/evaluator D4**.
+
 **TIẾN ĐỘ D4 READINESS GATE (29/11/2026):** [Một cổng chung Q10/Q11 ghi rõ nguồn và lý do CHƯA ĐỦ để kết luận ở đúng 73 mục](research/d4-q10-q11-source-readiness-gate.md), phân biệt 31 khoản phô chú Q10 chưa oracle, PC23 bị chặn Hán-only và Q11 chưa đủ nguyên văn; áp cho cả tra ngày→việc và việc→ngày, không cấp ngày tốt.
 
 **BLOCKED_SOURCE: Phục/Xã Quyển 12 (29/11/2026):** [Hán `二社` / Việt Tập I trang in 870 = Mậu gần Xuân/Thu phân, khác cách đếm Mậu thứ năm sau Lập Xuân/Lập Thu trong production](research/d4-q12-two-she-source-discrepancy.md). Đã có bộ so sánh source-only theo năm/múi giờ, không bật PHUC_XA thành Q11 verified; [ADR 0015](decisions/0015-q12-she-date-source-discrepancy.md) khóa không sửa production trước khi giải tie/đối chiếu oracle.
