@@ -16,6 +16,7 @@ import { QUY_TAC_PHA_VO_DAT } from '../activities/pha-vo-dat-rules';
 import { QUY_TAC_TRONG_TROT } from '../activities/trong-trot-rules';
 import { QUY_TAC_DI_CHUYEN } from '../activities/di-chuyen-rules';
 import { QUY_TAC_CUOI_HOI } from '../activities/cuoi-hoi-rules';
+import { QUY_TAC_XUAT_HANH } from '../activities/xuat-hanh-rules';
 import { QUY_TAC_CHINH_DUNG_CAT_TOC } from '../activities/chinh-dung-cat-toc-rules';
 import { QUY_TAC_SUA_MONG_TAY_CHAN } from '../activities/sua-mong-tay-chan-rules';
 import { QUY_TAC_DONG_THO, QUY_TAC_SUA_CUNG_THAT } from '../activities/earthwork-rules';
@@ -332,6 +333,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
     // can carry full-clause proof; all other Q11 headings MUST remain null.
     const bookContracts: Readonly<Record<string, readonly QuyTacDungSu[]>> = {
       'Q11:SECTION_01': QUY_TAC_TE_TU, // 16 Yi: 15 bilingual + one Hán-only 福生 (Q6 corroboration); two Ji
+      'Q11:SECTION_19': QUY_TAC_XUAT_HANH, // Hán 16 Yi/16 Ji; 月厭 Hán-only and Q10 bilateral corroboration
       'Q11:SECTION_27': QUY_TAC_CUOI_HOI, // 10 Yi/20 Ji; Q4 不將 full CanChi sets, 厭對 separate
       'Q11:SECTION_29': QUY_TAC_DI_CHUYEN, // 14 Yi/15 Ji; Q6 驛馬 ≠ 天馬 and 歸忌 independent
       'Q11:SECTION_32': QUY_TAC_GIAI_TRU, // Hán 12 Yi/15 Ji; Việt extra 天願 is excluded by original Q11 + Q10

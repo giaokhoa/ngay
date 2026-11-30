@@ -15,7 +15,7 @@ const NGUON_Q11: readonly ThamChieuNguon[] = [
     quyen: 11,
     trang: 849,
     muc: 'Đế vương xuất hành, sai sứ, xuất hành',
-    tenGoc: '行幸遣使〈出行同〉',
+    tenGoc: '行幸遣使',
     ghiChu:
       'Exact bản Việt có 16 Nên / 15 Kị và không in Nguyệt Yếm trong dòng Kị; không normalize ngầm theo Hán.',
     daXacMinh: true,
@@ -24,9 +24,8 @@ const NGUON_Q11: readonly ThamChieuNguon[] = [
     loaiNguon: LoaiNguon.HAN_BAN,
     quyen: 11,
     muc: '行幸遣使〈出行同〉',
-    tenGoc: '行幸遣使〈出行同〉',
-    ghiChu:
-      'Hán Q11 có thêm 月厭 trong Kị; production giữ discrepancy và bổ sung Nguyệt Yếm từ Q10 Việt.',
+    tenGoc: '行幸遣使',
+    ghiChu: 'WYG_011-11a: Hán Q11 có 月厭 Kị, Việt p849 lược; Q10 Việt p806 độc lập.',
     daXacMinh: true,
   },
 ];
@@ -105,7 +104,19 @@ export const QUY_TAC_XUAT_HANH_BO_SUNG_Q10: readonly QuyTacDungSu[] = [
     congViec: LoaiCongViec.XUAT_HANH,
     dieuKien: Y(MaYeuTo.NGUYET_YEM),
     tacDong: TacDongDungSu.KY,
-    nguon: NGUON_NGUYET_YEM_Q10,
+    // Original Hán Q11 independently attests 月厭 Ji; Việt p849
+    // omits it. TWO Q10 refs corroborate without forging Việt Q11.
+    nguon: [
+      ...NGUON_NGUYET_YEM_Q10,
+      {
+        loaiNguon: LoaiNguon.HAN_BAN,
+        quyen: 11,
+        muc: '行幸遣使〈出行同〉',
+        tenGoc: '行幸遣使',
+        ghiChu: 'WYG_011-11a: 忌月厭; Hán Q11 only, missing Việt Q11 p849.',
+        daXacMinh: true,
+      },
+    ],
   },
 ];
 

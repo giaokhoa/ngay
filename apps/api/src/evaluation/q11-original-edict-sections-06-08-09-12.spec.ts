@@ -312,7 +312,7 @@ describe('D4 Q11 §§6/8/9/12 exact imperial edict source clauses: grouped Yi vs
       const date = congNgayDanSu('2026-01-01', i),
         b = bundle(date);
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(69);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(70);
       for (const c of cases) {
         const r = row(b, c.n),
           cert = r.chungNhanTronMenhDeNguon!;

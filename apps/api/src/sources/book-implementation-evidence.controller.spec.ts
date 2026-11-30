@@ -16,10 +16,10 @@ describe('D8 — public CODE-EVIDENCE audit of one Q11 source registry, not 73 s
     expect(audit.soMucCoCrosswalk).toBe(38);
     expect(audit.soMucChuaCrosswalk).toBe(35);
     expect(audit.soRuleTongTrongCode).toBe(765);
-    expect(audit.soRuleQ11GocDaKhoaTrongCode).toBe(727);
-    expect(audit.soRuleCoPhepDocTrongCode).toBe(717);
+    expect(audit.soRuleQ11GocDaKhoaTrongCode).toBe(759);
+    expect(audit.soRuleCoPhepDocTrongCode).toBe(749);
     expect(audit.soRuleChuaPhepDocTrongCode).toBe(10);
-    expect(audit.soRuleKhongThuocQ11GocTrongCode).toBe(38);
+    expect(audit.soRuleKhongThuocQ11GocTrongCode).toBe(6);
     expect(audit.q10).toEqual({
       soKhoanGoc: 31,
       soKhoanDaCoOracleDayDu: 0,
@@ -50,7 +50,10 @@ describe('D8 — public CODE-EVIDENCE audit of one Q11 source registry, not 73 s
       soRuleChuaPhepDocTrongCode: 1,
       trangThai: 'CO_CROSSWALK_CHUA_DU_73_MUC_ORACLE',
     });
-    expect(section(19).soRuleKhongThuocNguonQ11TrongCode).toBeGreaterThan(0);
+    // §19 is now source-locked by original Hán Q11 and BOTH Q10
+    // independent Nguyệt Yếm refs; no longer 32 unrelated rules.
+    expect(section(19).soRuleKhongThuocNguonQ11TrongCode).toBe(0);
+    expect(section(19).soRuleCoNguonQ11DaKhoaTrongCode).toBe(32);
     expect(section(72).soRuleCoPhepDocTrongCode).toBeGreaterThan(0);
     expect(
       out.muc.every((row) =>
@@ -96,7 +99,7 @@ describe('GET /book/volumes/11/code-evidence-audit — public metadata without D
     const response = await fetch(base + '/book/volumes/11/code-evidence-audit');
     expect(response.status).toBe(200);
     const data = (await response.json()) as ReturnType<typeof ctrl.kiemKe>;
-    expect(data.soRuleCoPhepDocTrongCode).toBe(717);
+    expect(data.soRuleCoPhepDocTrongCode).toBe(749);
     expect(data.q10.maKhoanBiChanNguon).toEqual(['Q10:PHO_CHU_23']);
     expect(data.muc).toHaveLength(73);
     expect((await fetch(base + '/book/volumes/11/sections')).status).toBe(200);

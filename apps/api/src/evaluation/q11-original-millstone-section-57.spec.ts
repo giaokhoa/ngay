@@ -171,7 +171,7 @@ describe('D4 Q11 §57 安碓磑 Đặt cối xay, giã: 2 original Yi + 11 Ji, A
         r = row(b),
         cert = r.chungNhanTronMenhDeNguon!;
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(69);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(70);
       expect(cert.cacMenhDeNen).toHaveLength(2);
       expect(cert.cacMenhDeKy.map((x) => x.chuHan)).toEqual(ji);
       expect(cert.cacMenhDeKy[10]!.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');

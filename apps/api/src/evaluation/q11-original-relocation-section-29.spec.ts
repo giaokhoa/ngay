@@ -236,7 +236,7 @@ describe('D4 original Q11 §29 般移〈移徙同〉, 14 Yi/15 Ji, Q6 驛馬 vs 
         b = bundle(d),
         cert = row(b).chungNhanTronMenhDeNguon!;
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(69);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(70);
       expect(cert.cacMenhDeNen).toHaveLength(14);
       expect(cert.cacMenhDeKy).toHaveLength(15);
       expect(cert.duocKetLuanNgay).toBe(false);

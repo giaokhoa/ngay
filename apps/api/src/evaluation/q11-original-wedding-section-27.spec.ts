@@ -235,7 +235,7 @@ describe('D4 Q11 §27 嫁娶 wedding: 10 Yi/20 Ji, original Q4 陰陽不將 and 
         b = bundle(date),
         cert = row(b).chungNhanTronMenhDeNguon!;
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(69);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(70);
       expect(cert.cacMenhDeNen).toHaveLength(10);
       expect(cert.cacMenhDeKy).toHaveLength(20);
       expect(cert.duocKetLuanNgay).toBe(false);

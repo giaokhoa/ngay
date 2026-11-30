@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q11 §19 XUẤT HÀNH (行幸遣使〈出行同〉):** [Việt T1 p849/PDF856, Hán WYG_011-11a, Q10 Nguyệt Yếm Việt p806](research/d4-q11-travel-section-19.md). **Hán 16 Nghi/16 Kị, Việt 16 Nghi/15 Kị** thiếu 月厭; giữ **1 ref Hán Q11 +2 ref Q10 Việt/Hán** cho rule hiện có, tuyệt đối không giả Việt Q11. Dịch Mã Q6 ≠ Thiên Mã Q6, Tỵ nhật cố định. 720/365/36 Jie/29 hai chiều; sau merge **70/73 Q11 toàn văn, 20 universal +16 conditional, Q10 0/31**. Rule code 765 không đổi, audit **759/749/6/10**.
+
 > **D4 Q11 §27 CƯỚI HỎI (嫁娶):** [Việt T1 p851/PDF858, Hán WYG_011-14a, Q4 Âm Dương Bất Tương và Yếm Đối](research/d4-q11-wedding-section-27.md). **10 Nghi/20 Kị** đúng gốc, `不將` là tập **CanChi 12×60** Q4 p356–358, `厭對` độc lập với `月厭` Q4 p353; `八專` Q5 năm CanChi và 亥日 vẫn rõ trên Jie. 720/365/36 Jie/29 hai chiều; sau merge **69/73 full text Q11, 20 stable-day universal +15 conditional, Q10 0/31**, kiểm toán 765 rule **727/717/38/10** không thay đổi.
 
 > **D4 Q11 §29 DI CHUYỂN / DỜI BẾP (般移〈移徙同〉):** [Việt T1 p852/PDF859, Hán WYG_011-14b](research/d4-q11-relocation-section-29.md). **14 Nghi/15 Kị**, Q6 Dịch Mã **tháng Dần/Thân** khác Thiên Mã **tháng Dần/Ngọ** và Quy Kị **tháng Dần/Sửu**, cả ba bảng 12 tháng nguồn riêng; không dùng Q10 Quy Kị để quyết ngày. 720/365/36 Jie/29 hai chiều; **68/73 full text, 20 stable-day universal +14 conditional, Q10 0/31** sau merge. 765 rule không đổi; **audit code chuyển 698→727 Q11-locked / 688→717 readable / 67→38 outside, 10 unresolved**.
