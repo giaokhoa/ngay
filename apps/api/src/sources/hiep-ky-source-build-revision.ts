@@ -13,6 +13,7 @@ import {
   kiemTraMenhDeMoBangQ33,
 } from './hiep-ky-q33-opening-conditions';
 import { MENH_DE_TU_TAO_Q33, kiemTraMenhDeTuTaoQ33 } from './hiep-ky-q33-construction-scope';
+import { MENH_DE_TU_PHUONG_Q33, kiemTraMenhDeTuPhuongQ33 } from './hiep-ky-q33-direction-source';
 import { DE_MUC_BIEN_NGUY_Q36, MENH_DE_BI_BAC_BO_Q36 } from './hiep-ky-q36-bien-nguy';
 
 /**
@@ -33,6 +34,7 @@ export interface PhienBanKhoNguonHiepKy {
   soCapTuongChuQ33: 60;
   soMenhDeTruocBangQ33: 4;
   soMenhDeTuTaoQ33: 8;
+  soMenhDeTuPhuongQ33: 8;
   soVerticalDiSan: 38;
   /** NEVER infer full-day decision rights from having versioned text. */
   duocPhepKetLuanNgay: false;
@@ -47,6 +49,7 @@ export function taoPhienBanKhoNguonHiepKy(
     ...kiemTraBang60CapQ33(),
     ...kiemTraMenhDeMoBangQ33(),
     ...kiemTraMenhDeTuTaoQ33(),
+    ...kiemTraMenhDeTuPhuongQ33(),
   ];
   if (
     errors.length ||
@@ -57,6 +60,7 @@ export function taoPhienBanKhoNguonHiepKy(
     BANG_60_CAP_TUONG_CHU_Q33.length !== 60 ||
     MENH_DE_MO_BANG_TUONG_CHU_Q33.length !== 4 ||
     MENH_DE_TU_TAO_Q33.length !== 8 ||
+    MENH_DE_TU_PHUONG_Q33.length !== 8 ||
     legacy.soVerticalHienTai !== 38
   ) {
     throw new Error(
@@ -80,6 +84,7 @@ export function taoPhienBanKhoNguonHiepKy(
     bangQ33: BANG_60_CAP_TUONG_CHU_Q33,
     menhDeQ33TruocBang: MENH_DE_MO_BANG_TUONG_CHU_Q33,
     menhDeQ33TuTao: MENH_DE_TU_TAO_Q33,
+    menhDeQ33TuPhuong: MENH_DE_TU_PHUONG_Q33,
     deMucQ36: DE_MUC_BIEN_NGUY_Q36,
     menhDeBiBacQ36: MENH_DE_BI_BAC_BO_Q36,
     legacySourceRules: Object.values(LoaiCongViec)
@@ -97,6 +102,7 @@ export function taoPhienBanKhoNguonHiepKy(
     soCapTuongChuQ33: 60,
     soMenhDeTruocBangQ33: 4,
     soMenhDeTuTaoQ33: 8,
+    soMenhDeTuPhuongQ33: 8,
     soVerticalDiSan: 38,
     duocPhepKetLuanNgay: false,
   };

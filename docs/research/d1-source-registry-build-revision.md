@@ -6,9 +6,9 @@ Ngày 30/11/2026. Roadmap D1.7 yêu cầu **registry duy nhất** có revision b
 
 Hàm `taoPhienBanKhoNguonHiepKy` ở `apps/api/src/sources/hiep-ky-source-build-revision.ts` tạo:
 
-- `HIEP_KY_SOURCE_REGISTRY_V1:<SHA256>` tính từ **JSON canonical, xác định ổn định**: 2 bản Việt có SHA upload, 36 bản Hán đã ghim, đủ 31 khoản chữ Q10 + status từng khoản, 73 mục Q11, 60 cặp Q33 có chữ Hán/Việt và bốn mệnh đề tiền bảng, 27 heading Q36 và một claim bác bỏ đã khóa, cùng **8 mệnh đề tu tạo Q33 có nguồn song ngữ** và **38 mảng rule di sản hiện có** theo danh mục (gồm điều kiện, tác động và tham chiếu).
-- Validator cấu trúc 38 nghiệp vụ, 60 cặp Q33, bốn mệnh đề trước bảng, tám mệnh đề tu tạo và các số mốc **fail closed trước khi cấp phiên bản**, không cấp revision hợp lệ cho nguồn bị giả/tập sai/mã quy tắc trùng hoặc thiếu mảng.
-- Các trường kiểm kê `soQuyen=36,soKhoanQ10=31,soMucQ11=73,soCapTuongChuQ33=60,soMenhDeTruocBangQ33=4,soMenhDeTuTaoQ33=8,soVerticalDiSan=38,duocPhepKetLuanNgay=false` giữ **số liệu nguồn** tách khỏi oracle.
+- `HIEP_KY_SOURCE_REGISTRY_V1:<SHA256>` tính từ **JSON canonical, xác định ổn định**: 2 bản Việt có SHA upload, 36 bản Hán đã ghim, đủ 31 khoản chữ Q10 + status từng khoản, 73 mục Q11, 60 cặp Q33 có chữ Hán/Việt và bốn mệnh đề tiền bảng, 27 heading Q36 và một claim bác bỏ đã khóa, cùng **8 mệnh đề tu tạo và 8 mệnh đề ba loại tu phương Q33 có nguồn song ngữ** và **38 mảng rule di sản hiện có** theo danh mục (gồm điều kiện, tác động và tham chiếu).
+- Validator cấu trúc 38 nghiệp vụ, 60 cặp Q33, bốn mệnh đề trước bảng, tám mệnh đề tu tạo, tám mệnh đề tu phương và các số mốc **fail closed trước khi cấp phiên bản**, không cấp revision hợp lệ cho nguồn bị giả/tập sai/mã quy tắc trùng hoặc thiếu mảng.
+- Các trường kiểm kê `soQuyen=36,soKhoanQ10=31,soMucQ11=73,soCapTuongChuQ33=60,soMenhDeTruocBangQ33=4,soMenhDeTuTaoQ33=8,soMenhDeTuPhuongQ33=8,soVerticalDiSan=38,duocPhepKetLuanNgay=false` giữ **số liệu nguồn** tách khỏi oracle.
 
 **Phạm vi revision:** SHA nội dung dữ liệu có thể serial hóa và rule arrays; không bao gồm tất cả hàm tính factor, thuật toán lịch thiên văn, nguyên bộ Q10 conflict resolver hay toàn bộ source scan. **Không phải chữ ký bảo mật, không phải oracle D4** và không thay `ruleRevision` cho outcome Q10/Q11 đang triển khai. Tên `sourceRegistryRevision` ngăn người dùng nhầm hai thứ.
 
