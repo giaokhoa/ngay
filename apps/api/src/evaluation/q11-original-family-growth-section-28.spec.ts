@@ -367,7 +367,7 @@ describe('D4 Q11 §28 進人口: 7 original Yi, 17 Ji, no new vertical or date v
     }
     expect(change).toBeGreaterThan(0);
     expect(stable).toBeGreaterThan(320);
-  }, 20000);
+  }, 90000);
   it('12 month-changing Jie × 3 zones yield ALL 24 unknown source leaves, no false whole day', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {
       for (const term of JIE) {

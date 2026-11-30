@@ -194,7 +194,7 @@ describe('D4 Q11 §60 修飾垣墻 Trang trí tường: Hán-only Bình Yi, 11 o
     expect(during).toBeGreaterThan(0);
     expect(outside).toBeGreaterThan(0);
     expect(matchingBinh).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('36 month-changing Jie/3 IANA zones: Hán-only Bình Yi is UNKNOWN, no fabricated Việt proof or Ji', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'])

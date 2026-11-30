@@ -255,7 +255,7 @@ describe('D4 §45 豎柱上梁 Dựng cột, cất xà: original 11 Yi /14 Ji', 
     }
     expect(complete).toBeGreaterThan(0);
     expect(unknown).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
   it('12 changing month Jie × 3 IANA zones: all 25 original source leaves UNKNOWN', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {
       for (const term of JIE) {

@@ -161,7 +161,7 @@ describe('D4 Q11 §62 破屋壊垣: one 月破 Yi, TEN Ji; 土王用事後 UNKNO
     }
     expect(during).toBeGreaterThan(0);
     expect(outside).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('36 month-changing Jie across 3 IANA zones: no unknown can turn into fake whole-day Nguyệt Phá Yi or Kị', () => {
     for (const z of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'])

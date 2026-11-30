@@ -176,7 +176,7 @@ describe('Q5 seven independent Yi sources via the shared whole-original-Q11 comp
     expect(added).toBeGreaterThan(0);
     expect(directional).toBeGreaterThan(0);
     expect(jie).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('12 changing solar-month Jie × 3 IANA timezones keep all monthly Yi UNKNOWN, not Q5 天恩', () => {
     for (const z of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {

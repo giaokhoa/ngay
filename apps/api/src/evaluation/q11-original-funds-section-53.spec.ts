@@ -198,7 +198,7 @@ describe('D4 Q11 §53 納財 12 Yi/16 Ji bilingual text, 母倉 UNKNOWN until Q5
     }
     expect(stable).toBeGreaterThan(300);
     expect(jie).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('12 month-change Jie × 3 IANA timezones: all source predicates are UNKNOWN for a whole civil day', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'])

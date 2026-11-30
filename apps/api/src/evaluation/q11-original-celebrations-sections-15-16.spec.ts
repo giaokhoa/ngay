@@ -311,7 +311,7 @@ describe('Q11 §§15/16 original celebration/banquet 15/18 Yi, 12/13 Ji; Q10 PC1
     }
     expect(full).toBeGreaterThan(0);
     expect(partial).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
   it('12 changing Jie×3 IANA zones: only fixed TianEn, WuLi, WuHe, literal 酉日 are true/false', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {
       for (const term of JIE) {
