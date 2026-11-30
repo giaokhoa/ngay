@@ -348,6 +348,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
       'Q11:SECTION_64': QUY_TAC_TROC_NA_BAT_BO,
       'Q11:SECTION_67': QUY_TAC_DI_THUYEN_VUOT_SONG_NUOC,
       'Q11:SECTION_57': QUY_TAC_DAT_COI_XAY_GIA, // Q6 三合 + Q4 開, 11 Ji; AFTER 土王 UNKNOWN
+      'Q11:SECTION_58': [], // 止忌補垣 scoped subactivity and 土王後 UNKNOWN, no vertical
       'Q11:SECTION_61': QUY_TAC_SUA_SANG_DUONG_SA, // Q4 土府, Q6 土符/地囊; AFTER 土王 UNKNOWN
       'Q11:SECTION_62': QUY_TAC_PHA_NHA_HUY_TUONG, // 壊/壞 glyph, Q20 月破 Yi, 後 UNKNOWN
       'Q11:SECTION_63': [], // 立冬後立春前 AND 危/午/申: source-only composite UNKNOWN
@@ -419,6 +420,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
           'Q11:SECTION_48',
           'Q11:SECTION_49',
           'Q11:SECTION_50',
+          'Q11:SECTION_58', // scoped Ji 止忌補垣, source-only no legacy vertical
           'Q11:SECTION_63', // seasonal compound unknown, no vertical
           'Q11:SECTION_65', // temporal Yi stays a whole-season UNKNOWN; no source Yi raw adapter
           'Q11:SECTION_66', // temporal Yi stays a whole-season UNKNOWN; no source Yi raw adapter
