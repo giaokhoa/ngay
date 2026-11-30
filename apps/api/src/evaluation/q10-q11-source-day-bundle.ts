@@ -14,6 +14,10 @@ import {
 } from './q11-seasonal-source-interval';
 import { kiemTraTinhNhatQuanNguonQ10Q11 } from './q10-q11-source-consistency';
 import {
+  ChungCuPC02PC03UuTienNghi,
+  doiChieuPC02PC03UuTienNghiTheoNgay,
+} from './q10-pc02-pc03-priority-source-day';
+import {
   ChungCuPC26TuongVaLo,
   doiChieuPC26BoTuongLapLoTheoNgay,
 } from './q10-pc26-wall-activity-scope-day';
@@ -65,6 +69,8 @@ export interface BoChungCuQ10Q11TheoNgay {
   q10: ChungCuPhoChuQ10TuNgay;
   /** All 73 source sections, with POSITIVE original-rule witnesses only. */
   q11: ChiMucChungCuNguonQ11;
+  /** PC02/03: named Yi precedence only if both post-Q10 annotations exist, not from raw Yi. */
+  uuTienChuNenPC02PC03: Readonly<ChungCuPC02PC03UuTienNghi>;
   /** PC26: subactivity wall/holes Q11 §58 scoped grammar remains UNKNOWN. */
   phamViTuongVaLoPC26: Readonly<ChungCuPC26TuongVaLo>;
   /** PC22: six commercial links and THREE original Yi/Ji lines, never PC23. */
@@ -197,6 +203,12 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
     thoVuong,
     soLanTinhYeuToNgay: 1,
     phamVi: 'D4_SOURCE_EVIDENCE_ONLY_NO_Q10_BALANCE_OR_DATE_VERDICT',
+    uuTienChuNenPC02PC03: doiChieuPC02PC03UuTienNghiTheoNgay({
+      q10,
+      q11,
+      soLanTinhYeuToNgay: 1,
+      phamVi: 'D4_SOURCE_EVIDENCE_ONLY_NO_Q10_BALANCE_OR_DATE_VERDICT',
+    }),
     phamViTuongVaLoPC26: doiChieuPC26BoTuongLapLoTheoNgay({
       q10,
       q11,

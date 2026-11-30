@@ -87,6 +87,7 @@ import { doiChieuPC19DiChuyenAnGiuongTheoNgay } from './q10-pc19-relocation-bed-
 import { doiChieuPC24PC25NguonTheoNgay } from './q10-pc24-pc25-livestock-burial-source-day';
 import { doiChieuPC22ThuongMaiTheoNgay } from './q10-pc22-commercial-source-day';
 import { doiChieuPC26BoTuongLapLoTheoNgay } from './q10-pc26-wall-activity-scope-day';
+import { doiChieuPC02PC03UuTienNghiTheoNgay } from './q10-pc02-pc03-priority-source-day';
 
 /**
  * Verifies that a single-day source bundle cannot contradict itself across
@@ -532,6 +533,12 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
         throw new Error('Q11 chứng nhận toàn mục lệch chứng cứ Nên/Kị cùng ngày');
       }
     }
+  }
+  // PC02/03 can prioritize final annotated Yi only. Source Yi never
+  // means both Yi survived Q10 balancing. No suppression here.
+  const pc02pc03 = doiChieuPC02PC03UuTienNghiTheoNgay(bundle);
+  if (JSON.stringify(pc02pc03) !== JSON.stringify(bundle.uuTienChuNenPC02PC03)) {
+    throw new Error('Q10 PC02/03 sai nguồn gộp Nghi hoặc quyền lược Nghi');
   }
   // PC26 says Ji only for wall repair and no annotated Yi for sealing
   // holes; §58 is ONE grouped Hán heading, not two new activities.

@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q10 PC02/03 GỘP NGHI — CHỈ KHI HAI NÊN SAU CÂN ĐỀU CÓ:** [Q10 Hán WYG_010-73b/Việt p835; Q11 §12/13 Hán 9a/9b, §40/41 Hán 17a/17b](research/d4-q10-pc02-pc03-priority-yi-source-day.md). PC02 giữ §12 thay §13; PC03 giữ §40 thay §41; bốn chứng thư Q11 (9/11, 1/10, 6/18, 6/18). Mệnh đề tổ hợp §12 và 土王用事後 §40/41 chưa đọc được; 720 tháng–CanChi, 365 ngày, 36 Jie×3 IANA, không tự lược Nghi. Q10 vẫn **0/31**.
+
 > **D4 Q10 PC26 BỔ VIÊN–SẮC HUYỆT: CHÚ PHẠM VI, KHÔNG TÁCH VIỆC:** [Q10 Hán WYG_010-76b/Việt p837; Q11 §58 Hán 22a/Việt p859](research/d4-q10-pc26-scoped-wall-source-day.md). §58 2 Nghi/12 Kị; 止忌補垣 thuộc riêng Bổ viên, không là Kị thứ 13. 土府/土符/地囊 tách nhau; 土王用事後 chưa có oracle “sau”. 720 tháng–CanChi, 365 ngày, 36 Jie×3 IANA; không ghi Kị/bỏ Nghi/chọn ngày, **Q10 0/31**.
 
 > **D4 Q10 PC22 BA VIỆC THƯƠNG MẠI — SÁU HƯỚNG, KHÔNG NHẬP PC23:** [Q10 Hán WYG_010-76a/Việt p837, Q11 §51–53 Hán 20a–20b/Việt p857](research/d4-q10-pc22-commercial-source-day.md). §51 6 Nghi/19 Kị, §52 7 Nghi/19 Kị, §53 12 Nghi/16 Kị với 母倉 Q5 UNKNOWN. PC23 có Hán nhưng bị lược ở Việt: không lấy cớ đó để cấp quyền phô chú. Kiểm 720 tháng–CanChi, 365 ngày, 36 Jie×3 IANA; Q10 vẫn **0/31**.
