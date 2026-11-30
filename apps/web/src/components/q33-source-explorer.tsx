@@ -113,6 +113,26 @@ export function TraBangTuongChuQ33() {
                 ))}
               </ol>
             </details>
+            <details>
+              <summary>Tám mệnh đề tu tạo — khai sơn, tu sơn, tu hướng và Trung cung</summary>
+              <p>
+                Bản Việt Tập II trang in 742–743, Hán Quyển 33 WYG_032-39b–40b. Đây là điều kiện đọc
+                sách, không phải phép tính ngày cát/hung.
+              </p>
+              <ol>
+                {nguon.menhDeTuTao.map((item) => (
+                  <li key={item.id}>
+                    <strong>{item.ten}</strong>
+                    <p>{item.dieuKienNguon}</p>
+                    <p lang="zh-Hant">{item.trichHan}</p>
+                    <small>
+                      Tập II trang {item.trangViet} / PDF {item.trangPdfViet} · Hán {item.trangHan}{' '}
+                      · Chưa đủ oracle chọn ngày
+                    </small>
+                  </li>
+                ))}
+              </ol>
+            </details>
             <p role="note">
               <strong>Không có trong bảng không đồng nghĩa an toàn.</strong>{' '}
               {nguon.gioiHan.join(' · ')}. Chưa có oracle Q10/Q11 và kiểm chứng ngoại lệ đủ để phán

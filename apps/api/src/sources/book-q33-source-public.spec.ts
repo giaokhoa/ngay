@@ -16,6 +16,8 @@ describe('D1/D8 Q33 60 original source pairs + preceding textual clauses via SAM
       soDongBangViet: 60,
       soDongDaDoiChieuHan: 60,
       soMenhDeTruocBang: 4,
+      soMenhDeTuTao: 8,
+      soMenhDeTuTaoDuocPhepKetLuanNgay: 0,
       soDongDuocPhepKetLuanNgay: 0,
       soMenhDeDuocPhepKetLuanNgay: 0,
       duocPhepKetLuanNgay: false,
@@ -23,6 +25,8 @@ describe('D1/D8 Q33 60 original source pairs + preceding textual clauses via SAM
     });
     expect(result.bang60Cap).toHaveLength(60);
     expect(result.menhDeTruocBang).toHaveLength(4);
+    expect(result.menhDeTuTao).toHaveLength(8);
+    expect(result.menhDeTuTao.every((row) => row.duocPhepKetLuanNgay === false)).toBe(true);
     expect(result.gioiHan).toContain(
       'Không thấy cặp trong bảng 60 KHÔNG có nghĩa an toàn: xem mệnh đề trước bảng',
     );
@@ -110,6 +114,7 @@ describe('HTTP GET /book/volumes/33/source-evidence', () => {
     expect(result.quyen).toBe(33);
     expect(result.bang60Cap).toHaveLength(60);
     expect(result.menhDeTruocBang).toHaveLength(4);
+    expect(result.menhDeTuTao).toHaveLength(8);
     expect(result.duocPhepKetLuanNgay).toBe(false);
     expect(result.bang60Cap[0]!.doiChieuHan?.trichHan).toBe('甲子忌戊午');
     expect(result.bang60Cap[59]!.doiChieuHan?.trichHan).toBe('癸亥忌丁巳');

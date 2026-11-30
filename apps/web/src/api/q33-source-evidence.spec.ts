@@ -6,6 +6,7 @@ import {
   BANG_60_TUONG_CHU_VIET_SHA256,
 } from '../../../api/src/sources/hiep-ky-q33-60-tuong-chu-pairs';
 import { MENH_DE_MO_BANG_TUONG_CHU_Q33 } from '../../../api/src/sources/hiep-ky-q33-opening-conditions';
+import { MENH_DE_TU_TAO_Q33 } from '../../../api/src/sources/hiep-ky-q33-construction-scope';
 import { HAN_CORPUS_MANIFEST } from '../../../api/src/sources/han-source-manifest';
 import { taoPhienBanKhoNguonHiepKy } from '../../../api/src/sources/hiep-ky-source-build-revision';
 import { kiemTraChungCuTuongChuQ33, layChungCuTuongChuQ33 } from './q33-source-evidence';
@@ -21,6 +22,8 @@ function genuinePayload() {
     soDongBangViet: 60,
     soDongDaDoiChieuHan: 60,
     soMenhDeTruocBang: 4,
+    soMenhDeTuTao: 8,
+    soMenhDeTuTaoDuocPhepKetLuanNgay: 0,
     soDongDuocPhepKetLuanNgay: 0,
     soMenhDeDuocPhepKetLuanNgay: 0,
     fingerprintBangVietSha256: BANG_60_TUONG_CHU_VIET_SHA256,
@@ -33,6 +36,7 @@ function genuinePayload() {
     ],
     bang60Cap: BANG_60_CAP_TUONG_CHU_Q33,
     menhDeTruocBang: MENH_DE_MO_BANG_TUONG_CHU_Q33,
+    menhDeTuTao: MENH_DE_TU_TAO_Q33,
     duocPhepKetLuanNgay: false,
   };
 }
@@ -54,6 +58,7 @@ describe('D8 Q33 public book API fail closed client, no DOB and no autonomous da
     const result = await layChungCuTuongChuQ33();
     expect(result.bang60Cap).toHaveLength(60);
     expect(result.menhDeTruocBang).toHaveLength(4);
+    expect(result.menhDeTuTao).toHaveLength(8);
     expect(result.duocPhepKetLuanNgay).toBe(false);
     expect(fetcher).toHaveBeenCalledTimes(1);
     expect(fetcher.mock.calls[0]?.[0]).toBe('/book/volumes/33/source-evidence');
@@ -102,6 +107,8 @@ describe('D8 Q33 public book API fail closed client, no DOB and no autonomous da
     for (const fake of [
       { ...original, duocPhepKetLuanNgay: true },
       { ...original, soDongDuocPhepKetLuanNgay: 60 },
+      { ...original, soMenhDeTuTaoDuocPhepKetLuanNgay: 8 },
+      { ...original, soMenhDeTuTao: 9 },
       { ...original, soMenhDeDuocPhepKetLuanNgay: 4 },
       { ...original, phamVi: 'Q33_FULL_VERIFIED_GOOD_DAY' },
       { ...original, soDongDaDoiChieuHan: 59 },
@@ -111,6 +118,7 @@ describe('D8 Q33 public book API fail closed client, no DOB and no autonomous da
       { ...original, ngayTot: true },
       { ...original, bang60Cap: original.bang60Cap.slice(1) },
       { ...original, menhDeTruocBang: original.menhDeTruocBang.slice(1) },
+      { ...original, menhDeTuTao: original.menhDeTuTao.slice(1) },
     ]) {
       requestFor(fake);
       await expect(layChungCuTuongChuQ33()).rejects.toThrow('giả là phép chọn ngày');
@@ -152,6 +160,31 @@ describe('D8 Q33 public book API fail closed client, no DOB and no autonomous da
       requestFor(fake);
       await expect(layChungCuTuongChuQ33()).rejects.toThrow('giả là phép chọn ngày');
     }
+  });
+
+  it('rejects fake 8 construction passages, Hán folio, repair scope or invented spatial oracle', async () => {
+    const original = genuinePayload();
+    const first = original.menhDeTuTao[0]!;
+    const cases = [
+      { id: 'Q33:CONSTRUCTION:FAKE_HEADING' },
+      { scope: 'TU_HUONG' },
+      { trangHan: 'WYG_032-43z' },
+      { trichHan: '天書虛擬房屋吉日' },
+      { trangViet: 743, trangPdfViet: 746 },
+      { duocPhepKetLuanNgay: true },
+      { thamChieu: [first.thamChieu[0], { ...first.thamChieu[1]!, daXacMinh: false }] },
+    ];
+    for (const patch of cases) {
+      requestFor({
+        ...original,
+        menhDeTuTao: original.menhDeTuTao.map((row, i) => (i === 0 ? { ...row, ...patch } : row)),
+      });
+      await expect(layChungCuTuongChuQ33()).rejects.toThrow('giả là phép chọn ngày');
+    }
+    const swapped = [...original.menhDeTuTao];
+    [swapped[0], swapped[1]] = [swapped[1]!, swapped[0]!];
+    requestFor({ ...original, menhDeTuTao: swapped });
+    await expect(layChungCuTuongChuQ33()).rejects.toThrow('giả là phép chọn ngày');
   });
 
   it('returns transport error, aborts safely and never falls back to unverified data', async () => {

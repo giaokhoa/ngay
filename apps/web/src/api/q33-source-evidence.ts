@@ -37,6 +37,28 @@ export interface MenhDeTruocBangQ33Api {
   duocPhepKetLuanNgay: false;
 }
 
+export interface MenhDeTuTaoQ33Api {
+  id: string;
+  ten: string;
+  scope: 'MOI' | 'TU_SON' | 'TU_HUONG' | 'TU_PHUONG' | 'TRUNG_CUNG' | 'CHU_NHA';
+  dieuKienNguon: string;
+  trangViet: 742 | 743;
+  trangPdfViet: 745 | 746;
+  trangHan: 'WYG_032-39b' | 'WYG_032-40a' | 'WYG_032-40b';
+  trichHan: string;
+  thamChieu: readonly {
+    loaiNguon: string;
+    tap?: number;
+    quyen: number;
+    trang?: number;
+    muc?: string;
+    ghiChu?: string;
+    daXacMinh: boolean;
+  }[];
+  trangThai: 'VIET_HAN_DA_DOI_CHIEU_CHUA_CO_ORACLE';
+  duocPhepKetLuanNgay: false;
+}
+
 export interface ChungCuTuongChuQ33Api {
   quyen: 33;
   muc: '論相主';
@@ -45,6 +67,8 @@ export interface ChungCuTuongChuQ33Api {
   soDongBangViet: 60;
   soDongDaDoiChieuHan: 60;
   soMenhDeTruocBang: 4;
+  soMenhDeTuTao: 8;
+  soMenhDeTuTaoDuocPhepKetLuanNgay: 0;
   soDongDuocPhepKetLuanNgay: 0;
   soMenhDeDuocPhepKetLuanNgay: 0;
   fingerprintBangVietSha256: string;
@@ -54,6 +78,7 @@ export interface ChungCuTuongChuQ33Api {
   gioiHan: readonly string[];
   bang60Cap: readonly DongBangTuongChuQ33Api[];
   menhDeTruocBang: readonly MenhDeTruocBangQ33Api[];
+  menhDeTuTao: readonly MenhDeTuTaoQ33Api[];
   duocPhepKetLuanNgay: false;
 }
 
@@ -64,6 +89,67 @@ const STABLE_Q33_IDS = [
   'Q33:TRUOC_BANG:THIEN_TUA_DIA_XUNG',
   'Q33:TRUOC_BANG:TANG_NAP_AM_KHAC_HOA_MENH',
   'Q33:TRUOC_BANG:HAN_KHONG_LIET_HAI_LOAI',
+] as const;
+
+// Independently locked original Hán passages, not a day-factor lookup.
+// Each literal must match the source archive and the printed Vietnamese page.
+const Q33_CONSTRUCTION_EXPECTED = [
+  {
+    id: 'Q33:KHAI_SON_LAP_HUONG:MOI',
+    scope: 'MOI',
+    trangViet: 742,
+    trangHan: 'WYG_032-39b',
+    trichHan: '凡鼎新開居倒堂豎造皆謂開山立向則單論開山立',
+  },
+  {
+    id: 'Q33:TU_SON:SAU_NHA_CU',
+    scope: 'TU_SON',
+    trangViet: 742,
+    trangHan: 'WYG_032-39b',
+    trichHan: '住屋欲扵屋後修造謂之修山不名開山則忌開山凶',
+  },
+  {
+    id: 'Q33:TU_HUONG:TRUOC_NHA_CU',
+    scope: 'TU_HUONG',
+    trangViet: 742,
+    trangHan: 'WYG_032-40a',
+    trichHan: '住屋前修造謂之修向不名立向則忌立',
+  },
+  {
+    id: 'Q33:TU_TRUNG_CUNG:CO_NHA_TRUOC_SAU',
+    scope: 'TRUNG_CUNG',
+    trangViet: 742,
+    trangHan: 'WYG_032-40a',
+    trichHan: '外其餘不必忌矣若所修之處前後還有屋則又兼中',
+  },
+  {
+    id: 'Q33:TU_TAO:CHU_NHA_KHONG_LOI',
+    scope: 'CHU_NHA',
+    trangViet: 743,
+    trangHan: 'WYG_032-40a',
+    trichHan: '修山修向修方看與修主住房利否如與住房不利又',
+  },
+  {
+    id: 'Q33:TU_PHUONG:KHONG_BO_SAT_PHUONG',
+    scope: 'TU_PHUONG',
+    trangViet: 743,
+    trangHan: 'WYG_032-40b',
+    trichHan: '凡修山修向者必要兼避方煞惟新開山立向者不論',
+  },
+  {
+    id: 'Q33:TU_SON:TAM_SAT_O_HUONG',
+    scope: 'TU_SON',
+    trangViet: 743,
+    trangHan: 'WYG_032-40b',
+    trichHan: '修山而忌三煞在向者蓋三煞在向亦凶必俟',
+  },
+  {
+    id: 'Q33:TU_HUONG:TAM_SAT_TUE_PHA_O_SON',
+    scope: 'TU_HUONG',
+    trangViet: 743,
+    trangHan: 'WYG_032-40b',
+    trichHan: '修向而忌三煞嵗破在山者蓋',
+  },
 ] as const;
 
 const CAN_VIET = ['Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý'] as const;
@@ -113,6 +199,8 @@ export function kiemTraChungCuTuongChuQ33(data: unknown): data is ChungCuTuongCh
     data.soDongBangViet !== 60 ||
     data.soDongDaDoiChieuHan !== 60 ||
     data.soMenhDeTruocBang !== 4 ||
+    data.soMenhDeTuTao !== 8 ||
+    data.soMenhDeTuTaoDuocPhepKetLuanNgay !== 0 ||
     data.soDongDuocPhepKetLuanNgay !== 0 ||
     data.soMenhDeDuocPhepKetLuanNgay !== 0 ||
     data.duocPhepKetLuanNgay !== false ||
@@ -127,6 +215,8 @@ export function kiemTraChungCuTuongChuQ33(data: unknown): data is ChungCuTuongCh
     data.bang60Cap.length !== 60 ||
     !Array.isArray(data.menhDeTruocBang) ||
     data.menhDeTruocBang.length !== 4 ||
+    !Array.isArray(data.menhDeTuTao) ||
+    data.menhDeTuTao.length !== Q33_CONSTRUCTION_EXPECTED.length ||
     Object.keys(data).some((key) =>
       ['ngayTot', 'ngayXau', 'ngayDanSu', 'ketQuaTuyenChon', 'namSinhCaNhan'].includes(key),
     )
@@ -184,6 +274,41 @@ export function kiemTraChungCuTuongChuQ33(data: unknown): data is ChungCuTuongCh
       return false;
     }
   }
+  for (let i = 0; i < Q33_CONSTRUCTION_EXPECTED.length; i++) {
+    const row = data.menhDeTuTao[i];
+    const expected = Q33_CONSTRUCTION_EXPECTED[i]!;
+    if (
+      !laObj(row) ||
+      row.id !== expected.id ||
+      row.scope !== expected.scope ||
+      row.trangViet !== expected.trangViet ||
+      row.trangPdfViet !== expected.trangViet + 3 ||
+      row.trangHan !== expected.trangHan ||
+      row.trichHan !== expected.trichHan ||
+      row.trangThai !== 'VIET_HAN_DA_DOI_CHIEU_CHUA_CO_ORACLE' ||
+      row.duocPhepKetLuanNgay !== false ||
+      typeof row.ten !== 'string' ||
+      row.ten.length < 4 ||
+      typeof row.dieuKienNguon !== 'string' ||
+      row.dieuKienNguon.length < 24 ||
+      !Array.isArray(row.thamChieu) ||
+      row.thamChieu.length !== 2 ||
+      !laObj(row.thamChieu[0]) ||
+      !laObj(row.thamChieu[1]) ||
+      row.thamChieu[0].loaiNguon !== 'BAN_VIET' ||
+      row.thamChieu[0].tap !== 2 ||
+      row.thamChieu[0].quyen !== 33 ||
+      row.thamChieu[0].trang !== row.trangViet ||
+      row.thamChieu[0].daXacMinh !== true ||
+      row.thamChieu[1].loaiNguon !== 'HAN_BAN' ||
+      row.thamChieu[1].quyen !== 33 ||
+      row.thamChieu[1].muc !== '論開山立向與修山修向不同' ||
+      row.thamChieu[1].daXacMinh !== true ||
+      row.thamChieu[1].ghiChu !== expected.trangHan + ': ' + expected.trichHan
+    )
+      return false;
+  }
+
   const a = data.menhDeTruocBang;
   if (
     !laObj(a[0].viDu) ||

@@ -13,6 +13,7 @@ import {
   kiemTraMenhDeMoBangQ33,
 } from './hiep-ky-q33-opening-conditions';
 import { HAN_CORPUS_MANIFEST } from './han-source-manifest';
+import { MENH_DE_TU_TAO_Q33, kiemTraMenhDeTuTaoQ33 } from './hiep-ky-q33-construction-scope';
 import { taoPhienBanKhoNguonHiepKy } from './hiep-ky-source-build-revision';
 import { layDauHieuNguPhapHanMucQ11 } from '../evaluation/q11-original-grammar-ledger';
 import {
@@ -167,7 +168,11 @@ export class SachHiepKyController {
    */
   @Get('volumes/33/source-evidence')
   chungCuTuongChuQ33() {
-    const errors = [...kiemTraBang60CapQ33(), ...kiemTraMenhDeMoBangQ33()];
+    const errors = [
+      ...kiemTraBang60CapQ33(),
+      ...kiemTraMenhDeMoBangQ33(),
+      ...kiemTraMenhDeTuTaoQ33(),
+    ];
     if (errors.length) {
       throw new Error('Q33 canonical source audit failed: ' + errors.join('; '));
     }
@@ -185,6 +190,8 @@ export class SachHiepKyController {
         (row) => row.doiChieuHan && row.thamChieuHan?.daXacMinh,
       ).length,
       soMenhDeTruocBang: MENH_DE_MO_BANG_TUONG_CHU_Q33.length,
+      soMenhDeTuTao: MENH_DE_TU_TAO_Q33.length,
+      soMenhDeTuTaoDuocPhepKetLuanNgay: 0 as const,
       soDongDuocPhepKetLuanNgay: 0 as const,
       soMenhDeDuocPhepKetLuanNgay: 0 as const,
       fingerprintBangVietSha256: BANG_60_TUONG_CHU_VIET_SHA256,
@@ -196,9 +203,11 @@ export class SachHiepKyController {
         'Nguồn chữ không phải oracle chọn ngày; không xác nhận Nên/Kị toàn ngày',
         'Không thấy cặp trong bảng 60 KHÔNG có nghĩa an toàn: xem mệnh đề trước bảng',
         'Điều kiện Nạp âm về ngày táng không được tự mở sang việc khác',
+        'Tu sơn / tu hướng khác khai sơn lập hướng mới; chưa có nguồn không gian đầy đủ để luận ngày',
       ],
       bang60Cap: BANG_60_CAP_TUONG_CHU_Q33,
       menhDeTruocBang: MENH_DE_MO_BANG_TUONG_CHU_Q33,
+      menhDeTuTao: MENH_DE_TU_TAO_Q33,
       duocPhepKetLuanNgay: false as const,
     };
   }
