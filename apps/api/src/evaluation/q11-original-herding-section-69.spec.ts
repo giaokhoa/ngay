@@ -164,7 +164,7 @@ describe('D4 Q11 §69 牧養 13 Yi / 13 Ji with unresolved Q5 母倉 and directi
         r = row(b),
         cert = r.chungNhanTronMenhDeNguon!;
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(38);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(39);
       expect(cert.cacMenhDeNen).toHaveLength(13);
       expect(cert.cacMenhDeKy).toHaveLength(13);
       expect(cert.cacMenhDeNen[5]!.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');

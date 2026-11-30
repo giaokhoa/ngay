@@ -2,6 +2,7 @@ import { CanChi } from '../calendar/domain/sexagenary-cycle';
 import { TinhLichService } from '../calendar/calendar.service';
 import { QUY_TAC_NHAP_HOC } from '../activities/nhap-hoc-rules';
 import { QUY_TAC_TAM_GOI } from '../activities/tam-goi-rules';
+import { QUY_TAC_SUA_SANG_DUONG_SA } from '../activities/sua-sang-duong-sa-rules';
 import { QUY_TAC_QUAN_DAI } from '../activities/quan-dai-rules';
 import { QUY_TAC_MAY_DO } from '../activities/may-do-rules';
 import { QUY_TAC_KHAI_TRUONG } from '../activities/khai-truong-rules';
@@ -344,6 +345,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
       'Q11:SECTION_59': QUY_TAC_QUET_DON_NHA_CUA,
       'Q11:SECTION_64': QUY_TAC_TROC_NA_BAT_BO,
       'Q11:SECTION_67': QUY_TAC_DI_THUYEN_VUOT_SONG_NUOC,
+      'Q11:SECTION_61': QUY_TAC_SUA_SANG_DUONG_SA, // Q4 土府, Q6 土符/地囊; AFTER 土王 UNKNOWN
       'Q11:SECTION_63': [], // 立冬後立春前 AND 危/午/申: source-only composite UNKNOWN
       'Q11:SECTION_65': [], // 霜降後立春前 AND 執/危/收 remains a SOURCE-only composite
       'Q11:SECTION_66': [], // 雨水後立夏前 AND 執/危/收 remains source-only UNKNOWN
