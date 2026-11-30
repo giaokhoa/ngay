@@ -514,6 +514,96 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     ],
   },
   {
+    // Q11 Hán WYG_011-19a, Việt T1 p856/PDF863 directly read.
+    // First 8 Yi are atomic; 又...與...併者 is ONE joined Yi,
+    // not 10 independent unconditional permissions.
+    // 24 original Ji include TWO names 月煞/月虚 for ONE Q6 position
+    // (Q10 WYG_010-41b 月煞(月虛/)), but no production vertical here.
+    maMucNguon: 'Q11:SECTION_46',
+    tieuDeHan: '修倉庫',
+    trangHanMoDau: '19a',
+    trangViet: 856,
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願三合滿日又收日母倉六合五富天倉與月徳四相時徳開日併者',
+    kyHan:
+      '忌月建土府月破大耗平日劫煞災煞月煞月虚月刑月害月厭大時天吏小耗天賊四耗四廢四窮五虚九空土符地囊土王用事後',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: [
+      ...NGUON_NEN_HANH_CHINH_CHUNG_Q11.slice(0, 6),
+      { chuHan: '三合', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAM_HOP },
+      { chuHan: '滿日', loai: 'TRUC', truc: ThapNhiTruc.MAN },
+      {
+        chuHan: '又收日母倉六合五富天倉與月徳四相時徳開日併者',
+        loai: 'CHUA_KHOA',
+        maDieuKienNguon: 'Q11:SECTION_46:CONJUNCTIVE_YI',
+      },
+    ],
+    dieuKienKy: [
+      { chuHan: '月建', loai: 'TRUC', truc: ThapNhiTruc.KIEN },
+      { chuHan: '土府', loai: 'YEU_TO', maYeuTo: MaYeuTo.THO_PHU },
+      { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
+      { chuHan: '大耗', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAI_HAO },
+      { chuHan: '平日', loai: 'TRUC', truc: ThapNhiTruc.BINH },
+      { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
+      { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+      { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+      { chuHan: '月虚', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+      { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
+      { chuHan: '月害', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HAI },
+      { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+      { chuHan: '大時', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAI_THOI },
+      { chuHan: '天吏', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_LAI },
+      { chuHan: '小耗', loai: 'YEU_TO', maYeuTo: MaYeuTo.TIEU_HAO },
+      { chuHan: '天賊', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_TAC },
+      { chuHan: '四耗', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_HAO },
+      { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+      { chuHan: '四窮', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_CUNG },
+      { chuHan: '五虚', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_HU },
+      { chuHan: '九空', loai: 'YEU_TO', maYeuTo: MaYeuTo.CUU_KHONG },
+      { chuHan: '土符', loai: 'YEU_TO', maYeuTo: MaYeuTo.THO_PHU_TIN },
+      { chuHan: '地囊', loai: 'YEU_TO', maYeuTo: MaYeuTo.DIA_NANG },
+      {
+        chuHan: '土王用事後',
+        loai: 'THO_VUONG',
+        maDieuKienNguon: 'Q11:SECTION_46:AFTER_EARTH_REIGN',
+      },
+    ],
+  },
+  {
+    // Q11 Hán WYG_011-21b, Việt T1 p858/PDF865 exactly inspected.
+    // 壬日止忌開渠 and 卯日止忌穿井 are scoped subactivity Ji,
+    // not two more blanket root Ji. A separate Q11 source proposition
+    // already pins both original substrings and their source offsets.
+    maMucNguon: 'Q11:SECTION_56',
+    tieuDeHan: '開渠穿井',
+    trangHanMoDau: '21b',
+    trangViet: 858,
+    nenHan: '宜開日',
+    kyHan:
+      '忌土府月破平日收日閉日劫煞災煞月煞月刑月厭四廢土符地囊土王用事後壬日止忌開渠卯日止忌穿井',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: [{ chuHan: '開日', loai: 'TRUC', truc: ThapNhiTruc.KHAI }],
+    dieuKienKy: [
+      { chuHan: '土府', loai: 'YEU_TO', maYeuTo: MaYeuTo.THO_PHU },
+      { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
+      { chuHan: '平日', loai: 'TRUC', truc: ThapNhiTruc.BINH },
+      { chuHan: '收日', loai: 'TRUC', truc: ThapNhiTruc.THU },
+      { chuHan: '閉日', loai: 'TRUC', truc: ThapNhiTruc.BE },
+      { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
+      { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+      { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+      { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
+      { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+      { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+      { chuHan: '土符', loai: 'YEU_TO', maYeuTo: MaYeuTo.THO_PHU_TIN },
+      { chuHan: '地囊', loai: 'YEU_TO', maYeuTo: MaYeuTo.DIA_NANG },
+      {
+        chuHan: '土王用事後',
+        loai: 'THO_VUONG',
+        maDieuKienNguon: 'Q11:SECTION_56:AFTER_EARTH_REIGN',
+      },
+    ],
+  },
+  {
     maMucNguon: 'Q11:SECTION_45',
     tieuDeHan: '豎柱上梁',
     trangHanMoDau: '18b',
@@ -2764,6 +2854,60 @@ export function chungNhanTronMenhDeNguonQ11(
                   marker.chuHanNguon === '土王用事後',
               ),
           ) ||
+          // §46 repairs warehouses: one additional ORIGINAL Yi group
+          // 又 A 與 B 併者 must stay a SINGLE UNKNOWN conjunction.
+          (contract.maMucNguon === 'Q11:SECTION_46' &&
+            x === 'TO_HOP_DIEU_KIEN_VOI_NHAU' &&
+            contract.nenHan ===
+              '宜天徳月徳天徳合月徳合天赦天願三合滿日又收日母倉六合五富天倉與月徳四相時徳開日併者' &&
+            contract.dieuKienNen.length === 9 &&
+            contract.dieuKienNen[8]?.loai === 'CHUA_KHOA' &&
+            contract.dieuKienNen[8]?.chuHan === '又收日母倉六合五富天倉與月徳四相時徳開日併者' &&
+            layDauHieuNguPhapHanMucQ11(contract.maMucNguon)?.dauHieu.some(
+              (marker) =>
+                marker.loai === 'TO_HOP_DIEU_KIEN_VOI_NHAU' &&
+                marker.phia === 'YI' &&
+                marker.chuHanNguon === '又收日母倉六合五富天倉與月徳四相時徳開日併者',
+            )) ||
+          (contract.maMucNguon === 'Q11:SECTION_46' &&
+            x === 'SAU_THO_VUONG' &&
+            contract.kyHan ===
+              '忌月建土府月破大耗平日劫煞災煞月煞月虚月刑月害月厭大時天吏小耗天賊四耗四廢四窮五虚九空土符地囊土王用事後' &&
+            contract.dieuKienKy.length === 24 &&
+            contract.dieuKienKy[23]?.loai === 'THO_VUONG' &&
+            contract.dieuKienKy[23]?.chuHan === '土王用事後' &&
+            layDauHieuNguPhapHanMucQ11(contract.maMucNguon)?.dauHieu.some(
+              (marker) =>
+                marker.loai === 'SAU_THO_VUONG' &&
+                marker.phia === 'JI' &&
+                marker.chuHanNguon === '土王用事後',
+            )) ||
+          // §56 separates two named subactivity Ji after its 14 common Ji.
+          // Scoped 壬-day and 卯-day markers are NOT blanket Ji number 15/16.
+          (contract.maMucNguon === 'Q11:SECTION_56' &&
+            x === 'GIOI_HAN_CHI_RIENG_VIEC' &&
+            contract.kyHan ===
+              '忌土府月破平日收日閉日劫煞災煞月煞月刑月厭四廢土符地囊土王用事後壬日止忌開渠卯日止忌穿井' &&
+            contract.dieuKienKy.length === 14 &&
+            layDauHieuNguPhapHanMucQ11(contract.maMucNguon)
+              ?.dauHieu.filter(
+                (marker) => marker.loai === 'GIOI_HAN_CHI_RIENG_VIEC' && marker.phia === 'JI',
+              )
+              .map((marker) => marker.chuHanNguon)
+              .join('|') === '壬日止忌開渠|卯日止忌穿井') ||
+          (contract.maMucNguon === 'Q11:SECTION_56' &&
+            x === 'SAU_THO_VUONG' &&
+            contract.kyHan ===
+              '忌土府月破平日收日閉日劫煞災煞月煞月刑月厭四廢土符地囊土王用事後壬日止忌開渠卯日止忌穿井' &&
+            contract.dieuKienKy.length === 14 &&
+            contract.dieuKienKy[13]?.loai === 'THO_VUONG' &&
+            contract.dieuKienKy[13]?.chuHan === '土王用事後' &&
+            layDauHieuNguPhapHanMucQ11(contract.maMucNguon)?.dauHieu.some(
+              (marker) =>
+                marker.loai === 'SAU_THO_VUONG' &&
+                marker.phia === 'JI' &&
+                marker.chuHanNguon === '土王用事後',
+            )) ||
           (contract.maMucNguon === 'Q11:SECTION_55' &&
             x === 'SAU_THO_VUONG' &&
             contract.kyHan ===
@@ -2925,10 +3069,12 @@ export function chungNhanTronMenhDeNguonQ11(
           'Q11:SECTION_42', // fortifications p855, source-only
           'Q11:SECTION_43', // dikes p855, source-only
           'Q11:SECTION_45',
+          'Q11:SECTION_46', // 8 atomic Yi + 1 conjunctive UNKNOWN, 24 Ji
           'Q11:SECTION_47',
           'Q11:SECTION_48',
           'Q11:SECTION_49',
           'Q11:SECTION_50',
+          'Q11:SECTION_56', // scoped 壬/卯 subactivity + AFTER unknown, no vertical
           'Q11:SECTION_58', // 止忌補垣 scoped Ji and AFTER source-only, no vertical
           'Q11:SECTION_63', // winter interval AND 危/午/申 remains source-only UNKNOWN
           'Q11:SECTION_65', // seasonal conjunction stays UNKNOWN; no vertical

@@ -199,7 +199,7 @@ describe('D4 Q11 §40/42/43: original earthworks, DIFFERENT Ji lists, all 後 so
       const d = congNgayDanSu('2026-01-01', i),
         b = bundle(d);
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(50);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(52);
       for (const c of cases) {
         const r = row(b, c.n),
           cert = r.chungNhanTronMenhDeNguon!;

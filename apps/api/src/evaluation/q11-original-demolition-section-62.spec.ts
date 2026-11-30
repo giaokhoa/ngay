@@ -148,7 +148,7 @@ describe('D4 Q11 §62 破屋壊垣: one 月破 Yi, TEN Ji; 土王用事後 UNKNO
         r = row(b),
         proof = r.chungNhanTronMenhDeNguon!;
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(50);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(52);
       expect(proof.cacMenhDeNen).toHaveLength(1);
       expect(proof.cacMenhDeKy.map((x) => x.chuHan)).toEqual(Ji);
       expect(proof.cacMenhDeKy[9]!.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');

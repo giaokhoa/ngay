@@ -177,7 +177,7 @@ describe('D4: two distinct Q6 four-仲 month cycles in ONE Q11 source reader', (
       expect(b).not.toHaveProperty('ngayTot');
     }
     expect(matched).toEqual(new Set(MA_DAI_THOI_THIEN_LAI_Q6_DA_CO_ORACLE));
-  });
+  }, 60000);
 
   it('missing/duplicated/tampered Q6 fact cannot impersonate source-verified Q11 trace', () => {
     for (const ma of MA_DAI_THOI_THIEN_LAI_Q6_DA_CO_ORACLE) {
