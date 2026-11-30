@@ -939,6 +939,35 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     ],
   },
   {
+    // Original Hán WYG_011-23a spells the heading with 壊, while
+    // older legacy/Q10 text often has 壞. One Q11 source identity.
+    // Last Ji 土王用事後 is AFTER Q1's period, deliberately UNKNOWN.
+    maMucNguon: 'Q11:SECTION_62',
+    tieuDeHan: '破屋壊垣',
+    trangHanMoDau: '23a',
+    trangViet: 860,
+    nenHan: '宜月破',
+    kyHan: '忌月建土府劫煞災煞月煞月刑月厭土符地囊土王用事後',
+    phepBienDich: 'RULE_GOC',
+    dieuKienNen: [{ chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA }],
+    dieuKienKy: [
+      { chuHan: '月建', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_KIEN },
+      { chuHan: '土府', loai: 'YEU_TO', maYeuTo: MaYeuTo.THO_PHU },
+      { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
+      { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+      { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+      { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
+      { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+      { chuHan: '土符', loai: 'YEU_TO', maYeuTo: MaYeuTo.THO_PHU_TIN },
+      { chuHan: '地囊', loai: 'YEU_TO', maYeuTo: MaYeuTo.DIA_NANG },
+      {
+        chuHan: '土王用事後',
+        loai: 'THO_VUONG',
+        maDieuKienNguon: 'Q11:SECTION_62:AFTER_EARTH_REIGN',
+      },
+    ],
+  },
+  {
     // Hán WYG_011-23b / Việt T1 p860, PDF867. The seasonal
     // interval and 危/午/申 form ONE joined Yi, not three unguarded days.
     // Q11 生氣 still lacks an independently locked source-day oracle.
@@ -2022,6 +2051,18 @@ function chungNhanDungYeuToNguon(
     return proof.coPhepDocNgay ? proof.coYeuTo : undefined;
   }
 
+  if (code === MaYeuTo.NGUYET_KIEN) {
+    // Q4 月建 is the month-built officer position, not 月破.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const spec = layDacTaYeuToTrucDaKhoaQ11(code);
+    if (!spec || spec.quyen !== 4 || spec.tenHan !== '月建') {
+      throw new Error('Q11 §62 月建 thiếu nguồn Q4 theo Trực');
+    }
+    const proof = kiemTraYeuToTheoTrucDaKhoa(spec, yeuTo, chiThangTheoTiet, canChiNgay.chi);
+    if (!proof.daKhoaNguon) throw new Error('Q11 §62 月建 trái nguồn Q4');
+    return proof.coYeuTo;
+  }
+
   if (code === MaYeuTo.THO_PHU) {
     // Q4 土府 is a twelve-officer-position factor; it is NOT Q6 土符.
     if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
@@ -2183,6 +2224,18 @@ export function chungNhanTronMenhDeNguonQ11(
           // Other KHOANG_TIET_KHI headings still fail this contract guard.
           // §61 records exact AFTER-Thổ-Vượng Ji but has no date
           // oracle equating it to Q1's DURING-the-period calendar fact.
+          (contract.maMucNguon === 'Q11:SECTION_62' &&
+            x === 'SAU_THO_VUONG' &&
+            contract.kyHan === '忌月建土府劫煞災煞月煞月刑月厭土符地囊土王用事後' &&
+            contract.dieuKienKy.length === 10 &&
+            contract.dieuKienKy[9]?.loai === 'THO_VUONG' &&
+            contract.dieuKienKy[9]?.chuHan === '土王用事後' &&
+            layDauHieuNguPhapHanMucQ11(muc.maMucNguon)?.dauHieu.some(
+              (marker) =>
+                marker.loai === 'SAU_THO_VUONG' &&
+                marker.phia === 'JI' &&
+                marker.chuHanNguon === '土王用事後',
+            )) ||
           (contract.maMucNguon === 'Q11:SECTION_61' &&
             x === 'SAU_THO_VUONG' &&
             contract.kyHan === '忌土府月厭土符地囊土王用事後' &&

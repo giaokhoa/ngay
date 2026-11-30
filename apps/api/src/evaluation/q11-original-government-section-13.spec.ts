@@ -338,7 +338,7 @@ describe('D4 Q11 §13 布政事: independent Q5 天恩 Yi plus ten Q4/Q5/Q6/Q20 
       const b = bundle(date);
       const r = row(b);
       const proof = r.chungNhanTronMenhDeNguon!;
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(39);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(40);
       expect(r.nenCoChungCu).toEqual([]);
       expect(r.kyCoChungCu).toEqual([]);
       expect(r.daKhoaToanBoMucQ11).toBe(false);

@@ -61,6 +61,18 @@ describe('Hán source discrepancy registry', () => {
     });
   });
 
+  it('pins exact Hán Q11 §62 破屋壊垣 glyph distinct from legacy/Q10 破屋壞垣', () => {
+    expect(laySaiKhacNguonHan('Q11_PHA_NHA_GLYPH_HUAI')).toMatchObject({
+      loai: 'TRANSCRIPTION_GLYPH',
+      quyen: 11,
+      muc: '破屋壊垣',
+      anchorHan: 'KR3g0051_WYG_011-23a',
+    });
+    expect(laySaiKhacNguonHan('Q11_PHA_NHA_GLYPH_HUAI')?.chinhSachProduction).toContain(
+      'không gộp ngầm',
+    );
+  });
+
   it('keeps the Q11 §63 伐木 original 月厭 Ji missing from Vietnamese p860', () => {
     expect(laySaiKhacNguonHan('Q11_CHAT_CAY_VIET_THIEU_NGUYET_YEM')).toMatchObject({
       loai: 'VIET_HAN_NOI_DUNG',

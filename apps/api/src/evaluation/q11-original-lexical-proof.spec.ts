@@ -26,10 +26,10 @@ function ruleFromSection(n: number, code: MaYeuTo, effect: TacDongDungSu) {
   return { section, rule };
 }
 describe('D4 SOURCE-CHAR gate: Q11 section ref alone is not a Hán Yi/Ji clause proof', () => {
-  it('every one of 646 interpreted CODE rules has an independently checked original Yi-or-Ji Hán text span', () => {
+  it('every one of 657 interpreted CODE rules has an independently checked original Yi-or-Ji Hán text span', () => {
     const report = kiemKeRuleNguonQ11(service);
-    expect(report.soRuleDaKhoaNguonQ11TrongCode).toBe(656);
-    expect(report.soRuleDaCoPhepDocDieuKien).toBe(646);
+    expect(report.soRuleDaKhoaNguonQ11TrongCode).toBe(667);
+    expect(report.soRuleDaCoPhepDocDieuKien).toBe(657);
     let matched = 0;
     const characterForms = new Set<string>();
     for (const section of DANH_MUC_73_DUNG_SU_Q11) {
@@ -54,7 +54,7 @@ describe('D4 SOURCE-CHAR gate: Q11 section ref alone is not a Hán Yi/Ji clause 
         matched++;
       }
     }
-    expect(matched).toBe(646);
+    expect(matched).toBe(657);
     expect(characterForms).toContain('TEN_GOC');
     expect(characterForms).toContain('DI_THE_CHU');
     expect(characterForms).toContain('TEN_KHAC_NGUON_GOC');

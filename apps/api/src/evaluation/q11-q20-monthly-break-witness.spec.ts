@@ -125,10 +125,10 @@ describe('D4 月破: cross-volume Q4/Q10/Q20 source proof on ONE Q11 witness ker
     expect(audit.soMucGoc).toBe(73);
     expect(audit.soMucCoCrosswalk).toBe(38);
     expect(audit.soMucChuaCrosswalk).toBe(35);
-    expect(audit.soRuleDaKhoaNguonQ11TrongCode).toBe(656);
+    expect(audit.soRuleDaKhoaNguonQ11TrongCode).toBe(667);
     expect(audit.soRuleDaCoPhepDocDieuKien).toBeGreaterThanOrEqual(408);
     expect(audit.soRuleChuaCoPhepDocDieuKien).toBeLessThanOrEqual(216);
-    expect(audit.soRuleKhongThuocNguonQ11).toBe(109);
+    expect(audit.soRuleKhongThuocNguonQ11).toBe(98);
     const { section, source } = findOriginalRule();
     expect(section.tenHan).toBeTruthy();
     expect(source.dieuKien.loai).toBe('YEU_TO');
