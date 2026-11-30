@@ -10,6 +10,7 @@ import { TinhTietKhiService } from '../calendar/solar-term.service';
 import { MaYeuTo } from '../factors/domain/factor-code';
 import { TinhYeuToNgayService } from '../factors/factors.service';
 import { DINH_NGHIA_YEU_TO_QUAN_HE_THANG_QUYEN_4 } from '../factors/q4-shared-position-definitions';
+import { LoaiNguon } from '../sources/source-reference';
 import { DANH_MUC_73_DUNG_SU_Q11 } from '../sources/hiep-ky-q11-73-sections';
 import { lapChungCuPhoChuQ10TuNgay } from './q10-calendar-evidence';
 import {
@@ -173,7 +174,7 @@ describe('Q11 raw: tháng theo tiết/Q4 月厭, Q6 往亡 → Kị từng rule,
     ).toThrow('không khớp công thức song bản');
   });
 
-  it('Q11 §19 xuất hành: Nguyệt yếm bổ sung từ Q10 KHÔNG được mạo nhận là Kị gốc Việt Q11', () => {
+  it('Q11 §19 xuất hành: Nguyệt Yếm Kị Hán-only với Q10 song chứng, không giả nguồn Việt Q11', () => {
     const date = days().find(
       (date) => facts(date).proof.nguyetYem.tinhTrang === 'DA_XAC_MINH_NGUYET_YEM',
     )!;
@@ -185,8 +186,13 @@ describe('Q11 raw: tháng theo tiết/Q4 月厭, Q6 往亡 → Kị từng rule,
       d.canChi,
       d.context,
     );
-    expect(result.kyCoChungCu.some((x) => x.maYeuTo === MaYeuTo.NGUYET_YEM)).toBe(false);
-    expect(result.soRuleChuaDuNguon).toBeGreaterThan(0);
+    const k = result.kyCoChungCu.find((x) => x.maYeuTo === MaYeuTo.NGUYET_YEM);
+    expect(k?.maRule).toBe('XUAT_HANH_Q10_KY_NGUYET_YEM');
+    expect(k?.nguonQ11.filter((ref) => ref.quyen === 11)).toEqual([
+      expect.objectContaining({ loaiNguon: LoaiNguon.HAN_BAN, tenGoc: '行幸遣使' }),
+    ]);
+    expect(k?.nguonQ11.filter((ref) => ref.quyen === 10)).toHaveLength(2);
+    expect(result.soRuleChuaDuNguon).toBe(0);
   });
 
   it('factor 月厭 trùng hoặc sai tên identity không được tạo Kị, input bất biến', () => {

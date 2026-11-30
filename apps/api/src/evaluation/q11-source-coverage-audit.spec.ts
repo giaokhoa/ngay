@@ -66,11 +66,13 @@ describe('D4 Q11: rule inventory is NOT book or date-oracle completeness', () =>
     );
   });
 
-  it('Q10-added YueYan departure rule is not mislabelled as original Q11', () => {
+  it('Q10-carried YueYan has explicit original Hán Q11 Ji and separate Q10 proof, never fake Việt Q11', () => {
     const row = finding(19);
     expect(row.tenHan).toBe('行幸遣使');
-    expect(row.maRuleKhongThuocNguonQ11).toContain('XUAT_HANH_Q10_KY_NGUYET_YEM');
-    expect(row.soRuleTrongCode).toBeGreaterThan(row.soRuleCoNguonQ11DaKhoa);
+    expect(row.maRuleKhongThuocNguonQ11).not.toContain('XUAT_HANH_Q10_KY_NGUYET_YEM');
+    expect(row.soRuleTrongCode).toBe(32);
+    expect(row.soRuleCoNguonQ11DaKhoa).toBe(32);
+    expect(row.soRuleCoPhepDocTungDieuKien).toBe(32);
   });
 
   it('having mapped rule methods does not declare a complete Q11 section', () => {

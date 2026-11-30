@@ -188,15 +188,17 @@ describe('D4 Q4 陰陽不將: one shared monthly SET of CanChi, original Q11 Yi 
     const res = kiemTraTapCanChiTheoChiThangQ11(spec, corrupt, input.month, input.canChi);
     expect(res.daKhoaNguon).toBe(false);
     const { muc, rule } = original();
-    const row = layChungCuTungRuleNguonQ11(muc, [rule], corrupt, input.canChi, {
-      chiThangTheoTiet: input.month,
-      tietKhiDoiChiThangTrongNgay: [],
-    });
-    expect([...row.nenCoChungCu, ...row.kyCoChungCu]).toEqual([]);
-    expect(row.soRuleChuaDuNguon).toBe(1);
-    const noMonth = layChungCuTungRuleNguonQ11(muc, [rule], input.list, input.canChi);
-    expect(noMonth.nenCoChungCu).toEqual([]);
-    expect(noMonth.soRuleChuaDuPhuongPhap).toBe(1);
+    // §27 is now a COMPLETE original-source contract: a deliberately
+    // one-rule subset is forbidden before a forged Q4 factor can be used.
+    expect(() =>
+      layChungCuTungRuleNguonQ11(muc, [rule], corrupt, input.canChi, {
+        chiThangTheoTiet: input.month,
+        tietKhiDoiChiThangTrongNgay: [],
+      }),
+    ).toThrow('Mục Q11 đã khóa không còn đúng toàn văn Hán–Việt và bộ rule gốc');
+    expect(() => layChungCuTungRuleNguonQ11(muc, [rule], input.list, input.canChi)).toThrow(
+      'Mục Q11 đã khóa không còn đúng toàn văn Hán–Việt và bộ rule gốc',
+    );
   });
 
   it('three-zone Lập Xuân withholds whole-day source Yi, not false Ji', () => {
