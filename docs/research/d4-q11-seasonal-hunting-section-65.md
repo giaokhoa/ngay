@@ -14,7 +14,7 @@
 Hán Kị: `忌天徳月徳天徳合月徳合天赦生氣往亡`; bản Việt tr.860 khớp: Thiên Đức, Nguyệt Đức, Thiên Đức Hợp, Nguyệt Đức Hợp, Thiên Xá, Sinh Khí, Vãng Vong.
 
 - Những điều kiện Q5 đã có chứng nguồn độc lập thì chỉ được đọc true/false khi đủ căn cứ; đặc biệt **Thiên Đức / Thiên Đức Hợp ở bốn tháng Mão, Ngọ, Dậu, Tý** vẫn UNKNOWN do vị trí quẻ/phương.
-- **Sinh Khí (`生氣`)** là Kị có chứng chữ nhưng **chưa** có oracle nguồn âm/dương được nhận vào shared Q11 compiler, nên giữ `CHUA_DU_CHUNG_CU`, không dùng việc thiếu factor để suy phủ định Kị.
+- **Sinh Khí (Sinh Khí / 生氣)** được xác minh đúng **Trực Khai Q4** ở hai bản Việt T1 trang in 326/PDF333 và Hán WYG_004-1b/19b. Dùng chung factor kernel; true/false khi không giao tiết, **UNKNOWN ở giao tiết đổi tháng**. [Nguồn và test D4](d4-q4-sinh-khi-q11-three-source-ji.md). Đây chỉ là mệnh đề Kị riêng Q11; Nghi ghép và full-day vẫn UNKNOWN.
 - Q6 Vãng Vong giữ nguồn độc lập đã kiểm, riêng ranh giới đổi tháng vẫn UNKNOWN cho cả ngày.
 
 ## Bảo vệ việc không nâng chứng cứ

@@ -180,6 +180,8 @@ Prototype không thay thế verification của engine.
 
 ## D4 — Common kernel và phép ghép trong lõi (P0)
 
+**D4 Q4 生氣 → Q11 §§63/65/66 (30/11/2026):** [Đối chiếu trực tiếp Việt T1 in p326/PDF333 + Hán WYG_004-1b,19b, archive SHA pinned; xác nhận Sinh Khí = Trực Khai vào ba mệnh đề Kị Q11 từ chung factor kernel](research/d4-q4-sinh-khi-q11-three-source-ji.md). 720 tháng×Can Chi/mục, 365 ngày/36 giao tiết/29 hai chiều; TRUE/FALSE cho riêng Sinh Khí khi không giao tiết, UNKNOWN khi giao tiết, **Nghi ghép và Q10 0/31 full-day chưa chứng minh**. D4 PARTIAL.
+
 **CỔNG CÔNG BỐ D1.7/D4 (30/11/2026):** [Tách validation cấu trúc ba trục khỏi admission phát hành kết luận sách](research/d1-d4-final-outcome-publication-gate.md); fixture giả lập `DA_KHOA` không được coi là oracle, Q10 0/31 và thiếu chứng nhận Q11 theo ngày luôn chặn Nên/Kị/Không chú/tuyển ngày. Chỉ các kết quả explicit chưa kết luận được trả; **chưa tích hợp compiler/evaluator D4**.
 
 **TIẾN ĐỘ D4 READINESS GATE (29/11/2026):** [Một cổng chung Q10/Q11 ghi rõ nguồn và lý do CHƯA ĐỦ để kết luận ở đúng 73 mục](research/d4-q10-q11-source-readiness-gate.md), phân biệt 31 khoản phô chú Q10 chưa oracle, PC23 bị chặn Hán-only và Q11 chưa đủ nguyên văn; áp cho cả tra ngày→việc và việc→ngày, không cấp ngày tốt.

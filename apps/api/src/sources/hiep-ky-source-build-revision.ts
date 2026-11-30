@@ -1,4 +1,7 @@
 import { createHash } from 'node:crypto';
+import { MaYeuTo } from '../factors/domain/factor-code';
+import { layDacTaYeuToTrucDaKhoaQ11 } from '../factors/q11-officer-verified-registry';
+import { kiemTraNguonSinhKhiQ4 } from '../factors/q4-sinh-khi-original-proof';
 
 import { DungSuService } from '../activities/activities.service';
 import { LoaiCongViec } from '../activities/activity-rule';
@@ -50,6 +53,7 @@ export function taoPhienBanKhoNguonHiepKy(
     ...kiemTraMenhDeMoBangQ33(),
     ...kiemTraMenhDeTuTaoQ33(),
     ...kiemTraMenhDeTuPhuongQ33(),
+    ...kiemTraNguonSinhKhiQ4(),
   ];
   if (
     errors.length ||
@@ -81,6 +85,9 @@ export function taoPhienBanKhoNguonHiepKy(
     dieuLeHanhVanQ10: DIEU_LE_PHO_CHU_Q10,
     trangThaiKhoanQ10: MUC_NGUON_PHO_CHU_Q10,
     deMucQ11: DANH_MUC_73_DUNG_SU_Q11,
+    // The Q11 §§63/65/66 individual Ji predicate must invalidate the
+    // source registry digest if its original Q4 Trực Khai mapping changes.
+    q4SinhKhiTrucKhai: layDacTaYeuToTrucDaKhoaQ11(MaYeuTo.SINH_KHI),
     bangQ33: BANG_60_CAP_TUONG_CHU_Q33,
     menhDeQ33TruocBang: MENH_DE_MO_BANG_TUONG_CHU_Q33,
     menhDeQ33TuTao: MENH_DE_TU_TAO_Q33,

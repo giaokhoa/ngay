@@ -332,7 +332,8 @@ describe('D4 three COMPLETE bilingual Q11 original-source sections through ONE m
       ).toThrow(/Q11/);
     }
     // §63 is now text-certified, but the winter AND 危/午/申 Yi and
-    // 生氣 Ji stay UNKNOWN; it remains non-selection source-only.
+    // 生氣 Ji has the Q4 Trực Khai source proof WITH complete context;
+    // without context it remains UNKNOWN and never a whole-day selection.
     const winter = chungNhanTronMenhDeNguonQ11(sec(63), [])!;
     expect(winter).toMatchObject({
       daKhoaVanBanHaiChungBan: true,
