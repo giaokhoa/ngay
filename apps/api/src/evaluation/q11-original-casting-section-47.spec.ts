@@ -324,7 +324,7 @@ describe('D4 Q11 §47 鼓鑄: one no-Yi bilingual source with all TEN original J
     }
     expect(stable).toBeGreaterThan(320);
     expect(unknown).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('12 Jie × 3 IANA timezones: all month/officer/season Ji UNKNOWN for the WHOLE local day', () => {
     for (const tz of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {

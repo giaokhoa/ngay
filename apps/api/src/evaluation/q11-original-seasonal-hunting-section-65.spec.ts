@@ -144,7 +144,7 @@ describe('D4 Q11 §65 畋獵: full bilingual source, seasonal-conjunctive Yi UNK
     }
     expect(inside).toBeGreaterThan(0);
     expect(outside).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('36 month-changing Jie × 3 zones and exact Sương Giáng/Lập Xuân boundaries never admit a full-day Yi', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {

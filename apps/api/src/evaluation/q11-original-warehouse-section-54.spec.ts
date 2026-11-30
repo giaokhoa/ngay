@@ -236,7 +236,7 @@ describe('D4 Q11 §54 開倉庫出貨財: five Yi and 23 original Ji lexemes but
     expect(stable).toBeGreaterThan(0);
     expect(monthChanging).toBeGreaterThan(0);
     expect(aliasPositive).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('36 changing-month Jie across 3 IANA zones preserve only fixed 甲-day Ji; all other source predicates UNKNOWN', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'])

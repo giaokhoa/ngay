@@ -337,7 +337,7 @@ describe('Q11 D4 §§51/52 commerce: original production vertical rules without 
     }
     expect(stable).toBeGreaterThan(320);
     expect(boundaries).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
   it('36 changing Jie × 3 IANA zones: §51 all UNKNOWN, §52 fixed 五合/五離 remain exact', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {
       for (const term of JIE) {

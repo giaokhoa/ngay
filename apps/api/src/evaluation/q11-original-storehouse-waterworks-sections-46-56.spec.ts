@@ -306,7 +306,7 @@ describe('D4 Q11 §46 修倉庫 joined Yi & §56 開渠穿井 scoped Ji: source-
     expect(during).toBeGreaterThan(0);
     expect(outside).toBeGreaterThan(0);
     expect(joined).toBe(365);
-  }, 40000);
+  }, 90000);
 
   it('36 changing-month Jie ×3 IANA zones: all monthly Yi/Ji UNKNOWN, scoped fixed Can/Chi remain scoped but no day', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'])

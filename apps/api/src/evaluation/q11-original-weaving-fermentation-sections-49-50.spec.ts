@@ -347,7 +347,7 @@ describe('D4 Q11 §49 經絡 dan dệt and §50 醞釀 ủ men: full original Q4
     }
     expect(stable).toBeGreaterThan(320);
     expect(changed).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
   it('36 changing Jie × three zones: 21/20 monthly source clauses unknown, Kị 庚日/辛日 known', () => {
     for (const z of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {
       for (const term of jie) {

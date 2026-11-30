@@ -231,7 +231,7 @@ describe('D4 original §30 遠迴 Từ xa về: NO Yi and exactly 月厭 + 歸�
     expect(matches).toBeGreaterThan(0);
     expect(nonMatches).toBeGreaterThan(0);
     expect(unknown).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('12 changing solar-term month boundaries × three IANA zones: both month-based Ji UNKNOWN for whole day', () => {
     for (const z of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {

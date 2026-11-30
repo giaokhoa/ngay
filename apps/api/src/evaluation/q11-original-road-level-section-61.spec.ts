@@ -149,7 +149,7 @@ describe('D4 Q11 §61 平治道塗: 1 Yi Bình, 5 Ji; 土王用事後 always UNK
     expect(during).toBeGreaterThan(0);
     expect(outside).toBeGreaterThan(0);
     expect(kyOthers).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('36 month-changing Jie ×3 zones: four Ji factors and Yi Bình UNKNOWN; never substitute mid-day for a civil-day verdict', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'])

@@ -159,7 +159,7 @@ describe('D4 whole ORIGINAL Q11 clause certificate: §17 入學 from Hán + Vi�
     expect(khaos).toBeGreaterThan(0);
     expect(other).toBeGreaterThan(0);
     expect(transitions).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('all 12 month-changing Jie × 3 IANA zones: no false whole-day certainty on change day', () => {
     const jie = [

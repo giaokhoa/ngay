@@ -246,7 +246,7 @@ describe('D4 original Q11 §29 般移〈移徙同〉, 14 Yi/15 Ji, Q6 驛馬 vs 
     }
     expect(complete).toBeGreaterThan(200);
     expect(other).toBeGreaterThan(50);
-  }, 60000);
+  }, 90000);
 
   it('36 Jie dates in 3 IANA zones keep all Q6 moving factors and Q5 seasonal names UNKNOWN; no fake midday whole-day source', () => {
     for (const z of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'])

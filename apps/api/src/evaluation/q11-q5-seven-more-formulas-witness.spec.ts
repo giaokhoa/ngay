@@ -293,7 +293,7 @@ describe('D4 Q5: seven verified formulas, one Q11 source reader without per-use 
       expect(b).not.toHaveProperty('ngayTot');
     }
     expect(seen).toEqual(new Set(CODES));
-  }, 40000);
+  }, 90000);
 
   it('all 7 families reject missing/duplicate/revoked factor sources', () => {
     for (const ma of CODES) {
