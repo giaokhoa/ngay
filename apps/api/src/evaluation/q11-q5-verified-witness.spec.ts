@@ -209,9 +209,12 @@ describe('D4 Q5 source-verified Giải thần and Trừ thần across ONE Q11 re
         ? { ...x, nguon: x.nguon.map((ref) => ({ ...ref, daXacMinh: false })) }
         : x,
     );
-    const proof = layChungCuTungRuleNguonQ11(muc, one, corrupt, ctx.canChiNgay, month);
-    expect(proof.nenCoChungCu).toEqual([]);
-    expect(proof.soRuleChuaDuNguon).toBe(1);
+    // §33 now has a source-locked SIX-rule whole-original certificate.
+    // Supplying only a single rule to the certificate is a forged subset,
+    // and a corrupt Q5 witness may not downgrade the whole source silently.
+    expect(() =>
+      layChungCuTungRuleNguonQ11(muc, dungSuRules, corrupt, ctx.canChiNgay, month),
+    ).toThrow();
   });
 
   it('monthly 解神 witness cannot be asserted across Lập Xuân in three timezones', () => {
