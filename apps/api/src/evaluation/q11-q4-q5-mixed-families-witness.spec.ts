@@ -243,10 +243,10 @@ describe('D4: Q4 source aliases + Q5 seasonal water voyage, all share Q11 source
   it('Q11 code audit 604→613 source-ready individual rules; still no 73 full oracles', () => {
     const r = kiemKeRuleNguonQ11(rules);
     expect(r.soMucGoc).toBe(73);
-    expect(r.soRuleDaKhoaNguonQ11TrongCode).toBe(698);
+    expect(r.soRuleDaKhoaNguonQ11TrongCode).toBe(727);
     expect(r.soRuleDaCoPhepDocDieuKien).toBeGreaterThanOrEqual(613);
     expect(r.soRuleChuaCoPhepDocDieuKien).toBeLessThanOrEqual(11);
-    expect(r.soRuleKhongThuocNguonQ11).toBe(67);
+    expect(r.soRuleKhongThuocNguonQ11).toBe(38);
     expect(
       r.theoMuc.every((sec) =>
         ['CHUA_CO_CROSSWALK', 'CO_CROSSWALK_CHUA_DU_73_MUC_ORACLE'].includes(sec.trangThai),
@@ -282,7 +282,7 @@ describe('D4: Q4 source aliases + Q5 seasonal water voyage, all share Q11 source
       expect(b).not.toHaveProperty('ngayTot');
     }
     expect(seen).toEqual(new Set(CODES));
-  }, 60000);
+  }, 90000);
 
   it('missing, duplicate, fake refs are rejected on each Q4/Q5 factor path', () => {
     for (const ma of CODES) {

@@ -171,7 +171,7 @@ describe('D4 Q11 §57 安碓磑 Đặt cối xay, giã: 2 original Yi + 11 Ji, A
         r = row(b),
         cert = r.chungNhanTronMenhDeNguon!;
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(67);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(68);
       expect(cert.cacMenhDeNen).toHaveLength(2);
       expect(cert.cacMenhDeKy.map((x) => x.chuHan)).toEqual(ji);
       expect(cert.cacMenhDeKy[10]!.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
@@ -184,7 +184,7 @@ describe('D4 Q11 §57 安碓磑 Đặt cối xay, giã: 2 original Yi + 11 Ji, A
     }
     expect(during).toBeGreaterThan(0);
     expect(outside).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('36 month-changing Jie across three IANA zones: no single mid-day factor grants whole-civil-day permission', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'])

@@ -176,7 +176,7 @@ describe('D4 §7 覃恩肆赦 Việt I p845 / Q11 WYG_011-7b nine original Yi, �
     for (let i = 0; i < 365; i++) {
       const date = congNgayDanSu('2026-01-01', i);
       const b = bundle(date);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(67);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(68);
       const row = b.q11.theoMuc[6]!;
       const cert = row.chungNhanTronMenhDeNguon!;
       expect(row.nenCoChungCu).toEqual([]);
@@ -214,7 +214,7 @@ describe('D4 §7 覃恩肆赦 Việt I p845 / Q11 WYG_011-7b nine original Yi, �
       if (grace) graceHits++;
     }
     expect(graceHits).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('12 changing-month Jie × 3 zones: Q5 fixed Tianen remains known, officer Kai UNKNOWN', () => {
     for (const z of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {

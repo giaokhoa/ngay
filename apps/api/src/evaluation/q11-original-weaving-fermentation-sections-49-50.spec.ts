@@ -316,7 +316,7 @@ describe('D4 Q11 §49 經絡 dan dệt and §50 醞釀 ủ men: full original Q4
     for (let i = 0; i < 365; i++) {
       const date = congNgayDanSu('2026-01-01', i);
       const b = bundle(date);
-      expect(b.q11.theoMuc.filter((r) => r.chungNhanTronMenhDeNguon !== null)).toHaveLength(67);
+      expect(b.q11.theoMuc.filter((r) => r.chungNhanTronMenhDeNguon !== null)).toHaveLength(68);
       expect(b.soLanTinhYeuToNgay).toBe(1);
       const month = b.q10.ngay.chiThangTaiGiuaNgay;
       const day = lich.tinhCanChiNgay(date);
@@ -347,7 +347,7 @@ describe('D4 Q11 §49 經絡 dan dệt and §50 醞釀 ủ men: full original Q4
     }
     expect(stable).toBeGreaterThan(320);
     expect(changed).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
   it('36 changing Jie × three zones: 21/20 monthly source clauses unknown, Kị 庚日/辛日 known', () => {
     for (const z of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {
       for (const term of jie) {

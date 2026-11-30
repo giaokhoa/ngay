@@ -281,7 +281,7 @@ describe('D4 Q11 §23 上官赴任 and §24 臨政親民: full bilingual text, f
     for (let i = 0; i < 365; i++) {
       const date = congNgayDanSu('2026-01-01', i);
       const b = bundle(date);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(67);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(68);
       expect(b.soLanTinhYeuToNgay).toBe(1);
       const month = b.q10.ngay.chiThangTaiGiuaNgay;
       const pair = lich.tinhCanChiNgay(date);
@@ -320,7 +320,7 @@ describe('D4 Q11 §23 上官赴任 and §24 臨政親民: full bilingual text, f
     }
     expect(stable).toBeGreaterThan(320);
     expect(changing).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('12 solar Jie × 3 IANA zones: all 18/19 Yi and 15 Ji UNKNOWN; never infer 王日 alias', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {

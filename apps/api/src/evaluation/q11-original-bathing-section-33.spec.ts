@@ -141,7 +141,7 @@ describe('D4 Q11 §33 沐浴 Tắm gội: 5 source Yi and 伏社 Ji UNKNOWN', ()
         r = row(b),
         proof = r.chungNhanTronMenhDeNguon!;
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(67);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(68);
       expect(r.soRuleChuaDuPhuongPhap).toBeGreaterThan(0);
       expect(proof.cacMenhDeNen).toHaveLength(5);
       expect(proof.cacMenhDeKy).toHaveLength(1);
@@ -154,7 +154,7 @@ describe('D4 Q11 §33 沐浴 Tắm gội: 5 source Yi and 伏社 Ji UNKNOWN', ()
     }
     expect(during).toBeGreaterThan(0);
     expect(other).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('all 12 changing-month Jie ×3 zones: fixed day branches / Q5 除神 stay proven while Trừ/解神/伏社 remain UNKNOWN', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'])

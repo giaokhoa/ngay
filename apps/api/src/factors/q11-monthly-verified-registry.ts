@@ -11,7 +11,7 @@ import { DINH_NGHIA_YEU_TO_QUAN_HE_THANG_QUYEN_4 } from './q4-shared-position-de
 import { DINH_NGHIA_BLOCKER_CUOI_HOI_QUYEN_6 } from './q6-wedding-blocker-definitions';
 import { DINH_NGHIA_CAC_THAN_TE_TU_QUYEN_6 } from './q6-ritual-factor-definitions';
 import { DINH_NGHIA_DU_HOA } from './q6-du-hoa-definition';
-import { DINH_NGHIA_QUY_KY } from './moving-factor-definitions';
+import { DINH_NGHIA_QUY_KY, DINH_NGHIA_THIEN_MA } from './moving-factor-definitions';
 import { DINH_NGHIA_AM_DUONG_DUC_Q6 } from './q6-yin-yang-virtue-definitions';
 import { DINH_NGHIA_THO_PHU_TIN } from './earthwork-factor-definitions';
 
@@ -113,6 +113,11 @@ export function layDacTaYeuToThangDaKhoaQ11(ma: MaYeuTo): DacTaNguonYeuToTheoChi
       tenHan: ma === MaYeuTo.DUONG_DUC ? '陽徳' : '隂徳',
       danhMuc: DINH_NGHIA_AM_DUONG_DUC_Q6,
     };
+  }
+  // Q6 天馬 正月起午順行六陽辰; original Việt I p532 and
+  // independent 12-month moving-factors.spec.ts oracle.
+  if (ma === MaYeuTo.THIEN_MA) {
+    return { ma, ten: 'Thiên Mã', quyen: 6, tenHan: '天馬', danhMuc: [DINH_NGHIA_THIEN_MA] };
   }
   // Q6 歸忌 WYG_006-63b/64a: 孟月丑、仲月寅、季月子.
   // Printed Việt I p547 circle confirms exactly the same 12 month branches.

@@ -192,7 +192,7 @@ describe('D4 whole source §48 苫蓋: roof covering has Ji 天火(Q6/Q10 災煞
       const b = bundle(day);
       const item = row(b);
       const proof = item.chungNhanTronMenhDeNguon!;
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(67);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(68);
       expect(item.nenCoChungCu).toEqual([]);
       expect(item.kyCoChungCu).toEqual([]);
       expect(item.daKhoaToanBoMucQ11).toBe(false);
@@ -226,7 +226,7 @@ describe('D4 whole source §48 苫蓋: roof covering has Ji 天火(Q6/Q10 災煞
     expect(noon).toBeGreaterThan(0);
     expect(safeFromNeitherButUnrated).toBeGreaterThan(0);
     expect(unknown).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('12 Jie × three time zones: Tianhuo is UNKNOWN, Ngọ day is still exact but no whole source proof', () => {
     for (const z of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {

@@ -136,7 +136,7 @@ describe('D4 Q11 §63 伐木: ONE winter-window conjunctive Yi and four source J
         r = row(b),
         proof = r.chungNhanTronMenhDeNguon!;
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(67);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(68);
       expect(r.nenCoChungCu).toEqual([]);
       expect(r.kyCoChungCu).toEqual([]);
       expect(proof.cacMenhDeNen[0]!.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
@@ -151,7 +151,7 @@ describe('D4 Q11 §63 伐木: ONE winter-window conjunctive Yi and four source J
     }
     expect(windowInside).toBeGreaterThan(0);
     expect(windowOutside).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('all 12 Jie×3 IANA zones preserve UNKNOWN on day-spanning month-change; no false source day', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'])

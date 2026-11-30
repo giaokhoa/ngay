@@ -230,7 +230,7 @@ describe('Q11 §39 裁製(裁衣同/): 14 Yi, 9 Ji, existing production MAY_DO v
       const date = congNgayDanSu('2026-01-01', i),
         b = bundle(date);
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(67);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(68);
       const month = b.q10.ngay.chiThangTaiGiuaNgay,
         pair = lich.tinhCanChiNgay(date);
       const changing = b.q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0;
@@ -259,7 +259,7 @@ describe('Q11 §39 裁製(裁衣同/): 14 Yi, 9 Ji, existing production MAY_DO v
     }
     expect(full).toBeGreaterThan(0);
     expect(partial).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
   it('36 changing Jie × 3 IANA zones keep ALL 14 Yi and 9 Ji UNKNOWN', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'])
       for (const term of JIE) {

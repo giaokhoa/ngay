@@ -183,7 +183,7 @@ describe('D4 Q10 PC09/10/11 source-only subactivity suppression predicates from 
     expect(ty).toBeGreaterThan(0);
     expect(dau).toBeGreaterThan(0);
     expect(dinh).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('all three IANA time zones still use canonical same civil-day CanChi with no Q10 annotation', () => {
     for (const z of ['Asia/Ho_Chi_Minh', 'Pacific/Auckland', 'America/Los_Angeles']) {

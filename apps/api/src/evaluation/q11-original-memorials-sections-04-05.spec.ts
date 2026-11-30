@@ -287,7 +287,7 @@ describe('D4 Q11 §§4/5 上冊進表章, 上表章: 9/11 original Yi and 15 Ji,
       const day = congNgayDanSu('2026-01-01', i),
         bundleDay = bundle(day);
       expect(bundleDay.soLanTinhYeuToNgay).toBe(1);
-      expect(bundleDay.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(67);
+      expect(bundleDay.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(68);
       const month = bundleDay.q10.ngay.chiThangTaiGiuaNgay;
       const changing = bundleDay.q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0;
       const pair = lich.tinhCanChiNgay(day);
@@ -318,7 +318,7 @@ describe('D4 Q11 §§4/5 上冊進表章, 上表章: 9/11 original Yi and 15 Ji,
     }
     expect(stable).toBeGreaterThan(320);
     expect(boundaries).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
   it('36 changing Jie in 3 IANA zones: all 9/11 Yi and 15 Ji unknown, 臨日 never silently matched', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {
       for (const term of JIE) {

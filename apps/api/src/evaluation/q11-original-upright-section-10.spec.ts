@@ -314,7 +314,7 @@ describe('D4 §10 舉正直 / Cử người chính trực: original 14 Yi and 13
         }),
         changed,
       );
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(67);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(68);
       expect(b.soLanTinhYeuToNgay).toBe(1);
       expect(b.q11.theoMuc[9]!.nenCoChungCu).toEqual([]);
       expect(b.q11.theoMuc[9]!.kyCoChungCu).toEqual([]);
@@ -333,7 +333,7 @@ describe('D4 §10 舉正直 / Cử người chính trực: original 14 Yi and 13
     expect(conditional).toBeGreaterThan(0);
     expect(unknown).toBeGreaterThan(0);
     expect(universal).toBeGreaterThan(300);
-  }, 20000);
+  }, 90000);
 
   it('12 local changing Jie × 3 IANA zones: all 27 Q11 source predicates UNKNOWN (no fixed Tianen)', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {

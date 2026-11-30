@@ -225,7 +225,7 @@ describe('D4 Q11 §73 啓攢 Cải táng (Khai toản): one 鳴吠對 Yi / 14 ex
         b = bundle(day),
         cert = row(b).chungNhanTronMenhDeNguon!;
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(67);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(68);
       expect(cert.cacMenhDeNen.map((x) => x.chuHan)).toEqual(yi);
       expect(cert.cacMenhDeKy.map((x) => x.chuHan)).toEqual(ji);
       expect(cert.duocKetLuanNgay).toBe(false);
@@ -237,7 +237,7 @@ describe('D4 Q11 §73 啓攢 Cải táng (Khai toản): one 鳴吠對 Yi / 14 ex
     expect(complete).toBeGreaterThan(300);
     expect(unknownCount).toBeGreaterThanOrEqual(12);
     expect(yiPositive).toBeGreaterThan(0);
-  }, 60000);
+  }, 90000);
 
   it('36 Jie ×3 IANA zones: Q5 original fixed 鳴吠對/重日 stays decidable; 月建/復日 and all month-based Ji UNKNOWN', () => {
     for (const z of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'])

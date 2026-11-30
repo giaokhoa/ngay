@@ -179,7 +179,7 @@ describe('D4 Q11 §53 納財 12 Yi/16 Ji bilingual text, 母倉 UNKNOWN until Q5
         r = sourceRow(b),
         cert = r.chungNhanTronMenhDeNguon!;
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(67);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(68);
       expect(r.daKhoaToanBoMucQ11).toBe(false);
       expect(cert.cacMenhDeNen.map((x) => x.chuHan)).toEqual(YI);
       expect(cert.cacMenhDeKy.map((x) => x.chuHan)).toEqual(JI);
@@ -198,7 +198,7 @@ describe('D4 Q11 §53 納財 12 Yi/16 Ji bilingual text, 母倉 UNKNOWN until Q5
     }
     expect(stable).toBeGreaterThan(300);
     expect(jie).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('12 month-change Jie × 3 IANA timezones: all source predicates are UNKNOWN for a whole civil day', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'])

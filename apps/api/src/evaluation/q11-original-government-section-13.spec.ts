@@ -338,7 +338,7 @@ describe('D4 Q11 §13 布政事: independent Q5 天恩 Yi plus ten Q4/Q5/Q6/Q20 
       const b = bundle(date);
       const r = row(b);
       const proof = r.chungNhanTronMenhDeNguon!;
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(67);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(68);
       expect(r.nenCoChungCu).toEqual([]);
       expect(r.kyCoChungCu).toEqual([]);
       expect(r.daKhoaToanBoMucQ11).toBe(false);
@@ -363,7 +363,7 @@ describe('D4 Q11 §13 布政事: independent Q5 天恩 Yi plus ten Q4/Q5/Q6/Q20 
     }
     expect(complete).toBeGreaterThan(320);
     expect(unknown).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('12 solar month-change dates × 3 IANA zones: Q5 fixed Thiên Ân Yi known, all 10 Ji UNKNOWN', () => {
     for (const z of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {

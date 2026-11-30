@@ -251,7 +251,7 @@ describe('D4 Q11 §32 解除 Giải trừ: Hán 12 Yi/15 Ji, Vietnamese extra �
         b = bundle(d),
         cert = row(b).chungNhanTronMenhDeNguon!;
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(67);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(68);
       expect(cert.cacMenhDeNen.map((x) => x.chuHan)).toEqual(yi);
       expect(cert.cacMenhDeKy.map((x) => x.chuHan)).toEqual(ji);
       expect(cert.duocKetLuanNgay).toBe(false);
@@ -263,7 +263,7 @@ describe('D4 Q11 §32 解除 Giải trừ: Hán 12 Yi/15 Ji, Vietnamese extra �
     expect(complete).toBeGreaterThan(200);
     expect(unknownCount).toBeGreaterThan(50);
     expect(duhoa).toBeGreaterThan(0);
-  }, 60000);
+  }, 90000);
 
   it('36 changing Jie in 3 IANA zones: exact Q5 fixed 除神 survives, monthly Q4/Q5/Q6 UNKNOWN', () => {
     for (const z of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'])

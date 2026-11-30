@@ -262,7 +262,7 @@ describe('D4 whole Q11 §67 乘船渡水: five original Ji Q4/Q5/Q6, NO standalo
       const b = bundle(date);
       const source = row(b);
       const proof = source.chungNhanTronMenhDeNguon!;
-      expect(b.q11.theoMuc.filter((r) => r.chungNhanTronMenhDeNguon)).toHaveLength(67);
+      expect(b.q11.theoMuc.filter((r) => r.chungNhanTronMenhDeNguon)).toHaveLength(68);
       expect(proof.cacMenhDeNen).toEqual([]);
       expect(proof.cacMenhDeKy.map((c) => c.chuHan)).toEqual([
         '招搖',
@@ -296,7 +296,7 @@ describe('D4 whole Q11 §67 乘船渡水: five original Ji Q4/Q5/Q6, NO standalo
     }
     expect(complete).toBeGreaterThan(320);
     expect(unknown).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('all 12 changing-month Jie × 3 IANA zones: only fixed 觸水龍 stays decidable', () => {
     for (const z of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {

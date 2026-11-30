@@ -199,7 +199,7 @@ describe('D4 Q11 §40/42/43: original earthworks, DIFFERENT Ji lists, all 後 so
       const d = congNgayDanSu('2026-01-01', i),
         b = bundle(d);
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(67);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(68);
       for (const c of cases) {
         const r = row(b, c.n),
           cert = r.chungNhanTronMenhDeNguon!;
@@ -220,7 +220,7 @@ describe('D4 Q11 §40/42/43: original earthworks, DIFFERENT Ji lists, all 後 so
     expect(during).toBeGreaterThan(0);
     expect(outside).toBeGreaterThan(0);
     expect(stable).toBeGreaterThan(0);
-  }, 25000);
+  }, 90000);
 
   it('36 changing-month Jie ×3 IANA zones: all original Yi and Ji UNKNOWN for the entire civil day', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'])

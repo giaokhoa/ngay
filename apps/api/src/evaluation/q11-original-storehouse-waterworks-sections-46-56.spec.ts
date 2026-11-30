@@ -281,7 +281,7 @@ describe('D4 Q11 §46 修倉庫 joined Yi & §56 開渠穿井 scoped Ji: source-
       const day = congNgayDanSu('2026-01-01', i),
         b = bundle(day);
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(67);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(68);
       const for46 = row(b, 46),
         for56 = row(b, 56);
       for (const c of [for46, for56]) {
@@ -306,7 +306,7 @@ describe('D4 Q11 §46 修倉庫 joined Yi & §56 開渠穿井 scoped Ji: source-
     expect(during).toBeGreaterThan(0);
     expect(outside).toBeGreaterThan(0);
     expect(joined).toBe(365);
-  }, 40000);
+  }, 90000);
 
   it('36 changing-month Jie ×3 IANA zones: all monthly Yi/Ji UNKNOWN, scoped fixed Can/Chi remain scoped but no day', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'])

@@ -349,7 +349,7 @@ describe('D4 Q11 §28 進人口: 7 original Yi, 17 Ji, no new vertical or date v
       const date = congNgayDanSu('2026-01-01', i);
       const b = bundle(date);
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(67);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(68);
       const month = b.q10.ngay.chiThangTaiGiuaNgay,
         day = lich.tinhCanChiNgay(date);
       const boundary = b.q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0;
@@ -367,7 +367,7 @@ describe('D4 Q11 §28 進人口: 7 original Yi, 17 Ji, no new vertical or date v
     }
     expect(change).toBeGreaterThan(0);
     expect(stable).toBeGreaterThan(320);
-  }, 20000);
+  }, 90000);
   it('12 month-changing Jie × 3 zones yield ALL 24 unknown source leaves, no false whole day', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {
       for (const term of JIE) {

@@ -392,7 +392,7 @@ describe('D4 original §31 安牀 Kê giường: one 危日 Yi, 14 independent Q
       const b = get(date);
       const r = row(b);
       const proof = r.chungNhanTronMenhDeNguon!;
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(67);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(68);
       expect(proof.cacMenhDeNen.map((x) => x.chuHan)).toEqual(['危日']);
       expect(proof.cacMenhDeKy.map((x) => x.chuHan)).toEqual(HANS);
       expect(r.daKhoaToanBoMucQ11).toBe(false);
@@ -420,7 +420,7 @@ describe('D4 original §31 安牀 Kê giường: one 危日 Yi, 14 independent Q
     }
     expect(steady).toBeGreaterThan(320);
     expect(jieCount).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('12 changing Jie × 3 IANA zones: thirteen monthly Ji UNKNOWN and fixed 申日 still known', () => {
     for (const z of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {

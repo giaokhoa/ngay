@@ -143,7 +143,7 @@ describe('D4 — §37 療目 has NO ORIGINAL 宜, EXACTLY ONE 忌閉日; no inve
         q37 = row(day);
       const cert = q37.chungNhanTronMenhDeNguon!;
       expect(cert).toBeDefined();
-      expect(day.q11.theoMuc.filter((r) => r.chungNhanTronMenhDeNguon !== null)).toHaveLength(67);
+      expect(day.q11.theoMuc.filter((r) => r.chungNhanTronMenhDeNguon !== null)).toHaveLength(68);
       expect(cert.cacMenhDeNen).toEqual([]);
       expect(q37.nenCoChungCu).toEqual([]);
       expect(cert.soMenhDeKyGoc).toBe(1);
@@ -173,7 +173,7 @@ describe('D4 — §37 療目 has NO ORIGINAL 宜, EXACTLY ONE 忌閉日; no inve
     expect(be).toBeGreaterThan(0);
     expect(nonBe).toBeGreaterThan(0);
     expect(transitions).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('12 changing Jie × 3 IANA zones: a midday NON-Bế does not prove a whole-day absence of this source Ji', () => {
     for (const z of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {

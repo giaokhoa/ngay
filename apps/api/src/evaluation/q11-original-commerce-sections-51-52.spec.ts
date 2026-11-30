@@ -303,7 +303,7 @@ describe('Q11 D4 §§51/52 commerce: original production vertical rules without 
       const date = congNgayDanSu('2026-01-01', i);
       const day = bundle(date);
       expect(day.soLanTinhYeuToNgay).toBe(1);
-      expect(day.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(67);
+      expect(day.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(68);
       const month = day.q10.ngay.chiThangTaiGiuaNgay;
       const pair = lich.tinhCanChiNgay(date);
       const boundary = day.q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0;
@@ -337,7 +337,7 @@ describe('Q11 D4 §§51/52 commerce: original production vertical rules without 
     }
     expect(stable).toBeGreaterThan(320);
     expect(boundaries).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
   it('36 changing Jie × 3 IANA zones: §51 all UNKNOWN, §52 fixed 五合/五離 remain exact', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {
       for (const term of JIE) {

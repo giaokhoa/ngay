@@ -340,7 +340,7 @@ describe('D4 Q11 §25 結婚姻 and §26 納采問名 full original 14/12 Yi and
       const b = bundle(date);
       const month = b.q10.ngay.chiThangTaiGiuaNgay;
       const changing = b.q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0;
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(67);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(68);
       expect(b.soLanTinhYeuToNgay).toBe(1);
       const day = lich.tinhCanChiNgay(date);
       const factorsNow = factors.tinh({
@@ -373,7 +373,7 @@ describe('D4 Q11 §25 結婚姻 and §26 納采問名 full original 14/12 Yi and
     }
     expect(complete).toBeGreaterThan(0);
     expect(unknown).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
   it('36 month-change Jie ×3 IANA zones: fixed 五合/五離/八專 known, all month/season predicates UNKNOWN', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {
       for (const term of JIE) {

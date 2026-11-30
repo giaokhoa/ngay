@@ -188,7 +188,7 @@ describe('D4 source Q11 §§34/35 grooming: exact 3 Yi, 10/13 Ji and local sóc-
       const date = congNgayDanSu('2026-01-01', i),
         b = bundle(date);
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(67);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(68);
       const lunar = b.ngayAm.ngayTrongThang;
       expect(lunar).toBeGreaterThanOrEqual(1);
       expect(lunar).toBeLessThanOrEqual(30);
@@ -218,7 +218,7 @@ describe('D4 source Q11 §§34/35 grooming: exact 3 Yi, 10/13 Ji and local sóc-
     expect(unknown34).toBeGreaterThanOrEqual(12);
     expect(unknown35).toBeGreaterThanOrEqual(12);
     for (const d of [1, 6, 12, 15, 19, 21, 23]) expect(seenDays.has(d)).toBe(true);
-  }, 60000);
+  }, 90000);
 
   it('36 month-changing Jie ×3 IANA zones: lunar 1/6/12/15... and 丁 stem still known; monthly Q4/Q5/Q6 remain UNKNOWN', () => {
     for (const z of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'])

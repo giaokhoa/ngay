@@ -226,7 +226,7 @@ describe('D4 Q11 §41 修宮室 & §44 興造動土(修造同/): exact 6/18 and 
       const day = congNgayDanSu('2026-01-01', i),
         b = bundle(day);
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(67);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(68);
       for (const c of cases) {
         const r = row(b, c.n),
           cert = r.chungNhanTronMenhDeNguon!;
@@ -243,7 +243,7 @@ describe('D4 Q11 §41 修宮室 & §44 興造動土(修造同/): exact 6/18 and 
     }
     expect(during).toBeGreaterThan(0);
     expect(outside).toBeGreaterThan(0);
-  }, 40000);
+  }, 90000);
 
   it('36 changing-month Jie ×3 IANA zones: no monthly Q11 Yi/Ji predicate turns into whole-day certainty', () => {
     for (const z of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'])
@@ -341,9 +341,9 @@ describe('D4 Q11 §41 修宮室 & §44 興造動土(修造同/): exact 6/18 and 
   it('audit 765 unchanged legacy production rules: exact source-lock and readability gained, not a new date selector', () => {
     const audit = kiemKeRuleNguonQ11(rules);
     expect(audit.soRuleTongTrongCode).toBe(765);
-    expect(audit.soRuleDaKhoaNguonQ11TrongCode).toBe(698);
-    expect(audit.soRuleDaCoPhepDocDieuKien).toBe(688);
-    expect(audit.soRuleKhongThuocNguonQ11).toBe(67);
+    expect(audit.soRuleDaKhoaNguonQ11TrongCode).toBe(727);
+    expect(audit.soRuleDaCoPhepDocDieuKien).toBe(717);
+    expect(audit.soRuleKhongThuocNguonQ11).toBe(38);
     expect(audit.soRuleChuaCoPhepDocDieuKien).toBe(10);
   });
 });

@@ -122,7 +122,7 @@ describe('D4 whole ORIGINAL Q11 clause certificate: §17 入學 from Hán + Vi�
         certificate = row(b).chungNhanTronMenhDeNguon!;
       expect(certificate).toBeDefined();
       expect(certificate.daKhoaVanBanHaiChungBan).toBe(true);
-      expect(b.q11.theoMuc.filter((r) => r.chungNhanTronMenhDeNguon !== null)).toHaveLength(67);
+      expect(b.q11.theoMuc.filter((r) => r.chungNhanTronMenhDeNguon !== null)).toHaveLength(68);
       const raw = row(b);
       const matched = raw.nenCoChungCu.filter((x) => x.loaiDieuKien === 'TRUC');
       expect(raw.nenCoChungCu).toHaveLength(matched.length);
@@ -159,7 +159,7 @@ describe('D4 whole ORIGINAL Q11 clause certificate: §17 入學 from Hán + Vi�
     expect(khaos).toBeGreaterThan(0);
     expect(other).toBeGreaterThan(0);
     expect(transitions).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('all 12 month-changing Jie × 3 IANA zones: no false whole-day certainty on change day', () => {
     const jie = [

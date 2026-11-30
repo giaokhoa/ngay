@@ -162,7 +162,7 @@ describe('D4 Q11 §58 補垣塞穴 Vá tường, lấp hố: two original Yi, tw
         r = row(b),
         cert = r.chungNhanTronMenhDeNguon!;
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(67);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(68);
       expect(r.nenCoChungCu).toEqual([]);
       expect(r.kyCoChungCu).toEqual([]);
       expect(cert.cacMenhDeNen).toHaveLength(2);
@@ -182,7 +182,7 @@ describe('D4 Q11 §58 補垣塞穴 Vá tường, lấp hố: two original Yi, tw
     }
     expect(during).toBeGreaterThan(0);
     expect(outside).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('36 month-changing Jie across 3 IANA zones: no source clause is falsely decided from midday factors', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'])

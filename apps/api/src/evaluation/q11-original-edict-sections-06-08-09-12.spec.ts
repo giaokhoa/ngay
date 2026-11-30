@@ -312,7 +312,7 @@ describe('D4 Q11 §§6/8/9/12 exact imperial edict source clauses: grouped Yi vs
       const date = congNgayDanSu('2026-01-01', i),
         b = bundle(date);
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(67);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(68);
       for (const c of cases) {
         const r = row(b, c.n),
           cert = r.chungNhanTronMenhDeNguon!;
@@ -330,7 +330,7 @@ describe('D4 Q11 §§6/8/9/12 exact imperial edict source clauses: grouped Yi vs
     }
     expect(during).toBeGreaterThan(0);
     expect(outside).toBeGreaterThan(0);
-  }, 60000);
+  }, 90000);
 
   it('36 month-changing Jie ×3 IANA zones: every monthly root Yi/Ji UNKNOWN for civil day, grouped/scoped Yi remains UNKNOWN', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'])

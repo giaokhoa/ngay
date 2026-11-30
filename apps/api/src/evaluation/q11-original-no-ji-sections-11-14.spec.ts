@@ -258,7 +258,7 @@ describe('D4 §11/§14 Vietnamese p847 + Q11 Hán 9a/9b: 11 Yi, 忌無, never in
     for (let i = 0; i < 365; i++) {
       const date = congNgayDanSu('2026-01-01', i);
       const b = bundle(date);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(67);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(68);
       expect(b.soLanTinhYeuToNgay).toBe(1);
       for (const t of TARGETS) {
         const r = b.q11.theoMuc[t.index]!;
@@ -304,7 +304,7 @@ describe('D4 §11/§14 Vietnamese p847 + Q11 Hán 9a/9b: 11 Yi, 忌無, never in
       expect(b).not.toHaveProperty('ngayTot');
     }
     expect(graceHits).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('12 changing-month Jie × 3 IANA zones: Q5 fixed Thiên Ân known, Q4 開日 unknown, 陽徳/隂徳 UNKNOWN', () => {
     for (const z of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {

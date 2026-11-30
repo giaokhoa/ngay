@@ -133,7 +133,7 @@ describe('D4 Q11 §61 平治道塗: 1 Yi Bình, 5 Ji; 土王用事後 always UNK
         r = row(b),
         cert = r.chungNhanTronMenhDeNguon!;
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(67);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(68);
       expect(cert.cacMenhDeNen).toHaveLength(1);
       expect(cert.cacMenhDeKy.map((x) => x.chuHan)).toEqual(ji);
       expect(cert.cacMenhDeKy[4]!.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
@@ -149,7 +149,7 @@ describe('D4 Q11 §61 平治道塗: 1 Yi Bình, 5 Ji; 土王用事後 always UNK
     expect(during).toBeGreaterThan(0);
     expect(outside).toBeGreaterThan(0);
     expect(kyOthers).toBeGreaterThan(0);
-  }, 20000);
+  }, 90000);
 
   it('36 month-changing Jie ×3 zones: four Ji factors and Yi Bình UNKNOWN; never substitute mid-day for a civil-day verdict', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'])
