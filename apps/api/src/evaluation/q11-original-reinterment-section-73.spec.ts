@@ -225,7 +225,7 @@ describe('D4 Q11 §73 啓攢 Cải táng (Khai toản): one 鳴吠對 Yi / 14 ex
         b = bundle(day),
         cert = row(b).chungNhanTronMenhDeNguon!;
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(66);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(67);
       expect(cert.cacMenhDeNen.map((x) => x.chuHan)).toEqual(yi);
       expect(cert.cacMenhDeKy.map((x) => x.chuHan)).toEqual(ji);
       expect(cert.duocKetLuanNgay).toBe(false);
