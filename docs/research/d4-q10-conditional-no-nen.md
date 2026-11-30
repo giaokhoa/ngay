@@ -127,3 +127,36 @@ từ cùng kernel và đối chiếu đúng nguồn:
 - Đây là chứng cứ ngày của hai toán hạng và quan hệ nguồn,
   KHÔNG phải phép ngoại lệ Phô chú PC07 đầy đủ. Tổng khoản Q10
   có quyền phô chú ngày thực vẫn **0/31**, không cấp quyền chọn ngày.
+
+## 6. PC10 source-day (30/11/2026): 酉日 rõ ràng, chưa cho phép annotate
+
+PC10 Hán Q10 WYG_010-74b và Việt Tập I p835/PDF842 ghi
+**凡酉日忌宴㑹亦不註宜慶賜賞賀**: ngày **酉/Dậu** Kị Yến hội
+và không ghi Nên cho Khánh thưởng. Khác PC07, nguồn PC10
+**nêu rõ một Chi ngày**, không có chuỗi điều kiện dính liền.
+
+- Q11 §16 **宴會(㑹親友同/)** Việt T1 p848/Hán WYG_011-10b,
+  nguyên thư **18 Nghi/13 Kị**, mục Kị sau cùng **酉日**;
+  Q11 §15 **慶賜賞賀** cùng trang Việt p848/Hán WYG_011-10a,
+  **15 Nghi/12 Kị**. Chứng nhận từng mục giữ nguyên văn
+  Việt–Hán, không coi ngày Dậu là một Kị của §15.
+- q10-pc10-q11-banquet-awards-source-day.ts lấy **một**
+  bundle chứng cứ ngày và chứng nhận đúng chiều nguồn
+  **Kị §16 → không chú Nên §15**, kiểm token 酉日 đúng
+  Chi ngày Dậu của kernel Q10. Ngày Dậu đọc được ngay cả
+  trong **ngày giao tiết Jie**, không trộn ngày Dậu với
+  trạng thái UNKNOWN của Kị khác theo tháng.
+- Điều kiện nguồn đơn lẻ đã đọc được không đồng nghĩa
+  toàn bộ Quyển 10 được phô chú: trả về
+  tinhTrangPhoChu=CHUA_CO_TOAN_BO_ORACLE_Q10,
+  duocPhepBoChuNen=false, duocKetLuanNgay=false.
+  Không xóa bản nguyên Nên/Kị, không triển khai endpoint
+  chỉnh lịch, và không tự tuyên bố “ngày tốt”.
+- Test **12 tháng ×60 Can Chi**, **365 ngày 2026**,
+  **12 Jie ×3 IANA**, chống giả trang Việt/Hán, sai
+  nguồn §15/§16, sửa câu Kị 酉日, đảo trạng thái Dậu,
+  và giả quyền lược Nên; xác nhận **một lượt tính thần
+  sát/ngày** trong source-day kernel.
+- Tổng Q10 **0/31 hợp đồng phô chú có đủ phép cân cát–hung**
+  không đổi. Cần khóa toàn bộ ngoại lệ/cơ chế ưu tiên
+  trước khi dùng thông tin PC10 để cho phép runtime lược Nên.

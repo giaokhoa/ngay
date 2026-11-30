@@ -80,6 +80,7 @@ import { doiChieuQuanHePhamViQ10Q11 } from './q10-q11-scoped-clause-crosswalk';
 import { doiChieuPC09PC11TheoNgayNguonQ10Q11 } from './q10-q11-pc09-pc11-source-day-clauses';
 import { doiChieuPC12CauPhucCauTuTheoNgayNguon } from './q10-pc12-q11-day-source-bridge';
 import { doiChieuPC07TeTuCauPhucCauTuTheoNgay } from './q10-pc07-q11-prayer-source-day';
+import { doiChieuPC10YenHoiKhanhThuongTheoNgay } from './q10-pc10-q11-banquet-awards-source-day';
 
 /**
  * Verifies that a single-day source bundle cannot contradict itself across
@@ -525,6 +526,12 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
         throw new Error('Q11 chứng nhận toàn mục lệch chứng cứ Nên/Kị cùng ngày');
       }
     }
+  }
+  // PC10 酉日 is a fixed-day original Ji, but the Q10 Yi-suppression
+  // output is still blocked until all precedence/exception rules exist.
+  const pc10 = doiChieuPC10YenHoiKhanhThuongTheoNgay(bundle);
+  if (JSON.stringify(pc10) !== JSON.stringify(bundle.quanHeYenHoiKhanhThuongPC10)) {
+    throw new Error('Q10 PC10 bị giả chứng Kị ngày Dậu hoặc quyền lược Nên khánh thưởng');
   }
   // PC07 has two *separate* genuine Q11 Ji predicates, but its
   // undelimited Q10 天狗寅日 grammar is still UNKNOWN: never invent AND/OR.
