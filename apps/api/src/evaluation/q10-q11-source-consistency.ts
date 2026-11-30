@@ -83,6 +83,7 @@ import { doiChieuPC07TeTuCauPhucCauTuTheoNgay } from './q10-pc07-q11-prayer-sour
 import { doiChieuPC10YenHoiKhanhThuongTheoNgay } from './q10-pc10-q11-banquet-awards-source-day';
 import { doiChieuPC13PC14HanhChinhTheoNgay } from './q10-pc13-pc14-administrative-source-day';
 import { doiChieuPC17PC20NguonTheoNgay } from './q10-pc17-pc20-source-day-bridge';
+import { doiChieuPC19DiChuyenAnGiuongTheoNgay } from './q10-pc19-relocation-bed-source-day';
 
 /**
  * Verifies that a single-day source bundle cannot contradict itself across
@@ -528,6 +529,12 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
         throw new Error('Q11 chứng nhận toàn mục lệch chứng cứ Nên/Kị cùng ngày');
       }
     }
+  }
+  // PC19 two-way sources never imply a day favorable to BOTH
+  // moving and installing a bed; Q10 cát–hung + 德猶忌 remain UNKNOWN.
+  const pc19 = doiChieuPC19DiChuyenAnGiuongTheoNgay(bundle);
+  if (JSON.stringify(pc19) !== JSON.stringify(bundle.quanHeDiChuyenAnGiuongPC19)) {
+    throw new Error('Q10 PC19 có giả chiều, ngày Thân hoặc quyền bỏ Kị');
   }
   // PC17/20 involve original exceptions "Đức vẫn Kị" and the
   // missing Q10 吉凶相抵 oracle, so no date-real annotation is permitted.

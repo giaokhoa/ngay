@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q10 PC19 DI CHUYỂN ↔ AN GIƯỜNG — HAI HƯỚNG NGUỒN, CHƯA PHÔ CHÚ:** [Q10 Hán WYG_010-75b/Việt p836, Q11 §29/§31 Hán 14b/15a/Việt p852](research/d4-q10-pc19-reciprocal-source-day.md). §29 14 Nghi/15 Kị với 驛馬 khác 天馬; §31 1 Nghi/14 Kị, Kị ngày Thân vẫn đọc trên Jie. Không có oracle cân cát–hung và Đức vẫn Kị; 720 tháng–CanChi, 365 ngày, 36 giao tiết×3 IANA; **không bỏ Kị hoặc chọn ngày**, Q10 **0/31**.
+
 > **D4 Q10 PC17/20 HÔN SỰ–GIẢI TRỪ — 6 CẠNH/8 MỤC NGUYÊN VĂN THEO NGÀY:** [Q10 Hán WYG_010-75a–75b/Việt p836](research/d4-q10-pc17-pc20-source-relations.md). PC17 §25 → §18/§26/§27/§28; PC20 §32 → §34/§35. Cả cát–hung cân và ngoại lệ Đức vẫn Kị chưa có oracle; 365 ngày, 36 giao tiết×3 IANA, 1 lượt yếu tố/ngày; **không lược Kị hoặc chọn ngày**, Q10 **0/31**.
 
 > **D4 Q10 PC13/14 PHONG CHỨC — CHỨNG CỨ §8/9/10 THEO NGÀY:** [Q10 Hán WYG_010-74b/Việt p836; Q11 §§8–10 Hán 8a–8b/Việt p846](research/d4-q10-pc13-taboo-source.md). PC13 §9 Kị → không Nên §8/§10; PC14 là tập con giao hai Kị §8+§10 **đã phép chú**, không đoán OR. Alias 襲爵受封 thuộc §8. Kiểm 720 tháng–CanChi, 365 ngày, 36 giao tiết×3 IANA; không lược Nên, Q10 **0/31**.
