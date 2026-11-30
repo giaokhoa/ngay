@@ -478,6 +478,8 @@ Nếu sách chưa hỗ trợ phép chọn giờ, ghi `DATE_ONLY`.
 
 ## D6 — Chuẩn hóa 38 mục Q11 đang có thành dữ liệu chung (P1)
 
+**TIẾN ĐỘ D6 CANONICAL LEGACY LINK (30/11/2026):** [Cùng một catalog 73 Q11 để ánh xạ 38 legacy routes tới source-only J1/J2](research/d6-legacy-canonical-source-links.md). Giữ URL cũ, deep link tháng/ID nguồn không DOB, tháng 28/29/30/31 ngày. Chặn mã trùng/không có route và tuyệt đối không chấm ngày từ source match. Đây là bước liên kết, **D6 Gate vẫn CHƯA ĐẠT** vì chưa có shared production evaluator và dual-run oracle.
+
 Không sửa 38 mục cùng lúc. **Chuyển theo nhóm phụ thuộc Q10**:
 
 | Lô  | Nhóm                                         | Bài test khó                                         |

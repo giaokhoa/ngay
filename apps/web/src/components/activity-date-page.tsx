@@ -14,6 +14,8 @@ import {
 } from '../api/date-selection';
 import { DUONG_DAN } from '../routes';
 import { CanhBaoDanhGiaLegacy } from './legacy-evaluation-notice';
+import { layDanhMucDungSuQ11, type DanhMucDungSuQ11Api } from '../api/book';
+import { taoLinkNguonTheoVertical } from '../api/canonical-legacy-crosswalk';
 
 const NHAN_YEU_TO: Readonly<Record<string, string>> = {
   THIEN_DUC: 'Thiên Đức',
@@ -138,11 +140,35 @@ export function TrangXemNgay({
   const [ngayDangXem, setNgayDangXem] = useState<string | null>(null);
   const [dangTai, setDangTai] = useState(false);
   const [dangTaiNgay, setDangTaiNgay] = useState(false);
+  const [danhMucNguon, setDanhMucNguon] = useState<DanhMucDungSuQ11Api | null>(null);
   const [loi, setLoi] = useState<string | null>(null);
 
   useEffect(() => {
     document.title = tieuDe + ' — Ngày';
   }, [tieuDe]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    layDanhMucDungSuQ11(controller.signal)
+      .then((catalog) => {
+        if (!controller.signal.aborted) setDanhMucNguon(catalog);
+      })
+      .catch(() => {
+        // The legacy route stays usable, but a source identity is never invented.
+        if (!controller.signal.aborted) setDanhMucNguon(null);
+      });
+    return () => controller.abort();
+  }, [congViec]);
+
+  const linkNguonQ11 = useMemo(() => {
+    if (!danhMucNguon) return null;
+    try {
+      return taoLinkNguonTheoVertical(danhMucNguon, congViec, thang);
+    } catch {
+      // Invalid source identities may not crash the old route or invent a Q11 link.
+      return null;
+    }
+  }, [danhMucNguon, congViec, thang]);
 
   async function gui(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -201,13 +227,21 @@ export function TrangXemNgay({
       </header>
 
       <CanhBaoDanhGiaLegacy gioiHan={ketQuaThang?.gioiHanNguon ?? chiTietNgay?.gioiHanNguon} />
+      {linkNguonQ11 && (
+        <p className="lk-legacy-source-link">
+          <Link to={linkNguonQ11}>
+            Tra cùng việc theo chứng cứ nguyên thư Quyển 11 (không cần ngày sinh)
+          </Link>
+          {' · '}Luồng này chỉ đối chiếu nguồn, không xếp ngày tốt hoặc giờ tốt.
+        </p>
+      )}
 
       <section className="ghi-chu-tuong-chu">
         <strong>Nhập ngày sinh đầy đủ để tự xác định năm Can-Chi.</strong>
         <p>
           Phần tương chủ của Hiệp Kỷ vẫn luận theo sinh niên. Ngày sinh chỉ giúp hệ thống xử lý
           chính xác mốc Lập Xuân; nếu sinh đúng ngày giao tiết thì cần thêm giờ sinh thay vì đoán.
-          Khi chọn được ngày, bước tiếp theo mới xét giờ thực hiện.
+          Chỉ sau khi kiểm đủ chứng cứ ngày mới được xét tiếp giờ thực hiện.
         </p>
       </section>
 
