@@ -28,6 +28,7 @@ import {
   layDacTaTapCanChiTheoChiThangQ11,
   kiemTraTapCanChiTheoChiThangQ11,
 } from '../factors/q4-monthly-can-chi-set-source-proof';
+import { nguonBatTuongQ4ChuaDuPhepNoiNen } from '../factors/q4-bat-tuong-12-original-han-months';
 import { DINH_NGHIA_THIEN_MA } from '../factors/moving-factor-definitions';
 import {
   layDacTaDiaNangQ6DaKhoa,
@@ -2442,6 +2443,17 @@ function chungNhanDungYeuToNguon(
       throw new Error('Q11 §27 不將 thiếu bảng CanChi Q4 song bản');
     const proof = kiemTraTapCanChiTheoChiThangQ11(source, yeuTo, chiThangTheoTiet, canChiNgay);
     if (!proof.daKhoaNguon) throw new Error('Q11 §27 不將 Q4 không khớp bảng gốc');
+    // SAME printed Q4 book first lists June 戊午 among 不將, then
+    // explicitly prohibits it as 逐陣 (WYG_004-54a, VN p358-359).
+    // Q4 WYG_004-53b also has 13 August pairs vs 15 in Việt p358:
+    // 癸己/Quý Tị plus two VN-only 庚辰/庚午. A raw matching
+    // factor is therefore not enough to certify source Yi in these
+    // 4 special cells: leave the individual predicate UNKNOWN.
+    // Do NOT delete source table rows or invent a Q10 exception verdict.
+    if (nguonBatTuongQ4ChuaDuPhepNoiNen(chiThangTheoTiet, canChiNgay.can, canChiNgay.chi)) {
+      if (!proof.coYeuTo) throw new Error('Q4 Bất Tương không còn khớp bản gốc ngoại lệ');
+      return undefined;
+    }
     return proof.coYeuTo;
   }
   if (code === MaYeuTo.YEM_DOI) {

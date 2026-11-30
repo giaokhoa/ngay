@@ -1,5 +1,12 @@
 import { createHash } from 'node:crypto';
 import { MaYeuTo } from '../factors/domain/factor-code';
+import {
+  BANG_12_THANG_BAT_TUONG_HAN_Q4,
+  HAI_CAP_BAT_TUONG_THANG_TAM_CHI_CO_BAN_VIET,
+  SAI_KHAC_BAT_TUONG_Q4,
+  NGOAI_LE_BAT_TUONG_TRUC_TRAN_Q4,
+  kiemTraBang12ThangBatTuongHanQ4,
+} from '../factors/q4-bat-tuong-12-original-han-months';
 import { layDacTaYeuToTrucDaKhoaQ11 } from '../factors/q11-officer-verified-registry';
 import { kiemTraNguonSinhKhiQ4 } from '../factors/q4-sinh-khi-original-proof';
 import {
@@ -45,6 +52,10 @@ export interface PhienBanKhoNguonHiepKy {
   schema: 'HIEP_KY_SOURCE_REGISTRY_V1';
   soQuyen: 36;
   soThanTheoTrucQ4: 22;
+  soThangBatTuongQ4: 12;
+  soCapHanBatTuongQ4: 150;
+  soCapVietBatTuongQ4: 152;
+  soSaiKhacBatTuongChuaKhoaQ4: 3;
   soKhoanQ10: 31;
   soMucQ11: 73;
   soCapTuongChuQ33: 60;
@@ -70,11 +81,13 @@ export function taoPhienBanKhoNguonHiepKy(
     ...kiemTra22DinhNghiaNguonQ4(),
     ...kiemTraNgoaiLeThienCauTheoQ4(),
     ...kiemTraNamChungBanThangQ4(),
+    ...kiemTraBang12ThangBatTuongHanQ4(),
   ];
   if (
     errors.length ||
     HAN_CORPUS_MANIFEST.length !== 36 ||
     BANG_22_CHUNG_BAN_TRUC_Q4.length !== 22 ||
+    BANG_12_THANG_BAT_TUONG_HAN_Q4.length !== 12 ||
     DIEU_LE_PHO_CHU_Q10.length !== 31 ||
     MUC_NGUON_PHO_CHU_Q10.length !== 31 ||
     DANH_MUC_73_DUNG_SU_Q11.length !== 73 ||
@@ -111,6 +124,13 @@ export function taoPhienBanKhoNguonHiepKy(
     // 5 typed month-orbits: share coordinates but source names have
     // distinct original auspice vs taboo semantics (Q4 WYG_004-51a).
     q4FiveOriginalMonthPositions: CHUNG_BAN_5_THANG_Q4,
+    // 150 ORIGINAL Hán cells, 152 VIỆT. 3 unresolved Hán/Viet
+    // discrepancies must be content-addressed instead of falsified as
+    // full bilingual day oracles. 六月戊午 is further forbidden by Q4.
+    q4BatTuong12MonthsOriginalHan: BANG_12_THANG_BAT_TUONG_HAN_Q4,
+    q4BatTuongEmendedHanCharacter: SAI_KHAC_BAT_TUONG_Q4,
+    q4BatTuongTwoVietnameseOnlyCells: HAI_CAP_BAT_TUONG_THANG_TAM_CHI_CO_BAN_VIET,
+    q4BatTuongForbiddenJuneWuWu: NGOAI_LE_BAT_TUONG_TRUC_TRAN_Q4,
     bangQ33: BANG_60_CAP_TUONG_CHU_Q33,
     menhDeQ33TruocBang: MENH_DE_MO_BANG_TUONG_CHU_Q33,
     menhDeQ33TuTao: MENH_DE_TU_TAO_Q33,
@@ -128,6 +148,10 @@ export function taoPhienBanKhoNguonHiepKy(
     schema: 'HIEP_KY_SOURCE_REGISTRY_V1',
     soQuyen: 36,
     soThanTheoTrucQ4: 22,
+    soThangBatTuongQ4: 12,
+    soCapHanBatTuongQ4: 150,
+    soCapVietBatTuongQ4: 152,
+    soSaiKhacBatTuongChuaKhoaQ4: 3,
     soKhoanQ10: 31,
     soMucQ11: 73,
     soCapTuongChuQ33: 60,

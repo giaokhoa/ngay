@@ -5,7 +5,7 @@ import { TinhLichService } from '../calendar/calendar.service';
 import { congNgayDanSu } from '../calendar/civil-date';
 import { tinhNgayDanSuTaiMuiGio } from '../calendar/civil-date-timezone';
 import { DIA_CHI_THEO_THU_TU, DiaChi } from '../calendar/domain/earthly-branch';
-import { THIEN_CAN_THEO_THU_TU } from '../calendar/domain/heavenly-stem';
+import { THIEN_CAN_THEO_THU_TU, ThienCan } from '../calendar/domain/heavenly-stem';
 import { ThapNhiTruc } from '../calendar/domain/twelve-officer';
 import { tinhThapNhiTruc } from '../calendar/twelve-officer';
 import { TietKhi } from '../calendar/domain/solar-term';
@@ -13,6 +13,7 @@ import { TinhThoVuongService } from '../calendar/earth-reign.service';
 import { TinhTietKhiService } from '../calendar/solar-term.service';
 import { TinhYeuToNgayService } from '../factors/factors.service';
 import { MaYeuTo } from '../factors/domain/factor-code';
+import { nguonBatTuongQ4ChuaDuPhepNoiNen } from '../factors/q4-bat-tuong-12-original-han-months';
 import { layDacTaCanChiQ5DaKhoaQ11 } from '../factors/q5-source-can-chi-proof';
 import { layDacTaTapCanChiTheoChiThangQ11 } from '../factors/q4-monthly-can-chi-set-source-proof';
 import { layDacTaYeuToThangDaKhoaQ11 } from '../factors/q11-monthly-verified-registry';
@@ -206,7 +207,9 @@ describe('D4 Q11 §27 嫁娶 wedding: 10 Yi/20 Ji, original Q4 陰陽不將 and 
         const k = (han: string) => proof.cacMenhDeKy.find((x) => x.chuHan === han)!.ketQuaDieuKien;
         const officer = tinhThapNhiTruc(month, day.chi);
         expect(y('不將')).toBe(
-          truth(sets[month].some((x) => x.can === day.can && x.chi === day.chi)),
+          nguonBatTuongQ4ChuaDuPhepNoiNen(month, day.can, day.chi)
+            ? 'CHUA_DU_CHUNG_CU'
+            : truth(sets[month].some((x) => x.can === day.can && x.chi === day.chi)),
         );
         expect(k('厭對')).toBe(truth(a[month].includes(day.chi)));
         expect(k('月厭')).toBe(truth(m[month].includes(day.chi)));
@@ -226,6 +229,56 @@ describe('D4 Q11 §27 嫁娶 wedding: 10 Yi/20 Ji, original Q4 陰陽不將 and 
     expect(moon).toBe(60);
     expect(hoi).toBe(60);
   }, 45000);
+
+  it('four exact Q4 Bất Tương disputed/forbidden cells stay UNKNOWN in Q11 §27, never turn a table match into a full-day Yi', () => {
+    const blocked = [
+      {
+        month: DiaChi.MUI,
+        can: ThienCan.MAU,
+        chi: DiaChi.NGO,
+        reason: 'NGOAI_LE_TRUC_TRAN_CAM_SU_DUNG',
+      },
+      {
+        month: DiaChi.DAU,
+        can: ThienCan.QUY,
+        chi: DiaChi.TI,
+        reason: 'CHU_HAN_KHONG_THANH_CAN_CHI',
+      },
+      {
+        month: DiaChi.DAU,
+        can: ThienCan.CANH,
+        chi: DiaChi.THIN,
+        reason: 'HAI_CAP_BAN_VIET_THIEU_HAN',
+      },
+      {
+        month: DiaChi.DAU,
+        can: ThienCan.CANH,
+        chi: DiaChi.NGO,
+        reason: 'HAI_CAP_BAN_VIET_THIEU_HAN',
+      },
+    ] as const;
+    for (const { month, can, chi, reason } of blocked) {
+      const list = factors.tinh({
+        chiThang: month,
+        canNgay: can,
+        chiNgay: chi,
+        dangThoVuong: false,
+      });
+      expect(nguonBatTuongQ4ChuaDuPhepNoiNen(month, can, chi)).toBe(reason);
+      expect(list.some((item) => item.ma === MaYeuTo.BAT_TUONG)).toBe(true);
+      const proof = chungNhanTronMenhDeNguonQ11(sec, QUY_TAC_CUOI_HOI, {
+        chiThangTheoTiet: month,
+        canChiNgay: { can, chi },
+        tietKhiDoiChiThangTrongNgay: [],
+        yeuTo: list,
+      })!;
+      expect(proof.cacMenhDeNen.find((row) => row.chuHan === '不將')?.ketQuaDieuKien).toBe(
+        'CHUA_DU_CHUNG_CU',
+      );
+      expect(proof.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+      expect(proof.duocKetLuanNgay).toBe(false);
+    }
+  });
 
   it('365 actual 2026 civil dates: 69 text certificates, §27 source-complete on eight nontrigram months only, no wedding date recommendation', () => {
     let full = 0,

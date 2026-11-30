@@ -16,6 +16,8 @@ Hàm `taoPhienBanKhoNguonHiepKy` ở `apps/api/src/sources/hiep-ky-source-build-
 
 **D2.2 Q4 (30/11/2026):** Dấu vết build nay bao gồm độc lập cả **5 nguyên vị trí sao tháng** theo 12 Chi tháng Việt–Hán; đặc biệt không đồng nhất Yếm Đối và Lục Nghi khi trùng vị trí nhưng nguồn gốc nói tác động ngược nhau. [Nguồn và bảng 12 tháng](d2-q4-five-month-groups-original-source.md). Không phát hành phép chọn ngày.
 
+**D2.2/D4 Bất Tương source (30/11/2026):** fingerprint còn giữ **12 tháng Hán 150 cặp, Việt 152**, một chữ sai khác \`癸己/癸巳\`, hai ô chỉ có Việt và ngoại lệ tháng sáu Mậu Ngọ không dùng. Cổng nguồn bootstrap kiểm rõ những chênh lệch này, **không giả mạo “đã xác minh hai bản”** ở Q11 §27. [Chứng cứ và test](d2-q4-bat-tuong-full-han-viet-12month-discrepancies.md).
+
 ## Sử dụng trong reader
 
 `GET /book/volumes/33/source-evidence` kèm `phienBanKhoNguon` ở mỗi response. Client Q33 chỉ hiển thị **đuôi 16 ký tự** để người đọc nhận diện bản code đang được phục vụ; việc **chống sửa 60 cặp** vẫn dựa vào **đối chiếu WebCrypto của SHA256 bảng Việt pinned**, không tin một mã revision do server tự khai. Frontend không lấy revision này làm quyền cho phép chấm điểm ngày.

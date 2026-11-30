@@ -1,6 +1,8 @@
 # Research: Quyển 4 — shared positions, monthly factors and Bất Tương
 
-Status: VERIFIED
+Status: SOURCE TABLE VERIFIED (12 months); BILINGUAL CELL DISCREPANCIES remain PARTIAL
+
+**Cập nhật chứng bản 30/11/2026:** [Bản đối chiếu nguyên 12 tháng Hán–Việt](d2-q4-bat-tuong-full-han-viet-12month-discrepancies.md) phát hiện **150 ô Hán / 152 ô Việt**. Tháng tám Hán \`癸己\` so với Việt **Quý Tị**, thêm Canh Thìn/Canh Ngọ chỉ có bản Việt; bản Hán còn cấm dùng tháng sáu Mậu Ngọ dù bảng vẫn liệt. Cổng Q11 §27 giữ UNKNOWN ở đúng bốn trường hợp đặc biệt, không gọi là full-day oracle; đây là lời hiệu chính tiến độ cho các mô tả VERIFIED lịch sử bên dưới.
 
 Q10 follow-up: các ngày hội Âm/Dương của Q4 có nhánh “mọi việc đều Kị” được source-lock bằng `q4-hard-days.ts`; xem phần cuối tài liệu.
 
@@ -253,7 +255,7 @@ Nguồn Việt:
 - PDF 363 / trang in 356: đồ hình.
 - PDF 364–365 / trang in 357–358: bảng Lịch lệ đủ 12 tháng.
 
-Hán bản Quyển 4 có cùng bảng.
+Hán bản Quyển 4 có **cùng cấu trúc bảng** nhưng KHÔNG cùng đủ mọi cặp: **150 cặp Hán, 152 cặp Việt**; xem bảng đối chiếu nguồn nêu trên. Các khẳng định “cùng bảng” trong ghi chép ban đầu không phải xác nhận tuyệt đối từng ô.
 
 ### Modeling rule
 

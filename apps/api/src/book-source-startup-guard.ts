@@ -1,3 +1,4 @@
+import { kiemTraBang12ThangBatTuongHanQ4 } from './factors/q4-bat-tuong-12-original-han-months';
 import { lapBaoCaoCauTrucHiepKy, type BaoCaoCauTrucHiepKy } from './sources/hiep-ky-rule-admission';
 import { kiemTraNguonSinhKhiQ4 } from './factors/q4-sinh-khi-original-proof';
 import { kiemTra22DinhNghiaNguonQ4 } from './factors/q4-22-original-han-position-ledger';
@@ -30,6 +31,7 @@ export function xacNhanRegistryHiepKyTruocKhoiDong(
     ...kiemTra22DinhNghiaNguonQ4(),
     ...kiemTraNgoaiLeThienCauTheoQ4(),
     ...kiemTraNamChungBanThangQ4(),
+    ...kiemTraBang12ThangBatTuongHanQ4(),
   ];
   if (
     legacy.soVerticalHienTai !== 38 ||

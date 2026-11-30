@@ -14,6 +14,7 @@ import {
   kiemTraTapCanChiTheoChiThangQ11,
   layDacTaTapCanChiTheoChiThangQ11,
 } from '../factors/q4-monthly-can-chi-set-source-proof';
+import { nguonBatTuongQ4ChuaDuPhepNoiNen } from '../factors/q4-bat-tuong-12-original-han-months';
 import { kiemTraYeuToTheoTrucDaKhoa } from '../factors/officer-source-proof';
 import {
   kiemTraDiaNangQ6TheoBangDinhChinh,
@@ -474,6 +475,19 @@ export function layChungCuTungRuleNguonQ11(
       if (!proof.coYeuTo) continue;
       if (!proof.daKhoaNguon || !factor) {
         soRuleChuaDuNguon += 1;
+        continue;
+      }
+      if (
+        code === MaYeuTo.BAT_TUONG &&
+        chiThang &&
+        nguonBatTuongQ4ChuaDuPhepNoiNen(chiThang.chiThangTheoTiet, canChiNgay.can, canChiNgay.chi)
+      ) {
+        // Source Q4 explicitly prohibits 六月戊午 and leaves THREE
+        // ambiguous 八月 source cells (one malformed Hán graph and two
+        // Vietnamese-only pairs). Preserve table membership, but do
+        // not emit a raw Q11 NÊN trace that would disagree with the
+        // independent original-book clause certificate (UNKNOWN).
+        soRuleChuaDuPhuongPhap += 1;
         continue;
       }
     }
