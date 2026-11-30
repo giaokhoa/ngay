@@ -57,7 +57,7 @@ describe('Q2 24 phương vị: source-only sơn↔hướng identity, no calendar
       phuongTacDong: null,
       trangThaiBoiCanh: 'DA_CO_CAP_SON_HUONG',
       nguonViet: { tap: 1, trangIn: 147, trangPdf: 148 },
-      nguonHan: 'Q2_HAN_CHUA_DOI_CHIEU_CHUAN_HOA_TUNG_CAP',
+      nguonHan: 'Q2_HAN_WYG_002_2B_3A_DA_CHUNG_THUC_NGUON',
       duocKetLuanNgay: false,
       duocPhepKetLuanPhuong: false,
     });

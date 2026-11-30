@@ -64,3 +64,10 @@ cần hệ độ la bàn đúng nguồn, Q3 niên/phương, Q8
 phi cung/cửu cung, Q14–19, Q32, Q33–34 và case
 độc lập đã xác minh. Không tuyển trạch công trình
 khi thiếu hướng hoặc phép can–hung.
+
+**Tiếp nối ngày 30/11:** [Đối chiếu Hán–Việt tám cung/24 sơn](d7-q2-eight-palaces-dual-original.md)
+đã pin tệp Hán WYG_002-2b..3a và kiểm 8 nhóm ba sơn
+cùng quan hệ đối hướng; sai khác chữ Hán 戊巳
+và Việt Mậu Kỷ giữ nguyên. Phạm vi nguồn đã nâng
+ở **PR tiếp nối**, nhưng các hạn chế la bàn/cát–hung,
+Q3/Q8/Q14–19/Q32–34 và D7 gate vẫn giữ nguyên.
