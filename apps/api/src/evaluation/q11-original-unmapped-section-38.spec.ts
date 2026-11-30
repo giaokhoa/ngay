@@ -144,7 +144,7 @@ describe('D4 source-first unmapped ORIGINAL Q11 §38 針刺: text-locked 血支 
       const b = read(date),
         actual = row(b),
         cert = actual.chungNhanTronMenhDeNguon!;
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(62);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(63);
       expect(cert.daKhoaVanBanHaiChungBan).toBe(true);
       expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(false);
       expect(cert.cacMenhDeNen).toEqual([]);

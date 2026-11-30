@@ -141,7 +141,7 @@ describe('D4 Q11 §33 沐浴 Tắm gội: 5 source Yi and 伏社 Ji UNKNOWN', ()
         r = row(b),
         proof = r.chungNhanTronMenhDeNguon!;
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(62);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(63);
       expect(r.soRuleChuaDuPhuongPhap).toBeGreaterThan(0);
       expect(proof.cacMenhDeNen).toHaveLength(5);
       expect(proof.cacMenhDeKy).toHaveLength(1);

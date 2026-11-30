@@ -179,9 +179,18 @@ describe('D4: shared Q4 建除 officer factors → original Q11 witness, not a n
     const wrong = f.yeuTo.map((v) =>
       v.ma === code ? { ...v, nguon: v.nguon.map((ref) => ({ ...ref, daXacMinh: false })) } : v,
     );
-    const got = layChungCuTungRuleNguonQ11(x.muc, [x.rule], wrong, f.canChi, month);
-    expect([...got.nenCoChungCu, ...got.kyCoChungCu]).toEqual([]);
-    expect(got.soRuleChuaDuNguon).toBe(1);
+    // §32 解除 is now a 12 Yi/15 Ji ORIGINAL-source contract.
+    // Borrowing one rule (even with a forged Q4 factor) is rejected
+    // outright; before §32 was locked, only partial raw traces existed.
+    if (x.muc.maMucNguon === 'Q11:SECTION_32') {
+      expect(() => layChungCuTungRuleNguonQ11(x.muc, [x.rule], wrong, f.canChi, month)).toThrow(
+        'Mục Q11 đã khóa không còn đúng toàn văn',
+      );
+    } else {
+      const got = layChungCuTungRuleNguonQ11(x.muc, [x.rule], wrong, f.canChi, month);
+      expect([...got.nenCoChungCu, ...got.kyCoChungCu]).toEqual([]);
+      expect(got.soRuleChuaDuNguon).toBe(1);
+    }
   });
 
   it('Lập Xuân at three zones cannot claim Q4 officer-factor proof for the whole civil day', () => {

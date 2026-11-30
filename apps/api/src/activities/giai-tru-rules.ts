@@ -21,7 +21,7 @@ const NGUON_Q11_DONG_THUAN: readonly ThamChieuNguon[] = [
     muc: '解除',
     tenGoc: '解除',
     daXacMinh: true,
-    ghiChu: 'WYG_011-15b: 宜 12 mục, 忌 15 mục; không có 天願.',
+    ghiChu: 'WYG_011-15a: 宜 12 mục, 忌 15 mục; không có 天願.',
   },
 ];
 
