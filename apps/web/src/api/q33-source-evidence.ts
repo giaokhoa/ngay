@@ -59,6 +59,30 @@ export interface MenhDeTuTaoQ33Api {
   duocPhepKetLuanNgay: false;
 }
 
+export interface MenhDeTuPhuongQ33Api {
+  id: string;
+  nhom: string;
+  ten: string;
+  tomTatPhanBiet: string;
+  trangInViet: 744 | 745;
+  trangPdfViet: 747 | 748;
+  tieuDeViet: 'Bàn về tu sơn phương';
+  tenHan: '論修山';
+  folio: 'WYG_032-40b' | 'WYG_032-41a' | 'WYG_032-41b' | 'WYG_032-42a';
+  trichHan: string;
+  nguon: readonly {
+    loaiNguon: string;
+    tap?: number;
+    quyen: number;
+    trang?: number;
+    muc?: string;
+    ghiChu?: string;
+    daXacMinh: boolean;
+  }[];
+  trangThai: 'CHU_NGUON_VIET_HAN_DA_DOI_CHIEU_CHUA_CO_PHEP_CHON_NGAY';
+  duocPhepKetLuanNgay: false;
+}
+
 export interface ChungCuTuongChuQ33Api {
   quyen: 33;
   muc: '論相主';
@@ -69,6 +93,8 @@ export interface ChungCuTuongChuQ33Api {
   soMenhDeTruocBang: 4;
   soMenhDeTuTao: 8;
   soMenhDeTuTaoDuocPhepKetLuanNgay: 0;
+  soMenhDeTuPhuong: 8;
+  soMenhDeTuPhuongDuocPhepKetLuanNgay: 0;
   soDongDuocPhepKetLuanNgay: 0;
   soMenhDeDuocPhepKetLuanNgay: 0;
   fingerprintBangVietSha256: string;
@@ -79,6 +105,7 @@ export interface ChungCuTuongChuQ33Api {
   bang60Cap: readonly DongBangTuongChuQ33Api[];
   menhDeTruocBang: readonly MenhDeTruocBangQ33Api[];
   menhDeTuTao: readonly MenhDeTuTaoQ33Api[];
+  menhDeTuPhuong: readonly MenhDeTuPhuongQ33Api[];
   duocPhepKetLuanNgay: false;
 }
 
@@ -152,6 +179,67 @@ const Q33_CONSTRUCTION_EXPECTED = [
   },
 ] as const;
 
+// Original Hán witnesses independently pinned for D8 Q33 reader.
+// This is text integrity, NEVER a day-calculation oracle.
+const Q33_DIRECTION_EXPECTED = [
+  {
+    id: 'Q33:TU_PHUONG:DINH_TRUNG_CUNG_DUNG_LA_KINH',
+    nhom: 'NGUYEN_TAC_CHUNG',
+    trangInViet: 744,
+    folio: 'WYG_032-40b',
+    trichHan: '凡修方先定中宫扵中宫下羅經格定所修之方屬何',
+  },
+  {
+    id: 'Q33:TU_PHUONG:TRA_NAM_THANG_ROI_CHON_NGAY',
+    nhom: 'NGUYEN_TAC_CHUNG',
+    trangInViet: 744,
+    folio: 'WYG_032-41a',
+    trichHan: '字先查此字何年可修次查何月可修然後擇吉日與',
+  },
+  {
+    id: 'Q33:TU_PHUONG:PHUONG_KHONG_THE_TU_NGUON',
+    nhom: 'NGUYEN_TAC_CHUNG',
+    trangInViet: 744,
+    folio: 'WYG_032-41a',
+    trichHan: '方之必不可修者曰本年戊巳方也嵗破方也太歳到',
+  },
+  {
+    id: 'Q33:TU_PHUONG:LOAI_MOT_KHONG_LOI',
+    nhom: 'KHONG_LOI_KHONG_HUNG',
+    trangInViet: 744,
+    folio: 'WYG_032-41a',
+    trichHan: '方之可修者有三種一曰空利方本年無甚大凶煞占',
+  },
+  {
+    id: 'Q33:TU_PHUONG:LOAI_HAI_CAT_THAN',
+    nhom: 'CAT_THAN',
+    trangInViet: 744,
+    folio: 'WYG_032-41b',
+    trichHan: '二曰修吉神方或太歳方而帶吉不帶凶也',
+  },
+  {
+    id: 'Q33:TU_PHUONG:PHU_CAT_KHONG_NEN_KHAC',
+    nhom: 'CAT_THAN',
+    trangInViet: 745,
+    folio: 'WYG_032-42a',
+    trichHan: '擇吉日之法如何曰吉方宜扶不宜尅扶則福大尅則',
+  },
+  {
+    id: 'Q33:TU_PHUONG:LOAI_BA_HUNG_SAT',
+    nhom: 'HUNG_SAT',
+    trangInViet: 745,
+    folio: 'WYG_032-42a',
+    trichHan: '曰修凶煞方除戊巳嵗破及太嵗之帶凶者不修外',
+  },
+  {
+    id: 'Q33:TU_PHUONG:KHONG_TRON_CAT_VOI_SAT_CAN_CHE',
+    nhom: 'NGUYEN_TAC_CHUNG',
+    trangInViet: 745,
+    folio: 'WYG_032-42a',
+    trichHan: '要煞乃可蓋吉不宜尅而煞又要尅二者不可並行也',
+  },
+] as const;
+
 const CAN_VIET = ['Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý'] as const;
 const CHI_VIET = [
   'Tý',
@@ -201,6 +289,8 @@ export function kiemTraChungCuTuongChuQ33(data: unknown): data is ChungCuTuongCh
     data.soMenhDeTruocBang !== 4 ||
     data.soMenhDeTuTao !== 8 ||
     data.soMenhDeTuTaoDuocPhepKetLuanNgay !== 0 ||
+    data.soMenhDeTuPhuong !== 8 ||
+    data.soMenhDeTuPhuongDuocPhepKetLuanNgay !== 0 ||
     data.soDongDuocPhepKetLuanNgay !== 0 ||
     data.soMenhDeDuocPhepKetLuanNgay !== 0 ||
     data.duocPhepKetLuanNgay !== false ||
@@ -217,6 +307,8 @@ export function kiemTraChungCuTuongChuQ33(data: unknown): data is ChungCuTuongCh
     data.menhDeTruocBang.length !== 4 ||
     !Array.isArray(data.menhDeTuTao) ||
     data.menhDeTuTao.length !== Q33_CONSTRUCTION_EXPECTED.length ||
+    !Array.isArray(data.menhDeTuPhuong) ||
+    data.menhDeTuPhuong.length !== Q33_DIRECTION_EXPECTED.length ||
     Object.keys(data).some((key) =>
       ['ngayTot', 'ngayXau', 'ngayDanSu', 'ketQuaTuyenChon', 'namSinhCaNhan'].includes(key),
     )
@@ -305,6 +397,43 @@ export function kiemTraChungCuTuongChuQ33(data: unknown): data is ChungCuTuongCh
       row.thamChieu[1].muc !== '論開山立向與修山修向不同' ||
       row.thamChieu[1].daXacMinh !== true ||
       row.thamChieu[1].ghiChu !== expected.trangHan + ': ' + expected.trichHan
+    )
+      return false;
+  }
+
+  for (let i = 0; i < Q33_DIRECTION_EXPECTED.length; i++) {
+    const row = data.menhDeTuPhuong[i];
+    const expected = Q33_DIRECTION_EXPECTED[i]!;
+    if (
+      !laObj(row) ||
+      row.id !== expected.id ||
+      row.nhom !== expected.nhom ||
+      row.trangInViet !== expected.trangInViet ||
+      row.trangPdfViet !== expected.trangInViet + 3 ||
+      row.folio !== expected.folio ||
+      row.trichHan !== expected.trichHan ||
+      row.tieuDeViet !== 'Bàn về tu sơn phương' ||
+      row.tenHan !== '論修山' ||
+      row.trangThai !== 'CHU_NGUON_VIET_HAN_DA_DOI_CHIEU_CHUA_CO_PHEP_CHON_NGAY' ||
+      row.duocPhepKetLuanNgay !== false ||
+      typeof row.ten !== 'string' ||
+      row.ten.length < 4 ||
+      typeof row.tomTatPhanBiet !== 'string' ||
+      row.tomTatPhanBiet.length < 24 ||
+      !Array.isArray(row.nguon) ||
+      row.nguon.length !== 2 ||
+      !laObj(row.nguon[0]) ||
+      !laObj(row.nguon[1]) ||
+      row.nguon[0].loaiNguon !== 'BAN_VIET' ||
+      row.nguon[0].tap !== 2 ||
+      row.nguon[0].quyen !== 33 ||
+      row.nguon[0].trang !== row.trangInViet ||
+      row.nguon[0].daXacMinh !== true ||
+      row.nguon[1].loaiNguon !== 'HAN_BAN' ||
+      row.nguon[1].quyen !== 33 ||
+      row.nguon[1].muc !== '論修山' ||
+      row.nguon[1].daXacMinh !== true ||
+      row.nguon[1].ghiChu !== expected.folio + ': ' + expected.trichHan
     )
       return false;
   }

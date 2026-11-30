@@ -529,7 +529,7 @@ không có thêm 38 bộ logic riêng mới. Các hoạt động có nguồn ch�
 
 ## D7 — Specialized selection theo sách (P1/P2 theo source readiness)
 
-**D1.3/D7 Q33 BA LOẠI TU PHƯƠNG (30/11/2026):** [Đọc trực tiếp Việt Tập II trang in 744–746/PDF747–749 và Hán 論修山 WYG_032-40b..42a: định Trung cung, theo thứ tự năm–tháng–ngày, ba loại phương cùng điều kiện ngoại lệ](research/d1-q33-three-spatial-direction-classes.md). Tám mệnh đề typed có hai bản chứng, cổng bootstrap và fingerprint build cùng kiểm. Không sinh hướng/ngày cát-hung, D7 vẫn PARTIAL.
+**D1.3/D7 Q33 BA LOẠI TU PHƯƠNG (30/11/2026):** [Đọc trực tiếp Việt Tập II trang in 744–746/PDF747–749 và Hán 論修山 WYG_032-40b..42a: định Trung cung, theo thứ tự năm–tháng–ngày, ba loại phương cùng điều kiện ngoại lệ](research/d1-q33-three-spatial-direction-classes.md). Tám mệnh đề typed có hai bản chứng, cổng bootstrap, fingerprint build, API book và client reader chống sửa giả cùng kiểm. Không sinh hướng/ngày cát-hung, D7 vẫn PARTIAL.
 
 **D1.5/D7 Q33 SCOPE TU TẠO (30/11/2026):** [Đọc trực tiếp Việt Tập II tr. in 742–743/PDF 745–746, Hán WYG_032-39b..40b: tám mệnh đề phân biệt làm mới, tu sơn, tu hướng và Trung cung](research/d1-q33-construction-orientation-scope.md). D1.5 classifier chỉ nhận diện phạm vi mệnh đề; API book và reader Q33 cùng hiển thị tám chứng cứ với client anti-forgery; bootstrap gate và sourceRegistryRevision chứa nguồn này. **Không kích hoạt chọn ngày** khi thiếu Q2/Q3/Q8/Q10/Q33–34; D7 còn PARTIAL.
 

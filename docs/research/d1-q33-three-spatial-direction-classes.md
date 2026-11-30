@@ -24,3 +24,7 @@ Dữ liệu `MENH_DE_TU_PHUONG_Q33` lưu **8 nguồn có trang/tờ Hán nguyên
 **Kiểm thử**: trích đúng chữ Hán trên từng folio, ba loại nguồn, chưa khảo sát, mẫu không thể tu, không trộn phù/khắc, từ chối nguồn giả và kết luận ngày. **8/8 focused tests** cho dữ liệu này, 21/21 khi kiểm cùng bootstrap/revision đã đạt. Đã chạy TypeScript và lint cục bộ. **GitHub CI vẫn tắt** theo yêu cầu; chưa mở PR, chưa merge hoặc nghiệm thu D4/D7.
 
 **Phần còn thiếu:** cách định Trung cung bằng la kinh có reference space/Q2/Q3/Q8, bảng tính đầy đủ Mậu Kỷ/Tuế phá/Tam sát/Đại nguyệt kiến/Tiểu nhi sát và phép chế hợp lệ, các ngữ cảnh chủ nhà D1.5, oracle ngày Q10/Q11 và ngoại lệ xung đột. Không tự phán ngày trong bất kỳ nhánh nào.
+
+## Mở tra cứu công khai có kiểm chứng
+
+Chính tám mệnh đề này đã được đưa vào reader hiện có \`GET /book/volumes/33/source-evidence\`, không tạo API lịch mới. Web hiển thị ở **Tra cứu → Lợi dụng → Quyển 33**, có kiểm literal witness và scope trước khi hiển thị. Trường \`duocPhepKetLuanNgay=false\` trên mỗi đoạn và \`soMenhDeTuPhuongDuocPhepKetLuanNgay=0\` trên toàn bảng **không đổi**. Dấu vết \`sourceRegistryRevision\` bao gồm nội dung tám mệnh đề, nhưng không chứng minh quyết định cát/hung.

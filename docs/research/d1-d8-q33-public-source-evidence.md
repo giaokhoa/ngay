@@ -27,6 +27,8 @@ Controller gọi cả hai audit dữ liệu `kiemTraBang60CapQ33` và `kiemTraMe
 
 **Mở rộng Q33 tu tạo có nguồn:** Phần reader Q33 hiện còn dẫn **8 mệnh đề tu tạo** từ [bản đọc khai sơn / tu sơn / tu hướng / Trung cung](d1-q33-construction-orientation-scope.md), Việt Tập II p742–743/PDF745–746, Hán WYG_032-39b..40b. \`GET /book/volumes/33/source-evidence\` trả thêm \`soMenhDeTuTao=8\`, \`soMenhDeTuTaoDuocPhepKetLuanNgay=0\`, \`menhDeTuTao\`. Web client tự so 8 ID, phạm vi MOI/TU_SON/TU_HUONG/TRUNG_CUNG, bản chữ Hán và folio pinned **theo thứ tự**, trang Việt/PDF cùng hai source refs; test giả 8 chứng cứ và sửa status oracle bị từ chối. Reader thêm phần mở rộng liệt kê 8 đoạn, không lấy tên loại sửa để chọn ngày.
 
+**Bổ sung tu phương nguồn-only:** \`GET /book/volumes/33/source-evidence\` trả thêm **8 mệnh đề tu phương** từ Việt Tập II trang in 744–745/PDF747–748 và Hán WYG_032-40b..42a, gồm ba loại nguồn: phương không lợi, phương có cát thần, hung sát có thể chế trừ ngoại lệ và nguyên tắc trước khi chọn năm/tháng/ngày. API: \`soMenhDeTuPhuong=8\`, \`soMenhDeTuPhuongDuocPhepKetLuanNgay=0\`. Client ghim độc lập **8 ID, nguyên trích Hán, tờ Hán, trang Việt và nhãn phân loại**, từ chối metadata giả, lời phán ngày, câu Hán đổi hoặc thiếu chứng cứ. Reader có một \`<details>\` riêng, không cho chọn tự động hướng tốt.
+
 ## Giao diện tra cứu nguyên thư (frontend)
 
 - **Tra cứu → nhóm Lợi dụng → Quyển 33:** phần tra có nhãn \`TraBangTuongChuQ33\`, gọi cùng endpoint \`/book/volumes/33/source-evidence\` **chỉ khi người dùng chọn “Đọc bảng nguyên thư Q33”**; không tự lấy dữ liệu ở lần render ban đầu.

@@ -133,6 +133,26 @@ export function TraBangTuongChuQ33() {
                 ))}
               </ol>
             </details>
+            <details>
+              <summary>Tám mệnh đề tu phương — ba nhóm nguồn và điều kiện loại trừ</summary>
+              <p>
+                Tập II trang in 744–745/PDF 747–748, Hán bản 論修山 WYG_032-40b–42a. Chưa có oracle
+                để tính một phương hoặc một ngày là tốt/xấu.
+              </p>
+              <ol>
+                {nguon.menhDeTuPhuong.map((item) => (
+                  <li key={item.id}>
+                    <strong>{item.ten}</strong>
+                    <p>{item.tomTatPhanBiet}</p>
+                    <p lang="zh-Hant">{item.trichHan}</p>
+                    <small>
+                      Nhóm đọc: {item.nhom} · Trang in {item.trangInViet}, PDF {item.trangPdfViet},
+                      Hán {item.folio} · Không cấp quyền chọn ngày
+                    </small>
+                  </li>
+                ))}
+              </ol>
+            </details>
             <p role="note">
               <strong>Không có trong bảng không đồng nghĩa an toàn.</strong>{' '}
               {nguon.gioiHan.join(' · ')}. Chưa có oracle Q10/Q11 và kiểm chứng ngoại lệ đủ để phán

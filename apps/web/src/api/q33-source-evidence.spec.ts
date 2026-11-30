@@ -7,6 +7,7 @@ import {
 } from '../../../api/src/sources/hiep-ky-q33-60-tuong-chu-pairs';
 import { MENH_DE_MO_BANG_TUONG_CHU_Q33 } from '../../../api/src/sources/hiep-ky-q33-opening-conditions';
 import { MENH_DE_TU_TAO_Q33 } from '../../../api/src/sources/hiep-ky-q33-construction-scope';
+import { MENH_DE_TU_PHUONG_Q33 } from '../../../api/src/sources/hiep-ky-q33-direction-source';
 import { HAN_CORPUS_MANIFEST } from '../../../api/src/sources/han-source-manifest';
 import { taoPhienBanKhoNguonHiepKy } from '../../../api/src/sources/hiep-ky-source-build-revision';
 import { kiemTraChungCuTuongChuQ33, layChungCuTuongChuQ33 } from './q33-source-evidence';
@@ -24,6 +25,8 @@ function genuinePayload() {
     soMenhDeTruocBang: 4,
     soMenhDeTuTao: 8,
     soMenhDeTuTaoDuocPhepKetLuanNgay: 0,
+    soMenhDeTuPhuong: 8,
+    soMenhDeTuPhuongDuocPhepKetLuanNgay: 0,
     soDongDuocPhepKetLuanNgay: 0,
     soMenhDeDuocPhepKetLuanNgay: 0,
     fingerprintBangVietSha256: BANG_60_TUONG_CHU_VIET_SHA256,
@@ -37,6 +40,7 @@ function genuinePayload() {
     bang60Cap: BANG_60_CAP_TUONG_CHU_Q33,
     menhDeTruocBang: MENH_DE_MO_BANG_TUONG_CHU_Q33,
     menhDeTuTao: MENH_DE_TU_TAO_Q33,
+    menhDeTuPhuong: MENH_DE_TU_PHUONG_Q33,
     duocPhepKetLuanNgay: false,
   };
 }
@@ -59,6 +63,7 @@ describe('D8 Q33 public book API fail closed client, no DOB and no autonomous da
     expect(result.bang60Cap).toHaveLength(60);
     expect(result.menhDeTruocBang).toHaveLength(4);
     expect(result.menhDeTuTao).toHaveLength(8);
+    expect(result.menhDeTuPhuong).toHaveLength(8);
     expect(result.duocPhepKetLuanNgay).toBe(false);
     expect(fetcher).toHaveBeenCalledTimes(1);
     expect(fetcher.mock.calls[0]?.[0]).toBe('/book/volumes/33/source-evidence');
@@ -108,6 +113,8 @@ describe('D8 Q33 public book API fail closed client, no DOB and no autonomous da
       { ...original, duocPhepKetLuanNgay: true },
       { ...original, soDongDuocPhepKetLuanNgay: 60 },
       { ...original, soMenhDeTuTaoDuocPhepKetLuanNgay: 8 },
+      { ...original, soMenhDeTuPhuongDuocPhepKetLuanNgay: 8 },
+      { ...original, soMenhDeTuPhuong: 7 },
       { ...original, soMenhDeTuTao: 9 },
       { ...original, soMenhDeDuocPhepKetLuanNgay: 4 },
       { ...original, phamVi: 'Q33_FULL_VERIFIED_GOOD_DAY' },
@@ -119,6 +126,7 @@ describe('D8 Q33 public book API fail closed client, no DOB and no autonomous da
       { ...original, bang60Cap: original.bang60Cap.slice(1) },
       { ...original, menhDeTruocBang: original.menhDeTruocBang.slice(1) },
       { ...original, menhDeTuTao: original.menhDeTuTao.slice(1) },
+      { ...original, menhDeTuPhuong: original.menhDeTuPhuong.slice(1) },
     ]) {
       requestFor(fake);
       await expect(layChungCuTuongChuQ33()).rejects.toThrow('giả là phép chọn ngày');
@@ -184,6 +192,33 @@ describe('D8 Q33 public book API fail closed client, no DOB and no autonomous da
     const swapped = [...original.menhDeTuTao];
     [swapped[0], swapped[1]] = [swapped[1]!, swapped[0]!];
     requestFor({ ...original, menhDeTuTao: swapped });
+    await expect(layChungCuTuongChuQ33()).rejects.toThrow('giả là phép chọn ngày');
+  });
+
+  it('rejects eight false direction-source entries, misread Hán folio or fake oracle', async () => {
+    const authentic = genuinePayload();
+    const first = authentic.menhDeTuPhuong[0]!;
+    for (const patch of [
+      { id: 'Q33:TU_PHUONG:EXTRA_ORACLE' },
+      { nhom: 'HUNG_SAT' },
+      { trangInViet: 745, trangPdfViet: 748 },
+      { folio: 'WYG_032-42z' },
+      { trichHan: '假天文輸入成吉日' },
+      { tenHan: '修山方是假書' },
+      { duocPhepKetLuanNgay: true },
+      { nguon: [first.nguon[0], { ...first.nguon[1]!, daXacMinh: false }] },
+    ]) {
+      requestFor({
+        ...authentic,
+        menhDeTuPhuong: authentic.menhDeTuPhuong.map((row, index) =>
+          index === 0 ? { ...row, ...patch } : row,
+        ),
+      });
+      await expect(layChungCuTuongChuQ33()).rejects.toThrow('giả là phép chọn ngày');
+    }
+    const reordered = [...authentic.menhDeTuPhuong];
+    [reordered[0], reordered[1]] = [reordered[1]!, reordered[0]!];
+    requestFor({ ...authentic, menhDeTuPhuong: reordered });
     await expect(layChungCuTuongChuQ33()).rejects.toThrow('giả là phép chọn ngày');
   });
 
