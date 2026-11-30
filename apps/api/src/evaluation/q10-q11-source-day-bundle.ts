@@ -14,6 +14,10 @@ import {
 } from './q11-seasonal-source-interval';
 import { kiemTraTinhNhatQuanNguonQ10Q11 } from './q10-q11-source-consistency';
 import {
+  ChungCuPC17PC20TheoNgay,
+  doiChieuPC17PC20NguonTheoNgay,
+} from './q10-pc17-pc20-source-day-bridge';
+import {
   ChungCuPC13PC14HanhChinhTheoNgay,
   doiChieuPC13PC14HanhChinhTheoNgay,
 } from './q10-pc13-pc14-administrative-source-day';
@@ -45,6 +49,8 @@ export interface BoChungCuQ10Q11TheoNgay {
   q10: ChungCuPhoChuQ10TuNgay;
   /** All 73 source sections, with POSITIVE original-rule witnesses only. */
   q11: ChiMucChungCuNguonQ11;
+  /** PC17/20: six one-way source links, no Q10 cát–hung balance or Đức exception oracle. */
+  quanHePC17PC20: Readonly<ChungCuPC17PC20TheoNgay>;
   /** PC13/14: §8, §9, §10 source-only; alias not a third source; no full Kị/Yi ranking. */
   quanHePhongChucPC13PC14: Readonly<ChungCuPC13PC14HanhChinhTheoNgay>;
   /** PC10: original fixed Dậu Ji §16 → awards Yi §15, but no Q10 annotation allowed. */
@@ -167,6 +173,12 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
     thoVuong,
     soLanTinhYeuToNgay: 1,
     phamVi: 'D4_SOURCE_EVIDENCE_ONLY_NO_Q10_BALANCE_OR_DATE_VERDICT',
+    quanHePC17PC20: doiChieuPC17PC20NguonTheoNgay({
+      q10,
+      q11,
+      soLanTinhYeuToNgay: 1,
+      phamVi: 'D4_SOURCE_EVIDENCE_ONLY_NO_Q10_BALANCE_OR_DATE_VERDICT',
+    }),
     quanHePhongChucPC13PC14: doiChieuPC13PC14HanhChinhTheoNgay({
       q10,
       q11,

@@ -82,6 +82,7 @@ import { doiChieuPC12CauPhucCauTuTheoNgayNguon } from './q10-pc12-q11-day-source
 import { doiChieuPC07TeTuCauPhucCauTuTheoNgay } from './q10-pc07-q11-prayer-source-day';
 import { doiChieuPC10YenHoiKhanhThuongTheoNgay } from './q10-pc10-q11-banquet-awards-source-day';
 import { doiChieuPC13PC14HanhChinhTheoNgay } from './q10-pc13-pc14-administrative-source-day';
+import { doiChieuPC17PC20NguonTheoNgay } from './q10-pc17-pc20-source-day-bridge';
 
 /**
  * Verifies that a single-day source bundle cannot contradict itself across
@@ -527,6 +528,12 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
         throw new Error('Q11 chứng nhận toàn mục lệch chứng cứ Nên/Kị cùng ngày');
       }
     }
+  }
+  // PC17/20 involve original exceptions "Đức vẫn Kị" and the
+  // missing Q10 吉凶相抵 oracle, so no date-real annotation is permitted.
+  const pc17pc20 = doiChieuPC17PC20NguonTheoNgay(bundle);
+  if (JSON.stringify(pc17pc20) !== JSON.stringify(bundle.quanHePC17PC20)) {
+    throw new Error('Q10 PC17/20 bị giả nguồn, ngoại lệ Đức vẫn Kị hoặc lệnh lược Kị');
   }
   // PC13 & PC14 preserve three whole Hán–Việt source headings,
   // including the scoped §8 alias and joined §9 Yi.
