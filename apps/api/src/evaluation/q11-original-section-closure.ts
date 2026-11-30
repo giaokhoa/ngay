@@ -948,6 +948,40 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     ],
   },
   {
+    // Hán WYG_011-22a / Việt T1 printed p859/PDF866. 止忌補垣
+    // is a SUBACTIVITY scope, not a thirteenth Ji or blanket prohibition.
+    // The 12th Ji 土王用事後 is AFTER Q1's DURING period, UNKNOWN.
+    maMucNguon: 'Q11:SECTION_58',
+    tieuDeHan: '補垣塞穴',
+    trangHanMoDau: '22a',
+    trangViet: 859,
+    nenHan: '宜滿日閉日',
+    kyHan: '忌月破劫煞災煞月煞月刑月厭四廢九坎土府土符地囊土王用事後止忌補垣',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: [
+      { chuHan: '滿日', loai: 'TRUC', truc: ThapNhiTruc.MAN },
+      { chuHan: '閉日', loai: 'TRUC', truc: ThapNhiTruc.BE },
+    ],
+    dieuKienKy: [
+      { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
+      { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
+      { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+      { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+      { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
+      { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+      { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+      { chuHan: '九坎', loai: 'YEU_TO', maYeuTo: MaYeuTo.CUU_KHAM },
+      { chuHan: '土府', loai: 'YEU_TO', maYeuTo: MaYeuTo.THO_PHU },
+      { chuHan: '土符', loai: 'YEU_TO', maYeuTo: MaYeuTo.THO_PHU_TIN },
+      { chuHan: '地囊', loai: 'YEU_TO', maYeuTo: MaYeuTo.DIA_NANG },
+      {
+        chuHan: '土王用事後',
+        loai: 'THO_VUONG',
+        maDieuKienNguon: 'Q11:SECTION_58:AFTER_EARTH_REIGN',
+      },
+    ],
+  },
+  {
     // Hán WYG_011-23a / Việt I p859, PDF866. Original Q11
     // 土王用事後 is AFTER, not Q1's 18 days DURING Thổ Vượng.
     maMucNguon: 'Q11:SECTION_61',
@@ -2257,6 +2291,30 @@ export function chungNhanTronMenhDeNguonQ11(
           // §61 records exact AFTER-Thổ-Vượng Ji but has no date
           // oracle equating it to Q1's DURING-the-period calendar fact.
           // §57 has exact source Ji AFTER Thổ Vượng, not DURING.
+          // §58 止忌補垣 restricts a subactivity. The Q11 source text
+          // may be certified ONLY as un-applied evidence; no blanket Ji.
+          (contract.maMucNguon === 'Q11:SECTION_58' &&
+            x === 'GIOI_HAN_CHI_RIENG_VIEC' &&
+            contract.kyHan === '忌月破劫煞災煞月煞月刑月厭四廢九坎土府土符地囊土王用事後止忌補垣' &&
+            contract.phepBienDich === 'VAN_BAN_KHONG_VERTICAL' &&
+            layDauHieuNguPhapHanMucQ11(muc.maMucNguon)?.dauHieu.some(
+              (marker) =>
+                marker.loai === 'GIOI_HAN_CHI_RIENG_VIEC' &&
+                marker.phia === 'JI' &&
+                marker.chuHanNguon === '止忌補垣',
+            )) ||
+          (contract.maMucNguon === 'Q11:SECTION_58' &&
+            x === 'SAU_THO_VUONG' &&
+            contract.kyHan === '忌月破劫煞災煞月煞月刑月厭四廢九坎土府土符地囊土王用事後止忌補垣' &&
+            contract.dieuKienKy.length === 12 &&
+            contract.dieuKienKy[11]?.loai === 'THO_VUONG' &&
+            contract.dieuKienKy[11]?.chuHan === '土王用事後' &&
+            layDauHieuNguPhapHanMucQ11(muc.maMucNguon)?.dauHieu.some(
+              (marker) =>
+                marker.loai === 'SAU_THO_VUONG' &&
+                marker.phia === 'JI' &&
+                marker.chuHanNguon === '土王用事後',
+            )) ||
           (contract.maMucNguon === 'Q11:SECTION_57' &&
             x === 'SAU_THO_VUONG' &&
             contract.kyHan === '忌土府月破劫煞災煞月煞月刑月厭四廢土符地囊土王用事後' &&
@@ -2371,6 +2429,7 @@ export function chungNhanTronMenhDeNguonQ11(
           'Q11:SECTION_48',
           'Q11:SECTION_49',
           'Q11:SECTION_50',
+          'Q11:SECTION_58', // 止忌補垣 scoped Ji and AFTER source-only, no vertical
           'Q11:SECTION_63', // winter interval AND 危/午/申 remains source-only UNKNOWN
           'Q11:SECTION_65', // seasonal conjunction stays UNKNOWN; no vertical
           'Q11:SECTION_66', // seasonal conjunction stays UNKNOWN; no vertical
