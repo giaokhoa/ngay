@@ -12,6 +12,7 @@ import {
   MENH_DE_MO_BANG_TUONG_CHU_Q33,
   kiemTraMenhDeMoBangQ33,
 } from './hiep-ky-q33-opening-conditions';
+import { MENH_DE_TU_TAO_Q33, kiemTraMenhDeTuTaoQ33 } from './hiep-ky-q33-construction-scope';
 import { DE_MUC_BIEN_NGUY_Q36, MENH_DE_BI_BAC_BO_Q36 } from './hiep-ky-q36-bien-nguy';
 
 /**
@@ -31,6 +32,7 @@ export interface PhienBanKhoNguonHiepKy {
   soMucQ11: 73;
   soCapTuongChuQ33: 60;
   soMenhDeTruocBangQ33: 4;
+  soMenhDeTuTaoQ33: 8;
   soVerticalDiSan: 38;
   /** NEVER infer full-day decision rights from having versioned text. */
   duocPhepKetLuanNgay: false;
@@ -40,7 +42,12 @@ export function taoPhienBanKhoNguonHiepKy(
   service: Pick<DungSuService, 'layQuyTac'> = new DungSuService(),
 ): PhienBanKhoNguonHiepKy {
   const legacy = kiemTraQuyTacDiSanTruocKhoiDong(service);
-  const errors = [...legacy.loi, ...kiemTraBang60CapQ33(), ...kiemTraMenhDeMoBangQ33()];
+  const errors = [
+    ...legacy.loi,
+    ...kiemTraBang60CapQ33(),
+    ...kiemTraMenhDeMoBangQ33(),
+    ...kiemTraMenhDeTuTaoQ33(),
+  ];
   if (
     errors.length ||
     HAN_CORPUS_MANIFEST.length !== 36 ||
@@ -49,6 +56,7 @@ export function taoPhienBanKhoNguonHiepKy(
     DANH_MUC_73_DUNG_SU_Q11.length !== 73 ||
     BANG_60_CAP_TUONG_CHU_Q33.length !== 60 ||
     MENH_DE_MO_BANG_TUONG_CHU_Q33.length !== 4 ||
+    MENH_DE_TU_TAO_Q33.length !== 8 ||
     legacy.soVerticalHienTai !== 38
   ) {
     throw new Error(
@@ -71,6 +79,7 @@ export function taoPhienBanKhoNguonHiepKy(
     deMucQ11: DANH_MUC_73_DUNG_SU_Q11,
     bangQ33: BANG_60_CAP_TUONG_CHU_Q33,
     menhDeQ33TruocBang: MENH_DE_MO_BANG_TUONG_CHU_Q33,
+    menhDeQ33TuTao: MENH_DE_TU_TAO_Q33,
     deMucQ36: DE_MUC_BIEN_NGUY_Q36,
     menhDeBiBacQ36: MENH_DE_BI_BAC_BO_Q36,
     legacySourceRules: Object.values(LoaiCongViec)
@@ -87,6 +96,7 @@ export function taoPhienBanKhoNguonHiepKy(
     soMucQ11: 73,
     soCapTuongChuQ33: 60,
     soMenhDeTruocBangQ33: 4,
+    soMenhDeTuTaoQ33: 8,
     soVerticalDiSan: 38,
     duocPhepKetLuanNgay: false,
   };

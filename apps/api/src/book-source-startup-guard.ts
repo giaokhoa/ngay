@@ -1,4 +1,5 @@
 import { lapBaoCaoCauTrucHiepKy, type BaoCaoCauTrucHiepKy } from './sources/hiep-ky-rule-admission';
+import { kiemTraMenhDeTuTaoQ33 } from './sources/hiep-ky-q33-construction-scope';
 import {
   kiemTraQuyTacDiSanTruocKhoiDong,
   type BaoCaoQuyTacLegacyTruocKhoiDong,
@@ -15,7 +16,7 @@ export function xacNhanRegistryHiepKyTruocKhoiDong(
   baoCao: BaoCaoCauTrucHiepKy = lapBaoCaoCauTrucHiepKy(),
   legacy: BaoCaoQuyTacLegacyTruocKhoiDong = kiemTraQuyTacDiSanTruocKhoiDong(),
 ): void {
-  const errors: string[] = [...baoCao.loi, ...legacy.loi];
+  const errors: string[] = [...baoCao.loi, ...legacy.loi, ...kiemTraMenhDeTuTaoQ33()];
   if (
     legacy.soVerticalHienTai !== 38 ||
     legacy.soVerticalDaKiemCauTruc !== 38 ||

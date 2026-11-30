@@ -529,6 +529,8 @@ không có thêm 38 bộ logic riêng mới. Các hoạt động có nguồn ch�
 
 ## D7 — Specialized selection theo sách (P1/P2 theo source readiness)
 
+**D1.5/D7 Q33 SCOPE TU TẠO (30/11/2026):** [Đọc trực tiếp Việt Tập II tr. in 742–743/PDF 745–746, Hán WYG_032-39b..40b: tám mệnh đề phân biệt làm mới, tu sơn, tu hướng và Trung cung](research/d1-q33-construction-orientation-scope.md). D1.5 classifier chỉ nhận diện phạm vi mệnh đề; bootstrap gate và sourceRegistryRevision chứa nguồn này. **Không kích hoạt chọn ngày** khi thiếu Q2/Q3/Q8/Q10/Q33–34; D7 còn PARTIAL.
+
 **TIẾN ĐỘ D7 Q3 HOÀNG PHAN/豹尾 ALIAS (30/11/2026):** [Việt T1 p254–256 / Hán WYG_003-36b..38a, 4 tam hợp và đối xung, không đếm lặp niên thần cùng ô](research/d7-q3-huangfan-baowei-source-aliases.md). Bảo tồn sai khác chữ Hán 豹尾 / Việt CẨU VĨ và Hán 己 / chi 巳, không tự hiệu đính; 6 test mới, không sinh Kị ngày. **D7 Gate CHƯA ĐẠT**.
 
 **TIẾN ĐỘ D7 Q3 QUAN PHÙ/SÚC QUAN/BẠCH HỔ (30/11/2026):** [Hán WYG_003-33b..35b và Việt T1 p250–253: niên thần trước +4, sau −4 chi](research/d7-q3-guanfu-sucquan-baihu-source-only.md). 12 × 24 ô nguồn; cùng vị trí Quan Phù/Súc Quan không đồng nghĩa cùng việc, KHÔNG trộn lớp thần sát ngày Q4. 6 test mới; **D7 Gate CHƯA ĐẠT**.

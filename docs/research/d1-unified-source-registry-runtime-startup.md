@@ -8,7 +8,7 @@ Ngày 30/11/2026. Theo `docs/implementation-roadmap.md`, D1.7 đòi **một vali
 
 - 36 quyển thuộc **một tác phẩm**, 31 khoản Phô chú Q10 và 73 section dụng sự Q11;
 - các validator hiện hữu từ source registry, Q10/11 canonical, Q36 anti-oracle và Q33 (60 cặp Việt–Hán + bốn mệnh đề trước bảng);
-- phân hoạch 60 cặp Q33 thành đã đối chiếu Hán/chưa đối chiếu Hán; kết luận ngày không được lớn hơn chứng cứ tương ứng.
+- phân hoạch 60 cặp Q33 thành đã đối chiếu Hán/chưa đối chiếu Hán; kết luận ngày không được lớn hơn chứng cứ tương ứng. Kiểm thêm tám mệnh đề tu tạo Q33 (khai sơn/tu sơn/tu hướng/Trung cung), bảo toàn trang Việt và tờ Hán.
 
 Bất kỳ lỗi cấu trúc hay khác số mốc trên đều ném `BOOK_SOURCE_REGISTRY_STARTUP_BLOCKED: ...`; **không dựng server để vẫn trả ra chứng cứ sai**. Không đưa năm sinh/ngữ cảnh người dùng vào thông báo lỗi: đây là gate dữ liệu nguồn tĩnh, không đọc request. API `/book/volumes/33/source-evidence` cũng tự kiểm registry Q33 trước khi trả.
 

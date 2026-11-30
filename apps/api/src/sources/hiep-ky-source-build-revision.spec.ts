@@ -19,6 +19,7 @@ describe('D1.7 build sourceRegistryRevision: all 36-volume original source and e
       soMucQ11: 73,
       soCapTuongChuQ33: 60,
       soMenhDeTruocBangQ33: 4,
+      soMenhDeTuTaoQ33: 8,
       soVerticalDiSan: 38,
       duocPhepKetLuanNgay: false,
     });
