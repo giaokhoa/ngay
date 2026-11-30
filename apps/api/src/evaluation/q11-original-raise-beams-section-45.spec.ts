@@ -225,7 +225,7 @@ describe('D4 §45 豎柱上梁 Dựng cột, cất xà: original 11 Yi /14 Ji', 
       const date = congNgayDanSu('2026-01-01', i);
       const b = bundle(date);
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(40);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(41);
       const month = b.q10.ngay.chiThangTaiGiuaNgay;
       const day = lich.tinhCanChiNgay(date);
       const changing = b.q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0;

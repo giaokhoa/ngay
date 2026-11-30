@@ -916,6 +916,38 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     ],
   },
   {
+    // Q11 Hán WYG_011-22a + Việt T1 printed p859/PDF866.
+    // 土王用事後 is AFTER Thổ Vượng, not Q1's DURING calendar flag.
+    maMucNguon: 'Q11:SECTION_57',
+    tieuDeHan: '安碓磑',
+    trangHanMoDau: '22a',
+    trangViet: 859,
+    nenHan: '宜三合開日',
+    kyHan: '忌土府月破劫煞災煞月煞月刑月厭四廢土符地囊土王用事後',
+    phepBienDich: 'RULE_GOC',
+    dieuKienNen: [
+      { chuHan: '三合', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAM_HOP },
+      { chuHan: '開日', loai: 'TRUC', truc: ThapNhiTruc.KHAI },
+    ],
+    dieuKienKy: [
+      { chuHan: '土府', loai: 'YEU_TO', maYeuTo: MaYeuTo.THO_PHU },
+      { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
+      { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
+      { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+      { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+      { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
+      { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+      { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+      { chuHan: '土符', loai: 'YEU_TO', maYeuTo: MaYeuTo.THO_PHU_TIN },
+      { chuHan: '地囊', loai: 'YEU_TO', maYeuTo: MaYeuTo.DIA_NANG },
+      {
+        chuHan: '土王用事後',
+        loai: 'THO_VUONG',
+        maDieuKienNguon: 'Q11:SECTION_57:AFTER_EARTH_REIGN',
+      },
+    ],
+  },
+  {
     // Hán WYG_011-23a / Việt I p859, PDF866. Original Q11
     // 土王用事後 is AFTER, not Q1's 18 days DURING Thổ Vượng.
     maMucNguon: 'Q11:SECTION_61',
@@ -2224,6 +2256,19 @@ export function chungNhanTronMenhDeNguonQ11(
           // Other KHOANG_TIET_KHI headings still fail this contract guard.
           // §61 records exact AFTER-Thổ-Vượng Ji but has no date
           // oracle equating it to Q1's DURING-the-period calendar fact.
+          // §57 has exact source Ji AFTER Thổ Vượng, not DURING.
+          (contract.maMucNguon === 'Q11:SECTION_57' &&
+            x === 'SAU_THO_VUONG' &&
+            contract.kyHan === '忌土府月破劫煞災煞月煞月刑月厭四廢土符地囊土王用事後' &&
+            contract.dieuKienKy.length === 11 &&
+            contract.dieuKienKy[10]?.loai === 'THO_VUONG' &&
+            contract.dieuKienKy[10]?.chuHan === '土王用事後' &&
+            layDauHieuNguPhapHanMucQ11(muc.maMucNguon)?.dauHieu.some(
+              (marker) =>
+                marker.loai === 'SAU_THO_VUONG' &&
+                marker.phia === 'JI' &&
+                marker.chuHanNguon === '土王用事後',
+            )) ||
           (contract.maMucNguon === 'Q11:SECTION_62' &&
             x === 'SAU_THO_VUONG' &&
             contract.kyHan === '忌月建土府劫煞災煞月煞月刑月厭土符地囊土王用事後' &&
