@@ -249,10 +249,10 @@ describe('D4 original Q6: seven additional month→Chi fact tables, one Q11 sour
     expect(audit.soMucGoc).toBe(73);
     expect(audit.soMucCoCrosswalk).toBe(38);
     expect(audit.soRuleTongTrongCode).toBe(765);
-    expect(audit.soRuleDaKhoaNguonQ11TrongCode).toBe(668);
+    expect(audit.soRuleDaKhoaNguonQ11TrongCode).toBe(697);
     expect(audit.soRuleDaCoPhepDocDieuKien).toBeGreaterThanOrEqual(573);
     expect(audit.soRuleChuaCoPhepDocDieuKien).toBeLessThanOrEqual(51);
-    expect(audit.soRuleKhongThuocNguonQ11).toBe(97);
+    expect(audit.soRuleKhongThuocNguonQ11).toBe(68);
     expect(audit.theoMuc.every((x) => x.trangThai !== ('HOAN_THANH_NGUYEN_SACH' as string))).toBe(
       true,
     );
@@ -308,9 +308,17 @@ describe('D4 original Q6: seven additional month→Chi fact tables, one Q11 sour
       const corrupt = d.list.map((x) =>
         x.ma === ma ? { ...x, nguon: x.nguon.map((r) => ({ ...r, daXacMinh: false })) } : x,
       );
-      const witness = layChungCuTungRuleNguonQ11(muc, [rule], corrupt, d.canChi, ctx);
-      expect([...witness.nenCoChungCu, ...witness.kyCoChungCu]).toHaveLength(0);
-      expect(witness.soRuleChuaDuNguon).toBe(1);
+      if (['Q11:SECTION_41', 'Q11:SECTION_44'].includes(muc.maMucNguon)) {
+        // Whole-original §41/§44 certification now refuses a single-rule
+        // subset before any lesser source witness could be emitted.
+        expect(() => layChungCuTungRuleNguonQ11(muc, [rule], corrupt, d.canChi, ctx)).toThrow(
+          'Mục Q11 đã khóa không còn đúng toàn văn',
+        );
+      } else {
+        const witness = layChungCuTungRuleNguonQ11(muc, [rule], corrupt, d.canChi, ctx);
+        expect([...witness.nenCoChungCu, ...witness.kyCoChungCu]).toHaveLength(0);
+        expect(witness.soRuleChuaDuNguon).toBe(1);
+      }
     }
   });
 

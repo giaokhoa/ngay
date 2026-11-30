@@ -257,10 +257,10 @@ describe('D4 Q5: seven verified formulas, one Q11 source reader without per-use 
     const audit = kiemKeRuleNguonQ11(rules);
     expect(audit.soMucGoc).toBe(73);
     expect(audit.soMucCoCrosswalk).toBe(38);
-    expect(audit.soRuleDaKhoaNguonQ11TrongCode).toBe(668);
+    expect(audit.soRuleDaKhoaNguonQ11TrongCode).toBe(697);
     expect(audit.soRuleDaCoPhepDocDieuKien).toBeGreaterThanOrEqual(604);
     expect(audit.soRuleChuaCoPhepDocDieuKien).toBeLessThanOrEqual(20);
-    expect(audit.soRuleKhongThuocNguonQ11).toBe(97);
+    expect(audit.soRuleKhongThuocNguonQ11).toBe(68);
     expect(
       audit.theoMuc.every((x) =>
         ['CHUA_CO_CROSSWALK', 'CO_CROSSWALK_CHUA_DU_73_MUC_ORACLE'].includes(x.trangThai),

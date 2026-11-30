@@ -148,7 +148,7 @@ describe('D4 Q11 §62 破屋壊垣: one 月破 Yi, TEN Ji; 土王用事後 UNKNO
         r = row(b),
         proof = r.chungNhanTronMenhDeNguon!;
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(48);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(50);
       expect(proof.cacMenhDeNen).toHaveLength(1);
       expect(proof.cacMenhDeKy.map((x) => x.chuHan)).toEqual(Ji);
       expect(proof.cacMenhDeKy[9]!.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
@@ -203,9 +203,9 @@ describe('D4 Q11 §62 破屋壊垣: one 月破 Yi, TEN Ji; 土王用事後 UNKNO
   it('source audit is EXACTLY 765 unchanged code rules: 667 proven/657 readable, 98 unrelated/10 unread', () => {
     const audit = kiemKeRuleNguonQ11(rules);
     expect(audit.soRuleTongTrongCode).toBe(765);
-    expect(audit.soRuleDaKhoaNguonQ11TrongCode).toBe(668);
-    expect(audit.soRuleDaCoPhepDocDieuKien).toBe(658);
-    expect(audit.soRuleKhongThuocNguonQ11).toBe(97);
+    expect(audit.soRuleDaKhoaNguonQ11TrongCode).toBe(697);
+    expect(audit.soRuleDaCoPhepDocDieuKien).toBe(687);
+    expect(audit.soRuleKhongThuocNguonQ11).toBe(68);
     expect(audit.soRuleChuaCoPhepDocDieuKien).toBe(10);
   });
 

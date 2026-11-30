@@ -139,10 +139,10 @@ describe('D4 Q6 地囊: source-corrected 按 24 CanChi, do NOT use rejected 歴�
   it('7 additional original Q11 coded rules readable, but all 73 headings remain source-incomplete', () => {
     const report = kiemKeRuleNguonQ11(rules);
     expect(report.soMucGoc).toBe(73);
-    expect(report.soRuleDaKhoaNguonQ11TrongCode).toBe(668);
+    expect(report.soRuleDaKhoaNguonQ11TrongCode).toBe(697);
     expect(report.soRuleDaCoPhepDocDieuKien).toBeGreaterThanOrEqual(580);
     expect(report.soRuleChuaCoPhepDocDieuKien).toBeLessThanOrEqual(44);
-    expect(report.soRuleKhongThuocNguonQ11).toBe(97);
+    expect(report.soRuleKhongThuocNguonQ11).toBe(68);
     expect(
       report.theoMuc.every((x) =>
         ['CHUA_CO_CROSSWALK', 'CO_CROSSWALK_CHUA_DU_73_MUC_ORACLE'].includes(x.trangThai),
@@ -202,12 +202,24 @@ describe('D4 Q6 地囊: source-corrected 按 24 CanChi, do NOT use rejected 歴�
       kiemTraDiaNangQ6TheoBangDinhChinh(spec, forged, input.chiThang, input.canChi).daKhoaNguon,
     ).toBe(false);
     const { muc, rule } = original();
-    const witness = layChungCuTungRuleNguonQ11(muc, [rule], forged, input.canChi, {
-      chiThangTheoTiet: input.chiThang,
-      tietKhiDoiChiThangTrongNgay: [],
-    });
-    expect([...witness.nenCoChungCu, ...witness.kyCoChungCu]).toEqual([]);
-    expect(witness.soRuleChuaDuNguon).toBe(1);
+    if (['Q11:SECTION_41', 'Q11:SECTION_44'].includes(muc.maMucNguon)) {
+      // §41/§44 are now FULL original-source contracts; a single-rule
+      // subset is itself a forged source set, even when Q6 provenance
+      // corruption would have separately blocked a raw witness.
+      expect(() =>
+        layChungCuTungRuleNguonQ11(muc, [rule], forged, input.canChi, {
+          chiThangTheoTiet: input.chiThang,
+          tietKhiDoiChiThangTrongNgay: [],
+        }),
+      ).toThrow('Mục Q11 đã khóa không còn đúng toàn văn');
+    } else {
+      const witness = layChungCuTungRuleNguonQ11(muc, [rule], forged, input.canChi, {
+        chiThangTheoTiet: input.chiThang,
+        tietKhiDoiChiThangTrongNgay: [],
+      });
+      expect([...witness.nenCoChungCu, ...witness.kyCoChungCu]).toEqual([]);
+      expect(witness.soRuleChuaDuNguon).toBe(1);
+    }
   });
 
   it('Lập Xuân in 3 IANA zones withholds whole-day corrected Q6 witness', () => {

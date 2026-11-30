@@ -30,8 +30,8 @@ const gate = (d: string) => {
 describe('D4 source blockers for ten unread original-Q11 coded rules, not 10 bad days', () => {
   it('all 10 unread code rules are explained by exactly 5 source/method families', () => {
     const a = audit();
-    expect(a.soRuleDaKhoaNguonQ11TrongCode).toBe(668);
-    expect(a.soRuleDaCoPhepDocDieuKien).toBe(658);
+    expect(a.soRuleDaKhoaNguonQ11TrongCode).toBe(697);
+    expect(a.soRuleDaCoPhepDocDieuKien).toBe(687);
     expect(a.soRuleChuaCoPhepDocDieuKien).toBe(10);
     const expected = {
       Q5_MAU_THUONG_THO_VUONG_HAU_CHUA_KHOA: 4,

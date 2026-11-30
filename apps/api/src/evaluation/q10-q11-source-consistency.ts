@@ -8,6 +8,7 @@ import { QUY_TAC_DAT_COI_XAY_GIA } from '../activities/dat-coi-xay-gia-rules';
 import { QUY_TAC_SUA_BUONG_SAN_PHU } from '../activities/sua-buong-san-phu-rules';
 import { QUY_TAC_MO_KHO_XUAT_HANG_TIEN } from '../activities/mo-kho-xuat-hang-tien-rules';
 import { QUY_TAC_TRANG_TRI_TUONG } from '../activities/trang-tri-tuong-rules';
+import { QUY_TAC_DONG_THO, QUY_TAC_SUA_CUNG_THAT } from '../activities/earthwork-rules';
 import { QUY_TAC_QUAN_DAI } from '../activities/quan-dai-rules';
 import { QUY_TAC_MAY_DO } from '../activities/may-do-rules';
 import { QUY_TAC_KHAI_TRUONG } from '../activities/khai-truong-rules';
@@ -341,6 +342,8 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
       'Q11:SECTION_30': [], // source-only 遠迴; Q4 月厭, Q6 歸忌 verified without vertical
       'Q11:SECTION_37': QUY_TAC_CHUA_MAT,
       'Q11:SECTION_38': [],
+      'Q11:SECTION_41': QUY_TAC_SUA_CUNG_THAT, // original Hán WYG_011-17b / 6 Yi 18 Ji
+      'Q11:SECTION_44': QUY_TAC_DONG_THO, // original Hán full alias 興造動土(修造同/) / 11 Yi 18 Ji
       'Q11:SECTION_40': [], // building palaces: 6 Yi, 18 Ji, after Thổ Vượng UNKNOWN
       'Q11:SECTION_42': [], // repairing city walls: 12 Yi/17 Ji source only
       'Q11:SECTION_43': [], // repairing dikes: 2 Yi/15 Ji source only
