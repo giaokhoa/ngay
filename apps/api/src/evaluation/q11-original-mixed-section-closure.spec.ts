@@ -215,9 +215,13 @@ describe('D4 three COMPLETE bilingual Q11 original-source sections through ONE m
       expect(fullRows.map((x) => x.maMucNguon)).toEqual([
         'Q11:SECTION_04',
         'Q11:SECTION_05',
+        'Q11:SECTION_06',
         'Q11:SECTION_07',
+        'Q11:SECTION_08',
+        'Q11:SECTION_09',
         'Q11:SECTION_10',
         'Q11:SECTION_11',
+        'Q11:SECTION_12',
         'Q11:SECTION_13',
         'Q11:SECTION_14',
         'Q11:SECTION_15',
