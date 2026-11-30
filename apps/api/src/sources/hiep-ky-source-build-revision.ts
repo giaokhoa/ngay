@@ -2,6 +2,10 @@ import { createHash } from 'node:crypto';
 import { MaYeuTo } from '../factors/domain/factor-code';
 import { layDacTaYeuToTrucDaKhoaQ11 } from '../factors/q11-officer-verified-registry';
 import { kiemTraNguonSinhKhiQ4 } from '../factors/q4-sinh-khi-original-proof';
+import {
+  BANG_22_CHUNG_BAN_TRUC_Q4,
+  kiemTra22DinhNghiaNguonQ4,
+} from '../factors/q4-22-original-han-position-ledger';
 
 import { DungSuService } from '../activities/activities.service';
 import { LoaiCongViec } from '../activities/activity-rule';
@@ -32,6 +36,7 @@ export interface PhienBanKhoNguonHiepKy {
   fingerprintSha256: string;
   schema: 'HIEP_KY_SOURCE_REGISTRY_V1';
   soQuyen: 36;
+  soThanTheoTrucQ4: 22;
   soKhoanQ10: 31;
   soMucQ11: 73;
   soCapTuongChuQ33: 60;
@@ -54,10 +59,12 @@ export function taoPhienBanKhoNguonHiepKy(
     ...kiemTraMenhDeTuTaoQ33(),
     ...kiemTraMenhDeTuPhuongQ33(),
     ...kiemTraNguonSinhKhiQ4(),
+    ...kiemTra22DinhNghiaNguonQ4(),
   ];
   if (
     errors.length ||
     HAN_CORPUS_MANIFEST.length !== 36 ||
+    BANG_22_CHUNG_BAN_TRUC_Q4.length !== 22 ||
     DIEU_LE_PHO_CHU_Q10.length !== 31 ||
     MUC_NGUON_PHO_CHU_Q10.length !== 31 ||
     DANH_MUC_73_DUNG_SU_Q11.length !== 73 ||
@@ -88,6 +95,7 @@ export function taoPhienBanKhoNguonHiepKy(
     // The Q11 §§63/65/66 individual Ji predicate must invalidate the
     // source registry digest if its original Q4 Trực Khai mapping changes.
     q4SinhKhiTrucKhai: layDacTaYeuToTrucDaKhoaQ11(MaYeuTo.SINH_KHI),
+    q4_22OriginalOfficerSourceLedger: BANG_22_CHUNG_BAN_TRUC_Q4,
     bangQ33: BANG_60_CAP_TUONG_CHU_Q33,
     menhDeQ33TruocBang: MENH_DE_MO_BANG_TUONG_CHU_Q33,
     menhDeQ33TuTao: MENH_DE_TU_TAO_Q33,
@@ -104,6 +112,7 @@ export function taoPhienBanKhoNguonHiepKy(
     fingerprintSha256: digest,
     schema: 'HIEP_KY_SOURCE_REGISTRY_V1',
     soQuyen: 36,
+    soThanTheoTrucQ4: 22,
     soKhoanQ10: 31,
     soMucQ11: 73,
     soCapTuongChuQ33: 60,

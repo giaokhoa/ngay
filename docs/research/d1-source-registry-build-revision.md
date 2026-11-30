@@ -12,6 +12,8 @@ Hàm `taoPhienBanKhoNguonHiepKy` ở `apps/api/src/sources/hiep-ky-source-build-
 
 **Phạm vi revision:** SHA nội dung dữ liệu có thể serial hóa và rule arrays; không bao gồm tất cả hàm tính factor, thuật toán lịch thiên văn, nguyên bộ Q10 conflict resolver hay toàn bộ source scan. **Không phải chữ ký bảo mật, không phải oracle D4** và không thay `ruleRevision` cho outcome Q10/Q11 đang triển khai. Tên `sourceRegistryRevision` ngăn người dùng nhầm hai thứ.
 
+**Bổ sung D2.2 (30/11/2026):** Source build fingerprint gồm cả bảng 22 chứng danh thần sát Quyển 4 theo Kiến trừ, với nguyên văn Hán WYG_004-1a/1b/2a, tên/tháng/vị trí và trang Việt. Có kiểm toán \`soThanTheoTrucQ4=22\` ở revision và fail-closed trước Nest boot. [Chi tiết matrix nguồn Q4](d2-q4-22-original-han-officer-position-matrix.md). Đây không phải phép cân Nên/Kị.
+
 ## Sử dụng trong reader
 
 `GET /book/volumes/33/source-evidence` kèm `phienBanKhoNguon` ở mỗi response. Client Q33 chỉ hiển thị **đuôi 16 ký tự** để người đọc nhận diện bản code đang được phục vụ; việc **chống sửa 60 cặp** vẫn dựa vào **đối chiếu WebCrypto của SHA256 bảng Việt pinned**, không tin một mã revision do server tự khai. Frontend không lấy revision này làm quyền cho phép chấm điểm ngày.

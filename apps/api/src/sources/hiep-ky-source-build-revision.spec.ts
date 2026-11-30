@@ -15,6 +15,7 @@ describe('D1.7 build sourceRegistryRevision: all 36-volume original source and e
     expect(first).toMatchObject({
       schema: 'HIEP_KY_SOURCE_REGISTRY_V1',
       soQuyen: 36,
+      soThanTheoTrucQ4: 22,
       soKhoanQ10: 31,
       soMucQ11: 73,
       soCapTuongChuQ33: 60,

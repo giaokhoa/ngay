@@ -150,6 +150,8 @@ cho 36 quyển. Mỗi task khai báo phụ thuộc và phạm vi source-verified
 | D2.4 | Q32 (subset)               | Date → hour facts, không phải tự động “giờ tốt”                                     | Các bảng có oracle, flag `DATE_ONLY` nếu giờ chưa đủ                                     |
 | D2.5 | Q2/Q3/Q8 (research/schema) | `SpatialContext`, `SpatialTarget`, nine-palace identity                             | Không bật chọn hướng khi chưa có source vectors                                          |
 
+**D2.2 Q4 22 VỊ TRÍ THẦN SÁT NGUYÊN HÁN (30/11/2026):** [Đối chiếu độc lập bảng 建除同位異名 tại Hán Quyển 4, WYG_004-1a–2a với 22 định nghĩa Trực và nguồn Việt Tập I](research/d2-q4-22-original-han-officer-position-matrix.md), ghim nguyên chữ, cả hai nhánh âm/dương Thiên Cương/Hà Khôi, bản chứng trong bootstrap admission/source-build revision; test 12×60×22. **Không coi đây là phép chọn ngày toàn sách**, D2.2 còn PARTIAL.
+
 **TIẾN ĐỘ D2.1 (29/11/2026):** [API lịch công khai không ngày sinh](research/d2-public-calendar-facts.md) trả Can Chi/ngày âm trong tháng/Trực/tiết khí và phạm vi `CHUA_PHO_CHU`. Chưa có oracle toàn quyển hoặc UI theo API này; D2.1 vẫn **PARTIAL**.
 
 **Gate D2:** có fixture đủ để lấy calendar + factors cho ngày cố định

@@ -12,6 +12,8 @@ Ngày 30/11/2026. Theo `docs/implementation-roadmap.md`, D1.7 đòi **một vali
 
 Bất kỳ lỗi cấu trúc hay khác số mốc trên đều ném `BOOK_SOURCE_REGISTRY_STARTUP_BLOCKED: ...`; **không dựng server để vẫn trả ra chứng cứ sai**. Không đưa năm sinh/ngữ cảnh người dùng vào thông báo lỗi: đây là gate dữ liệu nguồn tĩnh, không đọc request. API `/book/volumes/33/source-evidence` cũng tự kiểm registry Q33 trước khi trả.
 
+Cổng bootstrap nay cũng kiểm 22 danh tính Hán/Việt Trực Quyển 4 và trạng thái tháng âm/dương, qua [bảng chứng độc lập D2.2](d2-q4-22-original-han-officer-position-matrix.md), không chạy thêm bộ tính lịch mới.
+
 ## Giới hạn
 
 Cổng này **không nạp được quy tắc mới** và **không chứng nhận Yi/Ji/cát-hung theo ngày**. Đây là bước bắt buộc cho D1.7 “fail loud” đối với schema nhập nguồn ở thời điểm khởi động, **chưa phải** compiler Q10 D4 đầy đủ hoặc đủ điều kiện triển khai source-based evaluation. Q10 còn 0/31 full-day oracle; Q33 60/60 được so văn bản nhưng 0/60 full-day oracle.

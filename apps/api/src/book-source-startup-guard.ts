@@ -1,5 +1,6 @@
 import { lapBaoCaoCauTrucHiepKy, type BaoCaoCauTrucHiepKy } from './sources/hiep-ky-rule-admission';
 import { kiemTraNguonSinhKhiQ4 } from './factors/q4-sinh-khi-original-proof';
+import { kiemTra22DinhNghiaNguonQ4 } from './factors/q4-22-original-han-position-ledger';
 import { kiemTraMenhDeTuTaoQ33 } from './sources/hiep-ky-q33-construction-scope';
 import { kiemTraMenhDeTuPhuongQ33 } from './sources/hiep-ky-q33-direction-source';
 import {
@@ -24,6 +25,7 @@ export function xacNhanRegistryHiepKyTruocKhoiDong(
     ...kiemTraMenhDeTuTaoQ33(),
     ...kiemTraMenhDeTuPhuongQ33(),
     ...kiemTraNguonSinhKhiQ4(),
+    ...kiemTra22DinhNghiaNguonQ4(),
   ];
   if (
     legacy.soVerticalHienTai !== 38 ||
