@@ -163,6 +163,50 @@ const NGUON_KY_XAY_DUNG_Q11: readonly MenhDeGocQ11[] = Object.freeze([
   { chuHan: '地囊', loai: 'YEU_TO', maYeuTo: MaYeuTo.DIA_NANG },
 ]);
 
+/** Source-only military Ji, exact original Q11 §§20/21; §22 alone has 閉日
+ * immediately after 收日. No production military vertical; military-only
+ * identities with no VERIFIED Q4/Q5/Q6 day method stay CHUA_KHOA. */
+const NGUON_KY_QUAN_SU_Q11: readonly MenhDeGocQ11[] = Object.freeze([
+  { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
+  { chuHan: '平日', loai: 'TRUC', truc: ThapNhiTruc.BINH },
+  { chuHan: '死神', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_THAN },
+  { chuHan: '收日', loai: 'TRUC', truc: ThapNhiTruc.THU },
+  { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
+  { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+  { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+  { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
+  { chuHan: '月害', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HAI },
+  { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+  { chuHan: '大時', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAI_THOI },
+  { chuHan: '天吏', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_LAI },
+  { chuHan: '死氣', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_KHI },
+  { chuHan: '四擊', loai: 'CHUA_KHOA', maDieuKienNguon: 'Q11:MILITARY:四擊' },
+  { chuHan: '四耗', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_HAO },
+  { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+  { chuHan: '四忌', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_KY },
+  { chuHan: '四窮', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_CUNG },
+  { chuHan: '五墓', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_MO },
+  { chuHan: '兵禁', loai: 'CHUA_KHOA', maDieuKienNguon: 'Q11:MILITARY:兵禁' },
+  { chuHan: '大煞', loai: 'CHUA_KHOA', maDieuKienNguon: 'Q11:MILITARY:大煞' },
+  { chuHan: '往亡', loai: 'YEU_TO', maYeuTo: MaYeuTo.VANG_VONG },
+  { chuHan: '八專', loai: 'YEU_TO', maYeuTo: MaYeuTo.BAT_CHUYEN },
+  { chuHan: '專日', loai: 'CHUA_KHOA', maDieuKienNguon: 'Q11:MILITARY:專日' },
+  { chuHan: '伐日', loai: 'CHUA_KHOA', maDieuKienNguon: 'Q11:MILITARY:伐日' },
+]);
+
+/** §20 source Yi list. 守日 and 兵吉 lack a verified day oracle;
+ * 兵福/兵寶 Q4 建/除 aliases are not silently promoted from Q10 use
+ * without an independently checked clause predicate. */
+const NGUON_NEN_QUAN_SU_20_Q11: readonly MenhDeGocQ11[] = Object.freeze([
+  ...NGUON_NEN_HANH_CHINH_CHUNG_Q11.slice(0, 6),
+  { chuHan: '王日', loai: 'YEU_TO', maYeuTo: MaYeuTo.VUONG_NHAT },
+  { chuHan: '守日', loai: 'CHUA_KHOA', maDieuKienNguon: 'Q11:MILITARY:守日' },
+  { chuHan: '兵福', loai: 'CHUA_KHOA', maDieuKienNguon: 'Q11:MILITARY:兵福' },
+  { chuHan: '兵寶', loai: 'CHUA_KHOA', maDieuKienNguon: 'Q11:MILITARY:兵寶' },
+  { chuHan: '兵吉', loai: 'CHUA_KHOA', maDieuKienNguon: 'Q11:MILITARY:兵吉' },
+  { chuHan: '危日', loai: 'TRUC', truc: ThapNhiTruc.NGUY },
+  { chuHan: '成日', loai: 'TRUC', truc: ThapNhiTruc.THANH },
+]);
 const NGUON_NEN_QUAN_NHIEM_Q11: readonly MenhDeGocQ11[] = Object.freeze([
   ...NGUON_NEN_HANH_CHINH_CHUNG_Q11.slice(0, 10),
   { chuHan: '官日', loai: 'CHUA_KHOA', maDieuKienNguon: 'Q11:SOURCE:官日' },
@@ -990,6 +1034,54 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
       { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
       { chuHan: '五墓', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_MO },
       { chuHan: '丑日', loai: 'CHI_NGAY', chi: DiaChi.SUU },
+    ],
+  },
+  {
+    // Q11 Hán WYG_011-11b, Việt T1 printed p849/PDF856:
+    // frontier pacification has 守日 and 成日 unique to §20.
+    maMucNguon: 'Q11:SECTION_20',
+    tieuDeHan: '安撫邊境',
+    trangHanMoDau: '11b',
+    trangViet: 849,
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願王日守日兵福兵寶兵吉危日成日',
+    kyHan:
+      '忌月破平日死神收日劫煞災煞月煞月刑月害月厭大時天吏死氣四擊四耗四廢四忌四窮五墓兵禁大煞往亡八專專日伐日',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: NGUON_NEN_QUAN_SU_20_Q11,
+    dieuKienKy: NGUON_KY_QUAN_SU_Q11,
+  },
+  {
+    // Original Q11 Hán WYG_011-11b and Việt p849/PDF856:
+    // selecting generals omits 守日 and 成日 versus §20.
+    maMucNguon: 'Q11:SECTION_21',
+    tieuDeHan: '選將訓兵',
+    trangHanMoDau: '11b',
+    trangViet: 849,
+    nenHan: '宜天徳月徳天徳合月徳合天赦天願王日兵福兵寶兵吉危日',
+    kyHan:
+      '忌月破平日死神收日劫煞災煞月煞月刑月害月厭大時天吏死氣四擊四耗四廢四忌四窮五墓兵禁大煞往亡八專專日伐日',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: NGUON_NEN_QUAN_SU_20_Q11.filter((x) => !['守日', '成日'].includes(x.chuHan)),
+    dieuKienKy: NGUON_KY_QUAN_SU_Q11,
+  },
+  {
+    // Original Q11 Hán WYG_011-12a and Việt p850/PDF857:
+    // deployment §22 adds unique 閉日 Ji, omits several Yi.
+    maMucNguon: 'Q11:SECTION_22',
+    tieuDeHan: '出師',
+    trangHanMoDau: '12a',
+    trangViet: 850,
+    nenHan: '宜天徳月徳天徳合月徳合兵福兵寶兵吉',
+    kyHan:
+      '忌月破平日死神收日閉日劫煞災煞月煞月刑月害月厭大時天吏死氣四擊四耗四廢四忌四窮五墓兵禁大煞往亡八專專日伐日',
+    phepBienDich: 'VAN_BAN_KHONG_VERTICAL',
+    dieuKienNen: NGUON_NEN_QUAN_SU_20_Q11.filter((x) =>
+      ['天徳', '月徳', '天徳合', '月徳合', '兵福', '兵寶', '兵吉'].includes(x.chuHan),
+    ),
+    dieuKienKy: [
+      ...NGUON_KY_QUAN_SU_Q11.slice(0, 4),
+      { chuHan: '閉日', loai: 'TRUC', truc: ThapNhiTruc.BE },
+      ...NGUON_KY_QUAN_SU_Q11.slice(4),
     ],
   },
   {
@@ -3198,6 +3290,9 @@ export function chungNhanTronMenhDeNguonQ11(
           'Q11:SECTION_12', // same joined Yi pattern with own p847 provenance
           'Q11:SECTION_13',
           'Q11:SECTION_14',
+          'Q11:SECTION_20', // no military vertical, 13 Yi/25 Ji
+          'Q11:SECTION_21', // same 25 Ji, 11 Yi
+          'Q11:SECTION_22', // unique 閉日 Ji, 7 Yi/26 Ji
           'Q11:SECTION_23',
           'Q11:SECTION_24',
           'Q11:SECTION_25',
