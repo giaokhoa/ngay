@@ -486,7 +486,7 @@ Nếu sách chưa hỗ trợ phép chọn giờ, ghi `DATE_ONLY`.
   không yêu cầu công trình chuyên sâu đã sẵn sàng.
 - Không làm mất link trang Q11 hiện tại.
 
-## D6 — Chuẩn hóa 38 mục Q11 đang có thành dữ liệu chung (P1)
+**D5 CANDIDATE EVIDENCE PAGINATION (30/11/2026, code library):** [Phân trang ngày nguồn Q11 không lọc hay xếp hạng tốt/xấu, fingerprint và publication gate fail-closed](research/d5-book-source-candidate-pagination.md); chỉ component hạ tầng, chưa ghép API route hoặc full Q10 kernel.\n\n## D6 — Chuẩn hóa 38 mục Q11 đang có thành dữ liệu chung (P1)
 
 **TIẾN ĐỘ D6 Q11 CATALOG INGRESS (30/11/2026):** [Một cổng validate 73 IDs và 38 unique route identities ở cả API import lẫn legacy source adapter](research/d6-q11-ingress-catalog-validation.md); kiểm payload giả, thiếu tên Hán, sai trang nguồn, route trùng. Không thêm evaluator, **D6 Gate CHƯA ĐẠT**.
 
