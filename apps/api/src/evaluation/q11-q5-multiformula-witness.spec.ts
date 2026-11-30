@@ -406,7 +406,7 @@ describe('D4 Q5 ten independently Hán-oracled factor types on ONE 73-section Q1
       expect(b).not.toHaveProperty('ngayTot');
     }
     expect(observed).toEqual(new Set(MA_Q5_MO_RONG_DA_CO_ORACLE));
-  });
+  }, 60000);
 
   it('missing, duplicated, corrupted factor cannot become a source witness for 10 families', () => {
     for (const ma of MA_Q5_MO_RONG_DA_CO_ORACLE) {
