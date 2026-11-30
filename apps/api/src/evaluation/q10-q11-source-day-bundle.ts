@@ -14,6 +14,10 @@ import {
 } from './q11-seasonal-source-interval';
 import { kiemTraTinhNhatQuanNguonQ10Q11 } from './q10-q11-source-consistency';
 import {
+  ChungCuPC18NgoaiLeCuoiHoiTheoNgay,
+  doiChieuPC18NgoaiLeCuoiHoiTheoNgay,
+} from './q10-pc18-wedding-exception-source-day';
+import {
   ChungCuPC02PC03UuTienNghi,
   doiChieuPC02PC03UuTienNghiTheoNgay,
 } from './q10-pc02-pc03-priority-source-day';
@@ -69,6 +73,8 @@ export interface BoChungCuQ10Q11TheoNgay {
   q10: ChungCuPhoChuQ10TuNgay;
   /** All 73 source sections, with POSITIVE original-rule witnesses only. */
   q11: ChiMucChungCuNguonQ11;
+  /** PC18: wedding §27 to six target sections, three unresolved source exceptions. */
+  ngoaiLeCuoiHoiPC18: Readonly<ChungCuPC18NgoaiLeCuoiHoiTheoNgay>;
   /** PC02/03: named Yi precedence only if both post-Q10 annotations exist, not from raw Yi. */
   uuTienChuNenPC02PC03: Readonly<ChungCuPC02PC03UuTienNghi>;
   /** PC26: subactivity wall/holes Q11 §58 scoped grammar remains UNKNOWN. */
@@ -203,6 +209,12 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
     thoVuong,
     soLanTinhYeuToNgay: 1,
     phamVi: 'D4_SOURCE_EVIDENCE_ONLY_NO_Q10_BALANCE_OR_DATE_VERDICT',
+    ngoaiLeCuoiHoiPC18: doiChieuPC18NgoaiLeCuoiHoiTheoNgay({
+      q10,
+      q11,
+      soLanTinhYeuToNgay: 1,
+      phamVi: 'D4_SOURCE_EVIDENCE_ONLY_NO_Q10_BALANCE_OR_DATE_VERDICT',
+    }),
     uuTienChuNenPC02PC03: doiChieuPC02PC03UuTienNghiTheoNgay({
       q10,
       q11,

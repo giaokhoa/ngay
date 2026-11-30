@@ -88,6 +88,7 @@ import { doiChieuPC24PC25NguonTheoNgay } from './q10-pc24-pc25-livestock-burial-
 import { doiChieuPC22ThuongMaiTheoNgay } from './q10-pc22-commercial-source-day';
 import { doiChieuPC26BoTuongLapLoTheoNgay } from './q10-pc26-wall-activity-scope-day';
 import { doiChieuPC02PC03UuTienNghiTheoNgay } from './q10-pc02-pc03-priority-source-day';
+import { doiChieuPC18NgoaiLeCuoiHoiTheoNgay } from './q10-pc18-wedding-exception-source-day';
 
 /**
  * Verifies that a single-day source bundle cannot contradict itself across
@@ -533,6 +534,12 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
         throw new Error('Q11 chứng nhận toàn mục lệch chứng cứ Nên/Kị cùng ngày');
       }
     }
+  }
+  // PC18 has six target Ji links AND three special wedding exceptions.
+  // Never suppress Ji using a raw 不將 Yi or any original Ji status.
+  const pc18 = doiChieuPC18NgoaiLeCuoiHoiTheoNgay(bundle);
+  if (JSON.stringify(pc18) !== JSON.stringify(bundle.ngoaiLeCuoiHoiPC18)) {
+    throw new Error('Q10 PC18 giả sáu đích, năm Kị, ngoại lệ hoặc quyền lược Kị');
   }
   // PC02/03 can prioritize final annotated Yi only. Source Yi never
   // means both Yi survived Q10 balancing. No suppression here.
