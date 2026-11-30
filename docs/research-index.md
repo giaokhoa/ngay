@@ -1,5 +1,7 @@
 # Research Index
 
+> **D7 Q3 THÁI TUẾ/TUẾ PHÁ — ANNUAL SPATIAL SOURCE-ONLY:** [12 chi năm → hai ô đối vị Q2, Hán WYG_003-13b..17a và Việt T1 p222–227](research/d7-q3-thai-tue-sue-pha-annual-spatial-source.md). Chỉ kiểm đồng vị, không nhận DOB/năm dân sự, không phán ngày/hướng tốt/xấu. 5 tests. **D7 gate CHƯA ĐẠT**.
+
 > **D7 Q2 TÁM CUNG BA SƠN HÁN–VIỆT ĐÃ ĐỐI:** [Việt Tập I PDF148–149/p147–148; Hán WYG_002-2b..3a pin SHA256](research/d7-q2-eight-palaces-dual-original.md). 8 cung ×3 sơn, đối hướng nguồn; bảo tồn sai khác Hán 戊巳 / Việt Mậu Kỷ, không hiệu đính giả. 12 test Q2, không độ la bàn, không kết luận phương/ngày. **D7 Gate CHƯA ĐẠT**.
 
 > **D7 Q2 24 SƠN–HƯỚNG ĐỐI VỊ, CHỈ NGUỒN VIỆT:** [Tập I PDF148/in p147, hình 24 phương vị](research/d7-q2-24-mountain-source-only-context.md). Định danh 4 duy+8 can+12 chi, đúng 12 cặp sơn/hướng, không tự gán độ la bàn hay tốt/xấu; Hán WYG_002 chưa đối chứng từng cặp. **D7 Gate CHƯA ĐẠT**.
