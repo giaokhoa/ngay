@@ -2,7 +2,7 @@ import { BadRequestException, Controller, Get, Query } from '@nestjs/common';
 
 import { DungSuService } from '../activities/activities.service';
 import { TinhLichService } from '../calendar/calendar.service';
-import { phanTichNgayDanSu } from '../calendar/civil-date';
+import { congNgayDanSu, phanTichNgayDanSu, tinhJulianDayNumber } from '../calendar/civil-date';
 import { taoThoiDiemGiuaNgayTaiMuiGio } from '../calendar/civil-date-timezone';
 import { TinhYeuToNgayService } from '../factors/factors.service';
 import { DauVetDieuKienNguonQ11 } from '../evaluation/q11-native-fact-witness';
@@ -89,6 +89,31 @@ export interface ChungCuNgayNguonQ11CongKhai {
   maKhoanQ10BiChanNguon: readonly string[];
 }
 
+/**
+ * An activity-based view of the SAME original Q11 day-source corpus.
+ * The result does not select, recommend, filter or sort dates by goodness.
+ * Missing original witnesses remain UNKNOWN, never a negative verdict.
+ */
+export interface ChungCuNguonQ11TheoKhoangCongKhai {
+  maMucNguon: string;
+  tenHan: string;
+  muiGio: string;
+  tuNgay: string;
+  denNgay: string;
+  soNgay: number;
+  phamVi: 'CHUNG_CU_NGUON_THEO_VIEC_KHONG_TUYEN_NGAY';
+  trangThaiKetLuan: 'CHUA_DU_CHUNG_CU_KET_LUAN_THEO_SACH';
+  duocKetLuanNgay: false;
+  ngayDaDuocChon: readonly never[];
+  theoNgay: readonly {
+    ngayDanSu: string;
+    soDieuKienNenNguonKhop: number;
+    soDieuKienKyNguonKhop: number;
+    lyDoChan: readonly string[];
+    duocKetLuanNgay: false;
+  }[];
+}
+
 @Controller('book/volumes/11')
 export class ChungCuNguonQ11CongKhaiController {
   constructor(
@@ -96,6 +121,97 @@ export class ChungCuNguonQ11CongKhaiController {
     private readonly factors: TinhYeuToNgayService,
     private readonly rules: DungSuService,
   ) {}
+
+  /**
+   * Range is at most one Gregorian calendar month and 31 civil dates.
+   * A generic source-view, NOT an auspicious date search or a new Q11 engine.
+   * Even raw Yi/Ji count zero does not imply the date is auspicious.
+   */
+  @Get('activity-source-range')
+  xemChungCuKhoangTheoViec(
+    @Query('maMucNguon') mucQuery?: string,
+    @Query('tuNgay') tuNgay?: string,
+    @Query('denNgay') denNgay?: string,
+    @Query('muiGio') zoneQuery?: string,
+  ): ChungCuNguonQ11TheoKhoangCongKhai {
+    const muc = DANH_MUC_73_DUNG_SU_Q11.find((item) => item.maMucNguon === mucQuery);
+    if (!muc) throw new BadRequestException('Cần chọn một mục gốc Q11 từ 01 đến 73');
+    if (!tuNgay || !denNgay) {
+      throw new BadRequestException('Cần đủ ngày bắt đầu và kết thúc YYYY-MM-DD');
+    }
+    const muiGio = zoneQuery ?? 'Asia/Ho_Chi_Minh';
+    let soNgay: number;
+    try {
+      const dau = phanTichNgayDanSu(tuNgay);
+      const cuoi = phanTichNgayDanSu(denNgay);
+      if (dau.nam !== cuoi.nam || dau.thang !== cuoi.thang) {
+        throw new RangeError('Chỉ tra trong một tháng dân sự');
+      }
+      soNgay = tinhJulianDayNumber(denNgay) - tinhJulianDayNumber(tuNgay) + 1;
+      if (soNgay < 1 || soNgay > 31) throw new RangeError('Khoảng phải có 1–31 ngày tăng dần');
+      taoThoiDiemGiuaNgayTaiMuiGio(tuNgay, muiGio);
+      taoThoiDiemGiuaNgayTaiMuiGio(denNgay, muiGio);
+    } catch (error) {
+      if (error instanceof RangeError || error instanceof TypeError) {
+        throw new BadRequestException('Khoảng ngày dân sự hoặc múi giờ IANA không hợp lệ');
+      }
+      throw error;
+    }
+
+    const dates = Array.from({ length: soNgay }, (_, i) => congNgayDanSu(tuNgay, i));
+    const data = traChungCuHaiChieuQ11(
+      dates,
+      muiGio,
+      { lich: this.lich, yeuTo: this.factors, quyTac: this.rules },
+      muc.maMucNguon,
+    );
+    const byUse = data.theoViec;
+    if (
+      !byUse ||
+      byUse.maMucNguon !== muc.maMucNguon ||
+      byUse.chiTietChungCuTheoNgay.length !== soNgay ||
+      byUse.congNguonTheoNgay.length !== soNgay ||
+      byUse.ngayChuaDuChungCuKetLuan.length !== soNgay
+    ) {
+      throw new Error('Cổng nguồn Q10/Q11 theo việc không khớp toàn bộ ngày tra');
+    }
+    const theoNgay = byUse.chiTietChungCuTheoNgay.map((row, i) => {
+      const gate = byUse.congNguonTheoNgay[i];
+      if (
+        row.ngayDanSu !== dates[i] ||
+        gate?.ngayDanSu !== dates[i] ||
+        gate.congNguon.maMucNguon !== muc.maMucNguon ||
+        gate.congNguon.duocKetLuanNgay !== false ||
+        gate.congNguon.duocPhepPhoChu !== false ||
+        !gate.congNguon.lyDoChan.includes('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE') ||
+        byUse.ngayChuaDuChungCuKetLuan[i] !== dates[i] ||
+        row.mucNguon.nenCoChungCu.length !== gate.congNguon.soRuleCoNenNguonTungDieuKien ||
+        row.mucNguon.kyCoChungCu.length !== gate.congNguon.soRuleCoKyNguonTungDieuKien
+      ) {
+        throw new Error('Chứng cứ Q11 và cổng Q10 khác ngày, khác việc hoặc giả quyền kết luận');
+      }
+      return {
+        ngayDanSu: row.ngayDanSu,
+        soDieuKienNenNguonKhop: row.mucNguon.nenCoChungCu.length,
+        soDieuKienKyNguonKhop: row.mucNguon.kyCoChungCu.length,
+        lyDoChan: gate.congNguon.lyDoChan,
+        duocKetLuanNgay: false as const,
+      };
+    });
+    return {
+      maMucNguon: muc.maMucNguon,
+      tenHan: muc.tenHan,
+      muiGio,
+      tuNgay,
+      denNgay,
+      soNgay,
+      phamVi: 'CHUNG_CU_NGUON_THEO_VIEC_KHONG_TUYEN_NGAY',
+      trangThaiKetLuan: 'CHUA_DU_CHUNG_CU_KET_LUAN_THEO_SACH',
+      duocKetLuanNgay: false,
+      ngayDaDuocChon: [],
+      theoNgay,
+    };
+  }
 
   /**
    * Exactly ONE day; deliberately not a date candidate search endpoint.

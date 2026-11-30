@@ -1,6 +1,6 @@
 # Ngày
 
-> **Giao diện đang chuyển đổi:** Trang chủ là lịch tháng/ngày không cần ngày sinh, có các tuyến Xem lịch, Chọn ngày (legacy chuyển tiếp) và Tra cứu. Phô chú Q10/Q11 chưa đủ oracle và chưa xuất hiện như kết luận. Xem [báo cáo D3](docs/research/d3-calendar-first-interface.md).
+> **Giao diện đang chuyển đổi:** Trang chủ là lịch tháng/ngày không cần ngày sinh; /chon-ngay có tra chứng cứ một việc trong 1–31 ngày qua một kernel Q10/Q11 chung, bên cạnh các route legacy. Đây chưa phải chọn ngày tốt/xấu vì oracle Q10 chưa đầy đủ. Xem [báo cáo D5](docs/research/d5-shared-source-range-j1-j2.md).
 
 > **Định hướng hệ thống đã chốt 29/11/2026:** chỉ dùng **một bộ sách
 > Hiệp Kỷ Biện Phương Thư (36 quyển)**. Học tổ chức trải nghiệm từ các

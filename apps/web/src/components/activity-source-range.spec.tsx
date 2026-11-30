@@ -1,0 +1,39 @@
+import { renderToStaticMarkup } from 'react-dom/server';
+import { MemoryRouter } from 'react-router';
+import { describe, expect, it } from 'vitest';
+
+import { TraChungCuTheoViecTrongKhoang } from './activity-source-range';
+import { TrangChonNgayChuyenTiep } from '../pages/public-calendar-page';
+
+describe('D5 shared source-only J1↔J2 entry, legacy remains but cannot claim auspiciousness', () => {
+  it('renders one bounded 73-Q11 catalog activity/date form with DOB-free disclosure', () => {
+    const html = renderToStaticMarkup(
+      <MemoryRouter initialEntries={['/chon-ngay']}>
+        <TraChungCuTheoViecTrongKhoang />
+      </MemoryRouter>,
+    );
+    expect(html).toContain('Tra chứng cứ một việc trong khoảng ngày');
+    expect(html).toContain('Quyển 11');
+    expect(html).toContain('Tối đa 31 ngày trong cùng một tháng');
+    expect(html).toContain('Không cần ngày sinh');
+    expect(html).toContain('Đây không phải danh sách ngày tốt');
+    expect(html).toContain('disabled=""');
+    expect(html).not.toContain('ngày đề xuất');
+    expect(html).not.toContain('Ngày tốt nhất');
+  });
+  it('wraps the old route with shared lookup without removing legacy fallback', () => {
+    const html = renderToStaticMarkup(
+      <MemoryRouter initialEntries={['/chon-ngay']}>
+        <TrangChonNgayChuyenTiep>
+          <div data-testid="legacy-list">Danh sách legacy cũ</div>
+        </TrangChonNgayChuyenTiep>
+      </MemoryRouter>,
+    );
+    expect(html).toContain('Xem lịch');
+    expect(html).toContain('Tra cứu');
+    expect(html).toContain('Tra chứng cứ một việc trong khoảng ngày');
+    expect(html).toContain('Danh sách legacy cũ');
+    expect(html).toContain('giao diện cũ');
+    expect(html).not.toContain('ngày nên chọn:');
+  });
+});
