@@ -331,15 +331,31 @@ describe('D4 Q5 ten independently Hán-oracled factor types on ONE 73-section Q1
       expect(proof.coPhepDocNgay).toBe(false);
       expect(proof.coYeuTo).toBe(false);
       const { muc, rule } = original(MaYeuTo.THIEN_DUC);
+      const monthContext = { chiThangTheoTiet: chi, tietKhiDoiChiThangTrongNgay: [] };
+      // §1 祭祀 has become a WHOLE-source-locked section, so passing
+      // just one legacy rule is invalid. Check Q5 trigram UNKNOWN
+      // against the complete unchanged 18-rule ritual source instead.
+      if (muc.maMucNguon === 'Q11:SECTION_01') {
+        expect(() =>
+          layChungCuTungRuleNguonQ11(
+            muc,
+            [rule],
+            facts,
+            { can: THIEN_CAN_THEO_THU_TU[0]!, chi: DiaChi.TY },
+            monthContext,
+          ),
+        ).toThrow('Mục Q11 đã khóa không còn đúng toàn văn');
+      }
       const row = layChungCuTungRuleNguonQ11(
         muc,
-        [rule],
+        muc.maMucNguon === 'Q11:SECTION_01' ? rules.layQuyTac(muc.maVerticalHienTai!) : [rule],
         facts,
         { can: THIEN_CAN_THEO_THU_TU[0]!, chi: DiaChi.TY },
-        { chiThangTheoTiet: chi, tietKhiDoiChiThangTrongNgay: [] },
+        monthContext,
       );
-      expect([...row.nenCoChungCu, ...row.kyCoChungCu]).toEqual([]);
-      expect(row.soRuleChuaDuPhuongPhap).toBe(1);
+      expect(row.nenCoChungCu.filter((x) => x.maYeuTo === MaYeuTo.THIEN_DUC)).toEqual([]);
+      expect(row.kyCoChungCu.filter((x) => x.maYeuTo === MaYeuTo.THIEN_DUC)).toEqual([]);
+      expect(row.soRuleChuaDuPhuongPhap).toBeGreaterThanOrEqual(1);
       expect(row.daKhoaToanBoMucQ11).toBe(false);
     }
     const fixed = layDacTaNguonQ5MoRong(MaYeuTo.THIEN_AN)!;
@@ -421,7 +437,9 @@ describe('D4 Q5 ten independently Hán-oracled factor types on ONE 73-section Q1
       // Newly certified §§15/16 require the complete original 15/18 Yi
       // plus 12/13 Ji. A test that passes only [rule] is now an invalid
       // source contract, not an admissible legacy single-rule witness.
-      const certified = ['Q11:SECTION_15', 'Q11:SECTION_16'].includes(muc.maMucNguon);
+      const certified = ['Q11:SECTION_01', 'Q11:SECTION_15', 'Q11:SECTION_16'].includes(
+        muc.maMucNguon,
+      );
       const auditedRules = certified ? rules.layQuyTac(muc.maVerticalHienTai!) : [rule];
       const month = { chiThangTheoTiet: d.month, tietKhiDoiChiThangTrongNgay: [] };
       if (certified) {

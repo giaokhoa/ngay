@@ -312,7 +312,9 @@ describe('D4: Q4 source aliases + Q5 seasonal water voyage, all share Q11 source
       // §67 and §54 are now FULL original-source certificates, so forged
       // single-rule subsets invalidate the WHOLE Q11 section instead of
       // returning a partial raw witness. Uncertified headings stay tri-state.
-      if (['Q11:SECTION_67', 'Q11:SECTION_54'].includes(sec.maMucNguon)) {
+      if (['Q11:SECTION_01', 'Q11:SECTION_67', 'Q11:SECTION_54'].includes(sec.maMucNguon)) {
+        // §1 天狗 now source-complete: the deliberately ONE-rule call
+        // is invalid even before the corrupted Q4 factor can be used.
         expect(() => layChungCuTungRuleNguonQ11(sec, [rule], forged, d.canChi, ctx)).toThrow(
           'Mục Q11 đã khóa không còn đúng toàn văn Hán–Việt và bộ rule gốc',
         );

@@ -156,6 +156,29 @@ describe('D4 book-led: ngày→chứng cứ việc và việc→ngày cùng MỘ
               }),
             ]);
             expect(otherRefs[0]?.ghiChu).toContain('WYG_010-19a');
+          } else if (muc.maMucNguon === 'Q11:SECTION_01' && vet.maRule === 'TE_TU_NEN_PHUC_SINH') {
+            // Hán Q11 has 福生; Việt Q11 p844 omits it. A second
+            // independent Hán Q6 table proves the original day method.
+            // Never invent a Vietnamese p844 rule citation to make two Q11 refs.
+            expect(q11Refs).toEqual([
+              expect.objectContaining({
+                quyen: 11,
+                loaiNguon: LoaiNguon.HAN_BAN,
+                tenGoc: '祭祀',
+                daXacMinh: true,
+              }),
+            ]);
+            expect(q11Refs[0]?.ghiChu).toContain('WYG_011-6a');
+            expect(otherRefs).toEqual([
+              expect.objectContaining({
+                quyen: 6,
+                loaiNguon: LoaiNguon.HAN_BAN,
+                muc: '福生',
+                tenGoc: '福生',
+                daXacMinh: true,
+              }),
+            ]);
+            expect(otherRefs[0]?.ghiChu).toContain('WYG_006-40b..41a');
           } else {
             expect(q11Refs).toHaveLength(2);
             expect(q11Refs.every((ref) => ref.daXacMinh && ref.tenGoc === muc.tenHan)).toBe(true);
