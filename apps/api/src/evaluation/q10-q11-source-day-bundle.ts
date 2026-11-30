@@ -14,6 +14,10 @@ import {
 } from './q11-seasonal-source-interval';
 import { kiemTraTinhNhatQuanNguonQ10Q11 } from './q10-q11-source-consistency';
 import {
+  ChungCuPC12CauPhucCauTuTrongNgay,
+  doiChieuPC12CauPhucCauTuTheoNgayNguon,
+} from './q10-pc12-q11-day-source-bridge';
+import {
   doiChieuQuanHePhamViQ10Q11,
   QuanHeNguonCoPhamViQ10Q11,
 } from './q10-q11-scoped-clause-crosswalk';
@@ -29,6 +33,8 @@ export interface BoChungCuQ10Q11TheoNgay {
   q10: ChungCuPhoChuQ10TuNgay;
   /** All 73 source sections, with POSITIVE original-rule witnesses only. */
   q11: ChiMucChungCuNguonQ11;
+  /** Q10 PC12 + Q11 §2/§3 one-way link; no Q10 day-balancing oracle. */
+  quanHeCauPhucCauTuPC12: Readonly<ChungCuPC12CauPhucCauTuTrongNgay>;
   /** Q10 PC08 cross-usage original grammar, NOT a Yi/Ji annotation. */
   lienHePhamViQ10Q11: readonly QuanHeNguonCoPhamViQ10Q11[];
   /** Q10 PC09/PC11 scoped day source evidence, never authorized to suppress Yi. */
@@ -143,6 +149,12 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
     thoVuong,
     soLanTinhYeuToNgay: 1,
     phamVi: 'D4_SOURCE_EVIDENCE_ONLY_NO_Q10_BALANCE_OR_DATE_VERDICT',
+    quanHeCauPhucCauTuPC12: doiChieuPC12CauPhucCauTuTheoNgayNguon({
+      q10,
+      q11,
+      soLanTinhYeuToNgay: 1,
+      phamVi: 'D4_SOURCE_EVIDENCE_ONLY_NO_Q10_BALANCE_OR_DATE_VERDICT',
+    }),
   };
   // Fail closed if any Q10 date condition and Q11 original-rule witness
   // disagree. This does NOT promote raw witnesses into annotated Yi/Ji.

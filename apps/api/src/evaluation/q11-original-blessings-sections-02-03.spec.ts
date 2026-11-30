@@ -86,6 +86,7 @@ describe('Q11 §2 祈福 and §3 求嗣: ORIGINAL 16/14 and 12/14, Q10 note sepa
       });
       expect(c.cacMenhDeNen).toHaveLength(count);
       expect(c.cacMenhDeKy).toHaveLength(muc.so === 2 ? 15 : 14);
+      expect(c.soMenhDeKyGoc).toBe(14);
       expect(c.cacMenhDeKy.slice(0, 14).map((x) => x.chuHan)).toEqual([
         '月建',
         '月破',
