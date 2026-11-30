@@ -125,6 +125,8 @@ bộ if. Có fixtures cho 6 cấp trong **scope Q10 thực tế cho phép**,
 `遇德猶忌`, `專忌`, `諸事皆忌`, cân bằng/không chú,
 chưa có nguồn và thiếu ngữ cảnh. Không tự quy thành trọng số.
 
+**D1/D4 WEB CONTRACT (30/11/2026):** [web kiểm fail-closed trạng thái kết luận sách ba trục nếu API cung cấp field](research/d1-d4-web-book-outcome-guard.md), hiển thị chưa kết luận trong trình tra chứng cứ Q11; giữ backward compatibility cho fixtures cũ, chưa chứng nhận full oracle.
+
 ## D2 — Chuyển phần tính và bảng sách theo năng lực dùng chung (P0)
 
 **Chỉ code phần cần thiết cho D5 trước**, nhưng thiết kế đủ mở
