@@ -54,6 +54,7 @@ describe('Q10 PC04/05/06: virtue Ji exceptions and eight use scopes without a da
     expect(DIEU_LE_PHO_CHU_Q10[5]?.nguyenVanHan).toBe(
       '凡徳合赦願月恩四相時徳等日不註忌進人口安牀經絡醖釀開市立劵交易納財開倉庫出貨財如遇徳猶忌及從忌不從宜之日則仍註忌',
     );
+    expect(MUC_Q11_KHOAN_06).toEqual(contracts.map((r) => 'Q11:SECTION_' + r[0]));
     const b = day('2026-11-29');
     const c = b.ngoaiLeGiuKyPC04PC06;
     expect(c.baKhoan).toMatchObject([
