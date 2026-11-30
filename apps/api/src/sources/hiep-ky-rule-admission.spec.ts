@@ -14,9 +14,23 @@ describe('D1.7 — cổng nạp rule của một hệ thống Hiệp Kỷ', () =
       soLinkLienThongChoRuntime: 0,
       soHeadingBienNguyDaDinhVi: 27,
       soCapTuongChuQ33DaDocViet: 60,
+      soCapTuongChuQ33DaDoiChieuHan: 60,
+      soCapTuongChuQ33ChuaDoiChieuHan: 0,
       soCapTuongChuQ33DuocPhepKetLuanNgay: 0,
       loi: [],
     });
+  });
+
+  it('coverage tách hẳn 60 bản Việt, 60 đối chiếu Hán và 0 full-day oracle', () => {
+    const report = lapBaoCaoCauTrucHiepKy();
+    expect(report.soCapTuongChuQ33DaDocViet).toBe(60);
+    expect(report.soCapTuongChuQ33DaDoiChieuHan).toBe(60);
+    expect(report.soCapTuongChuQ33ChuaDoiChieuHan).toBe(0);
+    expect(report.soCapTuongChuQ33DuocPhepKetLuanNgay).toBe(0);
+    expect(report.soCapTuongChuQ33DaDoiChieuHan).not.toBe(
+      report.soCapTuongChuQ33DuocPhepKetLuanNgay,
+    );
+    expect(report.loi).toEqual([]);
   });
 
   it('nhận diện mục Q11 canonical nhưng vẫn chặn kích hoạt khi chưa test Q10 chung', () => {

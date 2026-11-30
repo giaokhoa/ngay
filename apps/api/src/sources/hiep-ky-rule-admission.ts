@@ -134,8 +134,13 @@ export interface BaoCaoCauTrucHiepKy {
   soMucDungSuNguonQ11: number;
   soLinkLienThongChoRuntime: number;
   soHeadingBienNguyDaDinhVi: number;
-  /** Number of Vietnamese-only Q33 source rows; not a score of 36 volumes. */
+  /** Q33 source-table coverage axes, never one blended percentage. */
   soCapTuongChuQ33DaDocViet: number;
+  /** The same independent Han character pair located on the pinned folio. */
+  soCapTuongChuQ33DaDoiChieuHan: number;
+  /** Source comparisons still blocked (can be non-zero even with 60 Vietnamese rows). */
+  soCapTuongChuQ33ChuaDoiChieuHan: number;
+  /** Actual whole-day oracle admission, not a text-coverage count. */
   soCapTuongChuQ33DuocPhepKetLuanNgay: number;
   loi: readonly string[];
 }
@@ -155,6 +160,12 @@ export function lapBaoCaoCauTrucHiepKy(): BaoCaoCauTrucHiepKy {
     soLinkLienThongChoRuntime: LIEN_THONG_DUNG_SU_Q10.filter((link) => link.choPhepRuntime).length,
     soHeadingBienNguyDaDinhVi: DE_MUC_BIEN_NGUY_Q36.length,
     soCapTuongChuQ33DaDocViet: BANG_60_CAP_TUONG_CHU_Q33.length,
+    soCapTuongChuQ33DaDoiChieuHan: BANG_60_CAP_TUONG_CHU_Q33.filter(
+      (row) => row.doiChieuHan !== null && row.thamChieuHan?.daXacMinh === true,
+    ).length,
+    soCapTuongChuQ33ChuaDoiChieuHan: BANG_60_CAP_TUONG_CHU_Q33.filter(
+      (row) => row.doiChieuHan === null || row.thamChieuHan?.daXacMinh !== true,
+    ).length,
     soCapTuongChuQ33DuocPhepKetLuanNgay: BANG_60_CAP_TUONG_CHU_Q33.filter(
       (row) => row.duocPhepKetLuanNgay !== false,
     ).length,
