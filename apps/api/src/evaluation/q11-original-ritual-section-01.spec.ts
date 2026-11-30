@@ -383,9 +383,9 @@ describe('D4 Q11 §01 祭祀 Cúng tế: 16 Yi, 2 Ji; 福生 Hán-only Q11+Q6 an
   it('audit the legacy 765 code rules unchanged; only genuine original Q11 Hán-only Phúc Sinh gains source admissibility', () => {
     const audit = kiemKeRuleNguonQ11(rules);
     expect(audit.soRuleTongTrongCode).toBe(765);
-    expect(audit.soRuleDaKhoaNguonQ11TrongCode).toBe(698);
-    expect(audit.soRuleDaCoPhepDocDieuKien).toBe(688);
-    expect(audit.soRuleKhongThuocNguonQ11).toBe(67);
+    expect(audit.soRuleDaKhoaNguonQ11TrongCode).toBe(727);
+    expect(audit.soRuleDaCoPhepDocDieuKien).toBe(717);
+    expect(audit.soRuleKhongThuocNguonQ11).toBe(38);
     expect(audit.soRuleChuaCoPhepDocDieuKien).toBe(10);
   });
 });

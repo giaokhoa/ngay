@@ -272,9 +272,9 @@ describe('D4 Q11 §55 修置産室 Bố trí/sửa sang buồng sản phụ: one
   it('Q11 source audit still counts exactly 765 unchanged legacy rules; certification not a second selector', () => {
     const a = kiemKeRuleNguonQ11(rules);
     expect(a.soRuleTongTrongCode).toBe(765);
-    expect(a.soRuleDaKhoaNguonQ11TrongCode).toBe(698);
-    expect(a.soRuleDaCoPhepDocDieuKien).toBe(688);
-    expect(a.soRuleKhongThuocNguonQ11).toBe(67);
+    expect(a.soRuleDaKhoaNguonQ11TrongCode).toBe(727);
+    expect(a.soRuleDaCoPhepDocDieuKien).toBe(717);
+    expect(a.soRuleKhongThuocNguonQ11).toBe(38);
     expect(a.soRuleChuaCoPhepDocDieuKien).toBe(10);
   });
 });

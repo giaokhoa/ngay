@@ -203,9 +203,9 @@ describe('D4 Q11 §62 破屋壊垣: one 月破 Yi, TEN Ji; 土王用事後 UNKNO
   it('source audit is EXACTLY 765 unchanged code rules: 667 proven/657 readable, 98 unrelated/10 unread', () => {
     const audit = kiemKeRuleNguonQ11(rules);
     expect(audit.soRuleTongTrongCode).toBe(765);
-    expect(audit.soRuleDaKhoaNguonQ11TrongCode).toBe(698);
-    expect(audit.soRuleDaCoPhepDocDieuKien).toBe(688);
-    expect(audit.soRuleKhongThuocNguonQ11).toBe(67);
+    expect(audit.soRuleDaKhoaNguonQ11TrongCode).toBe(727);
+    expect(audit.soRuleDaCoPhepDocDieuKien).toBe(717);
+    expect(audit.soRuleKhongThuocNguonQ11).toBe(38);
     expect(audit.soRuleChuaCoPhepDocDieuKien).toBe(10);
   });
 
