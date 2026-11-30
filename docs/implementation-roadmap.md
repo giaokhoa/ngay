@@ -154,6 +154,8 @@ cho 36 quyển. Mỗi task khai báo phụ thuộc và phạm vi source-verified
 
 **D2.2 Q4 THIÊN CẨU PHẠM VI RIÊNG (30/11/2026):** [Bản Hán WYG_004-1a liệt 天狗 dưới Mãn nhưng WYG_004-15a/16a **chỉ nhận 申月戌日** và phủ nhận mọi Mãn đều Thiên Cẩu](research/d2-q4-thien-cau-shen-xu-exception.md). Source-aware bootstrap gate và source build fingerprint khóa đúng ngoại lệ, không tạo full-day Ji/Q10. D2.2 tiếp tục PARTIAL.
 
+**D2.2 Q4 NĂM SAO THÁNG ĐỒNG VỊ KHÁC NGHĨA (30/11/2026):** [Đối chiếu nguyên văn Hán WYG_004-47a/49a/50b/51a–51b: Nguyệt Yếm/Địa Hỏa và Yếm Đối/Lục Nghi/Chiêu Diêu cùng vị trí tháng–Chi nhưng không gộp chữ Nên/Kị](research/d2-q4-five-month-groups-original-source.md). Khóa 5 × 12 vector tháng độc lập, 12 × 60 × 5 test, cổng bootstrap và fingerprint build. **D2.2 vẫn PARTIAL**.
+
 **TIẾN ĐỘ D2.1 (29/11/2026):** [API lịch công khai không ngày sinh](research/d2-public-calendar-facts.md) trả Can Chi/ngày âm trong tháng/Trực/tiết khí và phạm vi `CHUA_PHO_CHU`. Chưa có oracle toàn quyển hoặc UI theo API này; D2.1 vẫn **PARTIAL**.
 
 **Gate D2:** có fixture đủ để lấy calendar + factors cho ngày cố định

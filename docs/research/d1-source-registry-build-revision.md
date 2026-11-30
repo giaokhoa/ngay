@@ -14,6 +14,8 @@ Hàm `taoPhienBanKhoNguonHiepKy` ở `apps/api/src/sources/hiep-ky-source-build-
 
 **Bổ sung D2.2 (30/11/2026):** Source build fingerprint gồm cả bảng 22 chứng danh thần sát Quyển 4 theo Kiến trừ, với nguyên văn Hán WYG_004-1a/1b/2a, tên/tháng/vị trí và trang Việt. Có kiểm toán \`soThanTheoTrucQ4=22\` ở revision và fail-closed trước Nest boot. [Chi tiết matrix nguồn Q4](d2-q4-22-original-han-officer-position-matrix.md). Đây không phải phép cân Nên/Kị. Bổ sung khóa ngoại lệ Thiên Cẩu \`申月戌日\` ([nguồn Hán Q4](d2-q4-thien-cau-shen-xu-exception.md)) vào SHA build, không chứng minh Q10 ngày.
 
+**D2.2 Q4 (30/11/2026):** Dấu vết build nay bao gồm độc lập cả **5 nguyên vị trí sao tháng** theo 12 Chi tháng Việt–Hán; đặc biệt không đồng nhất Yếm Đối và Lục Nghi khi trùng vị trí nhưng nguồn gốc nói tác động ngược nhau. [Nguồn và bảng 12 tháng](d2-q4-five-month-groups-original-source.md). Không phát hành phép chọn ngày.
+
 ## Sử dụng trong reader
 
 `GET /book/volumes/33/source-evidence` kèm `phienBanKhoNguon` ở mỗi response. Client Q33 chỉ hiển thị **đuôi 16 ký tự** để người đọc nhận diện bản code đang được phục vụ; việc **chống sửa 60 cặp** vẫn dựa vào **đối chiếu WebCrypto của SHA256 bảng Việt pinned**, không tin một mã revision do server tự khai. Frontend không lấy revision này làm quyền cho phép chấm điểm ngày.

@@ -10,6 +10,10 @@ import {
   NGOAI_LE_THIEN_CAU_GOC_Q4,
   kiemTraNgoaiLeThienCauTheoQ4,
 } from '../factors/q4-thien-cau-not-all-man-source-proof';
+import {
+  CHUNG_BAN_5_THANG_Q4,
+  kiemTraNamChungBanThangQ4,
+} from '../factors/q4-five-original-month-positions';
 
 import { DungSuService } from '../activities/activities.service';
 import { LoaiCongViec } from '../activities/activity-rule';
@@ -65,6 +69,7 @@ export function taoPhienBanKhoNguonHiepKy(
     ...kiemTraNguonSinhKhiQ4(),
     ...kiemTra22DinhNghiaNguonQ4(),
     ...kiemTraNgoaiLeThienCauTheoQ4(),
+    ...kiemTraNamChungBanThangQ4(),
   ];
   if (
     errors.length ||
@@ -103,6 +108,9 @@ export function taoPhienBanKhoNguonHiepKy(
     q4_22OriginalOfficerSourceLedger: BANG_22_CHUNG_BAN_TRUC_Q4,
     // Exception: Q4 Hán WYG_004-16a denies a broad 天狗-on-all-Mãn rule.
     q4ThienCauOnlyShenMonthXuDay: NGOAI_LE_THIEN_CAU_GOC_Q4,
+    // 5 typed month-orbits: share coordinates but source names have
+    // distinct original auspice vs taboo semantics (Q4 WYG_004-51a).
+    q4FiveOriginalMonthPositions: CHUNG_BAN_5_THANG_Q4,
     bangQ33: BANG_60_CAP_TUONG_CHU_Q33,
     menhDeQ33TruocBang: MENH_DE_MO_BANG_TUONG_CHU_Q33,
     menhDeQ33TuTao: MENH_DE_TU_TAO_Q33,
