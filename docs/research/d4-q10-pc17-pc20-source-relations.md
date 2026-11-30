@@ -65,3 +65,47 @@ chứ không ép qua 38 vertical hiện có.
 Xem [Q10 đủ 31 khoản](d1-q10-pho-chu-clause-matrix.md),
 [mục nguồn 73 section Q11](d1-q11-73-han-source-index.md),
 [kernel shadow chung](d4-unified-annotation-shadow.md).
+
+## Source-day bridge PC17/PC20 (30/11/2026)
+
+Module q10-pc17-pc20-source-day-bridge.ts nối cùng một
+kernel chứng cứ ngày, không tính sao thần sát lần thứ hai.
+Hai khoản đều có **hai tiền đề Q10 riêng chưa khóa oracle**:
+吉凶相抵 (cát/hung cân để không chú Kị) và ngoại lệ
+如遇徳猶忌之日則仍註忌 (gặp Đức vẫn Kị thì giữ ghi Kị).
+Chúng **không** được suy từ kết quả Kị nguyên tố Q11.
+
+**PC17 Hán WYG_010-75a / Việt T1 p836:**
+§25 結婚姻 (Hán Q11 13a/Việt p850) → §18 冠帶
+(Hán 11a/Việt p848), §26 納采問名 (13b/p851),
+§27 嫁娶 (14a/p851), §28 進人口 (14a/p851).
+Đây là bốn đích khác nhau, không gộp §25 với §27.
+§18 có sai khác riêng: Kị Bế thêm trong Việt nhưng
+không có trong Kị Hán gốc; không tạo Kị Hán giả.
+
+**PC20 Hán WYG_010-75b / Việt T1 p836:**
+§32 解除 (Hán Q11 15a/Việt p852) → §34
+整容剃頭 (15b/p853), §35 整手足甲 (16a/p853).
+Hai đích khác nhau; Q10 PC11 về cạo đầu/chải sửa
+dung nhan vẫn cần tách tác vụ con, không suy từ PC20.
+§32 có một Nghi 天願 được thêm trong Việt nhưng vắng
+nguyên văn Hán, được giữ đúng nhãn discrepancy.
+
+Tổng **8 chứng nhận toàn văn nguồn Q11/6 cạnh một chiều**.
+Mỗi chứng nhận giữ riêng chuỗi token Kị Hán, thứ tự
+và tình trạng đọc ngày (KHOP, KHONG_KHOP, UNKNOWN).
+Ví dụ ngày giao tiết, sao tháng còn UNKNOWN nhưng
+các Kị cố định theo Can Chi hoặc ngày âm đã có phép
+chứng có thể vẫn đọc được. Không san bằng mọi mệnh đề
+thành UNKNOWN cũng không biến một mệnh đề đọc được
+thành phán quyết phô chú.
+
+Kiểm thử 12 tháng ×60 Can Chi cho hai mục Hán gốc
+không có vertical, 365 ngày thực 2026, 12 Jie ×3
+múi giờ IANA, chống giả nguồn/trang/token và giả
+quyền bỏ Kị. Kết quả luôn
+tinhTrangCanBang=CHUA_CO_ORACLE_CAN_CAT_HUNG_Q10,
+ngoaiLeDucVanKy=CHUA_CO_ORACLE_DUC_VAN_KY,
+duocPhepBoChuKy=false, duocKetLuanNgay=false.
+Q10 vẫn **0/31** hợp đồng phô chú đầy đủ, không
+đưa engine shadow vào chạy production chọn ngày.
