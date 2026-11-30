@@ -505,6 +505,8 @@ không có thêm 38 bộ logic riêng mới. Các hoạt động có nguồn ch�
 
 ## D7 — Specialized selection theo sách (P1/P2 theo source readiness)
 
+**TIẾN ĐỘ D7 Q2 24 SƠN / NGỮ CẢNH KHÔNG GIAN (30/11/2026):** [Đọc trực tiếp hình Quyển 2 Việt T1 PDF148/trang in147](research/d7-q2-24-mountain-source-only-context.md). Đã thêm mô hình 24 sơn, 12 đối hướng, 4 duy/8 can/12 chi và fail-closed khi thiếu hướng, sai chữ, cặp không đối; không gán độ, date factor hoặc ngày tốt/xấu. Hán Q2 chưa đối chứng từng cặp, Q3/Q8/Q14–19/Q32–34 chưa đủ. **D7 Gate CHƯA ĐẠT**.
+
 D7 là **năng lực phức hợp**, không phải “Q11 động thổ + một field
 hướng”. Đi theo dependency thật:
 
