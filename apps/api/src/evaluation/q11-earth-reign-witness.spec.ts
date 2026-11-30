@@ -93,17 +93,21 @@ describe('D4 Q1 DURING Thổ vượng versus Q11 土王用事後 AFTER: no false
       .layQuyTac(LoaiCongViec.SUA_BUONG_SAN_PHU)
       .find((x) => x.dieuKien.loai === 'THO_VUONG')!;
     const fake = { ...rule, nguon: [...rule.nguon, { ...rule.nguon[0]!, quyen: 10 }] };
-    const trace = layChungCuTungRuleNguonQ11(
-      section(55),
-      [fake],
-      [],
-      lich.tinhCanChiNgay('2026-01-20'),
-      undefined,
-      undefined,
-      out.thoVuong,
-    );
-    expect(trace.kyCoChungCu).toEqual([]);
-    expect(trace.soRuleChuaDuNguon).toBe(1);
+    // §55 now has a COMPLETE 22-rule bilingual source contract.
+    // The old one-rule subset is never a valid full-original heading;
+    // the same invalid cross-volume reference fails both admission gates.
+    expect(sourceRuleQ11DaKhoa(fake.nguon, section(55).tenHan)).toBe(false);
+    expect(() =>
+      layChungCuTungRuleNguonQ11(
+        section(55),
+        [fake],
+        [],
+        lich.tinhCanChiNgay('2026-01-20'),
+        undefined,
+        undefined,
+        out.thoVuong,
+      ),
+    ).toThrow('Mục Q11 đã khóa không còn đúng toàn văn');
     expect(out.q11.theoMuc.every((x) => !x.daKhoaToanBoMucQ11)).toBe(true);
   });
 

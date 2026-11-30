@@ -916,6 +916,47 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     ],
   },
   {
+    // Q11 Hán WYG_011-21b / Việt T1 printed p858, PDF865.
+    // Original has 1 Yi Khai and 21 Ji. 死神 vs 死氣 and 土府
+    // vs 土符 are different factors; 土王用事後 is AFTER, UNKNOWN.
+    maMucNguon: 'Q11:SECTION_55',
+    tieuDeHan: '修置産室',
+    trangHanMoDau: '21b',
+    trangViet: 858,
+    nenHan: '宜開日',
+    kyHan:
+      '忌月建土府月破平日死神收日閉日劫煞災煞月煞月刑月害月厭大時天吏死氣四廢五墓土符地囊土王用事後',
+    phepBienDich: 'RULE_GOC',
+    dieuKienNen: [{ chuHan: '開日', loai: 'TRUC', truc: ThapNhiTruc.KHAI }],
+    dieuKienKy: [
+      { chuHan: '月建', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_KIEN },
+      { chuHan: '土府', loai: 'YEU_TO', maYeuTo: MaYeuTo.THO_PHU },
+      { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
+      { chuHan: '平日', loai: 'TRUC', truc: ThapNhiTruc.BINH },
+      { chuHan: '死神', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_THAN },
+      { chuHan: '收日', loai: 'TRUC', truc: ThapNhiTruc.THU },
+      { chuHan: '閉日', loai: 'TRUC', truc: ThapNhiTruc.BE },
+      { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
+      { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+      { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+      { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
+      { chuHan: '月害', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HAI },
+      { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+      { chuHan: '大時', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAI_THOI },
+      { chuHan: '天吏', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_LAI },
+      { chuHan: '死氣', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_KHI },
+      { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+      { chuHan: '五墓', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_MO },
+      { chuHan: '土符', loai: 'YEU_TO', maYeuTo: MaYeuTo.THO_PHU_TIN },
+      { chuHan: '地囊', loai: 'YEU_TO', maYeuTo: MaYeuTo.DIA_NANG },
+      {
+        chuHan: '土王用事後',
+        loai: 'THO_VUONG',
+        maDieuKienNguon: 'Q11:SECTION_55:AFTER_EARTH_REIGN',
+      },
+    ],
+  },
+  {
     // Q11 Hán WYG_011-22a + Việt T1 printed p859/PDF866.
     // 土王用事後 is AFTER Thổ Vượng, not Q1's DURING calendar flag.
     maMucNguon: 'Q11:SECTION_57',
@@ -2164,6 +2205,36 @@ function chungNhanDungYeuToNguon(
     return proof.coYeuTo;
   }
 
+  if (code === MaYeuTo.TU_KHI) {
+    // §55 死氣 Tử Khí = Trực ĐỊNH (Q4 Vietnamese p316), distinct
+    // from 死神 Tử Thần = Trực BÌNH (Q4 p312). Both require exact
+    // bilingual source + independent officer oracle, not star absence.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const spec = layDacTaYeuToTrucDaKhoaQ11(code);
+    const definition = spec?.danhMuc.filter((entry) => entry.ma === code);
+    const source = definition?.[0];
+    if (
+      !spec ||
+      spec.quyen !== 4 ||
+      spec.tenHan !== '死氣' ||
+      definition?.length !== 1 ||
+      source?.viTri.length !== 1 ||
+      source.viTri[0]?.truc !== ThapNhiTruc.DINH ||
+      source.viTri[0]?.chiThangApDung ||
+      source.nguon.length !== 2 ||
+      !source.nguon.every((ref) => ref.daXacMinh && ref.quyen === 4 && ref.tenGoc === '死氣') ||
+      !source.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === 316,
+      ) ||
+      !source.nguon.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN)
+    ) {
+      throw new Error('Q11 §55 死氣 không có phép đọc độc lập Q4 Trực Định');
+    }
+    const proof = kiemTraYeuToTheoTrucDaKhoa(spec, yeuTo, chiThangTheoTiet, canChiNgay.chi);
+    if (!proof.daKhoaNguon) throw new Error('Q11 §55 死氣 trái bảng Trực Q4');
+    return proof.coYeuTo;
+  }
+
   if (code === MaYeuTo.PHUC_XA) {
     // Q10/Q11/Q12 伏社: Q12 二分前後近戊 and the legacy fifth 戊
     // after Lập have an unresolved choice/tie-break. This is an EXACT
@@ -2293,6 +2364,19 @@ export function chungNhanTronMenhDeNguonQ11(
           // §57 has exact source Ji AFTER Thổ Vượng, not DURING.
           // §58 止忌補垣 restricts a subactivity. The Q11 source text
           // may be certified ONLY as un-applied evidence; no blanket Ji.
+          (contract.maMucNguon === 'Q11:SECTION_55' &&
+            x === 'SAU_THO_VUONG' &&
+            contract.kyHan ===
+              '忌月建土府月破平日死神收日閉日劫煞災煞月煞月刑月害月厭大時天吏死氣四廢五墓土符地囊土王用事後' &&
+            contract.dieuKienKy.length === 21 &&
+            contract.dieuKienKy[20]?.loai === 'THO_VUONG' &&
+            contract.dieuKienKy[20]?.chuHan === '土王用事後' &&
+            layDauHieuNguPhapHanMucQ11(muc.maMucNguon)?.dauHieu.some(
+              (marker) =>
+                marker.loai === 'SAU_THO_VUONG' &&
+                marker.phia === 'JI' &&
+                marker.chuHanNguon === '土王用事後',
+            )) ||
           (contract.maMucNguon === 'Q11:SECTION_58' &&
             x === 'GIOI_HAN_CHI_RIENG_VIEC' &&
             contract.kyHan === '忌月破劫煞災煞月煞月刑月厭四廢九坎土府土符地囊土王用事後止忌補垣' &&
