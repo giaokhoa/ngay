@@ -5,6 +5,12 @@ import { TinhLichService } from '../calendar/calendar.service';
 import { congNgayDanSu, phanTichNgayDanSu, tinhJulianDayNumber } from '../calendar/civil-date';
 import { taoThoiDiemGiuaNgayTaiMuiGio } from '../calendar/civil-date-timezone';
 import { TinhYeuToNgayService } from '../factors/factors.service';
+import {
+  ketQuaChuaDuCanCu,
+  kiemTraKetQuaLuanHiepKyTruocCongBo,
+  KetQuaLuanHiepKy,
+} from '../date-selection/selection-outcome';
+import { HAN_CORPUS_MANIFEST } from './han-source-manifest';
 import { DauVetDieuKienNguonQ11 } from '../evaluation/q11-native-fact-witness';
 import { CauGhepNguonQ11 } from '../evaluation/q11-compound-source-proposition';
 import { ChungCuKhoangTietNguonQ11 } from '../evaluation/q11-seasonal-source-interval';
@@ -86,6 +92,8 @@ export interface ChungCuNgayNguonQ11CongKhai {
   }[];
   soMucChuaCoCrosswalk: number;
   chiTietMucDaChon: ChiTietChungCuMucCongKhaiQ11 | null;
+  /** Canonical three-axis outcome, NEVER inferred from raw Yi/Ji counters. */
+  ketQuaLuanSachTheoMuc: KetQuaLuanHiepKy | null;
   maKhoanQ10BiChanNguon: readonly string[];
 }
 
@@ -281,12 +289,30 @@ export class ChungCuNguonQ11CongKhaiController {
       daKhoaTronNguonQ11: true as const,
       duocKetLuanNgay: false as const,
     }));
+    let ketQuaLuanSachTheoMuc: KetQuaLuanHiepKy | null = null;
     let chiTietMucDaChon: ChiTietChungCuMucCongKhaiQ11 | null = null;
     if (data.theoViec) {
       const detail = data.theoViec.chiTietChungCuTheoNgay[0]!.mucNguon;
       const gate = data.theoViec.congNguonTheoNgay[0]!.congNguon;
       if (detail.maMucNguon !== gate.maMucNguon || gate.duocKetLuanNgay !== false) {
         throw new Error('Cổng nguồn Q10/Q11 không nhất quán chi tiết mục');
+      }
+      const q10Fingerprint = HAN_CORPUS_MANIFEST.find((entry) => entry.quyen === 10)?.sha256;
+      const q11Fingerprint = HAN_CORPUS_MANIFEST.find((entry) => entry.quyen === 11)?.sha256;
+      if (!q10Fingerprint || !q11Fingerprint) {
+        throw new Error('Không có revision nguồn Hán Q10/Q11 đã ghim');
+      }
+      ketQuaLuanSachTheoMuc = ketQuaChuaDuCanCu(
+        detail.maMucNguon,
+        ngayQuery,
+        `Q10:${q10Fingerprint};Q11:${q11Fingerprint}`,
+        'CHUA_KHOA_NGUON',
+        [],
+        `SOURCE_ONLY_Q11_NOT_Q10_VERDICT: ${gate.lyDoChan.join('; ')}`,
+      );
+      const loiCongBo = kiemTraKetQuaLuanHiepKyTruocCongBo(ketQuaLuanSachTheoMuc);
+      if (loiCongBo.length > 0) {
+        throw new Error(`Chưa đủ chứng nhận Q10/Q11 công bố: ${loiCongBo.join('; ')}`);
       }
       chiTietMucDaChon = {
         maMucNguon: detail.maMucNguon,
@@ -322,6 +348,7 @@ export class ChungCuNguonQ11CongKhaiController {
       mucDaKhoaTronNguonQ11,
       soMucChuaCoCrosswalk: entry.soMucChuaCoQuyTacNguon,
       chiTietMucDaChon,
+      ketQuaLuanSachTheoMuc,
       maKhoanQ10BiChanNguon: MUC_NGUON_PHO_CHU_Q10.filter(
         (clause) => clause.trangThai === 'BI_CHAN_NGUON',
       ).map((clause) => clause.ma),

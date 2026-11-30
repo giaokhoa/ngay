@@ -448,6 +448,8 @@ Prototype không thay thế verification của engine.
   tạo expected bằng chính ruleset đang test.
 - Không còn hard-code một sơ đồ Q10 riêng cho ba luồng.
 
+**D4/D5 ADAPTER THEO NGÀY (30/11/2026):** [API Q11 nguồn theo ngày trả thêm outcome ba trục canonical nhưng CHƯA_KET_LUAN](research/d4-canonical-undecided-book-api.md), lấy đúng gate ngày và SHA256 Q10/Q11, gọi publication gate D1.7; không thêm factor pass, không mở date verdict.
+
 ## D5 — Ra một sản phẩm dùng được, thay vì 38 trang rời (P0)
 
 **TIẾN ĐỘ D5 SOURCE-RANGE J1/J2 (30/11/2026):** [Một kernel Q10/Q11 cho việc→khoảng và mở lại ngày→nguồn](research/d5-shared-source-range-j1-j2.md). API chung Q11 73 mục, 1–31 ngày cùng tháng, một factor pass/ngày; UI /chon-ngay có form nguồn trước legacy, không DOB, 6 API + 7 web tests. Không lọc ngày ứng viên hay phán tốt/xấu; 0/31 oracle Q10, **D4/D5 gate CHƯA ĐẠT**.

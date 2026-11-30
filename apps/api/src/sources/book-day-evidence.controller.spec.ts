@@ -40,6 +40,7 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     expect(result.soMucChuaCoCrosswalk).toBe(35);
     expect(result.maKhoanQ10BiChanNguon).toContain('Q10:PHO_CHU_23');
     expect(result.chiTietMucDaChon).toBeNull();
+    expect(result.ketQuaLuanSachTheoMuc).toBeNull();
     expect(
       result.mucCoChungCuTungRule.every(
         (row) =>
@@ -2339,5 +2340,44 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
     expect(invalid.status).toBe(400);
     const other = await fetch(base + '/book/volumes/11/sections');
     expect(other.status).toBe(200);
+  });
+});
+
+describe('D1.7/D4 real one-day API adapter into canonical three-axis outcome', () => {
+  it('§51 coded and §12 source-only both publish an UNDECIDED outcome, never count-matched Yi/Ji', () => {
+    for (const id of ['Q11:SECTION_51', 'Q11:SECTION_12']) {
+      const body = ctrl().xemChungCuNgay('2026-11-29', tz, id);
+      const result = body.ketQuaLuanSachTheoMuc;
+      expect(result).not.toBeNull();
+      expect(result).toMatchObject({
+        maDungSu: id,
+        ngayIso: '2026-11-29',
+        trangThaiChungMinh: 'CHUA_KHOA_NGUON',
+        phoChu: { loai: 'CHUA_KET_LUAN' },
+        khaNangTuyenChon: 'CHUA_THE_KET_LUAN',
+      });
+      expect(result!.ruleRevision).toMatch(/^Q10:[0-9a-f]{64};Q11:[0-9a-f]{64}$/);
+      expect(result!.bangChung.gioiHanPhamVi).toContain(
+        'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
+      );
+      expect(result!.bangChung.gioiHanPhamVi).toContain(
+        body.chiTietMucDaChon!.lyDoChuaDuKetLuan.join('; '),
+      );
+      expect(result!.bangChung.quyTacQ10).toEqual([]);
+      expect(body.duocKetLuanNgay).toBe(false);
+      expect(body).not.toHaveProperty('ngayTot');
+    }
+  });
+
+  it('no extra calendar/factor pass when constructing book outcome for a selected source', () => {
+    const call = vi.fn((ctx: Parameters<TinhYeuToNgayService['tinh']>[0]) => factors.tinh(ctx));
+    const api = new ChungCuNguonQ11CongKhaiController(
+      lich,
+      { tinh: call } as TinhYeuToNgayService,
+      rules,
+    );
+    const response = api.xemChungCuNgay('2026-11-29', tz, 'Q11:SECTION_51');
+    expect(call).toHaveBeenCalledTimes(1);
+    expect(response.ketQuaLuanSachTheoMuc?.phoChu.loai).toBe('CHUA_KET_LUAN');
   });
 });
