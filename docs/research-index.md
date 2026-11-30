@@ -1,5 +1,7 @@
 # Research Index
 
+> **D4 Q10 PC07 THIÊN CẨU–DẦN NGÀY — HAI CHỨNG CỨ, KHÔNG ĐOÁN AND/OR:** [Q10 p835/Hán WYG_010-74a, Q11 §1 祭祀 → §2 祈福/§3 求嗣, Q4 Thiên Cẩu p311](research/d4-q10-conditional-no-nen.md). Thiên Cẩu Q4 chỉ tháng Thân/ngày Tuất; 寅日 là ngày Dần riêng. Kiểm 720 tháng–CanChi, 365 ngày 2026 và 36 giao tiết/3 IANA. Chữ 天狗寅日 chưa đủ ngữ pháp phân giải, duocPhepBoChuNen=false, Q10 vẫn **0/31** phô chú ngày thực.
+
 > **D4 Q10 PC12 NGÀY THỰC — NGUỒN, CHƯA PHÉP CÂN CÁT–HUNG:** [Cầu phúc §2 → Cầu tự §3, Việt Q10 p836, Hán WYG_010-74b](research/d4-q10-pc12-cau-phuc-cau-tu.md). Chứng nhận Q11 nguyên văn §2 **16 Nghi/14 Kị + chú Q10 chưa khóa** và §3 **12 Nghi/14 Kị**; kiểm 365 ngày 2026, 36 giao tiết/3 IANA và một lần tính yếu tố/ngày. duocPhepPhoChu=false và duocKetLuanNgay=false; **Q10 vẫn 0/31** phép cân đầy đủ.
 
 > **D4 Q11 HOÀN TẤT 73/73 VĂN BẢN §§2–3–36 (祈福/求嗣/求醫療病):** [Việt T1 p844/PDF851 và p853/PDF860, Hán WYG_011-6a/6b/16a, đối chiếu Q10 p828–829](research/d4-q11-final-sections-02-03-36.md). §2 **16 Nghi/14 Kị nguyên tố + chú Q10 UNKNOWN**, §3 **12 Nghi/14 Kị riêng** (không tự kéo 5 khoản Q10 thành nguyên thư), §36 **15 Nghi/22 Kị** (天后 = 驛馬, 天醫 Q4 Trực Thành, Sóc–Huyền–Vọng chưa đủ oracle). Đủ **73/73 nguồn văn bản**, nhưng **Q10 0/31** và nhiều ngày UNKNOWN; **không chọn ngày**.

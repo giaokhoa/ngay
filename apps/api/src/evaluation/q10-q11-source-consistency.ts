@@ -79,6 +79,7 @@ import { sourceRuleQ11DaKhoa } from './q11-native-fact-witness';
 import { doiChieuQuanHePhamViQ10Q11 } from './q10-q11-scoped-clause-crosswalk';
 import { doiChieuPC09PC11TheoNgayNguonQ10Q11 } from './q10-q11-pc09-pc11-source-day-clauses';
 import { doiChieuPC12CauPhucCauTuTheoNgayNguon } from './q10-pc12-q11-day-source-bridge';
+import { doiChieuPC07TeTuCauPhucCauTuTheoNgay } from './q10-pc07-q11-prayer-source-day';
 
 /**
  * Verifies that a single-day source bundle cannot contradict itself across
@@ -524,6 +525,12 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
         throw new Error('Q11 chứng nhận toàn mục lệch chứng cứ Nên/Kị cùng ngày');
       }
     }
+  }
+  // PC07 has two *separate* genuine Q11 Ji predicates, but its
+  // undelimited Q10 天狗寅日 grammar is still UNKNOWN: never invent AND/OR.
+  const pc07 = doiChieuPC07TeTuCauPhucCauTuTheoNgay(bundle);
+  if (JSON.stringify(pc07) !== JSON.stringify(bundle.quanHeTeTuCauPhucCauTuPC07)) {
+    throw new Error('Q10 PC07 bị giả điều kiện Thiên Cẩu/ngày Dần hoặc quyền lược Nên');
   }
   // Q10 PC12 links two complete original Q11 headings, but the relation
   // is a one-way SOURCE proof; it never grants balance/annotation output.
