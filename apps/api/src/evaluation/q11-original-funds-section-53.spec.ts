@@ -179,7 +179,7 @@ describe('D4 Q11 §53 納財 12 Yi/16 Ji bilingual text, 母倉 UNKNOWN until Q5
         r = sourceRow(b),
         cert = r.chungNhanTronMenhDeNguon!;
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(42);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(43);
       expect(r.daKhoaToanBoMucQ11).toBe(false);
       expect(cert.cacMenhDeNen.map((x) => x.chuHan)).toEqual(YI);
       expect(cert.cacMenhDeKy.map((x) => x.chuHan)).toEqual(JI);

@@ -5,6 +5,7 @@ import { QUY_TAC_TAM_GOI } from '../activities/tam-goi-rules';
 import { QUY_TAC_SUA_SANG_DUONG_SA } from '../activities/sua-sang-duong-sa-rules';
 import { QUY_TAC_PHA_NHA_HUY_TUONG } from '../activities/pha-nha-huy-tuong-rules';
 import { QUY_TAC_DAT_COI_XAY_GIA } from '../activities/dat-coi-xay-gia-rules';
+import { QUY_TAC_SUA_BUONG_SAN_PHU } from '../activities/sua-buong-san-phu-rules';
 import { QUY_TAC_QUAN_DAI } from '../activities/quan-dai-rules';
 import { QUY_TAC_MAY_DO } from '../activities/may-do-rules';
 import { QUY_TAC_KHAI_TRUONG } from '../activities/khai-truong-rules';
@@ -347,6 +348,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
       'Q11:SECTION_59': QUY_TAC_QUET_DON_NHA_CUA,
       'Q11:SECTION_64': QUY_TAC_TROC_NA_BAT_BO,
       'Q11:SECTION_67': QUY_TAC_DI_THUYEN_VUOT_SONG_NUOC,
+      'Q11:SECTION_55': QUY_TAC_SUA_BUONG_SAN_PHU, // 1 Khai / 21 Ji, 死神 != 死氣; AFTER UNKNOWN
       'Q11:SECTION_57': QUY_TAC_DAT_COI_XAY_GIA, // Q6 三合 + Q4 開, 11 Ji; AFTER 土王 UNKNOWN
       'Q11:SECTION_58': [], // 止忌補垣 scoped subactivity and 土王後 UNKNOWN, no vertical
       'Q11:SECTION_61': QUY_TAC_SUA_SANG_DUONG_SA, // Q4 土府, Q6 土符/地囊; AFTER 土王 UNKNOWN
