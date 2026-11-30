@@ -316,7 +316,7 @@ describe('D4 Q11 §49 經絡 dan dệt and §50 醞釀 ủ men: full original Q4
     for (let i = 0; i < 365; i++) {
       const date = congNgayDanSu('2026-01-01', i);
       const b = bundle(date);
-      expect(b.q11.theoMuc.filter((r) => r.chungNhanTronMenhDeNguon !== null)).toHaveLength(56);
+      expect(b.q11.theoMuc.filter((r) => r.chungNhanTronMenhDeNguon !== null)).toHaveLength(59);
       expect(b.soLanTinhYeuToNgay).toBe(1);
       const month = b.q10.ngay.chiThangTaiGiuaNgay;
       const day = lich.tinhCanChiNgay(date);

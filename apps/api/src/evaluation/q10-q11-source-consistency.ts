@@ -332,6 +332,9 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
       'Q11:SECTION_11': [], // chẩn cấp cô nhi; 11 Yi, no Ji, two Yi oracles absent
       'Q11:SECTION_13': [],
       'Q11:SECTION_14': [],
+      'Q11:SECTION_20': [], // 安撫邊境, 13 Yi/25 Ji; 兵吉,兵禁,專日 unknown
+      'Q11:SECTION_21': [], // 選將訓兵, 11 Yi/25 Ji source-only military
+      'Q11:SECTION_22': [], // 出師, 7 Yi/26 Ji with extra 閉日
       'Q11:SECTION_23': [], // 官/守/相/臨 Yi source-only, distinct unknown
       'Q11:SECTION_24': [],
       'Q11:SECTION_25': [], // marriage betrothal, 14 original Yi/20 Ji
@@ -435,6 +438,9 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
           'Q11:SECTION_12', // original source-only joined Yi
           'Q11:SECTION_13',
           'Q11:SECTION_14',
+          'Q11:SECTION_20',
+          'Q11:SECTION_21',
+          'Q11:SECTION_22',
           'Q11:SECTION_23',
           'Q11:SECTION_24',
           'Q11:SECTION_25',
