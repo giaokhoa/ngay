@@ -262,7 +262,7 @@ describe('D4 whole Q11 §67 乘船渡水: five original Ji Q4/Q5/Q6, NO standalo
       const b = bundle(date);
       const source = row(b);
       const proof = source.chungNhanTronMenhDeNguon!;
-      expect(b.q11.theoMuc.filter((r) => r.chungNhanTronMenhDeNguon)).toHaveLength(66);
+      expect(b.q11.theoMuc.filter((r) => r.chungNhanTronMenhDeNguon)).toHaveLength(67);
       expect(proof.cacMenhDeNen).toEqual([]);
       expect(proof.cacMenhDeKy.map((c) => c.chuHan)).toEqual([
         '招搖',

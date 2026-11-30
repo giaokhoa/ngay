@@ -276,6 +276,7 @@ describe('D4 three COMPLETE bilingual Q11 original-source sections through ONE m
         'Q11:SECTION_65',
         'Q11:SECTION_66',
         'Q11:SECTION_67',
+        'Q11:SECTION_68',
         'Q11:SECTION_69',
         'Q11:SECTION_70',
         'Q11:SECTION_71',

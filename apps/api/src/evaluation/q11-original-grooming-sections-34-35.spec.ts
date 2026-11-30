@@ -188,7 +188,7 @@ describe('D4 source Q11 §§34/35 grooming: exact 3 Yi, 10/13 Ji and local sóc-
       const date = congNgayDanSu('2026-01-01', i),
         b = bundle(date);
       expect(b.soLanTinhYeuToNgay).toBe(1);
-      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(66);
+      expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(67);
       const lunar = b.ngayAm.ngayTrongThang;
       expect(lunar).toBeGreaterThanOrEqual(1);
       expect(lunar).toBeLessThanOrEqual(30);

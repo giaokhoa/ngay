@@ -334,6 +334,57 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
     ],
   },
   {
+    // Việt I p861/PDF868, Hán WYG_011-24a. §68 栽種
+    // has original 母倉 Q5 Yi and 土王用事後 final Ji;
+    // two independent unknown source methods, not missing stars.
+    maMucNguon: 'Q11:SECTION_68',
+    tieuDeHan: '栽種',
+    trangHanMoDau: '24a',
+    trangViet: 861,
+    nenHan: '宜天徳月徳天徳合月徳合天赦母倉天願月恩四相時徳民日開日五富',
+    kyHan:
+      '忌月建土府月破平日死神劫煞災煞月煞月刑月厭地火大時天吏死氣四廢五墓九焦土符地囊乙日土王用事後',
+    phepBienDich: 'RULE_GOC',
+    dieuKienNen: [
+      ...NGUON_NEN_HANH_CHINH_CHUNG_Q11.slice(0, 5),
+      { chuHan: '母倉', loai: 'YEU_TO', maYeuTo: MaYeuTo.MAU_THUONG },
+      { chuHan: '天願', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_NGUYEN },
+      { chuHan: '月恩', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_AN },
+      { chuHan: '四相', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_TUONG },
+      { chuHan: '時徳', loai: 'YEU_TO', maYeuTo: MaYeuTo.THOI_DUC },
+      { chuHan: '民日', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAN_NHAT },
+      { chuHan: '開日', loai: 'TRUC', truc: ThapNhiTruc.KHAI },
+      { chuHan: '五富', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_PHU },
+    ],
+    dieuKienKy: [
+      { chuHan: '月建', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_KIEN },
+      { chuHan: '土府', loai: 'YEU_TO', maYeuTo: MaYeuTo.THO_PHU },
+      { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
+      { chuHan: '平日', loai: 'TRUC', truc: ThapNhiTruc.BINH },
+      { chuHan: '死神', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_THAN },
+      { chuHan: '劫煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.KIEP_SAT },
+      { chuHan: '災煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.TAI_SAT },
+      { chuHan: '月煞', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_SAT },
+      { chuHan: '月刑', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_HINH },
+      { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
+      { chuHan: '地火', loai: 'YEU_TO', maYeuTo: MaYeuTo.DIA_HOA },
+      { chuHan: '大時', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAI_THOI },
+      { chuHan: '天吏', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_LAI },
+      { chuHan: '死氣', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_KHI },
+      { chuHan: '四廢', loai: 'YEU_TO', maYeuTo: MaYeuTo.TU_PHE },
+      { chuHan: '五墓', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGU_MO },
+      { chuHan: '九焦', loai: 'YEU_TO', maYeuTo: MaYeuTo.CUU_KHAM },
+      { chuHan: '土符', loai: 'YEU_TO', maYeuTo: MaYeuTo.THO_PHU_TIN },
+      { chuHan: '地囊', loai: 'YEU_TO', maYeuTo: MaYeuTo.DIA_NANG },
+      { chuHan: '乙日', loai: 'CAN_NGAY', can: ThienCan.AT },
+      {
+        chuHan: '土王用事後',
+        loai: 'THO_VUONG',
+        maDieuKienNguon: 'Q11:SECTION_68:AFTER_EARTH_REIGN',
+      },
+    ],
+  },
+  {
     // Việt T1 printed p862/PDF869, Hán WYG_011-25a.
     // Distinct §71 破土 with BOTH 鳴吠 and 鳴吠對, 18 original Ji.
     // Last 土王用事後 is AFTER Thổ Vượng, never Q1 DURING flag.
@@ -2065,6 +2116,32 @@ function chungNhanDungYeuToNguon(
     return expected;
   }
 
+  if (code === MaYeuTo.DIA_HOA) {
+    // Q4 地火 shares 月厭's monthly day-branch POSITION, but is
+    // an independent named original factor in Q11 §68 source. Q4
+    // Vietnamese p347 and Hán position table are separately verified.
+    if (context.tietKhiDoiChiThangTrongNgay.length) return undefined;
+    const spec = layDacTaYeuToThangDaKhoaQ11(code);
+    const entries = spec?.danhMuc.filter((x) => x.ma === code);
+    const entry = entries?.[0];
+    if (
+      !spec ||
+      spec.quyen !== 4 ||
+      spec.tenHan !== '地火' ||
+      entries?.length !== 1 ||
+      entry?.nguon.length !== 2 ||
+      !entry.nguon.every((ref) => ref.daXacMinh && ref.quyen === 4 && ref.tenGoc === '地火') ||
+      !entry.nguon.some(
+        (ref) => ref.loaiNguon === LoaiNguon.BAN_VIET && ref.tap === 1 && ref.trang === 347,
+      ) ||
+      !entry.nguon.some((ref) => ref.loaiNguon === LoaiNguon.HAN_BAN)
+    )
+      throw new Error('Q11 §68 地火 thiếu bảng riêng Q4 Việt 347/Hán');
+    const proof = kiemTraYeuToTheoChiThangDaKhoa(spec, yeuTo, chiThangTheoTiet, canChiNgay.chi);
+    if (!proof.daKhoaNguon) throw new Error('Q11 §68 地火 không khớp bảng Q4');
+    return proof.coYeuTo;
+  }
+
   if (code === MaYeuTo.THIEN_VU) {
     // Q4 天巫 is exactly the 滿-day officer shared position (Việt
     // I p308), independently proven in the Q4 source table. NOT an
@@ -3624,6 +3701,17 @@ export function chungNhanTronMenhDeNguonQ11(
                 marker.loai === 'SAU_THO_VUONG' &&
                 marker.phia === 'JI' &&
                 marker.chuHanNguon === '土王用事後',
+            )) ||
+          (contract.maMucNguon === 'Q11:SECTION_68' &&
+            x === 'SAU_THO_VUONG' &&
+            contract.kyHan ===
+              '忌月建土府月破平日死神劫煞災煞月煞月刑月厭地火大時天吏死氣四廢五墓九焦土符地囊乙日土王用事後' &&
+            contract.dieuKienKy.length === 21 &&
+            contract.dieuKienKy[20]?.loai === 'THO_VUONG' &&
+            contract.dieuKienKy[20]?.chuHan === '土王用事後' &&
+            layDauHieuNguPhapHanMucQ11(muc.maMucNguon)?.dauHieu.some(
+              (m) =>
+                m.loai === 'SAU_THO_VUONG' && m.phia === 'JI' && m.chuHanNguon === '土王用事後',
             )) ||
           (contract.maMucNguon === 'Q11:SECTION_71' &&
             x === 'SAU_THO_VUONG' &&
