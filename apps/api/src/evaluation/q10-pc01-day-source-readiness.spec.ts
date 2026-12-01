@@ -263,8 +263,19 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
   });
 
   it('Jie is an UNKNOWN time-scope proof, not proof that monthly factor formulas do not exist', () => {
-    const status = day('2026-02-04').nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay;
-    expect(status.soNhomMenhDeGocChuaKhoa).toBe(109);
+    const source = day('2026-02-04');
+    const status = source.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay;
+    // On this real Lập Xuân civil day, the editorial alternate in
+    // Việt Q12 p870/PDF877 prevents the old overconfident 伏社=FALSE.
+    // That's ONE more distinct UNKNOWN source token than before,
+    // not one more unreviewed Q11 heading (73/73 TEXT stays complete).
+    expect(status.soNhomMenhDeGocChuaKhoa).toBe(110);
+    // This UI summary contains only TOP FIVE missing groups; one-off
+    // §33 伏社 is not one of the five. Inspect actual source leaf.
+    expect(source.phuDinhPhucXaQ12.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
+    expect(source.q11.theoMuc[32]!.chungNhanTronMenhDeNguon!.cacMenhDeKy[0]!.ketQuaDieuKien).toBe(
+      'CHUA_DU_CHUNG_CU',
+    );
     expect(status.namNhomMenhDeGocChuaKhoaXuatHienNhieu[0]).toMatchObject({
       chuHan: '月厭',
       loai: 'YEU_TO',
