@@ -20,6 +20,18 @@ import { TietKhi } from '../calendar/domain/solar-term';
  * Similarly the nearest-Wu She candidates (including ties) always lie
  * within ±5 days of each Fen; use ±8 to cover localization uncertainty.
  *
+ * CRITICAL bilingual margin: the exact original Vietnamese T1 Q12 p870,
+ * PDF877, has an EDITORIAL PARENTHESIS after this main 二社 rule
+ * ("Có chú thích của Thiên Chủ ... ngày Mậu trước sau Lập Xuân năm
+ * ngày là Xuân Xã, ngày Mậu sau Lập Thu năm ngày là Thu Xã.
+ * Cần khảo cứu thêm ND"). This is NOT in pinned Hán WYG_012-10b;
+ * we MUST NOT secretly replace the main rule with that annotation.
+ * Until independently resolved, dates near both named Lap terms must
+ * stay UNKNOWN too, rather than being falsely marked source-negative.
+ * Use a deliberately overinclusive ±8-day civil window around each Lap,
+ * regardless of whether "năm ngày" means five civil days or a fifth-Wu
+ * count. Fifth Wu after Lap happens near the Fen window already.
+ *
  * NO positive 伏社 result; NO fifth-Wu-after-Lap legacy She witness.
  * These intervals are deliberately OVERinclusive, not source-certified
  * "dates of Phuc/Xa", and cannot issue Ji, Yi, or day selection.
@@ -33,6 +45,12 @@ export interface ChungCuPhuDinhPhucXaQ12 {
   khoangCoThePhuc: { tuNgay: NgayDanSu; denNgay: NgayDanSu };
   khoangCoTheXuanXa: { tuNgay: NgayDanSu; denNgay: NgayDanSu };
   khoangCoTheThuXa: { tuNgay: NgayDanSu; denNgay: NgayDanSu };
+  /** Original Vietnamese EDITORIAL (not Hán main rule): Lập Xuân alternative. */
+  khoangChuThichVietXuanXaGanLapXuan: { tuNgay: NgayDanSu; denNgay: NgayDanSu };
+  /** Original Vietnamese EDITORIAL (not Hán main rule): Lập Thu alternative. */
+  khoangChuThichVietThuXaGanLapThu: { tuNgay: NgayDanSu; denNgay: NgayDanSu };
+  tinhTrangChuThichHaiXa: 'CHU_THICH_VIET_KHAC_CHINH_VAN_HAN_CHUA_PHAN_XU';
+  nguonChuThichViet: 'T1_Q12_870_PDF877_CHU_THICH_THIEN_CHU';
   ketQuaDieuKien: 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
   duocKetLuanNgay: false;
 }
@@ -53,6 +71,7 @@ export function phuDinhPhucXaNgoaiKhoangNguonQ12(
   const solarDate = (term: TietKhi) =>
     tinhNgayDanSuTaiMuiGio(lich.tinhThoiDiemTietKhi(nam, term), muiGio);
   const haChi = solarDate(TietKhi.HA_CHI);
+  const lapXuan = solarDate(TietKhi.LAP_XUAN);
   const lapThu = solarDate(TietKhi.LAP_THU);
   const xuanPhan = solarDate(TietKhi.XUAN_PHAN);
   const thuPhan = solarDate(TietKhi.THU_PHAN);
@@ -72,10 +91,31 @@ export function phuDinhPhucXaNgoaiKhoangNguonQ12(
     tuNgay: congNgayDanSu(thuPhan, -8),
     denNgay: congNgayDanSu(thuPhan, 8),
   };
+  // The Vietnamese TRANSLATOR/EDITOR'S note points to Lap Xuan/Lap Thu,
+  // distinct from the Hán main 二分 rule. Neither version is silently
+  // "corrected" here; both regions are retained solely as uncertainty.
+  const khoangChuThichVietXuanXaGanLapXuan = {
+    tuNgay: congNgayDanSu(lapXuan, -8),
+    denNgay: congNgayDanSu(lapXuan, 8),
+  };
+  const khoangChuThichVietThuXaGanLapThu = {
+    tuNgay: congNgayDanSu(lapThu, -8),
+    denNgay: congNgayDanSu(lapThu, 8),
+  };
   const coThe =
     inRange(ngayDanSu, khoangCoThePhuc.tuNgay, khoangCoThePhuc.denNgay) ||
     inRange(ngayDanSu, khoangCoTheXuanXa.tuNgay, khoangCoTheXuanXa.denNgay) ||
-    inRange(ngayDanSu, khoangCoTheThuXa.tuNgay, khoangCoTheThuXa.denNgay);
+    inRange(ngayDanSu, khoangCoTheThuXa.tuNgay, khoangCoTheThuXa.denNgay) ||
+    inRange(
+      ngayDanSu,
+      khoangChuThichVietXuanXaGanLapXuan.tuNgay,
+      khoangChuThichVietXuanXaGanLapXuan.denNgay,
+    ) ||
+    inRange(
+      ngayDanSu,
+      khoangChuThichVietThuXaGanLapThu.tuNgay,
+      khoangChuThichVietThuXaGanLapThu.denNgay,
+    );
   return {
     ngayDanSu,
     muiGio,
@@ -85,6 +125,10 @@ export function phuDinhPhucXaNgoaiKhoangNguonQ12(
     khoangCoThePhuc,
     khoangCoTheXuanXa,
     khoangCoTheThuXa,
+    khoangChuThichVietXuanXaGanLapXuan,
+    khoangChuThichVietThuXaGanLapThu,
+    tinhTrangChuThichHaiXa: 'CHU_THICH_VIET_KHAC_CHINH_VAN_HAN_CHUA_PHAN_XU',
+    nguonChuThichViet: 'T1_Q12_870_PDF877_CHU_THICH_THIEN_CHU',
     ketQuaDieuKien: coThe ? 'CHUA_DU_CHUNG_CU' : 'KHONG_KHOP_DIEU_KIEN',
     duocKetLuanNgay: false,
   };

@@ -234,13 +234,17 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
   const mayBeFuShe =
     fitsWindow(seasonalSource.khoangCoThePhuc) ||
     fitsWindow(seasonalSource.khoangCoTheXuanXa) ||
-    fitsWindow(seasonalSource.khoangCoTheThuXa);
+    fitsWindow(seasonalSource.khoangCoTheThuXa) ||
+    fitsWindow(seasonalSource.khoangChuThichVietXuanXaGanLapXuan) ||
+    fitsWindow(seasonalSource.khoangChuThichVietThuXaGanLapThu);
   if (
     seasonalSource.ngayDanSu !== q10.ngay.ngayDanSu ||
     seasonalSource.muiGio !== q10.ngay.muiGio ||
     seasonalSource.maMucNguon !== 'Q11:SECTION_33' ||
     seasonalSource.chuHanKiNguon !== '忌伏社日' ||
     seasonalSource.phamVi !== 'CHI_PHU_DINH_NGOAI_MOI_KHOANG_Q12_KHONG_XAC_NHAN_NGAY_PHUC_XA' ||
+    seasonalSource.nguonChuThichViet !== 'T1_Q12_870_PDF877_CHU_THICH_THIEN_CHU' ||
+    seasonalSource.tinhTrangChuThichHaiXa !== 'CHU_THICH_VIET_KHAC_CHINH_VAN_HAN_CHUA_PHAN_XU' ||
     seasonalSource.duocKetLuanNgay !== false ||
     seasonalSource.ketQuaDieuKien !== (mayBeFuShe ? 'CHUA_DU_CHUNG_CU' : 'KHONG_KHOP_DIEU_KIEN')
   )
