@@ -141,6 +141,8 @@ chưa có nguồn và thiếu ngữ cảnh. Không tự quy thành trọng số.
 
 **D2.2/D4 BẤT TƯƠNG 12 THÁNG ĐỐI CHIẾU HAI BẢN (30/11/2026):** [Đọc trực tiếp Việt Tập I PDF364–366/in357–359 và Hán Q4 WYG_004-53a..54a: 150 cặp Hán/152 cặp Việt, tháng tám có chữ 癸己 so với Quý Tị và hai cặp Canh Thìn/Canh Ngọ chỉ có Việt; tháng sáu Mậu Ngọ bị nguồn cấm dùng](research/d2-q4-bat-tuong-full-han-viet-12month-discrepancies.md). Kiểm source 12 tháng, Q11 §27 giữ UNKNOWN ở 4 ô bất đồng/cấm; cổng nguồn và source build fingerprint khóa đúng sai khác. **Không phát ngày Nên/Kị, D2.2/D4 PARTIAL.**
 
+**D4/D8 REPLAY SAI KHÁC BẤT TƯƠNG THEO NGÀY (01/12/2026):** [Giữ nguyên 150/152 ô Việt–Hán và ngoại lệ Mậu Ngọ, công khai đúng lý do/folio ở Q11 §27 qua một bundle, cùng dấu vết ngày→việc và việc→ngày](research/d2-q4-bat-tuong-full-han-viet-12month-discrepancies.md). Cổng chống tráo và web source reader không phán ngày; API HTTP kiểm ba ngày đại diện, nhưng **D4/D8 vẫn PARTIAL**.
+
 **Chỉ code phần cần thiết cho D5 trước**, nhưng thiết kế đủ mở
 cho 36 quyển. Mỗi task khai báo phụ thuộc và phạm vi source-verified.
 

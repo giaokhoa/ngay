@@ -2346,6 +2346,56 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
       ]);
       expect(data.duocKetLuanNgay).toBe(false);
     }
+    // Actual Nest HTTP Q11 §27: three SOURCE-locked counterexamples
+    // (a June forbidden pair, Hán malformed graph and a Việt-only pair).
+    // Source text/status is exposed, never a whole-day Yi/Ji.
+    for (const [date, reason, viet, folio, han] of [
+      [
+        '2028-08-01',
+        'NGOAI_LE_TRUC_TRAN_CAM_SU_DUNG',
+        'Mậu Ngọ',
+        'WYG_004-54a',
+        '惟六月戊午為逐陣不可用',
+      ],
+      ['2026-09-16', 'CHU_HAN_KHONG_THANH_CAN_CHI', 'Quý Tị', 'WYG_004-53b', '癸己'],
+      ['2029-10-07', 'HAI_CAP_BAN_VIET_THIEU_HAN', 'Canh Ngọ', 'WYG_004-53b', null],
+    ] as const) {
+      const disputed = await fetch(
+        base +
+          '/book/volumes/11/day-source-evidence?ngayDanSu=' +
+          date +
+          '&maMucNguon=Q11%3ASECTION_27',
+      );
+      expect(disputed.status).toBe(200);
+      const body = (await disputed.json()) as ReturnType<
+        ChungCuNguonQ11CongKhaiController['xemChungCuNgay']
+      >;
+      expect(body.chiTietMucDaChon?.gioiHanBatTuongQ4).toMatchObject({
+        maMucNguon: 'Q11:SECTION_27',
+        maYeuTo: 'BAT_TUONG',
+        maLyDo: reason,
+        chuBanViet: viet,
+        chuBanHan: han,
+        folioHan: folio,
+        trangInViet: 358,
+        trangPdfViet: 365,
+        tinhTrangChungCu: 'NGUON_Q4_CHUA_DU_PHEP_NOI_NEN',
+        duocPhepNoiNen: false,
+        duocKetLuanNgay: false,
+      });
+      expect(
+        body.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.cacMenhDeNen.find(
+          (x) => x.chuHan === '不將',
+        )?.ketQuaDieuKien,
+      ).toBe('CHUA_DU_CHUNG_CU');
+      expect(body.chiTietMucDaChon?.nenNguonTungRule.some((x) => x.maYeuTo === 'BAT_TUONG')).toBe(
+        false,
+      );
+      expect(body.ketQuaLuanSachTheoMuc?.phoChu.loai).toBe('CHUA_KET_LUAN');
+      expect(body.duocKetLuanNgay).toBe(false);
+      expect(body).not.toHaveProperty('ngayTot');
+      expect(body).not.toHaveProperty('ngayXau');
+    }
     // Actual Nest HTTP: July is strictly OUTSIDE all three original Q11
     // seasonal Yi windows. This refutes only these source clauses, NOT a day.
     for (const id of ['Q11:SECTION_63', 'Q11:SECTION_65', 'Q11:SECTION_66']) {

@@ -23,6 +23,7 @@ import { lapBoChungCuNguonQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
 import { kiemTraTinhNhatQuanNguonQ10Q11 } from './q10-q11-source-consistency';
 import { traChungCuHaiChieuQ11 } from './q11-dual-source-query';
 import { chungNhanTronMenhDeNguonQ11 } from './q11-original-section-closure';
+import { layChungCuTungRuleNguonQ11 } from './q11-native-fact-witness';
 import { timChuHanChoRuleNguonQ11 } from './q11-original-lexical-proof';
 
 const solar = new TinhTietKhiService();
@@ -277,6 +278,59 @@ describe('D4 Q11 §27 嫁娶 wedding: 10 Yi/20 Ji, original Q4 陰陽不將 and 
       );
       expect(proof.daKhoaToanBoMucQ11TrongNgay).toBe(false);
       expect(proof.duocKetLuanNgay).toBe(false);
+    }
+  });
+
+  it('Q11 adapter source trace refuses all 4 book-disputed Bất Tương cells despite the Q4 factor being present', () => {
+    const disputed = [
+      {
+        month: DiaChi.MUI,
+        can: ThienCan.MAU,
+        chi: DiaChi.NGO,
+        reason: 'NGOAI_LE_TRUC_TRAN_CAM_SU_DUNG',
+      },
+      {
+        month: DiaChi.DAU,
+        can: ThienCan.QUY,
+        chi: DiaChi.TI,
+        reason: 'CHU_HAN_KHONG_THANH_CAN_CHI',
+      },
+      {
+        month: DiaChi.DAU,
+        can: ThienCan.CANH,
+        chi: DiaChi.THIN,
+        reason: 'HAI_CAP_BAN_VIET_THIEU_HAN',
+      },
+      {
+        month: DiaChi.DAU,
+        can: ThienCan.CANH,
+        chi: DiaChi.NGO,
+        reason: 'HAI_CAP_BAN_VIET_THIEU_HAN',
+      },
+    ] as const;
+    for (const { month, can, chi, reason } of disputed) {
+      const proofInput = factors.tinh({
+        chiThang: month,
+        canNgay: can,
+        chiNgay: chi,
+        dangThoVuong: false,
+      });
+      expect(proofInput.some((row) => row.ma === MaYeuTo.BAT_TUONG)).toBe(true);
+      expect(nguonBatTuongQ4ChuaDuPhepNoiNen(month, can, chi)).toBe(reason);
+      const witness = layChungCuTungRuleNguonQ11(
+        sec,
+        QUY_TAC_CUOI_HOI,
+        proofInput,
+        { can, chi },
+        { chiThangTheoTiet: month, tietKhiDoiChiThangTrongNgay: [] },
+      );
+      const original = witness.chungNhanTronMenhDeNguon!;
+      expect(original.cacMenhDeNen.find((row) => row.chuHan === '不將')?.ketQuaDieuKien).toBe(
+        'CHUA_DU_CHUNG_CU',
+      );
+      expect(witness.nenCoChungCu.some((row) => row.maYeuTo === MaYeuTo.BAT_TUONG)).toBe(false);
+      expect(witness.soRuleChuaDuPhuongPhap).toBeGreaterThan(0);
+      expect(witness.daKhoaToanBoMucQ11).toBe(false);
     }
   });
 

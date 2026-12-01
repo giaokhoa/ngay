@@ -1,3 +1,4 @@
+import { GioiHanNguonBatTuongQ4TheoNgay } from '../factors/q4-bat-tuong-12-original-han-months';
 import { NgayDanSu, phanTichNgayDanSu, soSanhNgayDanSu } from '../calendar/civil-date';
 import { DANH_MUC_73_DUNG_SU_Q11 } from '../sources/hiep-ky-q11-73-sections';
 import { lapBoChungCuNguonQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
@@ -35,6 +36,8 @@ export interface ChungCuNguonTheoNgayQ11 {
   chiTietKhoangTietNguon: readonly ChungCuKhoangTietNguonQ11[];
   /** Three source-only NEGATIVE necessary-condition proofs, NEVER a positive Yi. */
   chiTietPhuDinhNghiMuaVu: readonly ChungCuPhuDinhNghiMuaVuQ11[];
+  /** Source-only Q4 Bất Tương dispute/exception (Q11 §27), not a bad-day verdict. */
+  gioiHanBatTuongQ4: GioiHanNguonBatTuongQ4TheoNgay | null;
   /** Whole original Q11 section source certificates; Q10 remains UNVERIFIED. */
   mucDaKhoaTronNguonQ11: readonly ChungCuTungRuleQ11[];
   /** PC08 original Hán Q10→Q11 §56 link, never applied as an annotation. */
@@ -84,6 +87,10 @@ export interface ChungCuNguonTheoViecQ11 {
   phuDinhNghiMuaVuTheoNgay: readonly {
     ngayDanSu: NgayDanSu;
     chungCu: ChungCuPhuDinhNghiMuaVuQ11 | null;
+  }[];
+  gioiHanBatTuongQ4TheoNgay: readonly {
+    ngayDanSu: NgayDanSu;
+    chungCu: GioiHanNguonBatTuongQ4TheoNgay | null;
   }[];
   chungNhanNguonQ11TheoNgay: readonly {
     ngayDanSu: NgayDanSu;
@@ -161,6 +168,7 @@ export function traChungCuHaiChieuQ11(
     chiTietMucCoCauGhep: bundle.q11.theoMuc.filter((row) => row.menhDeToHop.length > 0),
     chiTietKhoangTietNguon: bundle.khoangTietNguonQ11,
     chiTietPhuDinhNghiMuaVu: bundle.phuDinhNghiMuaVuQ11,
+    gioiHanBatTuongQ4: bundle.gioiHanBatTuongQ4,
     mucDaKhoaTronNguonQ11: bundle.q11.theoMuc.filter(
       (row) => row.chungNhanTronMenhDeNguon?.daKhoaToanBoMucQ11TrongNgay === true,
     ),
@@ -202,6 +210,10 @@ export function traChungCuHaiChieuQ11(
           ngayDanSu: ngayDanSu[i]!,
           chungCu:
             bundle.phuDinhNghiMuaVuQ11.find((row) => row.maMucNguon === muc.maMucNguon) ?? null,
+        })),
+        gioiHanBatTuongQ4TheoNgay: bundles.map((bundle, i) => ({
+          ngayDanSu: ngayDanSu[i]!,
+          chungCu: muc.maMucNguon === 'Q11:SECTION_27' ? bundle.gioiHanBatTuongQ4 : null,
         })),
         chungNhanNguonQ11TheoNgay: bundles.map((bundle, i) => ({
           ngayDanSu: ngayDanSu[i]!,

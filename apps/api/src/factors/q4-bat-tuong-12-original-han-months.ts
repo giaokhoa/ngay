@@ -352,3 +352,74 @@ export function laBatTuongNhungKhongDuocSuDungQ4(
     chiNgay === NGOAI_LE_BAT_TUONG_TRUC_TRAN_Q4.chiNgay
   );
 }
+
+/**
+ * D4 original-book audit witness for Q11 §27. This is a signed-off *lack*
+ * of independent Yi evidence, not a negative Ji or a bad-day judgement.
+ * No year of birth or private user profile enters this pure function.
+ */
+export interface GioiHanNguonBatTuongQ4TheoNgay {
+  maMucNguon: 'Q11:SECTION_27';
+  maYeuTo: 'BAT_TUONG';
+  maLyDo: Exclude<ReturnType<typeof nguonBatTuongQ4ChuaDuPhepNoiNen>, null>;
+  chiThangTheoTiet: DiaChi;
+  canNgay: ThienCan;
+  chiNgay: DiaChi;
+  chuBanHan: string | null;
+  chuBanViet: 'Mậu Ngọ' | 'Quý Tị' | 'Canh Thìn' | 'Canh Ngọ';
+  folioHan: 'WYG_004-53b' | 'WYG_004-54a';
+  trangInViet: 358;
+  trangPdfViet: 365;
+  tinhTrangChungCu: 'NGUON_Q4_CHUA_DU_PHEP_NOI_NEN';
+  duocPhepNoiNen: false;
+  duocKetLuanNgay: false;
+}
+
+/**
+ * NEVER classify month-changing Jie from a noon-only Q4 factor.
+ * No row for a normal, independently attested Bất Tương pair.
+ */
+export function lapGioiHanNguonBatTuongQ4TheoNgay(
+  chiThangTheoTiet: DiaChi,
+  canNgay: ThienCan,
+  chiNgay: DiaChi,
+  coGiaoTietDoiThangTrongNgay: boolean,
+): GioiHanNguonBatTuongQ4TheoNgay | null {
+  if (coGiaoTietDoiThangTrongNgay) return null;
+  const maLyDo = nguonBatTuongQ4ChuaDuPhepNoiNen(chiThangTheoTiet, canNgay, chiNgay);
+  if (!maLyDo) return null;
+  let chuBanHan: string | null;
+  let chuBanViet: GioiHanNguonBatTuongQ4TheoNgay['chuBanViet'];
+  let folioHan: GioiHanNguonBatTuongQ4TheoNgay['folioHan'];
+  if (maLyDo === 'NGOAI_LE_TRUC_TRAN_CAM_SU_DUNG') {
+    chuBanHan = '惟六月戊午為逐陣不可用';
+    chuBanViet = 'Mậu Ngọ';
+    folioHan = 'WYG_004-54a';
+  } else if (maLyDo === 'CHU_HAN_KHONG_THANH_CAN_CHI') {
+    chuBanHan = '癸己';
+    chuBanViet = 'Quý Tị';
+    folioHan = 'WYG_004-53b';
+  } else {
+    // Both Vietnamese-only cells are OMITTED in the Hán line: no
+    // fabricated affirmative Hán quote.
+    chuBanHan = null;
+    chuBanViet = chiNgay === DiaChi.THIN ? 'Canh Thìn' : 'Canh Ngọ';
+    folioHan = 'WYG_004-53b';
+  }
+  return {
+    maMucNguon: 'Q11:SECTION_27',
+    maYeuTo: 'BAT_TUONG',
+    maLyDo,
+    chiThangTheoTiet,
+    canNgay,
+    chiNgay,
+    chuBanHan,
+    chuBanViet,
+    folioHan,
+    trangInViet: 358,
+    trangPdfViet: 365,
+    tinhTrangChungCu: 'NGUON_Q4_CHUA_DU_PHEP_NOI_NEN',
+    duocPhepNoiNen: false,
+    duocKetLuanNgay: false,
+  };
+}

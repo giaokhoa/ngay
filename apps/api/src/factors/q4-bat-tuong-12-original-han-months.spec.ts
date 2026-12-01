@@ -13,6 +13,7 @@ import {
   SAI_KHAC_BAT_TUONG_Q4,
   HAI_CAP_BAT_TUONG_THANG_TAM_CHI_CO_BAN_VIET,
   nguonBatTuongQ4ChuaDuPhepNoiNen,
+  lapGioiHanNguonBatTuongQ4TheoNgay,
   NGOAI_LE_BAT_TUONG_TRUC_TRAN_Q4,
   kiemTraBang12ThangBatTuongHanQ4,
   laBatTuongNhungKhongDuocSuDungQ4,
@@ -196,6 +197,72 @@ describe('D2.2 Q4 陰陽不將: full 12-month Hán original Lịch lệ, 150 row
         0,
       );
     }
+  });
+
+  it('exposes each of four excluded Q11 §27 Bất Tương cells with actual Hán/Viet source labels and NEVER a Yi verdict', () => {
+    const witnesses = [
+      [
+        DiaChi.MUI,
+        ThienCan.MAU,
+        DiaChi.NGO,
+        'NGOAI_LE_TRUC_TRAN_CAM_SU_DUNG',
+        'Mậu Ngọ',
+        'WYG_004-54a',
+        '惟六月戊午為逐陣不可用',
+      ],
+      [
+        DiaChi.DAU,
+        ThienCan.QUY,
+        DiaChi.TI,
+        'CHU_HAN_KHONG_THANH_CAN_CHI',
+        'Quý Tị',
+        'WYG_004-53b',
+        '癸己',
+      ],
+      [
+        DiaChi.DAU,
+        ThienCan.CANH,
+        DiaChi.THIN,
+        'HAI_CAP_BAN_VIET_THIEU_HAN',
+        'Canh Thìn',
+        'WYG_004-53b',
+        null,
+      ],
+      [
+        DiaChi.DAU,
+        ThienCan.CANH,
+        DiaChi.NGO,
+        'HAI_CAP_BAN_VIET_THIEU_HAN',
+        'Canh Ngọ',
+        'WYG_004-53b',
+        null,
+      ],
+    ] as const;
+    for (const [month, can, chi, reason, vietnamese, folio, han] of witnesses) {
+      const witness = lapGioiHanNguonBatTuongQ4TheoNgay(month, can, chi, false);
+      expect(witness).toMatchObject({
+        maMucNguon: 'Q11:SECTION_27',
+        maYeuTo: 'BAT_TUONG',
+        chiThangTheoTiet: month,
+        canNgay: can,
+        chiNgay: chi,
+        maLyDo: reason,
+        chuBanHan: han,
+        chuBanViet: vietnamese,
+        folioHan: folio,
+        trangInViet: 358,
+        trangPdfViet: 365,
+        tinhTrangChungCu: 'NGUON_Q4_CHUA_DU_PHEP_NOI_NEN',
+        duocPhepNoiNen: false,
+        duocKetLuanNgay: false,
+      });
+      expect(lapGioiHanNguonBatTuongQ4TheoNgay(month, can, chi, true)).toBeNull();
+      expect(witness).not.toHaveProperty('ngayTot');
+      expect(witness).not.toHaveProperty('ngayXau');
+    }
+    expect(
+      lapGioiHanNguonBatTuongQ4TheoNgay(DiaChi.DAU, ThienCan.GIAP, DiaChi.DAN, false),
+    ).toBeNull();
   });
 
   it('source identity alone never creates a whole-day Xi/Ji oracle or bypasses Q10 PC30', () => {

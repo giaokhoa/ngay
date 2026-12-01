@@ -1,3 +1,4 @@
+import { lapGioiHanNguonBatTuongQ4TheoNgay } from '../factors/q4-bat-tuong-12-original-han-months';
 import { CanChi } from '../calendar/domain/sexagenary-cycle';
 import { TinhLichService } from '../calendar/calendar.service';
 import { QUY_TAC_NHAP_HOC } from '../activities/nhap-hoc-rules';
@@ -139,6 +140,15 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
   // Independently recompute the restricted negative-only seasonal proof
   // from the already authenticated interval and day facts. Refuse tampering
   // with either FALSE/UNKNOWN or invented positive Yi, even on no-CI runs.
+  const expectedBatTuongQ4 = lapGioiHanNguonBatTuongQ4TheoNgay(
+    q10.ngay.chiThangTaiGiuaNgay,
+    canChiNgay.can,
+    canChiNgay.chi,
+    giaoTiet,
+  );
+  if (JSON.stringify(bundle.gioiHanBatTuongQ4) !== JSON.stringify(expectedBatTuongQ4)) {
+    throw new Error('Q4/Q11 nguồn Bất Tương bị giả lý do hoặc mệnh đề Nên chưa được phép');
+  }
   const expectedSeasonalNecessary = phuDinhNghiMuaVuQ11TheoNguon(
     bundle.khoangTietNguonQ11,
     canChiNgay,

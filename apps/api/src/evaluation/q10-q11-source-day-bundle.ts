@@ -1,3 +1,7 @@
+import {
+  lapGioiHanNguonBatTuongQ4TheoNgay,
+  GioiHanNguonBatTuongQ4TheoNgay,
+} from '../factors/q4-bat-tuong-12-original-han-months';
 import { DungSuService } from '../activities/activities.service';
 import { TinhLichService } from '../calendar/calendar.service';
 import { NgayDanSu, soSanhNgayDanSu } from '../calendar/civil-date';
@@ -125,6 +129,8 @@ export interface BoChungCuQ10Q11TheoNgay {
   khoangTietNguonQ11: readonly ChungCuKhoangTietNguonQ11[];
   /** Narrow Q11 seasonal Yi non-match proof, NEVER a positive date verdict. */
   phuDinhNghiMuaVuQ11: readonly ChungCuPhuDinhNghiMuaVuQ11[];
+  /** Q11 §27 disputed Q4 source cells, not a source-approved positive Yi. */
+  gioiHanBatTuongQ4: GioiHanNguonBatTuongQ4TheoNgay | null;
   /** Source of the Q11 lunar-day rule match: new moon on LOCAL civil date. */
   ngayAm: Readonly<ChungCuNgayAmQ11>;
   /** Q1 four 18-day periods, existing project civil-date convention. */
@@ -223,6 +229,12 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
   const lienHePhamViQ10Q11 = doiChieuQuanHePhamViQ10Q11({ canChiNgay }, q11Scope.menhDeCoPhamVi);
   const lienHeNgayCanChiQ10Q11 = doiChieuPC09PC11TheoNgayNguonQ10Q11({ canChiNgay });
   const khoangTietNguonQ11 = lapChungCuKhoangTietNguonQ11(ngayDanSu, muiGio, lich);
+  const gioiHanBatTuongQ4 = lapGioiHanNguonBatTuongQ4TheoNgay(
+    q10.ngay.chiThangTaiGiuaNgay,
+    canChiNgay.can,
+    canChiNgay.chi,
+    q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0,
+  );
   const phuDinhNghiMuaVuQ11 = phuDinhNghiMuaVuQ11TheoNguon(
     khoangTietNguonQ11,
     canChiNgay,
@@ -236,6 +248,7 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
     lienHeNgayCanChiQ10Q11,
     khoangTietNguonQ11,
     phuDinhNghiMuaVuQ11,
+    gioiHanBatTuongQ4,
     ngayAm,
     thoVuong,
     soLanTinhYeuToNgay: 1,

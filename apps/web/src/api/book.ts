@@ -423,6 +423,83 @@ export interface QuanHeCanChiNguonPC09PC11Api {
 }
 
 /** Proof only that a seasonal Yi CANNOT match when a necessary predicate fails. */
+/** Original Q4 month/CanChi source dispute or explicit ban; not a date verdict. */
+export interface GioiHanBatTuongQ4Api {
+  maMucNguon: 'Q11:SECTION_27';
+  maYeuTo: 'BAT_TUONG';
+  maLyDo:
+    'NGOAI_LE_TRUC_TRAN_CAM_SU_DUNG' | 'CHU_HAN_KHONG_THANH_CAN_CHI' | 'HAI_CAP_BAN_VIET_THIEU_HAN';
+  chiThangTheoTiet: string;
+  canNgay: string;
+  chiNgay: string;
+  chuBanHan: string | null;
+  chuBanViet: 'Mậu Ngọ' | 'Quý Tị' | 'Canh Thìn' | 'Canh Ngọ';
+  folioHan: 'WYG_004-53b' | 'WYG_004-54a';
+  trangInViet: 358;
+  trangPdfViet: 365;
+  tinhTrangChungCu: 'NGUON_Q4_CHUA_DU_PHEP_NOI_NEN';
+  duocPhepNoiNen: false;
+  duocKetLuanNgay: false;
+}
+
+/**
+ * Client-side source identity check, independent of Q4 server verdict.
+ * All four sensitive month/day pairs are pinned and not allowed to
+ * become positive Yi. Actual date+Jie recomputation is on the API gate.
+ */
+export function kiemTraGioiHanBatTuongQ4(
+  maMucNguon: string,
+  row: GioiHanBatTuongQ4Api | null,
+): boolean {
+  if (!row) return true;
+  if (
+    maMucNguon !== 'Q11:SECTION_27' ||
+    row.maMucNguon !== maMucNguon ||
+    row.maYeuTo !== 'BAT_TUONG' ||
+    row.trangInViet !== 358 ||
+    row.trangPdfViet !== 365 ||
+    row.tinhTrangChungCu !== 'NGUON_Q4_CHUA_DU_PHEP_NOI_NEN' ||
+    row.duocPhepNoiNen !== false ||
+    row.duocKetLuanNgay !== false
+  )
+    return false;
+  const key = [row.chiThangTheoTiet, row.canNgay, row.chiNgay].join(':');
+  const cases = {
+    'MUI:MAU:NGO': {
+      reason: 'NGOAI_LE_TRUC_TRAN_CAM_SU_DUNG',
+      viet: 'Mậu Ngọ',
+      han: '惟六月戊午為逐陣不可用',
+      folio: 'WYG_004-54a',
+    },
+    'DAU:QUY:TI': {
+      reason: 'CHU_HAN_KHONG_THANH_CAN_CHI',
+      viet: 'Quý Tị',
+      han: '癸己',
+      folio: 'WYG_004-53b',
+    },
+    'DAU:CANH:THIN': {
+      reason: 'HAI_CAP_BAN_VIET_THIEU_HAN',
+      viet: 'Canh Thìn',
+      han: null,
+      folio: 'WYG_004-53b',
+    },
+    'DAU:CANH:NGO': {
+      reason: 'HAI_CAP_BAN_VIET_THIEU_HAN',
+      viet: 'Canh Ngọ',
+      han: null,
+      folio: 'WYG_004-53b',
+    },
+  } as const;
+  const expected = cases[key as keyof typeof cases];
+  return (
+    !!expected &&
+    row.maLyDo === expected.reason &&
+    row.chuBanViet === expected.viet &&
+    row.chuBanHan === expected.han &&
+    row.folioHan === expected.folio
+  );
+}
+
 export interface PhuDinhNghiMuaVuQ11Api {
   maMucNguon: 'Q11:SECTION_63' | 'Q11:SECTION_65' | 'Q11:SECTION_66';
   chuHanNghiNguon: string;
@@ -637,6 +714,7 @@ export interface ChungCuNgayQ11Api {
         menhDeToHop: readonly CauGhepNguonQ11Api[];
         khoangTietNguonQ11: KhoangTietNguonQ11Api | null;
         phuDinhNghiMuaVuQ11?: PhuDinhNghiMuaVuQ11Api | null;
+        gioiHanBatTuongQ4?: GioiHanBatTuongQ4Api | null;
         lienHeNguonQ10TheoViecCon: readonly QuanHeNguonPhamViQ10Q11Api[];
         lienHeKhongChuNenPC09PC11: readonly QuanHeCanChiNguonPC09PC11Api[];
         chungNhanTronMenhDeNguon: ChungNhanTronMenhDeNguonQ11Api | null;
@@ -2073,6 +2151,12 @@ export async function layChungCuNguonQ11TheoNgay(
           ) ||
             result.mucCoKhoangTiet.find((x) => x.maMucNguon === result.chiTietMucDaChon!.maMucNguon)
               ?.ketQuaKhoang !== result.chiTietMucDaChon.khoangTietNguonQ11.ketQuaKhoang)))) ||
+    (result.chiTietMucDaChon &&
+      result.chiTietMucDaChon.gioiHanBatTuongQ4 !== undefined &&
+      !kiemTraGioiHanBatTuongQ4(
+        result.chiTietMucDaChon.maMucNguon,
+        result.chiTietMucDaChon.gioiHanBatTuongQ4,
+      )) ||
     (result.chiTietMucDaChon &&
       result.chiTietMucDaChon.phuDinhNghiMuaVuQ11 !== undefined &&
       !kiemTraPhuDinhNghiMuaVuQ11(

@@ -18,6 +18,14 @@ Ngày đối chiếu: **30/11/2026**. Đã đọc **trực tiếp các ảnh PDF
 - Trong **cùng compiler Q11 §27 嫁娶** và adapter `q11-native-fact-witness.ts`, bốn ô trên giữ chứng nhận **`CHUA_DU_CHUNG_CU`** cho đúng mệnh đề Nên `不將` và **không phát raw NÊN** từ một factor dù còn có mặt trong bảng. Điều kiện Kị theo nguồn khác vẫn đi qua pipeline cũ; ngày dân sự tại giao tiết vẫn bị chặn như trước. Không giả định không khớp một mệnh đề Nên là ngày Kị.
 - `sourceRegistryRevision` tính cả bảng 12 tháng, hai cặp Việt không có Hán, một ký tự đối chiếu và ngoại lệ Mậu Ngọ. Có các số `soThangBatTuongQ4=12`, `soCapHanBatTuongQ4=150`, `soCapVietBatTuongQ4=152`, `soSaiKhacBatTuongChuaKhoaQ4=3`. Cổng trước Nest startup cũng kiểm nội dung nguồn này.
 
+## D4/D8 — Replay được sai khác từ chính trang ngày (01/12/2026)
+
+- Ngày→mục Q11 và mục Q11→khoảng ngày đều dùng **cùng một** \`BoChungCuQ10Q11TheoNgay.gioiHanBatTuongQ4\`; không thêm lượt tính \`TinhYeuToNgayService\`. Chỉ mục cưới hỏi §27 được phép trình bày dấu vết này, các mục khác trả \`null\`.
+- \`GET /book/volumes/11/day-source-evidence?ngayDanSu=...&maMucNguon=Q11:SECTION_27\` trả \`chiTietMucDaChon.gioiHanBatTuongQ4\`, gồm \`maLyDo\`, Chi tháng tiết, Can/Chi ngày, tên Việt, chữ Hán (hoặc \`null\` khi Hán không có), tờ Hán, trang Việt. Đúng bốn ô: \`NGOAI_LE_TRUC_TRAN_CAM_SU_DUNG\`, \`CHU_HAN_KHONG_THANH_CAN_CHI\` và 2 ô \`HAI_CAP_BAN_VIET_THIEU_HAN\`; chưa khóa tháng giao tiết thì \`null\`.
+- Ba ngày **định vị bằng calendar engine**, chỉ dùng làm ví dụ kiểm tra HTTP, không phải “ngày chọn”: **16/09/2026** (Quý Tị/tháng Dậu, chữ Hán \`癸己\`), **01/08/2028** (Mậu Ngọ/tháng Mùi, Hán cấm dùng), **07/10/2029** (Canh Ngọ/tháng Dậu chỉ in Việt). Các ngày thử phải giữ \`duocPhepNoiNen=false\`, \`duocKetLuanNgay=false\`, \`phoChu.loai=CHUA_KET_LUAN\`; kết luận source-only của \`不將\` vẫn UNKNOWN. Các mệnh đề Nên **khác** có đủ chứng cứ trên cùng ngày không bị xóa.
+- Cổng \`kiemTraTinhNhatQuanNguonQ10Q11\` tự tạo lại dấu vết từ Can Chi và Chi tháng nguồn trong **cùng** bundle: tráo lý do, chữ Hán, nguồn/trang, xóa proof hoặc giả quyền Nên đều bị từ chối. Client \`kiemTraGioiHanBatTuongQ4\` khóa bốn trường hợp cụ thể, chữ Hán chính xác và trạng thái no-day-verdict; reader hiển thị thiếu chứng bản thay vì tự phục dựng chữ Hán. Test SSR không cho “chọn ngày tốt” từ sai khác này.
+- Việc chứng minh **không có oracle cho một câu Nên** không tương đương chứng minh mọi câu Nên của ngày đều sai. Lượt test hai chiều kiểm chứng điều này: có thể có một nhân tố khác khớp và vẫn **không** có một kết luận ngày toàn sách.
+
 ## Kiểm thử đã thực hiện
 
 - Text byte-exact so 12 chuỗi tháng Hán với chính archive SHA đã ghim; không ghép dòng thành dữ liệu Hán giả. Kiểm 720 tổ hợp **12 Chi tháng × 60 Can Chi ngày** với cùng `TinhYeuToNgayService`, giữ nguyên 152 ô bản Việt; tất cả ô đều có vị trí source độc lập hoặc sai khác được gắn trạng thái.

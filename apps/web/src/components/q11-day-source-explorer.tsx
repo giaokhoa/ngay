@@ -11,6 +11,7 @@ import type {
   CauGhepNguonQ11Api,
   KhoangTietNguonQ11Api,
   PhuDinhNghiMuaVuQ11Api,
+  GioiHanBatTuongQ4Api,
 } from '../api/book';
 
 type MucNguonQ11 = { maMucNguon: string; tieuDeHan: string };
@@ -214,6 +215,42 @@ export function ChungCuPhuDinhNghiMuaVuQ11({
       <p>
         Không khớp một mệnh đề Nghi không có nghĩa ngày xấu; khớp điều kiện cần cũng không có nghĩa
         ngày tốt. Quyển 10 chưa đủ phép cân để kết luận.
+      </p>
+    </div>
+  );
+}
+
+/** Original bilingual source-cell disagreement, NOT a wedding-day judgement. */
+export function ChungCuGioiHanBatTuongQ4({
+  chungCu,
+}: {
+  chungCu: GioiHanBatTuongQ4Api | null | undefined;
+}) {
+  if (!chungCu) return null;
+  const why = {
+    NGOAI_LE_TRUC_TRAN_CAM_SU_DUNG:
+      'Nguyên thư cấm dùng riêng Mậu Ngọ tháng sáu dù Bất Tương có ghi cặp này.',
+    CHU_HAN_KHONG_THANH_CAN_CHI:
+      'Bản Hán ghi 癸己, không thành Can Chi; bản Việt ghi Quý Tị. Chưa thể coi hai chứng bản đã đồng nhất.',
+    HAI_CAP_BAN_VIET_THIEU_HAN:
+      'Bản Việt có cặp này nhưng bản Hán cùng tháng không ghi. Chưa đủ đối chiếu hai bản.',
+  } as const;
+  return (
+    <div className="lk-q11-seasonal-source" role="note">
+      <strong>Q4 Bất Tương: giới hạn chứng cứ nguyên thư, không cấp quyền Nên</strong>
+      <p>{why[chungCu.maLyDo]}</p>
+      <p>
+        Bản Việt: {chungCu.chuBanViet}, Tập I trang in {chungCu.trangInViet}/PDF{' '}
+        {chungCu.trangPdfViet}; Hán Q4: {chungCu.folioHan}.
+      </p>
+      {chungCu.chuBanHan ? (
+        <p lang="zh-Hant">{chungCu.chuBanHan}</p>
+      ) : (
+        <p>Hán bản không có cặp này; không tự dựng câu Hán để xác nhận nguồn.</p>
+      )}
+      <p>
+        Mệnh đề Nên <span lang="zh-Hant">不將</span> của Quyển 11 §27 vẫn chưa đủ chứng cứ; không
+        phải lời kết luận ngày tốt hoặc ngày xấu và không thay phép cân Quyển 10.
       </p>
     </div>
   );
@@ -540,6 +577,7 @@ export function TraChungCuNguonQ11TheoNgay({ muc }: { muc: readonly MucNguonQ11[
                 <ChungCuCauGhepNguonQ11 menhDe={ketQua.chiTietMucDaChon.menhDeToHop} />
                 <ChungCuKhoangTietNguonQ11 chungCu={ketQua.chiTietMucDaChon.khoangTietNguonQ11} />
                 <ChungCuPhuDinhNghiMuaVuQ11 chungCu={ketQua.chiTietMucDaChon.phuDinhNghiMuaVuQ11} />
+                <ChungCuGioiHanBatTuongQ4 chungCu={ketQua.chiTietMucDaChon.gioiHanBatTuongQ4} />
                 <ChungCuLienHePhamViQ10Q11
                   lienHe={ketQua.chiTietMucDaChon.lienHeNguonQ10TheoViecCon}
                 />
