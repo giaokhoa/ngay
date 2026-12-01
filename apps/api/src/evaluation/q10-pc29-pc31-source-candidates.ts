@@ -2,23 +2,31 @@ import { NgayDanSu, phanTichNgayDanSu } from '../calendar/civil-date';
 import { DiaChi } from '../calendar/domain/earthly-branch';
 import { ThienCan } from '../calendar/domain/heavenly-stem';
 import { tinhCanChiNgay } from '../calendar/sexagenary-day';
+import {
+  tinhThangAmTuSocDongChi,
+  type LichThangAmNguon,
+  type ThangAmDuongLich,
+} from '../calendar/lunar-month';
+import { DIEU_LE_PHO_CHU_Q10, MUC_NGUON_PHO_CHU_Q10 } from '../sources/hiep-ky-q10-pho-chu';
 import { NGAY_TUE_BAC_TRUC_TRAN_Q4 } from './q4-yem-special-days';
 
 /**
  * These are source candidates, NOT calendar annotations. Q4 WYG_010-48b
  * uses the SOLAR-TERM month branch; PC31 WYG_010-77a explicitly names
  * numerical months. The existing lunar-day API has no lunar month number
- * or leap-month witness, so the two conventions MUST NOT be equated.
+ * or leap-month witness in the Q10 bundle. A separate optional modern
+ * astronomical month source now exists but MUST NOT be equated with
+ * the original-book month/exception grammar.
  */
 const CAP_PC31 = [
-  { han: '二月甲戌', can: ThienCan.GIAP, chi: DiaChi.TUAT },
-  { han: '四月丙申', can: ThienCan.BINH, chi: DiaChi.THAN },
-  { han: '六月甲子', can: ThienCan.GIAP, chi: DiaChi.TY },
-  { han: '七月戊申', can: ThienCan.MAU, chi: DiaChi.THAN },
-  { han: '八月庚辰', can: ThienCan.CANH, chi: DiaChi.THIN },
-  { han: '九月辛夘', can: ThienCan.TAN, chi: DiaChi.MAO },
-  { han: '十月甲子', can: ThienCan.GIAP, chi: DiaChi.TY },
-  { han: '十二月甲子', can: ThienCan.GIAP, chi: DiaChi.TY },
+  { han: '二月甲戌', thangHan: 2, can: ThienCan.GIAP, chi: DiaChi.TUAT },
+  { han: '四月丙申', thangHan: 4, can: ThienCan.BINH, chi: DiaChi.THAN },
+  { han: '六月甲子', thangHan: 6, can: ThienCan.GIAP, chi: DiaChi.TY },
+  { han: '七月戊申', thangHan: 7, can: ThienCan.MAU, chi: DiaChi.THAN },
+  { han: '八月庚辰', thangHan: 8, can: ThienCan.CANH, chi: DiaChi.THIN },
+  { han: '九月辛夘', thangHan: 9, can: ThienCan.TAN, chi: DiaChi.MAO },
+  { han: '十月甲子', thangHan: 10, can: ThienCan.GIAP, chi: DiaChi.TY },
+  { han: '十二月甲子', thangHan: 12, can: ThienCan.GIAP, chi: DiaChi.TY },
 ] as const;
 
 export interface UngVienNgayPC29PC31 {
@@ -100,6 +108,88 @@ export function doiChieuUngVienNguonPC29PC31TheoNgay(
       duocBoTatCaKy: false,
     },
     phamVi: 'UNG_VIEN_NGUON_Q10_PC29_31_CHUA_PHAN_QUYET',
+    duocKetLuanNgay: false,
+  };
+}
+
+/** OPTIONAL source-day candidate projection: original Hán PC31 MONTH words
+ * compared to a modern, external-QA lunisolar month calculation. This does
+ * NOT prove the Qing book uses exactly that lunisolar month convention.
+ * Even a non-leap matching month AND matching day CanChi are insufficient:
+ * 徳合與赦願所㑹之辰 and full Q10 balancing remain unsolved.
+ * Never merge this reference fact into Q11 source Yi/Ji or a date verdict.
+ */
+export interface UngVienThangAmThienVanPC31 {
+  phamVi: 'PC31_THANG_AM_HIEN_DAI_CHI_LA_UNG_VIEN_KHONG_PHO_CHU';
+  maKhoan: 'Q10:PHO_CHU_31';
+  ngayDanSu: NgayDanSu;
+  canChiNgay: Readonly<{ can: ThienCan; chi: DiaChi }>;
+  thangAmHienDai: Readonly<ThangAmDuongLich>;
+  cacCapTrungCanChiNgay: readonly string[];
+  /** Filtered by modern HKO-compatible NON-LEAP month ordinal only, not Q10 book-approved Yi/Ji. */
+  cacCapTrungUngVienThangHienDai: readonly string[];
+  coTheXetPhepThangLichHienDai: boolean;
+  tinhTrangThangNguonQ10: 'CHUA_CHUNG_NHAN_THANG_GOC_Q10_DAC_BIET_THANG_NHUAN';
+  tinhTrangDucHopXaNguyen: 'CHUA_CO_ORACLE_DONG_HOI';
+  duocXacNhanKhopQuyTacPC31: false;
+  duocBoTatCaKy: false;
+  duocKetLuanNgay: false;
+}
+
+function kiemTraNguonPC31KhongTuMo(): void {
+  const original = '二月甲戌四月丙申六月甲子七月戊申八月庚辰九月辛夘十月甲子十二月甲子';
+  const han = original + '徳合與赦願所㑹之辰諸事不忌';
+  const clause = DIEU_LE_PHO_CHU_Q10[30];
+  const witness = MUC_NGUON_PHO_CHU_Q10[30];
+  if (
+    CAP_PC31.length !== 8 ||
+    CAP_PC31.map((p) => p.han).join('') !== original ||
+    CAP_PC31.map((p) => p.thangHan).join(',') !== '2,4,6,7,8,9,10,12' ||
+    clause?.ma !== 'Q10:PHO_CHU_31' ||
+    clause.trangHan.join(',') !== '77a' ||
+    clause.trangViet !== 837 ||
+    clause.nguyenVanHan !== han ||
+    witness?.ma !== clause.ma ||
+    witness.trangThai !== 'DA_DOI_CHIEU_VIET_HAN'
+  )
+    throw new Error(
+      'Q10 PC31: tám cặp tháng CanChi hoặc điều kiện Đức/Xá/Nguyện không khớp nguyên thư',
+    );
+}
+
+export function doiChieuPC31UngVienThangAmThienVan(
+  ngayDanSu: NgayDanSu,
+  muiGio: string,
+  lich: LichThangAmNguon,
+): Readonly<UngVienThangAmThienVanPC31> {
+  kiemTraNguonPC31KhongTuMo();
+  const canChiNgay = tinhCanChiNgay(ngayDanSu);
+  const thangAmHienDai = tinhThangAmTuSocDongChi(ngayDanSu, muiGio, lich);
+  if (
+    thangAmHienDai.ngayDanSu !== ngayDanSu ||
+    thangAmHienDai.duocXacNhanThangGocQ10PC31 !== false ||
+    thangAmHienDai.duocKetLuanNgay !== false
+  )
+    throw new Error('Q10 PC31: chứng cứ thiên văn bị mạo danh quy tắc nguyên thư');
+  const dayMatches = CAP_PC31.filter((x) => x.can === canChiNgay.can && x.chi === canChiNgay.chi);
+  const monthCandidates =
+    thangAmHienDai.laThangNhuan === false && thangAmHienDai.thang !== null
+      ? dayMatches.filter((x) => x.thangHan === thangAmHienDai.thang).map((x) => x.han)
+      : [];
+  return {
+    phamVi: 'PC31_THANG_AM_HIEN_DAI_CHI_LA_UNG_VIEN_KHONG_PHO_CHU',
+    maKhoan: 'Q10:PHO_CHU_31',
+    ngayDanSu,
+    canChiNgay,
+    thangAmHienDai,
+    cacCapTrungCanChiNgay: dayMatches.map((x) => x.han),
+    cacCapTrungUngVienThangHienDai: monthCandidates,
+    coTheXetPhepThangLichHienDai:
+      thangAmHienDai.thang !== null && thangAmHienDai.laThangNhuan === false,
+    tinhTrangThangNguonQ10: 'CHUA_CHUNG_NHAN_THANG_GOC_Q10_DAC_BIET_THANG_NHUAN',
+    tinhTrangDucHopXaNguyen: 'CHUA_CO_ORACLE_DONG_HOI',
+    duocXacNhanKhopQuyTacPC31: false,
+    duocBoTatCaKy: false,
     duocKetLuanNgay: false,
   };
 }
