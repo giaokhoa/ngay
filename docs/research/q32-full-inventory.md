@@ -96,3 +96,7 @@ Các source vectors hiện production được khóa trong:
 ## Giáp Dần–Mậu Ngọ 5×12 ô (01/12/2026)
 
 [Ảnh Tập II PDF676–677/in673–674 và Hán WYG_031-23b..25b](d2-q32-hours-51-55-bilingual-source.md): 60 ô/5 五不, Hán 57 tên liền, hai tách bố cục và dị chữ Ất Mão–Dậu **王堂 ≠ 玉堂** (Việt Ngọc Đường). Giữ source distinction, không tự sửa Hán. Tổng **55/60 hàng, 660/720 ô hẹp**, chưa xếp hạng ngày/giờ.
+
+## Năm ngày cuối Kỷ Mùi–Quý Hợi: hoàn tất 60/60 hàng ở phạm vi hẹp (01/12/2026)
+
+[Ảnh Tập II PDF678–679/in675–676 và Hán WYG_031-25b..28a](d2-q32-hours-56-60-bilingual-source.md): thêm 60 ô Thần giờ/7 五不, Hán 53 tên liền, 6 tên tách, 1 Canh Thân–Mùi **thiếu 玉堂** so Việt Ngọc Đường. **Tổng duy nhất 60/60 hàng và 720/720 ô hẹp**; các mốc thấp hơn phía trên là lịch sử; chưa kiểm đầy đủ Lộc/Mã/Hình/Không và điều kiện ngày/giờ tốt. Q10 0/31 full-day oracle; D2.4/D4 vẫn PARTIAL.
