@@ -27,3 +27,5 @@
 ## Điều kiện tháo chặn
 
 Phải đối chiếu **ảnh** ngày Thổ Vượng dụng sự và nhãn “後” ở ít nhất một Nguyệt biểu Q20–31 tại ranh mùa, kiểm thêm ngữ cảnh Q1 về ngày 18 trước Lập, đối chiếu trực tiếp hai bản Việt/Hán tại những hàng ngày liên quan, tìm fixtures **không suy từ chính implementation**, rồi cập nhật hợp đồng Q5/kiểm thử theo thứ tự roadmap. **Không suy chỉ từ chữ “sau”** rằng tất cả 18 ngày hoặc chỉ 17 ngày đã chắc chắn là nguồn đúng; chưa đạt gate D4, không gắn nhãn ngày tốt.
+
+**D4/D8 public replay 01/12/2026:** [Một Q10/Q11 bundle trả ranh Q1/Q5 và nguyên nhân chưa đủ chứng cứ cho §§53/68/69/70, ngày→việc và việc→ngày cùng chứng cứ, có HTTP/web anti-tamper](d4-q5-after-earth-source-day-replay.md). Chỉ source explanation, không mở Yi/Ji.

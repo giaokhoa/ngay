@@ -2,6 +2,10 @@ import {
   lapGioiHanNguonBatTuongQ4TheoNgay,
   GioiHanNguonBatTuongQ4TheoNgay,
 } from '../factors/q4-bat-tuong-12-original-han-months';
+import {
+  ChungCuRanhSauThoVuongQ5,
+  xetRanhSauThoVuongNguonQ5,
+} from '../factors/q5-mau-thuong-after-earth-source';
 import { DungSuService } from '../activities/activities.service';
 import { TinhLichService } from '../calendar/calendar.service';
 import { NgayDanSu, soSanhNgayDanSu } from '../calendar/civil-date';
@@ -131,6 +135,8 @@ export interface BoChungCuQ10Q11TheoNgay {
   phuDinhNghiMuaVuQ11: readonly ChungCuPhuDinhNghiMuaVuQ11[];
   /** Q11 §27 disputed Q4 source cells, not a source-approved positive Yi. */
   gioiHanBatTuongQ4: GioiHanNguonBatTuongQ4TheoNgay | null;
+  /** Q5 母倉: Q1's 18-day window is known, but 土王後 day predicate is UNKNOWN. */
+  ranhMauThuongQ5: ChungCuRanhSauThoVuongQ5;
   /** Source of the Q11 lunar-day rule match: new moon on LOCAL civil date. */
   ngayAm: Readonly<ChungCuNgayAmQ11>;
   /** Q1 four 18-day periods, existing project civil-date convention. */
@@ -210,6 +216,14 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
     dangThoVuong,
     khoangThoVuong,
   };
+  // Reuse the very same Q1 intervals already computed above; this is
+  // a source *explanation*, never a second date evaluator or Yi result.
+  const ranhMauThuongQ5 = xetRanhSauThoVuongNguonQ5(ngayDanSu, muiGio, {
+    tinhCacKhoangThoVuong: () => khoangThoVuong,
+  });
+  if (ranhMauThuongQ5.dangThoVuongQ1 !== dangThoVuong) {
+    throw new Error('Q1/Q5 không thống nhất mốc Thổ Vượng tại ngày nguồn');
+  }
   const q11 = lapChiMucChungCuNguonQ11(
     nguonQuyTac,
     sourceFactors,
@@ -249,6 +263,7 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
     khoangTietNguonQ11,
     phuDinhNghiMuaVuQ11,
     gioiHanBatTuongQ4,
+    ranhMauThuongQ5,
     ngayAm,
     thoVuong,
     soLanTinhYeuToNgay: 1,

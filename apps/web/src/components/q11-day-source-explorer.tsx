@@ -12,6 +12,7 @@ import type {
   KhoangTietNguonQ11Api,
   PhuDinhNghiMuaVuQ11Api,
   GioiHanBatTuongQ4Api,
+  RanhMauThuongQ5Api,
 } from '../api/book';
 
 type MucNguonQ11 = { maMucNguon: string; tieuDeHan: string };
@@ -215,6 +216,41 @@ export function ChungCuPhuDinhNghiMuaVuQ11({
       <p>
         Không khớp một mệnh đề Nghi không có nghĩa ngày xấu; khớp điều kiện cần cũng không có nghĩa
         ngày tốt. Quyển 10 chưa đủ phép cân để kết luận.
+      </p>
+    </div>
+  );
+}
+
+/** Exact Q1 18-day boundary vs Q5 "土王後": no full Yi/Ji oracle. */
+export function ChungCuRanhMauThuongQ5({
+  chungCu,
+}: {
+  chungCu: RanhMauThuongQ5Api | null | undefined;
+}) {
+  if (!chungCu) return null;
+  const names = {
+    NGOAI_18_NGAY_THO_VUONG: 'Ngoài khoảng 18 ngày Thổ Vượng Q1',
+    NGAY_DAU_18_NGAY: 'Đúng ngày đầu của 18 ngày Thổ Vượng Q1',
+    SAU_NGAY_DAU_TRUOC_LAP: 'Sau ngày đầu nhưng chưa đến ngày Lập',
+    NGAY_LAP: 'Đúng ngày Lập, hết 18 ngày Thổ Vượng Q1',
+  } as const;
+  return (
+    <div className="lk-q11-seasonal-source" role="note">
+      <strong>Mẫu Thương Q5: ranh “sau Thổ Vượng” chưa có oracle ngày</strong>
+      <p>
+        Dữ kiện lịch Q1: {names[chungCu.vungRanh]}.{' '}
+        {chungCu.ngayBatDau && chungCu.ngayLap
+          ? 'Khoảng [ngày đầu, ngày Lập): ' + chungCu.ngayBatDau + ' đến trước ' + chungCu.ngayLap
+          : 'Ngày này ngoài bốn khoảng nguồn lịch 18 ngày.'}
+      </p>
+      <p>
+        Việt Tập I trang in 415–416 (PDF 422–423) ghi “Sau Thổ vượng”; Hán Quyển 5 WYG_005-26b–27a
+        ghi <span lang="zh-Hant">土王後</span>. Dấu <strong>đang Thổ Vượng</strong> của code lịch
+        không tự chứng minh đúng ngày “sau” mà sách dùng.
+      </p>
+      <p>
+        Điều kiện Nên <span lang="zh-Hant">母倉</span> của Quyển 11 chưa đủ chứng cứ. Đây không phải
+        khuyến nghị ngày, cũng không phải lời kết luận ngày tốt hoặc ngày xấu.
       </p>
     </div>
   );
@@ -578,6 +614,7 @@ export function TraChungCuNguonQ11TheoNgay({ muc }: { muc: readonly MucNguonQ11[
                 <ChungCuKhoangTietNguonQ11 chungCu={ketQua.chiTietMucDaChon.khoangTietNguonQ11} />
                 <ChungCuPhuDinhNghiMuaVuQ11 chungCu={ketQua.chiTietMucDaChon.phuDinhNghiMuaVuQ11} />
                 <ChungCuGioiHanBatTuongQ4 chungCu={ketQua.chiTietMucDaChon.gioiHanBatTuongQ4} />
+                <ChungCuRanhMauThuongQ5 chungCu={ketQua.chiTietMucDaChon.ranhMauThuongQ5} />
                 <ChungCuLienHePhamViQ10Q11
                   lienHe={ketQua.chiTietMucDaChon.lienHeNguonQ10TheoViecCon}
                 />

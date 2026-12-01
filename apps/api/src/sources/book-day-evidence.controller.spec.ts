@@ -2346,6 +2346,55 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
       ]);
       expect(data.duocKetLuanNgay).toBe(false);
     }
+    // Same HTTP endpoint, four original Q11 uses of Q5 母倉.
+    // The Q1 boundary fact is visible, but 土王後 has no day oracle.
+    for (const [date, region] of [
+      ['2026-04-16', 'NGOAI_18_NGAY_THO_VUONG'],
+      ['2026-04-17', 'NGAY_DAU_18_NGAY'],
+      ['2026-04-18', 'SAU_NGAY_DAU_TRUOC_LAP'],
+      ['2026-05-05', 'NGAY_LAP'],
+    ] as const) {
+      const id = date === '2026-04-17' ? 'Q11:SECTION_70' : 'Q11:SECTION_53';
+      const response = await fetch(
+        base +
+          '/book/volumes/11/day-source-evidence?ngayDanSu=' +
+          date +
+          '&maMucNguon=' +
+          encodeURIComponent(id),
+      );
+      expect(response.status).toBe(200);
+      const book = (await response.json()) as ReturnType<
+        ChungCuNguonQ11CongKhaiController['xemChungCuNgay']
+      >;
+      expect(book.chiTietMucDaChon?.ranhMauThuongQ5).toMatchObject({
+        ngay: date,
+        vungRanh: region,
+        maChan: 'Q5_MAU_THUONG_THO_VUONG_HAU_CHUA_KHOA',
+        ketQuaMenhDeMauThuong: 'CHUA_DU_CHUNG_CU',
+        duocPhepGhiNhanNhanToQ11: false,
+        duocPhepKetLuanNgay: false,
+      });
+      expect(
+        book.chiTietMucDaChon?.nenNguonTungRule.some((trace) => trace.maYeuTo === 'MAU_THUONG'),
+      ).toBe(false);
+      expect(book.ketQuaLuanSachTheoMuc?.phoChu.loai).toBe('CHUA_KET_LUAN');
+      expect(book.duocKetLuanNgay).toBe(false);
+      expect(book).not.toHaveProperty('ngayTot');
+      expect(book).not.toHaveProperty('ngayXau');
+    }
+    for (const id of ['Q11:SECTION_27', 'Q11:SECTION_52', 'Q11:SECTION_72']) {
+      const unrelated = await fetch(
+        base +
+          '/book/volumes/11/day-source-evidence?ngayDanSu=2026-04-17&maMucNguon=' +
+          encodeURIComponent(id),
+      );
+      expect(unrelated.status).toBe(200);
+      const body = (await unrelated.json()) as ReturnType<
+        ChungCuNguonQ11CongKhaiController['xemChungCuNgay']
+      >;
+      expect(body.chiTietMucDaChon?.ranhMauThuongQ5).toBeNull();
+    }
+
     // Actual Nest HTTP Q11 §27: three SOURCE-locked counterexamples
     // (a June forbidden pair, Hán malformed graph and a Việt-only pair).
     // Source text/status is exposed, never a whole-day Yi/Ji.

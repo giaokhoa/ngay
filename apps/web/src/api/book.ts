@@ -481,6 +481,76 @@ export interface QuanHeCanChiNguonPC09PC11Api {
 }
 
 /** Proof only that a seasonal Yi CANNOT match when a necessary predicate fails. */
+/** Q5 母倉: source-day-boundary reason from ONE shared Q1/Q11 bundle. */
+export interface RanhMauThuongQ5Api {
+  ngay: string;
+  vungRanh: 'NGOAI_18_NGAY_THO_VUONG' | 'NGAY_DAU_18_NGAY' | 'SAU_NGAY_DAU_TRUOC_LAP' | 'NGAY_LAP';
+  ngayBatDau: string | null;
+  ngayLap: string | null;
+  dangThoVuongQ1: boolean;
+  daQuaNgayBatDau: boolean;
+  maChan: 'Q5_MAU_THUONG_THO_VUONG_HAU_CHUA_KHOA';
+  ketQuaMenhDeMauThuong: 'CHUA_DU_CHUNG_CU';
+  duocPhepGhiNhanNhanToQ11: false;
+  duocPhepKetLuanNgay: false;
+}
+
+/**
+ * Client rejects fake source claims and wrong Q11 scope, including
+ * the easy-to-miss first of the 18 Q1 civil days. The API crosschecks
+ * the precise IANA Q1 calculation; the UI never recomputes ephemerides.
+ */
+export function kiemTraRanhMauThuongQ5(
+  maMucNguon: string,
+  ngayDanSu: string,
+  proof: RanhMauThuongQ5Api | null,
+): boolean {
+  const scope = ['Q11:SECTION_53', 'Q11:SECTION_68', 'Q11:SECTION_69', 'Q11:SECTION_70'];
+  if (!scope.includes(maMucNguon)) return proof === null;
+  if (
+    !proof ||
+    proof.ngay !== ngayDanSu ||
+    proof.maChan !== 'Q5_MAU_THUONG_THO_VUONG_HAU_CHUA_KHOA' ||
+    proof.ketQuaMenhDeMauThuong !== 'CHUA_DU_CHUNG_CU' ||
+    proof.duocPhepGhiNhanNhanToQ11 !== false ||
+    proof.duocPhepKetLuanNgay !== false
+  )
+    return false;
+  if (proof.vungRanh === 'NGOAI_18_NGAY_THO_VUONG') {
+    return (
+      proof.ngayBatDau === null &&
+      proof.ngayLap === null &&
+      proof.dangThoVuongQ1 === false &&
+      proof.daQuaNgayBatDau === false
+    );
+  }
+  const d = (day: string) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return NaN;
+    const t = Date.parse(day + 'T00:00:00Z');
+    return Number.isFinite(t) && new Date(t).toISOString().slice(0, 10) === day
+      ? t / 86400000
+      : NaN;
+  };
+  if (!proof.ngayBatDau || !proof.ngayLap) return false;
+  const n = d(ngayDanSu);
+  const start = d(proof.ngayBatDau);
+  const lap = d(proof.ngayLap);
+  if (![n, start, lap].every(Number.isFinite) || lap - start !== 18) return false;
+  if (proof.vungRanh === 'NGAY_LAP') {
+    return n === lap && !proof.dangThoVuongQ1 && !proof.daQuaNgayBatDau;
+  }
+  if (proof.vungRanh === 'NGAY_DAU_18_NGAY') {
+    return n === start && proof.dangThoVuongQ1 && !proof.daQuaNgayBatDau;
+  }
+  return (
+    proof.vungRanh === 'SAU_NGAY_DAU_TRUOC_LAP' &&
+    n > start &&
+    n < lap &&
+    proof.dangThoVuongQ1 &&
+    proof.daQuaNgayBatDau
+  );
+}
+
 /** Original Q4 month/CanChi source dispute or explicit ban; not a date verdict. */
 export interface GioiHanBatTuongQ4Api {
   maMucNguon: 'Q11:SECTION_27';
@@ -773,6 +843,7 @@ export interface ChungCuNgayQ11Api {
         khoangTietNguonQ11: KhoangTietNguonQ11Api | null;
         phuDinhNghiMuaVuQ11?: PhuDinhNghiMuaVuQ11Api | null;
         gioiHanBatTuongQ4?: GioiHanBatTuongQ4Api | null;
+        ranhMauThuongQ5?: RanhMauThuongQ5Api | null;
         lienHeNguonQ10TheoViecCon: readonly QuanHeNguonPhamViQ10Q11Api[];
         lienHeKhongChuNenPC09PC11: readonly QuanHeCanChiNguonPC09PC11Api[];
         chungNhanTronMenhDeNguon: ChungNhanTronMenhDeNguonQ11Api | null;
@@ -2209,6 +2280,13 @@ export async function layChungCuNguonQ11TheoNgay(
           ) ||
             result.mucCoKhoangTiet.find((x) => x.maMucNguon === result.chiTietMucDaChon!.maMucNguon)
               ?.ketQuaKhoang !== result.chiTietMucDaChon.khoangTietNguonQ11.ketQuaKhoang)))) ||
+    (result.chiTietMucDaChon &&
+      result.chiTietMucDaChon.ranhMauThuongQ5 !== undefined &&
+      !kiemTraRanhMauThuongQ5(
+        result.chiTietMucDaChon.maMucNguon,
+        ngayDanSu,
+        result.chiTietMucDaChon.ranhMauThuongQ5,
+      )) ||
     (result.chiTietMucDaChon &&
       result.chiTietMucDaChon.gioiHanBatTuongQ4 !== undefined &&
       !kiemTraGioiHanBatTuongQ4(

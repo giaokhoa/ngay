@@ -1,4 +1,8 @@
 import { lapGioiHanNguonBatTuongQ4TheoNgay } from '../factors/q4-bat-tuong-12-original-han-months';
+import {
+  xetRanhSauThoVuongNguonQ5,
+  NGUON_MAU_THUONG_Q5,
+} from '../factors/q5-mau-thuong-after-earth-source';
 import { CanChi } from '../calendar/domain/sexagenary-cycle';
 import { TinhLichService } from '../calendar/calendar.service';
 import { QUY_TAC_NHAP_HOC } from '../activities/nhap-hoc-rules';
@@ -149,6 +153,20 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
   if (JSON.stringify(bundle.gioiHanBatTuongQ4) !== JSON.stringify(expectedBatTuongQ4)) {
     throw new Error('Q4/Q11 nguồn Bất Tương bị giả lý do hoặc mệnh đề Nên chưa được phép');
   }
+  // Source-only Q5 day-boundary proof MUST be replayable from this
+  // authenticated Q1 calendar bundle. A forged source-positive Yi
+  // cannot be inserted into the existing Q11 day query.
+  const expectedQ5 = xetRanhSauThoVuongNguonQ5(thoVuong.ngayDanSu, thoVuong.muiGio, {
+    tinhCacKhoangThoVuong: () => thoVuong.khoangThoVuong,
+  });
+  if (
+    JSON.stringify(bundle.ranhMauThuongQ5) !== JSON.stringify(expectedQ5) ||
+    expectedQ5.dangThoVuongQ1 !== thoVuong.dangThoVuong ||
+    expectedQ5.maChan !== NGUON_MAU_THUONG_Q5.maChan ||
+    expectedQ5.duocPhepGhiNhanNhanToQ11 !== false ||
+    expectedQ5.duocPhepKetLuanNgay !== false
+  )
+    throw new Error('Q5 Mẫu Thương bị giả ranh sau Thổ Vượng hoặc cấp phép luận ngày');
   const expectedSeasonalNecessary = phuDinhNghiMuaVuQ11TheoNguon(
     bundle.khoangTietNguonQ11,
     canChiNgay,
