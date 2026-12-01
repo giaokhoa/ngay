@@ -173,9 +173,17 @@ describe('D4 一個原書 kernel: 4 source-only compound 又…與…併者 clau
           const isTianenJoined =
             row.maMucNguon === 'Q11:SECTION_06' || row.maMucNguon === 'Q11:SECTION_12';
           expect(cert.daKhoaVanBanHaiChungBan).toBe(true);
-          expect(cert.cacMenhDeNen.at(-1)!.ketQuaDieuKien).toBe(
-            isTianenJoined && tianenAbsent ? 'KHONG_KHOP_DIEU_KIEN' : 'CHUA_DU_CHUNG_CU',
-          );
+          if (isTianenJoined) {
+            expect(cert.cacMenhDeNen.at(-1)!.ketQuaDieuKien).toBe(
+              tianenAbsent ? 'KHONG_KHOP_DIEU_KIEN' : 'CHUA_DU_CHUNG_CU',
+            );
+          } else {
+            // All absence of B-side members may disprove 9/46, but never
+            // a positive Yi; grammar AST itself stays UNKNOWN.
+            expect(['KHONG_KHOP_DIEU_KIEN', 'CHUA_DU_CHUNG_CU']).toContain(
+              cert.cacMenhDeNen.at(-1)!.ketQuaDieuKien,
+            );
+          }
           expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(
             [...cert.cacMenhDeNen, ...cert.cacMenhDeKy].every(
               (c) => c.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU',

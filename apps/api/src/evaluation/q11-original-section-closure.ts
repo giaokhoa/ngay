@@ -3958,6 +3958,57 @@ function chungNhanDieuKien(
   }
   if (
     item.loai === 'CHUA_KHOA' &&
+    (item.maDieuKienNguon === 'Q11:SECTION_09:JOINED_YI' ||
+      item.maDieuKienNguon === 'Q11:SECTION_46:CONJUNCTIVE_YI')
+  ) {
+    // Q11 WYG_011-8a/19a, VN I p846/856: 又 A 與 B 併者.
+    // Each entire B group is a NECESSARY grouped operand. The
+    // original does not specify AND versus OR WITHIN B, so we can
+    // only rule out the whole joined Yi when EVERY B member is
+    // independently proved absent. Never infer a positive Yi.
+    const is09 = item.maDieuKienNguon === 'Q11:SECTION_09:JOINED_YI';
+    const maMucNguon = is09 ? 'Q11:SECTION_09' : 'Q11:SECTION_46';
+    const expectedSource = is09
+      ? '又月恩四相時徳吉期天喜與驛馬天馬併者'
+      : '又收日母倉六合五富天倉與月徳四相時徳開日併者';
+    const before = is09
+      ? ['月恩', '四相', '時徳', '吉期', '天喜']
+      : ['收日', '母倉', '六合', '五富', '天倉'];
+    const after = is09 ? ['驛馬', '天馬'] : ['月徳', '四相', '時徳', '開日'];
+    const group = layCauGhepNguonQ11(maMucNguon);
+    const original = layNguyenVanHanMucQ11(maMucNguon);
+    if (
+      group.length !== 1 ||
+      group[0]?.chuHanNguon !== expectedSource ||
+      group[0]?.nhomTruoc.chuHan !== before.join('') ||
+      group[0]?.nhomSau.chuHan !== after.join('') ||
+      JSON.stringify(group[0]?.nhomTruoc.cacThanhPhanHan) !== JSON.stringify(before) ||
+      JSON.stringify(group[0]?.nhomSau.cacThanhPhanHan) !== JSON.stringify(after) ||
+      item.chuHan !== expectedSource ||
+      !original?.nenHan?.includes(expectedSource)
+    ) {
+      throw new Error('Q11 nhóm Nghi ghép §9/§46 bị đổi nguồn hoặc cách phân nhóm');
+    }
+    const necessary: readonly (boolean | undefined)[] = is09
+      ? [
+          chungNhanDungYeuToNguon(MaYeuTo.DICH_MA, context),
+          chungNhanDungYeuToNguon(MaYeuTo.THIEN_MA, context),
+        ]
+      : [
+          chungNhanDungYeuToNguon(MaYeuTo.NGUYET_DUC, context),
+          chungNhanDungYeuToNguon(MaYeuTo.TU_TUONG, context),
+          chungNhanDungYeuToNguon(MaYeuTo.THOI_DUC, context),
+          trucNgay === undefined ? undefined : trucNgay === ThapNhiTruc.KHAI,
+        ];
+    return {
+      ...item,
+      ketQuaDieuKien: necessary.every((x) => x === false)
+        ? 'KHONG_KHOP_DIEU_KIEN'
+        : 'CHUA_DU_CHUNG_CU',
+    };
+  }
+  if (
+    item.loai === 'CHUA_KHOA' &&
     (item.maDieuKienNguon === 'Q11:SECTION_06:JOINED_YI' ||
       item.maDieuKienNguon === 'Q11:SECTION_12:JOINED_YI')
   ) {

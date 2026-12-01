@@ -433,6 +433,7 @@ describe('D4 three COMPLETE bilingual Q11 original-source sections through ONE m
       'Q11:SECTION_05', // own original Yi with extra 月空/解神
       'Q11:SECTION_06', // source-negative joined Yi; never Q10 positive permission
       'Q11:SECTION_07',
+      'Q11:SECTION_09', // both Q6 驛馬/天馬 absent; joined Yi FALSE, never Q10 Yi
       'Q11:SECTION_10',
       'Q11:SECTION_11',
       'Q11:SECTION_12', // Q5 Tianen absent disproves only joined clause
