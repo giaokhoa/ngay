@@ -44,6 +44,7 @@ import { layCauGhepNguonQ11 } from './q11-compound-source-proposition';
 import { layCauNguonCoPhamViQ11 } from './q11-source-proposition';
 import { canhBaoNguPhapNguonQ11, layDauHieuNguPhapHanMucQ11 } from './q11-original-grammar-ledger';
 import { docBieuThucDieuKienNguon, KetQuaDieuKienNguon } from './source-condition';
+import { doiChieuTuKichNguonQ5 } from '../factors/q5-four-strikes-military-source';
 import {
   chungNhanViTriGocQ4ChoQuanSuQ11,
   type ViTriGocQuanSuQ4,
@@ -184,7 +185,8 @@ const NGUON_KY_XAY_DUNG_Q11: readonly MenhDeGocQ11[] = Object.freeze([
 
 /** Source-only military Ji, exact original Q11 §§20/21; §22 alone has 閉日
  * immediately after 收日. No production military vertical; military-only
- * identities with no VERIFIED Q4/Q5/Q6 day method stay CHUA_KHOA. */
+ * 四擊 has Q5 seasonal Ji oracle; the remaining unverified military names
+ * retain CHUA_KHOA, never treated as the absence of a taboo. */
 const NGUON_KY_QUAN_SU_Q11: readonly MenhDeGocQ11[] = Object.freeze([
   { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
   { chuHan: '平日', loai: 'TRUC', truc: ThapNhiTruc.BINH },
@@ -3795,6 +3797,23 @@ function chungNhanDieuKien(
         { loai: 'CHUA_KHOA', maDieuKienNguon: item.maDieuKienNguon },
         {},
       ),
+    };
+  }
+  if (
+    item.loai === 'CHUA_KHOA' &&
+    item.chuHan === '四擊' &&
+    item.maDieuKienNguon === 'Q11:MILITARY:四擊'
+  ) {
+    // Q5 四擊: exact Xuân Tuất / Hạ Sửu / Thu Thìn / Đông Mùi,
+    // Việt Tập I 430–431 & Hán WYG_005-38b..39a; JI source leaf ONLY.
+    // A result here never grants a Q10 annotation or date-selection verdict.
+    return {
+      ...item,
+      ketQuaDieuKien: doiChieuTuKichNguonQ5(
+        context?.chiThangTheoTiet,
+        context?.canChiNgay?.chi,
+        context?.tietKhiDoiChiThangTrongNgay?.length === 0 ? false : undefined,
+      ).ketQuaDieuKien,
     };
   }
   if (item.loai === 'CHUA_KHOA') {
