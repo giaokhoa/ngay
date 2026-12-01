@@ -19,6 +19,26 @@ const lich = new TinhLichService(solar, new TinhThoVuongService(solar));
 const yeuTo = new TinhYeuToNgayService();
 const quyTac = new DungSuService();
 const tz = 'Asia/Ho_Chi_Minh';
+// Q5 original Tianen list (Việt Tập I p404–405, Hán WYG_005-18b..19a).
+// Independently handwritten oracle; not computed from production factors.
+const THIEN_AN_CO_DINH = new Set([
+  'GIAP:TY',
+  'AT:SUU',
+  'BINH:DAN',
+  'DINH:MAO',
+  'MAU:THIN',
+  'KY:MAO',
+  'CANH:THIN',
+  'TAN:TI',
+  'NHAM:NGO',
+  'QUY:MUI',
+  'KY:DAU',
+  'CANH:TUAT',
+  'TAN:HOI',
+  'NHAM:TY',
+  'QUY:SUU',
+]);
+
 const bundle = (date: string, zone = tz) =>
   lapBoChungCuNguonQ10Q11TheoNgay(date, zone, lich, yeuTo, quyTac);
 
@@ -129,13 +149,14 @@ describe('D4 一個原書 kernel: 4 source-only compound 又…與…併者 clau
     expect(layCauGhepNguonQ11('Q11:SECTION_64')).toEqual([]);
   });
 
-  it('365 ngày: cả bốn câu vẫn UNKNOWN riêng, không thăng thành Nên dù tháng/Trực/yếu tố đã tính', () => {
+  it('365 ngày: bốn câu giữ nguyên ngữ pháp, §§6/12 chỉ phủ định Nghi khi vắng Thiên Ân', () => {
     for (let i = 0; i < 365; i++) {
       const date = congNgayDanSu('2026-01-01', i);
       const b = bundle(date);
       const compound = b.q11.theoMuc.filter((row) => row.menhDeToHop.length > 0);
       expect(compound.map((row) => row.maMucNguon)).toEqual(expected.map((x) => x.ma));
       expect(b.soLanTinhYeuToNgay).toBe(1);
+      const day = lich.tinhCanChiNgay(date);
       for (const row of compound) {
         expect(row.menhDeToHop).toEqual(layCauGhepNguonQ11(row.maMucNguon));
         expect(row.menhDeToHop[0]?.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
@@ -144,16 +165,23 @@ describe('D4 一個原書 kernel: 4 source-only compound 又…與…併者 clau
             row.maMucNguon,
           )
         ) {
-          // All four compound headings now have original TEXT certificates,
-          // but the joined 又…與…併者 Yi STILL stays UNKNOWN, never raw Yi.
-          expect(row.chungNhanTronMenhDeNguon).toMatchObject({
-            daKhoaVanBanHaiChungBan: true,
-            daKhoaToanBoMucQ11TrongNgay: false,
-            duocKetLuanNgay: false,
-          });
-          expect(row.chungNhanTronMenhDeNguon?.cacMenhDeNen.at(-1)?.ketQuaDieuKien).toBe(
-            'CHUA_DU_CHUNG_CU',
+          // Grammar AST stays UNKNOWN for all four. But §6/12 Q5's
+          // necessary 天恩 member can refute only the ORIGINAL joined Yi
+          // when it is absent; this NEVER authorizes an annotated Yi.
+          const cert = row.chungNhanTronMenhDeNguon!;
+          const tianenAbsent = !THIEN_AN_CO_DINH.has(day.can + ':' + day.chi);
+          const isTianenJoined =
+            row.maMucNguon === 'Q11:SECTION_06' || row.maMucNguon === 'Q11:SECTION_12';
+          expect(cert.daKhoaVanBanHaiChungBan).toBe(true);
+          expect(cert.cacMenhDeNen.at(-1)!.ketQuaDieuKien).toBe(
+            isTianenJoined && tianenAbsent ? 'KHONG_KHOP_DIEU_KIEN' : 'CHUA_DU_CHUNG_CU',
           );
+          expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(
+            [...cert.cacMenhDeNen, ...cert.cacMenhDeKy].every(
+              (c) => c.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU',
+            ),
+          );
+          expect(cert.duocKetLuanNgay).toBe(false);
         } else {
           expect(row.chungNhanTronMenhDeNguon).toBeNull();
         }
