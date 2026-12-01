@@ -23,6 +23,14 @@ function sample(conTro?: string) {
       ngayIso,
       phamVi: 'CHUNG_CU_NGUON_CHUA_DU_PHO_CHU',
       chungCuNguon: {
+        trangThaiNguonNgayPC01: {
+          soMucQ11DaKhoaVanBan: 73,
+          soMucQ11DaKhoaDieuKienTrongNgay: 37,
+          soMucQ11ChuaKhoaDieuKienTrongNgay: 36,
+          soMenhDeGocChuaKhoaDieuKienTrongNgay: 66,
+          daKhoaCanCatHungVaNgoaiLeQ10: false,
+          duocQuyetDinhChuNenKy: false,
+        },
         soDieuKienNenNguonKhop: 0,
         soDieuKienKyNguonKhop: 1,
         lyDoChan: ['Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE'],
@@ -66,6 +74,13 @@ describe('D5 web source pagination only; no good-day selection', () => {
       soDieuKienNenNguonKhop: 0,
       soDieuKienKyNguonKhop: 1,
       duocKetLuanNgay: false,
+    });
+    expect(page.dong[0]?.chungCuNguon.trangThaiNguonNgayPC01).toMatchObject({
+      soMucQ11DaKhoaVanBan: 73,
+      soMucQ11DaKhoaDieuKienTrongNgay: 37,
+      soMucQ11ChuaKhoaDieuKienTrongNgay: 36,
+      daKhoaCanCatHungVaNgoaiLeQ10: false,
+      duocQuyetDinhChuNenKy: false,
     });
     expect(page.duocPhepXepHangNgay).toBe(false);
     expect(page.ngayDaDuocChon).toEqual([]);
@@ -165,6 +180,24 @@ describe('D5 web source pagination only; no good-day selection', () => {
       },
       (r: ReturnType<typeof sample>) => {
         r.dong[1]!.chungCuNguon.duocKetLuanNgay = true;
+      },
+      (r: ReturnType<typeof sample>) => {
+        r.dong[1]!.chungCuNguon.trangThaiNguonNgayPC01.soMucQ11DaKhoaVanBan = 72;
+      },
+      (r: ReturnType<typeof sample>) => {
+        r.dong[1]!.chungCuNguon.trangThaiNguonNgayPC01.soMucQ11DaKhoaDieuKienTrongNgay = 74;
+      },
+      (r: ReturnType<typeof sample>) => {
+        r.dong[1]!.chungCuNguon.trangThaiNguonNgayPC01.soMucQ11ChuaKhoaDieuKienTrongNgay = -1;
+      },
+      (r: ReturnType<typeof sample>) => {
+        r.dong[1]!.chungCuNguon.trangThaiNguonNgayPC01.soMenhDeGocChuaKhoaDieuKienTrongNgay = 1;
+      },
+      (r: ReturnType<typeof sample>) => {
+        r.dong[1]!.chungCuNguon.trangThaiNguonNgayPC01.duocQuyetDinhChuNenKy = true;
+      },
+      (r: ReturnType<typeof sample>) => {
+        r.dong[1]!.chungCuNguon.trangThaiNguonNgayPC01.daKhoaCanCatHungVaNgoaiLeQ10 = true;
       },
     ]) {
       const forged = sample();

@@ -59,7 +59,7 @@ describe('D4 Q10 final six source-bridges: 31/31 texts, 0/31 Q10 final annotatio
       '二月甲戌四月丙申六月甲子七月戊申八月庚辰九月辛夘十月甲子十二月甲子徳合與赦願所㑹之辰諸事不忌',
     );
     const source = day('2026-11-29').nguonSauKhoanConLaiQ10;
-    expect(source.pc01).toEqual({
+    expect(source.pc01).toMatchObject({
       maKhoan: 'Q10:PHO_CHU_01',
       trangHanQ10: '73b',
       trangVietQ10: 835,
@@ -210,6 +210,14 @@ describe('D4 Q10 final six source-bridges: 31/31 texts, 0/31 Q10 final annotatio
       const c = b.nguonSauKhoanConLaiQ10;
       expect(c.ngayDanSu).toBe(d);
       expect(c.pc01.soMucQ11ChungNhan).toBe(73);
+      expect(c.pc01.trangThaiNguonTheoNgay.soMucQ11DaKhoaVanBan).toBe(73);
+      expect(
+        c.pc01.trangThaiNguonTheoNgay.soMucQ11DaKhoaDieuKienTrongNgay +
+          c.pc01.trangThaiNguonTheoNgay.soMucQ11ChuaKhoaDieuKienTrongNgay,
+      ).toBe(73);
+      expect(c.pc01.trangThaiNguonTheoNgay.daKhoaCanCatHungVaNgoaiLeQ10).toBe(false);
+      expect(c.pc01.trangThaiNguonTheoNgay.duocQuyetDinhChuNenKy).toBe(false);
+      expect(c.pc01.trangThaiNguonTheoNgay.duDieuKienQ11DeBatDauCanQ10).toBe(false);
       expect(c.pc23.banViet).toBe('BI_LUOC_KHOAN');
       expect(c.pc28.duocPhepBoChuNen).toBe(false);
       expect(c.pc28.duocPhepGhiKy).toBe(false);

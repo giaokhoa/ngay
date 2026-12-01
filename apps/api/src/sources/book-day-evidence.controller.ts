@@ -27,6 +27,7 @@ import { QuanHeNguonCoPhamViQ10Q11 } from '../evaluation/q10-q11-scoped-clause-c
 import { QuanHeNgayKhongChuNenQ10Q11 } from '../evaluation/q10-q11-pc09-pc11-source-day-clauses';
 import { ChungNhanTronMenhDeNguonQ11 } from '../evaluation/q11-original-section-closure';
 import { traChungCuHaiChieuQ11 } from '../evaluation/q11-dual-source-query';
+import type { TomTatNguonNgayPC01 } from '../evaluation/q10-pc01-day-source-readiness';
 import { MUC_NGUON_PHO_CHU_Q10 } from './hiep-ky-q10-pho-chu';
 import { DANH_MUC_73_DUNG_SU_Q11 } from './hiep-ky-q11-73-sections';
 
@@ -69,6 +70,8 @@ export interface MucNguonCoCauPhamViQ11 {
 }
 
 export interface ChungCuNgayNguonQ11CongKhai {
+  /** Source coverage, not Q10 balanced or approved Yi/Ji. */
+  trangThaiNguonNgayPC01: Readonly<TomTatNguonNgayPC01>;
   ngayDanSu: string;
   muiGio: string;
   phamVi: 'CHUNG_CU_NGUON_GOC_Q11_CHUA_PHO_CHU_Q10';
@@ -137,6 +140,7 @@ export interface ChungCuNguonQ11TheoKhoangCongKhai {
 
 /** Each Q11 count is a raw independently matched clause, NOT a date verdict. */
 export interface DauVetNguonQ11TheoNgay {
+  trangThaiNguonNgayPC01: Readonly<TomTatNguonNgayPC01>;
   soDieuKienNenNguonKhop: number;
   soDieuKienKyNguonKhop: number;
   lyDoChan: readonly string[];
@@ -242,7 +246,10 @@ export class ChungCuNguonQ11CongKhaiController {
     };
   }
 
-  private taoDauVetNguonTrangQ11(chiTiet: ChiTietChungCuMucCongKhaiQ11): DauVetNguonQ11TheoNgay {
+  private taoDauVetNguonTrangQ11(
+    chiTiet: ChiTietChungCuMucCongKhaiQ11,
+    pc01: Readonly<TomTatNguonNgayPC01>,
+  ): DauVetNguonQ11TheoNgay {
     if (
       !Number.isInteger(chiTiet.soDieuKienNenNguon) ||
       chiTiet.soDieuKienNenNguon < 0 ||
@@ -251,10 +258,21 @@ export class ChungCuNguonQ11CongKhaiController {
       chiTiet.soDieuKienNenNguon !== chiTiet.nenNguonTungRule.length ||
       chiTiet.soDieuKienKyNguon !== chiTiet.kyNguonTungRule.length ||
       chiTiet.duocKetLuanNgay !== false ||
-      !chiTiet.lyDoChuaDuKetLuan.includes('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE')
+      !chiTiet.lyDoChuaDuKetLuan.includes('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE') ||
+      pc01?.soMucQ11DaKhoaVanBan !== 73 ||
+      !Number.isInteger(pc01.soMucQ11DaKhoaDieuKienTrongNgay) ||
+      !Number.isInteger(pc01.soMucQ11ChuaKhoaDieuKienTrongNgay) ||
+      pc01.soMucQ11DaKhoaDieuKienTrongNgay < 0 ||
+      pc01.soMucQ11ChuaKhoaDieuKienTrongNgay < 0 ||
+      pc01.soMucQ11DaKhoaDieuKienTrongNgay + pc01.soMucQ11ChuaKhoaDieuKienTrongNgay !== 73 ||
+      !Number.isInteger(pc01.soMenhDeGocChuaKhoaDieuKienTrongNgay) ||
+      pc01.soMenhDeGocChuaKhoaDieuKienTrongNgay < pc01.soMucQ11ChuaKhoaDieuKienTrongNgay ||
+      pc01.daKhoaCanCatHungVaNgoaiLeQ10 !== false ||
+      pc01.duocQuyetDinhChuNenKy !== false
     )
       throw new Error('Dấu vết Q11 trang nguồn sai scope hoặc giả quyền phô chú');
     return {
+      trangThaiNguonNgayPC01: pc01,
       soDieuKienNenNguonKhop: chiTiet.soDieuKienNenNguon,
       soDieuKienKyNguonKhop: chiTiet.soDieuKienKyNguon,
       lyDoChan: chiTiet.lyDoChuaDuKetLuan,
@@ -314,7 +332,10 @@ export class ChungCuNguonQ11CongKhaiController {
           ) {
             throw new Error('Cổng một ngày Q10/Q11 thiếu hoặc sai chứng cứ nguồn theo việc');
           }
-          dauVetTheoNgay.set(ngayIso, this.taoDauVetNguonTrangQ11(source.chiTietMucDaChon));
+          dauVetTheoNgay.set(
+            ngayIso,
+            this.taoDauVetNguonTrangQ11(source.chiTietMucDaChon, source.trangThaiNguonNgayPC01),
+          );
           return source.ketQuaLuanSachTheoMuc;
         },
       );
@@ -369,6 +390,15 @@ export class ChungCuNguonQ11CongKhaiController {
       mucQuery,
     );
     const entry = data.theoNgay[0]!;
+    const pc01 = entry.trangThaiNguonNgayPC01;
+    if (
+      pc01.soMucQ11DaKhoaVanBan !== 73 ||
+      pc01.soMucQ11DaKhoaDieuKienTrongNgay !== entry.mucDaKhoaTronNguonQ11.length ||
+      pc01.soMucQ11DaKhoaDieuKienTrongNgay + pc01.soMucQ11ChuaKhoaDieuKienTrongNgay !== 73 ||
+      pc01.daKhoaCanCatHungVaNgoaiLeQ10 !== false ||
+      pc01.duocQuyetDinhChuNenKy !== false
+    )
+      throw new Error('Q10 PC01: số mục Q11 xác minh theo ngày không khớp nguồn gốc');
     const mucCoChungCuTungRule = entry.chiTietMucCoChungCuNguon.map(
       (muc): MucChungCuNguonCongKhaiQ11 => ({
         maMucNguon: muc.maMucNguon,
@@ -454,6 +484,7 @@ export class ChungCuNguonQ11CongKhaiController {
     }
 
     return {
+      trangThaiNguonNgayPC01: pc01,
       ngayDanSu: ngayQuery,
       muiGio,
       phamVi: 'CHUNG_CU_NGUON_GOC_Q11_CHUA_PHO_CHU_Q10',

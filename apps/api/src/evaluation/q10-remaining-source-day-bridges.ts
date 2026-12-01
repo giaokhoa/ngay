@@ -8,6 +8,10 @@ import {
 } from './q10-pc29-pc31-source-candidates';
 import type { BoChungCuQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
 import type { MenhDeDaDoiChieuGocQ11 } from './q11-original-section-closure';
+import {
+  kiemTraNguonQ11TheoNgayTruocPC01,
+  type TrangThaiNguonNgayPC01,
+} from './q10-pc01-day-source-readiness';
 
 type SourceResult = MenhDeDaDoiChieuGocQ11['ketQuaDieuKien'];
 export interface ChungCuSauKhoanQ10ConLai {
@@ -18,7 +22,9 @@ export interface ChungCuSauKhoanQ10ConLai {
     trangHanQ10: '73b';
     trangVietQ10: 835;
     soMucQ11Nguon: 73;
+    /** This 73 means all 73 ORIGINAL Q11 source texts, NOT 73 daily proofs. */
     soMucQ11ChungNhan: 73;
+    trangThaiNguonTheoNgay: Readonly<TrangThaiNguonNgayPC01>;
     thuTu: readonly [
       'TRA_DUNG_SU_NEN_KY_GOC_Q11',
       'CAN_CAT_HUNG_THEO_VIEC_Q10',
@@ -213,6 +219,24 @@ export function doiChieuSauKhoanNguonConLaiQ10TheoNgay(
     )
   )
     throw new Error('Q10 PC01/23/28–31: yêu cầu đủ 73 nguồn Q11 trong một kernel ngày');
+  // PC01's original order requires that an unstable solar-term MONTH
+  // cannot be treated as a stable, day-complete Q11 source. Check the
+  // date-context witness AGAINST the 73 original section statuses.
+  const trangThaiPC01 = kiemTraNguonQ11TheoNgayTruocPC01(b.q11);
+  const giaoTietThang = b.q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0;
+  if (
+    (giaoTietThang &&
+      (trangThaiPC01.soMucQ11DaKhoaDieuKienTrongNgay !== 0 ||
+        trangThaiPC01.mucQ11ChuaKhoaDieuKienTrongNgay.some(
+          (muc) => muc.trangThai !== 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET',
+        ))) ||
+    (!giaoTietThang &&
+      trangThaiPC01.mucQ11ChuaKhoaDieuKienTrongNgay.some(
+        (muc) => muc.trangThai === 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET',
+      ))
+  ) {
+    throw new Error('Q10 PC01: chứng cứ Q11 trọn ngày trái mốc giao tiết lịch nguồn Q10');
+  }
   const rows: ChungCuSauKhoanQ10ConLai['q11LienQuan'][number][] = [];
   for (const m of SIX_Q11) {
     const id = 'Q11:SECTION_' + m.so;
@@ -279,6 +303,7 @@ export function doiChieuSauKhoanNguonConLaiQ10TheoNgay(
       trangVietQ10: 835,
       soMucQ11Nguon: 73,
       soMucQ11ChungNhan: 73,
+      trangThaiNguonTheoNgay: trangThaiPC01,
       thuTu: [
         'TRA_DUNG_SU_NEN_KY_GOC_Q11',
         'CAN_CAT_HUNG_THEO_VIEC_Q10',

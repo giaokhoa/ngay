@@ -67,6 +67,7 @@ describe('D5 public Q11 evidence pages, common source route (no date selection)'
     // Reuses the SAME original one-day Q11 source proof, without a second factor pass.
     const baseline = make().xemChungCuNgay('2028-02-28', tz, 'Q11:SECTION_51');
     expect(first.dong[0]?.chungCuNguon).toEqual({
+      trangThaiNguonNgayPC01: baseline.trangThaiNguonNgayPC01,
       soDieuKienNenNguonKhop: baseline.chiTietMucDaChon!.soDieuKienNenNguon,
       soDieuKienKyNguonKhop: baseline.chiTietMucDaChon!.soDieuKienKyNguon,
       lyDoChan: baseline.chiTietMucDaChon!.lyDoChuaDuKetLuan,
@@ -81,6 +82,60 @@ describe('D5 public Q11 evidence pages, common source route (no date selection)'
       ),
     ).toBe(true);
   }, 90000);
+
+  it('public source pages distinguish 73 bilingual source texts from 0/73 Jie and 37/73 stable-day predicates', async () => {
+    const c = make();
+    const jie = c.xemChungCuNgay('2026-02-04', tz, 'Q11:SECTION_17');
+    const stable = c.xemChungCuNgay('2026-11-29', tz, 'Q11:SECTION_17');
+    expect(jie.trangThaiNguonNgayPC01).toMatchObject({
+      soMucQ11DaKhoaVanBan: 73,
+      soMucQ11DaKhoaDieuKienTrongNgay: 0,
+      soMucQ11ChuaKhoaDieuKienTrongNgay: 73,
+      daKhoaCanCatHungVaNgoaiLeQ10: false,
+      duocQuyetDinhChuNenKy: false,
+    });
+    expect(stable.trangThaiNguonNgayPC01).toMatchObject({
+      soMucQ11DaKhoaVanBan: 73,
+      soMucQ11DaKhoaDieuKienTrongNgay: 37,
+      soMucQ11ChuaKhoaDieuKienTrongNgay: 36,
+      daKhoaCanCatHungVaNgoaiLeQ10: false,
+      duocQuyetDinhChuNenKy: false,
+    });
+    const page = await c.xemTrangChungCuKhoangTheoViec(
+      'Q11:SECTION_17',
+      '2026-02-04',
+      '2026-02-04',
+      tz,
+    );
+    expect(page.dong[0]?.chungCuNguon.trangThaiNguonNgayPC01).toEqual(jie.trangThaiNguonNgayPC01);
+    expect(page.dong[0]?.ketQua.phoChu.loai).toBe('CHUA_KET_LUAN');
+    expect(page.dong[0]?.ketQua.khaNangTuyenChon).toBe('CHUA_THE_KET_LUAN');
+  });
+
+  it('rejects forged PC01 original-text/day counts and any promoted book conclusion', async () => {
+    const c = make();
+    const original = c.xemChungCuNgay('2026-11-29', tz, 'Q11:SECTION_17');
+    const forgeries = [
+      { soMucQ11DaKhoaVanBan: 72 },
+      { soMucQ11DaKhoaDieuKienTrongNgay: 73 },
+      { soMucQ11ChuaKhoaDieuKienTrongNgay: -1 },
+      { soMenhDeGocChuaKhoaDieuKienTrongNgay: 0 },
+      { daKhoaCanCatHungVaNgoaiLeQ10: true },
+      { duocQuyetDinhChuNenKy: true },
+    ];
+    for (const patch of forgeries) {
+      vi.spyOn(c, 'xemChungCuNgay').mockImplementation((date) => ({
+        ...original,
+        ngayDanSu: date!,
+        ketQuaLuanSachTheoMuc: { ...original.ketQuaLuanSachTheoMuc!, ngayIso: date! },
+        trangThaiNguonNgayPC01: { ...original.trangThaiNguonNgayPC01, ...patch },
+      }));
+      await expect(
+        c.xemTrangChungCuKhoangTheoViec('Q11:SECTION_17', '2026-11-29', '2026-11-29', tz),
+      ).rejects.toThrow('Dấu vết Q11 trang nguồn sai scope');
+      vi.restoreAllMocks();
+    }
+  });
 
   it('a source-only section without a legacy activity stays visible and undecided', async () => {
     const page = await make().xemTrangChungCuKhoangTheoViec(
@@ -107,6 +162,7 @@ describe('D5 public Q11 evidence pages, common source route (no date selection)'
     expect(page.dong).toHaveLength(1);
     expect(page.dong[0]?.ketQua).toEqual(day.ketQuaLuanSachTheoMuc);
     expect(page.dong[0]?.chungCuNguon).toEqual({
+      trangThaiNguonNgayPC01: day.trangThaiNguonNgayPC01,
       soDieuKienNenNguonKhop: day.chiTietMucDaChon!.soDieuKienNenNguon,
       soDieuKienKyNguonKhop: day.chiTietMucDaChon!.soDieuKienKyNguon,
       lyDoChan: day.chiTietMucDaChon!.lyDoChuaDuKetLuan,

@@ -6,6 +6,7 @@ import {
 import { NgayDanSu, phanTichNgayDanSu, soSanhNgayDanSu } from '../calendar/civil-date';
 import { DANH_MUC_73_DUNG_SU_Q11 } from '../sources/hiep-ky-q11-73-sections';
 import { lapBoChungCuNguonQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
+import { tomTatNguonNgayPC01, type TomTatNguonNgayPC01 } from './q10-pc01-day-source-readiness';
 import { QuanHeNguonCoPhamViQ10Q11 } from './q10-q11-scoped-clause-crosswalk';
 import { QuanHeNgayKhongChuNenQ10Q11 } from './q10-q11-pc09-pc11-source-day-clauses';
 import { ChungCuKhoangTietNguonQ11 } from './q11-seasonal-source-interval';
@@ -44,6 +45,8 @@ export interface ChungCuNguonTheoNgayQ11 {
   gioiHanBatTuongQ4: GioiHanNguonBatTuongQ4TheoNgay | null;
   /** Q5 Mother Storehouse: Q1 fact is known, but AFTER-earth Yi stays UNKNOWN. */
   ranhMauThuongQ5: ChungCuRanhSauThoVuongQ5;
+  /** Q10 PC01: all 73 source TEXTS exist, fewer source PREDICATES resolve on the day. */
+  trangThaiNguonNgayPC01: Readonly<TomTatNguonNgayPC01>;
   /** Whole original Q11 section source certificates; Q10 remains UNVERIFIED. */
   mucDaKhoaTronNguonQ11: readonly ChungCuTungRuleQ11[];
   /** PC08 original Hán Q10→Q11 §56 link, never applied as an annotation. */
@@ -180,6 +183,9 @@ export function traChungCuHaiChieuQ11(
     chiTietPhuDinhNghiMuaVu: bundle.phuDinhNghiMuaVuQ11,
     gioiHanBatTuongQ4: bundle.gioiHanBatTuongQ4,
     ranhMauThuongQ5: bundle.ranhMauThuongQ5,
+    trangThaiNguonNgayPC01: tomTatNguonNgayPC01(
+      bundle.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay,
+    ),
     mucDaKhoaTronNguonQ11: bundle.q11.theoMuc.filter(
       (row) => row.chungNhanTronMenhDeNguon?.daKhoaToanBoMucQ11TrongNgay === true,
     ),
