@@ -1,6 +1,6 @@
 import { DiaChi } from '../calendar/domain/earthly-branch';
 import { Mua } from '../calendar/domain/season';
-import { tinhMuaTheoChiThang } from '../calendar/season';
+import { doiChieuViTriChiNgayTheoMuaQ5 } from './q5-seasonal-source-condition';
 import { HAN_CORPUS_MANIFEST, KANRIPO_KR3G0051_REVISION } from '../sources/han-source-manifest';
 import { LoaiNguon, ThamChieuNguon } from '../sources/source-reference';
 
@@ -96,13 +96,16 @@ export function doiChieuThuNhatHieuDinhQ5(
       ghiChu: 'WYG_005-34b..37b: 歴例 ... 今從之; giữ đúng bảng hiệu chính, không lấy nhầm 牢日',
     },
   ];
-  if (!chiThang || !chiNgay || daKhoaKhongGiaoTiet !== true) {
-    return { ketQuaDieuKien: 'CHUA_DU_CHUNG_CU', chiThuNhat: null, nguon, duocKetLuanNgay: false };
-  }
-  const chiThuNhat = THU_NHAT_Q5[tinhMuaTheoChiThang(chiThang)];
+  const tinhDuoc = doiChieuViTriChiNgayTheoMuaQ5({
+    maNguon: 'Q5:THU_NHAT',
+    chiThangTheoTiet: chiThang,
+    chiNgay,
+    daKhoaKhongGiaoTietDoiThang: daKhoaKhongGiaoTiet,
+    bangGoc: THU_NHAT_Q5,
+  });
   return {
-    ketQuaDieuKien: chiNgay === chiThuNhat ? 'KHOP_DIEU_KIEN' : 'KHONG_KHOP_DIEU_KIEN',
-    chiThuNhat,
+    ketQuaDieuKien: tinhDuoc.ketQuaDieuKien,
+    chiThuNhat: tinhDuoc.chiKhopMua,
     nguon,
     duocKetLuanNgay: false,
   };

@@ -1,6 +1,6 @@
 import { DiaChi } from '../calendar/domain/earthly-branch';
 import { Mua } from '../calendar/domain/season';
-import { tinhMuaTheoChiThang } from '../calendar/season';
+import { doiChieuViTriChiNgayTheoMuaQ5 } from './q5-seasonal-source-condition';
 import { HAN_CORPUS_MANIFEST, KANRIPO_KR3G0051_REVISION } from '../sources/han-source-manifest';
 import { LoaiNguon, ThamChieuNguon } from '../sources/source-reference';
 
@@ -104,16 +104,17 @@ export function doiChieuQuanNhatKhongDaoQ5(
       ghiChu: 'WYG_005-34b..36a: 官日者春卯夏午秋酉冬子 (今易為/王日), 然細繹其理不如舊說為高',
     },
   ];
-  if (!chiThang || !chiNgay || daKhoaCaNgayKhongGiaoTiet !== true) {
-    return { ketQuaDieuKien: 'CHUA_DU_CHUNG_CU', chiQuanNhat: null, nguon, duocKetLuanNgay: false };
-  }
-  const season = tinhMuaTheoChiThang(chiThang);
-  const chiQuanNhat = CHI_QUAN_NHAT_Q5[season];
-  if (chiQuanNhat === CHI_VUONG_NHAT_KHONG_DUOC_LAY_THE[season])
-    throw new Error('Q5 官日: sai phép tách Quan nhật khỏi Vương nhật');
+  const tinhDuoc = doiChieuViTriChiNgayTheoMuaQ5({
+    maNguon: 'Q5:QUAN_NHAT',
+    chiThangTheoTiet: chiThang,
+    chiNgay,
+    daKhoaKhongGiaoTietDoiThang: daKhoaCaNgayKhongGiaoTiet,
+    bangGoc: CHI_QUAN_NHAT_Q5,
+    bangKhongDuocDongNhat: CHI_VUONG_NHAT_KHONG_DUOC_LAY_THE,
+  });
   return {
-    ketQuaDieuKien: chiNgay === chiQuanNhat ? 'KHOP_DIEU_KIEN' : 'KHONG_KHOP_DIEU_KIEN',
-    chiQuanNhat,
+    ketQuaDieuKien: tinhDuoc.ketQuaDieuKien,
+    chiQuanNhat: tinhDuoc.chiKhopMua,
     nguon,
     duocKetLuanNgay: false,
   };

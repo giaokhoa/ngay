@@ -1,6 +1,6 @@
 import { DiaChi } from '../calendar/domain/earthly-branch';
 import { Mua } from '../calendar/domain/season';
-import { tinhMuaTheoChiThang } from '../calendar/season';
+import { doiChieuViTriChiNgayTheoMuaQ5 } from './q5-seasonal-source-condition';
 import { HAN_CORPUS_MANIFEST, KANRIPO_KR3G0051_REVISION } from '../sources/han-source-manifest';
 import { LoaiNguon, ThamChieuNguon } from '../sources/source-reference';
 
@@ -109,21 +109,17 @@ export function doiChieuTuongNhatNguonQ5(
         'WYG_005-34b..37a, 相日春巳夏申秋亥冬寅 / 民日春午夏酉秋子冬卯; 巳陽...故為相也, 午隂...故為民也',
     },
   ];
-  if (!chiThang || !chiNgay || dayScopeStable !== true) {
-    return {
-      ketQuaDieuKien: 'CHUA_DU_CHUNG_CU',
-      chiTuongNhat: null,
-      nguon,
-      duocKetLuanNgay: false,
-    };
-  }
-  const season = tinhMuaTheoChiThang(chiThang),
-    chiTuongNhat = TUONG_NHAT[season];
-  if (chiTuongNhat === DAN_NHAT_KHONG_LAM_TUONG[season])
-    throw new Error('Q5 相日: sai phép tách Tướng nhật/Dân nhật');
+  const tinhDuoc = doiChieuViTriChiNgayTheoMuaQ5({
+    maNguon: 'Q5:TUONG_NHAT',
+    chiThangTheoTiet: chiThang,
+    chiNgay,
+    daKhoaKhongGiaoTietDoiThang: dayScopeStable,
+    bangGoc: TUONG_NHAT,
+    bangKhongDuocDongNhat: DAN_NHAT_KHONG_LAM_TUONG,
+  });
   return {
-    ketQuaDieuKien: chiNgay === chiTuongNhat ? 'KHOP_DIEU_KIEN' : 'KHONG_KHOP_DIEU_KIEN',
-    chiTuongNhat,
+    ketQuaDieuKien: tinhDuoc.ketQuaDieuKien,
+    chiTuongNhat: tinhDuoc.chiKhopMua,
     nguon,
     duocKetLuanNgay: false,
   };
