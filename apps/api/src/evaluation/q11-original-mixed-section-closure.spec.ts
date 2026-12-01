@@ -445,6 +445,9 @@ describe('D4 three COMPLETE bilingual Q11 original-source sections through ONE m
       'Q11:SECTION_17',
       'Q11:SECTION_18',
       'Q11:SECTION_19',
+      'Q11:SECTION_20', // Q4 兵福/兵寶 source positions both FALSE, not military approval
+      'Q11:SECTION_21',
+      'Q11:SECTION_22',
       'Q11:SECTION_23', // Q6 臨日 + Q5 官/守/相 source predicates
       'Q11:SECTION_24', // own Q4 六儀 positive source
       'Q11:SECTION_25',

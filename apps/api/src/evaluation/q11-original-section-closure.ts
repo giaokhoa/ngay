@@ -4122,10 +4122,18 @@ function chungNhanDieuKien(
     return {
       ...item,
       ...(viTriNguonQ4 ? { viTriNguonQ4 } : {}),
-      ketQuaDieuKien: docBieuThucDieuKienNguon(
-        { loai: 'CHUA_KHOA', maDieuKienNguon: item.maDieuKienNguon },
-        {},
-      ),
+      // Q4 confirms 兵福 at 建, 兵寶 at 除. A certified FALSE
+      // POSITION refutes only the corresponding original Q11 Yi.
+      // A TRUE position does NOT grant a military Yi: enemy and
+      // direction constraints plus Q10 full-day balance are unverified.
+      // viTriNguonQ4.ketQuaNenQuanSuQ11 stays UNKNOWN forever here.
+      ketQuaDieuKien:
+        viTriNguonQ4?.ketQuaViTriQ4 === 'KHONG_KHOP_DIEU_KIEN'
+          ? 'KHONG_KHOP_DIEU_KIEN'
+          : docBieuThucDieuKienNguon(
+              { loai: 'CHUA_KHOA', maDieuKienNguon: item.maDieuKienNguon },
+              {},
+            ),
     };
   }
   const chiMuaNguonMauThuongQ5 =
