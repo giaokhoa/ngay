@@ -1,4 +1,8 @@
 import {
+  NAM_DONG_46_50_Q32,
+  kiemTraNamDong46_50Q32,
+} from '../date-selection/q32-hours-46-50-source';
+import {
   NAM_DONG_41_45_Q32,
   kiemTraNamDong41_45Q32,
 } from '../date-selection/q32-hours-41-45-source';
@@ -100,9 +104,9 @@ export interface PhienBanKhoNguonHiepKy {
   soCapHanBatTuongQ4: 150;
   soCapVietBatTuongQ4: 152;
   soSaiKhacBatTuongChuaKhoaQ4: 3;
-  soDongGioQ32DaKhoaNguon: 46;
-  soOGioQ32DaKhoaNguon: 552;
-  soDongGioQ32DaRaSoatHaiBan: 44;
+  soDongGioQ32DaKhoaNguon: 50;
+  soOGioQ32DaKhoaNguon: 600;
+  soDongGioQ32DaRaSoatHaiBan: 48;
   soOQ32Dau5ChiCoVietHanThieuThan: 1;
   soOQ32Tiep5KhacChuThanHan: 1;
   soOQ32Ngay11Den15KhacChuThanHan: 1;
@@ -113,6 +117,10 @@ export interface PhienBanKhoNguonHiepKy {
   soOQ32Ngay31Den35HanThieuBaoQuang: 1;
   soOQ32Ngay37Den40HanBoCucTach: 3;
   soOQ32Ngay41Den45HanBoCucTach: 1;
+  soOQ32Ngay46Den50HanBoCucTach: 3;
+  soOQ32Ngay46Den50HanKhacThan: 2;
+  soOQ32Ngay46Den50HanThieuThan: 1;
+  soOQ32Ngay46Den50HanGhiLaVu: 1;
   soNguonMauThuongQ5CoRanhNgayBiChan: 1;
   soOracleNgayMauThuongQ5: 0;
   soKhoanQ10: 31;
@@ -151,6 +159,7 @@ export function taoPhienBanKhoNguonHiepKy(
     ...kiemTraNamDong31_35Q32(),
     ...kiemTraNamDong37_40Q32(),
     ...kiemTraNamDong41_45Q32(),
+    ...kiemTraNamDong46_50Q32(),
     ...kiemTraNguonMauThuongQ5(),
   ];
   if (
@@ -178,6 +187,8 @@ export function taoPhienBanKhoNguonHiepKy(
     NAM_DONG_37_40_Q32.reduce((sum, row) => sum + row.oGio.length, 0) !== 48 ||
     NAM_DONG_41_45_Q32.length !== 5 ||
     NAM_DONG_41_45_Q32.reduce((sum, row) => sum + row.oGio.length, 0) !== 60 ||
+    NAM_DONG_46_50_Q32.length !== 4 ||
+    NAM_DONG_46_50_Q32.reduce((sum, row) => sum + row.oGio.length, 0) !== 48 ||
     DIEU_LE_PHO_CHU_Q10.length !== 31 ||
     MUC_NGUON_PHO_CHU_Q10.length !== 31 ||
     DANH_MUC_73_DUNG_SU_Q11.length !== 73 ||
@@ -263,6 +274,10 @@ export function taoPhienBanKhoNguonHiepKy(
     // 59 contiguous Hán hour gods, one 乙巳申 split 天刑, five 五不.
     // Source-only, no Xi/Ji hour or day conclusion.
     q32Hours41To45SourceLedger: NAM_DONG_41_45_Q32,
+    // Q32 46–50 original Tập II in671–672/PDF674–675;
+    // 41 contiguous Hán hour gods, 3 splits, 4 differences, six 五不.
+    // Source-only, no Xi/Ji hour or day conclusion.
+    q32Hours46To50SourceLedger: NAM_DONG_46_50_Q32,
     // The 4 seasonal sets are source-backed, but a legacy DURING flag
     // cannot prove Q5 土王後 for any Q11 Yi. Keep the boundary blocked.
     q5MauThuongOriginalAfterEarthSource: NGUON_MAU_THUONG_Q5,
@@ -287,9 +302,9 @@ export function taoPhienBanKhoNguonHiepKy(
     soCapHanBatTuongQ4: 150,
     soCapVietBatTuongQ4: 152,
     soSaiKhacBatTuongChuaKhoaQ4: 3,
-    soDongGioQ32DaKhoaNguon: 46,
-    soOGioQ32DaKhoaNguon: 552,
-    soDongGioQ32DaRaSoatHaiBan: 44,
+    soDongGioQ32DaKhoaNguon: 50,
+    soOGioQ32DaKhoaNguon: 600,
+    soDongGioQ32DaRaSoatHaiBan: 48,
     soOQ32Dau5ChiCoVietHanThieuThan: 1,
     soOQ32Tiep5KhacChuThanHan: 1,
     soOQ32Ngay11Den15KhacChuThanHan: 1,
@@ -300,6 +315,10 @@ export function taoPhienBanKhoNguonHiepKy(
     soOQ32Ngay31Den35HanThieuBaoQuang: 1,
     soOQ32Ngay37Den40HanBoCucTach: 3,
     soOQ32Ngay41Den45HanBoCucTach: 1,
+    soOQ32Ngay46Den50HanBoCucTach: 3,
+    soOQ32Ngay46Den50HanKhacThan: 2,
+    soOQ32Ngay46Den50HanThieuThan: 1,
+    soOQ32Ngay46Den50HanGhiLaVu: 1,
     soNguonMauThuongQ5CoRanhNgayBiChan: 1,
     soOracleNgayMauThuongQ5: 0,
     soKhoanQ10: 31,

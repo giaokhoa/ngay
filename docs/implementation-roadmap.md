@@ -690,3 +690,5 @@ và [ADR 0014](decisions/0014-product-first-complete-system.md).
 **Cổng quan trọng nhất của cả roadmap:** mỗi bước phải làm giảm
 khoảng cách giữa **đúng sách, đúng kiến trúc, dùng được**, thay vì
 chỉ tăng dòng code Q11.
+
+**D2.4 Q32 KỶ DẬU–QUÝ SỬU KHÔNG ĐẾM NHÂM TÝ LẠI (01/12/2026):** [Bản Việt Tập II PDF674–675/in671–672, Hán WYG_031-21b..23b](research/d2-q32-hours-46-50-bilingual-source.md): 4 hàng/48 ô mới, 6 五不; Hán 41 tên liền, 3 bố cục tách, 4 sai khác/thiếu không hòa giải (Tân Hợi–Tuất/Hợi, Quý Sửu–Ngọ/Mùi). Tổng **50/60 hàng, 600/720 ô hẹp**. Không có quyền chọn ngày/giờ, Q10 0/31 full-day, D2.4/D4 **PARTIAL**.

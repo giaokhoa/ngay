@@ -88,3 +88,7 @@ Các source vectors hiện production được khóa trong:
 ## Giáp Thìn–Mậu Thân, 60 ô song ngữ (01/12/2026)
 
 [Việt Tập II PDF672–673/in669–670 và Hán WYG_031-19b..21b](d2-q32-hours-41-45-bilingual-source.md). Thêm **60 ô/5 五不**, 59 tên Hán liền, 1 Ất Tị–Thân tách chữ Thiên Hình. Tổng **46/60 hàng duy nhất, 552/720 ô hẹp**; Q10 chưa cấp full-day verdict, không chọn giờ/ngày.
+
+## Kỷ Dậu–Quý Sửu: bốn hàng mới, giữ nguyên 4 dị bản (01/12/2026)
+
+[Đọc Việt Tập II PDF674–675/in671–672 và Hán WYG_031-21b..23b](d2-q32-hours-46-50-bilingual-source.md); Nhâm Tý trong cùng bảng đã chứng riêng và **không đếm lại**. 48 ô/6 Ngũ Bất Ngộ; Hán 41 tên liền, 3 tách bố cục, **4 sai khác/thiếu tên so bản Việt**, không hòa giải. Tổng **50/60 hàng và 600/720 ô phạm vi hẹp**, chưa được kết luận giờ/ngày.
