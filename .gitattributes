@@ -8,3 +8,6 @@ apps/api/src/sources/source-archive/KR3g0051_032.txt -whitespace
 
 # Exact pinned Hán Q4 original transcript (sha256 checked).
 apps/api/src/sources/source-archive/KR3g0051_004.txt -whitespace
+
+# Exact pinned Hán Q12 二社/三伏 original transcript; preserve byte-identical SHA.
+apps/api/src/sources/source-archive/KR3g0051_012.txt -whitespace

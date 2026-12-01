@@ -1,4 +1,5 @@
 import type { ChungCuPhuDinhNghiMuaVuQ11 } from './q11-seasonal-necessary-predicate';
+import type { ChungCuPhuDinhPhucXaQ12 } from './q11-q12-fu-she-negative';
 import { QuyTacDungSu, TacDongDungSu } from '../activities/activity-rule';
 import { DungSuService } from '../activities/activities.service';
 import { CanChi } from '../calendar/domain/sexagenary-cycle';
@@ -165,6 +166,7 @@ export function layChungCuTungRuleNguonQ11(
   ngayAm?: Readonly<ChungCuNgayAmQ11>,
   thoVuong?: Readonly<ChungCuThoVuongQ11>,
   phuDinhNghiMuaVuQ11?: readonly ChungCuPhuDinhNghiMuaVuQ11[],
+  phuDinhPhucXaQ12?: Readonly<ChungCuPhuDinhPhucXaQ12>,
 ): ChungCuTungRuleQ11 {
   const nen: DauVetYeuToNguonQ11[] = [];
   const ky: DauVetYeuToNguonQ11[] = [];
@@ -514,6 +516,7 @@ export function layChungCuTungRuleNguonQ11(
     yeuTo,
     ngayAm, // SAME verified lunar civil-day witness as original raw source rules,
     phuDinhNghiMuaVuQ11,
+    phuDinhPhucXaQ12,
   });
   if (chungNhanTronMenhDeNguon) {
     // Completeness is a FULL original-source claim: compare EACH admitted
@@ -586,7 +589,13 @@ export function layChungCuTungRuleNguonQ11(
           : muc.maMucNguon === 'Q11:SECTION_03'
             ? 5 // all five inherited from the preceding §2 note, absent from §3 own text
             : 0) ||
-      (chungNhanTronMenhDeNguon.daKhoaToanBoMucQ11TrongNgay && soRuleChuaDuPhuongPhap !== 0)
+      (chungNhanTronMenhDeNguon.daKhoaToanBoMucQ11TrongNgay &&
+        soRuleChuaDuPhuongPhap !==
+          (muc.maMucNguon === 'Q11:SECTION_33' &&
+          phuDinhPhucXaQ12?.ketQuaDieuKien === 'KHONG_KHOP_DIEU_KIEN' &&
+          chungNhanTronMenhDeNguon.cacMenhDeKy[0]?.ketQuaDieuKien === 'KHONG_KHOP_DIEU_KIEN'
+            ? 1 // The legacy 伏社 Ji still has NO positive source oracle.
+            : 0))
     ) {
       throw new Error(
         'Nguồn Q11 đã khóa toàn mục khác dấu vết Nên/Kị và oracle điều kiện cùng ngày',
@@ -720,6 +729,7 @@ export function lapChiMucChungCuNguonQ11(
   ngayAm?: Readonly<ChungCuNgayAmQ11>,
   thoVuong?: Readonly<ChungCuThoVuongQ11>,
   phuDinhNghiMuaVuQ11?: readonly ChungCuPhuDinhNghiMuaVuQ11[],
+  phuDinhPhucXaQ12?: Readonly<ChungCuPhuDinhPhucXaQ12>,
 ): ChiMucChungCuNguonQ11 {
   const loi = kiemTraDanhMuc73Q11();
   if (loi.length) throw new Error('Bảng gốc Q11 không hợp lệ: ' + loi.join('; '));
@@ -734,6 +744,7 @@ export function lapChiMucChungCuNguonQ11(
       ngayAm,
       thoVuong,
       phuDinhNghiMuaVuQ11,
+      phuDinhPhucXaQ12,
     ),
   );
 

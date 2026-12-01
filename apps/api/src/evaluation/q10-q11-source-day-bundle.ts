@@ -1,4 +1,8 @@
 import {
+  phuDinhPhucXaNgoaiKhoangNguonQ12,
+  type ChungCuPhuDinhPhucXaQ12,
+} from './q11-q12-fu-she-negative';
+import {
   lapGioiHanNguonBatTuongQ4TheoNgay,
   GioiHanNguonBatTuongQ4TheoNgay,
 } from '../factors/q4-bat-tuong-12-original-han-months';
@@ -133,6 +137,8 @@ export interface BoChungCuQ10Q11TheoNgay {
   khoangTietNguonQ11: readonly ChungCuKhoangTietNguonQ11[];
   /** Narrow Q11 seasonal Yi non-match proof, NEVER a positive date verdict. */
   phuDinhNghiMuaVuQ11: readonly ChungCuPhuDinhNghiMuaVuQ11[];
+  /** Q12 only proves an off-season NEGATIVE for §33 浴, never Ji-positive. */
+  phuDinhPhucXaQ12: Readonly<ChungCuPhuDinhPhucXaQ12>;
   /** Q11 §27 disputed Q4 source cells, not a source-approved positive Yi. */
   gioiHanBatTuongQ4: GioiHanNguonBatTuongQ4TheoNgay | null;
   /** Q5 母倉: Q1's 18-day window is known, but 土王後 day predicate is UNKNOWN. */
@@ -237,6 +243,7 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
     q10.ngay.chiThangTaiGiuaNgay,
     q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0,
   );
+  const phuDinhPhucXaQ12 = phuDinhPhucXaNgoaiKhoangNguonQ12(ngayDanSu, muiGio, lich);
   const q11 = lapChiMucChungCuNguonQ11(
     nguonQuyTac,
     sourceFactors,
@@ -248,6 +255,7 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
     ngayAm,
     thoVuong,
     phuDinhNghiMuaVuQ11,
+    phuDinhPhucXaQ12,
   );
 
   const q11Scope = q11.theoMuc[55];
@@ -263,6 +271,7 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
     lienHeNgayCanChiQ10Q11,
     khoangTietNguonQ11,
     phuDinhNghiMuaVuQ11,
+    phuDinhPhucXaQ12,
     gioiHanBatTuongQ4,
     ranhMauThuongQ5,
     ngayAm,
