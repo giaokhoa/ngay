@@ -1,6 +1,10 @@
 import { createHash } from 'node:crypto';
 import { MaYeuTo } from '../factors/domain/factor-code';
 import {
+  HAI_DONG_12_GIO_NGUON_Q32,
+  kiemTraHaiDongGioNguonQ32,
+} from '../date-selection/q32-two-hour-rows-original-proof';
+import {
   BANG_12_THANG_BAT_TUONG_HAN_Q4,
   HAI_CAP_BAT_TUONG_THANG_TAM_CHI_CO_BAN_VIET,
   SAI_KHAC_BAT_TUONG_Q4,
@@ -56,6 +60,8 @@ export interface PhienBanKhoNguonHiepKy {
   soCapHanBatTuongQ4: 150;
   soCapVietBatTuongQ4: 152;
   soSaiKhacBatTuongChuaKhoaQ4: 3;
+  soDongGioQ32DaKhoaNguon: 2;
+  soOGioQ32DaKhoaNguon: 24;
   soKhoanQ10: 31;
   soMucQ11: 73;
   soCapTuongChuQ33: 60;
@@ -82,12 +88,15 @@ export function taoPhienBanKhoNguonHiepKy(
     ...kiemTraNgoaiLeThienCauTheoQ4(),
     ...kiemTraNamChungBanThangQ4(),
     ...kiemTraBang12ThangBatTuongHanQ4(),
+    ...kiemTraHaiDongGioNguonQ32(),
   ];
   if (
     errors.length ||
     HAN_CORPUS_MANIFEST.length !== 36 ||
     BANG_22_CHUNG_BAN_TRUC_Q4.length !== 22 ||
     BANG_12_THANG_BAT_TUONG_HAN_Q4.length !== 12 ||
+    HAI_DONG_12_GIO_NGUON_Q32.length !== 2 ||
+    HAI_DONG_12_GIO_NGUON_Q32.reduce((sum, row) => sum + row.oGio.length, 0) !== 24 ||
     DIEU_LE_PHO_CHU_Q10.length !== 31 ||
     MUC_NGUON_PHO_CHU_Q10.length !== 31 ||
     DANH_MUC_73_DUNG_SU_Q11.length !== 73 ||
@@ -131,6 +140,11 @@ export function taoPhienBanKhoNguonHiepKy(
     q4BatTuongEmendedHanCharacter: SAI_KHAC_BAT_TUONG_Q4,
     q4BatTuongTwoVietnameseOnlyCells: HAI_CAP_BAT_TUONG_THANG_TAM_CHI_CO_BAN_VIET,
     q4BatTuongForbiddenJuneWuWu: NGOAI_LE_BAT_TUONG_TRUC_TRAN_Q4,
+    // Q32 operational hour oracle: only 2/60 days x 12 hourly cells.
+    // Vietnamese Q32 p667-668,671-672 checked directly, Hán WYG031 has
+    // one 巳/己 glyph defect and one entire 壬子 row transcription omission.
+    // The source revision MUST NOT advertise a full 60x12 table.
+    q32TwoVerifiedVietnameseHourRows: HAI_DONG_12_GIO_NGUON_Q32,
     bangQ33: BANG_60_CAP_TUONG_CHU_Q33,
     menhDeQ33TruocBang: MENH_DE_MO_BANG_TUONG_CHU_Q33,
     menhDeQ33TuTao: MENH_DE_TU_TAO_Q33,
@@ -152,6 +166,8 @@ export function taoPhienBanKhoNguonHiepKy(
     soCapHanBatTuongQ4: 150,
     soCapVietBatTuongQ4: 152,
     soSaiKhacBatTuongChuaKhoaQ4: 3,
+    soDongGioQ32DaKhoaNguon: 2,
+    soOGioQ32DaKhoaNguon: 24,
     soKhoanQ10: 31,
     soMucQ11: 73,
     soCapTuongChuQ33: 60,
