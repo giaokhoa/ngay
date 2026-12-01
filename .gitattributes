@@ -11,3 +11,6 @@ apps/api/src/sources/source-archive/KR3g0051_004.txt -whitespace
 
 # Exact pinned Hán Q12 二社/三伏 original transcript; preserve byte-identical SHA.
 apps/api/src/sources/source-archive/KR3g0051_012.txt -whitespace
+
+# Exact pinned Q9 立成 original source. Never strip terminal whitespace.
+apps/api/src/sources/source-archive/KR3g0051_009.txt -whitespace

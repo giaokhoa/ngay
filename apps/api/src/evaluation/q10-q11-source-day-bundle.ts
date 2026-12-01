@@ -1,4 +1,8 @@
 import {
+  lapChungCuThuongSocQ6Q9TheoNgay,
+  type ChungCuThuongSocQ6Q9Nguon,
+} from './q11-q6-q9-shangshuo-original-source';
+import {
   phuDinhKySocHuyenVongNgoaiPhaNguonQ10Q11,
   type ChungCuPhaTrangQ10Q11AmTinh,
 } from './q11-q10-lunar-phase-negative';
@@ -143,6 +147,8 @@ export interface BoChungCuQ10Q11TheoNgay {
   phuDinhNghiMuaVuQ11: readonly ChungCuPhuDinhNghiMuaVuQ11[];
   /** Q12 only proves an off-season NEGATIVE for §33 浴, never Ji-positive. */
   phuDinhPhucXaQ12: Readonly<ChungCuPhuDinhPhucXaQ12>;
+  /** Q6/Q9 上朔 is a source-level 10-year-stem/day table, NEVER Q11 §2 complete. */
+  thuongSocQ6Q9: Readonly<ChungCuThuongSocQ6Q9Nguon>;
   /** Q10/Q11 lunar-phase source-only nonmatch, never an all-day health decision. */
   phuDinhKyPhaQ10: Readonly<ChungCuPhaTrangQ10Q11AmTinh>;
   /** Q11 §27 disputed Q4 source cells, not a source-approved positive Yi. */
@@ -251,6 +257,7 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
   );
   const phuDinhPhucXaQ12 = phuDinhPhucXaNgoaiKhoangNguonQ12(ngayDanSu, muiGio, lich);
   const phuDinhKyPhaQ10 = phuDinhKySocHuyenVongNgoaiPhaNguonQ10Q11(ngayDanSu, muiGio);
+  const thuongSocQ6Q9 = lapChungCuThuongSocQ6Q9TheoNgay(ngayDanSu, muiGio, canChiNgay, lich);
   const q11 = lapChiMucChungCuNguonQ11(
     nguonQuyTac,
     sourceFactors,
@@ -281,6 +288,7 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
     phuDinhNghiMuaVuQ11,
     phuDinhPhucXaQ12,
     phuDinhKyPhaQ10,
+    thuongSocQ6Q9,
     gioiHanBatTuongQ4,
     ranhMauThuongQ5,
     ngayAm,
@@ -368,6 +376,7 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
     quanHeCauPhucCauTuPC12: doiChieuPC12CauPhucCauTuTheoNgayNguon({
       q10,
       q11,
+      thuongSocQ6Q9,
       soLanTinhYeuToNgay: 1,
       phamVi: 'D4_SOURCE_EVIDENCE_ONLY_NO_Q10_BALANCE_OR_DATE_VERDICT',
     }),
