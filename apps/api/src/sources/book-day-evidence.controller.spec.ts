@@ -201,6 +201,9 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       'Q11:SECTION_17',
       'Q11:SECTION_18',
       'Q11:SECTION_19',
+      'Q11:SECTION_20', // Q4 military names ABSENT, not admissible military Yi
+      'Q11:SECTION_21',
+      'Q11:SECTION_22',
       'Q11:SECTION_23', // Q6 臨日 + independent three Q5 source Yi
       'Q11:SECTION_24', // retains separate 六儀 Yi from Q4
       'Q11:SECTION_25',
@@ -2189,7 +2192,7 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
     >;
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanNen).toBe('宜成日開日');
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanKy).toBe('忌無');
-    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(48);
+    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(51);
     expect(fullResponse.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
       'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
     );

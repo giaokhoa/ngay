@@ -132,13 +132,22 @@ describe('D4 Q6 兵吉: 12×four original month positions, source membership not
           const cert = chungNhanTronMenhDeNguonQ11(DANH_MUC_73_DUNG_SU_Q11[n - 1]!, [], ctx)!;
           expect(cert.cacMenhDeNen.filter((x) => x.chuHan === '兵吉')).toHaveLength(1);
           expect(cert.cacMenhDeNen.find((x) => x.chuHan === '兵吉')!.ketQuaDieuKien).toBe(expected);
-          expect(
-            cert.cacMenhDeNen
-              .filter((x) => ['兵福', '兵寶'].includes(x.chuHan))
-              .every((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU'),
-          ).toBe(true);
+          for (const han of ['兵福', '兵寶']) {
+            const source = cert.cacMenhDeNen.find((x) => x.chuHan === han)!;
+            expect(source.ketQuaDieuKien).toBe(
+              source.viTriNguonQ4?.ketQuaViTriQ4 === 'KHONG_KHOP_DIEU_KIEN'
+                ? 'KHONG_KHOP_DIEU_KIEN'
+                : 'CHUA_DU_CHUNG_CU',
+            );
+            expect(source.viTriNguonQ4?.ketQuaNenQuanSuQ11).toBe('CHUA_DU_CHUNG_CU');
+            expect(source.ketQuaDieuKien).not.toBe('KHOP_DIEU_KIEN');
+          }
           expect(cert.duocKetLuanNgay).toBe(false);
-          expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+          expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(
+            [...cert.cacMenhDeNen, ...cert.cacMenhDeKy].every(
+              (clause) => clause.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU',
+            ),
+          );
         }
       }
     expect(positive).toBe(240);
@@ -159,8 +168,20 @@ describe('D4 Q6 兵吉: 12×four original month positions, source membership not
         : status(TABLE[MONTHS.indexOf(month)]!.includes(day.chi));
       for (const n of military) {
         expect(leaf(b, n).ketQuaDieuKien).toBe(expected);
-        expect(b.q11.theoMuc[n - 1]!.chungNhanTronMenhDeNguon!.daKhoaToanBoMucQ11TrongNgay).toBe(
-          false,
+        const cert = b.q11.theoMuc[n - 1]!.chungNhanTronMenhDeNguon!;
+        for (const han of ['兵福', '兵寶']) {
+          const source = cert.cacMenhDeNen.find((x) => x.chuHan === han)!;
+          expect(source.ketQuaDieuKien).toBe(
+            source.viTriNguonQ4?.ketQuaViTriQ4 === 'KHONG_KHOP_DIEU_KIEN'
+              ? 'KHONG_KHOP_DIEU_KIEN'
+              : 'CHUA_DU_CHUNG_CU',
+          );
+          expect(source.viTriNguonQ4?.ketQuaNenQuanSuQ11).toBe('CHUA_DU_CHUNG_CU');
+        }
+        expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(
+          [...cert.cacMenhDeNen, ...cert.cacMenhDeKy].every(
+            (clause) => clause.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU',
+          ),
         );
         expect(b.q11.theoMuc[n - 1]!.chungNhanTronMenhDeNguon!.duocKetLuanNgay).toBe(false);
         expect(b.q11.theoMuc[n - 1]!.nenCoChungCu).toEqual([]);
