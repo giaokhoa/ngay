@@ -245,6 +245,8 @@ Prototype không thay thế verification của engine.
 
 **D4 Q11 §66 ĐÁNH BẮT CÁ / 取魚 — MỘT NGHI MÙA VỤ KẾT HỢP, 12 KỊ (29/11/2026):** [Việt T1 p860–861/PDF867–868, Hán WYG_011-24a](research/d4-q11-seasonal-fishing-section-66.md). Không vertical; Nghi `雨水後立夏前執日危日收日` giữ UNKNOWN ở cấp toàn mệnh đề; Kị Sinh Khí chưa đủ phép, Xúc Thủy Long theo Chi ngày vẫn biết khi Jie. 720/365/36 Jie/6 biên mùa/29 hai chiều, một factor pass. **36/73 full-text, 16/73 full-source universal ngày ổn định + 10 conditional, Q10 0/31 full-day**; không chọn ngày.
 
+**D4 PC29 BA NGOẠI LỆ NGUYÊN GỐC CHỈ Ở TẦNG TOÁN HẠNG (02/12/2026):** [Ba thần 四廢 Q5, 嵗薄/逐陣 Q4 của Hán Q10 khoản 29](research/d4-q10-pc29-three-original-exceptions-day.md) được chứng riêng theo ngày qua một bundle Q10/Q11; 720 tháng×CanChi, 731 ngày thực, 12 Jie×3 IANA. Chỉ đọc thuộc bảng/không thuộc bảng; chưa có phép Tử/Bại sau cân, không gán Nghi/Kị, **Q10 0/31**.
+
 **TIẾN ĐỘ D4 PC29–31 ỨNG VIÊN NGÀY (30/11/2026):** [Bảng Q4 tám hàng Tuế Bạc/Trục Trận + tám cụm Hán PC31 theo Can Chi ngày](research/d4-q10-pc29-pc31-source-day-candidates.md). Không đồng nhất Chi tháng theo tiết với tháng âm PC31, không suy ngày giao tiết, không bỏ Kị hay đổi tử/bại; 5 test mới/365 ngày, Q10 vẫn 0/31 oracle cuối. **D4 gate CHƯA ĐẠT**.
 
 **D4 Q10 FINAL SIX SOURCE-DAY (30/11/2026):** [PC01/PC23/PC28–31 và sáu đề mục nguồn Q11](research/d4-q10-remaining-six-source-clauses.md). PC23 bị lược Việt, Hán WYG_010-76a và 專忌 chưa oracle; PC31 không bắt đầu 凡, có 8 cặp tháng–CanChi nguyên chữ 九月辛夘 và yêu cầu 德合與赦願, chưa có lịch ngày/ngoại lệ đủ chứng. PC28 giữ 四忌/四窮 và 鳴吠/鳴吠對 riêng. 720 tháng–CanChi, 365 ngày, 36 Jie×3 IANA, một factor pass; **31/31 khoản có chứng cứ nguồn, 0/31 được phép chọn ngày cuối**.
@@ -611,7 +613,7 @@ profile đạt gate, còn lại hiển thị nghiên cứu/chưa hỗ trợ.
 
 ## D8 — Tra cứu nguồn, Phụ lục và Biện ngụy (P1/P2)
 
-**D1/D8 Q33 NGUYÊN THƯ PUBLIC (30/11/2026):** [Một endpoint có kiểm toán nguồn Việt–Hán để tra đầy đủ 60 cặp và 4 mệnh đề tiền bảng, giữ 0 full-day oracle](research/d1-d8-q33-public-source-evidence.md). Tái dùng book controller, giao diện Tra cứu/Lợi dụng/Q33 có client tự kiểm SHA 60 dòng và bốn mệnh đề tiền bảng; không thu năm sinh hoặc giả Nên/Kị. D8 vẫn PARTIAL; CI GitHub tạm tắt theo yêu cầu, không merge trước Verify.
+**D1/D8 Q33 NGUYÊN THƯ PUBLIC (30/11/2026):** [Một endpoint có kiểm toán nguồn Việt–Hán để tra đầy đủ 60 cặp và 4 mệnh đề tiền bảng, giữ 0 full-day oracle](research/d1-d8-q33-public-source-evidence.md). Tái dùng book controller, giao diện Tra cứu/Lợi dụng/Q33 có client tự kiểm SHA 60 dòng và bốn mệnh đề tiền bảng; không thu năm sinh hoặc giả Nên/Kị. D8 vẫn PARTIAL; GitHub CI tắt thủ công theo yêu cầu; kiểm thử local đúng commit/tree theo [ADR 0016](decisions/0016-local-verification-while-github-ci-disabled.md), không lấy Verify tắt làm lý do giữ PR.
 
 **TIẾN ĐỘ D8 ORIGINAL SOURCE DEEP LINK (30/11/2026):** [J2 việc/khoảng → đúng mục nguyên thư Q11](research/d8-q11-source-deep-link-j1-j2.md). Query chỉ định 01–73 được đối chiếu với catalog, preselect reader Hán không gọi API cho đến khi bấm đọc; không chuyển chữ gốc thành kết luận Q10, không DOB, không fabricated ID. D8 Gate **CHƯA ĐẠT**.
 

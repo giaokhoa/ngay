@@ -1,7 +1,9 @@
 import { NgayDanSu, phanTichNgayDanSu } from '../calendar/civil-date';
+import { tinhMuaTheoChiThang } from '../calendar/season';
 import { DiaChi } from '../calendar/domain/earthly-branch';
 import { ThienCan } from '../calendar/domain/heavenly-stem';
 import { tinhCanChiNgay } from '../calendar/sexagenary-day';
+import { DINH_NGHIA_TU_PHE } from '../factors/q5-wedding-blocker-definitions';
 import {
   tinhThangAmTuSocDongChi,
   type LichThangAmNguon,
@@ -37,6 +39,14 @@ export interface UngVienNgayPC29PC31 {
   ngayDanSu: NgayDanSu;
   canChiNgay: Readonly<{ can: ThienCan; chi: DiaChi }>;
   pc29: {
+    /** Q5 四廢 season×CanChi and Q4 歲薄/逐陣 month×CanChi, at local NOON only. */
+    baNgoaiLeTaiGiuaNgay: readonly ('四廢' | '嵗薄' | '逐陣')[];
+    nguonTuPheQ5: 'Q5:WYG_005-42a';
+    nguonTueBacTrucTranQ4: 'Q4:WYG_010-48b';
+    /** This is only the source membership of the THREE exceptional dates.
+     * Even KHOP is NOT Q10 PC29's final 死敗 classification or an activity Ji.
+     */
+    ketQuaNgoaiLeCaNgay: 'CHUA_DU_CHUNG_CU' | 'KHOP_DIEU_KIEN' | 'KHONG_KHOP_DIEU_KIEN';
     tinhTrang: 'CHUA_DU_ORACLE_TU_BAI_BA_NGOAI_LE';
     duocThayDoiPhanLoai: false;
   };
@@ -85,6 +95,29 @@ export function doiChieuUngVienNguonPC29PC31TheoNgay(
       item.chiNgay === canChiNgay.chi,
   );
   if (dongBangQ4.length > 1) throw new Error('Q10 PC30: trùng dòng nguồn Tuế Bạc/Trục Trận Q4');
+  // Q10 PC29 WYG_010-76b names THREE exceptions to the 天吏/大時
+  // death/defeat discussion: 四廢 (Q5) and 歲薄/逐陣 (Q4). Reuse the
+  // original source arrays, not an additional factor pass or Q10 evaluator.
+  const mua = tinhMuaTheoChiThang(chiThangTheoTietTaiGiuaNgay);
+  const tuPheQ5 = DINH_NGHIA_TU_PHE.tapCanChiNgayTheoMua[mua].some(
+    (item) => item.can === canChiNgay.can && item.chi === canChiNgay.chi,
+  );
+  const tenQ4 = dongBangQ4.map((item): '嵗薄' | '逐陣' => {
+    if (item.suffix.startsWith('TUE_BAC_')) return '嵗薄';
+    if (item.suffix.startsWith('TRUC_TRAN_')) return '逐陣';
+    throw new Error('Q10 PC29: ngày Q4 không phải Tuế Bạc/Trục Trận đã đối chiếu');
+  });
+  const baNgoaiLeTaiGiuaNgay: ('四廢' | '嵗薄' | '逐陣')[] = [
+    ...(tuPheQ5 ? (['四廢'] as const) : []),
+    ...tenQ4,
+  ];
+  // Month-changing Jie may split the source seasons/tables within one
+  // civil day. Never promote a midday match or miss to whole-day truth.
+  const ketQuaNgoaiLeCaNgay = coGiaoTietDoiThang
+    ? ('CHUA_DU_CHUNG_CU' as const)
+    : baNgoaiLeTaiGiuaNgay.length
+      ? ('KHOP_DIEU_KIEN' as const)
+      : ('KHONG_KHOP_DIEU_KIEN' as const);
 
   const cacCapChiTrungCanChiNgay = CAP_PC31.filter(
     (pair) => pair.can === canChiNgay.can && pair.chi === canChiNgay.chi,
@@ -99,7 +132,14 @@ export function doiChieuUngVienNguonPC29PC31TheoNgay(
   return {
     ngayDanSu,
     canChiNgay,
-    pc29: { tinhTrang: 'CHUA_DU_ORACLE_TU_BAI_BA_NGOAI_LE', duocThayDoiPhanLoai: false },
+    pc29: {
+      baNgoaiLeTaiGiuaNgay,
+      nguonTuPheQ5: 'Q5:WYG_005-42a',
+      nguonTueBacTrucTranQ4: 'Q4:WYG_010-48b',
+      ketQuaNgoaiLeCaNgay,
+      tinhTrang: 'CHUA_DU_ORACLE_TU_BAI_BA_NGOAI_LE',
+      duocThayDoiPhanLoai: false,
+    },
     pc30: {
       trungBangQ4TaiGiuaNgay: dongBangQ4.map((item) => item.suffix),
       nguonBang: 'Q4:WYG_010-48b',
