@@ -55,7 +55,7 @@ Khóa phạm vi toàn bộ Quyển 6 để phân biệt ba việc khác nhau:
 |  30 | Binh Cấm / 兵禁               | ORACLE_TESTED | Q11_SOURCE_3_JI    | [Q6 sáu dương Chi nghịch hành, Q10 Kị không bị Đức Hợp/Xá/Nguyện giải](d4-q6-binh-cam-q10-still-ji-with-virtue-no-date-verdict.md); không phán ngày quân sự |
 |  31 | Địa Nang / 地囊               | ORACLE_TESTED | IMPLEMENTED        | dùng bảng đính chính, không dùng 歴例 sai 23/48 chữ                                                                                                         |
 |  32 | Thổ Phù / 土符                | ORACLE_TESTED | IMPLEMENTED        | Q6 production oracle                                                                                                                                        |
-|  33 | Đại Sát / 大煞                | COMPARED      | OUT_OF_SCOPE       | Việt p545; không có dependency trong 38 vertical hiện tại                                                                                                   |
+|  33 | Đại Sát / 大煞                | ORACLE_TESTED | Q11_SOURCE_3_JI    | [Q6 12 tháng×1 Chi và Q10 Đức Hợp vẫn Kị; Xá/Nguyện không thể cùng, bỏ Kị dân sự cũ](d4-q6-dai-sat-q10-virtue-still-ji-no-xa-nguyen.md)                     |
 |  34 | Quy Kị / 歸忌                 | ORACLE_TESTED | IMPLEMENTED        | Q6 production oracle; sách bác mở rộng kị cưới                                                                                                              |
 |  35 | Vãng Vong / 往亡              | ORACLE_TESTED | IMPLEMENTED        | Q6 production oracle                                                                                                                                        |
 |  36 | Khí Vãng Vong / 氣往亡        | COMPARED      | OUT_OF_SCOPE       | offset ngày sau 12 tiết; Việt p553–555; không có exact Q11 dependency hiện tại                                                                              |
@@ -148,3 +148,7 @@ Bản Việt p562–563 và Hán `WYG_006-74b..76a` cùng ghi tục lấy **mồ
 ### Binh Cấm 兵禁 — ba Kị Q11 và nguyên tắc Q10 không xóa Kị
 
 [Việt Tập I Quyển 6 in534–535/PDF541–542, Quyển 10 in821/PDF828, Hán WYG_006-52b..53a & 010-62b](d4-q6-binh-cam-q10-still-ji-with-virtue-no-date-verdict.md) xác minh sáu Chi dương nghịch hành lặp hai lần trong 12 tháng, ba Kị §§20/21/22; Q10 ghi **gặp Đức Hợp/Xá/Nguyện vẫn phải Kị**. Cấm nhập nhằng Đại Sát với Binh Cấm. Giao Jie UNKNOWN, thiếu ngày/việc vẫn không được quyền chọn ngày Q10.
+
+### Đại Sát 大煞 — CHỈ ba Kị quân sự, Q10 tác giả bác Kị dân sự cũ
+
+[Hán Q6 WYG_006-61b..62a, Q10 WYG_010-62b..63a; Việt I Q6 in545–546 và Q10 in821](d4-q6-dai-sat-q10-virtue-still-ji-no-xa-nguyen.md) chứng **12 tháng ×1 Chi ngày**, giới hạn Kị §§20/21/22. **Đức Hợp vẫn Kị**, Xá/Nguyện **không thể cùng** Đại Sát, khác Binh Cấm. Tác giả xóa Kị dân sự rộng trích lịch cũ (nạp tài, dựng cột, lên xà). Không hề mở chọn ngày quân sự hoặc Q10 full-day.
