@@ -1,0 +1,309 @@
+import { DiaChi, DIA_CHI_THEO_THU_TU } from '../calendar/domain/earthly-branch';
+import { ThienCan } from '../calendar/domain/heavenly-stem';
+import { CanChi } from '../calendar/domain/sexagenary-cycle';
+import { HAN_CORPUS_MANIFEST } from '../sources/han-source-manifest';
+import { TenThanHoangHac } from './hoang-hac-dao';
+import { GioDuocChon, xetCacGioTrongNgay } from './selected-hour';
+
+/** D2.4 original Vietnamese Tập II printed pp667–668 / PDF670–671,
+ * five Q32 day columns (Canh Tý–Quý Mão), Hán WYG_031-17b..19b.
+ * 60 cells: only hour-god and 五不遇; NO day/hour verdict.
+ */
+export type TrangThaiHan37_40Q32 =
+  'HAN_LIEN_CHU' | 'HAN_BO_CUC_TACH_THIEN_LAO' | 'HAN_BO_CUC_TACH_CHU_TUOC';
+export interface O37_40Q32 {
+  chiGio: DiaChi;
+  thanGio: TenThanHoangHac;
+  nguBatNgo: boolean;
+  trangThaiHan: TrangThaiHan37_40Q32;
+}
+export interface Dong37_40Q32 {
+  id: 'Q32:CANH_TY' | 'Q32:TAN_SUU' | 'Q32:NHAM_DAN' | 'Q32:QUY_MAO';
+  canChiNgay: Readonly<CanChi>;
+  folioHan: string;
+  trangInViet: readonly [667, 668];
+  trangPdfViet: readonly [670, 671];
+  sourceScope: 'CHI_THAN_GIO_VA_NGU_BAT_NGO';
+  duocPhepKetLuanGio: false;
+  duocPhepKetLuanNgay: false;
+  oGio: readonly O37_40Q32[];
+}
+function lapO(
+  than: readonly TenThanHoangHac[],
+  nbn: readonly DiaChi[],
+  dacBiet: Partial<Record<DiaChi, TrangThaiHan37_40Q32>>,
+): readonly O37_40Q32[] {
+  if (than.length !== 12) throw new Error('Q32: bảng phải đủ 12 giờ');
+  return DIA_CHI_THEO_THU_TU.map((chiGio, index) => ({
+    chiGio,
+    thanGio: than[index]!,
+    nguBatNgo: nbn.includes(chiGio),
+    trangThaiHan: dacBiet[chiGio] ?? 'HAN_LIEN_CHU',
+  }));
+}
+export const NAM_DONG_37_40_Q32: readonly Dong37_40Q32[] = [
+  {
+    id: 'Q32:CANH_TY',
+    canChiNgay: { can: ThienCan.CANH, chi: DiaChi.TY },
+    folioHan: 'WYG_031-17b..18a',
+    trangInViet: [667, 668],
+    trangPdfViet: [670, 671],
+    sourceScope: 'CHI_THAN_GIO_VA_NGU_BAT_NGO',
+    duocPhepKetLuanGio: false,
+    duocPhepKetLuanNgay: false,
+    oGio: lapO(
+      [
+        'KIM_QUY',
+        'BAO_QUANG',
+        'BACH_HO',
+        'NGOC_DUONG',
+        'THIEN_LAO',
+        'HUYEN_VU',
+        'TU_MENH',
+        'CAU_TRAN',
+        'THANH_LONG',
+        'MINH_DUONG',
+        'THIEN_HINH',
+        'CHU_TUOC',
+      ],
+      [DiaChi.TY, DiaChi.TUAT],
+      {},
+    ),
+  },
+  {
+    id: 'Q32:TAN_SUU',
+    canChiNgay: { can: ThienCan.TAN, chi: DiaChi.SUU },
+    folioHan: 'WYG_031-18a..18b',
+    trangInViet: [667, 668],
+    trangPdfViet: [670, 671],
+    sourceScope: 'CHI_THAN_GIO_VA_NGU_BAT_NGO',
+    duocPhepKetLuanGio: false,
+    duocPhepKetLuanNgay: false,
+    oGio: lapO(
+      [
+        'THIEN_HINH',
+        'CHU_TUOC',
+        'KIM_QUY',
+        'BAO_QUANG',
+        'BACH_HO',
+        'NGOC_DUONG',
+        'THIEN_LAO',
+        'HUYEN_VU',
+        'TU_MENH',
+        'CAU_TRAN',
+        'THANH_LONG',
+        'MINH_DUONG',
+      ],
+      [DiaChi.DAU],
+      { [DiaChi.NGO]: 'HAN_BO_CUC_TACH_THIEN_LAO' },
+    ),
+  },
+  {
+    id: 'Q32:NHAM_DAN',
+    canChiNgay: { can: ThienCan.NHAM, chi: DiaChi.DAN },
+    folioHan: 'WYG_031-18b..19a',
+    trangInViet: [667, 668],
+    trangPdfViet: [670, 671],
+    sourceScope: 'CHI_THAN_GIO_VA_NGU_BAT_NGO',
+    duocPhepKetLuanGio: false,
+    duocPhepKetLuanNgay: false,
+    oGio: lapO(
+      [
+        'THANH_LONG',
+        'MINH_DUONG',
+        'THIEN_HINH',
+        'CHU_TUOC',
+        'KIM_QUY',
+        'BAO_QUANG',
+        'BACH_HO',
+        'NGOC_DUONG',
+        'THIEN_LAO',
+        'HUYEN_VU',
+        'TU_MENH',
+        'CAU_TRAN',
+      ],
+      [DiaChi.THAN],
+      { [DiaChi.MAO]: 'HAN_BO_CUC_TACH_CHU_TUOC' },
+    ),
+  },
+  {
+    id: 'Q32:QUY_MAO',
+    canChiNgay: { can: ThienCan.QUY, chi: DiaChi.MAO },
+    folioHan: 'WYG_031-19a..19b',
+    trangInViet: [667, 668],
+    trangPdfViet: [670, 671],
+    sourceScope: 'CHI_THAN_GIO_VA_NGU_BAT_NGO',
+    duocPhepKetLuanGio: false,
+    duocPhepKetLuanNgay: false,
+    oGio: lapO(
+      [
+        'TU_MENH',
+        'CAU_TRAN',
+        'THANH_LONG',
+        'MINH_DUONG',
+        'THIEN_HINH',
+        'CHU_TUOC',
+        'KIM_QUY',
+        'BAO_QUANG',
+        'BACH_HO',
+        'NGOC_DUONG',
+        'THIEN_LAO',
+        'HUYEN_VU',
+      ],
+      [DiaChi.MUI],
+      { [DiaChi.TUAT]: 'HAN_BO_CUC_TACH_THIEN_LAO' },
+    ),
+  },
+];
+export function kiemTraNamDong37_40Q32(
+  rows: readonly Dong37_40Q32[] = NAM_DONG_37_40_Q32,
+  compute: (
+    x: Parameters<typeof xetCacGioTrongNgay>[0],
+  ) => readonly GioDuocChon[] = xetCacGioTrongNgay,
+): readonly string[] {
+  const errors: string[] = [];
+  const pin = HAN_CORPUS_MANIFEST.find((x) => x.quyen === 32);
+  if (
+    pin?.tep !== 'KR3g0051_031.txt' ||
+    pin.sha256 !== '6924cd0e4087bdf2f3f85293b44f21448550472b5a0371895b1e0695ceeaf4ce'
+  )
+    errors.push('Sai pinned Hán Q32');
+  const expected = [
+    {
+      id: 'Q32:CANH_TY',
+      can: ThienCan.CANH,
+      chi: DiaChi.TY,
+      folio: 'WYG_031-17b..18a',
+      nbn: [DiaChi.TY, DiaChi.TUAT],
+      than: [
+        'KIM_QUY',
+        'BAO_QUANG',
+        'BACH_HO',
+        'NGOC_DUONG',
+        'THIEN_LAO',
+        'HUYEN_VU',
+        'TU_MENH',
+        'CAU_TRAN',
+        'THANH_LONG',
+        'MINH_DUONG',
+        'THIEN_HINH',
+        'CHU_TUOC',
+      ],
+      special: {},
+    },
+    {
+      id: 'Q32:TAN_SUU',
+      can: ThienCan.TAN,
+      chi: DiaChi.SUU,
+      folio: 'WYG_031-18a..18b',
+      nbn: [DiaChi.DAU],
+      than: [
+        'THIEN_HINH',
+        'CHU_TUOC',
+        'KIM_QUY',
+        'BAO_QUANG',
+        'BACH_HO',
+        'NGOC_DUONG',
+        'THIEN_LAO',
+        'HUYEN_VU',
+        'TU_MENH',
+        'CAU_TRAN',
+        'THANH_LONG',
+        'MINH_DUONG',
+      ],
+      special: { [DiaChi.NGO]: 'HAN_BO_CUC_TACH_THIEN_LAO' },
+    },
+    {
+      id: 'Q32:NHAM_DAN',
+      can: ThienCan.NHAM,
+      chi: DiaChi.DAN,
+      folio: 'WYG_031-18b..19a',
+      nbn: [DiaChi.THAN],
+      than: [
+        'THANH_LONG',
+        'MINH_DUONG',
+        'THIEN_HINH',
+        'CHU_TUOC',
+        'KIM_QUY',
+        'BAO_QUANG',
+        'BACH_HO',
+        'NGOC_DUONG',
+        'THIEN_LAO',
+        'HUYEN_VU',
+        'TU_MENH',
+        'CAU_TRAN',
+      ],
+      special: { [DiaChi.MAO]: 'HAN_BO_CUC_TACH_CHU_TUOC' },
+    },
+    {
+      id: 'Q32:QUY_MAO',
+      can: ThienCan.QUY,
+      chi: DiaChi.MAO,
+      folio: 'WYG_031-19a..19b',
+      nbn: [DiaChi.MUI],
+      than: [
+        'TU_MENH',
+        'CAU_TRAN',
+        'THANH_LONG',
+        'MINH_DUONG',
+        'THIEN_HINH',
+        'CHU_TUOC',
+        'KIM_QUY',
+        'BAO_QUANG',
+        'BACH_HO',
+        'NGOC_DUONG',
+        'THIEN_LAO',
+        'HUYEN_VU',
+      ],
+      special: { [DiaChi.TUAT]: 'HAN_BO_CUC_TACH_THIEN_LAO' },
+    },
+  ] as const;
+  if (rows.length !== 4 || new Set(rows.map((r) => r.id)).size !== 4)
+    errors.push('Sai số hàng Q32 37–40');
+  for (let d = 0; d < 4; d++) {
+    const row = rows[d],
+      e = expected[d]!;
+    if (!row) {
+      errors.push('Thiếu hàng ' + d);
+      continue;
+    }
+    if (
+      row.id !== e.id ||
+      row.canChiNgay.can !== e.can ||
+      row.canChiNgay.chi !== e.chi ||
+      row.folioHan !== e.folio ||
+      JSON.stringify(row.trangInViet) !== '[667,668]' ||
+      JSON.stringify(row.trangPdfViet) !== '[670,671]' ||
+      row.sourceScope !== 'CHI_THAN_GIO_VA_NGU_BAT_NGO' ||
+      row.duocPhepKetLuanGio !== false ||
+      row.duocPhepKetLuanNgay !== false ||
+      row.oGio.length !== 12
+    )
+      errors.push('Sai phạm vi/trang/cờ hàng ' + e.id);
+    const result = compute({
+      canChiNgay: row.canChiNgay,
+      canChiNam: { can: ThienCan.GIAP, chi: DiaChi.DAN },
+      canChiThang: { can: ThienCan.BINH, chi: DiaChi.MAO },
+      nguoiLienQuan: [],
+    });
+    for (let h = 0; h < 12; h++) {
+      const hour = DIA_CHI_THEO_THU_TU[h]!,
+        cell = row.oGio[h],
+        actual = result[h];
+      const special = e.special as Partial<Record<DiaChi, TrangThaiHan37_40Q32>>;
+      if (
+        !cell ||
+        !actual ||
+        cell.chiGio !== hour ||
+        actual.chiGio !== hour ||
+        cell.thanGio !== e.than[h] ||
+        actual.thanHoangHac.ma !== cell.thanGio ||
+        cell.nguBatNgo !== (e.nbn as readonly DiaChi[]).includes(hour) ||
+        actual.lyDoTranh.includes('Ngũ Bất Ngộ') !== cell.nguBatNgo ||
+        cell.trangThaiHan !== (special[hour] ?? 'HAN_LIEN_CHU')
+      )
+        errors.push('Q32 sai chứng ô ' + e.id + ':' + hour);
+    }
+  }
+  return errors;
+}
