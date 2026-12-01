@@ -1,3 +1,5 @@
+import { GioiHanNguonBatTuongQ4TheoNgay } from '../factors/q4-bat-tuong-12-original-han-months';
+import { ChungCuRanhSauThoVuongQ5 } from '../factors/q5-mau-thuong-after-earth-source';
 import { BadRequestException, Controller, Get, Query } from '@nestjs/common';
 
 import { DungSuService } from '../activities/activities.service';
@@ -14,6 +16,7 @@ import { HAN_CORPUS_MANIFEST } from './han-source-manifest';
 import { DauVetDieuKienNguonQ11 } from '../evaluation/q11-native-fact-witness';
 import { CauGhepNguonQ11 } from '../evaluation/q11-compound-source-proposition';
 import { ChungCuKhoangTietNguonQ11 } from '../evaluation/q11-seasonal-source-interval';
+import { ChungCuPhuDinhNghiMuaVuQ11 } from '../evaluation/q11-seasonal-necessary-predicate';
 import { ChungCuMenhDeCoPhamViNguonQ11 } from '../evaluation/q11-source-proposition';
 import { QuanHeNguonCoPhamViQ10Q11 } from '../evaluation/q10-q11-scoped-clause-crosswalk';
 import { QuanHeNgayKhongChuNenQ10Q11 } from '../evaluation/q10-q11-pc09-pc11-source-day-clauses';
@@ -38,6 +41,11 @@ export interface ChiTietChungCuMucCongKhaiQ11 extends MucChungCuNguonCongKhaiQ11
   menhDeToHop: readonly CauGhepNguonQ11[];
   /** Temporal operand only; never admitted original Yi. */
   khoangTietNguonQ11: ChungCuKhoangTietNguonQ11 | null;
+  phuDinhNghiMuaVuQ11: ChungCuPhuDinhNghiMuaVuQ11 | null;
+  /** Exact source discrepancy on Q11 §27, not a day verdict. */
+  gioiHanBatTuongQ4: GioiHanNguonBatTuongQ4TheoNgay | null;
+  /** Q5 source-only boundary audit, only for four Mother Storehouse Q11 uses. */
+  ranhMauThuongQ5: ChungCuRanhSauThoVuongQ5 | null;
   lienHeNguonQ10TheoViecCon: readonly QuanHeNguonCoPhamViQ10Q11[];
   lienHeKhongChuNenPC09PC11: readonly QuanHeNgayKhongChuNenQ10Q11[];
   chungNhanTronMenhDeNguon: ChungNhanTronMenhDeNguonQ11 | null;
@@ -325,6 +333,9 @@ export class ChungCuNguonQ11CongKhaiController {
         menhDeCoPhamVi: detail.menhDeCoPhamVi,
         menhDeToHop: detail.menhDeToHop,
         khoangTietNguonQ11: data.theoViec.khoangTietNguonTheoNgay[0]!.chungCu,
+        phuDinhNghiMuaVuQ11: data.theoViec.phuDinhNghiMuaVuTheoNgay[0]!.chungCu,
+        gioiHanBatTuongQ4: data.theoViec.gioiHanBatTuongQ4TheoNgay[0]!.chungCu,
+        ranhMauThuongQ5: data.theoViec.ranhMauThuongQ5TheoNgay[0]!.chungCu,
         lienHeNguonQ10TheoViecCon: data.theoViec.lienHeNguonQ10TheoNgay[0]!.lienHeNguonQ10,
         lienHeKhongChuNenPC09PC11: data.theoViec.lienHePC09PC11TheoNgay[0]!.lienHe,
         chungNhanTronMenhDeNguon: detail.chungNhanTronMenhDeNguon,

@@ -46,6 +46,76 @@ describe('D4 book-led: ngày→chứng cứ việc và việc→ngày cùng MỘ
     expect(result).not.toHaveProperty('duDieuKienChonNgay');
   });
 
+  it('Q11 §§53/68/69/70 show the same unknown Q5 after-earth source in both directions with one factor pass', () => {
+    const days = ['2026-04-16', '2026-04-17', '2026-04-18', '2026-04-19'] as const;
+    const expectedRegions = [
+      'NGOAI_18_NGAY_THO_VUONG',
+      'NGAY_DAU_18_NGAY',
+      'SAU_NGAY_DAU_TRUOC_LAP',
+      'SAU_NGAY_DAU_TRUOC_LAP',
+    ];
+    for (const id of ['53', '68', '69', '70']) {
+      const code = 'Q11:SECTION_' + id;
+      const once = vi.fn((ctx: Parameters<TinhYeuToNgayService['tinh']>[0]) => factors.tinh(ctx));
+      const result = traChungCuHaiChieuQ11(
+        days,
+        zone,
+        { lich, yeuTo: { tinh: once }, quyTac },
+        code,
+      );
+      expect(once).toHaveBeenCalledTimes(4);
+      expect(result.theoNgay.map((row) => row.ranhMauThuongQ5.vungRanh)).toEqual(expectedRegions);
+      for (let i = 0; i < days.length; i++) {
+        const witness = result.theoViec?.ranhMauThuongQ5TheoNgay[i]?.chungCu;
+        expect(witness).toEqual(result.theoNgay[i]?.ranhMauThuongQ5);
+        expect(witness).toMatchObject({
+          maChan: 'Q5_MAU_THUONG_THO_VUONG_HAU_CHUA_KHOA',
+          ketQuaMenhDeMauThuong: 'CHUA_DU_CHUNG_CU',
+          duocPhepGhiNhanNhanToQ11: false,
+          duocPhepKetLuanNgay: false,
+        });
+        expect(
+          result.theoViec?.chiTietChungCuTheoNgay[i]?.mucNguon.nenCoChungCu.some(
+            (trace) => trace.maYeuTo === MaYeuTo.MAU_THUONG,
+          ),
+        ).toBe(false);
+      }
+      expect(result.theoViec?.ngayChuaDuChungCuKetLuan).toEqual(days);
+      expect(result).not.toHaveProperty('ngayTot');
+    }
+    expect(
+      tra(['2026-04-17'], 'Q11:SECTION_27').theoViec?.ranhMauThuongQ5TheoNgay[0]?.chungCu,
+    ).toBeNull();
+  });
+
+  it('Q11 §27 Bất Tương disputes are identical in date→activity and activity→date, no extra factor pass', () => {
+    const days = ['2026-09-16', '2026-09-17', '2026-09-18'] as const;
+    const calls = vi.fn((ctx: Parameters<TinhYeuToNgayService['tinh']>[0]) => factors.tinh(ctx));
+    const both = traChungCuHaiChieuQ11(
+      days,
+      zone,
+      { lich, yeuTo: { tinh: calls }, quyTac },
+      'Q11:SECTION_27',
+    );
+    expect(calls).toHaveBeenCalledTimes(3);
+    expect(both.theoNgay[0]?.gioiHanBatTuongQ4?.maLyDo).toBe('CHU_HAN_KHONG_THANH_CAN_CHI');
+    for (let i = 0; i < days.length; i++) {
+      expect(both.theoViec?.gioiHanBatTuongQ4TheoNgay[i]?.chungCu).toEqual(
+        both.theoNgay[i]?.gioiHanBatTuongQ4,
+      );
+    }
+    expect(both.theoViec?.ngayChuaDuChungCuKetLuan).toEqual(days);
+    // A different Yi clause may match this day. The BLOCK applies ONLY
+    // to disputed 不將; it cannot delete independent source-positive Yi.
+    const selected = both.theoViec?.chiTietChungCuTheoNgay[0]?.mucNguon;
+    expect(selected?.nenCoChungCu.some((row) => row.maYeuTo === MaYeuTo.BAT_TUONG)).toBe(false);
+    expect(selected?.nenCoChungCu.some((row) => row.maYeuTo !== MaYeuTo.BAT_TUONG)).toBe(true);
+    expect(both).not.toHaveProperty('ngayTot');
+    expect(both).not.toHaveProperty('ngayXau');
+    const unrelated = tra(['2026-09-16'], 'Q11:SECTION_72');
+    expect(unrelated.theoViec?.gioiHanBatTuongQ4TheoNgay[0]?.chungCu).toBeNull();
+  });
+
   it('việc §72 An táng→ngày: cùng witness nguồn Nên/Kị, KHÔNG danh sách ngày tốt', () => {
     const result = tra(dates(), 'Q11:SECTION_72');
     const oneBookRows = result.theoNgay;

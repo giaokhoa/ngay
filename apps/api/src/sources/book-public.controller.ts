@@ -1,8 +1,35 @@
-import { BadRequestException, Controller, Get, Param, Query } from '@nestjs/common';
+import {
+  BadRequestException,
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  Param,
+  Post,
+  Query,
+} from '@nestjs/common';
 
 import { DANH_MUC_73_DUNG_SU_Q11, kiemTraDanhMuc73Q11 } from './hiep-ky-q11-73-sections';
 import { layNguyenVanHanMucQ11, LOI_KET_CHUNG_HAN_Q11 } from './hiep-ky-q11-han-clause-ledger';
 import { DIEU_LE_PHO_CHU_Q10, MUC_NGUON_PHO_CHU_Q10 } from './hiep-ky-q10-pho-chu';
+import { laySaiKhacNguonHan } from './han-source-discrepancies';
+import {
+  BANG_60_CAP_TUONG_CHU_Q33,
+  BANG_60_TUONG_CHU_VIET_SHA256,
+  kiemTraBang60CapQ33,
+} from './hiep-ky-q33-60-tuong-chu-pairs';
+import {
+  MENH_DE_MO_BANG_TUONG_CHU_Q33,
+  kiemTraMenhDeMoBangQ33,
+} from './hiep-ky-q33-opening-conditions';
+import { HAN_CORPUS_MANIFEST } from './han-source-manifest';
+import {
+  MENH_DE_TU_TAO_Q33,
+  kiemTraMenhDeTuTaoQ33,
+  phanLoaiNguonTuTaoQ33,
+} from './hiep-ky-q33-construction-scope';
+import { MENH_DE_TU_PHUONG_Q33, kiemTraMenhDeTuPhuongQ33 } from './hiep-ky-q33-direction-source';
+import { taoPhienBanKhoNguonHiepKy } from './hiep-ky-source-build-revision';
 import { layDauHieuNguPhapHanMucQ11 } from '../evaluation/q11-original-grammar-ledger';
 import {
   HO_SO_36_QUYEN_HIEP_KY,
@@ -109,6 +136,25 @@ export class SachHiepKyController {
     if (thieuBanViet && (dieule.so !== 23 || goc.trangThai !== 'BI_CHAN_NGUON')) {
       throw new Error('Q10 PC23 mất cổng ghi chú sai khác Việt-Hán');
     }
+    // Discrepancy REPLAY uses the ONE existing bilingual source registry.
+    // Printed p.837/PDF844 is a location of adjacent PC22 and PC24,
+    // explicitly NOT a fabricated Vietnamese PC23 quote.
+    const discrepancy = thieuBanViet
+      ? laySaiKhacNguonHan('Q10_PHO_CHU_PC23_VIET_OMISSION')
+      : undefined;
+    if (
+      thieuBanViet &&
+      (dieule.saiKhacIds?.length !== 1 ||
+        !discrepancy ||
+        dieule.saiKhacIds[0] !== discrepancy.ma ||
+        discrepancy.loai !== 'VIET_HAN_NOI_DUNG' ||
+        discrepancy.quyen !== 10 ||
+        discrepancy.anchorHan !== 'KR3g0051_WYG_010-76a' ||
+        dieule.trangHan.join(',') !== '76a' ||
+        dieule.trangViet !== 837)
+    ) {
+      throw new Error('Q10 PC23 không còn chứng bản sai khác xác minh từ Việt-Hán');
+    }
     return {
       quyen: 10 as const,
       maKhoan: dieule.ma,
@@ -119,6 +165,23 @@ export class SachHiepKyController {
       tinhTrangBanViet: thieuBanViet
         ? ('BI_LUOC_KHOAN_PC23' as const)
         : ('DA_DINH_VI_CHUA_DU_ORACLE' as const),
+      // Machine-checkable source discrepancy with NO translated clause.
+      // The two pages are lookup anchors only, not a Vietnamese rule ref.
+      chiTietSaiKhac: discrepancy
+        ? {
+            ma: discrepancy.ma,
+            loai: discrepancy.loai,
+            quyen: discrepancy.quyen,
+            anchorHan: discrepancy.anchorHan,
+            banViet: 'KHONG_CO_CAU_VIET_TUONG_UNG' as const,
+            tapVietKhaoSat: 1 as const,
+            trangInVietDaKhaoSat: [836, 837] as const,
+            trangPdfVietDaKhaoSat: [843, 844] as const,
+            chinhSach: 'KHONG_KICH_HOAT_PC23_KHI_CHUA_CO_ORACLE' as const,
+            duocPhepPhoChu: false as const,
+            duocKetLuanNgay: false as const,
+          }
+        : null,
       phamVi: 'NGUYEN_VAN_HAN_Q10_CHUA_ORACLE_PHO_CHU_31_KHOAN' as const,
       duocPhepPhoChu: false as const,
       duocKetLuanNgay: false as const,
@@ -145,6 +208,103 @@ export class SachHiepKyController {
       phamVi: 'NGUYEN_VAN_HAN_Q11_KHONG_PHAI_ORACLE_Q10_HAY_DICH_VIET_DAY_DU' as const,
       duocKetLuanNgay: false as const,
       duocPhepPhoChu: false as const,
+    };
+  }
+
+  /**
+   * D1.5 intake. Only classifies which ORIGINAL Q33 construction passages
+   * must be read for a spatial context; NEVER chooses a date or direction.
+   * POST because inputs describe a repair site, not static public index;
+   * caller year of birth, DOB, angle, place and calendar date are NOT read.
+   */
+  @Post('volumes/33/construction-source-scope')
+  @HttpCode(200)
+  phanLoaiChungCuTuTaoQ33(@Body() body: unknown) {
+    const classified = phanLoaiNguonTuTaoQ33(body);
+    if (classified.loai === 'LOI_CAU_TRUC') {
+      throw new BadRequestException(
+        'Chỉ nhận loai LAM_MOI hoặc SUA_NHA_DANG_O; sửa nhà cần viTriTuSua và boolean nhaHaiPhia. Không nhận ngày/năm sinh.',
+      );
+    }
+    const errors = kiemTraMenhDeTuTaoQ33();
+    if (errors.length) throw new Error('Nguồn tu tạo Q33 chưa đạt kiểm toán: ' + errors.join('; '));
+    const clauses = classified.maMenhDePhaiDoc.map((id) => {
+      const source = MENH_DE_TU_TAO_Q33.find((row) => row.id === id);
+      if (!source || source.duocPhepKetLuanNgay !== false) {
+        throw new Error('Q33 mất chữ nguồn hoặc gán kết luận ngày không phép: ' + id);
+      }
+      return source;
+    });
+    return {
+      quyen: 33 as const,
+      phamVi: 'CHI_PHAN_LOAI_MENH_DE_TU_TAO_KHONG_CHON_NGAY' as const,
+      tinhHuongNguon: classified.loai,
+      maMenhDePhaiDoc: classified.maMenhDePhaiDoc,
+      soMenhDePhaiDoc: clauses.length,
+      menhDeNguonPhaiDoc: clauses,
+      thieuNguCanh:
+        classified.loai === 'CHUA_KHOA_PHAM_VI_THUC_TE'
+          ? (['viTriTuSua'] as const)
+          : ([] as readonly string[]),
+      canBoSungNguonQ2Q3Q8Q10: true as const,
+      duocPhepKetLuanNgay: false as const,
+    };
+  }
+
+  /**
+   * Q33 source catalogue for research ONLY, no user-specific calendar input.
+   * Deliberately returns all original printed pairs and four pre-table clauses,
+   * so a consumer cannot mistake 'not in the 60-row list' for 'safe'.
+   * No year-of-birth, DOB, IP-derived place or personal query in this URL.
+   */
+  @Get('volumes/33/source-evidence')
+  chungCuTuongChuQ33() {
+    const errors = [
+      ...kiemTraBang60CapQ33(),
+      ...kiemTraMenhDeMoBangQ33(),
+      ...kiemTraMenhDeTuTaoQ33(),
+      ...kiemTraMenhDeTuPhuongQ33(),
+    ];
+    if (errors.length) {
+      throw new Error('Q33 canonical source audit failed: ' + errors.join('; '));
+    }
+    const han = HAN_CORPUS_MANIFEST.find((x) => x.quyen === 33);
+    if (!han || han.sha256 !== 'adef32b89b2d117ec9800a0fef043ee40471db459561852de661f0d44acb5b87') {
+      throw new Error('Q33 Han witness manifest revision invalid');
+    }
+    return {
+      quyen: 33 as const,
+      muc: '論相主' as const,
+      tapViet: 2 as const,
+      phamVi: 'NGUON_GOC_Q33_CHUA_DU_ORACLE_NGAY' as const,
+      soDongBangViet: BANG_60_CAP_TUONG_CHU_Q33.length,
+      soDongDaDoiChieuHan: BANG_60_CAP_TUONG_CHU_Q33.filter(
+        (row) => row.doiChieuHan && row.thamChieuHan?.daXacMinh,
+      ).length,
+      soMenhDeTruocBang: MENH_DE_MO_BANG_TUONG_CHU_Q33.length,
+      soMenhDeTuTao: MENH_DE_TU_TAO_Q33.length,
+      soMenhDeTuTaoDuocPhepKetLuanNgay: 0 as const,
+      soMenhDeTuPhuong: MENH_DE_TU_PHUONG_Q33.length,
+      soMenhDeTuPhuongDuocPhepKetLuanNgay: 0 as const,
+      soDongDuocPhepKetLuanNgay: 0 as const,
+      soMenhDeDuocPhepKetLuanNgay: 0 as const,
+      fingerprintBangVietSha256: BANG_60_TUONG_CHU_VIET_SHA256,
+      nguonHanSha256: han.sha256,
+      /** CONTENT revision for source + legacy definitions, not a Q10 day oracle. */
+      phienBanKhoNguon: taoPhienBanKhoNguonHiepKy().maPhienBan,
+      /** Source is informational only; this is not a Gregorian date verdict. */
+      gioiHan: [
+        'Nguồn chữ không phải oracle chọn ngày; không xác nhận Nên/Kị toàn ngày',
+        'Không thấy cặp trong bảng 60 KHÔNG có nghĩa an toàn: xem mệnh đề trước bảng',
+        'Điều kiện Nạp âm về ngày táng không được tự mở sang việc khác',
+        'Tu sơn / tu hướng khác khai sơn lập hướng mới; chưa có nguồn không gian đầy đủ để luận ngày',
+        'Phương tu phải định Trung cung rồi kiểm năm, tháng, ngày; loại phương không tự cấp phép ngày cát/hung',
+      ],
+      bang60Cap: BANG_60_CAP_TUONG_CHU_Q33,
+      menhDeTruocBang: MENH_DE_MO_BANG_TUONG_CHU_Q33,
+      menhDeTuTao: MENH_DE_TU_TAO_Q33,
+      menhDeTuPhuong: MENH_DE_TU_PHUONG_Q33,
+      duocPhepKetLuanNgay: false as const,
     };
   }
 

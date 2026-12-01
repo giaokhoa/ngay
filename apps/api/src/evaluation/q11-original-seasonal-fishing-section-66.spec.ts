@@ -6,6 +6,8 @@ import { congNgayDanSu } from '../calendar/civil-date';
 import { tinhNgayDanSuTaiMuiGio } from '../calendar/civil-date-timezone';
 import { DIA_CHI_THEO_THU_TU, DiaChi } from '../calendar/domain/earthly-branch';
 import { THIEN_CAN_THEO_THU_TU } from '../calendar/domain/heavenly-stem';
+import { ThapNhiTruc } from '../calendar/domain/twelve-officer';
+import { tinhThapNhiTruc } from '../calendar/twelve-officer';
 import { TietKhi } from '../calendar/domain/solar-term';
 import { TinhThoVuongService } from '../calendar/earth-reign.service';
 import { TinhTietKhiService } from '../calendar/solar-term.service';
@@ -58,7 +60,7 @@ const JIE = [
   TietKhi.TIEU_HAN,
 ];
 
-describe('D4 Q11 §66 取魚: full bilingual source, seasonal-conjunctive Yi UNKNOWN, 生氣 Ji UNKNOWN', () => {
+describe('D4 Q11 §66 取魚: full bilingual source, seasonal-conjunctive Yi UNKNOWN, 生氣 Ji Q4 source predicate', () => {
   it('pins exact Hán WYG_011-23b / Việt p860: one inseparable 雨水後立夏前 AND 執/危/收 Yi clause, 12 Ji', () => {
     expect(sec).toMatchObject({
       so: 66,
@@ -116,7 +118,11 @@ describe('D4 Q11 §66 取魚: full bilingual source, seasonal-conjunctive Yi UNK
           yeuTo,
         })!;
         expect(cert.cacMenhDeNen.map((x) => x.ketQuaDieuKien)).toEqual(['CHUA_DU_CHUNG_CU']);
-        expect(cert.cacMenhDeKy[5]!.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
+        expect(cert.cacMenhDeKy[5]!.ketQuaDieuKien).toBe(
+          tinhThapNhiTruc(month, pair.chi) === ThapNhiTruc.KHAI
+            ? 'KHOP_DIEU_KIEN'
+            : 'KHONG_KHOP_DIEU_KIEN',
+        );
         expect(
           cert.cacMenhDeKy.slice(6, 12).every((x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU'),
         ).toBe(true);
@@ -148,7 +154,11 @@ describe('D4 Q11 §66 取魚: full bilingual source, seasonal-conjunctive Yi UNK
       expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(73);
       const cert = row(b).chungNhanTronMenhDeNguon!;
       expect(cert.cacMenhDeNen.map((x) => x.ketQuaDieuKien)).toEqual(['CHUA_DU_CHUNG_CU']);
-      expect(cert.cacMenhDeKy[5]!.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
+      if (b.q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0) {
+        expect(cert.cacMenhDeKy[5]!.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
+      } else {
+        expect(cert.cacMenhDeKy[5]!.ketQuaDieuKien).not.toBe('CHUA_DU_CHUNG_CU');
+      }
       expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(false);
       expect(cert.duocKetLuanNgay).toBe(false);
       expect(row(b).daKhoaToanBoMucQ11).toBe(false);

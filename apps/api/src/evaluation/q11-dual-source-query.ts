@@ -1,9 +1,15 @@
+import { GioiHanNguonBatTuongQ4TheoNgay } from '../factors/q4-bat-tuong-12-original-han-months';
+import {
+  ChungCuRanhSauThoVuongQ5,
+  NGUON_MAU_THUONG_Q5,
+} from '../factors/q5-mau-thuong-after-earth-source';
 import { NgayDanSu, phanTichNgayDanSu, soSanhNgayDanSu } from '../calendar/civil-date';
 import { DANH_MUC_73_DUNG_SU_Q11 } from '../sources/hiep-ky-q11-73-sections';
 import { lapBoChungCuNguonQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
 import { QuanHeNguonCoPhamViQ10Q11 } from './q10-q11-scoped-clause-crosswalk';
 import { QuanHeNgayKhongChuNenQ10Q11 } from './q10-q11-pc09-pc11-source-day-clauses';
 import { ChungCuKhoangTietNguonQ11 } from './q11-seasonal-source-interval';
+import { ChungCuPhuDinhNghiMuaVuQ11 } from './q11-seasonal-necessary-predicate';
 import { ChungCuTungRuleQ11 } from './q11-native-fact-witness';
 import { ChungNhanTronMenhDeNguonQ11 } from './q11-original-section-closure';
 import { lapCongNguonKetLuanQ10Q11, TinhTrangDuNguonTheoMucQ10Q11 } from './q10-q11-readiness-gate';
@@ -32,6 +38,12 @@ export interface ChungCuNguonTheoNgayQ11 {
   chiTietMucCoCauGhep: readonly ChungCuTungRuleQ11[];
   /** Q11 §63/65/66 source-only temporal operands, not Yi/Ji matches. */
   chiTietKhoangTietNguon: readonly ChungCuKhoangTietNguonQ11[];
+  /** Three source-only NEGATIVE necessary-condition proofs, NEVER a positive Yi. */
+  chiTietPhuDinhNghiMuaVu: readonly ChungCuPhuDinhNghiMuaVuQ11[];
+  /** Source-only Q4 Bất Tương dispute/exception (Q11 §27), not a bad-day verdict. */
+  gioiHanBatTuongQ4: GioiHanNguonBatTuongQ4TheoNgay | null;
+  /** Q5 Mother Storehouse: Q1 fact is known, but AFTER-earth Yi stays UNKNOWN. */
+  ranhMauThuongQ5: ChungCuRanhSauThoVuongQ5;
   /** Whole original Q11 section source certificates; Q10 remains UNVERIFIED. */
   mucDaKhoaTronNguonQ11: readonly ChungCuTungRuleQ11[];
   /** PC08 original Hán Q10→Q11 §56 link, never applied as an annotation. */
@@ -77,6 +89,18 @@ export interface ChungCuNguonTheoViecQ11 {
   khoangTietNguonTheoNgay: readonly {
     ngayDanSu: NgayDanSu;
     chungCu: ChungCuKhoangTietNguonQ11 | null;
+  }[];
+  phuDinhNghiMuaVuTheoNgay: readonly {
+    ngayDanSu: NgayDanSu;
+    chungCu: ChungCuPhuDinhNghiMuaVuQ11 | null;
+  }[];
+  gioiHanBatTuongQ4TheoNgay: readonly {
+    ngayDanSu: NgayDanSu;
+    chungCu: GioiHanNguonBatTuongQ4TheoNgay | null;
+  }[];
+  ranhMauThuongQ5TheoNgay: readonly {
+    ngayDanSu: NgayDanSu;
+    chungCu: ChungCuRanhSauThoVuongQ5 | null;
   }[];
   chungNhanNguonQ11TheoNgay: readonly {
     ngayDanSu: NgayDanSu;
@@ -153,6 +177,9 @@ export function traChungCuHaiChieuQ11(
     chiTietMucCoMenhDePhamVi: bundle.q11.theoMuc.filter((row) => row.menhDeCoPhamVi.length > 0),
     chiTietMucCoCauGhep: bundle.q11.theoMuc.filter((row) => row.menhDeToHop.length > 0),
     chiTietKhoangTietNguon: bundle.khoangTietNguonQ11,
+    chiTietPhuDinhNghiMuaVu: bundle.phuDinhNghiMuaVuQ11,
+    gioiHanBatTuongQ4: bundle.gioiHanBatTuongQ4,
+    ranhMauThuongQ5: bundle.ranhMauThuongQ5,
     mucDaKhoaTronNguonQ11: bundle.q11.theoMuc.filter(
       (row) => row.chungNhanTronMenhDeNguon?.daKhoaToanBoMucQ11TrongNgay === true,
     ),
@@ -189,6 +216,21 @@ export function traChungCuHaiChieuQ11(
           ngayDanSu: ngayDanSu[i]!,
           chungCu:
             bundle.khoangTietNguonQ11.find((row) => row.maMucNguon === muc.maMucNguon) ?? null,
+        })),
+        phuDinhNghiMuaVuTheoNgay: bundles.map((bundle, i) => ({
+          ngayDanSu: ngayDanSu[i]!,
+          chungCu:
+            bundle.phuDinhNghiMuaVuQ11.find((row) => row.maMucNguon === muc.maMucNguon) ?? null,
+        })),
+        gioiHanBatTuongQ4TheoNgay: bundles.map((bundle, i) => ({
+          ngayDanSu: ngayDanSu[i]!,
+          chungCu: muc.maMucNguon === 'Q11:SECTION_27' ? bundle.gioiHanBatTuongQ4 : null,
+        })),
+        ranhMauThuongQ5TheoNgay: bundles.map((bundle, i) => ({
+          ngayDanSu: ngayDanSu[i]!,
+          chungCu: NGUON_MAU_THUONG_Q5.mucQ11DangChan.some((id) => id === muc.maMucNguon)
+            ? bundle.ranhMauThuongQ5
+            : null,
         })),
         chungNhanNguonQ11TheoNgay: bundles.map((bundle, i) => ({
           ngayDanSu: ngayDanSu[i]!,

@@ -146,15 +146,25 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     expect(detail.chungNhanTronMenhDeNguon?.cacMenhDeNen[0]?.ketQuaDieuKien).toBe(
       'CHUA_DU_CHUNG_CU',
     );
-    expect(detail.chungNhanTronMenhDeNguon?.cacMenhDeKy[3]?.ketQuaDieuKien).toBe(
+    // Q4 生氣 is now Trực Khai; 2026-11-29 does not cross a month Jie.
+    expect(detail.chungNhanTronMenhDeNguon?.cacMenhDeKy[3]?.ketQuaDieuKien).not.toBe(
       'CHUA_DU_CHUNG_CU',
     );
+    expect(detail.phuDinhNghiMuaVuQ11).toMatchObject({
+      maMucNguon: 'Q11:SECTION_63',
+      chuHanNghiNguon: '宜立冬後立春前危日午日申日',
+      dieuKienKhoang: 'KHOP_DIEU_KIEN',
+      phamVi: 'CHI_PHU_DINH_NGHI_GHEP_KHI_CO_CHUNG_CU',
+      duocKetLuanNgay: false,
+    });
+    expect(detail.phuDinhNghiMuaVuQ11?.ketQuaToanMenhDe).not.toBe('KHOP_DIEU_KIEN');
     expect(detail.lyDoChuaDuKetLuan).toContain('Q11_NGUON_CO_KHOANG_TIET_KHI_CHUA_CO_ORACLE');
     expect(detail.lyDoChuaDuKetLuan).toContain('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE');
     expect(response.duocKetLuanNgay).toBe(false);
     expect(response).not.toHaveProperty('ngayTot');
     const nonSeason = ctrl().xemChungCuNgay(day, tz, 'Q11:SECTION_17');
     expect(nonSeason.chiTietMucDaChon?.khoangTietNguonQ11).toBeNull();
+    expect(nonSeason.chiTietMucDaChon?.phuDinhNghiMuaVuQ11).toBeNull();
   });
 
   it('§17 入學 certifies BOTH original Hán/Viet Q11 conditions without issuing Q10 verdict', () => {
@@ -2335,6 +2345,128 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
         }),
       ]);
       expect(data.duocKetLuanNgay).toBe(false);
+    }
+    // Same HTTP endpoint, four original Q11 uses of Q5 母倉.
+    // The Q1 boundary fact is visible, but 土王後 has no day oracle.
+    for (const [date, region] of [
+      ['2026-04-16', 'NGOAI_18_NGAY_THO_VUONG'],
+      ['2026-04-17', 'NGAY_DAU_18_NGAY'],
+      ['2026-04-18', 'SAU_NGAY_DAU_TRUOC_LAP'],
+      ['2026-05-05', 'NGAY_LAP'],
+    ] as const) {
+      const id = date === '2026-04-17' ? 'Q11:SECTION_70' : 'Q11:SECTION_53';
+      const response = await fetch(
+        base +
+          '/book/volumes/11/day-source-evidence?ngayDanSu=' +
+          date +
+          '&maMucNguon=' +
+          encodeURIComponent(id),
+      );
+      expect(response.status).toBe(200);
+      const book = (await response.json()) as ReturnType<
+        ChungCuNguonQ11CongKhaiController['xemChungCuNgay']
+      >;
+      expect(book.chiTietMucDaChon?.ranhMauThuongQ5).toMatchObject({
+        ngay: date,
+        vungRanh: region,
+        maChan: 'Q5_MAU_THUONG_THO_VUONG_HAU_CHUA_KHOA',
+        ketQuaMenhDeMauThuong: 'CHUA_DU_CHUNG_CU',
+        duocPhepGhiNhanNhanToQ11: false,
+        duocPhepKetLuanNgay: false,
+      });
+      expect(
+        book.chiTietMucDaChon?.nenNguonTungRule.some((trace) => trace.maYeuTo === 'MAU_THUONG'),
+      ).toBe(false);
+      expect(book.ketQuaLuanSachTheoMuc?.phoChu.loai).toBe('CHUA_KET_LUAN');
+      expect(book.duocKetLuanNgay).toBe(false);
+      expect(book).not.toHaveProperty('ngayTot');
+      expect(book).not.toHaveProperty('ngayXau');
+    }
+    for (const id of ['Q11:SECTION_27', 'Q11:SECTION_52', 'Q11:SECTION_72']) {
+      const unrelated = await fetch(
+        base +
+          '/book/volumes/11/day-source-evidence?ngayDanSu=2026-04-17&maMucNguon=' +
+          encodeURIComponent(id),
+      );
+      expect(unrelated.status).toBe(200);
+      const body = (await unrelated.json()) as ReturnType<
+        ChungCuNguonQ11CongKhaiController['xemChungCuNgay']
+      >;
+      expect(body.chiTietMucDaChon?.ranhMauThuongQ5).toBeNull();
+    }
+
+    // Actual Nest HTTP Q11 §27: three SOURCE-locked counterexamples
+    // (a June forbidden pair, Hán malformed graph and a Việt-only pair).
+    // Source text/status is exposed, never a whole-day Yi/Ji.
+    for (const [date, reason, viet, folio, han] of [
+      [
+        '2028-08-01',
+        'NGOAI_LE_TRUC_TRAN_CAM_SU_DUNG',
+        'Mậu Ngọ',
+        'WYG_004-54a',
+        '惟六月戊午為逐陣不可用',
+      ],
+      ['2026-09-16', 'CHU_HAN_KHONG_THANH_CAN_CHI', 'Quý Tị', 'WYG_004-53b', '癸己'],
+      ['2029-10-07', 'HAI_CAP_BAN_VIET_THIEU_HAN', 'Canh Ngọ', 'WYG_004-53b', null],
+    ] as const) {
+      const disputed = await fetch(
+        base +
+          '/book/volumes/11/day-source-evidence?ngayDanSu=' +
+          date +
+          '&maMucNguon=Q11%3ASECTION_27',
+      );
+      expect(disputed.status).toBe(200);
+      const body = (await disputed.json()) as ReturnType<
+        ChungCuNguonQ11CongKhaiController['xemChungCuNgay']
+      >;
+      expect(body.chiTietMucDaChon?.gioiHanBatTuongQ4).toMatchObject({
+        maMucNguon: 'Q11:SECTION_27',
+        maYeuTo: 'BAT_TUONG',
+        maLyDo: reason,
+        chuBanViet: viet,
+        chuBanHan: han,
+        folioHan: folio,
+        trangInViet: 358,
+        trangPdfViet: 365,
+        tinhTrangChungCu: 'NGUON_Q4_CHUA_DU_PHEP_NOI_NEN',
+        duocPhepNoiNen: false,
+        duocKetLuanNgay: false,
+      });
+      expect(
+        body.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.cacMenhDeNen.find(
+          (x) => x.chuHan === '不將',
+        )?.ketQuaDieuKien,
+      ).toBe('CHUA_DU_CHUNG_CU');
+      expect(body.chiTietMucDaChon?.nenNguonTungRule.some((x) => x.maYeuTo === 'BAT_TUONG')).toBe(
+        false,
+      );
+      expect(body.ketQuaLuanSachTheoMuc?.phoChu.loai).toBe('CHUA_KET_LUAN');
+      expect(body.duocKetLuanNgay).toBe(false);
+      expect(body).not.toHaveProperty('ngayTot');
+      expect(body).not.toHaveProperty('ngayXau');
+    }
+    // Actual Nest HTTP: July is strictly OUTSIDE all three original Q11
+    // seasonal Yi windows. This refutes only these source clauses, NOT a day.
+    for (const id of ['Q11:SECTION_63', 'Q11:SECTION_65', 'Q11:SECTION_66']) {
+      const seasonal = await fetch(
+        base + '/book/volumes/11/day-source-evidence?ngayDanSu=2026-07-15&maMucNguon=' + id,
+      );
+      expect(seasonal.status).toBe(200);
+      const body = (await seasonal.json()) as ReturnType<
+        ChungCuNguonQ11CongKhaiController['xemChungCuNgay']
+      >;
+      expect(body.chiTietMucDaChon?.phuDinhNghiMuaVuQ11).toMatchObject({
+        maMucNguon: id,
+        dieuKienKhoang: 'KHONG_KHOP_DIEU_KIEN',
+        ketQuaToanMenhDe: 'KHONG_KHOP_DIEU_KIEN',
+        phamVi: 'CHI_PHU_DINH_NGHI_GHEP_KHI_CO_CHUNG_CU',
+        duocKetLuanNgay: false,
+      });
+      expect(body.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.duocKetLuanNgay).toBe(false);
+      expect(body.duocKetLuanNgay).toBe(false);
+      expect(body.ketQuaLuanSachTheoMuc?.phoChu.loai).toBe('CHUA_KET_LUAN');
+      expect(body).not.toHaveProperty('ngayXau');
+      expect(body).not.toHaveProperty('ngayTot');
     }
     const invalid = await fetch(base + '/book/volumes/11/day-source-evidence?ngayDanSu=2026-11-31');
     expect(invalid.status).toBe(400);

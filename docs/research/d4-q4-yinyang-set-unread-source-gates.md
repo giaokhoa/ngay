@@ -29,3 +29,7 @@ Sau bước này, chỉ tính trên **765 rule đang trong code**, 624 có ngu�
 - **Q10 đầy đủ, 73 mục Q11 toàn văn, Phục/Xã Q12, phương vị/giờ/người Q32–34** vẫn là công việc hệ thống. Không thể hoàn tất bằng nâng số lượng rule code có phép đọc. Production date selection không thay đổi.
 
 Xem [cổng chứng cứ](d4-q10-q11-source-readiness-gate.md), [Q12 Hai Xã nguồn khác](d4-q12-two-she-source-discrepancy.md), [PC23 bị lược ở bản Việt](d1-q10-pc23-vietnamese-omission.md).
+
+**01/12/2026 — Q5 after boundary:** [Đã đọc Việt/Hán và khóa chính xác ranh/ngữ nghĩa nguồn bị chặn Q5](d2-q5-mau-thuong-after-earth-day-boundary.md). Mọi Nghi Q11 liên quan vẫn **CHUA_DU_CHUNG_CU**, không biến 4 tập Chi mùa thành giấy phép dùng flag \`dangThoVuong\` để phán.
+
+**D4/D8 Q5 source replay (01/12/2026):** [Ranh 18 ngày Thổ Vượng và bốn mục Q11 được hiển thị trong API/reader nguồn với trạng thái UNKNOWN, không nhập lại factor](d4-q5-after-earth-source-day-replay.md).

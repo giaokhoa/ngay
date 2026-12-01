@@ -13,6 +13,7 @@ import { TietKhi } from '../calendar/domain/solar-term';
 import { TinhThoVuongService } from '../calendar/earth-reign.service';
 import { TinhTietKhiService } from '../calendar/solar-term.service';
 import { MaYeuTo } from '../factors/domain/factor-code';
+import { nguonBatTuongQ4ChuaDuPhepNoiNen } from '../factors/q4-bat-tuong-12-original-han-months';
 import { TinhYeuToNgayService } from '../factors/factors.service';
 import {
   kiemTraTapCanChiTheoChiThangQ11,
@@ -148,7 +149,8 @@ describe('D4 Q4 陰陽不將: one shared monthly SET of CanChi, original Q11 Yi 
       const traces = b.q11.theoMuc
         .flatMap((r) => [...r.nenCoChungCu, ...r.kyCoChungCu])
         .filter((r) => r.maYeuTo === MaYeuTo.BAT_TUONG);
-      expect(traces.length > 0, date).toBe(sourceMatch && !jie);
+      const sourceBlocked = nguonBatTuongQ4ChuaDuPhepNoiNen(d.month, d.canChi.can, d.canChi.chi);
+      expect(traces.length > 0, date).toBe(sourceMatch && !jie && !sourceBlocked);
       seen += traces.length;
       for (const trace of traces) {
         expect(trace.tacDong).toBe('NEN');

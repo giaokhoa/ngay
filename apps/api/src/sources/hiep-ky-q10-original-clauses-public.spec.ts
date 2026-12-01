@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { taoUngDung } from '../bootstrap';
 import { SachHiepKyController } from './book-public.controller';
 import { DIEU_LE_PHO_CHU_Q10 } from './hiep-ky-q10-pho-chu';
+import { laySaiKhacNguonHan } from './han-source-discrepancies';
 
 const controller = new SachHiepKyController();
 
@@ -22,9 +23,27 @@ describe('D8: one pinned Hán Q10 clause source lookup, NOT a full Q10 annotatio
       if (i === 22) {
         expect(got.tinhTrangBanViet).toBe('BI_LUOC_KHOAN_PC23');
         expect(got.trangVietDinhVi).toBeNull();
+        expect(got.chiTietSaiKhac).toMatchObject({
+          ma: 'Q10_PHO_CHU_PC23_VIET_OMISSION',
+          loai: 'VIET_HAN_NOI_DUNG',
+          quyen: 10,
+          anchorHan: 'KR3g0051_WYG_010-76a',
+          banViet: 'KHONG_CO_CAU_VIET_TUONG_UNG',
+          tapVietKhaoSat: 1,
+          trangInVietDaKhaoSat: [836, 837],
+          trangPdfVietDaKhaoSat: [843, 844],
+          chinhSach: 'KHONG_KICH_HOAT_PC23_KHI_CHUA_CO_ORACLE',
+          duocPhepPhoChu: false,
+          duocKetLuanNgay: false,
+        });
+        expect(got.chiTietSaiKhac?.ma).toBe(clause.saiKhacIds?.[0]);
+        expect(got.chiTietSaiKhac?.anchorHan).toBe(
+          laySaiKhacNguonHan('Q10_PHO_CHU_PC23_VIET_OMISSION')?.anchorHan,
+        );
       } else {
         expect(got.tinhTrangBanViet).toBe('DA_DINH_VI_CHUA_DU_ORACLE');
         expect(got.trangVietDinhVi).toBe(clause.trangViet);
+        expect(got.chiTietSaiKhac).toBeNull();
       }
     }
   });
@@ -36,7 +55,12 @@ describe('D8: one pinned Hán Q10 clause source lookup, NOT a full Q10 annotatio
     const missingVietnamese = controller.nguyenVanHanQ10('Q10:PHO_CHU_23');
     expect(missingVietnamese.nguyenVanHan).toContain('專忌');
     expect(missingVietnamese.trangVietDinhVi).toBeNull();
+    expect(missingVietnamese.chiTietSaiKhac?.trangInVietDaKhaoSat).toEqual([836, 837]);
+    expect(missingVietnamese.chiTietSaiKhac?.trangPdfVietDaKhaoSat).toEqual([843, 844]);
+    expect(missingVietnamese.chiTietSaiKhac).not.toHaveProperty('banDichViet');
     expect(missingVietnamese.duocPhepPhoChu).toBe(false);
+    expect(controller.nguyenVanHanQ10('Q10:PHO_CHU_22').chiTietSaiKhac).toBeNull();
+    expect(controller.nguyenVanHanQ10('Q10:PHO_CHU_24').chiTietSaiKhac).toBeNull();
     expect(controller.nguyenVanHanQ10('Q10:PHO_CHU_25').nguyenVanHan).toContain('有宜安葬');
     expect(controller.nguyenVanHanQ10('Q10:PHO_CHU_31').nguyenVanHan).toContain('諸事不忌');
   });
@@ -72,6 +96,15 @@ describe('GET /book/volumes/10/original-clauses, original source only', () => {
     expect(data.tinhTrangBanViet).toBe('BI_LUOC_KHOAN_PC23');
     expect(data.trangVietDinhVi).toBeNull();
     expect(data.nguyenVanHan).toContain('如遇專忌之日則仍註忌');
+    expect(data.chiTietSaiKhac).toMatchObject({
+      ma: 'Q10_PHO_CHU_PC23_VIET_OMISSION',
+      anchorHan: 'KR3g0051_WYG_010-76a',
+      trangInVietDaKhaoSat: [836, 837],
+      trangPdfVietDaKhaoSat: [843, 844],
+      banViet: 'KHONG_CO_CAU_VIET_TUONG_UNG',
+      duocPhepPhoChu: false,
+      duocKetLuanNgay: false,
+    });
     expect(data.duocPhepPhoChu).toBe(false);
     const pc31 = await fetch(base + '/book/volumes/10/original-clauses?maKhoan=Q10%3APHO_CHU_31');
     expect(pc31.status).toBe(200);

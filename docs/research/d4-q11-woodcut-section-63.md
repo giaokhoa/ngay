@@ -1,5 +1,7 @@
 # D4 — Q11 §63 伐木: Chặt cây, đốn gỗ, Nghi thời vụ ghép UNKNOWN
 
+> **Cập nhật D4 30/11/2026:** [Cổng phủ định điều kiện cần của câu Nghi mùa vụ ghép](d4-q11-seasonal-negative-necessary-proof.md) trả KHONG_KHOP_DIEU_KIEN **chỉ khi** ngoài cửa sổ mùa hoặc Trực/Chi chắc chắn không khớp. Nếu có thể khớp thì vẫn CHUA_DU_CHUNG_CU; không biến lời phủ định một câu Nghi thành ngày xấu, không mở Q10 Nên/Kị toàn ngày. Những đoạn “Nghi luôn UNKNOWN” bên dưới là mô tả chứng nhận nguyên thư trước khi bổ sung chứng cứ phủ định riêng này.
+
 **Mốc nguồn: 30/11/2026.** Giữ nguyên một Q10/Q11 source kernel; không tạo vertical, không thêm legacy rule, không hứa phán ngày.
 
 ## Văn bản và ý nghĩa bắt buộc
@@ -13,7 +15,7 @@
 ## Kiểm định ngày và ranh giới UNKNOWN
 
 - **月建** dùng vị trí **Trực Kiến** Q4; **月破** dùng thần Nguyệt Phá Q20, khác chữ Trực Phá; **月厭** dùng bảng Q4. Trong ngày không giao tiết, ba Kị này được chứng minh true/false bằng ba nguồn độc lập; trong ngày giao tiết đổi Chi tháng đều UNKNOWN cho cả ngày.
-- **生氣** là tên nguồn Kị thứ tư nhưng hiện **chưa có oracle xác minh độc lập về ngày**, luôn UNKNOWN; không dùng việc thần sát không xuất hiện làm kết luận FALSE.
+- **生氣 (Sinh Khí)** nay đối chiếu **Q4 bản Việt p326/PDF333 với Hán WYG_004-1b/19b**: chính xác **Trực Khai**, được xác minh true/false từ factor theo Q4 trên ngày không giao tiết; ngày giao tiết đổi Chi tháng **vẫn UNKNOWN**. Xem [chứng cứ gốc và test D4](d4-q4-sinh-khi-q11-three-source-ji.md). Đây là Kị từng mệnh đề Q11, **không phải oracle Kị toàn ngày**.
 - **Nghi** luôn UNKNOWN như một mệnh đề kết hợp vì chưa đủ phương pháp hợp thành cửa sổ tiết khí và ngày Trực/Chi (bao gồm hai biên tiết khí). Không đánh dấu “có Nghi” chỉ từ khớp Trực Nguy, Ngọ, Thân.
 - `duocKetLuanNgay=false` trên mọi ngày: Quyển 10 vẫn **0/31 điều khoản có oracle ngày đầy đủ**, không được suy Nên/Kị đã phô chú hoặc tốt/xấu theo ngày.
 
@@ -23,4 +25,4 @@
 - `q10-q11-source-consistency.ts` so lại bằng cùng compiler (0 rule gốc), cấm tạo positive raw witness khi không có vertical. Khẳng định không có bộ tuyển ngày thứ hai.
 - Kiểm thử `q11-original-woodcut-section-63.spec.ts`: 720 tháng×CanChi, 365 ngày dân sự, 36 ngày giao tiết×múi giờ, 6 biên Lập Đông/Lập Xuân, 29 truy vấn hai chiều với đúng 1 factor pass/ngày, và từ chối giả tiêu đề/trang/vertical/chứng nhận whole-day.
 
-**Nếu GitHub Verify SUCCESS và merge:** 37/73 mục Q11 đã khóa văn bản/điều kiện nguồn (đánh dấu sai khác Việt–Hán); **16/73** đủ phép nguồn phổ quát ngày không giao tiết, **10 mục** đầy đủ có điều kiện trong tám tháng. `§63` không làm tăng nhóm hoàn tất phép ngày vì Nghi ghép và 生氣 UNKNOWN. Kiểm kê 765 legacy rules giữ nguyên. Q10 0/31 full-day, không kết luận ngày.
+**Nếu GitHub Verify SUCCESS và merge:** 37/73 mục Q11 đã khóa văn bản/điều kiện nguồn (đánh dấu sai khác Việt–Hán); **16/73** đủ phép nguồn phổ quát ngày không giao tiết, **10 mục** đầy đủ có điều kiện trong tám tháng. `§63` không làm tăng nhóm hoàn tất phép ngày vì mệnh đề Nghi ghép vẫn UNKNOWN; Sinh Khí chỉ là một Kị đã có oracle Q4 riêng. Kiểm kê 765 legacy rules giữ nguyên. Q10 0/31 full-day, không kết luận ngày.

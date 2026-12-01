@@ -10,6 +10,9 @@ import type {
   ChungNhanTronMenhDeNguonQ11Api,
   CauGhepNguonQ11Api,
   KhoangTietNguonQ11Api,
+  PhuDinhNghiMuaVuQ11Api,
+  GioiHanBatTuongQ4Api,
+  RanhMauThuongQ5Api,
 } from '../api/book';
 
 type MucNguonQ11 = { maMucNguon: string; tieuDeHan: string };
@@ -187,6 +190,104 @@ export function ChungCuKhoangTietNguonQ11({ chungCu }: { chungCu: KhoangTietNguo
         Chỉ chứng nhận điều kiện khoảng thời gian; chưa đủ phép cân Quyển 10, không được kết luận
         ngày tốt/xấu.
       </strong>
+    </div>
+  );
+}
+
+/** Negative-only conjunctive Yi source proof; NEVER a day good/bad label. */
+export function ChungCuPhuDinhNghiMuaVuQ11({
+  chungCu,
+}: {
+  chungCu: PhuDinhNghiMuaVuQ11Api | null | undefined;
+}) {
+  if (!chungCu) return null;
+  return (
+    <div className="lk-q11-seasonal-source">
+      <strong>Đối chiếu điều kiện cần của mệnh đề Nghi gốc:</strong>
+      <p lang="zh-Hant">{chungCu.chuHanNghiNguon}</p>
+      <p>
+        {chungCu.ketQuaToanMenhDe === 'KHONG_KHOP_DIEU_KIEN'
+          ? 'Có chứng cứ loại trừ mệnh đề Nghi mùa vụ này trên ngày được tra.'
+          : 'Chưa đủ chứng cứ để khẳng định hoặc phủ định toàn mệnh đề Nghi mùa vụ.'}
+      </p>
+      <p>
+        Điều kiện khoảng: {chungCu.dieuKienKhoang}; điều kiện Trực/Chi ngày: {chungCu.dieuKienNgay}.
+      </p>
+      <p>
+        Không khớp một mệnh đề Nghi không có nghĩa ngày xấu; khớp điều kiện cần cũng không có nghĩa
+        ngày tốt. Quyển 10 chưa đủ phép cân để kết luận.
+      </p>
+    </div>
+  );
+}
+
+/** Exact Q1 18-day boundary vs Q5 "土王後": no full Yi/Ji oracle. */
+export function ChungCuRanhMauThuongQ5({
+  chungCu,
+}: {
+  chungCu: RanhMauThuongQ5Api | null | undefined;
+}) {
+  if (!chungCu) return null;
+  const names = {
+    NGOAI_18_NGAY_THO_VUONG: 'Ngoài khoảng 18 ngày Thổ Vượng Q1',
+    NGAY_DAU_18_NGAY: 'Đúng ngày đầu của 18 ngày Thổ Vượng Q1',
+    SAU_NGAY_DAU_TRUOC_LAP: 'Sau ngày đầu nhưng chưa đến ngày Lập',
+    NGAY_LAP: 'Đúng ngày Lập, hết 18 ngày Thổ Vượng Q1',
+  } as const;
+  return (
+    <div className="lk-q11-seasonal-source" role="note">
+      <strong>Mẫu Thương Q5: ranh “sau Thổ Vượng” chưa có oracle ngày</strong>
+      <p>
+        Dữ kiện lịch Q1: {names[chungCu.vungRanh]}.{' '}
+        {chungCu.ngayBatDau && chungCu.ngayLap
+          ? 'Khoảng [ngày đầu, ngày Lập): ' + chungCu.ngayBatDau + ' đến trước ' + chungCu.ngayLap
+          : 'Ngày này ngoài bốn khoảng nguồn lịch 18 ngày.'}
+      </p>
+      <p>
+        Việt Tập I trang in 415–416 (PDF 422–423) ghi “Sau Thổ vượng”; Hán Quyển 5 WYG_005-26b–27a
+        ghi <span lang="zh-Hant">土王後</span>. Dấu <strong>đang Thổ Vượng</strong> của code lịch
+        không tự chứng minh đúng ngày “sau” mà sách dùng.
+      </p>
+      <p>
+        Điều kiện Nên <span lang="zh-Hant">母倉</span> của Quyển 11 chưa đủ chứng cứ. Đây không phải
+        khuyến nghị ngày, cũng không phải lời kết luận ngày tốt hoặc ngày xấu.
+      </p>
+    </div>
+  );
+}
+
+/** Original bilingual source-cell disagreement, NOT a wedding-day judgement. */
+export function ChungCuGioiHanBatTuongQ4({
+  chungCu,
+}: {
+  chungCu: GioiHanBatTuongQ4Api | null | undefined;
+}) {
+  if (!chungCu) return null;
+  const why = {
+    NGOAI_LE_TRUC_TRAN_CAM_SU_DUNG:
+      'Nguyên thư cấm dùng riêng Mậu Ngọ tháng sáu dù Bất Tương có ghi cặp này.',
+    CHU_HAN_KHONG_THANH_CAN_CHI:
+      'Bản Hán ghi 癸己, không thành Can Chi; bản Việt ghi Quý Tị. Chưa thể coi hai chứng bản đã đồng nhất.',
+    HAI_CAP_BAN_VIET_THIEU_HAN:
+      'Bản Việt có cặp này nhưng bản Hán cùng tháng không ghi. Chưa đủ đối chiếu hai bản.',
+  } as const;
+  return (
+    <div className="lk-q11-seasonal-source" role="note">
+      <strong>Q4 Bất Tương: giới hạn chứng cứ nguyên thư, không cấp quyền Nên</strong>
+      <p>{why[chungCu.maLyDo]}</p>
+      <p>
+        Bản Việt: {chungCu.chuBanViet}, Tập I trang in {chungCu.trangInViet}/PDF{' '}
+        {chungCu.trangPdfViet}; Hán Q4: {chungCu.folioHan}.
+      </p>
+      {chungCu.chuBanHan ? (
+        <p lang="zh-Hant">{chungCu.chuBanHan}</p>
+      ) : (
+        <p>Hán bản không có cặp này; không tự dựng câu Hán để xác nhận nguồn.</p>
+      )}
+      <p>
+        Mệnh đề Nên <span lang="zh-Hant">不將</span> của Quyển 11 §27 vẫn chưa đủ chứng cứ; không
+        phải lời kết luận ngày tốt hoặc ngày xấu và không thay phép cân Quyển 10.
+      </p>
     </div>
   );
 }
@@ -511,6 +612,9 @@ export function TraChungCuNguonQ11TheoNgay({ muc }: { muc: readonly MucNguonQ11[
                 <ChungCuCauNguonCoPhamViQ11 menhDe={ketQua.chiTietMucDaChon.menhDeCoPhamVi} />
                 <ChungCuCauGhepNguonQ11 menhDe={ketQua.chiTietMucDaChon.menhDeToHop} />
                 <ChungCuKhoangTietNguonQ11 chungCu={ketQua.chiTietMucDaChon.khoangTietNguonQ11} />
+                <ChungCuPhuDinhNghiMuaVuQ11 chungCu={ketQua.chiTietMucDaChon.phuDinhNghiMuaVuQ11} />
+                <ChungCuGioiHanBatTuongQ4 chungCu={ketQua.chiTietMucDaChon.gioiHanBatTuongQ4} />
+                <ChungCuRanhMauThuongQ5 chungCu={ketQua.chiTietMucDaChon.ranhMauThuongQ5} />
                 <ChungCuLienHePhamViQ10Q11
                   lienHe={ketQua.chiTietMucDaChon.lienHeNguonQ10TheoViecCon}
                 />

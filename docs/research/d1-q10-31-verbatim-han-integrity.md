@@ -12,6 +12,7 @@
 ## Nối một luồng tra nguyên thư
 
 - Dùng **một endpoint** `GET /book/volumes/10/original-clauses?maKhoan=Q10:PHO_CHU_XX` của controller sách, trả đúng khoản và trang Hán, định vị Việt (hoặc thiếu khoản 23), `duocPhepPhoChu=false`, `duocKetLuanNgay=false`. Không gửi rule nội bộ hay tự tính ngày.
+- **01/12/2026:** endpoint trả thêm \`chiTietSaiKhac\` riêng PC23 lấy đúng registry sai khác, Hán WYG_010-76a và Việt Tập I in836–837/PDF843–844 chỉ là mốc khảo sát; 30 khoản khác \`null\`. [Chi tiết replay và cổng web chống giả bản dịch](d1-q10-pc23-vietnamese-omission.md). Vẫn không tạo nguyên văn Việt PC23 hay kết luận ngày.
 - Một form trong nhóm sách **Nghi kị Q10** trên `/tra-cuu` để đọc **nguyên chữ Hán**; đặc biệt PC23 hiện thông báo thiếu câu Việt, không giả hai bản đã đối chiếu. Form Quyển 11 vẫn riêng biệt trong nhóm **Dụng sự Q11**, đọc 73 mệnh đề.
 - API/client có cổng fail-closed kiểm đúng ID 01–31, trang WYG, trạng thái bản Việt, câu mở đầu, không chấp nhận output giả đã phô chú/ngày tốt. Regression đảm bảo mọi quan hệ liên thông Q10 hiện vẫn `choPhepRuntime=false`.
 

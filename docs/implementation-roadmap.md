@@ -104,9 +104,13 @@ canonical upload và Hán bản pin, không copy từ đối thủ.
 
 **BLOCKED_SOURCE D1.3 / Q10 PC23 (29/11/2026):** [Hán WYG_010-76a có khoản giữ Kị chuyên biệt khai kho; bản Việt Tập I p837 (PDF 844) lược câu tương ứng](research/d1-q10-pc23-vietnamese-omission.md). Source registry PC23 chỉ giữ Hán và trạng thái bị chặn; không mạo danh đã đối chiếu đủ hai bản, không dùng làm oracle Q10.
 
+**D1.3/D8 REPLAY SAI KHÁC PC23 (01/12/2026):** [Q10 original-source reader trả mã sai khác chuẩn, Hán WYG_010-76a và hai trang khảo sát Việt T1 p836–837/PDF843–844](research/d1-q10-pc23-vietnamese-omission.md); web đối chiếu đúng nguyên văn chữ Hán và nguồn, hiển thị lời chặn theo phạm vi, không chế dịch Việt hay mở PC23. Cả 30 khoản khác không bị gán nhầm omission. **D1.3/D8 PARTIAL, Q10 0/31 full oracle.**
+
 **TIẾN ĐỘ D1.3 (29/11/2026):** [Ma trận 31 khoản Phô chú Q10 và 15 liên hệ Q11](research/d1-q10-pho-chu-clause-matrix.md) đã được đóng thành **source-backed inventory**, chưa có phép runtime. Đã mở trực tiếp Việt Tập I tr. in 835–837 và Hán pin WYG_010-73b..77a. D1.3 vẫn **PARTIAL**, cần identity/operations/precedence/oracle trước khi bật evaluator.
 
 **TIẾN ĐỘ D1.5–D1.6 (29/11/2026):** [Hồ sơ ngữ cảnh và hợp đồng outcome ba chiều](research/d1-context-outcome-contract.md) đã có type/schema, validation và tests; chưa kết nối evaluator production. Lịch thường không DOB, Q33 tương chủ hỏi đúng năm sinh/vai trò, chuyên sâu còn chặn nguồn; `KHONG_CHU` khác `CHUA_KET_LUAN`.
+
+**D1.7 RUNTIME BOOT GATE (30/11/2026):** [Registry nguồn thống nhất được kiểm tra fail-closed trước Nest startup](research/d1-unified-source-registry-runtime-startup.md): 36 quyển, 31 Q10, 73 Q11, Q36 và Q33 60 cặp/4 mệnh đề cùng phân hoạch Việt–Hán. [Cổng kiểm toán 38 nghiệp vụ di sản tại startup](research/d1-unified-legacy-rule-structural-audit.md) kiểm mỗi rule ID/điều kiện/source/crosswalk mà không sinh oracle Q10. [Fingerprint build cho toàn bộ dữ liệu SOURCE registry + 38 mảng legacy](research/d1-source-registry-build-revision.md) có nhãn riêng, không giả full code-compiler revision. Không cấp phép evaluator D4, không coi kiểm tra cấu trúc là oracle; **D1.7 vẫn PARTIAL**.
 
 **TIẾN ĐỘ D1.7 (29/11/2026):** [Cổng kiểm tra rule trước khi kích hoạt](research/d1-rule-admission-gate.md) nối 36 quyển/Q10/Q36, yêu cầu oracle độc lập và chặn claim bị Q36 bác; đã test nhưng **chưa được gọi bởi runtime compiler/evaluator**. D1.7 vẫn **PARTIAL**, không báo D1 hoàn thành.
 
@@ -129,7 +133,17 @@ chưa có nguồn và thiếu ngữ cảnh. Không tự quy thành trọng số.
 
 **D1.5–D1.7 CONTEXT→OUTCOME (30/11/2026):** [Cổng đánh giá input Q33 và outcome ba trục source-locked](research/d1-d5-context-outcome-adapter.md) phân biệt lỗi cấu trúc, thiếu ngữ cảnh và thiếu nguồn/oracle; kiểm tra ngày Q11, revision Q10/Q11, chặn vai trò trùng, không chọn ngầm năm sinh. Chưa nối searchCandidates, không mở phán Nên/Kị.
 
+**D1 Q33 60 CẶP NGUYÊN VĂN (30/11/2026):** [Đọc trực tiếp Tập II trang in 739–740/PDF 742–743, chuyển trọn 28+32 dòng bảng cặp Can Chi tương chủ thành dữ liệu nguồn có kiểm tra trang, lục thập hoa giáp, xung chi và fingerprint](research/d1-q33-60-xung-pairs-viet-p739-740.md). Chỉ trả lời bảng có ghi cặp đó hay không, **không** nâng “kị” nguồn thành Kị toàn ngày; đã đối chiếu Hán từng cặp WYG_032-38b..39b SHA256 pinned, chưa oracle ngày. Không OCR đại trà.
+
+**D1.7:** cổng nạp luật kiểm cặp nguồn chỉ ở chế độ NGHIÊN CỨU, từ chối source pair giả/đảo chiều và mọi yêu cầu KÍCH HOẠT; sổ theo dõi 60 dòng Việt và 0 dòng được phán ngày tách biệt.
+
+**D1 Q33 TRƯỚC BẢNG 60 CẶP (30/11/2026):** [Đọc trực tiếp Tập II tr. in 739/PDF742 và Hán WYG_032-38a: hai loại xung không liệt bảng, một điều kiện Nạp âm riêng an táng, và sai khác Việt/Hán 故不列表](research/d1-q33-opening-three-clashes-source.md). Bốn mệnh đề nguồn có scope và ví dụ, nối vào D1.7; source lookup gộp bảng 60 + ví dụ tiền bảng để không mất chứng cứ, **không** coi không thấy trong bảng 60 là ngày an toàn; đủ văn bản ≠ full-day oracle.
+
 ## D2 — Chuyển phần tính và bảng sách theo năng lực dùng chung (P0)
+
+**D2.2/D4 BẤT TƯƠNG 12 THÁNG ĐỐI CHIẾU HAI BẢN (30/11/2026):** [Đọc trực tiếp Việt Tập I PDF364–366/in357–359 và Hán Q4 WYG_004-53a..54a: 150 cặp Hán/152 cặp Việt, tháng tám có chữ 癸己 so với Quý Tị và hai cặp Canh Thìn/Canh Ngọ chỉ có Việt; tháng sáu Mậu Ngọ bị nguồn cấm dùng](research/d2-q4-bat-tuong-full-han-viet-12month-discrepancies.md). Kiểm source 12 tháng, Q11 §27 giữ UNKNOWN ở 4 ô bất đồng/cấm; cổng nguồn và source build fingerprint khóa đúng sai khác. **Không phát ngày Nên/Kị, D2.2/D4 PARTIAL.**
+
+**D4/D8 REPLAY SAI KHÁC BẤT TƯƠNG THEO NGÀY (01/12/2026):** [Giữ nguyên 150/152 ô Việt–Hán và ngoại lệ Mậu Ngọ, công khai đúng lý do/folio ở Q11 §27 qua một bundle, cùng dấu vết ngày→việc và việc→ngày](research/d2-q4-bat-tuong-full-han-viet-12month-discrepancies.md). Cổng chống tráo và web source reader không phán ngày; API HTTP kiểm ba ngày đại diện, nhưng **D4/D8 vẫn PARTIAL**.
 
 **Chỉ code phần cần thiết cho D5 trước**, nhưng thiết kế đủ mở
 cho 36 quyển. Mỗi task khai báo phụ thuộc và phạm vi source-verified.
@@ -141,6 +155,18 @@ cho 36 quyển. Mỗi task khai báo phụ thuộc và phạm vi source-verified
 | D2.3 | Q9, Q20–31                 | Annual/monthly/day reference vectors cho phần đã dùng                               | Test từng tháng, tháng chuyển tiết, representative table cells; không claim 720-row full |
 | D2.4 | Q32 (subset)               | Date → hour facts, không phải tự động “giờ tốt”                                     | Các bảng có oracle, flag `DATE_ONLY` nếu giờ chưa đủ                                     |
 | D2.5 | Q2/Q3/Q8 (research/schema) | `SpatialContext`, `SpatialTarget`, nine-palace identity                             | Không bật chọn hướng khi chưa có source vectors                                          |
+
+**D2.4 Q32 HAI HÀNG BẢNG GIỜ ĐÃ ĐỌC TRỰC TIẾP (01/12/2026):** [Tập II in p667–668/PDF670–671 (Kỷ Hợi) và in p671–672/PDF674–675 (Nhâm Tý) cùng Hán WYG_031-17a..17b và 23a](research/d2-q32-two-source-hour-rows.md). Độc lập 2×12 ô Thần giờ và Ngũ Bất Ngộ, khóa hai defect transcript Hán (header 巳亥 / thiếu Nhâm Tý) đúng revision SHA; kiểm runtime selected-hour và Nest/sourceRegistryRevision. **Chỉ 24 ô đã đủ oracle hẹp**, không mở 60×12 hay “giờ tốt”; D2.4 PARTIAL.
+
+**D2.2/D4 Q5 母倉 SAU THỔ VƯỢNG (01/12/2026):** [Đọc trực tiếp Tập I p415–416/PDF422–423 và Hán WYG_005-26b..27a, source-lock 4 tập Chi mùa, Tị/Ngọ và điểm nghẽn “sau” khác flag legacy “đang”](research/d2-q5-mau-thuong-after-earth-day-boundary.md). Phân biệt ngày mở đầu 18 ngày, sau mở đầu và Lập qua 4 kỳ 2026 × IANA; khóa tại Nest startup và source registry hash. **Không đổi thuật toán legacy, không mở Nghi Q11 §§53/68/69/70, Q10 0/31**; D2.2/D4 **PARTIAL**.
+
+**D4/D8 Q5 RANH THỔ VƯỢNG HIỂN THỊ CHỨNG CỨ (01/12/2026):** [Giữ đúng một Q10/Q11 bundle cho ngày→việc và việc→ngày; giải thích ngày trước/đầu/sau/ngày Lập Q1 từ chính chứng Q5 “土王後”](research/d4-q5-after-earth-source-day-replay.md). Bốn mục Q11 §§53/68/69/70 có witness source-only, mục khác không nhận; reader HTTP + web chống tráo và không phát raw Nên Mẫu Thương; **D4/D8 PARTIAL, 0 oracle Q5 theo ngày**.
+
+**D2.2 Q4 22 VỊ TRÍ THẦN SÁT NGUYÊN HÁN (30/11/2026):** [Đối chiếu độc lập bảng 建除同位異名 tại Hán Quyển 4, WYG_004-1a–2a với 22 định nghĩa Trực và nguồn Việt Tập I](research/d2-q4-22-original-han-officer-position-matrix.md), ghim nguyên chữ, cả hai nhánh âm/dương Thiên Cương/Hà Khôi, bản chứng trong bootstrap admission/source-build revision; test 12×60×22. **Không coi đây là phép chọn ngày toàn sách**, D2.2 còn PARTIAL.
+
+**D2.2 Q4 THIÊN CẨU PHẠM VI RIÊNG (30/11/2026):** [Bản Hán WYG_004-1a liệt 天狗 dưới Mãn nhưng WYG_004-15a/16a **chỉ nhận 申月戌日** và phủ nhận mọi Mãn đều Thiên Cẩu](research/d2-q4-thien-cau-shen-xu-exception.md). Source-aware bootstrap gate và source build fingerprint khóa đúng ngoại lệ, không tạo full-day Ji/Q10. D2.2 tiếp tục PARTIAL.
+
+**D2.2 Q4 NĂM SAO THÁNG ĐỒNG VỊ KHÁC NGHĨA (30/11/2026):** [Đối chiếu nguyên văn Hán WYG_004-47a/49a/50b/51a–51b: Nguyệt Yếm/Địa Hỏa và Yếm Đối/Lục Nghi/Chiêu Diêu cùng vị trí tháng–Chi nhưng không gộp chữ Nên/Kị](research/d2-q4-five-month-groups-original-source.md). Khóa 5 × 12 vector tháng độc lập, 12 × 60 × 5 test, cổng bootstrap và fingerprint build. **D2.2 vẫn PARTIAL**.
 
 **TIẾN ĐỘ D2.1 (29/11/2026):** [API lịch công khai không ngày sinh](research/d2-public-calendar-facts.md) trả Can Chi/ngày âm trong tháng/Trực/tiết khí và phạm vi `CHUA_PHO_CHU`. Chưa có oracle toàn quyển hoặc UI theo API này; D2.1 vẫn **PARTIAL**.
 
@@ -171,6 +197,10 @@ không còn module factor trả Kị việc thay cho Q10.
 Prototype không thay thế verification của engine.
 
 ## D4 — Common kernel và phép ghép trong lõi (P0)
+
+**D4 PHỦ ĐỊNH NHIỀU ĐIỀU KIỆN NỐI §63/65/66 (30/11/2026):** [Kết hợp ba cửa sổ mùa Q11 và điều kiện Trực/Chi cần thiết để chứng minh khi nào một câu Nghi mùa vụ chắc chắn **không khớp**, nhưng không bao giờ tự khẳng định Nên](research/d4-q11-seasonal-negative-necessary-proof.md). Chỉ dùng kernel/nguồn dùng chung, cổng chống sửa, HTTP reader và web; không tăng số full Q10 oracle hay mở chọn ngày. D4 **PARTIAL**.
+
+**D4 Q4 生氣 → Q11 §§63/65/66 (30/11/2026):** [Đối chiếu trực tiếp Việt T1 in p326/PDF333 + Hán WYG_004-1b,19b, archive SHA pinned; xác nhận Sinh Khí = Trực Khai vào ba mệnh đề Kị Q11 từ chung factor kernel](research/d4-q4-sinh-khi-q11-three-source-ji.md). 720 tháng×Can Chi/mục, 365 ngày/36 giao tiết/29 hai chiều; TRUE/FALSE cho riêng Sinh Khí khi không giao tiết, UNKNOWN khi giao tiết, **Nghi ghép và Q10 0/31 full-day chưa chứng minh**. D4 PARTIAL.
 
 **CỔNG CÔNG BỐ D1.7/D4 (30/11/2026):** [Tách validation cấu trúc ba trục khỏi admission phát hành kết luận sách](research/d1-d4-final-outcome-publication-gate.md); fixture giả lập `DA_KHOA` không được coi là oracle, Q10 0/31 và thiếu chứng nhận Q11 theo ngày luôn chặn Nên/Kị/Không chú/tuyển ngày. Chỉ các kết quả explicit chưa kết luận được trả; **chưa tích hợp compiler/evaluator D4**.
 
@@ -521,6 +551,12 @@ không có thêm 38 bộ logic riêng mới. Các hoạt động có nguồn ch�
 
 ## D7 — Specialized selection theo sách (P1/P2 theo source readiness)
 
+**D1.3/D7 Q33 BA LOẠI TU PHƯƠNG (30/11/2026):** [Đọc trực tiếp Việt Tập II trang in 744–746/PDF747–749 và Hán 論修山 WYG_032-40b..42a: định Trung cung, theo thứ tự năm–tháng–ngày, ba loại phương cùng điều kiện ngoại lệ](research/d1-q33-three-spatial-direction-classes.md). Tám mệnh đề typed có hai bản chứng, cổng bootstrap, fingerprint build, API book và client reader chống sửa giả cùng kiểm. Không sinh hướng/ngày cát-hung, D7 vẫn PARTIAL.
+
+**D1.5/D7 Q33 SCOPE TU TẠO (30/11/2026):** [Đọc trực tiếp Việt Tập II tr. in 742–743/PDF 745–746, Hán WYG_032-39b..40b: tám mệnh đề phân biệt làm mới, tu sơn, tu hướng và Trung cung](research/d1-q33-construction-orientation-scope.md). D1.5 classifier chỉ nhận diện phạm vi mệnh đề; API book và reader Q33 cùng hiển thị tám chứng cứ với client anti-forgery; bootstrap gate và sourceRegistryRevision chứa nguồn này. **Không kích hoạt chọn ngày** khi thiếu Q2/Q3/Q8/Q10/Q33–34; D7 còn PARTIAL.
+
+**D1.5/D7/D8 Q33 TRA NGỮ CẢNH XÂY/SỬA (30/11/2026):** [Từ 8 câu gốc Việt–Hán Q33, POST nguồn `/book/volumes/33/construction-source-scope` phân biệt làm mới / tu sơn sau nhà / tu hướng trước nhà / Trung cung, hoặc báo thiếu vị trí](research/d1-q33-construction-context-source-reader.md). Reader có form chỉ tra mệnh đề, client kiểm lại nguồn và từ chối giả phán ngày; không nhận năm sinh, ngày lịch, góc hướng, không chạy evaluator Q10. **D1.5/D7/D8 PARTIAL**.
+
 **TIẾN ĐỘ D7 Q3 HOÀNG PHAN/豹尾 ALIAS (30/11/2026):** [Việt T1 p254–256 / Hán WYG_003-36b..38a, 4 tam hợp và đối xung, không đếm lặp niên thần cùng ô](research/d7-q3-huangfan-baowei-source-aliases.md). Bảo tồn sai khác chữ Hán 豹尾 / Việt CẨU VĨ và Hán 己 / chi 巳, không tự hiệu đính; 6 test mới, không sinh Kị ngày. **D7 Gate CHƯA ĐẠT**.
 
 **TIẾN ĐỘ D7 Q3 QUAN PHÙ/SÚC QUAN/BẠCH HỔ (30/11/2026):** [Hán WYG_003-33b..35b và Việt T1 p250–253: niên thần trước +4, sau −4 chi](research/d7-q3-guanfu-sucquan-baihu-source-only.md). 12 × 24 ô nguồn; cùng vị trí Quan Phù/Súc Quan không đồng nghĩa cùng việc, KHÔNG trộn lớp thần sát ngày Q4. 6 test mới; **D7 Gate CHƯA ĐẠT**.
@@ -555,6 +591,8 @@ không kết luận công trình. Chỉ công bố “tuyển trạch chuyên s�
 profile đạt gate, còn lại hiển thị nghiên cứu/chưa hỗ trợ.
 
 ## D8 — Tra cứu nguồn, Phụ lục và Biện ngụy (P1/P2)
+
+**D1/D8 Q33 NGUYÊN THƯ PUBLIC (30/11/2026):** [Một endpoint có kiểm toán nguồn Việt–Hán để tra đầy đủ 60 cặp và 4 mệnh đề tiền bảng, giữ 0 full-day oracle](research/d1-d8-q33-public-source-evidence.md). Tái dùng book controller, giao diện Tra cứu/Lợi dụng/Q33 có client tự kiểm SHA 60 dòng và bốn mệnh đề tiền bảng; không thu năm sinh hoặc giả Nên/Kị. D8 vẫn PARTIAL; CI GitHub tạm tắt theo yêu cầu, không merge trước Verify.
 
 **TIẾN ĐỘ D8 ORIGINAL SOURCE DEEP LINK (30/11/2026):** [J2 việc/khoảng → đúng mục nguyên thư Q11](research/d8-q11-source-deep-link-j1-j2.md). Query chỉ định 01–73 được đối chiếu với catalog, preselect reader Hán không gọi API cho đến khi bấm đọc; không chuyển chữ gốc thành kết luận Q10, không DOB, không fabricated ID. D8 Gate **CHƯA ĐẠT**.
 

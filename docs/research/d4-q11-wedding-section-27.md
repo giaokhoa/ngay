@@ -1,5 +1,7 @@
 # D4 — Quyển 11 §27 嫁娶 (Cưới hỏi): mười Nghi, hai mươi Kị và Bất Tương theo bộ Can Chi nguồn Quyển 4
 
+> **Cập nhật D2.2/D4 30/11/2026:** [Bảng Bất Tương Hán 12 tháng so với Việt 12 tháng có 3 ô tháng tám bất đồng/chỉ có Việt và một ngoại lệ cấm dùng tháng sáu Mậu Ngọ](d2-q4-bat-tuong-full-han-viet-12month-discrepancies.md). Bộ Q11 §27 giữ **CHUA_DU_CHUNG_CU** cho \`不將\` tại đúng 4 ô này, không phát raw NÊN từ một factor chưa được phép. Những câu trước đó về “đủ bảng CanChi” là đủ **văn bản dữ liệu**, không chứng minh mọi ô Hán–Việt khớp hay toàn ngày. Q10 **0/31 full-day oracle**.
+
 **Bản nguồn dùng để khóa mệnh đề:** _Hiệp Kỷ Biện Phương Thư_ bản Việt **Tập I trang in 851 (PDF scan trang 858)**, Hán bản Quyển 11 **`KR3g0051_WYG_011-14a`** — đề mục **嫁娶**. Giữ đúng hai đoạn gốc, không mượn đoạn `結婚姻` (§25) hoặc `納采問名` (§26) thay cho §27.
 
 ## Văn bản Nghi/Kị chính xác theo thứ tự Hán

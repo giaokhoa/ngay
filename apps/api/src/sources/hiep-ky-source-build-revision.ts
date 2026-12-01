@@ -1,0 +1,192 @@
+import { createHash } from 'node:crypto';
+import { MaYeuTo } from '../factors/domain/factor-code';
+import {
+  NGUON_MAU_THUONG_Q5,
+  kiemTraNguonMauThuongQ5,
+} from '../factors/q5-mau-thuong-after-earth-source';
+import {
+  HAI_DONG_12_GIO_NGUON_Q32,
+  kiemTraHaiDongGioNguonQ32,
+} from '../date-selection/q32-two-hour-rows-original-proof';
+import {
+  BANG_12_THANG_BAT_TUONG_HAN_Q4,
+  HAI_CAP_BAT_TUONG_THANG_TAM_CHI_CO_BAN_VIET,
+  SAI_KHAC_BAT_TUONG_Q4,
+  NGOAI_LE_BAT_TUONG_TRUC_TRAN_Q4,
+  kiemTraBang12ThangBatTuongHanQ4,
+} from '../factors/q4-bat-tuong-12-original-han-months';
+import { layDacTaYeuToTrucDaKhoaQ11 } from '../factors/q11-officer-verified-registry';
+import { kiemTraNguonSinhKhiQ4 } from '../factors/q4-sinh-khi-original-proof';
+import {
+  BANG_22_CHUNG_BAN_TRUC_Q4,
+  kiemTra22DinhNghiaNguonQ4,
+} from '../factors/q4-22-original-han-position-ledger';
+import {
+  NGOAI_LE_THIEN_CAU_GOC_Q4,
+  kiemTraNgoaiLeThienCauTheoQ4,
+} from '../factors/q4-thien-cau-not-all-man-source-proof';
+import {
+  CHUNG_BAN_5_THANG_Q4,
+  kiemTraNamChungBanThangQ4,
+} from '../factors/q4-five-original-month-positions';
+
+import { DungSuService } from '../activities/activities.service';
+import { LoaiCongViec } from '../activities/activity-rule';
+import { kiemTraQuyTacDiSanTruocKhoiDong } from '../activities/legacy-source-structure-audit';
+import { HAN_CORPUS_MANIFEST } from './han-source-manifest';
+import { TAP_VIET_HIEP_KY } from './hiep-ky-registry';
+import { DIEU_LE_PHO_CHU_Q10, MUC_NGUON_PHO_CHU_Q10 } from './hiep-ky-q10-pho-chu';
+import { DANH_MUC_73_DUNG_SU_Q11 } from './hiep-ky-q11-73-sections';
+import { BANG_60_CAP_TUONG_CHU_Q33, kiemTraBang60CapQ33 } from './hiep-ky-q33-60-tuong-chu-pairs';
+import {
+  MENH_DE_MO_BANG_TUONG_CHU_Q33,
+  kiemTraMenhDeMoBangQ33,
+} from './hiep-ky-q33-opening-conditions';
+import { MENH_DE_TU_TAO_Q33, kiemTraMenhDeTuTaoQ33 } from './hiep-ky-q33-construction-scope';
+import { MENH_DE_TU_PHUONG_Q33, kiemTraMenhDeTuPhuongQ33 } from './hiep-ky-q33-direction-source';
+import { DE_MUC_BIEN_NGUY_Q36, MENH_DE_BI_BAC_BO_Q36 } from './hiep-ky-q36-bien-nguy';
+
+/**
+ * D1.7: content-derived build revision for THIS SOURCE REGISTRY and current
+ * legacy rule arrays. It is not a cryptographic signature and does not cover
+ * executable engine functions or grant an independent Q10 full-day oracle.
+ *
+ * All objects are static, JSON-only data; never serialize birth years,
+ * request bodies, calendar dates or user profiles into a build fingerprint.
+ */
+export interface PhienBanKhoNguonHiepKy {
+  maPhienBan: string;
+  fingerprintSha256: string;
+  schema: 'HIEP_KY_SOURCE_REGISTRY_V1';
+  soQuyen: 36;
+  soThanTheoTrucQ4: 22;
+  soThangBatTuongQ4: 12;
+  soCapHanBatTuongQ4: 150;
+  soCapVietBatTuongQ4: 152;
+  soSaiKhacBatTuongChuaKhoaQ4: 3;
+  soDongGioQ32DaKhoaNguon: 2;
+  soOGioQ32DaKhoaNguon: 24;
+  soNguonMauThuongQ5CoRanhNgayBiChan: 1;
+  soOracleNgayMauThuongQ5: 0;
+  soKhoanQ10: 31;
+  soMucQ11: 73;
+  soCapTuongChuQ33: 60;
+  soMenhDeTruocBangQ33: 4;
+  soMenhDeTuTaoQ33: 8;
+  soMenhDeTuPhuongQ33: 8;
+  soVerticalDiSan: 38;
+  /** NEVER infer full-day decision rights from having versioned text. */
+  duocPhepKetLuanNgay: false;
+}
+
+export function taoPhienBanKhoNguonHiepKy(
+  service: Pick<DungSuService, 'layQuyTac'> = new DungSuService(),
+): PhienBanKhoNguonHiepKy {
+  const legacy = kiemTraQuyTacDiSanTruocKhoiDong(service);
+  const errors = [
+    ...legacy.loi,
+    ...kiemTraBang60CapQ33(),
+    ...kiemTraMenhDeMoBangQ33(),
+    ...kiemTraMenhDeTuTaoQ33(),
+    ...kiemTraMenhDeTuPhuongQ33(),
+    ...kiemTraNguonSinhKhiQ4(),
+    ...kiemTra22DinhNghiaNguonQ4(),
+    ...kiemTraNgoaiLeThienCauTheoQ4(),
+    ...kiemTraNamChungBanThangQ4(),
+    ...kiemTraBang12ThangBatTuongHanQ4(),
+    ...kiemTraHaiDongGioNguonQ32(),
+    ...kiemTraNguonMauThuongQ5(),
+  ];
+  if (
+    errors.length ||
+    HAN_CORPUS_MANIFEST.length !== 36 ||
+    BANG_22_CHUNG_BAN_TRUC_Q4.length !== 22 ||
+    BANG_12_THANG_BAT_TUONG_HAN_Q4.length !== 12 ||
+    HAI_DONG_12_GIO_NGUON_Q32.length !== 2 ||
+    HAI_DONG_12_GIO_NGUON_Q32.reduce((sum, row) => sum + row.oGio.length, 0) !== 24 ||
+    DIEU_LE_PHO_CHU_Q10.length !== 31 ||
+    MUC_NGUON_PHO_CHU_Q10.length !== 31 ||
+    DANH_MUC_73_DUNG_SU_Q11.length !== 73 ||
+    BANG_60_CAP_TUONG_CHU_Q33.length !== 60 ||
+    MENH_DE_MO_BANG_TUONG_CHU_Q33.length !== 4 ||
+    MENH_DE_TU_TAO_Q33.length !== 8 ||
+    MENH_DE_TU_PHUONG_Q33.length !== 8 ||
+    legacy.soVerticalHienTai !== 38
+  ) {
+    throw new Error(
+      'Không thể tạo sourceRegistryRevision từ registry chưa qua audit: ' + errors.join('; '),
+    );
+  }
+  const canonical = {
+    schema: 'HIEP_KY_SOURCE_REGISTRY_V1',
+    banViet: TAP_VIET_HIEP_KY,
+    banHan: HAN_CORPUS_MANIFEST.map((row) => [
+      row.quyen,
+      row.tep,
+      row.revision,
+      row.sha256,
+      row.nguon,
+      row.trangThai,
+    ]),
+    dieuLeHanhVanQ10: DIEU_LE_PHO_CHU_Q10,
+    trangThaiKhoanQ10: MUC_NGUON_PHO_CHU_Q10,
+    deMucQ11: DANH_MUC_73_DUNG_SU_Q11,
+    // The Q11 §§63/65/66 individual Ji predicate must invalidate the
+    // source registry digest if its original Q4 Trực Khai mapping changes.
+    q4SinhKhiTrucKhai: layDacTaYeuToTrucDaKhoaQ11(MaYeuTo.SINH_KHI),
+    q4_22OriginalOfficerSourceLedger: BANG_22_CHUNG_BAN_TRUC_Q4,
+    // Exception: Q4 Hán WYG_004-16a denies a broad 天狗-on-all-Mãn rule.
+    q4ThienCauOnlyShenMonthXuDay: NGOAI_LE_THIEN_CAU_GOC_Q4,
+    // 5 typed month-orbits: share coordinates but source names have
+    // distinct original auspice vs taboo semantics (Q4 WYG_004-51a).
+    q4FiveOriginalMonthPositions: CHUNG_BAN_5_THANG_Q4,
+    // 150 ORIGINAL Hán cells, 152 VIỆT. 3 unresolved Hán/Viet
+    // discrepancies must be content-addressed instead of falsified as
+    // full bilingual day oracles. 六月戊午 is further forbidden by Q4.
+    q4BatTuong12MonthsOriginalHan: BANG_12_THANG_BAT_TUONG_HAN_Q4,
+    q4BatTuongEmendedHanCharacter: SAI_KHAC_BAT_TUONG_Q4,
+    q4BatTuongTwoVietnameseOnlyCells: HAI_CAP_BAT_TUONG_THANG_TAM_CHI_CO_BAN_VIET,
+    q4BatTuongForbiddenJuneWuWu: NGOAI_LE_BAT_TUONG_TRUC_TRAN_Q4,
+    // Q32 operational hour oracle: only 2/60 days x 12 hourly cells.
+    // Vietnamese Q32 p667-668,671-672 checked directly, Hán WYG031 has
+    // one 巳/己 glyph defect and one entire 壬子 row transcription omission.
+    // The source revision MUST NOT advertise a full 60x12 table.
+    q32TwoVerifiedVietnameseHourRows: HAI_DONG_12_GIO_NGUON_Q32,
+    // The 4 seasonal sets are source-backed, but a legacy DURING flag
+    // cannot prove Q5 土王後 for any Q11 Yi. Keep the boundary blocked.
+    q5MauThuongOriginalAfterEarthSource: NGUON_MAU_THUONG_Q5,
+    bangQ33: BANG_60_CAP_TUONG_CHU_Q33,
+    menhDeQ33TruocBang: MENH_DE_MO_BANG_TUONG_CHU_Q33,
+    menhDeQ33TuTao: MENH_DE_TU_TAO_Q33,
+    menhDeQ33TuPhuong: MENH_DE_TU_PHUONG_Q33,
+    deMucQ36: DE_MUC_BIEN_NGUY_Q36,
+    menhDeBiBacQ36: MENH_DE_BI_BAC_BO_Q36,
+    legacySourceRules: Object.values(LoaiCongViec)
+      .sort()
+      .map((ma) => [ma, service.layQuyTac(ma)]),
+  };
+  const digest = createHash('sha256').update(JSON.stringify(canonical), 'utf8').digest('hex');
+  return {
+    maPhienBan: 'HIEP_KY_SOURCE_REGISTRY_V1:' + digest,
+    fingerprintSha256: digest,
+    schema: 'HIEP_KY_SOURCE_REGISTRY_V1',
+    soQuyen: 36,
+    soThanTheoTrucQ4: 22,
+    soThangBatTuongQ4: 12,
+    soCapHanBatTuongQ4: 150,
+    soCapVietBatTuongQ4: 152,
+    soSaiKhacBatTuongChuaKhoaQ4: 3,
+    soDongGioQ32DaKhoaNguon: 2,
+    soOGioQ32DaKhoaNguon: 24,
+    soNguonMauThuongQ5CoRanhNgayBiChan: 1,
+    soOracleNgayMauThuongQ5: 0,
+    soKhoanQ10: 31,
+    soMucQ11: 73,
+    soCapTuongChuQ33: 60,
+    soMenhDeTruocBangQ33: 4,
+    soMenhDeTuTaoQ33: 8,
+    soMenhDeTuPhuongQ33: 8,
+    soVerticalDiSan: 38,
+    duocPhepKetLuanNgay: false,
+  };
+}

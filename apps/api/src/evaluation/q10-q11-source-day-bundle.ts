@@ -1,3 +1,11 @@
+import {
+  lapGioiHanNguonBatTuongQ4TheoNgay,
+  GioiHanNguonBatTuongQ4TheoNgay,
+} from '../factors/q4-bat-tuong-12-original-han-months';
+import {
+  ChungCuRanhSauThoVuongQ5,
+  xetRanhSauThoVuongNguonQ5,
+} from '../factors/q5-mau-thuong-after-earth-source';
 import { DungSuService } from '../activities/activities.service';
 import { TinhLichService } from '../calendar/calendar.service';
 import { NgayDanSu, soSanhNgayDanSu } from '../calendar/civil-date';
@@ -13,6 +21,10 @@ import {
   lapChungCuKhoangTietNguonQ11,
 } from './q11-seasonal-source-interval';
 import { kiemTraTinhNhatQuanNguonQ10Q11 } from './q10-q11-source-consistency';
+import {
+  ChungCuPhuDinhNghiMuaVuQ11,
+  phuDinhNghiMuaVuQ11TheoNguon,
+} from './q11-seasonal-necessary-predicate';
 import {
   ChungCuSauKhoanQ10ConLai,
   doiChieuSauKhoanNguonConLaiQ10TheoNgay,
@@ -119,6 +131,12 @@ export interface BoChungCuQ10Q11TheoNgay {
   lienHeNgayCanChiQ10Q11: readonly QuanHeNgayKhongChuNenQ10Q11[];
   /** Three exact original Q11 seasonal source operands, NOT admitted original Yi. */
   khoangTietNguonQ11: readonly ChungCuKhoangTietNguonQ11[];
+  /** Narrow Q11 seasonal Yi non-match proof, NEVER a positive date verdict. */
+  phuDinhNghiMuaVuQ11: readonly ChungCuPhuDinhNghiMuaVuQ11[];
+  /** Q11 §27 disputed Q4 source cells, not a source-approved positive Yi. */
+  gioiHanBatTuongQ4: GioiHanNguonBatTuongQ4TheoNgay | null;
+  /** Q5 母倉: Q1's 18-day window is known, but 土王後 day predicate is UNKNOWN. */
+  ranhMauThuongQ5: ChungCuRanhSauThoVuongQ5;
   /** Source of the Q11 lunar-day rule match: new moon on LOCAL civil date. */
   ngayAm: Readonly<ChungCuNgayAmQ11>;
   /** Q1 four 18-day periods, existing project civil-date convention. */
@@ -198,6 +216,14 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
     dangThoVuong,
     khoangThoVuong,
   };
+  // Reuse the very same Q1 intervals already computed above; this is
+  // a source *explanation*, never a second date evaluator or Yi result.
+  const ranhMauThuongQ5 = xetRanhSauThoVuongNguonQ5(ngayDanSu, muiGio, {
+    tinhCacKhoangThoVuong: () => khoangThoVuong,
+  });
+  if (ranhMauThuongQ5.dangThoVuongQ1 !== dangThoVuong) {
+    throw new Error('Q1/Q5 không thống nhất mốc Thổ Vượng tại ngày nguồn');
+  }
   const q11 = lapChiMucChungCuNguonQ11(
     nguonQuyTac,
     sourceFactors,
@@ -217,12 +243,27 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
   const lienHePhamViQ10Q11 = doiChieuQuanHePhamViQ10Q11({ canChiNgay }, q11Scope.menhDeCoPhamVi);
   const lienHeNgayCanChiQ10Q11 = doiChieuPC09PC11TheoNgayNguonQ10Q11({ canChiNgay });
   const khoangTietNguonQ11 = lapChungCuKhoangTietNguonQ11(ngayDanSu, muiGio, lich);
+  const gioiHanBatTuongQ4 = lapGioiHanNguonBatTuongQ4TheoNgay(
+    q10.ngay.chiThangTaiGiuaNgay,
+    canChiNgay.can,
+    canChiNgay.chi,
+    q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0,
+  );
+  const phuDinhNghiMuaVuQ11 = phuDinhNghiMuaVuQ11TheoNguon(
+    khoangTietNguonQ11,
+    canChiNgay,
+    q10.ngay.chiThangTaiGiuaNgay,
+    q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0,
+  );
   const sourceBundle: BoChungCuQ10Q11TheoNgay = {
     q10,
     q11,
     lienHePhamViQ10Q11,
     lienHeNgayCanChiQ10Q11,
     khoangTietNguonQ11,
+    phuDinhNghiMuaVuQ11,
+    gioiHanBatTuongQ4,
+    ranhMauThuongQ5,
     ngayAm,
     thoVuong,
     soLanTinhYeuToNgay: 1,

@@ -1,0 +1,29 @@
+# D1.7 — Dấu vết phiên bản build của một kho nguồn Hiệp Kỷ
+
+Ngày 30/11/2026. Roadmap D1.7 yêu cầu **registry duy nhất** có revision build có thể tái hiện và kiểm tra. `ruleRevision` của các truy vấn Q10/Q11 ngày hiện chỉ là `Q10:<SHA Hán>;Q11:<SHA Hán>`, giúp xác nhận hai bản nguồn nhưng **không phản ánh thay đổi trong toàn bộ dữ liệu rule đã viết**. Không được coi nó là revision cho cả 36 quyển, cũng không được tự viết thêm SHA để giả đã có oracle ngày.
+
+## Đã có một revision nội dung SOURCE riêng biệt
+
+Hàm `taoPhienBanKhoNguonHiepKy` ở `apps/api/src/sources/hiep-ky-source-build-revision.ts` tạo:
+
+- `HIEP_KY_SOURCE_REGISTRY_V1:<SHA256>` tính từ **JSON canonical, xác định ổn định**: 2 bản Việt có SHA upload, 36 bản Hán đã ghim, đủ 31 khoản chữ Q10 + status từng khoản, 73 mục Q11, 60 cặp Q33 có chữ Hán/Việt và bốn mệnh đề tiền bảng, 27 heading Q36 và một claim bác bỏ đã khóa, cùng **8 mệnh đề tu tạo và 8 mệnh đề ba loại tu phương Q33 có nguồn song ngữ** và **38 mảng rule di sản hiện có** theo danh mục (gồm điều kiện, tác động và tham chiếu).
+- Validator cấu trúc 38 nghiệp vụ, 60 cặp Q33, bốn mệnh đề trước bảng, tám mệnh đề tu tạo, tám mệnh đề tu phương và các số mốc **fail closed trước khi cấp phiên bản**, không cấp revision hợp lệ cho nguồn bị giả/tập sai/mã quy tắc trùng hoặc thiếu mảng.
+- Các trường kiểm kê `soQuyen=36,soKhoanQ10=31,soMucQ11=73,soCapTuongChuQ33=60,soMenhDeTruocBangQ33=4,soMenhDeTuTaoQ33=8,soMenhDeTuPhuongQ33=8,soVerticalDiSan=38,duocPhepKetLuanNgay=false` giữ **số liệu nguồn** tách khỏi oracle.
+
+**Phạm vi revision:** SHA nội dung dữ liệu có thể serial hóa và rule arrays; không bao gồm tất cả hàm tính factor, thuật toán lịch thiên văn, nguyên bộ Q10 conflict resolver hay toàn bộ source scan. **Không phải chữ ký bảo mật, không phải oracle D4** và không thay `ruleRevision` cho outcome Q10/Q11 đang triển khai. Tên `sourceRegistryRevision` ngăn người dùng nhầm hai thứ.
+
+**Bổ sung D2.2 (30/11/2026):** Source build fingerprint gồm cả bảng 22 chứng danh thần sát Quyển 4 theo Kiến trừ, với nguyên văn Hán WYG_004-1a/1b/2a, tên/tháng/vị trí và trang Việt. Có kiểm toán \`soThanTheoTrucQ4=22\` ở revision và fail-closed trước Nest boot. [Chi tiết matrix nguồn Q4](d2-q4-22-original-han-officer-position-matrix.md). Đây không phải phép cân Nên/Kị. Bổ sung khóa ngoại lệ Thiên Cẩu \`申月戌日\` ([nguồn Hán Q4](d2-q4-thien-cau-shen-xu-exception.md)) vào SHA build, không chứng minh Q10 ngày.
+
+**D2.2 Q4 (30/11/2026):** Dấu vết build nay bao gồm độc lập cả **5 nguyên vị trí sao tháng** theo 12 Chi tháng Việt–Hán; đặc biệt không đồng nhất Yếm Đối và Lục Nghi khi trùng vị trí nhưng nguồn gốc nói tác động ngược nhau. [Nguồn và bảng 12 tháng](d2-q4-five-month-groups-original-source.md). Không phát hành phép chọn ngày.
+
+**D2.2/D4 Bất Tương source (30/11/2026):** fingerprint còn giữ **12 tháng Hán 150 cặp, Việt 152**, một chữ sai khác \`癸己/癸巳\`, hai ô chỉ có Việt và ngoại lệ tháng sáu Mậu Ngọ không dùng. Cổng nguồn bootstrap kiểm rõ những chênh lệch này, **không giả mạo “đã xác minh hai bản”** ở Q11 §27. [Chứng cứ và test](d2-q4-bat-tuong-full-han-viet-12month-discrepancies.md).
+
+**D2.4 Q32 (01/12/2026):** fingerprint bao gồm **hai hàng Kỷ Hợi/Nhâm Tý** đã đọc trực tiếp trong Việt Tập II, có **24 ô chứng Thần giờ/Ngũ Bất Ngộ**, với hai discrepancy transcript Hán đúng revision \`KR3g0051_031.txt\`. Đếm \`soDongGioQ32DaKhoaNguon=2\`, \`soOGioQ32DaKhoaNguon=24\`, không claim đủ 60×12 hay một giấy phép chọn giờ. [Sổ chứng](d2-q32-two-source-hour-rows.md).
+
+**D2.2/D4 Q5 母倉 (01/12/2026):** source revision bao gồm đúng chứng bản [“Sau Thổ vượng” / \`土王後\`](d2-q5-mau-thuong-after-earth-day-boundary.md), bốn tập Chi mùa và Tị/Ngọ; \`soNguonMauThuongQ5CoRanhNgayBiChan=1\`, \`soOracleNgayMauThuongQ5=0\`. Cổng startup kiểm chữ/nguồn/policy, **không** sửa factor legacy hoặc mở nguồn Q11.
+
+## Sử dụng trong reader
+
+`GET /book/volumes/33/source-evidence` kèm `phienBanKhoNguon` ở mỗi response. Client Q33 chỉ hiển thị **đuôi 16 ký tự** để người đọc nhận diện bản code đang được phục vụ; việc **chống sửa 60 cặp** vẫn dựa vào **đối chiếu WebCrypto của SHA256 bảng Việt pinned**, không tin một mã revision do server tự khai. Frontend không lấy revision này làm quyền cho phép chấm điểm ngày.
+
+Kiểm thử độc lập bao gồm hai lần tạo revision ổn định, thay đổi content rule tuy cùng dữ liệu Q10/Q11 pinned phải thay SHA, nguồn giả/khác tập phải từ chối, và API/frontend vẫn không thể tự mở Nên/Kị. Focused unit/HTTP/web tests, TypeScript và lint đều đã đạt. GitHub CI còn tắt theo yêu cầu người dùng; chưa nghiệm thu D1.7 hay D4/D5.

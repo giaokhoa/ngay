@@ -2,3 +2,9 @@
 apps/api/src/sources/source-archive/KR3g0051_011.txt -whitespace
 apps/api/src/sources/source-archive/KR3g0051_010.txt -whitespace
 apps/api/src/sources/source-archive/KR3g0051_002.txt -whitespace
+
+# Q33 original Hán source archive; exact original bytes pinned by SHA256.
+apps/api/src/sources/source-archive/KR3g0051_032.txt -whitespace
+
+# Exact pinned Hán Q4 original transcript (sha256 checked).
+apps/api/src/sources/source-archive/KR3g0051_004.txt -whitespace

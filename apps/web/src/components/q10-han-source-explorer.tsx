@@ -2,7 +2,30 @@ import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 
 import { layNguyenVanHanQ10 } from '../api/book';
-import type { NguyenVanHanQ10Api } from '../api/book';
+import type { NguyenVanHanQ10Api, SaiKhacPhoChuPC23Api } from '../api/book';
+
+/** Safe replay of the ONE actual Q10 PC23 bilingual omission. No fabricated Vietnamese rule. */
+export function ChungCuSaiKhacPhoChuPC23({ saiKhac }: { saiKhac: SaiKhacPhoChuPC23Api }) {
+  return (
+    <div role="note">
+      <strong>Chênh lệch hai chứng bản — không có câu Việt tương ứng:</strong>
+      <p>
+        Mã sai khác: {saiKhac.ma}; Hán Q10: {saiKhac.anchorHan}.
+      </p>
+      <p>
+        Bản Việt Tập {saiKhac.tapVietKhaoSat} đã kiểm các trang in{' '}
+        {saiKhac.trangInVietDaKhaoSat.join('–')} (PDF {saiKhac.trangPdfVietDaKhaoSat.join('–')}).
+        Đây là trang khảo sát hai khoản kề bên,{' '}
+        <strong>không phải nguồn Việt xác minh khoản PC23</strong>.
+      </p>
+      <p>
+        Câu Hán về <span lang="zh-Hant">開倉庫出貨財</span> và <span lang="zh-Hant">專忌</span> phải
+        được nghiên cứu riêng trước khi phô chú.{' '}
+        <strong>Không kích hoạt quy tắc hoặc kết luận ngày.</strong>
+      </p>
+    </div>
+  );
+}
 
 /**
  * A single source reader for Q10's 30 凡 + final extraordinary case.
@@ -82,13 +105,8 @@ export function TraNguyenVanHanQ10() {
             <p lang="zh-Hant" className="lk-q11-han-original-paragraph">
               {nguyenVan.nguyenVanHan}
             </p>
-            {nguyenVan.tinhTrangBanViet === 'BI_LUOC_KHOAN_PC23' ? (
-              <p role="note">
-                <strong>Chênh lệch hai chứng bản:</strong> khoản 23 về 開倉庫出貨財 và 專忌 có trong
-                Hán bản WYG_010-76a nhưng không có câu tương ứng trong bản Việt trang 837. Không
-                được gán trang Việt kề bên làm bản dịch đã xác minh, hoặc áp dụng khoản này để phán
-                ngày.
-              </p>
+            {nguyenVan.chiTietSaiKhac ? (
+              <ChungCuSaiKhacPhoChuPC23 saiKhac={nguyenVan.chiTietSaiKhac} />
             ) : (
               <p>
                 Trang định vị bản Việt Tập I: {nguyenVan.trangVietDinhVi}. Chưa phải bản dịch từng

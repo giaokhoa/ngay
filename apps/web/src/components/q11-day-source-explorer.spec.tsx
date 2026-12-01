@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import {
   kiemTraKhoangTietNguonQ11,
+  kiemTraPhuDinhNghiMuaVuQ11,
   kiemTraChungNhanTronNguonQ11,
   layChungCuNguonQ11TheoNgay,
 } from '../api/book';
@@ -10,12 +11,14 @@ import type {
   CauGhepNguonQ11Api,
   ChungNhanTronMenhDeNguonQ11Api,
   KhoangTietNguonQ11Api,
+  PhuDinhNghiMuaVuQ11Api,
 } from '../api/book';
 import {
   TraChungCuNguonQ11TheoNgay,
   ChungCuCauNguonCoPhamViQ11,
   ChungCuCauGhepNguonQ11,
   ChungCuKhoangTietNguonQ11,
+  ChungCuPhuDinhNghiMuaVuQ11,
   ChungCuLienHePhamViQ10Q11,
   ChungCuQuanHePC09PC11Q10Q11,
   ChungNhanNguonTronMucQ11,
@@ -52,6 +55,16 @@ const TOM_TAT_CAU_GHEP = [
     duocKetLuanNgay: false,
   },
 ] as const;
+
+const PHU_DINH_NGHI_63: PhuDinhNghiMuaVuQ11Api = {
+  maMucNguon: 'Q11:SECTION_63',
+  chuHanNghiNguon: '宜立冬後立春前危日午日申日',
+  dieuKienKhoang: 'KHOP_DIEU_KIEN',
+  dieuKienNgay: 'KHONG_KHOP_DIEU_KIEN',
+  ketQuaToanMenhDe: 'KHONG_KHOP_DIEU_KIEN',
+  phamVi: 'CHI_PHU_DINH_NGHI_GHEP_KHI_CO_CHUNG_CU',
+  duocKetLuanNgay: false,
+};
 
 const TOM_TAT_KHOANG_TIET = [
   {
@@ -365,6 +378,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
         menhDeCoPhamVi: [],
         menhDeToHop: [],
         khoangTietNguonQ11: KHOANG_63,
+        phuDinhNghiMuaVuQ11: PHU_DINH_NGHI_63,
         lienHeNguonQ10TheoViecCon: [],
         lienHeKhongChuNenPC09PC11: [],
         chungNhanTronMenhDeNguon: null,
@@ -382,9 +396,24 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
     vi.stubGlobal('fetch', fetcher);
     const result = await layChungCuNguonQ11TheoNgay('2026-11-29', 'Q11:SECTION_63');
     expect(result.chiTietMucDaChon?.khoangTietNguonQ11?.ketQuaKhoang).toBe('KHOP_DIEU_KIEN');
+    expect(result.chiTietMucDaChon?.phuDinhNghiMuaVuQ11?.duocKetLuanNgay).toBe(false);
     expect(result.duocKetLuanNgay).toBe(false);
 
     const fakes = [
+      {
+        ...payload,
+        chiTietMucDaChon: {
+          ...payload.chiTietMucDaChon,
+          phuDinhNghiMuaVuQ11: { ...PHU_DINH_NGHI_63, ketQuaToanMenhDe: 'CHUA_DU_CHUNG_CU' },
+        },
+      },
+      {
+        ...payload,
+        chiTietMucDaChon: {
+          ...payload.chiTietMucDaChon,
+          phuDinhNghiMuaVuQ11: { ...PHU_DINH_NGHI_63, duocKetLuanNgay: true },
+        },
+      },
       { ...payload, mucCoKhoangTiet: TOM_TAT_KHOANG_TIET.slice(1) },
       {
         ...payload,
@@ -5655,5 +5684,54 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
       'chưa đủ kết luận',
     );
     await expect(layChungCuNguonQ11TheoNgay('invalid-day')).rejects.toThrow('YYYY-MM-DD');
+  });
+});
+
+describe('D4 Q11 source-only seasonal necessary evidence web anti-forgery', () => {
+  it('shows only a proven nonmatch for §63, not a bad-day label or recommendation', () => {
+    expect(kiemTraPhuDinhNghiMuaVuQ11('Q11:SECTION_63', KHOANG_63, PHU_DINH_NGHI_63)).toBe(true);
+    const html = renderToStaticMarkup(<ChungCuPhuDinhNghiMuaVuQ11 chungCu={PHU_DINH_NGHI_63} />);
+    expect(html).toContain('宜立冬後立春前危日午日申日');
+    expect(html).toContain('Có chứng cứ loại trừ mệnh đề Nghi mùa vụ này');
+    expect(html).toContain('Không khớp một mệnh đề Nghi không có nghĩa ngày xấu');
+    expect(html).toContain('Quyển 10 chưa đủ phép cân');
+    expect(html).not.toContain('Ngày tốt');
+    expect(html).not.toContain('Nên chọn ngày');
+  });
+
+  it('refuses a fake positive Yi, modified source or contradiction between season/day and negation', () => {
+    for (const patch of [
+      { ketQuaToanMenhDe: 'CHUA_DU_CHUNG_CU' },
+      { ketQuaToanMenhDe: 'KHOP_DIEU_KIEN' },
+      { duocKetLuanNgay: true },
+      { maMucNguon: 'Q11:SECTION_65' },
+      { chuHanNghiNguon: '宜每日皆吉' },
+      { dieuKienKhoang: 'KHONG_KHOP_DIEU_KIEN' },
+      { dieuKienNgay: 'KHOP_DIEU_KIEN' },
+    ]) {
+      expect(
+        kiemTraPhuDinhNghiMuaVuQ11('Q11:SECTION_63', KHOANG_63, {
+          ...PHU_DINH_NGHI_63,
+          ...patch,
+        } as PhuDinhNghiMuaVuQ11Api),
+      ).toBe(false);
+    }
+    expect(kiemTraPhuDinhNghiMuaVuQ11('Q11:SECTION_17', null, null)).toBe(true);
+    expect(kiemTraPhuDinhNghiMuaVuQ11('Q11:SECTION_17', null, PHU_DINH_NGHI_63)).toBe(false);
+    expect(kiemTraPhuDinhNghiMuaVuQ11('Q11:SECTION_63', null, PHU_DINH_NGHI_63)).toBe(false);
+  });
+
+  it('uncertain season and date never return a positive Yi', () => {
+    const uncertain = {
+      ...PHU_DINH_NGHI_63,
+      dieuKienKhoang: 'CHUA_DU_CHUNG_CU' as const,
+      dieuKienNgay: 'CHUA_DU_CHUNG_CU' as const,
+      ketQuaToanMenhDe: 'CHUA_DU_CHUNG_CU' as const,
+    };
+    const ambiguousSeason = { ...KHOANG_63, ketQuaKhoang: 'CHUA_DU_CHUNG_CU' as const };
+    expect(kiemTraPhuDinhNghiMuaVuQ11('Q11:SECTION_63', ambiguousSeason, uncertain)).toBe(true);
+    const html = renderToStaticMarkup(<ChungCuPhuDinhNghiMuaVuQ11 chungCu={uncertain} />);
+    expect(html).toContain('Chưa đủ chứng cứ để khẳng định hoặc phủ định');
+    expect(html).not.toContain('Có chứng cứ loại trừ');
   });
 });

@@ -6,6 +6,8 @@ import { congNgayDanSu } from '../calendar/civil-date';
 import { tinhNgayDanSuTaiMuiGio } from '../calendar/civil-date-timezone';
 import { DIA_CHI_THEO_THU_TU } from '../calendar/domain/earthly-branch';
 import { THIEN_CAN_THEO_THU_TU } from '../calendar/domain/heavenly-stem';
+import { ThapNhiTruc } from '../calendar/domain/twelve-officer';
+import { tinhThapNhiTruc } from '../calendar/twelve-officer';
 import { TietKhi } from '../calendar/domain/solar-term';
 import { TinhThoVuongService } from '../calendar/earth-reign.service';
 import { TinhTietKhiService } from '../calendar/solar-term.service';
@@ -91,7 +93,7 @@ describe('D4 Q11 §63 伐木: ONE winter-window conjunctive Yi and four source J
     expect(proof).not.toHaveProperty('ngayTot');
   });
 
-  it('720 month×CanChi: 月建=Trực Kiến; 月破 opposite branch; 月厭 independent Q4; 生氣 and whole Yi remain UNKNOWN', () => {
+  it('720 month×CanChi: 月建=Trực Kiến; 月破 opposite branch; 月厭 independent Q4; 生氣 Trực Khai source-known; whole Yi UNKNOWN', () => {
     let kien = 0,
       pha = 0;
     for (const month of DIA_CHI_THEO_THU_TU) {
@@ -115,7 +117,11 @@ describe('D4 Q11 §63 伐木: ONE winter-window conjunctive Yi and four source J
         expect(proof.cacMenhDeKy[0]!.ketQuaDieuKien).toBe(valueOf(isKien));
         expect(proof.cacMenhDeKy[1]!.ketQuaDieuKien).toBe(valueOf(isPha));
         expect(proof.cacMenhDeKy[2]!.ketQuaDieuKien).not.toBe('CHUA_DU_CHUNG_CU');
-        expect(proof.cacMenhDeKy[3]!.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
+        expect(proof.cacMenhDeKy[3]!.ketQuaDieuKien).toBe(
+          tinhThapNhiTruc(month, pair.chi) === ThapNhiTruc.KHAI
+            ? 'KHOP_DIEU_KIEN'
+            : 'KHONG_KHOP_DIEU_KIEN',
+        );
         expect(proof.cacMenhDeNen.map((x) => x.ketQuaDieuKien)).toEqual(['CHUA_DU_CHUNG_CU']);
         expect(proof.daKhoaToanBoMucQ11TrongNgay).toBe(false);
         expect(proof.duocKetLuanNgay).toBe(false);
@@ -140,7 +146,11 @@ describe('D4 Q11 §63 伐木: ONE winter-window conjunctive Yi and four source J
       expect(r.nenCoChungCu).toEqual([]);
       expect(r.kyCoChungCu).toEqual([]);
       expect(proof.cacMenhDeNen[0]!.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
-      expect(proof.cacMenhDeKy[3]!.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
+      if (b.q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0) {
+        expect(proof.cacMenhDeKy[3]!.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
+      } else {
+        expect(proof.cacMenhDeKy[3]!.ketQuaDieuKien).not.toBe('CHUA_DU_CHUNG_CU');
+      }
       expect(proof.daKhoaToanBoMucQ11TrongNgay).toBe(false);
       expect(proof.duocKetLuanNgay).toBe(false);
       expect(r.daKhoaToanBoMucQ11).toBe(false);
@@ -224,8 +234,9 @@ describe('D4 Q11 §63 伐木: ONE winter-window conjunctive Yi and four source J
           'KHOP_DIEU_KIEN';
       },
       (x: ReturnType<typeof bundle>) => {
-        x.q11.theoMuc[62]!.chungNhanTronMenhDeNguon!.cacMenhDeKy[3]!.ketQuaDieuKien =
-          'KHONG_KHOP_DIEU_KIEN';
+        const condition = x.q11.theoMuc[62]!.chungNhanTronMenhDeNguon!.cacMenhDeKy[3]!;
+        condition.ketQuaDieuKien =
+          condition.ketQuaDieuKien === 'KHOP_DIEU_KIEN' ? 'KHONG_KHOP_DIEU_KIEN' : 'KHOP_DIEU_KIEN';
       },
       (x: ReturnType<typeof bundle>) => {
         Object.assign(x.q11.theoMuc[62]!.chungNhanTronMenhDeNguon!, { duocKetLuanNgay: true });

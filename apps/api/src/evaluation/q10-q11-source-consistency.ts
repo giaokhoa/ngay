@@ -1,3 +1,8 @@
+import { lapGioiHanNguonBatTuongQ4TheoNgay } from '../factors/q4-bat-tuong-12-original-han-months';
+import {
+  xetRanhSauThoVuongNguonQ5,
+  NGUON_MAU_THUONG_Q5,
+} from '../factors/q5-mau-thuong-after-earth-source';
 import { CanChi } from '../calendar/domain/sexagenary-cycle';
 import { TinhLichService } from '../calendar/calendar.service';
 import { QUY_TAC_NHAP_HOC } from '../activities/nhap-hoc-rules';
@@ -65,6 +70,7 @@ import { layNguyenVanHanMucQ11 } from '../sources/hiep-ky-q11-han-clause-ledger'
 import { timLyDoChuaDuNguPhapNguonQ11 } from './q11-source-grammar-boundary';
 import type { BoChungCuQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
 import { layCauGhepNguonQ11 } from './q11-compound-source-proposition';
+import { phuDinhNghiMuaVuQ11TheoNguon } from './q11-seasonal-necessary-predicate';
 import {
   kiemTraHinhThucKhoangTietNguonQ11,
   lapChungCuKhoangTietNguonQ11,
@@ -135,6 +141,41 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
     throw new Error('Q11 khoảng tiết khí nguồn không khớp lịch dùng chung');
   }
   const giaoTiet = q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0;
+  // Independently recompute the restricted negative-only seasonal proof
+  // from the already authenticated interval and day facts. Refuse tampering
+  // with either FALSE/UNKNOWN or invented positive Yi, even on no-CI runs.
+  const expectedBatTuongQ4 = lapGioiHanNguonBatTuongQ4TheoNgay(
+    q10.ngay.chiThangTaiGiuaNgay,
+    canChiNgay.can,
+    canChiNgay.chi,
+    giaoTiet,
+  );
+  if (JSON.stringify(bundle.gioiHanBatTuongQ4) !== JSON.stringify(expectedBatTuongQ4)) {
+    throw new Error('Q4/Q11 nguồn Bất Tương bị giả lý do hoặc mệnh đề Nên chưa được phép');
+  }
+  // Source-only Q5 day-boundary proof MUST be replayable from this
+  // authenticated Q1 calendar bundle. A forged source-positive Yi
+  // cannot be inserted into the existing Q11 day query.
+  const expectedQ5 = xetRanhSauThoVuongNguonQ5(thoVuong.ngayDanSu, thoVuong.muiGio, {
+    tinhCacKhoangThoVuong: () => thoVuong.khoangThoVuong,
+  });
+  if (
+    JSON.stringify(bundle.ranhMauThuongQ5) !== JSON.stringify(expectedQ5) ||
+    expectedQ5.dangThoVuongQ1 !== thoVuong.dangThoVuong ||
+    expectedQ5.maChan !== NGUON_MAU_THUONG_Q5.maChan ||
+    expectedQ5.duocPhepGhiNhanNhanToQ11 !== false ||
+    expectedQ5.duocPhepKetLuanNgay !== false
+  )
+    throw new Error('Q5 Mẫu Thương bị giả ranh sau Thổ Vượng hoặc cấp phép luận ngày');
+  const expectedSeasonalNecessary = phuDinhNghiMuaVuQ11TheoNguon(
+    bundle.khoangTietNguonQ11,
+    canChiNgay,
+    q10.ngay.chiThangTaiGiuaNgay,
+    giaoTiet,
+  );
+  if (JSON.stringify(bundle.phuDinhNghiMuaVuQ11) !== JSON.stringify(expectedSeasonalNecessary)) {
+    throw new Error('Q11 Nghi mùa vụ bị sửa dấu vết phủ định hoặc giả chứng nhận Nên');
+  }
   const sourceMa = new Set(factors.map((factor) => factor.ma));
   const vangVong = q10.vangVong.tinhTrang === 'DA_XAC_MINH_VANG_VONG';
   const nguyetYem = q10.nguyetYem.tinhTrang === 'DA_XAC_MINH_NGUYET_YEM';

@@ -28,12 +28,14 @@ import {
   layDacTaTapCanChiTheoChiThangQ11,
   kiemTraTapCanChiTheoChiThangQ11,
 } from '../factors/q4-monthly-can-chi-set-source-proof';
+import { nguonBatTuongQ4ChuaDuPhepNoiNen } from '../factors/q4-bat-tuong-12-original-han-months';
 import { DINH_NGHIA_THIEN_MA } from '../factors/moving-factor-definitions';
 import {
   layDacTaDiaNangQ6DaKhoa,
   kiemTraDiaNangQ6TheoBangDinhChinh,
 } from '../factors/q6-dianang-corrected-source-proof';
 import { kiemTraYeuToTheoTrucDaKhoa } from '../factors/officer-source-proof';
+import { doiChieuSinhKhiQ4TheoTruc } from '../factors/q4-sinh-khi-original-proof';
 import { MucNguonDungSuQ11 } from '../sources/hiep-ky-q11-73-sections';
 import { layNguyenVanHanMucQ11 } from '../sources/hiep-ky-q11-han-clause-ledger';
 import { LoaiNguon } from '../sources/source-reference';
@@ -2122,7 +2124,7 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
       { chuHan: '月建', loai: 'TRUC', truc: ThapNhiTruc.KIEN },
       { chuHan: '月破', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_PHA },
       { chuHan: '月厭', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_YEM },
-      { chuHan: '生氣', loai: 'CHUA_KHOA', maDieuKienNguon: 'Q11:SECTION_63:生氣' },
+      { chuHan: '生氣', loai: 'YEU_TO', maYeuTo: MaYeuTo.SINH_KHI },
     ],
   },
   {
@@ -2149,7 +2151,7 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
       { chuHan: '天徳合', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_DUC_HOP },
       { chuHan: '月徳合', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_DUC_HOP },
       { chuHan: '天赦', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_XA },
-      { chuHan: '生氣', loai: 'CHUA_KHOA', maDieuKienNguon: 'Q11:SECTION_65:生氣' },
+      { chuHan: '生氣', loai: 'YEU_TO', maYeuTo: MaYeuTo.SINH_KHI },
       { chuHan: '往亡', loai: 'YEU_TO', maYeuTo: MaYeuTo.VANG_VONG },
     ],
   },
@@ -2177,7 +2179,7 @@ const MUC_DA_DOI_CHIEU_VAN_BAN: readonly MucNguonDaKhoaBienDichQ11[] = Object.fr
       { chuHan: '天徳合', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_DUC_HOP },
       { chuHan: '月徳合', loai: 'YEU_TO', maYeuTo: MaYeuTo.NGUYET_DUC_HOP },
       { chuHan: '天赦', loai: 'YEU_TO', maYeuTo: MaYeuTo.THIEN_XA },
-      { chuHan: '生氣', loai: 'CHUA_KHOA', maDieuKienNguon: 'Q11:SECTION_66:生氣' },
+      { chuHan: '生氣', loai: 'YEU_TO', maYeuTo: MaYeuTo.SINH_KHI },
       { chuHan: '招搖', loai: 'YEU_TO', maYeuTo: MaYeuTo.CHIEU_DIEU },
       { chuHan: '咸池', loai: 'YEU_TO', maYeuTo: MaYeuTo.DAI_THOI },
       { chuHan: '八風', loai: 'YEU_TO', maYeuTo: MaYeuTo.BAT_PHONG },
@@ -2441,6 +2443,17 @@ function chungNhanDungYeuToNguon(
       throw new Error('Q11 §27 不將 thiếu bảng CanChi Q4 song bản');
     const proof = kiemTraTapCanChiTheoChiThangQ11(source, yeuTo, chiThangTheoTiet, canChiNgay);
     if (!proof.daKhoaNguon) throw new Error('Q11 §27 不將 Q4 không khớp bảng gốc');
+    // SAME printed Q4 book first lists June 戊午 among 不將, then
+    // explicitly prohibits it as 逐陣 (WYG_004-54a, VN p358-359).
+    // Q4 WYG_004-53b also has 13 August pairs vs 15 in Việt p358:
+    // 癸己/Quý Tị plus two VN-only 庚辰/庚午. A raw matching
+    // factor is therefore not enough to certify source Yi in these
+    // 4 special cells: leave the individual predicate UNKNOWN.
+    // Do NOT delete source table rows or invent a Q10 exception verdict.
+    if (nguonBatTuongQ4ChuaDuPhepNoiNen(chiThangTheoTiet, canChiNgay.can, canChiNgay.chi)) {
+      if (!proof.coYeuTo) throw new Error('Q4 Bất Tương không còn khớp bản gốc ngoại lệ');
+      return undefined;
+    }
     return proof.coYeuTo;
   }
   if (code === MaYeuTo.YEM_DOI) {
@@ -3634,6 +3647,21 @@ function chungNhanDungYeuToNguon(
     // astronomical oracle. Keep all three phases UNKNOWN, separately
     // from the exact 15th lunar day which has its own lunar-day witness.
     return undefined;
+  }
+
+  if (code === MaYeuTo.SINH_KHI) {
+    // Q11 §§63/65/66 print 生氣 as original Ji. Original Q4
+    // Việt p326 / Hán WYG_004-1b,19b: 開日 = 生氣.
+    // Prove using the SINGLE Q4 Trực Khai factor pass, not a new
+    // fishing/hunting/woodcut calendar. UNKNOWN at a day-spanning Jie.
+    const proof = doiChieuSinhKhiQ4TheoTruc(
+      chiThangTheoTiet,
+      canChiNgay.chi,
+      yeuTo,
+      context.tietKhiDoiChiThangTrongNgay.length !== 0,
+    );
+    if (proof.tinhTrang === 'CHUA_DU_CHUNG_CU') return undefined;
+    return proof.tinhTrang === 'KHOP_DIEU_KIEN';
   }
 
   if (code === MaYeuTo.TU_KHI) {

@@ -41,22 +41,30 @@ describe('D4: §63/65/66 original seasonal source operands in ONE Q10/Q11 day bu
         expect(term.duocKetLuanNgay).toBe(false);
         const original = b.q11.theoMuc.find((x) => x.maMucNguon === term.maMucNguon)!;
         if (['Q11:SECTION_63', 'Q11:SECTION_65', 'Q11:SECTION_66'].includes(term.maMucNguon)) {
-          // ORIGINAL §63/65/66 text now has an independently source-certified
-          // composite Yi, but neither period-only nor officer-only can prove
-          // that Yi on a civil day. 生氣 also lacks an admitted daily oracle.
+          // ORIGINAL §63/65/66 retains UNKNOWN for positive Yi; only
+          // an independently disproven necessary clause can exclude it.
+          // 生氣 uses Q4 Trực Khai on non-changing month days.
           expect(original.chungNhanTronMenhDeNguon?.daKhoaVanBanHaiChungBan).toBe(true);
           expect(original.chungNhanTronMenhDeNguon?.cacMenhDeNen[0]?.ketQuaDieuKien).toBe(
             'CHUA_DU_CHUNG_CU',
           );
           expect(original.chungNhanTronMenhDeNguon?.daKhoaToanBoMucQ11TrongNgay).toBe(false);
           expect(original.chungNhanTronMenhDeNguon?.duocKetLuanNgay).toBe(false);
-          // Even when the Q11 exact source is admitted, Sinh khí and
-          // the entire seasonal AND day-conjunction are still UNKNOWN.
-          expect(
-            original.chungNhanTronMenhDeNguon?.cacMenhDeKy.some(
-              (item) => item.chuHan === '生氣' && item.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU',
-            ),
-          ).toBe(true);
+          // Q4 Sinh Khí is now source-verified; UNKNOWN only on Jie.
+          const sinhKhi = original.chungNhanTronMenhDeNguon?.cacMenhDeKy.find(
+            (item) => item.chuHan === '生氣',
+          );
+          expect(sinhKhi).toBeDefined();
+          expect(sinhKhi?.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU').toBe(
+            b.q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0,
+          );
+          const negative = b.phuDinhNghiMuaVuQ11.find(
+            (item) => item.maMucNguon === term.maMucNguon,
+          )!;
+          expect(negative).toBeDefined();
+          expect(negative.dieuKienKhoang).toBe(term.ketQuaKhoang);
+          expect(negative.ketQuaToanMenhDe).not.toBe('KHOP_DIEU_KIEN');
+          expect(negative.duocKetLuanNgay).toBe(false);
         }
         expect(original.daKhoaToanBoMucQ11).toBe(false);
         if (term.ketQuaKhoang === 'KHOP_DIEU_KIEN') inRange++;
@@ -155,6 +163,24 @@ describe('D4: §63/65/66 original seasonal source operands in ONE Q10/Q11 day bu
       const forged = structuredClone(b);
       Object.assign(forged, { khoangTietNguonQ11: source });
       expect(() => kiemTraTinhNhatQuanNguonQ10Q11(forged, pair, factors, lich)).toThrow(/Q11/);
+    }
+    // SOURCE NEGATION trace is recomputed from the same dates, months and
+    // original 3 clauses: a fake Yi or a FALSE/UNKNOWN swap fails closed.
+    for (const patch of [
+      { ketQuaToanMenhDe: 'KHOP_DIEU_KIEN' },
+      { ketQuaToanMenhDe: 'CHUA_DU_CHUNG_CU' },
+      { dieuKienNgay: 'KHOP_DIEU_KIEN' },
+      { duocKetLuanNgay: true },
+      { chuHanNghiNguon: '宜冒認吉日' },
+    ]) {
+      const forged = structuredClone(b);
+      const entry = forged.phuDinhNghiMuaVuQ11[0]!;
+      Object.assign(entry, patch);
+      // Skip a same-value swap; only genuinely modified witnesses are forged.
+      if (JSON.stringify(entry) === JSON.stringify(b.phuDinhNghiMuaVuQ11[0])) continue;
+      expect(() => kiemTraTinhNhatQuanNguonQ10Q11(forged, pair, factors, lich)).toThrow(
+        'Q11 Nghi mùa vụ bị sửa dấu vết',
+      );
     }
     const subtle = structuredClone(b);
     subtle.khoangTietNguonQ11[0]!.cuaSoTheoMuiGio[0]!.ngayDau = '2025-11-10';

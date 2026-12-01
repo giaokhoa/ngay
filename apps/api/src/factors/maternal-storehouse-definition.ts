@@ -29,7 +29,8 @@ export const DINH_NGHIA_MAU_THUONG: DinhNghiaMauThuong = {
       trang: 415,
       muc: 'Mẫu Thương',
       tenGoc: '母倉',
-      ghiChu: 'Trong Thổ Vượng chuyển sang Tỵ/Ngọ; boundary theo ADR 0006.',
+      ghiChu:
+        'Nguyên thư viết “Sau Thổ vượng”; phép thay set legacy theo dangThoVuong chưa là oracle ngày Q11.',
       daXacMinh: true,
     },
     {
@@ -37,7 +38,7 @@ export const DINH_NGHIA_MAU_THUONG: DinhNghiaMauThuong = {
       quyen: 5,
       muc: '母倉',
       tenGoc: '母倉',
-      ghiChu: '土王用事後 lấy Tỵ/Ngọ.',
+      ghiChu: '土王後 dùng Tỵ/Ngọ; chưa khóa ranh “sau” với flag đang Thổ Vượng để phát hành Q11.',
       daXacMinh: true,
     },
   ],

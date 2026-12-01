@@ -56,6 +56,80 @@ describe('D4 — Q10/Q11 cùng ngày không được mâu thuẫn chứng cứ, 
     }
   });
 
+  it('Q5 “土王後” is replayed from the SAME Q1 18-day intervals and cannot be promoted to Yi', () => {
+    const cases = [
+      ['2026-04-16', 'NGOAI_18_NGAY_THO_VUONG', false, false],
+      ['2026-04-17', 'NGAY_DAU_18_NGAY', true, false],
+      ['2026-04-18', 'SAU_NGAY_DAU_TRUOC_LAP', true, true],
+      ['2026-05-04', 'SAU_NGAY_DAU_TRUOC_LAP', true, true],
+      ['2026-05-05', 'NGAY_LAP', false, false],
+    ] as const;
+    for (const [day, region, during, afterStart] of cases) {
+      const { proof, canChi, factorList } = source(day);
+      expect(proof.ranhMauThuongQ5).toMatchObject({
+        ngay: day,
+        vungRanh: region,
+        dangThoVuongQ1: during,
+        daQuaNgayBatDau: afterStart,
+        maChan: 'Q5_MAU_THUONG_THO_VUONG_HAU_CHUA_KHOA',
+        ketQuaMenhDeMauThuong: 'CHUA_DU_CHUNG_CU',
+        duocPhepGhiNhanNhanToQ11: false,
+        duocPhepKetLuanNgay: false,
+      });
+      expect(() => kiemTraTinhNhatQuanNguonQ10Q11(proof, canChi, factorList)).not.toThrow();
+      for (const altered of [
+        null,
+        { ...proof.ranhMauThuongQ5, duocPhepKetLuanNgay: true },
+        { ...proof.ranhMauThuongQ5, duocPhepGhiNhanNhanToQ11: true },
+        { ...proof.ranhMauThuongQ5, ketQuaMenhDeMauThuong: 'KHOP_DIEU_KIEN' },
+        { ...proof.ranhMauThuongQ5, vungRanh: 'SAI_KHAC_NGUON' },
+        { ...proof.ranhMauThuongQ5, daQuaNgayBatDau: !afterStart },
+        { ...proof.ranhMauThuongQ5, ngayBatDau: '2001-01-01' },
+      ]) {
+        const changed = structuredClone(proof);
+        Object.assign(changed, { ranhMauThuongQ5: altered });
+        expect(() => kiemTraTinhNhatQuanNguonQ10Q11(changed, canChi, factorList)).toThrow(
+          'Q5 Mẫu Thương bị giả ranh',
+        );
+      }
+    }
+  });
+
+  it('four Q4 Bất Tương source exceptions cannot be swapped, deleted or promoted into source-approved Yi', () => {
+    const fixtures = [
+      ['2026-09-16', 'CHU_HAN_KHONG_THANH_CAN_CHI'],
+      ['2027-08-07', 'NGOAI_LE_TRUC_TRAN_CAM_SU_DUNG'],
+      ['2029-10-07', 'HAI_CAP_BAN_VIET_THIEU_HAN'],
+    ] as const;
+    for (const [date, reason] of fixtures) {
+      const v = source(date);
+      expect(v.proof.gioiHanBatTuongQ4?.maLyDo).toBe(reason);
+      expect(v.proof.gioiHanBatTuongQ4?.duocPhepNoiNen).toBe(false);
+      expect(() => kiemTraTinhNhatQuanNguonQ10Q11(v.proof, v.canChi, v.factorList)).not.toThrow();
+      const input = v.proof.gioiHanBatTuongQ4!;
+      for (const patch of [
+        null,
+        { ...input, maLyDo: 'NGOAI_LE_KHAC' },
+        { ...input, duocPhepNoiNen: true },
+        { ...input, chuBanHan: '宜日吉' },
+        { ...input, trangPdfViet: 1 },
+      ]) {
+        const modified = structuredClone(v.proof);
+        Object.assign(modified, { gioiHanBatTuongQ4: patch });
+        expect(() => kiemTraTinhNhatQuanNguonQ10Q11(modified, v.canChi, v.factorList)).toThrow(
+          'Q4/Q11 nguồn Bất Tương bị giả',
+        );
+      }
+    }
+    const normal = source('2026-11-29');
+    expect(normal.proof.gioiHanBatTuongQ4).toBeNull();
+    const forgery = structuredClone(normal.proof);
+    Object.assign(forgery, { gioiHanBatTuongQ4: source('2026-09-16').proof.gioiHanBatTuongQ4 });
+    expect(() => kiemTraTinhNhatQuanNguonQ10Q11(forgery, normal.canChi, normal.factorList)).toThrow(
+      'Q4/Q11 nguồn Bất Tương bị giả',
+    );
+  });
+
   it('Q4 月厭 có chứng cứ Kị gốc Q11 nhưng Q10 phủ nhận => fail closed', () => {
     const value = days()
       .map((d) => source(d))

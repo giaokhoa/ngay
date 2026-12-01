@@ -1,5 +1,7 @@
 # D4 — Q11 §65 畋獵 / Săn bắt: thời vụ kết hợp và 7 Kị theo nguyên văn
 
+> **Cập nhật D4 30/11/2026:** [Cổng phủ định điều kiện cần của câu Nghi mùa vụ ghép](d4-q11-seasonal-negative-necessary-proof.md) trả KHONG_KHOP_DIEU_KIEN **chỉ khi** ngoài cửa sổ mùa hoặc Trực/Chi chắc chắn không khớp. Nếu có thể khớp thì vẫn CHUA_DU_CHUNG_CU; không biến lời phủ định một câu Nghi thành ngày xấu, không mở Q10 Nên/Kị toàn ngày. Những đoạn “Nghi luôn UNKNOWN” bên dưới là mô tả chứng nhận nguyên thư trước khi bổ sung chứng cứ phủ định riêng này.
+
 **Nguồn đã xem trực tiếp:** bản Việt Tập I, trang in **860** (PDF toàn tập **867**); Hán Quyển 11 `KR3g0051_WYG_011-23b`. §65 hiện **không có vertical/production rules**, nên toàn bộ hợp đồng dùng `VAN_BAN_KHONG_VERTICAL`, một nguồn Q11 có chứng chữ, tuyệt đối **không** thành bộ chọn ngày mới.
 
 ## Nghi có điều kiện kết hợp, không phải ba Nghi độc lập
@@ -14,7 +16,7 @@
 Hán Kị: `忌天徳月徳天徳合月徳合天赦生氣往亡`; bản Việt tr.860 khớp: Thiên Đức, Nguyệt Đức, Thiên Đức Hợp, Nguyệt Đức Hợp, Thiên Xá, Sinh Khí, Vãng Vong.
 
 - Những điều kiện Q5 đã có chứng nguồn độc lập thì chỉ được đọc true/false khi đủ căn cứ; đặc biệt **Thiên Đức / Thiên Đức Hợp ở bốn tháng Mão, Ngọ, Dậu, Tý** vẫn UNKNOWN do vị trí quẻ/phương.
-- **Sinh Khí (`生氣`)** là Kị có chứng chữ nhưng **chưa** có oracle nguồn âm/dương được nhận vào shared Q11 compiler, nên giữ `CHUA_DU_CHUNG_CU`, không dùng việc thiếu factor để suy phủ định Kị.
+- **Sinh Khí (Sinh Khí / 生氣)** được xác minh đúng **Trực Khai Q4** ở hai bản Việt T1 trang in 326/PDF333 và Hán WYG_004-1b/19b. Dùng chung factor kernel; true/false khi không giao tiết, **UNKNOWN ở giao tiết đổi tháng**. [Nguồn và test D4](d4-q4-sinh-khi-q11-three-source-ji.md). Đây chỉ là mệnh đề Kị riêng Q11; Nghi ghép và full-day vẫn UNKNOWN.
 - Q6 Vãng Vong giữ nguồn độc lập đã kiểm, riêng ranh giới đổi tháng vẫn UNKNOWN cho cả ngày.
 
 ## Bảo vệ việc không nâng chứng cứ

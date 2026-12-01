@@ -76,6 +76,58 @@ export async function layKiemKeCodeNguonQ11(
   return data;
 }
 
+/** Original Q10 PC23 bilingual discrepancy. Vietnamese pages are LOCATORS, not a verified translation. */
+export interface SaiKhacPhoChuPC23Api {
+  ma: 'Q10_PHO_CHU_PC23_VIET_OMISSION';
+  loai: 'VIET_HAN_NOI_DUNG';
+  quyen: 10;
+  anchorHan: 'KR3g0051_WYG_010-76a';
+  banViet: 'KHONG_CO_CAU_VIET_TUONG_UNG';
+  tapVietKhaoSat: 1;
+  trangInVietDaKhaoSat: readonly [836, 837];
+  trangPdfVietDaKhaoSat: readonly [843, 844];
+  chinhSach: 'KHONG_KICH_HOAT_PC23_KHI_CHUA_CO_ORACLE';
+  duocPhepPhoChu: false;
+  duocKetLuanNgay: false;
+}
+
+/** One original Hán source statement; checking PC23 prevents a forged translation or verdict. */
+export const HAN_PC23_NGUYEN_THU_GOC =
+  '凡吉凶相抵不註忌開市立劵交易亦不註忌開倉庫出貨財如遇專忌之日則仍註忌';
+
+export function kiemTraSaiKhacPhoChuPC23(row: unknown): row is SaiKhacPhoChuPC23Api {
+  if (!row || typeof row !== 'object' || Array.isArray(row)) return false;
+  const data = row as Record<string, unknown>;
+  const keys = [
+    'ma',
+    'loai',
+    'quyen',
+    'anchorHan',
+    'banViet',
+    'tapVietKhaoSat',
+    'trangInVietDaKhaoSat',
+    'trangPdfVietDaKhaoSat',
+    'chinhSach',
+    'duocPhepPhoChu',
+    'duocKetLuanNgay',
+  ];
+  return (
+    Object.keys(data).length === keys.length &&
+    Object.keys(data).every((key) => keys.includes(key)) &&
+    data.ma === 'Q10_PHO_CHU_PC23_VIET_OMISSION' &&
+    data.loai === 'VIET_HAN_NOI_DUNG' &&
+    data.quyen === 10 &&
+    data.anchorHan === 'KR3g0051_WYG_010-76a' &&
+    data.banViet === 'KHONG_CO_CAU_VIET_TUONG_UNG' &&
+    data.tapVietKhaoSat === 1 &&
+    JSON.stringify(data.trangInVietDaKhaoSat) === JSON.stringify([836, 837]) &&
+    JSON.stringify(data.trangPdfVietDaKhaoSat) === JSON.stringify([843, 844]) &&
+    data.chinhSach === 'KHONG_KICH_HOAT_PC23_KHI_CHUA_CO_ORACLE' &&
+    data.duocPhepPhoChu === false &&
+    data.duocKetLuanNgay === false
+  );
+}
+
 /** Verbatim pinned Hán Q10 30 凡 + final exception; NOT runnable annotation rules. */
 export interface NguyenVanHanQ10Api {
   quyen: 10;
@@ -85,6 +137,7 @@ export interface NguyenVanHanQ10Api {
   nguyenVanHan: string;
   trangVietDinhVi: number | null;
   tinhTrangBanViet: 'BI_LUOC_KHOAN_PC23' | 'DA_DINH_VI_CHUA_DU_ORACLE';
+  chiTietSaiKhac: SaiKhacPhoChuPC23Api | null;
   phamVi: 'NGUYEN_VAN_HAN_Q10_CHUA_ORACLE_PHO_CHU_31_KHOAN';
   duocPhepPhoChu: false;
   duocKetLuanNgay: false;
@@ -115,8 +168,13 @@ export async function layNguyenVanHanQ10(
     data.trangHan.length === 0 ||
     data.trangHan.some((x) => !/^WYG_010-\d+[ab]$/.test(x)) ||
     !(pc23
-      ? data.tinhTrangBanViet === 'BI_LUOC_KHOAN_PC23' && data.trangVietDinhVi === null
+      ? data.tinhTrangBanViet === 'BI_LUOC_KHOAN_PC23' &&
+        data.trangVietDinhVi === null &&
+        data.nguyenVanHan === HAN_PC23_NGUYEN_THU_GOC &&
+        JSON.stringify(data.trangHan) === JSON.stringify(['WYG_010-76a']) &&
+        kiemTraSaiKhacPhoChuPC23(data.chiTietSaiKhac)
       : data.tinhTrangBanViet === 'DA_DINH_VI_CHUA_DU_ORACLE' &&
+        data.chiTietSaiKhac === null &&
         Number.isInteger(data.trangVietDinhVi) &&
         data.trangVietDinhVi! >= 835 &&
         data.trangVietDinhVi! <= 837) ||
@@ -422,6 +480,164 @@ export interface QuanHeCanChiNguonPC09PC11Api {
   duocKetLuanNgay: false;
 }
 
+/** Proof only that a seasonal Yi CANNOT match when a necessary predicate fails. */
+/** Q5 母倉: source-day-boundary reason from ONE shared Q1/Q11 bundle. */
+export interface RanhMauThuongQ5Api {
+  ngay: string;
+  vungRanh: 'NGOAI_18_NGAY_THO_VUONG' | 'NGAY_DAU_18_NGAY' | 'SAU_NGAY_DAU_TRUOC_LAP' | 'NGAY_LAP';
+  ngayBatDau: string | null;
+  ngayLap: string | null;
+  dangThoVuongQ1: boolean;
+  daQuaNgayBatDau: boolean;
+  maChan: 'Q5_MAU_THUONG_THO_VUONG_HAU_CHUA_KHOA';
+  ketQuaMenhDeMauThuong: 'CHUA_DU_CHUNG_CU';
+  duocPhepGhiNhanNhanToQ11: false;
+  duocPhepKetLuanNgay: false;
+}
+
+/**
+ * Client rejects fake source claims and wrong Q11 scope, including
+ * the easy-to-miss first of the 18 Q1 civil days. The API crosschecks
+ * the precise IANA Q1 calculation; the UI never recomputes ephemerides.
+ */
+export function kiemTraRanhMauThuongQ5(
+  maMucNguon: string,
+  ngayDanSu: string,
+  proof: RanhMauThuongQ5Api | null,
+): boolean {
+  const scope = ['Q11:SECTION_53', 'Q11:SECTION_68', 'Q11:SECTION_69', 'Q11:SECTION_70'];
+  if (!scope.includes(maMucNguon)) return proof === null;
+  if (
+    !proof ||
+    proof.ngay !== ngayDanSu ||
+    proof.maChan !== 'Q5_MAU_THUONG_THO_VUONG_HAU_CHUA_KHOA' ||
+    proof.ketQuaMenhDeMauThuong !== 'CHUA_DU_CHUNG_CU' ||
+    proof.duocPhepGhiNhanNhanToQ11 !== false ||
+    proof.duocPhepKetLuanNgay !== false
+  )
+    return false;
+  if (proof.vungRanh === 'NGOAI_18_NGAY_THO_VUONG') {
+    return (
+      proof.ngayBatDau === null &&
+      proof.ngayLap === null &&
+      proof.dangThoVuongQ1 === false &&
+      proof.daQuaNgayBatDau === false
+    );
+  }
+  const d = (day: string) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return NaN;
+    const t = Date.parse(day + 'T00:00:00Z');
+    return Number.isFinite(t) && new Date(t).toISOString().slice(0, 10) === day
+      ? t / 86400000
+      : NaN;
+  };
+  if (!proof.ngayBatDau || !proof.ngayLap) return false;
+  const n = d(ngayDanSu);
+  const start = d(proof.ngayBatDau);
+  const lap = d(proof.ngayLap);
+  if (![n, start, lap].every(Number.isFinite) || lap - start !== 18) return false;
+  if (proof.vungRanh === 'NGAY_LAP') {
+    return n === lap && !proof.dangThoVuongQ1 && !proof.daQuaNgayBatDau;
+  }
+  if (proof.vungRanh === 'NGAY_DAU_18_NGAY') {
+    return n === start && proof.dangThoVuongQ1 && !proof.daQuaNgayBatDau;
+  }
+  return (
+    proof.vungRanh === 'SAU_NGAY_DAU_TRUOC_LAP' &&
+    n > start &&
+    n < lap &&
+    proof.dangThoVuongQ1 &&
+    proof.daQuaNgayBatDau
+  );
+}
+
+/** Original Q4 month/CanChi source dispute or explicit ban; not a date verdict. */
+export interface GioiHanBatTuongQ4Api {
+  maMucNguon: 'Q11:SECTION_27';
+  maYeuTo: 'BAT_TUONG';
+  maLyDo:
+    'NGOAI_LE_TRUC_TRAN_CAM_SU_DUNG' | 'CHU_HAN_KHONG_THANH_CAN_CHI' | 'HAI_CAP_BAN_VIET_THIEU_HAN';
+  chiThangTheoTiet: string;
+  canNgay: string;
+  chiNgay: string;
+  chuBanHan: string | null;
+  chuBanViet: 'Mậu Ngọ' | 'Quý Tị' | 'Canh Thìn' | 'Canh Ngọ';
+  folioHan: 'WYG_004-53b' | 'WYG_004-54a';
+  trangInViet: 358;
+  trangPdfViet: 365;
+  tinhTrangChungCu: 'NGUON_Q4_CHUA_DU_PHEP_NOI_NEN';
+  duocPhepNoiNen: false;
+  duocKetLuanNgay: false;
+}
+
+/**
+ * Client-side source identity check, independent of Q4 server verdict.
+ * All four sensitive month/day pairs are pinned and not allowed to
+ * become positive Yi. Actual date+Jie recomputation is on the API gate.
+ */
+export function kiemTraGioiHanBatTuongQ4(
+  maMucNguon: string,
+  row: GioiHanBatTuongQ4Api | null,
+): boolean {
+  if (!row) return true;
+  if (
+    maMucNguon !== 'Q11:SECTION_27' ||
+    row.maMucNguon !== maMucNguon ||
+    row.maYeuTo !== 'BAT_TUONG' ||
+    row.trangInViet !== 358 ||
+    row.trangPdfViet !== 365 ||
+    row.tinhTrangChungCu !== 'NGUON_Q4_CHUA_DU_PHEP_NOI_NEN' ||
+    row.duocPhepNoiNen !== false ||
+    row.duocKetLuanNgay !== false
+  )
+    return false;
+  const key = [row.chiThangTheoTiet, row.canNgay, row.chiNgay].join(':');
+  const cases = {
+    'MUI:MAU:NGO': {
+      reason: 'NGOAI_LE_TRUC_TRAN_CAM_SU_DUNG',
+      viet: 'Mậu Ngọ',
+      han: '惟六月戊午為逐陣不可用',
+      folio: 'WYG_004-54a',
+    },
+    'DAU:QUY:TI': {
+      reason: 'CHU_HAN_KHONG_THANH_CAN_CHI',
+      viet: 'Quý Tị',
+      han: '癸己',
+      folio: 'WYG_004-53b',
+    },
+    'DAU:CANH:THIN': {
+      reason: 'HAI_CAP_BAN_VIET_THIEU_HAN',
+      viet: 'Canh Thìn',
+      han: null,
+      folio: 'WYG_004-53b',
+    },
+    'DAU:CANH:NGO': {
+      reason: 'HAI_CAP_BAN_VIET_THIEU_HAN',
+      viet: 'Canh Ngọ',
+      han: null,
+      folio: 'WYG_004-53b',
+    },
+  } as const;
+  const expected = cases[key as keyof typeof cases];
+  return (
+    !!expected &&
+    row.maLyDo === expected.reason &&
+    row.chuBanViet === expected.viet &&
+    row.chuBanHan === expected.han &&
+    row.folioHan === expected.folio
+  );
+}
+
+export interface PhuDinhNghiMuaVuQ11Api {
+  maMucNguon: 'Q11:SECTION_63' | 'Q11:SECTION_65' | 'Q11:SECTION_66';
+  chuHanNghiNguon: string;
+  dieuKienKhoang: 'KHOP_DIEU_KIEN' | 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
+  dieuKienNgay: 'KHOP_DIEU_KIEN' | 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
+  ketQuaToanMenhDe: 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
+  phamVi: 'CHI_PHU_DINH_NGHI_GHEP_KHI_CO_CHUNG_CU';
+  duocKetLuanNgay: false;
+}
+
 export interface KhoangTietNguonQ11Api {
   maMucNguon: string;
   tenHan: string;
@@ -472,6 +688,36 @@ const KHOANG_TIET_GOC_Q11 = [
     crossYear: false,
   },
 ] as const;
+
+const Q11_YI_GHEP_THOI_VU = {
+  'Q11:SECTION_63': '宜立冬後立春前危日午日申日',
+  'Q11:SECTION_65': '宜霜降後立春前執日危日收日',
+  'Q11:SECTION_66': '宜雨水後立夏前執日危日收日',
+} as const;
+
+/** A forged false/unknown season, invented Nên or wrong day witness is rejected. */
+export function kiemTraPhuDinhNghiMuaVuQ11(
+  maMucNguon: string,
+  seasonal: KhoangTietNguonQ11Api | null,
+  row: PhuDinhNghiMuaVuQ11Api | null,
+): boolean {
+  const source = Q11_YI_GHEP_THOI_VU[maMucNguon as keyof typeof Q11_YI_GHEP_THOI_VU];
+  if (!source) return row === null;
+  if (!seasonal || !row) return false;
+  const state = ['KHOP_DIEU_KIEN', 'KHONG_KHOP_DIEU_KIEN', 'CHUA_DU_CHUNG_CU'];
+  if (
+    row.maMucNguon !== maMucNguon ||
+    row.chuHanNghiNguon !== source ||
+    row.dieuKienKhoang !== seasonal.ketQuaKhoang ||
+    !state.includes(row.dieuKienNgay) ||
+    row.phamVi !== 'CHI_PHU_DINH_NGHI_GHEP_KHI_CO_CHUNG_CU' ||
+    row.duocKetLuanNgay !== false
+  )
+    return false;
+  const falseBySource =
+    row.dieuKienKhoang === 'KHONG_KHOP_DIEU_KIEN' || row.dieuKienNgay === 'KHONG_KHOP_DIEU_KIEN';
+  return row.ketQuaToanMenhDe === (falseBySource ? 'KHONG_KHOP_DIEU_KIEN' : 'CHUA_DU_CHUNG_CU');
+}
 
 export function kiemTraKhoangTietNguonQ11(
   maMucNguon: string,
@@ -595,6 +841,9 @@ export interface ChungCuNgayQ11Api {
         menhDeCoPhamVi: readonly MenhDeCoPhamViQ11Api[];
         menhDeToHop: readonly CauGhepNguonQ11Api[];
         khoangTietNguonQ11: KhoangTietNguonQ11Api | null;
+        phuDinhNghiMuaVuQ11?: PhuDinhNghiMuaVuQ11Api | null;
+        gioiHanBatTuongQ4?: GioiHanBatTuongQ4Api | null;
+        ranhMauThuongQ5?: RanhMauThuongQ5Api | null;
         lienHeNguonQ10TheoViecCon: readonly QuanHeNguonPhamViQ10Q11Api[];
         lienHeKhongChuNenPC09PC11: readonly QuanHeCanChiNguonPC09PC11Api[];
         chungNhanTronMenhDeNguon: ChungNhanTronMenhDeNguonQ11Api | null;
@@ -2031,6 +2280,27 @@ export async function layChungCuNguonQ11TheoNgay(
           ) ||
             result.mucCoKhoangTiet.find((x) => x.maMucNguon === result.chiTietMucDaChon!.maMucNguon)
               ?.ketQuaKhoang !== result.chiTietMucDaChon.khoangTietNguonQ11.ketQuaKhoang)))) ||
+    (result.chiTietMucDaChon &&
+      // Omission is NOT backward-compatible for the four Q5 source scopes:
+      // missing the proof must fail closed instead of bypassing validation.
+      !kiemTraRanhMauThuongQ5(
+        result.chiTietMucDaChon.maMucNguon,
+        ngayDanSu,
+        result.chiTietMucDaChon.ranhMauThuongQ5 ?? null,
+      )) ||
+    (result.chiTietMucDaChon &&
+      result.chiTietMucDaChon.gioiHanBatTuongQ4 !== undefined &&
+      !kiemTraGioiHanBatTuongQ4(
+        result.chiTietMucDaChon.maMucNguon,
+        result.chiTietMucDaChon.gioiHanBatTuongQ4,
+      )) ||
+    (result.chiTietMucDaChon &&
+      result.chiTietMucDaChon.phuDinhNghiMuaVuQ11 !== undefined &&
+      !kiemTraPhuDinhNghiMuaVuQ11(
+        result.chiTietMucDaChon.maMucNguon,
+        result.chiTietMucDaChon.khoangTietNguonQ11,
+        result.chiTietMucDaChon.phuDinhNghiMuaVuQ11,
+      )) ||
     (result.chiTietMucDaChon &&
       (!kiemTraCauGhepNguonQ11(
         result.chiTietMucDaChon.maMucNguon,
