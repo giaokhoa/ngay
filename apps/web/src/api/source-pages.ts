@@ -16,6 +16,14 @@ export interface TrangChungCuNguonQ11Api {
     phamVi: 'CHUNG_CU_NGUON_CHUA_DU_PHO_CHU';
     /** Match counts of raw Yi/Ji clause witnesses, NEVER a day score. */
     chungCuNguon: {
+      trangThaiMucDaChonPC01: {
+        maMucNguon: string;
+        daKhoaVanBanNguonQ11: true;
+        soMenhDeGocChuaDinhNguonTrongNgay: number;
+        duDieuKienNguonQ11TheoNgay: boolean;
+        daKhoaCanCatHungQ10: false;
+        duocKetLuanNgay: false;
+      };
       trangThaiNguonNgayPC01: {
         soMucQ11DaKhoaVanBan: 73;
         soMucQ11DaKhoaDieuKienTrongNgay: number;
@@ -125,7 +133,20 @@ export async function layTrangChungCuNguonQ11(
         row.chungCuNguon.soDieuKienNenNguonKhop < 0 ||
         !Number.isInteger(row.chungCuNguon.soDieuKienKyNguonKhop) ||
         row.chungCuNguon.soDieuKienKyNguonKhop < 0 ||
+        !row.chungCuNguon.trangThaiMucDaChonPC01 ||
+        row.chungCuNguon.trangThaiMucDaChonPC01.maMucNguon !== maMucNguonQ11 ||
+        row.chungCuNguon.trangThaiMucDaChonPC01.daKhoaVanBanNguonQ11 !== true ||
+        !Number.isInteger(
+          row.chungCuNguon.trangThaiMucDaChonPC01.soMenhDeGocChuaDinhNguonTrongNgay,
+        ) ||
+        row.chungCuNguon.trangThaiMucDaChonPC01.soMenhDeGocChuaDinhNguonTrongNgay < 0 ||
+        row.chungCuNguon.trangThaiMucDaChonPC01.duDieuKienNguonQ11TheoNgay !==
+          (row.chungCuNguon.trangThaiMucDaChonPC01.soMenhDeGocChuaDinhNguonTrongNgay === 0) ||
+        row.chungCuNguon.trangThaiMucDaChonPC01.daKhoaCanCatHungQ10 !== false ||
+        row.chungCuNguon.trangThaiMucDaChonPC01.duocKetLuanNgay !== false ||
         !row.chungCuNguon.trangThaiNguonNgayPC01 ||
+        (row.chungCuNguon.trangThaiNguonNgayPC01.soMucQ11DaKhoaDieuKienTrongNgay === 0 &&
+          row.chungCuNguon.trangThaiMucDaChonPC01.duDieuKienNguonQ11TheoNgay) ||
         row.chungCuNguon.trangThaiNguonNgayPC01.soMucQ11DaKhoaVanBan !== 73 ||
         !Number.isInteger(
           row.chungCuNguon.trangThaiNguonNgayPC01.soMucQ11DaKhoaDieuKienTrongNgay,

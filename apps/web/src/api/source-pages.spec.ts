@@ -23,6 +23,14 @@ function sample(conTro?: string) {
       ngayIso,
       phamVi: 'CHUNG_CU_NGUON_CHUA_DU_PHO_CHU',
       chungCuNguon: {
+        trangThaiMucDaChonPC01: {
+          maMucNguon: maMucNguonQ11,
+          daKhoaVanBanNguonQ11: true,
+          soMenhDeGocChuaDinhNguonTrongNgay: 2,
+          duDieuKienNguonQ11TheoNgay: false,
+          daKhoaCanCatHungQ10: false,
+          duocKetLuanNgay: false,
+        },
         trangThaiNguonNgayPC01: {
           soMucQ11DaKhoaVanBan: 73,
           soMucQ11DaKhoaDieuKienTrongNgay: 37,
@@ -199,6 +207,21 @@ describe('D5 web source pagination only; no good-day selection', () => {
       },
       (r: ReturnType<typeof sample>) => {
         r.dong[1]!.chungCuNguon.lyDoChan = [];
+      },
+      (r: ReturnType<typeof sample>) => {
+        r.dong[1]!.chungCuNguon.trangThaiMucDaChonPC01.maMucNguon = 'Q11:SECTION_20';
+      },
+      (r: ReturnType<typeof sample>) => {
+        r.dong[1]!.chungCuNguon.trangThaiMucDaChonPC01.duDieuKienNguonQ11TheoNgay = true;
+      },
+      (r: ReturnType<typeof sample>) => {
+        r.dong[1]!.chungCuNguon.trangThaiMucDaChonPC01.daKhoaCanCatHungQ10 = true;
+      },
+      (r: ReturnType<typeof sample>) => {
+        r.dong[1]!.chungCuNguon.trangThaiMucDaChonPC01.duocKetLuanNgay = true;
+      },
+      (r: ReturnType<typeof sample>) => {
+        r.dong[1]!.chungCuNguon.trangThaiMucDaChonPC01.soMenhDeGocChuaDinhNguonTrongNgay = -1;
       },
       (r: ReturnType<typeof sample>) => {
         r.dong[1]!.chungCuNguon.duocKetLuanNgay = true;

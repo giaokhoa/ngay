@@ -27,9 +27,11 @@ import { QuanHeNguonCoPhamViQ10Q11 } from '../evaluation/q10-q11-scoped-clause-c
 import { QuanHeNgayKhongChuNenQ10Q11 } from '../evaluation/q10-q11-pc09-pc11-source-day-clauses';
 import { ChungNhanTronMenhDeNguonQ11 } from '../evaluation/q11-original-section-closure';
 import { traChungCuHaiChieuQ11 } from '../evaluation/q11-dual-source-query';
-import type {
-  TomTatNguonNgayPC01,
-  NhomMenhDeQ11ChuaKhoa,
+import {
+  kiemTraMucDaChonTheoPC01,
+  type TomTatNguonNgayPC01,
+  type NhomMenhDeQ11ChuaKhoa,
+  type TrangThaiMucDaChonPC01,
 } from '../evaluation/q10-pc01-day-source-readiness';
 import { MUC_NGUON_PHO_CHU_Q10 } from './hiep-ky-q10-pho-chu';
 import { DANH_MUC_73_DUNG_SU_Q11 } from './hiep-ky-q11-73-sections';
@@ -143,6 +145,8 @@ export interface ChungCuNguonQ11TheoKhoangCongKhai {
 
 /** Each Q11 count is a raw independently matched clause, NOT a date verdict. */
 export interface DauVetNguonQ11TheoNgay {
+  /** Source predicates for THIS activity, not for all 73 sections. */
+  trangThaiMucDaChonPC01: Readonly<TrangThaiMucDaChonPC01>;
   trangThaiNguonNgayPC01: Readonly<TomTatNguonNgayPC01>;
   soDieuKienNenNguonKhop: number;
   soDieuKienKyNguonKhop: number;
@@ -252,7 +256,15 @@ export class ChungCuNguonQ11CongKhaiController {
   private taoDauVetNguonTrangQ11(
     chiTiet: ChiTietChungCuMucCongKhaiQ11,
     pc01: Readonly<TomTatNguonNgayPC01>,
+    sourcesKnownComplete: readonly { maMucNguon: string }[],
   ): DauVetNguonQ11TheoNgay {
+    const selected = kiemTraMucDaChonTheoPC01(chiTiet.chungNhanTronMenhDeNguon, chiTiet.maMucNguon);
+    if (
+      sourcesKnownComplete.some((row) => row.maMucNguon === selected.maMucNguon) !==
+        selected.duDieuKienNguonQ11TheoNgay ||
+      (pc01.soMucQ11DaKhoaDieuKienTrongNgay === 0 && selected.duDieuKienNguonQ11TheoNgay)
+    )
+      throw new Error('Q10 PC01: việc đang tra trái với kiểm chứng nguồn 73 mục cùng ngày');
     if (
       !Number.isInteger(chiTiet.soDieuKienNenNguon) ||
       chiTiet.soDieuKienNenNguon < 0 ||
@@ -308,6 +320,7 @@ export class ChungCuNguonQ11CongKhaiController {
     )
       throw new Error('Dấu vết Q11 trang nguồn sai scope hoặc giả quyền phô chú');
     return {
+      trangThaiMucDaChonPC01: selected,
       trangThaiNguonNgayPC01: pc01,
       soDieuKienNenNguonKhop: chiTiet.soDieuKienNenNguon,
       soDieuKienKyNguonKhop: chiTiet.soDieuKienKyNguon,
@@ -370,7 +383,11 @@ export class ChungCuNguonQ11CongKhaiController {
           }
           dauVetTheoNgay.set(
             ngayIso,
-            this.taoDauVetNguonTrangQ11(source.chiTietMucDaChon, source.trangThaiNguonNgayPC01),
+            this.taoDauVetNguonTrangQ11(
+              source.chiTietMucDaChon,
+              source.trangThaiNguonNgayPC01,
+              source.mucDaKhoaTronNguonQ11,
+            ),
           );
           return source.ketQuaLuanSachTheoMuc;
         },
