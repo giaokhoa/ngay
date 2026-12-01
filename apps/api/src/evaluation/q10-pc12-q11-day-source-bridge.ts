@@ -1,3 +1,4 @@
+import type { ChungCuThuongSocQ6Q9Nguon } from './q11-q6-q9-shangshuo-original-source';
 import type { NgayDanSu } from '../calendar/civil-date';
 import { DIEU_LE_PHO_CHU_Q10, MUC_NGUON_PHO_CHU_Q10 } from '../sources/hiep-ky-q10-pho-chu';
 import { LoaiNguon } from '../sources/source-reference';
@@ -18,6 +19,8 @@ export interface ChungCuPC12CauPhucCauTuTrongNgay {
   maMucDich: 'Q11:SECTION_03';
   /** Q11 source headings are fully transcribed, NOT necessarily day-predicate-complete. */
   daKhoaVanBanNguonDichQ11: true;
+  /** One Q6/Q9 source operand 上朔, NOT §2's full (禄空上朔等日) note. */
+  thuongSocNguon: Readonly<ChungCuThuongSocQ6Q9Nguon>;
   /** Absence of a validated Q10 吉凶相抵 oracle makes omission indeterminate. */
   tinhTrangCanBang: 'CHUA_CO_ORACLE_CAN_CAT_HUNG_Q10';
   chuKyCauTu: 'GIU_NGUYEN_CHUA_DU_CHUNG_CU_PHO_CHU';
@@ -26,7 +29,9 @@ export interface ChungCuPC12CauPhucCauTuTrongNgay {
 }
 
 export function doiChieuPC12CauPhucCauTuTheoNgayNguon(
-  bundle: Readonly<Pick<BoChungCuQ10Q11TheoNgay, 'q10' | 'q11' | 'soLanTinhYeuToNgay' | 'phamVi'>>,
+  bundle: Readonly<
+    Pick<BoChungCuQ10Q11TheoNgay, 'q10' | 'q11' | 'thuongSocQ6Q9' | 'soLanTinhYeuToNgay' | 'phamVi'>
+  >,
 ): ChungCuPC12CauPhucCauTuTrongNgay {
   const q10 = DIEU_LE_PHO_CHU_Q10[11];
   const record = MUC_NGUON_PHO_CHU_Q10[11];
@@ -75,7 +80,13 @@ export function doiChieuPC12CauPhucCauTuTheoNgayNguon(
     bundle.soLanTinhYeuToNgay !== 1 ||
     bundle.q11.phamVi !== 'Q11_SOURCE_POSITIVE_ONLY_NOT_CALENDAR_ANNOTATION' ||
     bundle.q11.theoMuc.length !== 73 ||
-    bundle.q10.phamVi !== 'CHUNG_CU_LICH_Q10_PC15_PC16_PC27_CHUA_PHO_CHU_Q11'
+    bundle.q10.phamVi !== 'CHUNG_CU_LICH_Q10_PC15_PC16_PC27_CHUA_PHO_CHU_Q11' ||
+    bundle.thuongSocQ6Q9.ngayDanSu !== bundle.q10.ngay.ngayDanSu ||
+    bundle.thuongSocQ6Q9.muiGio !== bundle.q10.ngay.muiGio ||
+    bundle.thuongSocQ6Q9.maNguon !== 'Q6_Q9_THUONG_SOC_YEAR_DAY' ||
+    bundle.thuongSocQ6Q9.phuChuGocQ11Muc02 !== 'CHUA_DU_CHUNG_CU' ||
+    bundle.thuongSocQ6Q9.duocPhepPhoChu !== false ||
+    bundle.thuongSocQ6Q9.duocKetLuanNgay !== false
   ) {
     throw new Error('Q10 PC12: cần một bundle chứng cứ cùng ngày, không phải verdict Q10');
   }
@@ -123,6 +134,7 @@ export function doiChieuPC12CauPhucCauTuTheoNgayNguon(
     maMucNguon: 'Q11:SECTION_02',
     maMucDich: 'Q11:SECTION_03',
     daKhoaVanBanNguonDichQ11: true,
+    thuongSocNguon: bundle.thuongSocQ6Q9,
     tinhTrangCanBang: 'CHUA_CO_ORACLE_CAN_CAT_HUNG_Q10',
     chuKyCauTu: 'GIU_NGUYEN_CHUA_DU_CHUNG_CU_PHO_CHU',
     duocPhepPhoChu: false,

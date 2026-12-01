@@ -1,3 +1,4 @@
+import { lapChungCuThuongSocQ6Q9TheoNgay } from './q11-q6-q9-shangshuo-original-source';
 import { phuDinhKySocHuyenVongNgoaiPhaNguonQ10Q11 } from './q11-q10-lunar-phase-negative';
 import { phuDinhPhucXaNgoaiKhoangNguonQ12 } from './q11-q12-fu-she-negative';
 import { lapGioiHanNguonBatTuongQ4TheoNgay } from '../factors/q4-bat-tuong-12-original-han-months';
@@ -147,6 +148,37 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
   // Independently recompute the restricted negative-only seasonal proof
   // from the already authenticated interval and day facts. Refuse tampering
   // with either FALSE/UNKNOWN or invented positive Yi, even on no-CI runs.
+  const originalThuongSoc = bundle.thuongSocQ6Q9;
+  if (
+    originalThuongSoc.ngayDanSu !== q10.ngay.ngayDanSu ||
+    originalThuongSoc.muiGio !== q10.ngay.muiGio ||
+    originalThuongSoc.maNguon !== 'Q6_Q9_THUONG_SOC_YEAR_DAY' ||
+    originalThuongSoc.chuHan !== '上朔' ||
+    originalThuongSoc.nguonViet !== 'T1_Q6_556_557' ||
+    originalThuongSoc.nguonHanQ6 !== 'WYG_006-70b..71a' ||
+    originalThuongSoc.nguonHanQ9 !== 'WYG_009-33a..33b' ||
+    originalThuongSoc.canChiNgay.can !== canChiNgay.can ||
+    originalThuongSoc.canChiNgay.chi !== canChiNgay.chi ||
+    originalThuongSoc.phuChuGocQ11Muc02 !== 'CHUA_DU_CHUNG_CU' ||
+    originalThuongSoc.duocPhepPhoChu !== false ||
+    originalThuongSoc.duocKetLuanNgay !== false ||
+    !['KHOP_DIEU_KIEN', 'KHONG_KHOP_DIEU_KIEN', 'CHUA_DU_CHUNG_CU'].includes(
+      originalThuongSoc.ketQuaDieuKien,
+    )
+  ) {
+    throw new Error('Q6/Q9 上朔 bị giả source operand, năm ngày hoặc cấp phép Q10');
+  }
+  // Re-evaluate the 10-entry original Hán Q9 table using the authenticated
+  // calendar's SAME Lập Xuân instant, never a second factor calculation.
+  if (
+    lich &&
+    JSON.stringify(originalThuongSoc) !==
+      JSON.stringify(
+        lapChungCuThuongSocQ6Q9TheoNgay(q10.ngay.ngayDanSu, q10.ngay.muiGio, canChiNgay, lich),
+      )
+  ) {
+    throw new Error('Q6/Q9 上朔 bị giả Can năm theo Lập Xuân hoặc kết quả ngày');
+  }
   const expectedBatTuongQ4 = lapGioiHanNguonBatTuongQ4TheoNgay(
     q10.ngay.chiThangTaiGiuaNgay,
     canChiNgay.can,
