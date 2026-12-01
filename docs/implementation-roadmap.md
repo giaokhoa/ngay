@@ -174,6 +174,8 @@ cho 36 quyển. Mỗi task khai báo phụ thuộc và phạm vi source-verified
 
 **D2.4 Q32 NGÀY 37–40 CANH TÝ–QUÝ MÃO (01/12/2026):** [Việt Tập II PDF670–671/in667–668, Hán WYG_031-17b..19b](research/d2-q32-hours-37-40-bilingual-source.md). Kỷ Hợi ở cùng bảng đã kiểm riêng, **không đếm trùng**. Khóa thêm 48 ô/5 五不, Hán 45 tên liền/3 tách bố cục; tổng **41/60 hàng, 492/720 ô hẹp**, Q10 0/31; D2.4/D4 **PARTIAL**.
 
+**D2.4 Q32 NGÀY 41–45 GIÁP THÌN–MẬU THÂN (01/12/2026):** [Đọc Việt Tập II PDF672–673/in669–670/Hán WYG_031-19b..21b](research/d2-q32-hours-41-45-bilingual-source.md), thêm 60 ô Thần giờ, 5 五不, 59 tên Hán liền, 1 Ất Tị–Thân chữ Thiên Hình tách. Shared gate/fingerprint và 60 source-cell test; tổng **46/60 hàng duy nhất, 552/720 ô hẹp**, Q10 0/31; D2.4/D4 **PARTIAL**.
+
 **D2.2/D4 Q5 母倉 SAU THỔ VƯỢNG (01/12/2026):** [Đọc trực tiếp Tập I p415–416/PDF422–423 và Hán WYG_005-26b..27a, source-lock 4 tập Chi mùa, Tị/Ngọ và điểm nghẽn “sau” khác flag legacy “đang”](research/d2-q5-mau-thuong-after-earth-day-boundary.md). Phân biệt ngày mở đầu 18 ngày, sau mở đầu và Lập qua 4 kỳ 2026 × IANA; khóa tại Nest startup và source registry hash. **Không đổi thuật toán legacy, không mở Nghi Q11 §§53/68/69/70, Q10 0/31**; D2.2/D4 **PARTIAL**.
 
 **D4/D8 Q5 RANH THỔ VƯỢNG HIỂN THỊ CHỨNG CỨ (01/12/2026):** [Giữ đúng một Q10/Q11 bundle cho ngày→việc và việc→ngày; giải thích ngày trước/đầu/sau/ngày Lập Q1 từ chính chứng Q5 “土王後”](research/d4-q5-after-earth-source-day-replay.md). Bốn mục Q11 §§53/68/69/70 có witness source-only, mục khác không nhận; reader HTTP + web chống tráo và không phát raw Nên Mẫu Thương; **D4/D8 PARTIAL, 0 oracle Q5 theo ngày**.

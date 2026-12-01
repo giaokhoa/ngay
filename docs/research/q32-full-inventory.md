@@ -84,3 +84,7 @@ Các source vectors hiện production được khóa trong:
 ## Canh Tý–Quý Mão: bốn hàng không đếm trùng Kỷ Hợi (01/12/2026)
 
 [Đọc Tập II PDF670–671/in667–668, đối chiếu Hán WYG_031-17b..19b](d2-q32-hours-37-40-bilingual-source.md), xác minh **48 ô mới/5 dấu Ngũ Bất Ngộ**, 45 tên Hán liền/3 tách bố cục. Kỷ Hợi cùng trang đã khóa trong hai hàng trước, không tăng lại. **Tổng 41/60 hàng và 492/720 ô hẹp**, chưa được chọn giờ/ngày.
+
+## Giáp Thìn–Mậu Thân, 60 ô song ngữ (01/12/2026)
+
+[Việt Tập II PDF672–673/in669–670 và Hán WYG_031-19b..21b](d2-q32-hours-41-45-bilingual-source.md). Thêm **60 ô/5 五不**, 59 tên Hán liền, 1 Ất Tị–Thân tách chữ Thiên Hình. Tổng **46/60 hàng duy nhất, 552/720 ô hẹp**; Q10 chưa cấp full-day verdict, không chọn giờ/ngày.
