@@ -179,13 +179,29 @@ describe('D4 source only: 12 Q20–31 Nguyệt biểu headers, FOUR 土王用事
     expect(notes).toBe(4);
   });
 
-  it('four Vietnamese original scanned headers Q22/25/28/31, month-specific Hán glyph 己 vs Vietnamese Tị explicitly preserved', () => {
+  it('four Vietnamese scanned headers: 3/6 have Mother text, 9/12 omit ENTIRE Mother line; Hán preserves 己/巳', () => {
     expect(BON_THANG_CO_GHI_CHU_THO_VUONG_HAU_NGUYET_BIEU).toHaveLength(4);
     const scanned = [
-      { month: 3, branch: DiaChi.THIN, quyen: 22, page: 367, pdf: 368, han: '巳午' },
-      { month: 6, branch: DiaChi.MUI, quyen: 25, page: 451, pdf: 453, han: '巳午' },
-      { month: 9, branch: DiaChi.TUAT, quyen: 28, page: 535, pdf: 538, han: '己午' },
-      { month: 12, branch: DiaChi.SUU, quyen: 31, page: 622, pdf: 625, han: '巳午' },
+      {
+        month: 3,
+        branch: DiaChi.THIN,
+        quyen: 22,
+        page: 367,
+        pdf: 368,
+        han: '巳午',
+        viet: 'Tị, Ngọ',
+      },
+      {
+        month: 6,
+        branch: DiaChi.MUI,
+        quyen: 25,
+        page: 451,
+        pdf: 453,
+        han: '巳午',
+        viet: 'Tị, Ngọ',
+      },
+      { month: 9, branch: DiaChi.TUAT, quyen: 28, page: 535, pdf: 538, han: '己午', viet: null },
+      { month: 12, branch: DiaChi.SUU, quyen: 31, page: 622, pdf: 625, han: '巳午', viet: null },
     ] as const;
     for (const expected of scanned) {
       const source = BON_THANG_CO_GHI_CHU_THO_VUONG_HAU_NGUYET_BIEU.find(
@@ -198,10 +214,20 @@ describe('D4 source only: 12 Q20–31 Nguyệt biểu headers, FOUR 土王用事
         vietTrangIn: expected.page,
         vietTrangPdf: expected.pdf,
         mauThuongBanHan: expected.han,
-        mauThuongBanViet: 'Tị, Ngọ',
+        mauThuongBanViet: expected.viet,
       });
       expect(source.chuHan).toContain('土王用事後忌修造動土');
     }
+    expect(
+      BON_THANG_CO_GHI_CHU_THO_VUONG_HAU_NGUYET_BIEU.filter(
+        (m) => m.mauThuongBanViet === 'Tị, Ngọ',
+      ).map((m) => m.soThang),
+    ).toEqual([3, 6]);
+    expect(
+      BON_THANG_CO_GHI_CHU_THO_VUONG_HAU_NGUYET_BIEU.filter((m) => m.mauThuongBanViet === null).map(
+        (m) => m.soThang,
+      ),
+    ).toEqual([9, 12]);
     expect(MONTHS.filter((m) => m.originalNote !== null).map((m) => m.month)).toEqual([
       3, 6, 9, 12,
     ]);
@@ -226,7 +252,11 @@ describe('D4 source only: 12 Q20–31 Nguyệt biểu headers, FOUR 土王用事
       expect(witness.duocPhepGanMauThuongQ5).toBe(false);
       expect(witness.duocKetLuanNgay).toBe(false);
       expect(witness.saiKhacNguonMauThuong).toBe(
-        m.month === 9 ? 'HAN_QUYEN_28_VIET_TAP_II_KHAC_GLYPH_KY_TY' : 'KHONG_CO_SAI_KHAC_DA_BIET',
+        m.month === 9
+          ? 'HAN_Q28_KY_NGO_VIET_THIEU_MAU_THUONG_GLYPH_KHAC'
+          : m.month === 12
+            ? 'HAN_Q31_TY_NGO_VIET_THIEU_DONG_MAU_THUONG'
+            : 'KHONG_CO_SAI_KHAC_DA_BIET',
       );
       const jie = lapChungCuPhuChuThoVuongQ20Q31(m.branch, true);
       expect(jie.coGhiChuTrongDauThang).toBe('CHUA_XAC_DINH_CA_NGAY_GIAO_TIET');

@@ -15,9 +15,12 @@ import { DiaChi } from '../calendar/domain/earthly-branch';
  * DO NOT become settled by absence/presence of a MONTH-HEADER note.
  *
  * IMPORTANT bilingual scribal discrepancy: Hán WYG_027 has 己午
- * (stem 己, not branch 巳); Việt Q28 prints "Tị, Ngọ" as do Q22/25/31,
- * while the 3 other Hán headings have 巳午. Record divergence as-is.
- * Never normalize 己 to 巳 or create a Mother Storehouse day oracle.
+ * (stem 己, not branch 巳). The exact VIET page Q28 in535/PDF538
+ * **DOES NOT PRINT ANY MẪU THƯƠNG LINE**; Q31 in622/PDF625
+ * ALSO OMITS that line. Only Vietnamese Q22/Q25 print Tị/Ngọ.
+ * All FOUR Hán have 添母倉; the other THREE Hán headings have 巳午.
+ * Record both missing Vietnamese LINES and the glyph divergence,
+ * never normalize 己 to 巳 or invent a Mother Storehouse day oracle.
  */
 
 export const BON_THANG_CO_GHI_CHU_THO_VUONG_HAU_NGUYET_BIEU = Object.freeze([
@@ -52,7 +55,9 @@ export const BON_THANG_CO_GHI_CHU_THO_VUONG_HAU_NGUYET_BIEU = Object.freeze([
     vietTrangPdf: 538,
     chuHan: '土王用事後忌修造動土己午日添母倉',
     mauThuongBanHan: '己午',
-    mauThuongBanViet: 'Tị, Ngọ',
+    // Scanned Viet T2 Quyển 28 printed p535 / PDF538 contains no
+    // "Ngày Tị Ngọ thêm Mẫu thương" text at all.
+    mauThuongBanViet: null,
   },
   {
     soThang: 12,
@@ -63,7 +68,9 @@ export const BON_THANG_CO_GHI_CHU_THO_VUONG_HAU_NGUYET_BIEU = Object.freeze([
     vietTrangPdf: 625,
     chuHan: '土王用事後忌修造動土巳午日添母倉',
     mauThuongBanHan: '巳午',
-    mauThuongBanViet: 'Tị, Ngọ',
+    // Scanned Viet T2 Quyển 31 printed p622 / PDF625 also omits
+    // the additional Hán-only 母倉 sentence, NOT a Tị/Ngọ witness.
+    mauThuongBanViet: null,
   },
 ] as const);
 
@@ -90,7 +97,8 @@ export interface ChungCuPhuChuThoVuongQ20Q31 {
     'CO_GHI_CHU_O_THANG' | 'KHONG_CO_GHI_CHU_O_DAU_THANG' | 'CHUA_XAC_DINH_CA_NGAY_GIAO_TIET';
   ghiChuNguon: (typeof BON_THANG_CO_GHI_CHU_THO_VUONG_HAU_NGUYET_BIEU)[number] | null;
   saiKhacNguonMauThuong:
-    | 'HAN_QUYEN_28_VIET_TAP_II_KHAC_GLYPH_KY_TY'
+    | 'HAN_Q28_KY_NGO_VIET_THIEU_MAU_THUONG_GLYPH_KHAC'
+    | 'HAN_Q31_TY_NGO_VIET_THIEU_DONG_MAU_THUONG'
     | 'KHONG_CO_SAI_KHAC_DA_BIET'
     | 'KHONG_THE_XET_KHI_GIAO_TIET';
   /** Month-heading visibility is never a positive or negative Q11 day Ji. */
@@ -121,8 +129,10 @@ export function lapChungCuPhuChuThoVuongQ20Q31(
     saiKhacNguonMauThuong: coGiaoTietDoiChiThangTrongNgay
       ? 'KHONG_THE_XET_KHI_GIAO_TIET'
       : note?.soThang === 9
-        ? 'HAN_QUYEN_28_VIET_TAP_II_KHAC_GLYPH_KY_TY'
-        : 'KHONG_CO_SAI_KHAC_DA_BIET',
+        ? 'HAN_Q28_KY_NGO_VIET_THIEU_MAU_THUONG_GLYPH_KHAC'
+        : note?.soThang === 12
+          ? 'HAN_Q31_TY_NGO_VIET_THIEU_DONG_MAU_THUONG'
+          : 'KHONG_CO_SAI_KHAC_DA_BIET',
     ketQuaMenhDeQ11ThoVuongDungSuHau: 'CHUA_DU_CHUNG_CU',
     duocPhepGanKyTuTaoDongTho: false,
     duocPhepGanMauThuongQ5: false,
