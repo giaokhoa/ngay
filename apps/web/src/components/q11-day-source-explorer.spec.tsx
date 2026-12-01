@@ -2520,6 +2520,8 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
       // but it remains UNKNOWN without a date and never grants a Q10 Yi.
       expect(markup).toContain('Quan Nhật Q5 gốc Xuân Mão/Hạ Ngọ/Thu Dậu/Đông Tý');
       expect(markup).toContain('Thủ Nhật Q5 hiệu đính');
+      expect(markup).toContain('Tướng Nhật Q5: Xuân Tỵ/Hạ Thân/Thu Hợi/Đông Dần');
+      expect(markup).not.toContain('Chưa có oracle ngày Q11:SOURCE:相日');
       expect(markup).not.toContain('Chưa có oracle ngày Q11:SOURCE:官日');
       expect(markup).toContain('Q11:SOURCE:臨日');
       expect(markup).not.toContain('Nên chọn ngày');

@@ -47,6 +47,7 @@ import { docBieuThucDieuKienNguon, KetQuaDieuKienNguon } from './source-conditio
 import { doiChieuTuKichNguonQ5 } from '../factors/q5-four-strikes-military-source';
 import { doiChieuThuNhatHieuDinhQ5 } from '../factors/q5-guard-day-corrected-source';
 import { doiChieuQuanNhatKhongDaoQ5 } from '../factors/q5-official-day-source';
+import { doiChieuTuongNhatNguonQ5 } from '../factors/q5-minister-day-original-source';
 import {
   chungNhanViTriGocQ4ChoQuanSuQ11,
   type ViTriGocQuanSuQ4,
@@ -3799,6 +3800,23 @@ function chungNhanDieuKien(
         { loai: 'CHUA_KHOA', maDieuKienNguon: item.maDieuKienNguon },
         {},
       ),
+    };
+  }
+  if (
+    item.loai === 'CHUA_KHOA' &&
+    item.chuHan === '相日' &&
+    item.maDieuKienNguon === 'Q11:SOURCE:相日'
+  ) {
+    // Q5 四序相氣: 春巳夏申秋亥冬寅; distinguishes 相 from
+    // the rhetorical 民日 午酉子卯 in the original, Vietnamese I p427–429
+    // and Hán WYG_005-34b..37a. One Q11 source Yi clause ONLY.
+    return {
+      ...item,
+      ketQuaDieuKien: doiChieuTuongNhatNguonQ5(
+        context?.chiThangTheoTiet,
+        context?.canChiNgay?.chi,
+        context?.tietKhiDoiChiThangTrongNgay?.length === 0 ? true : undefined,
+      ).ketQuaDieuKien,
     };
   }
   if (
