@@ -25,3 +25,5 @@ Ngày giao tiết đổi Chi tháng trong một ngày dân sự IANA: **toàn b�
 - Sau thay đổi **19/73 mục Q11 đủ văn bản**, nhưng chỉ **12/73 mục có mọi mệnh đề Q11 chứng được trên mọi ngày ổn định**, cộng 4 mục đủ có điều kiện ở tám tháng Can ngày. **Q10 0/31 full-day**, §38 thiếu 血忌, còn 54/73 Q11 chưa có full-text proof.
 
 Liên quan: [§10](d4-q11-upright-section-10.md), [Q5 phương quẻ](d4-q5-seven-yi-original-oracles.md), [§31 Ngũ Mộ](d4-q11-bed-placement-section-31.md), [Q4 Lục Nghi](q4-aliases-bat-tuong.md), [cổng Q10/Q11](d4-q10-q11-source-readiness-gate.md).
+
+**Cập nhật 01/12/2026:** [Quyển 5: Thủ nhật 守日 hiệu chính theo lời biện giải trong nguyên thư](d4-q5-guard-day-author-correction.md) đã có kiểm điều kiện Nghi Q11 độc lập cho riêng §23 và §24: Xuân Thìn, Hạ Mùi, Thu Tuất, Đông Sửu. Vẫn `UNKNOWN` với ba tên riêng **官日, 相日, 臨日** và ngày đổi tháng Jie. Không dùng Vương Nhật làm alias Thủ nhật, không cấp Q10 Nên hay tuyển ngày.

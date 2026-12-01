@@ -53,6 +53,21 @@ const NGU_MO: Readonly<Record<DiaChi, readonly [ThienCan, DiaChi]>> = {
   [SUU]: [MAU, THIN],
 };
 const UNKNOWN = ['官日', '守日', '相日', '臨日'] as const;
+// Q5 WYG_005-36a..37b corrects the old 守日 table (春酉夏子秋卯冬午).
+const CORRECTED_GUARD: Readonly<Record<DiaChi, DiaChi>> = {
+  [DAN]: THIN,
+  [MAO]: THIN,
+  [THIN]: THIN,
+  [TI]: MUI,
+  [NGO]: MUI,
+  [MUI]: MUI,
+  [THAN]: TUAT,
+  [DAU]: TUAT,
+  [TUAT]: TUAT,
+  [HOI]: SUU,
+  [TY]: SUU,
+  [SUU]: SUU,
+};
 const YI_BASE = [
   '天徳',
   '月徳',
@@ -148,7 +163,11 @@ function oracle(
   const grave = NGU_MO[month];
   const resultYi = [
     ...baseYi.slice(0, 10),
-    ...UNKNOWN.map(() => 'CHUA_DU_CHUNG_CU'),
+    ...UNKNOWN.map((name) =>
+      name === '守日' && !changing
+        ? status(day.chi === CORRECTED_GUARD[month])
+        : 'CHUA_DU_CHUNG_CU',
+    ),
     ...baseYi.slice(10),
     ...(extra ? [changing ? 'CHUA_DU_CHUNG_CU' : status(day.chi === LUC_NGHI[pos])] : []),
   ];
@@ -159,7 +178,7 @@ function oracle(
   ];
   return { yi: resultYi, ji: resultJi };
 }
-describe('D4 Q11 §23 上官赴任 and §24 臨政親民: full bilingual text, four deliberately unknown Yi', () => {
+describe('D4 Q11 §23 上官赴任 and §24 臨政親民: full bilingual text, three remaining unknown Yi plus a source-certified Q5 guard day', () => {
   it('two separate original headings share 18 Yi/15 Ji; §24 adds ONLY 六儀, no legacy vertical', () => {
     for (const h of SOURCE) {
       const sec = DANH_MUC_73_DUNG_SU_Q11[h.index]!;
@@ -229,7 +248,7 @@ describe('D4 Q11 §23 上官赴任 and §24 臨政親民: full bilingual text, f
     ]);
   });
 
-  it('720 month×60 sexagenary pairs: all 15 original Ji known, 4 Yi unknown, optional 六儀 Q4 known', () => {
+  it('720 month×60 sexagenary pairs: all 15 Ji known, 守日 source-certified, 3 Yi unknown, optional 六儀 Q4 known', () => {
     let luNghi = 0,
       wuMu = 0,
       wangVong = 0,
@@ -260,7 +279,7 @@ describe('D4 Q11 §23 上官赴任 and §24 臨政親民: full bilingual text, f
           expect(cert.duocKetLuanNgay).toBe(false);
           expect(
             cert.cacMenhDeNen.filter((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU'),
-          ).toHaveLength([MAO, NGO, DAU, TY].includes(month) ? 6 : 4);
+          ).toHaveLength([MAO, NGO, DAU, TY].includes(month) ? 5 : 3);
           expect(cert.cacMenhDeKy.every((x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU')).toBe(true);
           if (h.extra && exp.yi.at(-1) === 'KHOP_DIEU_KIEN') luNghi++;
         }
