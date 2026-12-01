@@ -64,6 +64,7 @@ describe('D4/D8 Q5 母倉 public source boundary replay', () => {
     }
     expect(kiemTraRanhMauThuongQ5('Q11:SECTION_27', '2026-04-17', null)).toBe(true);
     expect(kiemTraRanhMauThuongQ5('Q11:SECTION_53', '2026-04-17', null)).toBe(false);
+    expect(kiemTraRanhMauThuongQ5('Q11:SECTION_53', '2026-04-17', undefined as never)).toBe(false);
   });
 
   it('refuses source-text interpretation, fake Yi, shifted 18-day boundary and mismatching status flags', () => {

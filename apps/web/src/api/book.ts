@@ -2281,11 +2281,12 @@ export async function layChungCuNguonQ11TheoNgay(
             result.mucCoKhoangTiet.find((x) => x.maMucNguon === result.chiTietMucDaChon!.maMucNguon)
               ?.ketQuaKhoang !== result.chiTietMucDaChon.khoangTietNguonQ11.ketQuaKhoang)))) ||
     (result.chiTietMucDaChon &&
-      result.chiTietMucDaChon.ranhMauThuongQ5 !== undefined &&
+      // Omission is NOT backward-compatible for the four Q5 source scopes:
+      // missing the proof must fail closed instead of bypassing validation.
       !kiemTraRanhMauThuongQ5(
         result.chiTietMucDaChon.maMucNguon,
         ngayDanSu,
-        result.chiTietMucDaChon.ranhMauThuongQ5,
+        result.chiTietMucDaChon.ranhMauThuongQ5 ?? null,
       )) ||
     (result.chiTietMucDaChon &&
       result.chiTietMucDaChon.gioiHanBatTuongQ4 !== undefined &&

@@ -10,7 +10,7 @@ Nguồn đã đối chiếu trực tiếp: [Q5 “sau Thổ Vượng”](d2-q5-m
 - **kiemTraTinhNhatQuanNguonQ10Q11** tái tính witness từ khoảng Q1 đang có; sai/giả ngày, vùng, ngày Lập, cờ nguồn, cờ phát hành hoặc xóa chứng cứ sẽ bị từ chối.
 - **traChungCuHaiChieuQ11** giữ **cùng một chứng cứ** ở cả ngày→việc lẫn việc→ngày. Phạm vi bốn mục Q11 có chữ 母倉: **§53 納財, §68 栽種, §69 牧養, §70 納畜**; mục khác trả null ở chi tiết. Không tăng số lần tính thần sát.
 - **GET /book/volumes/11/day-source-evidence** (endpoint đã có) cho phép tra lời giải thích theo chính ngày và mục đang chọn, nhưng outcome vẫn CHUA_KET_LUAN, không có field ngày tốt hoặc ngày xấu.
-- Client **kiemTraRanhMauThuongQ5** kiểm nguồn Q11, khoảng chính xác 18 ngày và bốn vùng trước/đầu/sau/ngày Lập, trạng thái chưa chứng minh phép dùng. Giao diện SSR hiển thị đúng nguồn Việt–Hán và cảnh báo **không phải kết luận chọn ngày**.
+- Client **kiemTraRanhMauThuongQ5** kiểm nguồn Q11, khoảng chính xác 18 ngày và bốn vùng trước/đầu/sau/ngày Lập, trạng thái chưa chứng minh phép dùng. Với một trong bốn mục có 母倉, **xóa hẳn chứng cứ hoặc trả null cũng bị client từ chối**; chỉ mục ngoài phạm vi chấp nhận null. Giao diện SSR hiển thị đúng nguồn Việt–Hán và cảnh báo **không phải kết luận chọn ngày**.
 
 ## Fixture độc lập và giới hạn
 
