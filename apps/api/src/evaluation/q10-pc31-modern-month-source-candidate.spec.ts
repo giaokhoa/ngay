@@ -76,7 +76,7 @@ describe('D4 Q10 PC31: real modern lunar-month candidate is NOT a source-certifi
       const pair = tinhCanChiNgay(date);
       const month = months.filter(([start]) => start <= date).at(-1)![1];
       const dayExpected = book
-        .filter(([_, can, chi]) => pair.can === can && pair.chi === chi)
+        .filter(([, can, chi]) => pair.can === can && pair.chi === chi)
         .map((x) => x[3]);
       const combinedExpected = book
         .filter(([m, can, chi]) => month === m && pair.can === can && pair.chi === chi)
