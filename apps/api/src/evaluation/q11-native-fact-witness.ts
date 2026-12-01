@@ -1,3 +1,4 @@
+import type { ChungCuPhuDinhNghiMuaVuQ11 } from './q11-seasonal-necessary-predicate';
 import { QuyTacDungSu, TacDongDungSu } from '../activities/activity-rule';
 import { DungSuService } from '../activities/activities.service';
 import { CanChi } from '../calendar/domain/sexagenary-cycle';
@@ -163,6 +164,7 @@ export function layChungCuTungRuleNguonQ11(
   chiThang?: Readonly<ChungCuChiThangQ11>,
   ngayAm?: Readonly<ChungCuNgayAmQ11>,
   thoVuong?: Readonly<ChungCuThoVuongQ11>,
+  phuDinhNghiMuaVuQ11?: readonly ChungCuPhuDinhNghiMuaVuQ11[],
 ): ChungCuTungRuleQ11 {
   const nen: DauVetYeuToNguonQ11[] = [];
   const ky: DauVetYeuToNguonQ11[] = [];
@@ -510,7 +512,8 @@ export function layChungCuTungRuleNguonQ11(
     tietKhiDoiChiThangTrongNgay: chiThang?.tietKhiDoiChiThangTrongNgay ?? ['THIEU_NGUON_CHI_THANG'],
     canChiNgay,
     yeuTo,
-    ngayAm, // SAME verified lunar civil-day witness as original raw source rules
+    ngayAm, // SAME verified lunar civil-day witness as original raw source rules,
+    phuDinhNghiMuaVuQ11,
   });
   if (chungNhanTronMenhDeNguon) {
     // Completeness is a FULL original-source claim: compare EACH admitted
@@ -716,6 +719,7 @@ export function lapChiMucChungCuNguonQ11(
   chiThang?: Readonly<ChungCuChiThangQ11>,
   ngayAm?: Readonly<ChungCuNgayAmQ11>,
   thoVuong?: Readonly<ChungCuThoVuongQ11>,
+  phuDinhNghiMuaVuQ11?: readonly ChungCuPhuDinhNghiMuaVuQ11[],
 ): ChiMucChungCuNguonQ11 {
   const loi = kiemTraDanhMuc73Q11();
   if (loi.length) throw new Error('Bảng gốc Q11 không hợp lệ: ' + loi.join('; '));
@@ -729,6 +733,7 @@ export function lapChiMucChungCuNguonQ11(
       chiThang,
       ngayAm,
       thoVuong,
+      phuDinhNghiMuaVuQ11,
     ),
   );
 

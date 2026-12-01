@@ -46,9 +46,17 @@ describe('D4: §63/65/66 original seasonal source operands in ONE Q10/Q11 day bu
           // 生氣 uses Q4 Trực Khai on non-changing month days.
           expect(original.chungNhanTronMenhDeNguon?.daKhoaVanBanHaiChungBan).toBe(true);
           expect(original.chungNhanTronMenhDeNguon?.cacMenhDeNen[0]?.ketQuaDieuKien).toBe(
-            'CHUA_DU_CHUNG_CU',
+            b.phuDinhNghiMuaVuQ11.find((p) => p.maMucNguon === term.maMucNguon)?.ketQuaToanMenhDe,
           );
-          expect(original.chungNhanTronMenhDeNguon?.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+          expect(original.chungNhanTronMenhDeNguon?.cacMenhDeNen[0]?.ketQuaDieuKien).not.toBe(
+            'KHOP_DIEU_KIEN',
+          );
+          const cert = original.chungNhanTronMenhDeNguon!;
+          expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(
+            [...cert.cacMenhDeNen, ...cert.cacMenhDeKy].every(
+              (clause) => clause.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU',
+            ),
+          );
           expect(original.chungNhanTronMenhDeNguon?.duocKetLuanNgay).toBe(false);
           // Q4 Sinh Khí is now source-verified; UNKNOWN only on Jie.
           const sinhKhi = original.chungNhanTronMenhDeNguon?.cacMenhDeKy.find(
@@ -78,6 +86,42 @@ describe('D4: §63/65/66 original seasonal source operands in ONE Q10/Q11 day bu
     expect(outside).toBeGreaterThan(0);
     expect(unknown).toBe(6);
   }, 90000);
+
+  it('original Yi leaves in the SAME 73-section certificate never accept a forged positive Yi or hiding a proven negative', () => {
+    const date = '2026-11-29';
+    const b = bundle(date);
+    const pair = lich.tinhCanChiNgay(date);
+    const sourceFactors = factor.tinh({
+      chiThang: b.q10.ngay.chiThangTaiGiuaNgay,
+      canNgay: pair.can,
+      chiNgay: pair.chi,
+      dangThoVuong: b.thoVuong.dangThoVuong,
+    });
+    expect(() => kiemTraTinhNhatQuanNguonQ10Q11(b, pair, sourceFactors, lich)).not.toThrow();
+    for (const section of [63, 65, 66]) {
+      const index = section - 1;
+      const clause = b.q11.theoMuc[index]!.chungNhanTronMenhDeNguon!.cacMenhDeNen[0]!;
+      expect(clause.ketQuaDieuKien).toBe('KHONG_KHOP_DIEU_KIEN');
+      for (const forgedValue of ['KHOP_DIEU_KIEN', 'CHUA_DU_CHUNG_CU'] as const) {
+        const forged = structuredClone(b);
+        forged.q11.theoMuc[index]!.chungNhanTronMenhDeNguon!.cacMenhDeNen[0]!.ketQuaDieuKien =
+          forgedValue;
+        expect(() => kiemTraTinhNhatQuanNguonQ10Q11(forged, pair, sourceFactors, lich)).toThrow(
+          'Q11 có chứng nhận toàn mệnh đề giả hoặc mất chứng cứ hai bản',
+        );
+      }
+      const doubleForged = structuredClone(b);
+      const direct = doubleForged.phuDinhNghiMuaVuQ11.find(
+        (p) => p.maMucNguon === 'Q11:SECTION_' + section,
+      )!;
+      direct.ketQuaToanMenhDe = 'CHUA_DU_CHUNG_CU';
+      doubleForged.q11.theoMuc[index]!.chungNhanTronMenhDeNguon!.cacMenhDeNen[0]!.ketQuaDieuKien =
+        'CHUA_DU_CHUNG_CU';
+      expect(() => kiemTraTinhNhatQuanNguonQ10Q11(doubleForged, pair, sourceFactors, lich)).toThrow(
+        'Q11 Nghi mùa vụ bị sửa dấu vết phủ định hoặc giả chứng nhận Nên',
+      );
+    }
+  });
 
   it('12 endpoint local dates × three zones cannot become a whole-day verified source Yi', () => {
     const terms = [
