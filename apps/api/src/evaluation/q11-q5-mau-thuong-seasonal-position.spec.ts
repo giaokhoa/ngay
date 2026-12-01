@@ -78,11 +78,9 @@ describe('D4 Q5 母倉: four seasonal positions independently from original sour
         expect(witness.ketQuaRanhSauThoVuong).toBe('CHUA_DU_CHUNG_CU');
         expect(witness.ketQuaMenhDeNenQ11).toBe('CHUA_DU_CHUNG_CU');
         expect(witness.duocKetLuanNgay).toBe(false);
-        for (const _s of sources) {
-          n++;
-          if (expected) match++;
-          else miss++;
-        }
+        n += sources.length;
+        if (expected) match += sources.length;
+        else miss += sources.length;
       }
     expect([n, match, miss]).toEqual([2880, 600, 2280]);
   });
