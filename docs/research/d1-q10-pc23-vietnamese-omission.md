@@ -20,6 +20,17 @@ Nhận định này chỉ về **hai chứng bản cụ thể**, không suy rằ
 - `han-source-discrepancies.ts` lưu sai khác. `kiemTraMaTranPhoChuQ10` chặn hồi quy gắn ref Việt giả; `thamDinhRuleHiepKy` từ chối kích hoạt PC23 dù có bản Hán.
 - Quan hệ Hán PC23 vẫn trong `LIEN_THONG_DUNG_SU_Q10` với `choPhepRuntime:false`; không tự gộp `開市立劵交易` hay xóa Kị chuyên biệt.
 
+## D8 replay sai khác PC23 ngay tại reader gốc (01/12/2026)
+
+Tập I trang PDF 843–844 / in 836–837 đã được **đọc trực tiếp trên trang scan**; không OCR cả sách hoặc tự sinh một câu Việt còn thiếu. Để người đọc kiểm tra được lời cảnh báo, endpoint có sẵn \`GET /book/volumes/10/original-clauses?maKhoan=Q10:PHO_CHU_23\` nay trả thêm object \`chiTietSaiKhac\` **chỉ** cho PC23:
+
+- \`ma=Q10_PHO_CHU_PC23_VIET_OMISSION\`, \`loai=VIET_HAN_NOI_DUNG\`, \`quyen=10\` lấy từ chính discrepancy registry, không lập một bảng sai khác riêng.
+- \`anchorHan=KR3g0051_WYG_010-76a\`, \`trangInVietDaKhaoSat=[836,837]\`, \`trangPdfVietDaKhaoSat=[843,844]\`, \`banViet=KHONG_CO_CAU_VIET_TUONG_UNG\`. Các trang Việt là **nơi khảo sát khoảng trống**, tuyệt đối không phải source ref xác minh câu PC23.
+- \`chinhSach=KHONG_KICH_HOAT_PC23_KHI_CHUA_CO_ORACLE\`, \`duocPhepPhoChu=false\`, \`duocKetLuanNgay=false\`. Tất cả 30 khoản khác trả \`chiTietSaiKhac=null\`; không tự lây trạng thái thiếu bản Việt sang PC22 hoặc PC24.
+- Client \`layNguyenVanHanQ10\` khóa **nguyên chữ PC23** Hán và tờ 76a, chính xác 11 trường của witness, cả hai mốc trang khảo sát, cờ không oracle. Giao diện \`TraNguyenVanHanQ10\` hiển thị lý do và trang nguồn; bịa câu Hán, gắn bản Việt giả hoặc cấp quyền phán ngày đều bị chặn. Không có lịch/cá nhân hóa/giờ hay phép cân trong endpoint.
+
+API HTTP thật và web SSR/validator có test: 31 khoản đúng, riêng PC23 replay được sai khác; tám trường hợp giả nguồn/cờ phán ngày bị từ chối. **D8 PARTIAL**, **D4/Q10 0/31** oracle toàn ngày, không tháo gate.
+
 ## Kiểm thử và điều kiện tháo chặn
 
 Regression kiểm PC22–PC23–PC24, đúng Hán PC23, không có `BAN_VIET` cho PC23, discrepancy ID, validator 31 khoản và cổng chặn kích hoạt. Đây chỉ là test source-admission, không phải date oracle.

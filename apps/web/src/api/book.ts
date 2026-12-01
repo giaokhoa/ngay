@@ -76,6 +76,58 @@ export async function layKiemKeCodeNguonQ11(
   return data;
 }
 
+/** Original Q10 PC23 bilingual discrepancy. Vietnamese pages are LOCATORS, not a verified translation. */
+export interface SaiKhacPhoChuPC23Api {
+  ma: 'Q10_PHO_CHU_PC23_VIET_OMISSION';
+  loai: 'VIET_HAN_NOI_DUNG';
+  quyen: 10;
+  anchorHan: 'KR3g0051_WYG_010-76a';
+  banViet: 'KHONG_CO_CAU_VIET_TUONG_UNG';
+  tapVietKhaoSat: 1;
+  trangInVietDaKhaoSat: readonly [836, 837];
+  trangPdfVietDaKhaoSat: readonly [843, 844];
+  chinhSach: 'KHONG_KICH_HOAT_PC23_KHI_CHUA_CO_ORACLE';
+  duocPhepPhoChu: false;
+  duocKetLuanNgay: false;
+}
+
+/** One original Hán source statement; checking PC23 prevents a forged translation or verdict. */
+export const HAN_PC23_NGUYEN_THU_GOC =
+  '凡吉凶相抵不註忌開市立劵交易亦不註忌開倉庫出貨財如遇專忌之日則仍註忌';
+
+export function kiemTraSaiKhacPhoChuPC23(row: unknown): row is SaiKhacPhoChuPC23Api {
+  if (!row || typeof row !== 'object' || Array.isArray(row)) return false;
+  const data = row as Record<string, unknown>;
+  const keys = [
+    'ma',
+    'loai',
+    'quyen',
+    'anchorHan',
+    'banViet',
+    'tapVietKhaoSat',
+    'trangInVietDaKhaoSat',
+    'trangPdfVietDaKhaoSat',
+    'chinhSach',
+    'duocPhepPhoChu',
+    'duocKetLuanNgay',
+  ];
+  return (
+    Object.keys(data).length === keys.length &&
+    Object.keys(data).every((key) => keys.includes(key)) &&
+    data.ma === 'Q10_PHO_CHU_PC23_VIET_OMISSION' &&
+    data.loai === 'VIET_HAN_NOI_DUNG' &&
+    data.quyen === 10 &&
+    data.anchorHan === 'KR3g0051_WYG_010-76a' &&
+    data.banViet === 'KHONG_CO_CAU_VIET_TUONG_UNG' &&
+    data.tapVietKhaoSat === 1 &&
+    JSON.stringify(data.trangInVietDaKhaoSat) === JSON.stringify([836, 837]) &&
+    JSON.stringify(data.trangPdfVietDaKhaoSat) === JSON.stringify([843, 844]) &&
+    data.chinhSach === 'KHONG_KICH_HOAT_PC23_KHI_CHUA_CO_ORACLE' &&
+    data.duocPhepPhoChu === false &&
+    data.duocKetLuanNgay === false
+  );
+}
+
 /** Verbatim pinned Hán Q10 30 凡 + final exception; NOT runnable annotation rules. */
 export interface NguyenVanHanQ10Api {
   quyen: 10;
@@ -85,6 +137,7 @@ export interface NguyenVanHanQ10Api {
   nguyenVanHan: string;
   trangVietDinhVi: number | null;
   tinhTrangBanViet: 'BI_LUOC_KHOAN_PC23' | 'DA_DINH_VI_CHUA_DU_ORACLE';
+  chiTietSaiKhac: SaiKhacPhoChuPC23Api | null;
   phamVi: 'NGUYEN_VAN_HAN_Q10_CHUA_ORACLE_PHO_CHU_31_KHOAN';
   duocPhepPhoChu: false;
   duocKetLuanNgay: false;
@@ -115,8 +168,13 @@ export async function layNguyenVanHanQ10(
     data.trangHan.length === 0 ||
     data.trangHan.some((x) => !/^WYG_010-\d+[ab]$/.test(x)) ||
     !(pc23
-      ? data.tinhTrangBanViet === 'BI_LUOC_KHOAN_PC23' && data.trangVietDinhVi === null
+      ? data.tinhTrangBanViet === 'BI_LUOC_KHOAN_PC23' &&
+        data.trangVietDinhVi === null &&
+        data.nguyenVanHan === HAN_PC23_NGUYEN_THU_GOC &&
+        JSON.stringify(data.trangHan) === JSON.stringify(['WYG_010-76a']) &&
+        kiemTraSaiKhacPhoChuPC23(data.chiTietSaiKhac)
       : data.tinhTrangBanViet === 'DA_DINH_VI_CHUA_DU_ORACLE' &&
+        data.chiTietSaiKhac === null &&
         Number.isInteger(data.trangVietDinhVi) &&
         data.trangVietDinhVi! >= 835 &&
         data.trangVietDinhVi! <= 837) ||

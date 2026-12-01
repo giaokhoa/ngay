@@ -12,6 +12,7 @@ import {
 import { DANH_MUC_73_DUNG_SU_Q11, kiemTraDanhMuc73Q11 } from './hiep-ky-q11-73-sections';
 import { layNguyenVanHanMucQ11, LOI_KET_CHUNG_HAN_Q11 } from './hiep-ky-q11-han-clause-ledger';
 import { DIEU_LE_PHO_CHU_Q10, MUC_NGUON_PHO_CHU_Q10 } from './hiep-ky-q10-pho-chu';
+import { laySaiKhacNguonHan } from './han-source-discrepancies';
 import {
   BANG_60_CAP_TUONG_CHU_Q33,
   BANG_60_TUONG_CHU_VIET_SHA256,
@@ -135,6 +136,25 @@ export class SachHiepKyController {
     if (thieuBanViet && (dieule.so !== 23 || goc.trangThai !== 'BI_CHAN_NGUON')) {
       throw new Error('Q10 PC23 mất cổng ghi chú sai khác Việt-Hán');
     }
+    // Discrepancy REPLAY uses the ONE existing bilingual source registry.
+    // Printed p.837/PDF844 is a location of adjacent PC22 and PC24,
+    // explicitly NOT a fabricated Vietnamese PC23 quote.
+    const discrepancy = thieuBanViet
+      ? laySaiKhacNguonHan('Q10_PHO_CHU_PC23_VIET_OMISSION')
+      : undefined;
+    if (
+      thieuBanViet &&
+      (dieule.saiKhacIds?.length !== 1 ||
+        !discrepancy ||
+        dieule.saiKhacIds[0] !== discrepancy.ma ||
+        discrepancy.loai !== 'VIET_HAN_NOI_DUNG' ||
+        discrepancy.quyen !== 10 ||
+        discrepancy.anchorHan !== 'KR3g0051_WYG_010-76a' ||
+        dieule.trangHan.join(',') !== '76a' ||
+        dieule.trangViet !== 837)
+    ) {
+      throw new Error('Q10 PC23 không còn chứng bản sai khác xác minh từ Việt-Hán');
+    }
     return {
       quyen: 10 as const,
       maKhoan: dieule.ma,
@@ -145,6 +165,23 @@ export class SachHiepKyController {
       tinhTrangBanViet: thieuBanViet
         ? ('BI_LUOC_KHOAN_PC23' as const)
         : ('DA_DINH_VI_CHUA_DU_ORACLE' as const),
+      // Machine-checkable source discrepancy with NO translated clause.
+      // The two pages are lookup anchors only, not a Vietnamese rule ref.
+      chiTietSaiKhac: discrepancy
+        ? {
+            ma: discrepancy.ma,
+            loai: discrepancy.loai,
+            quyen: discrepancy.quyen,
+            anchorHan: discrepancy.anchorHan,
+            banViet: 'KHONG_CO_CAU_VIET_TUONG_UNG' as const,
+            tapVietKhaoSat: 1 as const,
+            trangInVietDaKhaoSat: [836, 837] as const,
+            trangPdfVietDaKhaoSat: [843, 844] as const,
+            chinhSach: 'KHONG_KICH_HOAT_PC23_KHI_CHUA_CO_ORACLE' as const,
+            duocPhepPhoChu: false as const,
+            duocKetLuanNgay: false as const,
+          }
+        : null,
       phamVi: 'NGUYEN_VAN_HAN_Q10_CHUA_ORACLE_PHO_CHU_31_KHOAN' as const,
       duocPhepPhoChu: false as const,
       duocKetLuanNgay: false as const,
