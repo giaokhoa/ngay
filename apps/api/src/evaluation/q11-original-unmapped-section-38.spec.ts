@@ -47,7 +47,7 @@ const jie = [
   TietKhi.TIEU_HAN,
 ];
 
-describe('D4 source-first unmapped ORIGINAL Q11 §38 針刺: text-locked 血支 / UNKNOWN 血忌', () => {
+describe('D4 source-first unmapped ORIGINAL Q11 §38 針刺: text-locked 血支 / source-matched 血忌 Q6/Q9, no date verdict', () => {
   it('locks exact printed Việt p854 / Hán WYG_011-16b and Hán final 無宜日, without manufacturing a vertical', () => {
     expect(sec).toMatchObject({
       so: 38,
@@ -97,7 +97,7 @@ describe('D4 source-first unmapped ORIGINAL Q11 §38 針刺: text-locked 血支 
     expect(proof).not.toHaveProperty('maVerticalHienTai');
   });
 
-  it('12 original seasonal month branches ×60 sexagenary days: Q4 血支=Bế can be proven, 血忌 never FALSE or TRUE', () => {
+  it('12 original seasonal month branches ×60 sexagenary days: Q4 血支=Bế and Q6/Q9 血忌 independently match each other', () => {
     let closed = 0,
       other = 0;
     for (const month of DIA_CHI_THEO_THU_TU) {
@@ -122,10 +122,26 @@ describe('D4 source-first unmapped ORIGINAL Q11 §38 針刺: text-locked 血支 
         expect(proof.cacMenhDeKy[0]?.ketQuaDieuKien).toBe(
           isClosed ? 'KHOP_DIEU_KIEN' : 'KHONG_KHOP_DIEU_KIEN',
         );
-        expect(proof.cacMenhDeKy[1]?.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
+        const sourceBlood: Record<DiaChi, DiaChi> = {
+          [DiaChi.DAN]: DiaChi.SUU,
+          [DiaChi.MAO]: DiaChi.MUI,
+          [DiaChi.THIN]: DiaChi.DAN,
+          [DiaChi.TI]: DiaChi.THAN,
+          [DiaChi.NGO]: DiaChi.MAO,
+          [DiaChi.MUI]: DiaChi.DAU,
+          [DiaChi.THAN]: DiaChi.THIN,
+          [DiaChi.DAU]: DiaChi.TUAT,
+          [DiaChi.TUAT]: DiaChi.TI,
+          [DiaChi.HOI]: DiaChi.HOI,
+          [DiaChi.TY]: DiaChi.NGO,
+          [DiaChi.SUU]: DiaChi.TY,
+        };
+        expect(proof.cacMenhDeKy[1]?.ketQuaDieuKien).toBe(
+          pair.chi === sourceBlood[month] ? 'KHOP_DIEU_KIEN' : 'KHONG_KHOP_DIEU_KIEN',
+        );
         expect(proof.cacMenhDeNen).toEqual([]);
-        expect(proof.daKhoaToanBoMucQ11TrongNgay).toBe(false);
-        expect(proof.trangThai).toBe('CHUA_CO_ORACLE_DINH_NGAY_YEU_TO');
+        expect(proof.daKhoaToanBoMucQ11TrongNgay).toBe(true);
+        expect(proof.trangThai).toBe('DA_KHOA_MENH_DE_TRONG_NGAY');
         expect(proof.duocKetLuanNgay).toBe(false);
         if (isClosed) closed++;
         else other++;
@@ -146,9 +162,10 @@ describe('D4 source-first unmapped ORIGINAL Q11 §38 針刺: text-locked 血支 
         cert = actual.chungNhanTronMenhDeNguon!;
       expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(73);
       expect(cert.daKhoaVanBanHaiChungBan).toBe(true);
-      expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+      const changing = b.q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0;
+      expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(!changing);
       expect(cert.cacMenhDeNen).toEqual([]);
-      expect(cert.cacMenhDeKy[1]?.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
+      expect(cert.cacMenhDeKy[1]?.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU').toBe(changing);
       expect(actual.nenCoChungCu).toEqual([]);
       expect(actual.kyCoChungCu).toEqual([]);
       expect(actual.soRuleChuaDuNguon).toBe(0);
@@ -159,7 +176,7 @@ describe('D4 source-first unmapped ORIGINAL Q11 §38 針刺: text-locked 血支 
         expect(cert.trangThai).toBe('CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET');
         expect(cert.cacMenhDeKy[0]?.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
       } else {
-        expect(cert.trangThai).toBe('CHUA_CO_ORACLE_DINH_NGAY_YEU_TO');
+        expect(cert.trangThai).toBe('DA_KHOA_MENH_DE_TRONG_NGAY');
         const known = b.q10.ngay.trucTaiGiuaNgay === ThapNhiTruc.BE;
         expect(cert.cacMenhDeKy[0]?.ketQuaDieuKien).toBe(
           known ? 'KHOP_DIEU_KIEN' : 'KHONG_KHOP_DIEU_KIEN',
@@ -207,7 +224,7 @@ describe('D4 source-first unmapped ORIGINAL Q11 §38 針刺: text-locked 血支 
       yeuTo,
     };
     const original = chungNhanTronMenhDeNguonQ11(sec, [], contextual)!;
-    expect(original.cacMenhDeKy[1]?.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
+    expect(original.cacMenhDeKy[1]?.ketQuaDieuKien).not.toBe('CHUA_DU_CHUNG_CU');
     const matches = yeuTo.filter((x) => x.ma === MaYeuTo.HUYET_CHI);
     const omitted = yeuTo.filter((x) => x.ma !== MaYeuTo.HUYET_CHI);
     if (matches.length)
@@ -236,7 +253,7 @@ describe('D4 source-first unmapped ORIGINAL Q11 §38 針刺: text-locked 血支 
         ...contextual,
         yeuTo: undefined,
       })?.daKhoaToanBoMucQ11TrongNgay,
-    ).toBe(false);
+    ).toBe(false); // Q4 血支 still needs factor evidence even if Q6/Q9 血忌 position is known
     expect(() =>
       chungNhanTronMenhDeNguonQ11({ ...sec, coVerticalHienTai: true }, [], contextual),
     ).toThrow(/Q11/);
@@ -265,8 +282,8 @@ describe('D4 source-first unmapped ORIGINAL Q11 §38 針刺: text-locked 血支 
     });
     const attacks = [
       null,
-      { ...original, daKhoaToanBoMucQ11TrongNgay: true },
-      { ...original, trangThai: 'DA_KHOA_MENH_DE_TRONG_NGAY' },
+      { ...original, daKhoaToanBoMucQ11TrongNgay: false },
+      { ...original, trangThai: 'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO' },
       { ...original, chuHanNen: '宜針刺' },
       { ...original, chuHanKy: '忌血支' },
       { ...original, soMenhDeKyGoc: 1 },
@@ -275,7 +292,7 @@ describe('D4 source-first unmapped ORIGINAL Q11 §38 針刺: text-locked 血支 
         ...original,
         cacMenhDeKy: original.cacMenhDeKy.map((x) => ({
           ...x,
-          ketQuaDieuKien: 'KHOP_DIEU_KIEN',
+          ketQuaDieuKien: 'CHUA_DU_CHUNG_CU',
         })),
       },
       {
@@ -319,8 +336,12 @@ describe('D4 source-first unmapped ORIGINAL Q11 §38 針刺: text-locked 血支 
       expect(source.cacMenhDeNen).toEqual([]);
       expect(source.cacMenhDeKy).toHaveLength(2);
       expect(source.daKhoaVanBanHaiChungBan).toBe(true);
-      expect(source.daKhoaToanBoMucQ11TrongNgay).toBe(false);
-      expect(date.mucDaKhoaTronNguonQ11).not.toContain(fromUse);
+      const wholeDay = source.daKhoaToanBoMucQ11TrongNgay;
+      expect(wholeDay).toBe(
+        source.cacMenhDeKy.every((clause) => clause.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU'),
+      );
+      if (wholeDay) expect(date.mucDaKhoaTronNguonQ11).toContain(fromUse);
+      else expect(date.mucDaKhoaTronNguonQ11).not.toContain(fromUse);
       expect(source.duocKetLuanNgay).toBe(false);
     }
   }, 20000);

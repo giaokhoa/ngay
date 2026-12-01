@@ -24,11 +24,11 @@ const day = (date: string, muiGio = zone) =>
 
 describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => {
   it.each([
-    ['2026-01-01', 23],
+    ['2026-01-01', 24],
     ['2026-02-04', 0],
-    ['2026-05-01', 51],
-    ['2026-11-29', 55],
-    ['2028-02-29', 55],
+    ['2026-05-01', 52],
+    ['2026-11-29', 56],
+    ['2028-02-29', 56],
   ] as const)(
     '%s: text is 73/73 but only %i/73 Q11 daily conditions independently resolved',
     (date, verified) => {
@@ -48,9 +48,9 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
     },
   );
 
-  it('Q10 PC01 reads the ORIGINAL selected activity: 55/73 on sampled normal day (Q5 Mother both-set nonmatch; still no positive Yi); 0/73 during Lập Xuân', () => {
+  it('Q10 PC01 reads the ORIGINAL selected activity: 56/73 on sampled normal day (Q5 Mother both-set nonmatch; still no positive Yi); 0/73 during Lập Xuân', () => {
     for (const [date, expected] of [
-      ['2026-11-29', 55],
+      ['2026-11-29', 56],
       ['2026-02-04', 0],
     ] as const) {
       const b = day(date);
@@ -106,9 +106,9 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
   it('aggregates exact Hán-source missing predicates by ORIGINAL glyph, with source pages and no extra factor pass', () => {
     const b = day('2026-11-29');
     const status = b.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay;
-    expect(status.soNhomMenhDeGocChuaKhoa).toBe(4);
-    expect(status.soMenhDeGocChuaKhoaDieuKienTrongNgay).toBe(18);
-    expect(status.namNhomMenhDeGocChuaKhoaXuatHienNhieu).toHaveLength(4);
+    expect(status.soNhomMenhDeGocChuaKhoa).toBe(3);
+    expect(status.soMenhDeGocChuaKhoaDieuKienTrongNgay).toBe(17);
+    expect(status.namNhomMenhDeGocChuaKhoaXuatHienNhieu).toHaveLength(3);
     expect(status.namNhomMenhDeGocChuaKhoaXuatHienNhieu[0]).toMatchObject({
       chuHan: '土王用事後',
       loai: 'THO_VUONG',
@@ -130,7 +130,7 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
     expect(b.soLanTinhYeuToNgay).toBe(1);
   });
 
-  it('Q10 PC01 ledger keeps 4 unresolved groups after Q5 Mother both-set necessary negative', () => {
+  it('Q10 PC01 ledger keeps 3 unresolved groups after Q5 Mother both-set necessary negative', () => {
     const bundle = day('2026-11-29');
     const groups = new Map<string, string[]>();
     for (const section of bundle.q11.theoMuc) {
@@ -176,6 +176,7 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
           '兵寶',
           '伏社',
           '母倉',
+          '血忌',
         ].some((prefix) => glyph.includes(prefix)),
     );
     expect([...groups.entries()].sort(([a], [b]) => a.localeCompare(b))).toEqual(
@@ -227,15 +228,15 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
       expect(mother.chiMuaNguonMauThuongQ5?.ketQuaRanhSauThoVuong).toBe('CHUA_DU_CHUNG_CU');
       expect(cert.duocKetLuanNgay).toBe(false);
     }
-    expect(groups.size).toBe(4);
-    expect([...groups.values()].reduce((n, group) => n + group.length, 0)).toBe(18);
+    expect(groups.size).toBe(3);
+    expect([...groups.values()].reduce((n, group) => n + group.length, 0)).toBe(17);
     expect(bundle.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay.soNhomMenhDeGocChuaKhoa).toBe(
-      4,
+      3,
     );
     expect(
       bundle.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay
         .soMenhDeGocChuaKhoaDieuKienTrongNgay,
-    ).toBe(18);
+    ).toBe(17);
     expect(bundle.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay.duocQuyetDinhChuNenKy).toBe(
       false,
     );

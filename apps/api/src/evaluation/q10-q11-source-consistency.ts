@@ -648,8 +648,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
           original.coVerticalHienTai !== false ||
           original.maVerticalHienTai !== undefined ||
           row.nenCoChungCu.length ||
-          row.kyCoChungCu.length ||
-          (row.maMucNguon === 'Q11:SECTION_38' && expectedWholeSource.daKhoaToanBoMucQ11TrongNgay)
+          row.kyCoChungCu.length
         ) {
           throw new Error(
             'Q11 §7/11/13/14/30/38/47/48/49/50 nguồn không vertical không thể giả rule hoặc phô chú',
