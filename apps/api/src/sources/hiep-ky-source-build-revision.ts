@@ -1,3 +1,8 @@
+import { kiemTraPhu60DongQ32 } from '../date-selection/q32-all-narrow-hour-coverage';
+import {
+  NAM_DONG_56_60_Q32,
+  kiemTraNamDong56_60Q32,
+} from '../date-selection/q32-hours-56-60-source';
 import {
   NAM_DONG_51_55_Q32,
   kiemTraNamDong51_55Q32,
@@ -108,9 +113,9 @@ export interface PhienBanKhoNguonHiepKy {
   soCapHanBatTuongQ4: 150;
   soCapVietBatTuongQ4: 152;
   soSaiKhacBatTuongChuaKhoaQ4: 3;
-  soDongGioQ32DaKhoaNguon: 55;
-  soOGioQ32DaKhoaNguon: 660;
-  soDongGioQ32DaRaSoatHaiBan: 53;
+  soDongGioQ32DaKhoaNguon: 60;
+  soOGioQ32DaKhoaNguon: 720;
+  soDongGioQ32DaRaSoatHaiBan: 58;
   soOQ32Dau5ChiCoVietHanThieuThan: 1;
   soOQ32Tiep5KhacChuThanHan: 1;
   soOQ32Ngay11Den15KhacChuThanHan: 1;
@@ -124,6 +129,8 @@ export interface PhienBanKhoNguonHiepKy {
   soOQ32Ngay46Den50HanBoCucTach: 3;
   soOQ32Ngay51Den55HanBoCucTach: 2;
   soOQ32Ngay51Den55HanGhiVuongDuong: 1;
+  soOQ32Ngay56Den60HanBoCucTach: 6;
+  soOQ32Ngay56Den60HanThieuNgocDuong: 1;
   soOQ32Ngay46Den50HanKhacThan: 2;
   soOQ32Ngay46Den50HanThieuThan: 1;
   soOQ32Ngay46Den50HanGhiLaVu: 1;
@@ -167,6 +174,8 @@ export function taoPhienBanKhoNguonHiepKy(
     ...kiemTraNamDong41_45Q32(),
     ...kiemTraNamDong46_50Q32(),
     ...kiemTraNamDong51_55Q32(),
+    ...kiemTraNamDong56_60Q32(),
+    ...kiemTraPhu60DongQ32(),
     ...kiemTraNguonMauThuongQ5(),
   ];
   if (
@@ -198,6 +207,8 @@ export function taoPhienBanKhoNguonHiepKy(
     NAM_DONG_46_50_Q32.reduce((sum, row) => sum + row.oGio.length, 0) !== 48 ||
     NAM_DONG_51_55_Q32.length !== 5 ||
     NAM_DONG_51_55_Q32.reduce((sum, row) => sum + row.oGio.length, 0) !== 60 ||
+    NAM_DONG_56_60_Q32.length !== 5 ||
+    NAM_DONG_56_60_Q32.reduce((sum, row) => sum + row.oGio.length, 0) !== 60 ||
     DIEU_LE_PHO_CHU_Q10.length !== 31 ||
     MUC_NGUON_PHO_CHU_Q10.length !== 31 ||
     DANH_MUC_73_DUNG_SU_Q11.length !== 73 ||
@@ -291,6 +302,11 @@ export function taoPhienBanKhoNguonHiepKy(
     // 57 contiguous Hán labels, 2 layout splits, one 王堂 variant, 5 五不.
     // Source-only, no Xi/Ji hour or day conclusion.
     q32Hours51To55SourceLedger: NAM_DONG_51_55_Q32,
+    // 60/60 Q32 day rows, 720/720 hour God and 五不 source cells only.
+    // This is NOT full hour-verdict or Q10 civil-day source completeness.
+    // Tập II in675–676/PDF678–679; Hán WYG_031-25b..28a
+    // 53 Hán contiguous, 6 layout splits, 1 missing 玉堂, 7 五不.
+    q32Hours56To60SourceLedger: NAM_DONG_56_60_Q32,
     // The 4 seasonal sets are source-backed, but a legacy DURING flag
     // cannot prove Q5 土王後 for any Q11 Yi. Keep the boundary blocked.
     q5MauThuongOriginalAfterEarthSource: NGUON_MAU_THUONG_Q5,
@@ -315,9 +331,9 @@ export function taoPhienBanKhoNguonHiepKy(
     soCapHanBatTuongQ4: 150,
     soCapVietBatTuongQ4: 152,
     soSaiKhacBatTuongChuaKhoaQ4: 3,
-    soDongGioQ32DaKhoaNguon: 55,
-    soOGioQ32DaKhoaNguon: 660,
-    soDongGioQ32DaRaSoatHaiBan: 53,
+    soDongGioQ32DaKhoaNguon: 60,
+    soOGioQ32DaKhoaNguon: 720,
+    soDongGioQ32DaRaSoatHaiBan: 58,
     soOQ32Dau5ChiCoVietHanThieuThan: 1,
     soOQ32Tiep5KhacChuThanHan: 1,
     soOQ32Ngay11Den15KhacChuThanHan: 1,
@@ -331,6 +347,8 @@ export function taoPhienBanKhoNguonHiepKy(
     soOQ32Ngay46Den50HanBoCucTach: 3,
     soOQ32Ngay51Den55HanBoCucTach: 2,
     soOQ32Ngay51Den55HanGhiVuongDuong: 1,
+    soOQ32Ngay56Den60HanBoCucTach: 6,
+    soOQ32Ngay56Den60HanThieuNgocDuong: 1,
     soOQ32Ngay46Den50HanKhacThan: 2,
     soOQ32Ngay46Den50HanThieuThan: 1,
     soOQ32Ngay46Den50HanGhiLaVu: 1,
