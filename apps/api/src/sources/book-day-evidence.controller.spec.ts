@@ -1293,7 +1293,7 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     }
   });
 
-  it('§23/§24 source-only: 18/19 Yi and 15 Ji, but four non-aliased Yi remain UNKNOWN', () => {
+  it('§23/§24 original 18/19 Yi and 15 Ji, corrected Q5 守日 source predicate but no day verdict', () => {
     for (const info of [
       {
         id: 'Q11:SECTION_23',
@@ -1348,7 +1348,8 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
           chuHan: '守日',
           loai: 'CHUA_KHOA',
           maDieuKienNguon: 'Q11:SOURCE:守日',
-          ketQuaDieuKien: 'CHUA_DU_CHUNG_CU',
+          // 2026-11-29 is NOT corrected Q5 守日; it must NOT be UNKNOWN.
+          ketQuaDieuKien: 'KHONG_KHOP_DIEU_KIEN',
         }),
         expect.objectContaining({
           chuHan: '相日',
