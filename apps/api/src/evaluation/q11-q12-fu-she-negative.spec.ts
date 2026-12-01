@@ -66,6 +66,11 @@ describe('Q12 source-only FU/SHE overinclusive nonmatching window for Q11 §33 �
   it('hard-coded noncandidate winter dates FALSE, mid-summer/equinox dates UNKNOWN (no Ji TRUE)', () => {
     for (const [day, expected] of [
       ['2026-01-01', negative],
+      ['2026-01-25', negative],
+      ['2026-01-27', unknown], // local Lập Xuân minus eight, Vietnamese editorial alternate
+      ['2026-02-04', unknown], // source text Hán alone would falsely certify FALSE
+      ['2026-02-12', unknown],
+      ['2026-02-13', negative], // outside BOTH source regions, not a date verdict
       ['2026-02-28', negative],
       ['2026-03-15', unknown],
       ['2026-03-20', unknown],
@@ -141,6 +146,135 @@ describe('Q12 source-only FU/SHE overinclusive nonmatching window for Q11 §33 �
     }
   }, 90000);
 
+  it('original Hán Q12 main 二分 rule and the Vietnamese EDITORIAL Lập alternative stay separate, never silent correction', () => {
+    // Main original text and its SHA are source-verified above; the
+    // translator/editor's separate parenthesis is transcribed directly
+    // from the uploaded Vietnamese PDF877 (printed p870), NOT Hán.
+    const originalHan = readFileSync(
+      resolve(process.cwd(), 'src/sources/source-archive/KR3g0051_012.txt'),
+      'utf8',
+    );
+    expect(originalHan).toContain('二社¶\n　歴例曰二分前後近戊為社');
+    expect(originalHan).not.toContain('日立春');
+    const vietPageAnnotatedContent = [
+      'Hai xã',
+      'trước sau hai phân (Xuân phân, Thu phân) gần ngày Mậu là Xã',
+      'Có chú thích của Thiên Chủ',
+      'Ngày Mậu trước sau ngày Lập Xuân năm ngày là Xuân Xã',
+      'ngày Mậu sau ngày Lập Thu năm ngày gọi là Thu Xã',
+      'Cần khảo cứu thêm ND',
+    ] as const;
+    expect(vietPageAnnotatedContent).toHaveLength(6);
+    const proof = phuDinhPhucXaNgoaiKhoangNguonQ12('2026-02-04', tz, lich);
+    expect(proof.nguonChuThichViet).toBe('T1_Q12_870_PDF877_CHU_THICH_THIEN_CHU');
+    expect(proof.tinhTrangChuThichHaiXa).toBe('CHU_THICH_VIET_KHAC_CHINH_VAN_HAN_CHUA_PHAN_XU');
+    expect(proof.ketQuaDieuKien).toBe(unknown);
+    expect(proof.duocKetLuanNgay).toBe(false);
+    expect(proof).not.toHaveProperty('ngayXaDuocChon');
+    expect(proof).not.toHaveProperty('xacNhanNgayXa');
+  });
+
+  it('do NOT falsely certify source-NEGATIVE around Lập Xuân despite being outside Xuân Phân main window; 3 IANA zones', () => {
+    let novelUnknown = 0;
+    for (const year of [1900, 1949, 2000, 2001, 2021, 2023, 2026, 2028, 2030, 2099, 2100]) {
+      for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {
+        const l = tinhNgayDanSuTaiMuiGio(lich.tinhThoiDiemTietKhi(year, TietKhi.LAP_XUAN), zone);
+        const r = tinhNgayDanSuTaiMuiGio(lich.tinhThoiDiemTietKhi(year, TietKhi.LAP_THU), zone);
+        const eq = tinhNgayDanSuTaiMuiGio(lich.tinhThoiDiemTietKhi(year, TietKhi.XUAN_PHAN), zone);
+        const proof = phuDinhPhucXaNgoaiKhoangNguonQ12(year + '-11-29', zone, lich);
+        expect(proof.khoangChuThichVietXuanXaGanLapXuan).toEqual({
+          tuNgay: congNgayDanSu(l, -8),
+          denNgay: congNgayDanSu(l, 8),
+        });
+        expect(proof.khoangChuThichVietThuXaGanLapThu).toEqual({
+          tuNgay: congNgayDanSu(r, -8),
+          denNgay: congNgayDanSu(r, 8),
+        });
+        for (let offset = -8; offset <= 8; offset++) {
+          const date = congNgayDanSu(l, offset);
+          // The main Hán equinox region does not cover dates around Lập Xuân.
+          expect(soSanhNgayDanSu(date, congNgayDanSu(eq, -8))).toBeLessThan(0);
+          const onDay = phuDinhPhucXaNgoaiKhoangNguonQ12(date, zone, lich);
+          expect(onDay.ketQuaDieuKien).toBe(unknown);
+          expect(onDay.duocKetLuanNgay).toBe(false);
+          novelUnknown++;
+        }
+        // Even if the annotation's "five days" means 5th-Wu after
+        // Lập Xuân / Lập Thu rather than ±5 civil days, the existing
+        // ±8 equinox window envelops BOTH legacy fifth-Wu candidates.
+        const legacy = lich.tinhCacNgayPhucXa(year, zone);
+        expect(soSanhNgayDanSu(proof.khoangCoTheXuanXa.tuNgay, legacy.xuanXa)).toBeLessThanOrEqual(
+          0,
+        );
+        expect(soSanhNgayDanSu(legacy.xuanXa, proof.khoangCoTheXuanXa.denNgay)).toBeLessThanOrEqual(
+          0,
+        );
+        expect(soSanhNgayDanSu(proof.khoangCoTheThuXa.tuNgay, legacy.thuXa)).toBeLessThanOrEqual(0);
+        expect(soSanhNgayDanSu(legacy.thuXa, proof.khoangCoTheThuXa.denNgay)).toBeLessThanOrEqual(
+          0,
+        );
+      }
+    }
+    expect(novelUnknown).toBe(11 * 3 * 17);
+  }, 30000);
+
+  it('2026 and leap 2028 every real civil date: four distinct uncertainty guards only, never true Ji / day decision', () => {
+    let annotationOnly = 0;
+    let confirmedOutside = 0;
+    for (const [start, n] of [
+      ['2026-01-01', 365],
+      ['2028-01-01', 366],
+    ] as const) {
+      for (let i = 0; i < n; i++) {
+        const day = congNgayDanSu(start, i);
+        const p = phuDinhPhucXaNgoaiKhoangNguonQ12(day, tz, lich);
+        const inside = (window: { tuNgay: string; denNgay: string }) =>
+          soSanhNgayDanSu(window.tuNgay, day) <= 0 && soSanhNgayDanSu(day, window.denNgay) <= 0;
+        const legacyThree = [p.khoangCoThePhuc, p.khoangCoTheXuanXa, p.khoangCoTheThuXa];
+        const annotated = [
+          p.khoangChuThichVietXuanXaGanLapXuan,
+          p.khoangChuThichVietThuXaGanLapThu,
+        ];
+        const shouldBeUnknown = [...legacyThree, ...annotated].some(inside);
+        expect(p.ketQuaDieuKien).toBe(shouldBeUnknown ? unknown : negative);
+        expect(p.ketQuaDieuKien).not.toBe('KHOP_DIEU_KIEN');
+        expect(p.duocKetLuanNgay).toBe(false);
+        if (annotated.some(inside) && !legacyThree.some(inside)) annotationOnly++;
+        if (!shouldBeUnknown) confirmedOutside++;
+      }
+    }
+    expect(annotationOnly).toBeGreaterThan(25);
+    expect(confirmedOutside).toBeGreaterThan(300);
+  }, 30000);
+
+  it('29 February day→§33 full-source certificates reuse exact note guard and ONE factor pass, no full-day Ji claim', () => {
+    const dates = Array.from({ length: 29 }, (_, i) => congNgayDanSu('2026-02-01', i));
+    const spy = vi.fn((input: Parameters<TinhYeuToNgayService['tinh']>[0]) => factors.tinh(input));
+    const dual = traChungCuHaiChieuQ11(
+      dates,
+      tz,
+      {
+        lich,
+        yeuTo: { tinh: spy },
+        quyTac: rules,
+      },
+      'Q11:SECTION_33',
+    );
+    expect(spy).toHaveBeenCalledTimes(29);
+    let undecided = 0;
+    for (const [i, date] of dates.entries()) {
+      const cert = dual.theoViec!.chungNhanNguonQ11TheoNgay[i]!.chungNhan!;
+      const one = dual.theoViec!.chiTietChungCuTheoNgay[i]!.mucNguon;
+      const direct = phuDinhPhucXaNgoaiKhoangNguonQ12(date, tz, lich);
+      expect(cert).toBe(one.chungNhanTronMenhDeNguon);
+      expect(cert.cacMenhDeKy[0]!.ketQuaDieuKien).toBe(direct.ketQuaDieuKien);
+      expect(cert.duocKetLuanNgay).toBe(false);
+      expect(dual.theoViec!.ngayChuaDuChungCuKetLuan).toContain(date);
+      if (direct.ketQuaDieuKien === unknown) undecided++;
+    }
+    expect(undecided).toBeGreaterThan(10);
+  }, 45000);
+
   it('29 day→work / work→dates share EXACT same source certificate, one factor pass/day', () => {
     const dates = Array.from({ length: 29 }, (_, i) => congNgayDanSu('2026-11-01', i));
     const spy = vi.fn((input: Parameters<TinhYeuToNgayService['tinh']>[0]) => factors.tinh(input));
@@ -160,6 +294,41 @@ describe('Q12 source-only FU/SHE overinclusive nonmatching window for Q11 §33 �
     }
   }, 45000);
 
+  it('anti-tamper early February: cannot forge annotation-UNKNOWN into source-negative Ji absence or Q10 date permission', () => {
+    const actual = bundle('2026-02-04');
+    const expected = actual.phuDinhPhucXaQ12;
+    expect(expected.ketQuaDieuKien).toBe(unknown);
+    expect(actual.q11.theoMuc[32]!.chungNhanTronMenhDeNguon!.cacMenhDeKy[0]!.ketQuaDieuKien).toBe(
+      unknown,
+    );
+    const pair = lich.tinhCanChiNgay('2026-02-04');
+    const snapshot = factors.tinh({
+      chiThang: actual.q10.ngay.chiThangTaiGiuaNgay,
+      canNgay: pair.can,
+      chiNgay: pair.chi,
+      dangThoVuong: actual.thoVuong.dangThoVuong,
+    });
+    expect(() => kiemTraTinhNhatQuanNguonQ10Q11(actual, pair, snapshot, lich)).not.toThrow();
+    for (const poison of [
+      (x: typeof actual) => {
+        Object.assign(x.phuDinhPhucXaQ12, { ketQuaDieuKien: negative });
+      },
+      (x: typeof actual) => {
+        x.q11.theoMuc[32]!.chungNhanTronMenhDeNguon!.cacMenhDeKy[0]!.ketQuaDieuKien = negative;
+      },
+      (x: typeof actual) => {
+        Object.assign(x.phuDinhPhucXaQ12, { duocKetLuanNgay: true });
+      },
+      (x: typeof actual) => {
+        Object.assign(x.phuDinhPhucXaQ12, { ngayXaDuocChon: '2026-02-04' });
+      },
+    ]) {
+      const forged = structuredClone(actual);
+      poison(forged);
+      expect(() => kiemTraTinhNhatQuanNguonQ10Q11(forged, pair, snapshot, lich)).toThrow();
+    }
+  }, 30000);
+
   it('rejects tampered envelope, both forged proof and certificate, fake Phuc/Xa Ji and false Q10 verdict', () => {
     const b = bundle('2026-11-29');
     const canChi = lich.tinhCanChiNgay('2026-11-29');
@@ -173,6 +342,18 @@ describe('Q12 source-only FU/SHE overinclusive nonmatching window for Q11 §33 �
     for (const mutant of [
       (x: ReturnType<typeof bundle>) => {
         x.phuDinhPhucXaQ12.khoangCoThePhuc.tuNgay = '2026-11-01';
+      },
+      (x: ReturnType<typeof bundle>) => {
+        x.phuDinhPhucXaQ12.khoangChuThichVietXuanXaGanLapXuan.tuNgay = '2026-01-01';
+      },
+      (x: ReturnType<typeof bundle>) => {
+        x.phuDinhPhucXaQ12.khoangChuThichVietThuXaGanLapThu.denNgay = '2026-12-31';
+      },
+      (x: ReturnType<typeof bundle>) => {
+        Object.assign(x.phuDinhPhucXaQ12, { nguonChuThichViet: 'HÁN_DO_TÔI_BỊA' });
+      },
+      (x: ReturnType<typeof bundle>) => {
+        Object.assign(x.phuDinhPhucXaQ12, { tinhTrangChuThichHaiXa: 'DA_HOA_GIAI' });
       },
       (x: ReturnType<typeof bundle>) => {
         Object.assign(x.phuDinhPhucXaQ12, { ketQuaDieuKien: unknown });
