@@ -141,7 +141,7 @@ describe('D4 Q5 母倉: four seasonal positions independently from original sour
     expect(
       kiemTraNguonMauThuongQ5({
         ...NGUON_MAU_THUONG_Q5,
-        chiTheoMua: { ...NGUON_MAU_THUONG_Q5.chiTheoMua, [Mua.HA]: [DiaChi.TY] },
+        chiTheoMua: { ...NGUON_MAU_THUONG_Q5.chiTheoMua, [Mua.HA]: [DiaChi.TY] as never },
       }),
     ).not.toEqual([]);
   });
