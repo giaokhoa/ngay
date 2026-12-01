@@ -37,3 +37,5 @@ Hàm `taoPhienBanKhoNguonHiepKy` ở `apps/api/src/sources/hiep-ky-source-build-
 Kiểm thử độc lập bao gồm hai lần tạo revision ổn định, thay đổi content rule tuy cùng dữ liệu Q10/Q11 pinned phải thay SHA, nguồn giả/khác tập phải từ chối, và API/frontend vẫn không thể tự mở Nên/Kị. Focused unit/HTTP/web tests, TypeScript và lint đều đã đạt. GitHub CI còn tắt theo yêu cầu người dùng; chưa nghiệm thu D1.7 hay D4/D5.
 
 **Q32 21–25 / 01-12-2026:** Fingerprint/boot source gate nhận thêm `NAM_DONG_21_25_Q32` (5 hàng/60 ô hẹp, Việt Tập II PDF664–665/in661–662; Hán WYG_031-10b..13a). Tổng **27 hàng/324 ô**, 25 hàng đầu Hán Việt đối chiếu. Hai ô Hán tách bố cục không được xem là đồng chữ liền; không mở full-day/day-hour verdict.
+
+**Q32 Kỷ Sửu–Quý Tị (01/12/2026):** Source fingerprint và bootstrap nhận `NAM_DONG_26_30_Q32`, khóa 60 chứng ô Việt PDF666–667/in663–664/Hán WYG_031-13a..15b. Thêm 7 五不, 3 Hán tách bố cục. Tổng **32/60 hàng, 384/720 ô hẹp, 30 hàng đầu đối chiếu song ngữ**, không suy full oracle hoặc giờ tốt.
