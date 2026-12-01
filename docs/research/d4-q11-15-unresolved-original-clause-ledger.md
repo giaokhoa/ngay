@@ -1,0 +1,27 @@
+# D4/PC01 — Sổ 15 nhóm mệnh đề Q11 chưa định nguồn theo ngày (29/11/2026)
+
+**Ngày lập 01/12/2026 — SOURCE-BLOCKER INVENTORY, không phải oracle.** Snapshot duy nhất: ngày dân sự `2026-11-29`, `Asia/Ho_Chi_Minh`, một bundle Q10/Q11. `main` trước khảo sát: `3634c97`. Đây là **37 lá trong 15 nhóm Hán + loại điều kiện**, không phải 37 quy tắc Kị hoặc 15 ngày xấu.
+
+Nguồn: nguyên văn Q11 Hán `KR3g0051_011.txt` SHA256 `b81db33eba341b0de0e2cc36b704db8e6d89200fb8182b6cb85e69df619df1be`; các folio Việt/Hán theo **chứng thư nguyên văn 73 mục** trong compiler hiện có. Nguyên tắc phép cân Q10 PC01: Việt Tập I in835/PDF842, Hán WYG_010-73b. Đã mở lại trực tiếp ảnh bản Việt **in860/PDF867** cho ba câu Nghi mùa vụ và đối chiếu lời nguyên văn Hán §§63/65/66. Danh sách các mục khác là **kiểm toán chứng thư hiện hành**, không được mạo nhận đã đọc lại toàn bộ trang Việt ở đợt này.
+
+| Nhóm Hán (đúng kiểu)                                       | Mục Q11                           |  Lá | Trở ngại để mở phép ngày                                                                                               |
+| ---------------------------------------------------------- | --------------------------------- | --: | ---------------------------------------------------------------------------------------------------------------------- |
+| `土王用事後` (THO_VUONG)                                   | §§40–44, 46, 55–58, 60–62, 68, 71 |  15 | `後` ≠ đang trong 18 ngày Thổ Vượng Q1; thiếu oracle ranh sau, [hồ sơ](d4-q11-all-15-after-earth-source-boundaries.md) |
+| `母倉` (YEU_TO)                                            | §§53, 68–70                       |   4 | Đã có Chi mùa Q5 nhưng `土王後` chưa có oracle ngày, [hồ sơ](d4-q5-mau-thuong-seasonal-operand-not-yi.md)              |
+| `兵福` (CHUA_KHOA)                                         | §§20–22                           |   3 | Có vị trí Trực Kiến Q4; cần ngữ cảnh hướng quân địch, [hồ sơ](d4-q11-military-q4-position-not-yi.md)                   |
+| `兵寶` (CHUA_KHOA)                                         | §§20–22                           |   3 | Có vị trí Trực Trừ Q4; không gộp với Binh Cát, [hồ sơ](d4-q11-military-q4-position-not-yi.md)                          |
+| `又天恩與驛馬天馬建日併者` (CHUA_KHOA)                     | §§6, 12                           |   2 | Ngữ pháp tổ hợp `與…併`, không tách thành Nên độc lập                                                                  |
+| `(又忌禄空上朔等日/見鋪註條例餘倣此)` (CHUA_KHOA)          | §2                                |   1 | Dẫn chéo Q10, cần phạm vi và cân trước chú                                                                             |
+| `官日守日相日止宜襲爵受封` (CHUA_KHOA)                     | §8                                |   1 | `止宜` chỉ công việc Thừa tước/Thụ phong                                                                               |
+| `又月恩四相時徳吉期天喜與驛馬天馬併者` (CHUA_KHOA)         | §9                                |   1 | Tổ hợp nhiều điều kiện, không đồng nghĩa mỗi thần riêng lẻ                                                             |
+| `伏社` (YEU_TO)                                            | §33                               |   1 | Hai Xã Q12 còn bất đồng quy tắc gần phân/tie-break, [hồ sơ](d4-q12-two-she-source-discrepancy.md)                      |
+| `朔弦望` (YEU_TO)                                          | §36                               |   1 | Chưa đủ chứng thư cả cụm ngày âm/tuần trăng cho câu Q11                                                                |
+| `血忌` (CHUA_KHOA)                                         | §38                               |   1 | Không có bảng ngày Huyết Kị đủ nguồn; không mượn Tục Thế/Huyết Chi, [hồ sơ](d4-q11-unmapped-source-only-section-38.md) |
+| `又收日母倉六合五富天倉與月徳四相時徳開日併者` (CHUA_KHOA) | §46                               |   1 | Tổ hợp với Mẫu Thương; không tách hoặc cấp Nên                                                                         |
+| `立冬後立春前危日午日申日` (CHUA_KHOA)                     | §63                               |   1 | Mùa vụ AND nhóm ngày; mới có phủ định điều kiện cần                                                                    |
+| `霜降後立春前執日危日收日` (CHUA_KHOA)                     | §65                               |   1 | Mùa vụ AND ba Trực; chưa có oracle Nghi khẳng định                                                                     |
+| `雨水後立夏前執日危日收日` (CHUA_KHOA)                     | §66                               |   1 | Mùa vụ AND ba Trực; chưa có oracle Nghi khẳng định                                                                     |
+
+**Đối chiếu tổng:** 15 + 4 + 3 + 3 + 2 + 10 × 1 = **37 lá**, **15 nhóm**. Cùng snapshot, **41/73** mục Q11 có toàn bộ điều kiện source-day đã định; số này không đại diện cho độ hoàn tất 36 quyển. Ba mệnh đề mùa vụ đã có [phép phủ định độc lập](d4-q11-seasonal-negative-necessary-proof.md): trường hợp chắc chắn **không khớp Nghi** không tạo Kị, và khi mọi điều kiện cần khớp vẫn UNKNOWN. Không chuyển kết quả phủ định hẹp thành phép ghi Nên/Kị của Q10.
+
+**Thứ tự khảo chứng tiếp:** giải ranh sau Thổ Vượng Q1/Q5/Q10/Q11 và Mẫu Thương (19 lá liên quan); khi chưa đủ, điều tra ngữ cảnh Binh Phúc/Bảo (6 lá) và quan hệ ghép (ít nhất 5 lá). Mỗi bước phải mở lại nguyên bản Việt–Hán, khóa oracle theo ngày/biên tiết, giữ cổng Q10 **0/31** và `duocKetLuanNgay=false` cho đến khi cân cát–hung/ngoại lệ đủ chứng cứ. Không thêm vertical, endpoint, engine hay bảng chấm điểm.

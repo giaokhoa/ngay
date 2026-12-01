@@ -132,6 +132,54 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
     expect(b.soLanTinhYeuToNgay).toBe(1);
   });
 
+  it('Q10 PC01 blocker ledger preserves all 15 original Hán groups and 37 unproved clauses without any day verdict', () => {
+    const bundle = day('2026-11-29');
+    const groups = new Map<string, string[]>();
+    for (const section of bundle.q11.theoMuc) {
+      const cert = section.chungNhanTronMenhDeNguon!;
+      for (const clause of [...cert.cacMenhDeNen, ...cert.cacMenhDeKy]) {
+        if (clause.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU') continue;
+        const key = clause.loai + ':' + clause.chuHan;
+        groups.set(key, [...(groups.get(key) ?? []), section.maMucNguon]);
+      }
+    }
+    const ids = (...numbers: number[]) =>
+      numbers.map((n) => 'Q11:SECTION_' + String(n).padStart(2, '0'));
+    const expected: readonly (readonly [string, readonly string[]])[] = [
+      ['THO_VUONG:土王用事後', ids(40, 41, 42, 43, 44, 46, 55, 56, 57, 58, 60, 61, 62, 68, 71)],
+      ['YEU_TO:母倉', ids(53, 68, 69, 70)],
+      ['CHUA_KHOA:兵福', ids(20, 21, 22)],
+      ['CHUA_KHOA:兵寶', ids(20, 21, 22)],
+      ['CHUA_KHOA:又天恩與驛馬天馬建日併者', ids(6, 12)],
+      ['CHUA_KHOA:(又忌禄空上朔等日/見鋪註條例餘倣此)', ids(2)],
+      ['CHUA_KHOA:官日守日相日止宜襲爵受封', ids(8)],
+      ['CHUA_KHOA:又月恩四相時徳吉期天喜與驛馬天馬併者', ids(9)],
+      ['YEU_TO:伏社', ids(33)],
+      ['YEU_TO:朔弦望', ids(36)],
+      ['CHUA_KHOA:血忌', ids(38)],
+      ['CHUA_KHOA:又收日母倉六合五富天倉與月徳四相時徳開日併者', ids(46)],
+      ['CHUA_KHOA:立冬後立春前危日午日申日', ids(63)],
+      ['CHUA_KHOA:霜降後立春前執日危日收日', ids(65)],
+      ['CHUA_KHOA:雨水後立夏前執日危日收日', ids(66)],
+    ];
+    expect([...groups.entries()].sort(([a], [b]) => a.localeCompare(b))).toEqual(
+      [...expected].sort(([a], [b]) => a.localeCompare(b)),
+    );
+    expect(groups.size).toBe(15);
+    expect([...groups.values()].reduce((n, group) => n + group.length, 0)).toBe(37);
+    expect(bundle.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay.soNhomMenhDeGocChuaKhoa).toBe(
+      15,
+    );
+    expect(
+      bundle.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay
+        .soMenhDeGocChuaKhoaDieuKienTrongNgay,
+    ).toBe(37);
+    expect(bundle.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay.duocQuyetDinhChuNenKy).toBe(
+      false,
+    );
+    expect(bundle.soLanTinhYeuToNgay).toBe(1);
+  });
+
   it('Hán Q11 archive really contains the five leading glyphs; source contracts are NOT literal token counts', () => {
     const bytes = readFileSync(
       resolve(process.cwd(), 'src/sources/source-archive/KR3g0051_011.txt'),
