@@ -39,3 +39,7 @@ Bảng dưới là **Thần giờ Hoàng/Hắc** cộng với dấu **Ngũ Bất
 - Test độc lập: đúng SHA 50.573 byte Hán, mệnh đề header sai `巳亥`, khoảng thiếu Nhâm Tý, 24 cặp thần giờ, 3 marker Ngũ Bất Ngộ, giả ID/phạm vi/trang/giờ/trạng thái và hàm tính giờ bị sửa đều bị phát hiện. Các bảng giờ và API legacy khác chưa bị đổi.
 
 **Chưa đạt:** phần còn lại của Q32 là **58/60** hàng bảng vận hành chưa khóa từng ô, cộng hai đầu mục `貴登天門時定局`, `四大吉時定局` yêu cầu vị trí/nguyệt tướng/sunrise–sunset và độ phân giải thời chi tiết hơn 12 khung giờ. Cả D2.4 và D4 vẫn **PARTIAL**; chưa có giấy phép kết luận “giờ tốt” độc lập khi ngày chưa qua Q10/Q11. GitHub Verify vẫn disabled_manually theo quyết định trước, chỉ dùng kiểm thử cục bộ và draft PR.
+
+## Bổ sung 5 hàng Nhật biểu (01/12/2026)
+
+[Đã đọc trực tiếp Giáp Tý–Mậu Thìn tại Tập II in653–654/PDF656–657](d2-q32-first-five-hour-rows-bilingual-audit.md), dùng cùng một hour engine. **Mới 60 ô** và **một ô Bính Dần/Tuất Hán thiếu chữ Tư Mệnh** được lưu riêng, không gộp làm hai bản đã đồng nhất. Tổng source coverage hẹp mới **7 hàng / 84 ô**; hai hàng Kỷ Hợi, Nhâm Tý ghi ở phần trên không đổi số lượng chứng của chính chúng.

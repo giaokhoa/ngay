@@ -20,6 +20,8 @@ Hàm `taoPhienBanKhoNguonHiepKy` ở `apps/api/src/sources/hiep-ky-source-build-
 
 **D2.4 Q32 (01/12/2026):** fingerprint bao gồm **hai hàng Kỷ Hợi/Nhâm Tý** đã đọc trực tiếp trong Việt Tập II, có **24 ô chứng Thần giờ/Ngũ Bất Ngộ**, với hai discrepancy transcript Hán đúng revision \`KR3g0051_031.txt\`. Đếm \`soDongGioQ32DaKhoaNguon=2\`, \`soOGioQ32DaKhoaNguon=24\`, không claim đủ 60×12 hay một giấy phép chọn giờ. [Sổ chứng](d2-q32-two-source-hour-rows.md).
 
+**D2.4 Q32 5 hàng đầu (01/12/2026):** [Thêm 5×12 bảng Thần giờ được đọc từ Việt Tập II và Hán WYG_031-2a..4a](d2-q32-first-five-hour-rows-bilingual-audit.md). Fingerprint giữ 7 hàng/84 ô tính cả Kỷ Hợi/Nhâm Tý trước đó; 5 hàng đầu được rà cả hai transcript nhưng **1 ô Bính Dần/Tuất thiếu `司命` Hán**, do đó không quảng cáo 60/60 đã có chứng song ngữ. `soDongGioQ32DaKhoaNguon=7`, `soOGioQ32DaKhoaNguon=84`, `soDongGioQ32DaRaSoatHaiBan=5`, `soOQ32Dau5ChiCoVietHanThieuThan=1`; cờ oracle ngày/giờ vẫn false.
+
 **D2.2/D4 Q5 母倉 (01/12/2026):** source revision bao gồm đúng chứng bản [“Sau Thổ vượng” / \`土王後\`](d2-q5-mau-thuong-after-earth-day-boundary.md), bốn tập Chi mùa và Tị/Ngọ; \`soNguonMauThuongQ5CoRanhNgayBiChan=1\`, \`soOracleNgayMauThuongQ5=0\`. Cổng startup kiểm chữ/nguồn/policy, **không** sửa factor legacy hoặc mở nguồn Q11.
 
 ## Sử dụng trong reader

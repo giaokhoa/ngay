@@ -45,6 +45,10 @@ Các source vectors hiện production được khóa trong:
 
 [Hai hàng 12 giờ Kỷ Hợi/Nhâm Tý đã đọc trên đúng ảnh PDF Việt](d2-q32-two-source-hour-rows.md) và so với archive Hán \`KR3g0051_031.txt\` SHA-pinned, cho phép kiểm **24/24 ô** Thần giờ Hoàng/Hắc và **3 Ngũ Bất Ngộ**, không phải toàn bộ nhãn trong mọi cell. Hai sai khác phiên chép Hán giữ nguyên, test lỗi câu Hán và khi runtime đổi 24 vị trí. Source build fingerprint và cổng bootstrap đã nhận chứng cứ **2 hàng / 24 ô**. Các claim toàn bộ 60×12 và kết luận giờ Nên/Tránh vẫn **chưa được phép từ oracle này**.
 
+## Bổ sung năm hàng đầu, đối chiếu từng chữ Hán (01/12/2026)
+
+[Sổ chứng Giáp Tý, Ất Sửu, Bính Dần, Đinh Mão, Mậu Thìn](d2-q32-first-five-hour-rows-bilingual-audit.md): đúng hai trang Việt in653–654/PDF656–657 và Hán WYG_031-2a..4a. **60 ô** được kiểm bằng cùng bộ tính giờ, **5 marker Ngũ Bất Ngộ** trùng; duy nhất Bính Dần – giờ Tuất **Việt có Tư Mệnh, transcript Hán không có `司命`**. Có thêm 3 chỗ Hán bị tách bố cục một tên Thần giờ: không tự sửa chữ nguồn. Tổng **7/60 hàng, 84/720 ô chỉ về Thần giờ/Ngũ Bất Ngộ**, không phải full cell với mọi dấu hoặc 7 ngày/giờ đã được phép chọn.
+
 ## Kết luận
 
 **Q32 đã exact Việt/Hán structural-double-entry đủ 3/3 mục.** Ngũ Bất Ngộ operational mapping đã được exact Việt source-lock cùng hai defect Kanripo; oracle toàn bảng vẫn partial vì chưa claim mọi nhãn trong 60×12 cell. Quý Đăng Thiên Môn và Tứ Đại Cát Thời giữ blocked đúng theo input/time model.
