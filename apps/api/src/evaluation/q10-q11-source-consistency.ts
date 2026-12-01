@@ -1,3 +1,4 @@
+import { lapChungCuPhuChuThoVuongQ20Q31 } from './q11-after-earth-four-month-month-table';
 import { phuDinhVoLocNgoaiMuoUngVienQ5Q9 } from './q11-q5-q9-vo-loc-candidate-negative';
 import { lapChungCuThuongSocQ6Q9TheoNgay } from './q11-q6-q9-shangshuo-original-source';
 import { phuDinhKySocHuyenVongNgoaiPhaNguonQ10Q11 } from './q11-q10-lunar-phase-negative';
@@ -227,6 +228,19 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
   // A caller with the calendar can independently replay both date
   // envelopes. Existing call sites without a calendar may only check the
   // internal negative-only shape; they cannot certify the season itself.
+  const expectedMonthlyEarthNote = lapChungCuPhuChuThoVuongQ20Q31(
+    q10.ngay.chiThangTaiGiuaNgay,
+    giaoTiet,
+  );
+  if (
+    JSON.stringify(bundle.phuChuThoVuongNguyetBieu) !== JSON.stringify(expectedMonthlyEarthNote) ||
+    bundle.phuChuThoVuongNguyetBieu.duocKetLuanNgay !== false ||
+    bundle.phuChuThoVuongNguyetBieu.duocPhepGanKyTuTaoDongTho !== false ||
+    bundle.phuChuThoVuongNguyetBieu.duocPhepGanMauThuongQ5 !== false ||
+    bundle.phuChuThoVuongNguyetBieu.ketQuaMenhDeQ11ThoVuongDungSuHau !== 'CHUA_DU_CHUNG_CU'
+  ) {
+    throw new Error('Q20–31 bốn phú chú Thổ Vượng bị sửa thành oracle ngày Q11/Q10');
+  }
   const seasonalSource = bundle.phuDinhPhucXaQ12;
   const fitsWindow = (p: { tuNgay: string; denNgay: string }) =>
     soSanhNgayDanSu(p.tuNgay, q10.ngay.ngayDanSu) <= 0 &&
