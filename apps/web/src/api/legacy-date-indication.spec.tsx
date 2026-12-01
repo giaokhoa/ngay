@@ -1,11 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import type {
-  NgayTrongThangApi,
-  NgayTongQuanApi,
-  KetQuaTongQuanThangApi,
-  XepLoaiNgayApi,
-} from './date-selection';
+import type { NgayTrongThangApi, KetQuaTongQuanThangApi, XepLoaiNgayApi } from './date-selection';
 import { GIOI_HAN_NHAN_NGAY_LEGACY, nhanDauHieuNgayLegacy } from './legacy-date-indication';
 import { NgayCard } from '../components/activity-date-page';
 import { LichTongQuan } from '../pages/home-page';
