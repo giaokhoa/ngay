@@ -32,7 +32,9 @@ export function TraChungCuTheoViecTrongKhoang() {
   const [danhMuc, setDanhMuc] = useState<DanhMucDungSuQ11Api | null>(null);
   const [loi, setLoi] = useState<string | null>(null);
   const [ketQua, setKetQua] = useState<ChungCuNguonKhoangTheoViecQ11Api | null>(null);
-  const [traNhieuThang, setTraNhieuThang] = useState(false);
+  const [traNhieuThang, setTraNhieuThang] = useState(
+    () => params.get('traNhieuThang') === '1' || tuNgay.slice(0, 7) !== denNgay.slice(0, 7),
+  );
   const [trangNguon, setTrangNguon] = useState<TrangChungCuNguonQ11Api | null>(null);
   const [dongNguon, setDongNguon] = useState<TrangChungCuNguonQ11Api['dong']>([]);
   const [dangTai, setDangTai] = useState(false);
