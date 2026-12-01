@@ -17,3 +17,7 @@
 `q32-hours-21-25-han-locator.spec.ts` kiểm SHA pinned, thứ tự sáu heading ranh giới, 5×12 khung giờ và năm marker `五不` ngay trong Hán archive. **Đây là test định vị chứng cứ, không phải oracle hoạt động:** chưa nhập bất kỳ hàng giờ nào vào registry/startup guard, không tăng `soDongGioQ32DaKhoaNguon` hoặc `soOGioQ32DaKhoaNguon` (giữ **22/60 hàng, 264/720 ô hẹp** đã đối chiếu trước đó).
 
 **Bước còn thiếu:** mở và đọc ảnh scan đúng trang Việt Tập II tương ứng; đối chiếu cả 60 tên Thần giờ với Hán theo từng ô; đăng ký mọi sai khác; chỉ khi đó mới xem xét ledger production cùng source gate/test chống sửa. Chưa đủ cơ sở phát hành giờ tốt hoặc ngày tốt (Q10 vẫn thiếu full-day oracle).
+
+## Đã hoàn tất giai đoạn đối chiếu Việt sau locator (01/12/2026)
+
+Bản Việt Tập II **PDF 664–665 / trang in 661–662** đã được đọc trực tiếp; xem [sổ song ngữ cùng 60 ô mới](d2-q32-hours-21-25-bilingual-source.md). Số 22/60 và 264/720 ở trên chỉ là ảnh chụp tiến độ **trước** lần đối chiếu này; hiện **27/60 và 324/720** phạm vi hẹp. Không cấp phép kết luận ngày/giờ.

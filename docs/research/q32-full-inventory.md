@@ -68,3 +68,7 @@ Các source vectors hiện production được khóa trong:
 ## Kết luận
 
 **Q32 đã exact Việt/Hán structural-double-entry đủ 3/3 mục.** Ngũ Bất Ngộ operational mapping đã được exact Việt source-lock cùng hai defect Kanripo; oracle toàn bảng vẫn partial vì chưa claim mọi nhãn trong 60×12 cell. Quý Đăng Thiên Môn và Tứ Đại Cát Thời giữ blocked đúng theo input/time model.
+
+## Bản Việt ngày 21–25 đã đối chiếu sau locator (01/12/2026)
+
+[Giáp Thân–Mậu Tý: Tập II PDF 664–665/in 661–662 và Hán WYG_031-10b..13a](d2-q32-hours-21-25-bilingual-source.md), thêm 60 chứng cứ Thần giờ và **5 Ngũ Bất Ngộ**, 58 tên Hán liền/2 tên bị ngắt bố cục. Mốc **22/60, 264/720** ở các đoạn trước là trạng thái cũ; nay **27/60 hàng, 324/720 ô phạm vi hẹp**. Vẫn chưa phải oracle toàn bộ hoặc quyền chọn ngày/giờ.
