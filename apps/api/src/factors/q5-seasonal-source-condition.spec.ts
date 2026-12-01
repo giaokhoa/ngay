@@ -17,7 +17,6 @@ const SOURCE_ORACLE = [
   { code: 'Q5:QUAN_NHAT', expected: [DiaChi.MAO, DiaChi.NGO, DiaChi.DAU, DiaChi.TY] },
   { code: 'Q5:TUONG_NHAT', expected: [DiaChi.TI, DiaChi.THAN, DiaChi.HOI, DiaChi.DAN] },
 ] as const;
-const bookSeasons = [Mua.XUAN, Mua.HA, Mua.THU, Mua.DONG] as const;
 const monthSeasons: Readonly<Record<DiaChi, number>> = {
   [DiaChi.DAN]: 0,
   [DiaChi.MAO]: 0,
