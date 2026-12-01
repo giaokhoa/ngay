@@ -1,225 +1,216 @@
 import { createBrowserRouter } from 'react-router';
 
-import { TrangAnGiuong } from './pages/an-giuong-page';
-import { TrangAnTang } from './pages/an-tang-page';
-import { TrangCaiTangKhaiToan } from './pages/cai-tang-khai-toan-page';
-import { TrangCauPhuc } from './pages/cau-phuc-page';
-import { TrangCauTu } from './pages/cau-tu-page';
-import { TrangChinhDungCatToc } from './pages/chinh-dung-cat-toc-page';
-import { TrangTamGoi } from './pages/tam-goi-page';
-import { TrangChuaMat } from './pages/chua-mat-page';
-import { TrangCauYTriBenh } from './pages/cau-y-tri-benh-page';
-import { TrangSuaMongTayChan } from './pages/sua-mong-tay-chan-page';
-import { TrangMayDo } from './pages/may-do-page';
-import { TrangLapKheUocGiaoDich } from './pages/lap-khe-uoc-giao-dich-page';
-import { TrangNapTai } from './pages/nap-tai-page';
-import { TrangMoKhoXuatHangTien } from './pages/mo-kho-xuat-hang-tien-page';
-import { TrangSuaBuongSanPhu } from './pages/sua-buong-san-phu-page';
-import { TrangDatCoiXayGia } from './pages/dat-coi-xay-gia-page';
-import { TrangQuetDonNhaCua } from './pages/quet-don-nha-cua-page';
-import { TrangTrangTriTuong } from './pages/trang-tri-tuong-page';
-import { TrangSuaSangDuongSa } from './pages/sua-sang-duong-sa-page';
-import { TrangPhaNhaHuyTuong } from './pages/pha-nha-huy-tuong-page';
-import { TrangTrocNaBatBo } from './pages/troc-na-bat-bo-page';
-import { TrangDiThuyenVuotSongNuoc } from './pages/di-thuyen-vuot-song-nuoc-page';
-import { TrangTrongTrot } from './pages/trong-trot-page';
-import { TrangChanThaGiaSucGiaCam } from './pages/chan-tha-gia-suc-gia-cam-page';
-import { TrangNhanNapGiaSuc } from './pages/nhan-nap-gia-suc-page';
-import { TrangPhaVoDat } from './pages/pha-vo-dat-page';
-import { TrangGiaiTru } from './pages/giai-tru-page';
-import { TrangDiChuyen } from './pages/moving-page';
-import { TrangDongTho, TrangSuaCungThat } from './pages/earthwork-pages';
-import { TrangChu } from './pages/home-page';
-import {
-  TrangChonNgayChuyenTiep,
-  TrangLichCongKhai,
-  TrangTraCuu,
-} from './pages/public-calendar-page';
-import { TrangKhaiTruong } from './pages/khai-truong-page';
-import { TrangKhanhThuong } from './pages/khanh-thuong-page';
-import { TrangNhapHoc } from './pages/nhap-hoc-page';
-import { TrangQuanDai } from './pages/quan-dai-page';
-import { TrangXuatHanh } from './pages/xuat-hanh-page';
-import { TrangTeTu } from './pages/te-tu-page';
-import { TrangYenHoi } from './pages/yen-hoi-page';
-import { TrangCuoiHoi } from './pages/wedding-page';
 import { DUONG_DAN } from './routes';
 
 export const boDinhTuyen = createBrowserRouter([
   {
     path: DUONG_DAN.TRANG_CHU,
-    Component: TrangLichCongKhai,
+    lazy: async () => ({
+      Component: (await import('./pages/public-calendar-page')).TrangLichCongKhai,
+    }),
   },
   {
     path: DUONG_DAN.LICH,
-    Component: TrangLichCongKhai,
+    lazy: async () => ({
+      Component: (await import('./pages/public-calendar-page')).TrangLichCongKhai,
+    }),
   },
   {
     path: DUONG_DAN.LICH_NGAY,
-    Component: TrangLichCongKhai,
+    lazy: async () => ({
+      Component: (await import('./pages/public-calendar-page')).TrangLichCongKhai,
+    }),
   },
   {
     path: DUONG_DAN.CHON_NGAY,
-    element: (
-      <TrangChonNgayChuyenTiep>
-        <TrangChu />
-      </TrangChonNgayChuyenTiep>
-    ),
+    lazy: async () => ({ Component: (await import('./pages/chon-ngay-page')).TrangChonNgay }),
   },
   {
     path: DUONG_DAN.TRA_CUU,
-    Component: TrangTraCuu,
+    lazy: async () => ({ Component: (await import('./pages/public-calendar-page')).TrangTraCuu }),
   },
   {
     path: DUONG_DAN.CUOI_HOI,
-    Component: TrangCuoiHoi,
+    lazy: async () => ({ Component: (await import('./pages/wedding-page')).TrangCuoiHoi }),
   },
   {
     path: DUONG_DAN.DI_CHUYEN,
-    Component: TrangDiChuyen,
+    lazy: async () => ({ Component: (await import('./pages/moving-page')).TrangDiChuyen }),
   },
   {
     path: DUONG_DAN.AN_GIUONG,
-    Component: TrangAnGiuong,
+    lazy: async () => ({ Component: (await import('./pages/an-giuong-page')).TrangAnGiuong }),
   },
   {
     path: DUONG_DAN.QUAN_DAI,
-    Component: TrangQuanDai,
+    lazy: async () => ({ Component: (await import('./pages/quan-dai-page')).TrangQuanDai }),
   },
   {
     path: DUONG_DAN.NHAP_HOC,
-    Component: TrangNhapHoc,
+    lazy: async () => ({ Component: (await import('./pages/nhap-hoc-page')).TrangNhapHoc }),
   },
   {
     path: DUONG_DAN.YEN_HOI,
-    Component: TrangYenHoi,
+    lazy: async () => ({ Component: (await import('./pages/yen-hoi-page')).TrangYenHoi }),
   },
   {
     path: DUONG_DAN.KHANH_THUONG,
-    Component: TrangKhanhThuong,
+    lazy: async () => ({ Component: (await import('./pages/khanh-thuong-page')).TrangKhanhThuong }),
   },
   {
     path: DUONG_DAN.TE_TU,
-    Component: TrangTeTu,
+    lazy: async () => ({ Component: (await import('./pages/te-tu-page')).TrangTeTu }),
   },
   {
     path: DUONG_DAN.CAU_PHUC,
-    Component: TrangCauPhuc,
+    lazy: async () => ({ Component: (await import('./pages/cau-phuc-page')).TrangCauPhuc }),
   },
   {
     path: DUONG_DAN.CAU_TU,
-    Component: TrangCauTu,
+    lazy: async () => ({ Component: (await import('./pages/cau-tu-page')).TrangCauTu }),
   },
   {
     path: DUONG_DAN.GIAI_TRU,
-    Component: TrangGiaiTru,
+    lazy: async () => ({ Component: (await import('./pages/giai-tru-page')).TrangGiaiTru }),
   },
   {
     path: DUONG_DAN.CHINH_DUNG_CAT_TOC,
-    Component: TrangChinhDungCatToc,
+    lazy: async () => ({
+      Component: (await import('./pages/chinh-dung-cat-toc-page')).TrangChinhDungCatToc,
+    }),
   },
   {
     path: DUONG_DAN.TAM_GOI,
-    Component: TrangTamGoi,
+    lazy: async () => ({ Component: (await import('./pages/tam-goi-page')).TrangTamGoi }),
   },
   {
     path: DUONG_DAN.CHUA_MAT,
-    Component: TrangChuaMat,
+    lazy: async () => ({ Component: (await import('./pages/chua-mat-page')).TrangChuaMat }),
   },
   {
     path: DUONG_DAN.CAU_Y_TRI_BENH,
-    Component: TrangCauYTriBenh,
+    lazy: async () => ({
+      Component: (await import('./pages/cau-y-tri-benh-page')).TrangCauYTriBenh,
+    }),
   },
   {
     path: DUONG_DAN.SUA_MONG_TAY_CHAN,
-    Component: TrangSuaMongTayChan,
+    lazy: async () => ({
+      Component: (await import('./pages/sua-mong-tay-chan-page')).TrangSuaMongTayChan,
+    }),
   },
   {
     path: DUONG_DAN.MAY_DO,
-    Component: TrangMayDo,
+    lazy: async () => ({ Component: (await import('./pages/may-do-page')).TrangMayDo }),
   },
   {
     path: DUONG_DAN.LAP_KHE_UOC_GIAO_DICH,
-    Component: TrangLapKheUocGiaoDich,
+    lazy: async () => ({
+      Component: (await import('./pages/lap-khe-uoc-giao-dich-page')).TrangLapKheUocGiaoDich,
+    }),
   },
   {
     path: DUONG_DAN.NAP_TAI,
-    Component: TrangNapTai,
+    lazy: async () => ({ Component: (await import('./pages/nap-tai-page')).TrangNapTai }),
   },
   {
     path: DUONG_DAN.MO_KHO_XUAT_HANG_TIEN,
-    Component: TrangMoKhoXuatHangTien,
+    lazy: async () => ({
+      Component: (await import('./pages/mo-kho-xuat-hang-tien-page')).TrangMoKhoXuatHangTien,
+    }),
   },
   {
     path: DUONG_DAN.SUA_BUONG_SAN_PHU,
-    Component: TrangSuaBuongSanPhu,
+    lazy: async () => ({
+      Component: (await import('./pages/sua-buong-san-phu-page')).TrangSuaBuongSanPhu,
+    }),
   },
   {
     path: DUONG_DAN.DAT_COI_XAY_GIA,
-    Component: TrangDatCoiXayGia,
+    lazy: async () => ({
+      Component: (await import('./pages/dat-coi-xay-gia-page')).TrangDatCoiXayGia,
+    }),
   },
   {
     path: DUONG_DAN.QUET_DON_NHA_CUA,
-    Component: TrangQuetDonNhaCua,
+    lazy: async () => ({
+      Component: (await import('./pages/quet-don-nha-cua-page')).TrangQuetDonNhaCua,
+    }),
   },
   {
     path: DUONG_DAN.TRANG_TRI_TUONG,
-    Component: TrangTrangTriTuong,
+    lazy: async () => ({
+      Component: (await import('./pages/trang-tri-tuong-page')).TrangTrangTriTuong,
+    }),
   },
   {
     path: DUONG_DAN.SUA_SANG_DUONG_SA,
-    Component: TrangSuaSangDuongSa,
+    lazy: async () => ({
+      Component: (await import('./pages/sua-sang-duong-sa-page')).TrangSuaSangDuongSa,
+    }),
   },
   {
     path: DUONG_DAN.PHA_NHA_HUY_TUONG,
-    Component: TrangPhaNhaHuyTuong,
+    lazy: async () => ({
+      Component: (await import('./pages/pha-nha-huy-tuong-page')).TrangPhaNhaHuyTuong,
+    }),
   },
   {
     path: DUONG_DAN.TROC_NA_BAT_BO,
-    Component: TrangTrocNaBatBo,
+    lazy: async () => ({
+      Component: (await import('./pages/troc-na-bat-bo-page')).TrangTrocNaBatBo,
+    }),
   },
   {
     path: DUONG_DAN.DI_THUYEN_VUOT_SONG_NUOC,
-    Component: TrangDiThuyenVuotSongNuoc,
+    lazy: async () => ({
+      Component: (await import('./pages/di-thuyen-vuot-song-nuoc-page')).TrangDiThuyenVuotSongNuoc,
+    }),
   },
   {
     path: DUONG_DAN.TRONG_TROT,
-    Component: TrangTrongTrot,
+    lazy: async () => ({ Component: (await import('./pages/trong-trot-page')).TrangTrongTrot }),
   },
   {
     path: DUONG_DAN.CHAN_THA_GIA_SUC_GIA_CAM,
-    Component: TrangChanThaGiaSucGiaCam,
+    lazy: async () => ({
+      Component: (await import('./pages/chan-tha-gia-suc-gia-cam-page')).TrangChanThaGiaSucGiaCam,
+    }),
   },
   {
     path: DUONG_DAN.NHAN_NAP_GIA_SUC,
-    Component: TrangNhanNapGiaSuc,
+    lazy: async () => ({
+      Component: (await import('./pages/nhan-nap-gia-suc-page')).TrangNhanNapGiaSuc,
+    }),
   },
   {
     path: DUONG_DAN.PHA_VO_DAT,
-    Component: TrangPhaVoDat,
+    lazy: async () => ({ Component: (await import('./pages/pha-vo-dat-page')).TrangPhaVoDat }),
   },
   {
     path: DUONG_DAN.DONG_THO,
-    Component: TrangDongTho,
+    lazy: async () => ({ Component: (await import('./pages/earthwork-pages')).TrangDongTho }),
   },
   {
     path: DUONG_DAN.SUA_CUNG_THAT,
-    Component: TrangSuaCungThat,
+    lazy: async () => ({ Component: (await import('./pages/earthwork-pages')).TrangSuaCungThat }),
   },
   {
     path: DUONG_DAN.KHAI_TRUONG,
-    Component: TrangKhaiTruong,
+    lazy: async () => ({ Component: (await import('./pages/khai-truong-page')).TrangKhaiTruong }),
   },
   {
     path: DUONG_DAN.XUAT_HANH,
-    Component: TrangXuatHanh,
+    lazy: async () => ({ Component: (await import('./pages/xuat-hanh-page')).TrangXuatHanh }),
   },
   {
     path: DUONG_DAN.AN_TANG,
-    Component: TrangAnTang,
+    lazy: async () => ({ Component: (await import('./pages/an-tang-page')).TrangAnTang }),
   },
   {
     path: DUONG_DAN.CAI_TANG_KHAI_TOAN,
-    Component: TrangCaiTangKhaiToan,
+    lazy: async () => ({
+      Component: (await import('./pages/cai-tang-khai-toan-page')).TrangCaiTangKhaiToan,
+    }),
   },
 ]);

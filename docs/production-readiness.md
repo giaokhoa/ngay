@@ -82,13 +82,7 @@ Artifacts:
 - `Dockerfile.web`
 - `compose.production.yml`
 
-GitHub Verify phải:
-
-1. frozen install;
-2. format/lint/typecheck/tests/build;
-3. validate production compose;
-4. build API image;
-5. build web image.
+**GitHub Actions CI đang `disabled_manually` theo chỉ đạo chủ repo** (ADR 0016); không tự bật lại hay nhận local PASS là GitHub Verify PASS. Trên commit/tree sạch chạy `pnpm run verify:local` để kiểm frozen install, format/lint/typecheck/tests/build. Chỉ khi có Docker mới dùng `pnpm run verify:local --with-docker` để validate Compose và build hai image; bước không chạy phải ghi `NOT_RUN`. Không merge khi kiểm thử áp dụng thất bại. Cổng chứng thư Q10/Q11 vẫn độc lập với build.
 
 ## Local production-like smoke without Docker
 

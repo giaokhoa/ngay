@@ -641,6 +641,8 @@ cập public tới internal knowledge DB hay thông tin cá nhân.
 
 ## D9 — Production quality, mở rộng theo nhu cầu (P2)
 
+**TIẾN ĐỘ D9 TÁCH CODE ROUTE (02/12/2026):** [Tải theo tuyến 43 route dùng lại 39 module, kiểm AST và nguồn đích](research/d9-lazy-43-routes-source-safe-build.md). Build index JS 511,91→329,34 kB/gzip 152,28→103,55 kB, không gán này thành p95/LCP; **D9 PARTIAL**, D4 Q10 0/31 nguyên trạng.
+
 - p95/latency và concurrency đo thực tế; cache an toàn với source
   revision+timezone+context fingerprint; rate limit truy vấn dài.
 - Contract/visual/a11y/security tests, telemetry anonymous theo
