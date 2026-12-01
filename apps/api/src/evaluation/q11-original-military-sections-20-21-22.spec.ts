@@ -4,7 +4,7 @@ import { DungSuService } from '../activities/activities.service';
 import { TinhLichService } from '../calendar/calendar.service';
 import { congNgayDanSu } from '../calendar/civil-date';
 import { tinhNgayDanSuTaiMuiGio } from '../calendar/civil-date-timezone';
-import { DIA_CHI_THEO_THU_TU } from '../calendar/domain/earthly-branch';
+import { DIA_CHI_THEO_THU_TU, DiaChi } from '../calendar/domain/earthly-branch';
 import { THIEN_CAN_THEO_THU_TU } from '../calendar/domain/heavenly-stem';
 import { ThapNhiTruc } from '../calendar/domain/twelve-officer';
 import { tinhThapNhiTruc } from '../calendar/twelve-officer';
@@ -88,7 +88,7 @@ const baseJi = [
 ];
 const sharedJi =
   '忌月破平日死神收日劫煞災煞月煞月刑月害月厭大時天吏死氣四擊四耗四廢四忌四窮五墓兵禁大煞往亡八專專日伐日';
-const militaryUnknown = ['四擊', '兵禁', '大煞', '專日', '伐日'];
+const militaryUnknown = ['兵禁', '大煞', '專日', '伐日'];
 const cases = [
   {
     n: 20,
@@ -179,8 +179,8 @@ describe('D4 original Q11 §§20/21/22 frontier, generals and deployment: exact 
       expect(unknownYi.map((x) => x.chuHan)).toContain('兵福');
       expect(unknownYi.map((x) => x.chuHan)).toContain('兵寶');
       // With NO day context, *all* Q4/Q5/Q6 methods are UNKNOWN too.
-      // Only the five named military Ji below lack a proved oracle even
-      // WHEN the date and solar-term month are supplied.
+      // Q5 四擊 now has a real 4-season source-day Ji oracle, but
+      // the other FOUR military Ji below still lack a proved day oracle.
       expect(
         unknownJi.filter((x) => militaryUnknown.includes(x.chuHan)).map((x) => x.chuHan),
       ).toEqual(militaryUnknown);
@@ -223,6 +223,14 @@ describe('D4 original Q11 §§20/21/22 frontier, generals and deployment: exact 
             truth(pair.chi === DIA_CHI_THEO_THU_TU[(DIA_CHI_THEO_THU_TU.indexOf(month) + 6) % 12]),
           );
           if (c.n === 22) expect(at('閉日')).toBe(truth(officer === ThapNhiTruc.BE));
+          const season = [DiaChi.DAN, DiaChi.MAO, DiaChi.THIN].includes(month)
+            ? DiaChi.TUAT
+            : [DiaChi.TI, DiaChi.NGO, DiaChi.MUI].includes(month)
+              ? DiaChi.SUU
+              : [DiaChi.THAN, DiaChi.DAU, DiaChi.TUAT].includes(month)
+                ? DiaChi.THIN
+                : DiaChi.MUI;
+          expect(at('四擊')).toBe(truth(pair.chi === season));
           expect(
             proof.cacMenhDeKy
               .filter((x) => militaryUnknown.includes(x.chuHan))
@@ -246,7 +254,8 @@ describe('D4 original Q11 §§20/21/22 frontier, generals and deployment: exact 
   it('365 real 2026 dates: 59 complete original TEXT sections, all three military sections have ZERO raw and no full-day inference', () => {
     for (let i = 0; i < 365; i++) {
       const date = congNgayDanSu('2026-01-01', i),
-        b = bundle(date);
+        b = bundle(date),
+        canChi = lich.tinhCanChiNgay(date);
       expect(b.soLanTinhYeuToNgay).toBe(1);
       expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(73);
       for (const c of cases) {
@@ -261,6 +270,23 @@ describe('D4 original Q11 §§20/21/22 frontier, generals and deployment: exact 
             .filter((x) => militaryUnknown.includes(x.chuHan))
             .every((x) => x.ketQuaDieuKien === unknown),
         ).toBe(true);
+        expect(proof.cacMenhDeKy.find((x) => x.chuHan === '四擊')?.ketQuaDieuKien).toBe(
+          b.q10.ngay.tietKhiDoiChiThangTrongNgay.length
+            ? unknown
+            : truth(
+                b.q10.ngay.chiThangTaiGiuaNgay &&
+                  canChi.chi ===
+                    ([DiaChi.DAN, DiaChi.MAO, DiaChi.THIN].includes(b.q10.ngay.chiThangTaiGiuaNgay)
+                      ? DiaChi.TUAT
+                      : [DiaChi.TI, DiaChi.NGO, DiaChi.MUI].includes(b.q10.ngay.chiThangTaiGiuaNgay)
+                        ? DiaChi.SUU
+                        : [DiaChi.THAN, DiaChi.DAU, DiaChi.TUAT].includes(
+                              b.q10.ngay.chiThangTaiGiuaNgay,
+                            )
+                          ? DiaChi.THIN
+                          : DiaChi.MUI),
+              ),
+        );
         expect(proof.daKhoaToanBoMucQ11TrongNgay).toBe(false);
         expect(proof.duocKetLuanNgay).toBe(false);
         expect(r.daKhoaToanBoMucQ11).toBe(false);
@@ -276,7 +302,7 @@ describe('D4 original Q11 §§20/21/22 frontier, generals and deployment: exact 
         expect(b.q10.ngay.tietKhiDoiChiThangTrongNgay).toContain(term);
         for (const c of cases) {
           const proof = row(b, c.n).chungNhanTronMenhDeNguon!;
-          for (const name of ['月破', '平日', '死神', '收日', '劫煞', '月煞', '死氣']) {
+          for (const name of ['月破', '平日', '死神', '收日', '劫煞', '月煞', '死氣', '四擊']) {
             expect(proof.cacMenhDeKy.find((x) => x.chuHan === name)?.ketQuaDieuKien).toBe(unknown);
           }
           expect(proof.daKhoaToanBoMucQ11TrongNgay).toBe(false);

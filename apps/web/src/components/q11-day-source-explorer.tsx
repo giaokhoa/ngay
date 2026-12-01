@@ -78,7 +78,9 @@ export function ChungNhanNguonTronMucQ11({
                     ? 'Can ngày ' + row.can
                     : row.loai === 'YEU_TO'
                       ? 'Yếu tố ' + row.maYeuTo
-                      : 'Chưa có oracle ngày ' + row.maDieuKienNguon) +
+                      : row.chuHan === '四擊' && row.maDieuKienNguon === 'Q11:MILITARY:四擊'
+                        ? 'Tứ Kích Q5 theo mùa, Việt I tr.430–431 / Hán WYG_005-38b..39a'
+                        : 'Chưa có oracle ngày ' + row.maDieuKienNguon) +
               ': ' +
               meaning[row.ketQuaDieuKien]}
             {row.chiMuaNguonMauThuongQ5 ? (
@@ -133,7 +135,9 @@ export function ChungNhanNguonTronMucQ11({
                       ? 'Can ngày ' + row.can
                       : row.loai === 'YEU_TO'
                         ? 'Yếu tố ' + row.maYeuTo
-                        : 'Chưa có oracle ngày ' + row.maDieuKienNguon) +
+                        : row.chuHan === '四擊' && row.maDieuKienNguon === 'Q11:MILITARY:四擊'
+                          ? 'Tứ Kích Q5 theo mùa, Việt I tr.430–431 / Hán WYG_005-38b..39a'
+                          : 'Chưa có oracle ngày ' + row.maDieuKienNguon) +
                 ': ' +
                 meaning[row.ketQuaDieuKien]}
             </li>

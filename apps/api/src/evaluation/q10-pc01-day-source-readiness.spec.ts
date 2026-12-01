@@ -106,7 +106,8 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
   it('aggregates exact Hán-source missing predicates by ORIGINAL glyph, with source pages and no extra factor pass', () => {
     const b = day('2026-11-29');
     const status = b.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay;
-    expect(status.soNhomMenhDeGocChuaKhoa).toBe(25);
+    expect(status.soNhomMenhDeGocChuaKhoa).toBe(24);
+    expect(status.soMenhDeGocChuaKhoaDieuKienTrongNgay).toBe(63);
     expect(status.namNhomMenhDeGocChuaKhoaXuatHienNhieu).toHaveLength(5);
     expect(status.namNhomMenhDeGocChuaKhoaXuatHienNhieu[0]).toMatchObject({
       chuHan: '土王用事後',
