@@ -1,4 +1,8 @@
 import {
+  phuDinhKySocHuyenVongNgoaiPhaNguonQ10Q11,
+  type ChungCuPhaTrangQ10Q11AmTinh,
+} from './q11-q10-lunar-phase-negative';
+import {
   phuDinhPhucXaNgoaiKhoangNguonQ12,
   type ChungCuPhuDinhPhucXaQ12,
 } from './q11-q12-fu-she-negative';
@@ -139,6 +143,8 @@ export interface BoChungCuQ10Q11TheoNgay {
   phuDinhNghiMuaVuQ11: readonly ChungCuPhuDinhNghiMuaVuQ11[];
   /** Q12 only proves an off-season NEGATIVE for §33 浴, never Ji-positive. */
   phuDinhPhucXaQ12: Readonly<ChungCuPhuDinhPhucXaQ12>;
+  /** Q10/Q11 lunar-phase source-only nonmatch, never an all-day health decision. */
+  phuDinhKyPhaQ10: Readonly<ChungCuPhaTrangQ10Q11AmTinh>;
   /** Q11 §27 disputed Q4 source cells, not a source-approved positive Yi. */
   gioiHanBatTuongQ4: GioiHanNguonBatTuongQ4TheoNgay | null;
   /** Q5 母倉: Q1's 18-day window is known, but 土王後 day predicate is UNKNOWN. */
@@ -244,6 +250,7 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
     q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0,
   );
   const phuDinhPhucXaQ12 = phuDinhPhucXaNgoaiKhoangNguonQ12(ngayDanSu, muiGio, lich);
+  const phuDinhKyPhaQ10 = phuDinhKySocHuyenVongNgoaiPhaNguonQ10Q11(ngayDanSu, muiGio);
   const q11 = lapChiMucChungCuNguonQ11(
     nguonQuyTac,
     sourceFactors,
@@ -256,6 +263,7 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
     thoVuong,
     phuDinhNghiMuaVuQ11,
     phuDinhPhucXaQ12,
+    phuDinhKyPhaQ10,
   );
 
   const q11Scope = q11.theoMuc[55];
@@ -272,6 +280,7 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
     khoangTietNguonQ11,
     phuDinhNghiMuaVuQ11,
     phuDinhPhucXaQ12,
+    phuDinhKyPhaQ10,
     gioiHanBatTuongQ4,
     ranhMauThuongQ5,
     ngayAm,
