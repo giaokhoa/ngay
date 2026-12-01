@@ -1,6 +1,6 @@
 import { DiaChi } from '../calendar/domain/earthly-branch';
 import { Mua } from '../calendar/domain/season';
-import { tinhMuaTheoChiThang } from '../calendar/season';
+import { doiChieuViTriChiNgayTheoMuaQ5 } from './q5-seasonal-source-condition';
 import { HAN_CORPUS_MANIFEST, KANRIPO_KR3G0051_REVISION } from '../sources/han-source-manifest';
 import { LoaiNguon, ThamChieuNguon } from '../sources/source-reference';
 
@@ -90,18 +90,16 @@ export function doiChieuTuKichNguonQ5(
       ghiChu: 'WYG_005-38b..39a; 春戌夏丑秋辰冬未; 忌軍事',
     },
   ];
-  if (!chiThangTheoTiet || !chiNgay || coGiaoTietDoiThang !== false) {
-    return {
-      ketQuaDieuKien: 'CHUA_DU_CHUNG_CU',
-      chiTuKich: null,
-      thamChieu,
-      duocKetLuanNgay: false,
-    };
-  }
-  const chiTuKich = CHI_TU_KICH_THEO_MUA[tinhMuaTheoChiThang(chiThangTheoTiet)];
+  const tinhDuoc = doiChieuViTriChiNgayTheoMuaQ5({
+    maNguon: 'Q5:TU_KICH',
+    chiThangTheoTiet: chiThangTheoTiet,
+    chiNgay,
+    daKhoaKhongGiaoTietDoiThang: coGiaoTietDoiThang === false,
+    bangGoc: CHI_TU_KICH_THEO_MUA,
+  });
   return {
-    ketQuaDieuKien: chiNgay === chiTuKich ? 'KHOP_DIEU_KIEN' : 'KHONG_KHOP_DIEU_KIEN',
-    chiTuKich,
+    ketQuaDieuKien: tinhDuoc.ketQuaDieuKien,
+    chiTuKich: tinhDuoc.chiKhopMua,
     thamChieu,
     duocKetLuanNgay: false,
   };
