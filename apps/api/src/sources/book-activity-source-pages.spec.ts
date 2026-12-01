@@ -64,6 +64,14 @@ describe('D5 public Q11 evidence pages, common source route (no date selection)'
     expect(second.dong.map((row) => row.ngayIso)).toEqual(['2028-03-01', '2028-03-02']);
     expect(second.conTroTiepTheo).toBeNull();
     expect(spy).toHaveBeenCalledTimes(4);
+    // Reuses the SAME original one-day Q11 source proof, without a second factor pass.
+    const baseline = make().xemChungCuNgay('2028-02-28', tz, 'Q11:SECTION_51');
+    expect(first.dong[0]?.chungCuNguon).toEqual({
+      soDieuKienNenNguonKhop: baseline.chiTietMucDaChon!.soDieuKienNenNguon,
+      soDieuKienKyNguonKhop: baseline.chiTietMucDaChon!.soDieuKienKyNguon,
+      lyDoChan: baseline.chiTietMucDaChon!.lyDoChuaDuKetLuan,
+      duocKetLuanNgay: false,
+    });
     expect(
       [...first.dong, ...second.dong].every(
         (row) =>
@@ -98,6 +106,12 @@ describe('D5 public Q11 evidence pages, common source route (no date selection)'
     );
     expect(page.dong).toHaveLength(1);
     expect(page.dong[0]?.ketQua).toEqual(day.ketQuaLuanSachTheoMuc);
+    expect(page.dong[0]?.chungCuNguon).toEqual({
+      soDieuKienNenNguonKhop: day.chiTietMucDaChon!.soDieuKienNenNguon,
+      soDieuKienKyNguonKhop: day.chiTietMucDaChon!.soDieuKienKyNguon,
+      lyDoChan: day.chiTietMucDaChon!.lyDoChuaDuKetLuan,
+      duocKetLuanNgay: false,
+    });
     expect(page.conTroTiepTheo).toBeNull();
   });
 
@@ -125,6 +139,23 @@ describe('D5 public Q11 evidence pages, common source route (no date selection)'
       );
     }
     expect(original).not.toHaveBeenCalled();
+  });
+
+  it('aborts the whole page if a forged original Q11 witness count changes', async () => {
+    const c = make();
+    const original = c.xemChungCuNgay('2026-12-01', tz, 'Q11:SECTION_51');
+    vi.spyOn(c, 'xemChungCuNgay').mockImplementation((day) => ({
+      ...original,
+      ngayDanSu: day!,
+      ketQuaLuanSachTheoMuc: { ...original.ketQuaLuanSachTheoMuc!, ngayIso: day! },
+      chiTietMucDaChon: {
+        ...original.chiTietMucDaChon!,
+        soDieuKienNenNguon: original.chiTietMucDaChon!.soDieuKienNenNguon + 1,
+      },
+    }));
+    await expect(
+      c.xemTrangChungCuKhoangTheoViec('Q11:SECTION_51', '2026-12-01', '2026-12-03', tz),
+    ).rejects.toThrow('giả quyền phô chú');
   });
 
   it('aborts a whole page if the day source tries to claim forged Nên/Kị', async () => {

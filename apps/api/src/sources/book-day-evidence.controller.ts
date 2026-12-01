@@ -6,6 +6,7 @@ import { DungSuService } from '../activities/activities.service';
 import {
   layTrangNguonUngVien,
   type TrangNguonUngVien,
+  type DongNguonUngVien,
 } from '../date-selection/selection-candidate-window';
 import { TinhLichService } from '../calendar/calendar.service';
 import { congNgayDanSu, phanTichNgayDanSu, tinhJulianDayNumber } from '../calendar/civil-date';
@@ -134,6 +135,14 @@ export interface ChungCuNguonQ11TheoKhoangCongKhai {
   }[];
 }
 
+/** Each Q11 count is a raw independently matched clause, NOT a date verdict. */
+export interface DauVetNguonQ11TheoNgay {
+  soDieuKienNenNguonKhop: number;
+  soDieuKienKyNguonKhop: number;
+  lyDoChan: readonly string[];
+  duocKetLuanNgay: false;
+}
+
 @Controller('book/volumes/11')
 export class ChungCuNguonQ11CongKhaiController {
   constructor(
@@ -233,6 +242,26 @@ export class ChungCuNguonQ11CongKhaiController {
     };
   }
 
+  private taoDauVetNguonTrangQ11(chiTiet: ChiTietChungCuMucCongKhaiQ11): DauVetNguonQ11TheoNgay {
+    if (
+      !Number.isInteger(chiTiet.soDieuKienNenNguon) ||
+      chiTiet.soDieuKienNenNguon < 0 ||
+      !Number.isInteger(chiTiet.soDieuKienKyNguon) ||
+      chiTiet.soDieuKienKyNguon < 0 ||
+      chiTiet.soDieuKienNenNguon !== chiTiet.nenNguonTungRule.length ||
+      chiTiet.soDieuKienKyNguon !== chiTiet.kyNguonTungRule.length ||
+      chiTiet.duocKetLuanNgay !== false ||
+      !chiTiet.lyDoChuaDuKetLuan.includes('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE')
+    )
+      throw new Error('Dấu vết Q11 trang nguồn sai scope hoặc giả quyền phô chú');
+    return {
+      soDieuKienNenNguonKhop: chiTiet.soDieuKienNenNguon,
+      soDieuKienKyNguonKhop: chiTiet.soDieuKienKyNguon,
+      lyDoChan: chiTiet.lyDoChuaDuKetLuan,
+      duocKetLuanNgay: false,
+    };
+  }
+
   /**
    * D5 common source-evidence pagination across months (up to 366 civil days,
    * at most 31 per page). It never filters, ranks or recommends dates.
@@ -247,7 +276,13 @@ export class ChungCuNguonQ11CongKhaiController {
     @Query('muiGio') zoneQuery?: string,
     @Query('conTro') conTro?: string,
     @Query('gioiHan') gioiHanQuery?: string,
-  ): Promise<TrangNguonUngVien & { muiGio: string; ngayDaDuocChon: readonly never[] }> {
+  ): Promise<
+    Omit<TrangNguonUngVien, 'dong'> & {
+      muiGio: string;
+      ngayDaDuocChon: readonly never[];
+      dong: readonly (DongNguonUngVien & { chungCuNguon: DauVetNguonQ11TheoNgay })[];
+    }
+  > {
     if (!maMucNguon || !tuNgay || !denNgay) {
       throw new BadRequestException('Cần mã mục Q11 và đủ ngày bắt đầu/kết thúc YYYY-MM-DD');
     }
@@ -255,6 +290,7 @@ export class ChungCuNguonQ11CongKhaiController {
     if (gioiHanQuery !== undefined && !/^(?:[1-9]|[12]\d|3[01])$/.test(gioiHanQuery)) {
       throw new BadRequestException('Mỗi trang chứng cứ chỉ được 1–31 ngày');
     }
+    const dauVetTheoNgay = new Map<string, DauVetNguonQ11TheoNgay>();
     try {
       // Validate the actual IANA zone before running even one factor pass.
       taoThoiDiemGiuaNgayTaiMuiGio(tuNgay, muiGio);
@@ -270,13 +306,27 @@ export class ChungCuNguonQ11CongKhaiController {
         },
         (ngayIso) => {
           const source = this.xemChungCuNgay(ngayIso, muiGio, maMucNguon);
-          if (!source.ketQuaLuanSachTheoMuc) {
-            throw new Error('Cổng một ngày Q10/Q11 chưa có chứng cứ nguồn phù hợp để phân trang');
+          if (
+            !source.ketQuaLuanSachTheoMuc ||
+            source.ngayDanSu !== ngayIso ||
+            source.duocKetLuanNgay !== false ||
+            source.chiTietMucDaChon?.maMucNguon !== maMucNguon
+          ) {
+            throw new Error('Cổng một ngày Q10/Q11 thiếu hoặc sai chứng cứ nguồn theo việc');
           }
+          dauVetTheoNgay.set(ngayIso, this.taoDauVetNguonTrangQ11(source.chiTietMucDaChon));
           return source.ketQuaLuanSachTheoMuc;
         },
       );
-      return { ...page, muiGio, ngayDaDuocChon: [] };
+      const dong = page.dong.map((item) => {
+        const chungCuNguon = dauVetTheoNgay.get(item.ngayIso);
+        if (!chungCuNguon) throw new Error('Không tìm được chứng cứ Q11 cùng ngày trong trang');
+        return { ...item, chungCuNguon };
+      });
+      if (dauVetTheoNgay.size !== page.soDong) {
+        throw new Error('Dấu vết Q11 không đủ hoặc bị lặp ngày trong trang');
+      }
+      return { ...page, dong, muiGio, ngayDaDuocChon: [] };
     } catch (error) {
       if (error instanceof RangeError || error instanceof TypeError) {
         throw new BadRequestException(

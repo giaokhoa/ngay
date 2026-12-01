@@ -1,7 +1,11 @@
 import { INestApplication } from '@nestjs/common';
 import { afterEach, describe, expect, it } from 'vitest';
 import { taoUngDung } from '../bootstrap';
-import { TrangNguonUngVien } from '../date-selection/selection-candidate-window';
+import type { ChungCuNguonQ11CongKhaiController } from './book-day-evidence.controller';
+
+type TrangHttpNguon = Awaited<
+  ReturnType<ChungCuNguonQ11CongKhaiController['xemTrangChungCuKhoangTheoViec']>
+>;
 
 /** Real Nest HTTP route: verifies controller registration, path and JSON contract. */
 describe('D5 public HTTP common Q11 source evidence pagination (not a selected-day search)', () => {
@@ -20,10 +24,7 @@ describe('D5 public HTTP common Q11 source evidence pagination (not a selected-d
     expect(uri).not.toContain('namSinh');
     const response = await fetch(base + uri);
     expect(response.status).toBe(200);
-    const first = (await response.json()) as TrangNguonUngVien & {
-      muiGio: string;
-      ngayDaDuocChon: never[];
-    };
+    const first = (await response.json()) as TrangHttpNguon;
     expect(first).toMatchObject({
       maMucNguonQ11: 'Q11:SECTION_12',
       muiGio: 'Asia/Ho_Chi_Minh',
@@ -37,6 +38,15 @@ describe('D5 public HTTP common Q11 source evidence pagination (not a selected-d
     expect(
       first.dong.every(
         (row) =>
+          Number.isInteger(row.chungCuNguon.soDieuKienNenNguonKhop) &&
+          Number.isInteger(row.chungCuNguon.soDieuKienKyNguonKhop) &&
+          row.chungCuNguon.duocKetLuanNgay === false &&
+          row.chungCuNguon.lyDoChan.includes('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE'),
+      ),
+    ).toBe(true);
+    expect(
+      first.dong.every(
+        (row) =>
           row.ketQua.phoChu.loai === 'CHUA_KET_LUAN' &&
           row.ketQua.khaNangTuyenChon === 'CHUA_THE_KET_LUAN',
       ),
@@ -45,7 +55,7 @@ describe('D5 public HTTP common Q11 source evidence pagination (not a selected-d
     expect(first).not.toHaveProperty('ngayGoiY');
     const response2 = await fetch(base + uri + '&conTro=' + first.conTroTiepTheo);
     expect(response2.status).toBe(200);
-    const next = (await response2.json()) as TrangNguonUngVien;
+    const next = (await response2.json()) as TrangHttpNguon;
     expect(next.dong.map((row) => row.ngayIso)).toEqual(['2028-03-01', '2028-03-02']);
     expect(next.conTroTiepTheo).toBeNull();
     expect([...first.dong, ...next.dong].map((row) => row.ngayIso)).toEqual([
@@ -61,7 +71,7 @@ describe('D5 public HTTP common Q11 source evidence pagination (not a selected-d
         '/book/volumes/11/activity-source-pages?maMucNguon=Q11%3ASECTION_12&tuNgay=2028-01-01&denNgay=2028-12-31&gioiHan=1',
     );
     expect(longest.status).toBe(200);
-    const boundary = (await longest.json()) as TrangNguonUngVien;
+    const boundary = (await longest.json()) as TrangHttpNguon;
     expect(boundary.dong.map((row) => row.ngayIso)).toEqual(['2028-01-01']);
     expect(boundary.conTroTiepTheo).toBe('2028-01-02');
 

@@ -22,6 +22,12 @@ function sample(conTro?: string) {
     dong: days.map((ngayIso) => ({
       ngayIso,
       phamVi: 'CHUNG_CU_NGUON_CHUA_DU_PHO_CHU',
+      chungCuNguon: {
+        soDieuKienNenNguonKhop: 0,
+        soDieuKienKyNguonKhop: 1,
+        lyDoChan: ['Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE'],
+        duocKetLuanNgay: false,
+      },
       ketQua: {
         maDungSu: maMucNguonQ11,
         ngayIso,
@@ -56,6 +62,11 @@ describe('D5 web source pagination only; no good-day selection', () => {
       2,
     );
     expect(page.dong.map((x) => x.ngayIso)).toEqual(['2028-02-28', '2028-02-29']);
+    expect(page.dong[0]?.chungCuNguon).toMatchObject({
+      soDieuKienNenNguonKhop: 0,
+      soDieuKienKyNguonKhop: 1,
+      duocKetLuanNgay: false,
+    });
     expect(page.duocPhepXepHangNgay).toBe(false);
     expect(page.ngayDaDuocChon).toEqual([]);
     expect(page.conTroTiepTheo).toBe('2028-03-01');
@@ -142,6 +153,18 @@ describe('D5 web source pagination only; no good-day selection', () => {
       },
       (r: ReturnType<typeof sample>) => {
         r.dong[1]!.ketQua.bangChung.gioiHanPhamVi = '';
+      },
+      (r: ReturnType<typeof sample>) => {
+        r.dong[1]!.chungCuNguon.soDieuKienNenNguonKhop = -1;
+      },
+      (r: ReturnType<typeof sample>) => {
+        r.dong[1]!.chungCuNguon.soDieuKienKyNguonKhop = 2.5;
+      },
+      (r: ReturnType<typeof sample>) => {
+        r.dong[1]!.chungCuNguon.lyDoChan = [];
+      },
+      (r: ReturnType<typeof sample>) => {
+        r.dong[1]!.chungCuNguon.duocKetLuanNgay = true;
       },
     ]) {
       const forged = sample();
