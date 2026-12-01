@@ -3958,6 +3958,39 @@ function chungNhanDieuKien(
   }
   if (
     item.loai === 'CHUA_KHOA' &&
+    (item.maDieuKienNguon === 'Q11:SECTION_06:JOINED_YI' ||
+      item.maDieuKienNguon === 'Q11:SECTION_12:JOINED_YI')
+  ) {
+    // Q11 WYG_011-7b/9a, Việt I p845/847: 又天恩與驛馬天馬建日併者
+    // is a JOINED Yi, not four independent good-day predicates.
+    // "天恩" is the ONE member of its first mandatory group.
+    // If and ONLY if Q5's 15 fixed CanChi prove 天恩 absent, that entire
+    // joined Yi is FALSE. Tianen PRESENT never proves Yi: ambiguity of
+    // 驛馬/天馬/建日 intra-group binding and Q10 remain unresolved.
+    const sourceId =
+      item.maDieuKienNguon === 'Q11:SECTION_06:JOINED_YI' ? 'Q11:SECTION_06' : 'Q11:SECTION_12';
+    const group = layCauGhepNguonQ11(sourceId);
+    const original = layNguyenVanHanMucQ11(sourceId);
+    if (
+      group.length !== 1 ||
+      group[0]?.chuHanNguon !== '又天恩與驛馬天馬建日併者' ||
+      group[0]?.nhomTruoc.chuHan !== '天恩' ||
+      JSON.stringify(group[0]?.nhomTruoc.cacThanhPhanHan) !== JSON.stringify(['天恩']) ||
+      JSON.stringify(group[0]?.nhomSau.cacThanhPhanHan) !==
+        JSON.stringify(['驛馬', '天馬', '建日']) ||
+      item.chuHan !== group[0]?.chuHanNguon ||
+      !original?.nenHan?.includes(item.chuHan)
+    ) {
+      throw new Error('Q11 nhóm Nghi ghép Thiên Ân bị tráo chữ hoặc phạm vi');
+    }
+    const coThienAnQ5 = chungNhanDungYeuToNguon(MaYeuTo.THIEN_AN, context);
+    return {
+      ...item,
+      ketQuaDieuKien: coThienAnQ5 === false ? 'KHONG_KHOP_DIEU_KIEN' : 'CHUA_DU_CHUNG_CU',
+    };
+  }
+  if (
+    item.loai === 'CHUA_KHOA' &&
     [
       'Q11:SECTION_63:WINDOW_AND_OFFICER_BRANCHES',
       'Q11:SECTION_65:WINDOW_AND_OFFICERS',

@@ -431,9 +431,11 @@ describe('D4 three COMPLETE bilingual Q11 original-source sections through ONE m
       'Q11:SECTION_03', // 12 Yi/14 Ji direct §3 now source-day decidable off Jie; Q10 still blocks verdict
       'Q11:SECTION_04', // Q6 Lâm Nhật root read, but Q10 final still blocked
       'Q11:SECTION_05', // own original Yi with extra 月空/解神
+      'Q11:SECTION_06', // source-negative joined Yi; never Q10 positive permission
       'Q11:SECTION_07',
       'Q11:SECTION_10',
       'Q11:SECTION_11',
+      'Q11:SECTION_12', // Q5 Tianen absent disproves only joined clause
       'Q11:SECTION_13',
       'Q11:SECTION_14',
       'Q11:SECTION_15',

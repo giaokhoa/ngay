@@ -32,6 +32,30 @@ const bundle = (d: string, z = tz) => lapBoChungCuNguonQ10Q11TheoNgay(d, z, lich
 const row = (b: ReturnType<typeof bundle>, n: number) => b.q11.theoMuc[n - 1]!;
 const truth = (value: boolean) => (value ? 'KHOP_DIEU_KIEN' : 'KHONG_KHOP_DIEU_KIEN');
 const unknown = 'CHUA_DU_CHUNG_CU';
+// Independently transcribed Q5 天恩 fifteen fixed CanChi, Việt Tập I
+// p404–405/PDF411–412 and Hán WYG_005-18b..19a; NOT from production.
+const NGAY_THIEN_AN_GOC = new Set([
+  'GIAP:TY',
+  'AT:SUU',
+  'BINH:DAN',
+  'DINH:MAO',
+  'MAU:THIN',
+  'KY:MAO',
+  'CANH:THIN',
+  'TAN:TI',
+  'NHAM:NGO',
+  'QUY:MUI',
+  'KY:DAU',
+  'CANH:TUAT',
+  'TAN:HOI',
+  'NHAM:TY',
+  'QUY:SUU',
+]);
+const ketQuaCauGhepThienAn = (n: number, can: string, chi: string) =>
+  (n === 6 || n === 12) && !NGAY_THIEN_AN_GOC.has(can + ':' + chi)
+    ? 'KHONG_KHOP_DIEU_KIEN'
+    : unknown;
+
 const jie = [
   TietKhi.LAP_XUAN,
   TietKhi.KINH_TRAP,
@@ -279,7 +303,9 @@ describe('D4 Q11 §§6/8/9/12 exact imperial edict source clauses: grouped Yi vs
         const officer = tinhThapNhiTruc(month, day.chi);
         for (const c of cases) {
           const cert = chungNhanTronMenhDeNguonQ11(source(c.n), [], ctx)!;
-          expect(cert.cacMenhDeNen.at(-1)!.ketQuaDieuKien).toBe(unknown);
+          expect(cert.cacMenhDeNen.at(-1)!.ketQuaDieuKien).toBe(
+            ketQuaCauGhepThienAn(c.n, day.can, day.chi),
+          );
           expect(cert.cacMenhDeKy.every((x) => x.ketQuaDieuKien !== unknown)).toBe(true);
           expect(cert.cacMenhDeKy[0]!.ketQuaDieuKien).toBe(
             truth(DIA_CHI_THEO_THU_TU[(DIA_CHI_THEO_THU_TU.indexOf(month) + 6) % 12] === day.chi),
@@ -292,7 +318,9 @@ describe('D4 Q11 §§6/8/9/12 exact imperial edict source clauses: grouped Yi vs
             );
             expect(cert.cacMenhDeKy[3]!.ketQuaDieuKien).toBe(truth(officer === ThapNhiTruc.MAN));
           }
-          expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+          expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(
+            [...cert.cacMenhDeNen, ...cert.cacMenhDeKy].every((x) => x.ketQuaDieuKien !== unknown),
+          );
           expect(cert.duocKetLuanNgay).toBe(false);
         }
         if (officer === ThapNhiTruc.KHAI) khai++;
@@ -313,6 +341,7 @@ describe('D4 Q11 §§6/8/9/12 exact imperial edict source clauses: grouped Yi vs
         b = bundle(date);
       expect(b.soLanTinhYeuToNgay).toBe(1);
       expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(73);
+      const pair = lich.tinhCanChiNgay(date);
       for (const c of cases) {
         const r = row(b, c.n),
           cert = r.chungNhanTronMenhDeNguon!;
@@ -320,8 +349,12 @@ describe('D4 Q11 §§6/8/9/12 exact imperial edict source clauses: grouped Yi vs
         expect(r.kyCoChungCu).toEqual([]);
         expect(cert.cacMenhDeNen).toHaveLength(c.y.length);
         expect(cert.cacMenhDeKy).toHaveLength(c.j.length);
-        expect(cert.cacMenhDeNen.at(-1)!.ketQuaDieuKien).toBe(unknown);
-        expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+        expect(cert.cacMenhDeNen.at(-1)!.ketQuaDieuKien).toBe(
+          ketQuaCauGhepThienAn(c.n, pair.can, pair.chi),
+        );
+        expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(
+          [...cert.cacMenhDeNen, ...cert.cacMenhDeKy].every((x) => x.ketQuaDieuKien !== unknown),
+        );
         expect(cert.duocKetLuanNgay).toBe(false);
         expect(r.daKhoaToanBoMucQ11).toBe(false);
       }
@@ -340,7 +373,15 @@ describe('D4 Q11 §§6/8/9/12 exact imperial edict source clauses: grouped Yi vs
         expect(b.q10.ngay.tietKhiDoiChiThangTrongNgay).toContain(term);
         for (const c of cases) {
           const cert = row(b, c.n).chungNhanTronMenhDeNguon!;
-          expect(cert.cacMenhDeNen.every((x) => x.ketQuaDieuKien === unknown)).toBe(true);
+          // The fixed Q5 天恩 is still decidable on a solar Jie, though
+          // month-based leaves are UNKNOWN for the entire local civil day.
+          const pair = lich.tinhCanChiNgay(date);
+          expect(cert.cacMenhDeNen.slice(0, -1).every((x) => x.ketQuaDieuKien === unknown)).toBe(
+            true,
+          );
+          expect(cert.cacMenhDeNen.at(-1)!.ketQuaDieuKien).toBe(
+            ketQuaCauGhepThienAn(c.n, pair.can, pair.chi),
+          );
           expect(cert.cacMenhDeKy.every((x) => x.ketQuaDieuKien === unknown)).toBe(true);
           expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(false);
           expect(cert.duocKetLuanNgay).toBe(false);
@@ -366,7 +407,10 @@ describe('D4 Q11 §§6/8/9/12 exact imperial edict source clauses: grouped Yi vs
         const cert = dual.theoViec!.chungNhanNguonQ11TheoNgay[i]!.chungNhan!;
         const r = dual.theoViec!.chiTietChungCuTheoNgay[i]!.mucNguon;
         expect(r.chungNhanTronMenhDeNguon).toBe(cert);
-        expect(cert.cacMenhDeNen.at(-1)!.ketQuaDieuKien).toBe(unknown);
+        const pair = lich.tinhCanChiNgay(dates[i]!);
+        expect(cert.cacMenhDeNen.at(-1)!.ketQuaDieuKien).toBe(
+          ketQuaCauGhepThienAn(c.n, pair.can, pair.chi),
+        );
         expect(cert.duocKetLuanNgay).toBe(false);
         expect(dual.theoViec!.ngayChuaDuChungCuKetLuan).toContain(dates[i]);
       }
@@ -399,7 +443,8 @@ describe('D4 Q11 §§6/8/9/12 exact imperial edict source clauses: grouped Yi vs
         },
         (x: ReturnType<typeof bundle>) => {
           Object.assign(x.q11.theoMuc[c.n - 1]!.chungNhanTronMenhDeNguon!, {
-            daKhoaToanBoMucQ11TrongNgay: true,
+            daKhoaToanBoMucQ11TrongNgay:
+              !x.q11.theoMuc[c.n - 1]!.chungNhanTronMenhDeNguon!.daKhoaToanBoMucQ11TrongNgay,
           });
         },
         (x: ReturnType<typeof bundle>) => {
@@ -412,6 +457,14 @@ describe('D4 Q11 §§6/8/9/12 exact imperial edict source clauses: grouped Yi vs
         poison(copy);
         expect(() => kiemTraTinhNhatQuanNguonQ10Q11(copy, canChi, f, lich)).toThrow();
       }
+    }
+    expect(ketQuaCauGhepThienAn(6, canChi.can, canChi.chi)).toBe('KHONG_KHOP_DIEU_KIEN');
+    for (const section of [6, 12]) {
+      const fakeMissingNegative = structuredClone(b);
+      fakeMissingNegative.q11.theoMuc[section - 1]!.chungNhanTronMenhDeNguon!.cacMenhDeNen.at(
+        -1,
+      )!.ketQuaDieuKien = 'CHUA_DU_CHUNG_CU';
+      expect(() => kiemTraTinhNhatQuanNguonQ10Q11(fakeMissingNegative, canChi, f, lich)).toThrow();
     }
     const fakeCompound = structuredClone(b);
     fakeCompound.q11.theoMuc[5]!.menhDeToHop = [];

@@ -87,11 +87,15 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
         // standalone Yi for the joined 又…與…併者 clause (still UNKNOWN).
         expect(proof.chungNhanTronMenhDeNguon).toMatchObject({
           daKhoaVanBanHaiChungBan: true,
-          daKhoaToanBoMucQ11TrongNgay: false,
+          daKhoaToanBoMucQ11TrongNgay: id === 'Q11:SECTION_06' || id === 'Q11:SECTION_12',
           duocKetLuanNgay: false,
         });
+        // Grammar metadata stays UNKNOWN; the SAME day-source compiler
+        // can prove a joined Yi FALSE from an absent mandatory Q5 天恩.
         expect(proof.chungNhanTronMenhDeNguon?.cacMenhDeNen.at(-1)?.ketQuaDieuKien).toBe(
-          'CHUA_DU_CHUNG_CU',
+          id === 'Q11:SECTION_06' || id === 'Q11:SECTION_12'
+            ? 'KHONG_KHOP_DIEU_KIEN'
+            : 'CHUA_DU_CHUNG_CU',
         );
       } else {
         expect(proof.chungNhanTronMenhDeNguon).toBeNull();
@@ -181,9 +185,11 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       'Q11:SECTION_03', // source-only 12 Yi/14 Ji; inherited Q10 still no day verdict
       'Q11:SECTION_04', // Q6 臨日 source Yi solved, Q10 still unproven
       'Q11:SECTION_05', // separate 11-Yi original heading
+      'Q11:SECTION_06', // joined Yi refuted from absent Q5 Tianen; never positive
       'Q11:SECTION_07',
       'Q11:SECTION_10',
       'Q11:SECTION_11',
+      'Q11:SECTION_12', // same Tianen negative; Q10 annotations still unknown
       'Q11:SECTION_13',
       'Q11:SECTION_14',
       'Q11:SECTION_15',
@@ -2179,7 +2185,7 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
     >;
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanNen).toBe('宜成日開日');
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanKy).toBe('忌無');
-    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(44);
+    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(46);
     expect(fullResponse.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
       'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
     );
