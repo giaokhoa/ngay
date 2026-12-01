@@ -3,6 +3,10 @@ import { ChungCuRanhSauThoVuongQ5 } from '../factors/q5-mau-thuong-after-earth-s
 import { BadRequestException, Controller, Get, Query } from '@nestjs/common';
 
 import { DungSuService } from '../activities/activities.service';
+import {
+  layTrangNguonUngVien,
+  type TrangNguonUngVien,
+} from '../date-selection/selection-candidate-window';
 import { TinhLichService } from '../calendar/calendar.service';
 import { congNgayDanSu, phanTichNgayDanSu, tinhJulianDayNumber } from '../calendar/civil-date';
 import { taoThoiDiemGiuaNgayTaiMuiGio } from '../calendar/civil-date-timezone';
@@ -227,6 +231,60 @@ export class ChungCuNguonQ11CongKhaiController {
       ngayDaDuocChon: [],
       theoNgay,
     };
+  }
+
+  /**
+   * D5 common source-evidence pagination across months (up to 366 civil days,
+   * at most 31 per page). It never filters, ranks or recommends dates.
+   * Reuses this controller's ONE existing one-day Q10/Q11 source kernel;
+   * the canonical paginator applies the independent publication gate.
+   */
+  @Get('activity-source-pages')
+  async xemTrangChungCuKhoangTheoViec(
+    @Query('maMucNguon') maMucNguon?: string,
+    @Query('tuNgay') tuNgay?: string,
+    @Query('denNgay') denNgay?: string,
+    @Query('muiGio') zoneQuery?: string,
+    @Query('conTro') conTro?: string,
+    @Query('gioiHan') gioiHanQuery?: string,
+  ): Promise<TrangNguonUngVien & { muiGio: string; ngayDaDuocChon: readonly never[] }> {
+    if (!maMucNguon || !tuNgay || !denNgay) {
+      throw new BadRequestException('Cần mã mục Q11 và đủ ngày bắt đầu/kết thúc YYYY-MM-DD');
+    }
+    const muiGio = zoneQuery ?? 'Asia/Ho_Chi_Minh';
+    if (gioiHanQuery !== undefined && !/^(?:[1-9]|[12]\d|3[01])$/.test(gioiHanQuery)) {
+      throw new BadRequestException('Mỗi trang chứng cứ chỉ được 1–31 ngày');
+    }
+    try {
+      // Validate the actual IANA zone before running even one factor pass.
+      taoThoiDiemGiuaNgayTaiMuiGio(tuNgay, muiGio);
+      taoThoiDiemGiuaNgayTaiMuiGio(denNgay, muiGio);
+      if (conTro !== undefined) taoThoiDiemGiuaNgayTaiMuiGio(conTro, muiGio);
+      const page = await layTrangNguonUngVien(
+        {
+          maMucNguonQ11: maMucNguon,
+          tuNgay,
+          denNgay,
+          conTro,
+          gioiHan: gioiHanQuery === undefined ? undefined : Number(gioiHanQuery),
+        },
+        (ngayIso) => {
+          const source = this.xemChungCuNgay(ngayIso, muiGio, maMucNguon);
+          if (!source.ketQuaLuanSachTheoMuc) {
+            throw new Error('Cổng một ngày Q10/Q11 chưa có chứng cứ nguồn phù hợp để phân trang');
+          }
+          return source.ketQuaLuanSachTheoMuc;
+        },
+      );
+      return { ...page, muiGio, ngayDaDuocChon: [] };
+    } catch (error) {
+      if (error instanceof RangeError || error instanceof TypeError) {
+        throw new BadRequestException(
+          'Mã mục, khoảng ngày, con trỏ hoặc múi giờ IANA không hợp lệ',
+        );
+      }
+      throw error;
+    }
   }
 
   /**

@@ -20,7 +20,8 @@ export interface ChungCuNguonKhoangTheoViecQ11Api {
 }
 const MA_MUC_NGUON = /^Q11:SECTION_(?:0[1-9]|[1-6]\d|7[0-3])$/;
 const MA_NGAY = /^\d{4}-\d{2}-\d{2}$/;
-function soThuTuNgay(ngay: string): number {
+/** Canonical civil-day index shared with the cross-month source-pager. */
+export function soThuTuNgay(ngay: string): number {
   if (!MA_NGAY.test(ngay)) throw new Error('Ngày phải có định dạng YYYY-MM-DD');
   const [nam, thang, day] = ngay.split('-').map(Number);
   const date = new Date(0);
