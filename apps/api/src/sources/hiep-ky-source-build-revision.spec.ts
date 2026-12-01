@@ -22,6 +22,8 @@ describe('D1.7 build sourceRegistryRevision: all 36-volume original source and e
       soSaiKhacBatTuongChuaKhoaQ4: 3,
       soDongGioQ32DaKhoaNguon: 2,
       soOGioQ32DaKhoaNguon: 24,
+      soNguonMauThuongQ5CoRanhNgayBiChan: 1,
+      soOracleNgayMauThuongQ5: 0,
       soKhoanQ10: 31,
       soMucQ11: 73,
       soCapTuongChuQ33: 60,

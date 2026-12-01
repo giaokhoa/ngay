@@ -1,6 +1,10 @@
 import { createHash } from 'node:crypto';
 import { MaYeuTo } from '../factors/domain/factor-code';
 import {
+  NGUON_MAU_THUONG_Q5,
+  kiemTraNguonMauThuongQ5,
+} from '../factors/q5-mau-thuong-after-earth-source';
+import {
   HAI_DONG_12_GIO_NGUON_Q32,
   kiemTraHaiDongGioNguonQ32,
 } from '../date-selection/q32-two-hour-rows-original-proof';
@@ -62,6 +66,8 @@ export interface PhienBanKhoNguonHiepKy {
   soSaiKhacBatTuongChuaKhoaQ4: 3;
   soDongGioQ32DaKhoaNguon: 2;
   soOGioQ32DaKhoaNguon: 24;
+  soNguonMauThuongQ5CoRanhNgayBiChan: 1;
+  soOracleNgayMauThuongQ5: 0;
   soKhoanQ10: 31;
   soMucQ11: 73;
   soCapTuongChuQ33: 60;
@@ -89,6 +95,7 @@ export function taoPhienBanKhoNguonHiepKy(
     ...kiemTraNamChungBanThangQ4(),
     ...kiemTraBang12ThangBatTuongHanQ4(),
     ...kiemTraHaiDongGioNguonQ32(),
+    ...kiemTraNguonMauThuongQ5(),
   ];
   if (
     errors.length ||
@@ -145,6 +152,9 @@ export function taoPhienBanKhoNguonHiepKy(
     // one 巳/己 glyph defect and one entire 壬子 row transcription omission.
     // The source revision MUST NOT advertise a full 60x12 table.
     q32TwoVerifiedVietnameseHourRows: HAI_DONG_12_GIO_NGUON_Q32,
+    // The 4 seasonal sets are source-backed, but a legacy DURING flag
+    // cannot prove Q5 土王後 for any Q11 Yi. Keep the boundary blocked.
+    q5MauThuongOriginalAfterEarthSource: NGUON_MAU_THUONG_Q5,
     bangQ33: BANG_60_CAP_TUONG_CHU_Q33,
     menhDeQ33TruocBang: MENH_DE_MO_BANG_TUONG_CHU_Q33,
     menhDeQ33TuTao: MENH_DE_TU_TAO_Q33,
@@ -168,6 +178,8 @@ export function taoPhienBanKhoNguonHiepKy(
     soSaiKhacBatTuongChuaKhoaQ4: 3,
     soDongGioQ32DaKhoaNguon: 2,
     soOGioQ32DaKhoaNguon: 24,
+    soNguonMauThuongQ5CoRanhNgayBiChan: 1,
+    soOracleNgayMauThuongQ5: 0,
     soKhoanQ10: 31,
     soMucQ11: 73,
     soCapTuongChuQ33: 60,

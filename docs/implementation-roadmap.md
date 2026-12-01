@@ -158,6 +158,8 @@ cho 36 quyển. Mỗi task khai báo phụ thuộc và phạm vi source-verified
 
 **D2.4 Q32 HAI HÀNG BẢNG GIỜ ĐÃ ĐỌC TRỰC TIẾP (01/12/2026):** [Tập II in p667–668/PDF670–671 (Kỷ Hợi) và in p671–672/PDF674–675 (Nhâm Tý) cùng Hán WYG_031-17a..17b và 23a](research/d2-q32-two-source-hour-rows.md). Độc lập 2×12 ô Thần giờ và Ngũ Bất Ngộ, khóa hai defect transcript Hán (header 巳亥 / thiếu Nhâm Tý) đúng revision SHA; kiểm runtime selected-hour và Nest/sourceRegistryRevision. **Chỉ 24 ô đã đủ oracle hẹp**, không mở 60×12 hay “giờ tốt”; D2.4 PARTIAL.
 
+**D2.2/D4 Q5 母倉 SAU THỔ VƯỢNG (01/12/2026):** [Đọc trực tiếp Tập I p415–416/PDF422–423 và Hán WYG_005-26b..27a, source-lock 4 tập Chi mùa, Tị/Ngọ và điểm nghẽn “sau” khác flag legacy “đang”](research/d2-q5-mau-thuong-after-earth-day-boundary.md). Phân biệt ngày mở đầu 18 ngày, sau mở đầu và Lập qua 4 kỳ 2026 × IANA; khóa tại Nest startup và source registry hash. **Không đổi thuật toán legacy, không mở Nghi Q11 §§53/68/69/70, Q10 0/31**; D2.2/D4 **PARTIAL**.
+
 **D2.2 Q4 22 VỊ TRÍ THẦN SÁT NGUYÊN HÁN (30/11/2026):** [Đối chiếu độc lập bảng 建除同位異名 tại Hán Quyển 4, WYG_004-1a–2a với 22 định nghĩa Trực và nguồn Việt Tập I](research/d2-q4-22-original-han-officer-position-matrix.md), ghim nguyên chữ, cả hai nhánh âm/dương Thiên Cương/Hà Khôi, bản chứng trong bootstrap admission/source-build revision; test 12×60×22. **Không coi đây là phép chọn ngày toàn sách**, D2.2 còn PARTIAL.
 
 **D2.2 Q4 THIÊN CẨU PHẠM VI RIÊNG (30/11/2026):** [Bản Hán WYG_004-1a liệt 天狗 dưới Mãn nhưng WYG_004-15a/16a **chỉ nhận 申月戌日** và phủ nhận mọi Mãn đều Thiên Cẩu](research/d2-q4-thien-cau-shen-xu-exception.md). Source-aware bootstrap gate và source build fingerprint khóa đúng ngoại lệ, không tạo full-day Ji/Q10. D2.2 tiếp tục PARTIAL.

@@ -1,18 +1,20 @@
 # Research: Thổ Vượng / Thổ Vương dụng sự
 
-Status: VERIFIED
+Status: CALENDAR_Q1_VERIFIED / Q5_MAU_THUONG_AFTER_DAY_BLOCKED
 
 Issue: #18
 
+**Chú ý:** checklist cuối tài liệu chỉ chứng nhận khoảng civil-date Thổ Vượng Q1, không chứng nhận mệnh đề Q5 “sau” theo ngày.
+
 ## Câu hỏi
 
-Mẫu Thương trong Quyển 5 đổi quy tắc sau khi Thổ Vượng bắt đầu. Calendar core cần xác định khi nào một ngày nằm trong thời kỳ Thổ Vượng.
+Mẫu Thương trong Quyển 5 đổi quy tắc quanh mốc “sau Thổ Vượng”, chưa thể đồng nhất trực tiếp với ngày bắt đầu. Calendar core cần xác định khi nào một ngày nằm trong thời kỳ Thổ Vượng.
 
 ## Bản Việt — Hiệp Kỷ Biện Phương Thư
 
 Tập 1, Quyển 1, phần Ngũ Hành / Ngũ Hành Dụng Sự.
 
-Trang in 83 ghi:
+Trang in **83 / PDF 84** Tập I, mục **Ngũ hành dụng sự** (đã mở ảnh gốc), ghi:
 
 - ngũ hành đều có thời vượng;
 - riêng Thổ không có vị trí cố định;
@@ -107,14 +109,11 @@ Quyển 5:
 
 `母倉者五行當王所生者為母倉如遇土王後則以巳午為之`.
 
-Semantics:
+**Phạm vi chứng nhận (hiệu chính 01/12/2026):** hai câu Hán–Việt xác minh **tập chi theo mùa** và tập **Tị/Ngọ** khi gặp \`土王後\` / “**Sau Thổ vượng**”. Không phải chứng cứ đầy đủ để biến \`土王後\` thành \`dangThoVuong=true\` cho **mọi** ngày của khoảng 18 ngày Q1, nhất là đúng **ngày mở đầu**.
 
-- ngoài Thổ Vượng: dùng set theo mùa;
-- từ ngày Thổ Vượng bắt đầu tới trước ngày bốn Lập: Mẫu Thương chuyển sang Tỵ/Ngọ;
-- Tỵ/Ngọ là replacement theo hành đang vượng, không cộng vĩnh viễn vào seasonal set.
-
-Nguyệt biểu cũng ghi:
-`土王用事後 ... 巳午日添母倉`.
+- Tính \`dangThoVuong\` 18 ngày là quy ước **calendar Q1/ADR 0006**, đã oracle-test riêng; **không** là oracle nguồn cho điều kiện hậu Thổ Vượng Q5.
+- Production **legacy** hiện dùng chính \`dangThoVuong\` để thay tập Mẫu Thương thành Tị/Ngọ, không cộng vào set mùa. Thuật toán cũ giữ nguyên để bảo toàn tương thích, nhưng **Q11 source compiler luôn trả UNKNOWN cho 母倉**, chưa cấp phép Nghi §53/68/69/70.
+- Chú thích Nguyệt biểu trước đây trích \`土王用事後 ... 巳午日添母倉\` là hướng kiểm chứng, **không** phải đã xác minh cell ranh đầu bằng ảnh Nguyệt biểu exact. [Sổ chứng và kiểm thử timezone/boundary](d2-q5-mau-thuong-after-earth-day-boundary.md).
 
 ## Representation đề xuất
 

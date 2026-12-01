@@ -20,6 +20,8 @@ Hàm `taoPhienBanKhoNguonHiepKy` ở `apps/api/src/sources/hiep-ky-source-build-
 
 **D2.4 Q32 (01/12/2026):** fingerprint bao gồm **hai hàng Kỷ Hợi/Nhâm Tý** đã đọc trực tiếp trong Việt Tập II, có **24 ô chứng Thần giờ/Ngũ Bất Ngộ**, với hai discrepancy transcript Hán đúng revision \`KR3g0051_031.txt\`. Đếm \`soDongGioQ32DaKhoaNguon=2\`, \`soOGioQ32DaKhoaNguon=24\`, không claim đủ 60×12 hay một giấy phép chọn giờ. [Sổ chứng](d2-q32-two-source-hour-rows.md).
 
+**D2.2/D4 Q5 母倉 (01/12/2026):** source revision bao gồm đúng chứng bản [“Sau Thổ vượng” / \`土王後\`](d2-q5-mau-thuong-after-earth-day-boundary.md), bốn tập Chi mùa và Tị/Ngọ; \`soNguonMauThuongQ5CoRanhNgayBiChan=1\`, \`soOracleNgayMauThuongQ5=0\`. Cổng startup kiểm chữ/nguồn/policy, **không** sửa factor legacy hoặc mở nguồn Q11.
+
 ## Sử dụng trong reader
 
 `GET /book/volumes/33/source-evidence` kèm `phienBanKhoNguon` ở mỗi response. Client Q33 chỉ hiển thị **đuôi 16 ký tự** để người đọc nhận diện bản code đang được phục vụ; việc **chống sửa 60 cặp** vẫn dựa vào **đối chiếu WebCrypto của SHA256 bảng Việt pinned**, không tin một mã revision do server tự khai. Frontend không lấy revision này làm quyền cho phép chấm điểm ngày.
