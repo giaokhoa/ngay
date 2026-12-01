@@ -92,3 +92,7 @@ Các source vectors hiện production được khóa trong:
 ## Kỷ Dậu–Quý Sửu: bốn hàng mới, giữ nguyên 4 dị bản (01/12/2026)
 
 [Đọc Việt Tập II PDF674–675/in671–672 và Hán WYG_031-21b..23b](d2-q32-hours-46-50-bilingual-source.md); Nhâm Tý trong cùng bảng đã chứng riêng và **không đếm lại**. 48 ô/6 Ngũ Bất Ngộ; Hán 41 tên liền, 3 tách bố cục, **4 sai khác/thiếu tên so bản Việt**, không hòa giải. Tổng **50/60 hàng và 600/720 ô phạm vi hẹp**, chưa được kết luận giờ/ngày.
+
+## Giáp Dần–Mậu Ngọ 5×12 ô (01/12/2026)
+
+[Ảnh Tập II PDF676–677/in673–674 và Hán WYG_031-23b..25b](d2-q32-hours-51-55-bilingual-source.md): 60 ô/5 五不, Hán 57 tên liền, hai tách bố cục và dị chữ Ất Mão–Dậu **王堂 ≠ 玉堂** (Việt Ngọc Đường). Giữ source distinction, không tự sửa Hán. Tổng **55/60 hàng, 660/720 ô hẹp**, chưa xếp hạng ngày/giờ.

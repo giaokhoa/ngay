@@ -47,3 +47,5 @@ Kiểm thử độc lập bao gồm hai lần tạo revision ổn định, thay 
 **Q32 41–45 / 01-12-2026:** Source fingerprint/boot nhận `NAM_DONG_41_45_Q32`, 60 ô Việt PDF672–673/in669–670, Hán 19b..21b, 5 五不 và 1 chữ Hán tách. Lũy kế **46 hàng duy nhất/552 ô hẹp**, không kết luận ngày/giờ.
 
 **Q32 ngày 46–50, trừ Nhâm Tý (01/12/2026):** registry/boot giữ 48 ô duy nhất của 4 hàng Việt PDF674–675/in671–672; Hán WYG_031-21b..23b có 41 tên liền, 3 split, 4 tên khác/thiếu; 6 五不. Tổng **50/60 hàng, 600/720 ô hẹp**, không cấp giờ tốt/ngày tốt.
+
+**Q32 Giáp Dần–Mậu Ngọ (01/12/2026):** fingerprint và Nest boot nhận ledger `NAM_DONG_51_55_Q32`, 60 ô Thần giờ Việt Tập II PDF676–677/in673–674, Hán WYG_031-23b..25b có 57 tên liền, 2 tách, một 王堂 khác 玉堂; 5 五不. Tổng **55/60 hàng duy nhất, 660/720 ô hẹp**; không ngày/giờ tốt.

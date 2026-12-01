@@ -692,3 +692,5 @@ khoảng cách giữa **đúng sách, đúng kiến trúc, dùng được**, tha
 chỉ tăng dòng code Q11.
 
 **D2.4 Q32 KỶ DẬU–QUÝ SỬU KHÔNG ĐẾM NHÂM TÝ LẠI (01/12/2026):** [Bản Việt Tập II PDF674–675/in671–672, Hán WYG_031-21b..23b](research/d2-q32-hours-46-50-bilingual-source.md): 4 hàng/48 ô mới, 6 五不; Hán 41 tên liền, 3 bố cục tách, 4 sai khác/thiếu không hòa giải (Tân Hợi–Tuất/Hợi, Quý Sửu–Ngọ/Mùi). Tổng **50/60 hàng, 600/720 ô hẹp**. Không có quyền chọn ngày/giờ, Q10 0/31 full-day, D2.4/D4 **PARTIAL**.
+
+**D2.4 Q32 GIÁP DẦN–MẬU NGỌ (01/12/2026):** [Tập II PDF676–677/in673–674, Hán WYG_031-23b..25b](research/d2-q32-hours-51-55-bilingual-source.md): 60 ô/5 五不; Hán 57 tên liền, 2 tên tách và 1 dị chữ Ất Mão–Dậu `王堂` khác Việt Ngọc Đường. Source gate/fingerprint tăng đến **55/60 hàng duy nhất, 660/720 ô hẹp**. Không phát giờ tốt/ngày tốt, Q10 0/31, D2.4/D4 **PARTIAL**.
