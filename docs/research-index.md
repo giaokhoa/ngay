@@ -607,3 +607,5 @@ Q6 `上朔 / 反支 / 月忌日` đã được mở khóa bằng Can Chi năm th
 > **D4 Q6/Q10 BINH CẤM 兵禁 (01/12/2026):** [Bảng 12 tháng sáu dương Chi ở Q6, Q10 ghi rõ **gặp Đức Hợp/Xá/Nguyện vẫn Kị**, Việt I in534–535/821, Hán WYG_006-52b..53a/010-62b](research/d4-q6-binh-cam-q10-still-ji-with-virtue-no-date-verdict.md). Ba lá Kị §§20/21/22 có nguồn; không gộp Binh Cấm với Đại Sát, Binh Cát hay Binh Phúc/Bảo, không xóa Kị; **18 nhóm/46 lá UNKNOWN**, Q11 41/73 toàn nguồn ngày, Q10 0/31.
 
 > **D4 Q6/Q10 ĐẠI SÁT 大煞 (01/12/2026):** [Lí Đỉnh Tộ Q6 12 tháng–Chi, Q10 nói **Đức Hợp vẫn Kị; Xá/Nguyện không thể cùng Đại Sát** và xóa Kị dân sự lịch cũ](research/d4-q6-dai-sat-q10-virtue-still-ji-no-xa-nguyen.md). Chỉ ba lá Kị quân sự §§20/21/22, 720/365/108 Jie; Q11 41/73 đủ nguồn, UNKNOWN 17 nhóm/43 lá, Q10 0/31 full-day.
+
+> **D4 Q5 CHUYÊN/PHẠT NHẬT 專日/伐日 (01/12/2026):** [24 cặp Can Chi gốc, không phải 八專; Q5 giới hạn Kị Chuyên ở hành quân, Q10 gặp Đức Hợp/Xá/Nguyện vẫn phải Kị ba việc](research/d4-q5-chuyen-phat-24-fixed-day-pairs-q10-military-ji.md). Sáu Kị Q11 §§20–22, Can Chi ngày ổn định cả khi giao Jie, Q11 41/73 đủ nguồn, UNKNOWN 15 nhóm/37 lá trên 29/11/2026, Q10 0/31.

@@ -5,7 +5,7 @@ import { TinhLichService } from '../calendar/calendar.service';
 import { congNgayDanSu } from '../calendar/civil-date';
 import { tinhNgayDanSuTaiMuiGio } from '../calendar/civil-date-timezone';
 import { DIA_CHI_THEO_THU_TU, DiaChi } from '../calendar/domain/earthly-branch';
-import { THIEN_CAN_THEO_THU_TU } from '../calendar/domain/heavenly-stem';
+import { THIEN_CAN_THEO_THU_TU, ThienCan } from '../calendar/domain/heavenly-stem';
 import { ThapNhiTruc } from '../calendar/domain/twelve-officer';
 import { tinhThapNhiTruc } from '../calendar/twelve-officer';
 import { TietKhi } from '../calendar/domain/solar-term';
@@ -105,6 +105,40 @@ const baseJi = [
 const sharedJi =
   '忌月破平日死神收日劫煞災煞月煞月刑月害月厭大時天吏死氣四擊四耗四廢四忌四窮五墓兵禁大煞往亡八專專日伐日';
 const militaryUnknown = ['專日', '伐日'];
+/** Independent Q5 專/伐 twelve-day Hán/Việt source tables, not 八專. */
+const CHUYEN_CAN_CHI: readonly (readonly [ThienCan, DiaChi])[] = [
+  [ThienCan.GIAP, DiaChi.DAN],
+  [ThienCan.AT, DiaChi.MAO],
+  [ThienCan.DINH, DiaChi.TI],
+  [ThienCan.BINH, DiaChi.NGO],
+  [ThienCan.CANH, DiaChi.THAN],
+  [ThienCan.TAN, DiaChi.DAU],
+  [ThienCan.QUY, DiaChi.HOI],
+  [ThienCan.NHAM, DiaChi.TY],
+  [ThienCan.MAU, DiaChi.THIN],
+  [ThienCan.MAU, DiaChi.TUAT],
+  [ThienCan.KY, DiaChi.SUU],
+  [ThienCan.KY, DiaChi.MUI],
+];
+const PHAT_CAN_CHI: readonly (readonly [ThienCan, DiaChi])[] = [
+  [ThienCan.CANH, DiaChi.NGO],
+  [ThienCan.TAN, DiaChi.TI],
+  [ThienCan.BINH, DiaChi.TY],
+  [ThienCan.MAU, DiaChi.DAN],
+  [ThienCan.KY, DiaChi.MAO],
+  [ThienCan.QUY, DiaChi.MUI],
+  [ThienCan.QUY, DiaChi.SUU],
+  [ThienCan.GIAP, DiaChi.THAN],
+  [ThienCan.AT, DiaChi.DAU],
+  [ThienCan.DINH, DiaChi.HOI],
+  [ThienCan.NHAM, DiaChi.THIN],
+  [ThienCan.NHAM, DiaChi.TUAT],
+];
+const isFixedDay = (
+  table: readonly (readonly [ThienCan, DiaChi])[],
+  pair: Readonly<{ can: ThienCan; chi: DiaChi }>,
+) => table.some(([can, chi]) => can === pair.can && chi === pair.chi);
+
 /** Original Li Dingzuo Q6 大煞 + Vietnamese Tập I printed 545–546, 12 Jie months. */
 const DAI_SAT_MONTH: Readonly<Record<DiaChi, DiaChi>> = {
   [DiaChi.DAN]: DiaChi.TUAT,
@@ -295,6 +329,8 @@ describe('D4 original Q11 §§20/21/22 frontier, generals and deployment: exact 
           expect(at('四擊')).toBe(truth(pair.chi === season));
           expect(at('兵禁')).toBe(truth(pair.chi === BINH_CAM_MONTH[month]));
           expect(at('大煞')).toBe(truth(pair.chi === DAI_SAT_MONTH[month]));
+          expect(at('專日')).toBe(truth(isFixedDay(CHUYEN_CAN_CHI, pair)));
+          expect(at('伐日')).toBe(truth(isFixedDay(PHAT_CAN_CHI, pair)));
           expect(proof.cacMenhDeNen.find((x) => x.chuHan === '兵吉')?.ketQuaDieuKien).toBe(
             truth(BINH_CAT_MONTH[month].includes(pair.chi)),
           );
@@ -306,7 +342,7 @@ describe('D4 original Q11 §§20/21/22 frontier, generals and deployment: exact 
           expect(
             proof.cacMenhDeKy
               .filter((x) => militaryUnknown.includes(x.chuHan))
-              .every((x) => x.ketQuaDieuKien === unknown),
+              .every((x) => x.ketQuaDieuKien !== unknown),
           ).toBe(true);
           expect(proof.daKhoaToanBoMucQ11TrongNgay).toBe(false);
           expect(proof.duocKetLuanNgay).toBe(false);
@@ -341,6 +377,12 @@ describe('D4 original Q11 §§20/21/22 frontier, generals and deployment: exact 
             ? unknown
             : truth(canChi.chi === DAI_SAT_MONTH[b.q10.ngay.chiThangTaiGiuaNgay]),
         );
+        expect(proof.cacMenhDeKy.find((x) => x.chuHan === '專日')?.ketQuaDieuKien).toBe(
+          truth(isFixedDay(CHUYEN_CAN_CHI, canChi)),
+        );
+        expect(proof.cacMenhDeKy.find((x) => x.chuHan === '伐日')?.ketQuaDieuKien).toBe(
+          truth(isFixedDay(PHAT_CAN_CHI, canChi)),
+        );
         expect(proof.cacMenhDeKy.find((x) => x.chuHan === '兵禁')?.ketQuaDieuKien).toBe(
           b.q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0
             ? unknown
@@ -355,7 +397,7 @@ describe('D4 original Q11 §§20/21/22 frontier, generals and deployment: exact 
         expect(
           proof.cacMenhDeKy
             .filter((x) => militaryUnknown.includes(x.chuHan))
-            .every((x) => x.ketQuaDieuKien === unknown),
+            .every((x) => x.ketQuaDieuKien !== unknown),
         ).toBe(true);
         expect(proof.cacMenhDeKy.find((x) => x.chuHan === '四擊')?.ketQuaDieuKien).toBe(
           b.q10.ngay.tietKhiDoiChiThangTrongNgay.length
@@ -407,6 +449,13 @@ describe('D4 original Q11 §§20/21/22 frontier, generals and deployment: exact 
             );
             expect(proof.cacMenhDeKy.find((x) => x.chuHan === name)?.ketQuaDieuKien).toBe(unknown);
           }
+          const fixed = lich.tinhCanChiNgay(date);
+          expect(proof.cacMenhDeKy.find((x) => x.chuHan === '專日')?.ketQuaDieuKien).toBe(
+            truth(isFixedDay(CHUYEN_CAN_CHI, fixed)),
+          );
+          expect(proof.cacMenhDeKy.find((x) => x.chuHan === '伐日')?.ketQuaDieuKien).toBe(
+            truth(isFixedDay(PHAT_CAN_CHI, fixed)),
+          );
           expect(proof.daKhoaToanBoMucQ11TrongNgay).toBe(false);
           expect(proof.duocKetLuanNgay).toBe(false);
         }
@@ -434,7 +483,7 @@ describe('D4 original Q11 §§20/21/22 frontier, generals and deployment: exact 
         expect(
           cert.cacMenhDeKy
             .filter((x) => militaryUnknown.includes(x.chuHan))
-            .every((x) => x.ketQuaDieuKien === unknown),
+            .every((x) => x.ketQuaDieuKien !== unknown),
         ).toBe(true);
         expect(cert.duocKetLuanNgay).toBe(false);
         expect(result.theoViec!.ngayChuaDuChungCuKetLuan).toContain(dates[i]);
@@ -475,6 +524,16 @@ describe('D4 original Q11 §§20/21/22 frontier, generals and deployment: exact 
         (x: ReturnType<typeof bundle>) => {
           x.q11.theoMuc[c.n - 1]!.chungNhanTronMenhDeNguon!.cacMenhDeKy.find(
             (t) => t.chuHan === '大煞',
+          )!.ketQuaDieuKien = 'CHUA_DU_CHUNG_CU';
+        },
+        (x: ReturnType<typeof bundle>) => {
+          x.q11.theoMuc[c.n - 1]!.chungNhanTronMenhDeNguon!.cacMenhDeKy.find(
+            (t) => t.chuHan === '專日',
+          )!.ketQuaDieuKien = 'CHUA_DU_CHUNG_CU';
+        },
+        (x: ReturnType<typeof bundle>) => {
+          x.q11.theoMuc[c.n - 1]!.chungNhanTronMenhDeNguon!.cacMenhDeKy.find(
+            (t) => t.chuHan === '伐日',
           )!.ketQuaDieuKien = 'CHUA_DU_CHUNG_CU';
         },
         (x: ReturnType<typeof bundle>) => {
