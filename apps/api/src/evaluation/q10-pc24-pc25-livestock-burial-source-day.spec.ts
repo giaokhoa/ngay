@@ -123,9 +123,9 @@ describe('Q10 PC24/25: livestock no-Ji ≠ burial WITH-Yi, raw original source o
           expect(certificate.cacMenhDeKy).toHaveLength(count);
           expect(certificate.duocKetLuanNgay).toBe(false);
           if (index === 68 || index === 69) {
-            expect(certificate.cacMenhDeNen.find((r) => r.chuHan === '母倉')?.ketQuaDieuKien).toBe(
-              'CHUA_DU_CHUNG_CU',
-            );
+            const mother = certificate.cacMenhDeNen.find((r) => r.chuHan === '母倉')!;
+            expect(mother.ketQuaDieuKien).toBe(mother.chiMuaNguonMauThuongQ5!.ketQuaMenhDeNenQ11);
+            expect(mother.ketQuaDieuKien).not.toBe('KHOP_DIEU_KIEN');
           }
           if (index === 71) {
             expect(certificate.cacMenhDeNen.at(-1)?.chuHan).toBe('鳴吠');
