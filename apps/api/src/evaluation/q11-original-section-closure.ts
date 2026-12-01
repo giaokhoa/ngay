@@ -51,6 +51,7 @@ import { doiChieuTuongNhatNguonQ5 } from '../factors/q5-minister-day-original-so
 import { doiChieuLamNhatNguonQ6 } from '../factors/q6-lam-nhat-original-source';
 import { doiChieuBinhCatNguonQ6 } from '../factors/q6-binh-cat-original-military-source';
 import { doiChieuBinhCamNguonQ6Q10 } from '../factors/q6-binh-cam-q10-nonwaivable-military-ji';
+import type { ChungCuPhuDinhNghiMuaVuQ11 } from './q11-seasonal-necessary-predicate';
 import { doiChieuDaiSatNguonQ6Q10 } from '../factors/q6-dai-sat-q10-original-military-ji';
 import { doiChieuChuyenPhatNguonQ5Q10 } from '../factors/q5-chuyen-phat-original-military-ji';
 import {
@@ -2277,6 +2278,8 @@ export interface BoiCanhChungNhanGocQ11 {
   /** Canonical ONE factor pass reused from the same Q10/Q11 day bundle. */
   yeuTo?: readonly YeuToNgay[];
   ngayAm?: Readonly<ChungCuNgayAmQ11>; // SAME local sóc-derived calendar witness; no new lunar engine
+  /** Negative-only proof from the SAME Q1 solar terms and Q4 month/officer; never a positive Yi. */
+  phuDinhNghiMuaVuQ11?: readonly ChungCuPhuDinhNghiMuaVuQ11[];
 }
 
 /** Verify both a positive and a NEGATIVE factor predicate from source
@@ -3951,6 +3954,42 @@ function chungNhanDieuKien(
         context?.canChiNgay?.chi,
         context?.tietKhiDoiChiThangTrongNgay?.length === 0 ? false : undefined,
       ).ketQuaDieuKien,
+    };
+  }
+  if (
+    item.loai === 'CHUA_KHOA' &&
+    [
+      'Q11:SECTION_63:WINDOW_AND_OFFICER_BRANCHES',
+      'Q11:SECTION_65:WINDOW_AND_OFFICERS',
+      'Q11:SECTION_66:WINDOW_AND_OFFICERS',
+    ].includes(item.maDieuKienNguon)
+  ) {
+    // The exact seasonal conjunctive SOURCE has a separately verified
+    // necessary-condition proof: a FALSE season or FALSE officer/branch
+    // refutes only this original Yi. A matching operand NEVER admits Yi.
+    // Direct source calls lacking the shared calendar stay UNKNOWN.
+    const ids = ['Q11:SECTION_63', 'Q11:SECTION_65', 'Q11:SECTION_66'] as const;
+    const sourceId = item.maDieuKienNguon.slice(0, 'Q11:SECTION_63'.length);
+    const index = ids.findIndex((id) => id === sourceId);
+    const proof = context?.phuDinhNghiMuaVuQ11?.[index];
+    const original = layNguyenVanHanMucQ11(sourceId);
+    if (
+      index < 0 ||
+      (context?.phuDinhNghiMuaVuQ11 &&
+        (context.phuDinhNghiMuaVuQ11.length !== 3 ||
+          !proof ||
+          proof.maMucNguon !== sourceId ||
+          proof.chuHanNghiNguon !== original?.nenHan ||
+          item.chuHan !== original?.nenHan?.slice(1) ||
+          proof.phamVi !== 'CHI_PHU_DINH_NGHI_GHEP_KHI_CO_CHUNG_CU' ||
+          proof.duocKetLuanNgay !== false ||
+          !['KHONG_KHOP_DIEU_KIEN', 'CHUA_DU_CHUNG_CU'].includes(proof.ketQuaToanMenhDe)))
+    ) {
+      throw new Error('Q11 mệnh đề Nghi mùa vụ thiếu chứng cứ phủ định nguyên chữ');
+    }
+    return {
+      ...item,
+      ketQuaDieuKien: proof?.ketQuaToanMenhDe ?? 'CHUA_DU_CHUNG_CU',
     };
   }
   if (item.loai === 'CHUA_KHOA') {

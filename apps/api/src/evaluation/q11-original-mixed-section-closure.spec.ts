@@ -464,7 +464,10 @@ describe('D4 three COMPLETE bilingual Q11 original-source sections through ONE m
       'Q11:SECTION_52',
       'Q11:SECTION_54',
       'Q11:SECTION_59',
+      'Q11:SECTION_63', // only original Yi disproven, not a positive Yi
       'Q11:SECTION_64',
+      'Q11:SECTION_65',
+      'Q11:SECTION_66',
       'Q11:SECTION_67',
       'Q11:SECTION_72',
       'Q11:SECTION_73',

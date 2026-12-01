@@ -224,24 +224,6 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
   if (ranhMauThuongQ5.dangThoVuongQ1 !== dangThoVuong) {
     throw new Error('Q1/Q5 không thống nhất mốc Thổ Vượng tại ngày nguồn');
   }
-  const q11 = lapChiMucChungCuNguonQ11(
-    nguonQuyTac,
-    sourceFactors,
-    canChiNgay,
-    {
-      chiThangTheoTiet: q10.ngay.chiThangTaiGiuaNgay,
-      tietKhiDoiChiThangTrongNgay: q10.ngay.tietKhiDoiChiThangTrongNgay,
-    },
-    ngayAm,
-    thoVuong,
-  );
-
-  const q11Scope = q11.theoMuc[55];
-  if (q11Scope?.maMucNguon !== 'Q11:SECTION_56') {
-    throw new Error('Q10 PC08 không tìm được mục Q11 §56 nguyên thư');
-  }
-  const lienHePhamViQ10Q11 = doiChieuQuanHePhamViQ10Q11({ canChiNgay }, q11Scope.menhDeCoPhamVi);
-  const lienHeNgayCanChiQ10Q11 = doiChieuPC09PC11TheoNgayNguonQ10Q11({ canChiNgay });
   const khoangTietNguonQ11 = lapChungCuKhoangTietNguonQ11(ngayDanSu, muiGio, lich);
   const gioiHanBatTuongQ4 = lapGioiHanNguonBatTuongQ4TheoNgay(
     q10.ngay.chiThangTaiGiuaNgay,
@@ -255,6 +237,25 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
     q10.ngay.chiThangTaiGiuaNgay,
     q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0,
   );
+  const q11 = lapChiMucChungCuNguonQ11(
+    nguonQuyTac,
+    sourceFactors,
+    canChiNgay,
+    {
+      chiThangTheoTiet: q10.ngay.chiThangTaiGiuaNgay,
+      tietKhiDoiChiThangTrongNgay: q10.ngay.tietKhiDoiChiThangTrongNgay,
+    },
+    ngayAm,
+    thoVuong,
+    phuDinhNghiMuaVuQ11,
+  );
+
+  const q11Scope = q11.theoMuc[55];
+  if (q11Scope?.maMucNguon !== 'Q11:SECTION_56') {
+    throw new Error('Q10 PC08 không tìm được mục Q11 §56 nguyên thư');
+  }
+  const lienHePhamViQ10Q11 = doiChieuQuanHePhamViQ10Q11({ canChiNgay }, q11Scope.menhDeCoPhamVi);
+  const lienHeNgayCanChiQ10Q11 = doiChieuPC09PC11TheoNgayNguonQ10Q11({ canChiNgay });
   const sourceBundle: BoChungCuQ10Q11TheoNgay = {
     q10,
     q11,

@@ -141,11 +141,16 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       daKhoaVanBanHaiChungBan: true,
       chuHanNen: '宜立冬後立春前危日午日申日',
       chuHanKy: '忌月建月破月厭生氣',
-      daKhoaToanBoMucQ11TrongNgay: false,
+      daKhoaToanBoMucQ11TrongNgay: true,
       duocKetLuanNgay: false,
     });
+    // Negative-only seasonal conjunction is now inside the ORIGINAL clause
+    // certificate, not an independent permission to issue a Q10 Yi.
     expect(detail.chungNhanTronMenhDeNguon?.cacMenhDeNen[0]?.ketQuaDieuKien).toBe(
-      'CHUA_DU_CHUNG_CU',
+      detail.phuDinhNghiMuaVuQ11?.ketQuaToanMenhDe,
+    );
+    expect(detail.chungNhanTronMenhDeNguon?.cacMenhDeNen[0]?.ketQuaDieuKien).toBe(
+      'KHONG_KHOP_DIEU_KIEN',
     );
     // Q4 生氣 is now Trực Khai; 2026-11-29 does not cross a month Jie.
     expect(detail.chungNhanTronMenhDeNguon?.cacMenhDeKy[3]?.ketQuaDieuKien).not.toBe(
@@ -209,7 +214,10 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       'Q11:SECTION_52',
       'Q11:SECTION_54',
       'Q11:SECTION_59',
+      'Q11:SECTION_63', // source-negative conjunctive Yi is proved false, not admitted Yi
       'Q11:SECTION_64',
+      'Q11:SECTION_65',
+      'Q11:SECTION_66',
       'Q11:SECTION_67',
       'Q11:SECTION_72',
       'Q11:SECTION_73',
@@ -2171,7 +2179,7 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
     >;
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanNen).toBe('宜成日開日');
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanKy).toBe('忌無');
-    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(41);
+    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(44);
     expect(fullResponse.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
       'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
     );

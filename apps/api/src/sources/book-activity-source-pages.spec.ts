@@ -148,7 +148,7 @@ describe('D5 public Q11 evidence pages, common source route (no date selection)'
       expect(detail.duocKetLuanNgay).toBe(false);
       expect(page.dong[0]!.ketQua.phoChu.loai).toBe('CHUA_KET_LUAN');
       expect(page.dong[0]!.ketQua.khaNangTuyenChon).toBe('CHUA_THE_KET_LUAN');
-      expect(row.trangThaiNguonNgayPC01.soMucQ11DaKhoaDieuKienTrongNgay).toBe(41);
+      expect(row.trangThaiNguonNgayPC01.soMucQ11DaKhoaDieuKienTrongNgay).toBe(44);
     }
     const jie = await ctrl.xemTrangChungCuKhoangTheoViec(
       'Q11:SECTION_17',
@@ -162,7 +162,7 @@ describe('D5 public Q11 evidence pages, common source route (no date selection)'
     );
   });
 
-  it('public source pages distinguish 73 bilingual source texts from 0/73 Jie and 41/73 stable-day predicates', async () => {
+  it('public source pages distinguish 73 bilingual source texts from 0/73 Jie and 44/73 stable-day predicates', async () => {
     const c = make();
     const jie = c.xemChungCuNgay('2026-02-04', tz, 'Q11:SECTION_17');
     const stable = c.xemChungCuNgay('2026-11-29', tz, 'Q11:SECTION_17');
@@ -175,8 +175,8 @@ describe('D5 public Q11 evidence pages, common source route (no date selection)'
     });
     expect(stable.trangThaiNguonNgayPC01).toMatchObject({
       soMucQ11DaKhoaVanBan: 73,
-      soMucQ11DaKhoaDieuKienTrongNgay: 41,
-      soMucQ11ChuaKhoaDieuKienTrongNgay: 32,
+      soMucQ11DaKhoaDieuKienTrongNgay: 44,
+      soMucQ11ChuaKhoaDieuKienTrongNgay: 29,
       daKhoaCanCatHungVaNgoaiLeQ10: false,
       duocQuyetDinhChuNenKy: false,
     });

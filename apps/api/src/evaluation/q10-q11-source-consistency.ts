@@ -472,7 +472,8 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
           tietKhiDoiChiThangTrongNgay: q10.ngay.tietKhiDoiChiThangTrongNgay,
           canChiNgay,
           yeuTo: factors,
-          ngayAm, // independent verification of SAME lunar source witness
+          ngayAm, // independent verification of SAME lunar source witness,
+          phuDinhNghiMuaVuQ11: expectedSeasonalNecessary,
         })
       : null;
     if (JSON.stringify(row.chungNhanTronMenhDeNguon) !== JSON.stringify(expectedWholeSource)) {

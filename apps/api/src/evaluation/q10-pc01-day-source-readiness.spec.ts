@@ -24,11 +24,11 @@ const day = (date: string, muiGio = zone) =>
 
 describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => {
   it.each([
-    ['2026-01-01', 20],
+    ['2026-01-01', 21],
     ['2026-02-04', 0],
-    ['2026-05-01', 41],
-    ['2026-11-29', 41],
-    ['2028-02-29', 41],
+    ['2026-05-01', 43],
+    ['2026-11-29', 44],
+    ['2028-02-29', 44],
   ] as const)(
     '%s: text is 73/73 but only %i/73 Q11 daily conditions independently resolved',
     (date, verified) => {
@@ -48,9 +48,9 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
     },
   );
 
-  it('Q10 PC01 reads the ORIGINAL selected activity: 41/73 verified on normal day, 0/73 during Lập Xuân', () => {
+  it('Q10 PC01 reads the ORIGINAL selected activity: 44/73 on sampled normal day (three provable seasonal negatives); 0/73 during Lập Xuân', () => {
     for (const [date, expected] of [
-      ['2026-11-29', 41],
+      ['2026-11-29', 44],
       ['2026-02-04', 0],
     ] as const) {
       const b = day(date);
@@ -106,8 +106,8 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
   it('aggregates exact Hán-source missing predicates by ORIGINAL glyph, with source pages and no extra factor pass', () => {
     const b = day('2026-11-29');
     const status = b.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay;
-    expect(status.soNhomMenhDeGocChuaKhoa).toBe(15);
-    expect(status.soMenhDeGocChuaKhoaDieuKienTrongNgay).toBe(37);
+    expect(status.soNhomMenhDeGocChuaKhoa).toBe(12);
+    expect(status.soMenhDeGocChuaKhoaDieuKienTrongNgay).toBe(34);
     expect(status.namNhomMenhDeGocChuaKhoaXuatHienNhieu).toHaveLength(5);
     expect(status.namNhomMenhDeGocChuaKhoaXuatHienNhieu[0]).toMatchObject({
       chuHan: '土王用事後',
@@ -132,7 +132,7 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
     expect(b.soLanTinhYeuToNgay).toBe(1);
   });
 
-  it('Q10 PC01 blocker ledger preserves all 15 original Hán groups and 37 unproved clauses without any day verdict', () => {
+  it('Q10 PC01 ledger keeps 12 unresolved groups on sampled day, while 3 seasonal originals are SOURCE-NEGATED only', () => {
     const bundle = day('2026-11-29');
     const groups = new Map<string, string[]>();
     for (const section of bundle.q11.theoMuc) {
@@ -162,18 +162,29 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
       ['CHUA_KHOA:霜降後立春前執日危日收日', ids(65)],
       ['CHUA_KHOA:雨水後立夏前執日危日收日', ids(66)],
     ];
-    expect([...groups.entries()].sort(([a], [b]) => a.localeCompare(b))).toEqual(
-      [...expected].sort(([a], [b]) => a.localeCompare(b)),
+    // The original corpus still has fifteen SOURCE patterns. On this specific
+    // day the THREE seasonal Yi are proven NOT APPLICABLE (never promoted to Yi).
+    const unresolvedOnThisDay = expected.filter(
+      ([glyph]) => !['立冬後', '霜降後', '雨水後'].some((prefix) => glyph.includes(prefix)),
     );
-    expect(groups.size).toBe(15);
-    expect([...groups.values()].reduce((n, group) => n + group.length, 0)).toBe(37);
+    expect([...groups.entries()].sort(([a], [b]) => a.localeCompare(b))).toEqual(
+      [...unresolvedOnThisDay].sort(([a], [b]) => a.localeCompare(b)),
+    );
+    for (const id of ids(63, 65, 66)) {
+      const cert = bundle.q11.theoMuc.find((x) => x.maMucNguon === id)!.chungNhanTronMenhDeNguon!;
+      expect(cert.cacMenhDeNen).toHaveLength(1);
+      expect(cert.cacMenhDeNen[0]!.ketQuaDieuKien).toBe('KHONG_KHOP_DIEU_KIEN');
+      expect(cert.duocKetLuanNgay).toBe(false);
+    }
+    expect(groups.size).toBe(12);
+    expect([...groups.values()].reduce((n, group) => n + group.length, 0)).toBe(34);
     expect(bundle.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay.soNhomMenhDeGocChuaKhoa).toBe(
-      15,
+      12,
     );
     expect(
       bundle.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay
         .soMenhDeGocChuaKhoaDieuKienTrongNgay,
-    ).toBe(37);
+    ).toBe(34);
     expect(bundle.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay.duocQuyetDinhChuNenKy).toBe(
       false,
     );
@@ -201,7 +212,7 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
 
   it('Jie is an UNKNOWN time-scope proof, not proof that monthly factor formulas do not exist', () => {
     const status = day('2026-02-04').nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay;
-    expect(status.soNhomMenhDeGocChuaKhoa).toBe(111);
+    expect(status.soNhomMenhDeGocChuaKhoa).toBe(110);
     expect(status.namNhomMenhDeGocChuaKhoaXuatHienNhieu[0]).toMatchObject({
       chuHan: '月厭',
       loai: 'YEU_TO',

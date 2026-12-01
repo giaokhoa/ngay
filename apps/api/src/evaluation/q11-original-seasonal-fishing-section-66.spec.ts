@@ -153,13 +153,20 @@ describe('D4 Q11 §66 取魚: full bilingual source, seasonal-conjunctive Yi UNK
       expect(b.soLanTinhYeuToNgay).toBe(1);
       expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(73);
       const cert = row(b).chungNhanTronMenhDeNguon!;
-      expect(cert.cacMenhDeNen.map((x) => x.ketQuaDieuKien)).toEqual(['CHUA_DU_CHUNG_CU']);
+      expect(cert.cacMenhDeNen[0]!.ketQuaDieuKien).toBe(
+        b.phuDinhNghiMuaVuQ11.find((x) => x.maMucNguon === sec.maMucNguon)!.ketQuaToanMenhDe,
+      );
+      expect(cert.cacMenhDeNen[0]!.ketQuaDieuKien).not.toBe('KHOP_DIEU_KIEN');
       if (b.q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0) {
         expect(cert.cacMenhDeKy[5]!.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
       } else {
         expect(cert.cacMenhDeKy[5]!.ketQuaDieuKien).not.toBe('CHUA_DU_CHUNG_CU');
       }
-      expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+      expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(
+        [...cert.cacMenhDeNen, ...cert.cacMenhDeKy].every(
+          (x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU',
+        ),
+      );
       expect(cert.duocKetLuanNgay).toBe(false);
       expect(row(b).daKhoaToanBoMucQ11).toBe(false);
       const seasonal = b.khoangTietNguonQ11.find((x) => x.maMucNguon === sec.maMucNguon)!;
@@ -178,10 +185,12 @@ describe('D4 Q11 §66 取魚: full bilingual source, seasonal-conjunctive Yi UNK
           b = bundle(day, zone);
         expect(b.q10.ngay.tietKhiDoiChiThangTrongNgay).toContain(term);
         const cert = row(b).chungNhanTronMenhDeNguon!;
+        expect(cert.cacMenhDeNen[0]!.ketQuaDieuKien).toBe(
+          b.phuDinhNghiMuaVuQ11.find((x) => x.maMucNguon === sec.maMucNguon)!.ketQuaToanMenhDe,
+        );
+        expect(cert.cacMenhDeNen[0]!.ketQuaDieuKien).not.toBe('KHOP_DIEU_KIEN');
         expect(
-          [...cert.cacMenhDeNen, ...cert.cacMenhDeKy.slice(0, 11)].every(
-            (x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU',
-          ),
+          cert.cacMenhDeKy.slice(0, 5).every((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU'),
         ).toBe(true);
         expect(cert.cacMenhDeKy[11]!.ketQuaDieuKien).not.toBe('CHUA_DU_CHUNG_CU');
         expect(cert.duocKetLuanNgay).toBe(false);
@@ -195,8 +204,14 @@ describe('D4 Q11 §66 取魚: full bilingual source, seasonal-conjunctive Yi UNK
         expect(
           b.khoangTietNguonQ11.find((t) => t.maMucNguon === sec.maMucNguon)?.ketQuaKhoang,
         ).toBe('CHUA_DU_CHUNG_CU');
+        // At a solar-term boundary the interval alone is UNKNOWN, but
+        // an independent FALSE officer still refutes the whole AND clause.
+        // No positive Yi is possible in either case.
         expect(row(b).chungNhanTronMenhDeNguon?.cacMenhDeNen[0]!.ketQuaDieuKien).toBe(
-          'CHUA_DU_CHUNG_CU',
+          b.phuDinhNghiMuaVuQ11.find((p) => p.maMucNguon === sec.maMucNguon)!.ketQuaToanMenhDe,
+        );
+        expect(row(b).chungNhanTronMenhDeNguon?.cacMenhDeNen[0]!.ketQuaDieuKien).not.toBe(
+          'KHOP_DIEU_KIEN',
         );
       }
     }
@@ -226,7 +241,10 @@ describe('D4 Q11 §66 取魚: full bilingual source, seasonal-conjunctive Yi UNK
       expect(dual.theoViec!.chiTietChungCuTheoNgay[i]!.mucNguon.chungNhanTronMenhDeNguon).toBe(
         cert,
       );
-      expect(cert?.cacMenhDeNen[0]?.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
+      expect(cert?.cacMenhDeNen[0]?.ketQuaDieuKien).toBe(
+        dual.theoNgay[i]!.chiTietPhuDinhNghiMuaVu.find((x) => x.maMucNguon === sec.maMucNguon)
+          ?.ketQuaToanMenhDe,
+      );
       expect(dual.theoViec!.khoangTietNguonTheoNgay[i]!.chungCu).toBe(
         dual.theoNgay[i]!.chiTietKhoangTietNguon.find((x) => x.maMucNguon === sec.maMucNguon),
       );
