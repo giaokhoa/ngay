@@ -87,15 +87,17 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
         // standalone Yi for the joined 又…與…併者 clause (still UNKNOWN).
         expect(proof.chungNhanTronMenhDeNguon).toMatchObject({
           daKhoaVanBanHaiChungBan: true,
-          daKhoaToanBoMucQ11TrongNgay: id === 'Q11:SECTION_06' || id === 'Q11:SECTION_12',
+          daKhoaToanBoMucQ11TrongNgay: [
+            'Q11:SECTION_06',
+            'Q11:SECTION_09',
+            'Q11:SECTION_12',
+          ].includes(id),
           duocKetLuanNgay: false,
         });
         // Grammar metadata stays UNKNOWN; the SAME day-source compiler
         // can prove a joined Yi FALSE from an absent mandatory Q5 天恩.
         expect(proof.chungNhanTronMenhDeNguon?.cacMenhDeNen.at(-1)?.ketQuaDieuKien).toBe(
-          id === 'Q11:SECTION_06' || id === 'Q11:SECTION_12'
-            ? 'KHONG_KHOP_DIEU_KIEN'
-            : 'CHUA_DU_CHUNG_CU',
+          'KHONG_KHOP_DIEU_KIEN',
         );
       } else {
         expect(proof.chungNhanTronMenhDeNguon).toBeNull();
@@ -187,6 +189,7 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       'Q11:SECTION_05', // separate 11-Yi original heading
       'Q11:SECTION_06', // joined Yi refuted from absent Q5 Tianen; never positive
       'Q11:SECTION_07',
+      'Q11:SECTION_09', // two-horse B-group source-negative; never an Yi
       'Q11:SECTION_10',
       'Q11:SECTION_11',
       'Q11:SECTION_12', // same Tianen negative; Q10 annotations still unknown
@@ -2185,7 +2188,7 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
     >;
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanNen).toBe('宜成日開日');
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanKy).toBe('忌無');
-    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(46);
+    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(47);
     expect(fullResponse.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
       'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
     );

@@ -26,8 +26,8 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
   it.each([
     ['2026-01-01', 21],
     ['2026-02-04', 0],
-    ['2026-05-01', 45],
-    ['2026-11-29', 46],
+    ['2026-05-01', 46],
+    ['2026-11-29', 47],
     ['2028-02-29', 46],
   ] as const)(
     '%s: text is 73/73 but only %i/73 Q11 daily conditions independently resolved',
@@ -48,9 +48,9 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
     },
   );
 
-  it('Q10 PC01 reads the ORIGINAL selected activity: 46/73 on sampled normal day (three seasonal and two 天恩 joined-Yi negatives); 0/73 during Lập Xuân', () => {
+  it('Q10 PC01 reads the ORIGINAL selected activity: 47/73 on sampled normal day (three seasonal, two Tianen and one two-horse joined-Yi negatives); 0/73 during Lập Xuân', () => {
     for (const [date, expected] of [
-      ['2026-11-29', 46],
+      ['2026-11-29', 47],
       ['2026-02-04', 0],
     ] as const) {
       const b = day(date);
@@ -106,8 +106,8 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
   it('aggregates exact Hán-source missing predicates by ORIGINAL glyph, with source pages and no extra factor pass', () => {
     const b = day('2026-11-29');
     const status = b.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay;
-    expect(status.soNhomMenhDeGocChuaKhoa).toBe(11);
-    expect(status.soMenhDeGocChuaKhoaDieuKienTrongNgay).toBe(32);
+    expect(status.soNhomMenhDeGocChuaKhoa).toBe(9);
+    expect(status.soMenhDeGocChuaKhoaDieuKienTrongNgay).toBe(30);
     expect(status.namNhomMenhDeGocChuaKhoaXuatHienNhieu).toHaveLength(5);
     expect(status.namNhomMenhDeGocChuaKhoaXuatHienNhieu[0]).toMatchObject({
       chuHan: '土王用事後',
@@ -132,7 +132,7 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
     expect(b.soLanTinhYeuToNgay).toBe(1);
   });
 
-  it('Q10 PC01 ledger keeps 11 unresolved groups on sampled day, while 3 seasonal and 2 Tianen Yi are SOURCE-NEGATED', () => {
+  it('Q10 PC01 ledger keeps 9 unresolved groups after necessary negatives in 3 seasonal and 4 joined Yi leaves', () => {
     const bundle = day('2026-11-29');
     const groups = new Map<string, string[]>();
     for (const section of bundle.q11.theoMuc) {
@@ -166,9 +166,14 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
     // day the THREE seasonal Yi are proven NOT APPLICABLE (never promoted to Yi).
     const unresolvedOnThisDay = expected.filter(
       ([glyph]) =>
-        !['立冬後', '霜降後', '雨水後', '又天恩與驛馬天馬建日併者'].some((prefix) =>
-          glyph.includes(prefix),
-        ),
+        ![
+          '立冬後',
+          '霜降後',
+          '雨水後',
+          '又天恩與驛馬天馬建日併者',
+          '又月恩四相時徳吉期天喜與驛馬天馬併者',
+          '又收日母倉六合五富天倉與月徳四相時徳開日併者',
+        ].some((prefix) => glyph.includes(prefix)),
     );
     expect([...groups.entries()].sort(([a], [b]) => a.localeCompare(b))).toEqual(
       [...unresolvedOnThisDay].sort(([a], [b]) => a.localeCompare(b)),
@@ -185,15 +190,24 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
       expect(cert.cacMenhDeNen.at(-1)!.ketQuaDieuKien).toBe('KHONG_KHOP_DIEU_KIEN');
       expect(cert.duocKetLuanNgay).toBe(false);
     }
-    expect(groups.size).toBe(11);
-    expect([...groups.values()].reduce((n, group) => n + group.length, 0)).toBe(32);
+    for (const id of ids(9, 46)) {
+      const cert = bundle.q11.theoMuc.find((x) => x.maMucNguon === id)!.chungNhanTronMenhDeNguon!;
+      expect(cert.cacMenhDeNen.at(-1)!.ketQuaDieuKien).toBe('KHONG_KHOP_DIEU_KIEN');
+      expect(cert.duocKetLuanNgay).toBe(false);
+    }
+    // §46 is still source-INCOMPLETE: its separate 土王用事後 Ji remains UNKNOWN.
+    expect(
+      bundle.q11.theoMuc[45]!.chungNhanTronMenhDeNguon!.cacMenhDeKy.at(-1)!.ketQuaDieuKien,
+    ).toBe('CHUA_DU_CHUNG_CU');
+    expect(groups.size).toBe(9);
+    expect([...groups.values()].reduce((n, group) => n + group.length, 0)).toBe(30);
     expect(bundle.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay.soNhomMenhDeGocChuaKhoa).toBe(
-      11,
+      9,
     );
     expect(
       bundle.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay
         .soMenhDeGocChuaKhoaDieuKienTrongNgay,
-    ).toBe(32);
+    ).toBe(30);
     expect(bundle.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay.duocQuyetDinhChuNenKy).toBe(
       false,
     );
