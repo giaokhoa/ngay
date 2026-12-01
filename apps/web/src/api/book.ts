@@ -1813,7 +1813,13 @@ function kiemTraTapMenhDeGoc(
           ? clause.chi === e.ma
           : clause.loai === 'CAN_NGAY'
             ? clause.can === e.ma
-            : clause.maDieuKienNguon === e.ma && clause.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU';
+            : clause.maDieuKienNguon === e.ma &&
+              (clause.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU' ||
+                // Exact Q11 §38 source position from Q6 續世(血忌/) and Q9 table:
+                // no OTHER missing-original-source predicate may become TRUE/FALSE.
+                (e.ma === 'Q11:SECTION_38:血忌' &&
+                  (clause.ketQuaDieuKien === 'KHOP_DIEU_KIEN' ||
+                    clause.ketQuaDieuKien === 'KHONG_KHOP_DIEU_KIEN')));
   });
 }
 
@@ -2080,15 +2086,21 @@ export function kiemTraChungNhanTronNguonQ11(
       return false;
     }
     if (maMucNguon === 'Q11:SECTION_38') {
-      // 血忌 has NO verified source calendar oracle; never complete.
+      // Hán Q6 續世(血忌/) + Việt Q9 p747 join the MONTH/DAY
+      // position, Q10 血忌 忌針刺 keeps its distinct action effect.
+      // This is source-only: Q10 full balance and the no-vertical gate
+      // remain closed even when both original §38 Ji leaves are decided.
       if (
         certificate.cacMenhDeNen.length !== 0 ||
-        complete ||
-        certificate.cacMenhDeKy[1]?.loai !== 'CHUA_KHOA'
+        certificate.cacMenhDeKy.length !== 2 ||
+        certificate.cacMenhDeKy[0]?.chuHan !== '血支' ||
+        certificate.cacMenhDeKy[1]?.loai !== 'CHUA_KHOA' ||
+        certificate.cacMenhDeKy[1]?.chuHan !== '血忌'
       )
         return false;
-      return ['CHUA_CO_ORACLE_DINH_NGAY_YEU_TO', 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET'].includes(
-        certificate.trangThai,
+      return (
+        certificate.trangThai ===
+        (complete ? 'DA_KHOA_MENH_DE_TRONG_NGAY' : 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET')
       );
     }
     return (
@@ -2178,8 +2190,9 @@ function kiemTraVetTronMucQ11(detail: NonNullable<ChungCuNgayQ11Api['chiTietMucD
       ].includes(detail.maMucNguon)
         ? cert.daKhoaToanBoMucQ11TrongNgay ||
           detail.lyDoChuaDuKetLuan.includes('Q11_CHUA_KHOA_TOAN_BO_MENH_DE')
-        : !cert.daKhoaToanBoMucQ11TrongNgay &&
-          detail.lyDoChuaDuKetLuan.includes('Q11_SECTION_38_HUYET_KI_CHUA_CO_ORACLE_NGAY'))
+        : cert.daKhoaToanBoMucQ11TrongNgay
+          ? !detail.lyDoChuaDuKetLuan.includes('Q11_SECTION_38_HUYET_KI_CHUA_CO_ORACLE_NGAY')
+          : detail.lyDoChuaDuKetLuan.includes('Q11_SECTION_38_HUYET_KI_CHUA_CO_ORACLE_NGAY'))
     );
   }
   const compare = (

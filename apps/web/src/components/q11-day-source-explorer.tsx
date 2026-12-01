@@ -156,7 +156,10 @@ export function ChungNhanNguonTronMucQ11({
                               ? 'Thủ Nhật Q5 hiệu đính: Xuân Thìn/Hạ Mùi/Thu Tuất/Đông Sửu, Việt I tr.429 / Hán WYG_005-36a..37b'
                               : row.chuHan === '相日' && row.maDieuKienNguon === 'Q11:SOURCE:相日'
                                 ? 'Tướng Nhật Q5: Xuân Tỵ/Hạ Thân/Thu Hợi/Đông Dần; khác Dân Nhật (Việt I tr.429 / Hán WYG_005-34b..37a)'
-                                : 'Chưa có oracle ngày ' + row.maDieuKienNguon) +
+                                : row.chuHan === '血忌' &&
+                                    row.maDieuKienNguon === 'Q11:SECTION_38:血忌'
+                                  ? 'Vị trí Huyết Kị theo hàng Tục Thế–Huyết Kị Q6/Q9 (Việt I tr.522–523/747; Hán WYG_006-44b), chỉ điều kiện nguồn §38, chưa cân Quyển 10'
+                                  : 'Chưa có oracle ngày ' + row.maDieuKienNguon) +
                 ': ' +
                 meaning[row.ketQuaDieuKien]}
             </li>
@@ -457,7 +460,7 @@ export function ChungCuCauNguonCoPhamViQ11({
 /** One presentation layer for Q10/Q11 source-readiness reasons, not new Yi/Ji rules. */
 const GIAI_THICH_CHAN_NGUON: Readonly<Record<string, string>> = {
   Q11_SECTION_38_HUYET_KI_CHUA_CO_ORACLE_NGAY:
-    'Châm cứu: có đủ chữ Kị 血忌 trong nguyên bản nhưng chưa tìm được công thức xác định ngày theo nguồn Q4/Q5/Q6; không được thay bằng sao khác',
+    'Châm cứu: ngày đổi chi tháng khi giao tiết còn chưa đủ chứng cứ cho cả ngày; Q6 và bảng Q9 dùng chung vị trí Tục Thế–Huyết Kị, nhưng phép cân/ngoại lệ Q10 chưa hoàn tất',
   Q11_CHUA_CO_CROSSWALK: 'Mục gốc chưa có liên kết với quy tắc triển khai',
   Q11_CHUA_KHOA_TOAN_BO_MENH_DE: 'Chưa đối chiếu đầy đủ các mệnh đề nguyên văn của mục Quyển 11',
   Q11_CON_RULE_KHONG_THUOC_NGUON_GOC: 'Một số quy tắc code không có nguồn Q11 nguyên bản',

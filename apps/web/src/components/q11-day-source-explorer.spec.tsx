@@ -4980,7 +4980,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
     );
   });
 
-  it('§38 is BILINGUAL text-locked without legacy vertical: Huyết Chi Q4 can be checked, Huyết Kị stays UNKNOWN', async () => {
+  it('§38 source-complete on stable days through Q6/Q9 Huyết Kị, never Q10-selected', async () => {
     const cert = {
       maMucNguon: 'Q11:SECTION_38',
       tenHan: '針刺',
@@ -5000,13 +5000,13 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
           chuHan: '血忌',
           loai: 'CHUA_KHOA' as const,
           maDieuKienNguon: 'Q11:SECTION_38:血忌',
-          ketQuaDieuKien: 'CHUA_DU_CHUNG_CU' as const,
+          ketQuaDieuKien: 'KHONG_KHOP_DIEU_KIEN' as const,
         },
       ],
       soMenhDeKyGoc: 2,
       daKhoaVanBanHaiChungBan: true as const,
-      trangThai: 'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO' as const,
-      daKhoaToanBoMucQ11TrongNgay: false as const,
+      trangThai: 'DA_KHOA_MENH_DE_TRONG_NGAY' as const,
+      daKhoaToanBoMucQ11TrongNgay: true as const,
       duocKetLuanNgay: false as const,
     };
     const markup = renderToStaticMarkup(<ChungNhanNguonTronMucQ11 chungNhan={cert} />);
@@ -5014,7 +5014,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
     expect(markup).toContain('忌血支血忌');
     expect(markup).toContain('血支');
     expect(markup).toContain('血忌');
-    expect(markup).toContain('Chưa có oracle ngày');
+    expect(markup).not.toContain('Chưa có oracle ngày');
     expect(markup).toContain('Việt Tập I tr. 854');
     expect(markup).toContain('Hán WYG_011-16b');
     expect(markup).toContain('không được kết luận ngày tốt');
@@ -5033,7 +5033,14 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
       mucCoCauGhep: TOM_TAT_CAU_GHEP,
       mucCoCauPhamVi: [],
       lienHeNgayCanChiQ10Q11: pc09Pc11RootLinks,
-      mucDaKhoaTronNguonQ11: [],
+      mucDaKhoaTronNguonQ11: [
+        {
+          maMucNguon: 'Q11:SECTION_38',
+          tenHan: '針刺',
+          daKhoaTronNguonQ11: true,
+          duocKetLuanNgay: false,
+        },
+      ],
       soMucChuaCoCrosswalk: 35,
       maKhoanQ10BiChanNguon: ['Q10:PHO_CHU_23'],
       chiTietMucDaChon: {
@@ -5052,11 +5059,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
         chungNhanTronMenhDeNguon: cert,
         soRuleChuaDuNguon: 0,
         soRuleChuaDuPhuongPhap: 0,
-        lyDoChuaDuKetLuan: [
-          'Q11_CHUA_CO_CROSSWALK',
-          'Q11_SECTION_38_HUYET_KI_CHUA_CO_ORACLE_NGAY',
-          'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
-        ],
+        lyDoChuaDuKetLuan: ['Q11_CHUA_CO_CROSSWALK', 'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE'],
       },
     };
     const fetcher = vi.fn().mockResolvedValue({ ok: true, json: async () => payload });
@@ -5064,7 +5067,10 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
     const valid = await layChungCuNguonQ11TheoNgay('2026-11-29', 'Q11:SECTION_38');
     expect(valid.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanKy).toBe('忌血支血忌');
     expect(valid.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.daKhoaToanBoMucQ11TrongNgay).toBe(
-      false,
+      true,
+    );
+    expect(valid.chiTietMucDaChon?.lyDoChuaDuKetLuan).not.toContain(
+      'Q11_SECTION_38_HUYET_KI_CHUA_CO_ORACLE_NGAY',
     );
     expect(valid.duocKetLuanNgay).toBe(false);
     const fakes = [
@@ -5078,12 +5084,12 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
           ...cert,
           cacMenhDeKy: cert.cacMenhDeKy.map((x) => ({
             ...x,
-            ketQuaDieuKien: 'KHOP_DIEU_KIEN',
+            ketQuaDieuKien: 'CHUA_DU_CHUNG_CU',
           })),
         },
       },
-      { cert: { ...cert, daKhoaToanBoMucQ11TrongNgay: true } },
-      { cert: { ...cert, trangThai: 'DA_KHOA_MENH_DE_TRONG_NGAY' } },
+      { cert: { ...cert, daKhoaToanBoMucQ11TrongNgay: false } },
+      { cert: { ...cert, trangThai: 'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO' } },
       { cert: { ...cert, duocKetLuanNgay: true } },
       {
         cert: {
@@ -5099,16 +5105,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
           ],
         },
       },
-      {
-        root: [
-          {
-            maMucNguon: 'Q11:SECTION_38',
-            tenHan: '針刺',
-            daKhoaTronNguonQ11: true,
-            duocKetLuanNgay: false,
-          },
-        ],
-      },
+      { root: [] },
     ];
     for (const attack of fakes) {
       fetcher.mockResolvedValueOnce({
@@ -5116,7 +5113,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
         json: async () => ({
           ...payload,
           lienHeNgayCanChiQ10Q11: pc09Pc11RootLinks,
-          mucDaKhoaTronNguonQ11: 'root' in attack ? attack.root : [],
+          mucDaKhoaTronNguonQ11: 'root' in attack ? attack.root : payload.mucDaKhoaTronNguonQ11,
           chiTietMucDaChon: {
             ...payload.chiTietMucDaChon,
             chungNhanTronMenhDeNguon: 'cert' in attack ? attack.cert : cert,
@@ -5129,6 +5126,7 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
     }
     const jie = {
       ...cert,
+      daKhoaToanBoMucQ11TrongNgay: false as const,
       trangThai: 'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET',
       cacMenhDeKy: cert.cacMenhDeKy.map((x) => ({
         ...x,
@@ -5139,8 +5137,14 @@ describe('D8 Q11 one-day book source explorer never represents raw Yi as selecte
       ok: true,
       json: async () => ({
         ...payload,
+        mucDaKhoaTronNguonQ11: [],
         chiTietMucDaChon: {
           ...payload.chiTietMucDaChon,
+          lyDoChuaDuKetLuan: [
+            ...payload.chiTietMucDaChon.lyDoChuaDuKetLuan,
+            'Q11_CHUA_KHOA_TOAN_BO_MENH_DE',
+            'Q11_SECTION_38_HUYET_KI_CHUA_CO_ORACLE_NGAY',
+          ],
           chungNhanTronMenhDeNguon: jie,
         },
       }),

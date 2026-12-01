@@ -218,6 +218,7 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       'Q11:SECTION_34',
       'Q11:SECTION_35',
       'Q11:SECTION_37',
+      'Q11:SECTION_38', // two original Ji Q4 血支 and Q6/Q9 血忌: no vertical, no Q10
       'Q11:SECTION_39',
       'Q11:SECTION_45',
       'Q11:SECTION_47',
@@ -1724,7 +1725,7 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     );
   });
 
-  it('§38 針刺 is original book-only with BOTH Kị source tokens but NO legacy vertical or Huyết Kị dated oracle', () => {
+  it('§38 針刺 original Q4 血支 and Q6/Q9 血忌 dated only; still NO legacy vertical or Q10 verdict', () => {
     const date = '2026-11-29';
     const data = ctrl().xemChungCuNgay(date, tz, 'Q11:SECTION_38');
     const detail = data.chiTietMucDaChon!;
@@ -1747,8 +1748,8 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       cacMenhDeNen: [],
       soMenhDeKyGoc: 2,
       daKhoaVanBanHaiChungBan: true,
-      daKhoaToanBoMucQ11TrongNgay: false,
-      trangThai: 'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO',
+      daKhoaToanBoMucQ11TrongNgay: true,
+      trangThai: 'DA_KHOA_MENH_DE_TRONG_NGAY',
       duocKetLuanNgay: false,
     });
     expect(detail.chungNhanTronMenhDeNguon?.cacMenhDeKy).toEqual([
@@ -1757,15 +1758,15 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
         chuHan: '血忌',
         loai: 'CHUA_KHOA',
         maDieuKienNguon: 'Q11:SECTION_38:血忌',
-        ketQuaDieuKien: 'CHUA_DU_CHUNG_CU',
+        ketQuaDieuKien: 'KHONG_KHOP_DIEU_KIEN',
       },
     ]);
     expect(detail.lyDoChuaDuKetLuan).toContain('Q11_CHUA_CO_CROSSWALK');
-    expect(detail.lyDoChuaDuKetLuan).toContain('Q11_SECTION_38_HUYET_KI_CHUA_CO_ORACLE_NGAY');
-    expect(detail.lyDoChuaDuKetLuan).toContain('Q11_CHUA_KHOA_TOAN_BO_MENH_DE');
+    expect(detail.lyDoChuaDuKetLuan).not.toContain('Q11_SECTION_38_HUYET_KI_CHUA_CO_ORACLE_NGAY');
+    expect(detail.lyDoChuaDuKetLuan).not.toContain('Q11_CHUA_KHOA_TOAN_BO_MENH_DE');
     expect(detail.lyDoChuaDuKetLuan).toContain('Q11_NGUON_KHONG_CO_DONG_NEN_RIENG_XEM_LOI_KET');
     expect(detail.lyDoChuaDuKetLuan).toContain('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE');
-    expect(data.mucDaKhoaTronNguonQ11).not.toContainEqual(
+    expect(data.mucDaKhoaTronNguonQ11).toContainEqual(
       expect.objectContaining({ maMucNguon: 'Q11:SECTION_38' }),
     );
     expect(data.soMucChuaCoCrosswalk).toBe(35);
@@ -2196,7 +2197,7 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
     >;
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanNen).toBe('宜成日開日');
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanKy).toBe('忌無');
-    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(55);
+    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(56);
     expect(fullResponse.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
       'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
     );

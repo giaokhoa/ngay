@@ -568,15 +568,10 @@ export function layChungCuTungRuleNguonQ11(
         .sort();
     if (!muc.maVerticalHienTai) {
       // Source-only original §4/§5/§7/§10/§11/§13/§14/§23/§24/§25/§26/§28/§30/§38/§45/§47/§48/§49/§50 have NO legacy 38-vertical adapter.
-      // §30 can fully check two monthly Ji source predicates, but neither
-      // may appear as invented raw rule witnesses or Q10/day verdicts.
-      if (
-        quyTac.length ||
-        nen.length ||
-        ky.length ||
-        (muc.maMucNguon === 'Q11:SECTION_38' &&
-          chungNhanTronMenhDeNguon.daKhoaToanBoMucQ11TrongNgay)
-      ) {
+      // §30 has two monthly Ji; §38 now checks Q4 血支 and Q6/Q9 血忌.
+      // Either may be source-complete without inventing a raw rule,
+      // Q10 annotation, medical instruction, or selected day.
+      if (quyTac.length || nen.length || ky.length) {
         throw new Error(
           'Q11 mục gốc chưa có vertical không được tự tạo rule hoặc xác nhận đủ ngày',
         );

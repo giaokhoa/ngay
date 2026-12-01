@@ -1,3 +1,4 @@
+import { doiChieuViTriHuyetKiQ6Q9ChoMuc38 } from './q11-q6-q9-huyet-ki-source-position';
 import { QuyTacDungSu, TacDongDungSu } from '../activities/activity-rule';
 import { CanChi } from '../calendar/domain/sexagenary-cycle';
 import { soSanhNgayDanSu } from '../calendar/civil-date';
@@ -4115,6 +4116,27 @@ function chungNhanDieuKien(
     return {
       ...item,
       ketQuaDieuKien: proof?.ketQuaToanMenhDe ?? 'CHUA_DU_CHUNG_CU',
+    };
+  }
+  if (
+    item.loai === 'CHUA_KHOA' &&
+    item.chuHan === '血忌' &&
+    item.maDieuKienNguon === 'Q11:SECTION_38:血忌'
+  ) {
+    // Q6 WYG_006-2b writes 續世(血忌/), Q6 44b supplies all 12
+    // branches, and Việt Q9 printed p747/PDF754 explicitly puts
+    // "Tục thế - Huyết kị" in ONE original month/day-position row.
+    // Different ACTIVITY effects stay separate: Q10 63a says
+    // 血忌 忌針刺, including 德合赦願 co-occurrence. No global
+    // synonym registration, raw new Ji factor, Q10 balance, or date verdict.
+    return {
+      ...item,
+      ketQuaDieuKien: doiChieuViTriHuyetKiQ6Q9ChoMuc38(
+        context?.chiThangTheoTiet,
+        context?.canChiNgay?.chi,
+        context?.tietKhiDoiChiThangTrongNgay?.length === 0,
+        context?.yeuTo,
+      ),
     };
   }
   if (item.loai === 'CHUA_KHOA') {
