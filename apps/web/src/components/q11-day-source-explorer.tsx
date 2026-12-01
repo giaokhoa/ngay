@@ -13,6 +13,7 @@ import type {
   PhuDinhNghiMuaVuQ11Api,
   GioiHanBatTuongQ4Api,
   RanhMauThuongQ5Api,
+  PhuChuThoVuongNguyetBieuApi,
 } from '../api/book';
 
 type MucNguonQ11 = { maMucNguon: string; tieuDeHan: string };
@@ -310,6 +311,58 @@ export function ChungCuRanhMauThuongQ5({
   );
 }
 
+/**
+ * Exact source-page comparison, NOT an original AFTER-THỔ-VƯỢNG day verdict.
+ * Hán Q28's 己 is preserved, and the Vietnamese MONTH 9 & 12 lines are
+ * COMPLETELY OMITTED (rather than "Tị, Ngọ" variants).
+ */
+export function ChungCuPhuChuThoVuongNguyetBieuQ20Q31({
+  chungCu,
+}: {
+  chungCu: PhuChuThoVuongNguyetBieuApi | null | undefined;
+}) {
+  if (!chungCu) return null;
+  const source = chungCu.ghiChuNguon;
+  const ambiguous = chungCu.coGhiChuTrongDauThang === 'CHUA_XAC_DINH_CA_NGAY_GIAO_TIET';
+  return (
+    <div className="lk-q11-seasonal-source" role="note">
+      <strong>Q20–31: đối chiếu dòng đầu Nguyệt biểu về Thổ vượng dụng sự</strong>
+      <p>
+        {ambiguous
+          ? 'Ngày chứa tiết khí đổi chi tháng: không gán duy nhất một đầu tháng cho toàn ngày.'
+          : source
+            ? 'Tháng ' + source.soThang + ' theo tiết khí có dòng đầu tháng về Thổ vượng hậu.'
+            : 'Tháng ' +
+              chungCu.soThangTrongNguyetBieu +
+              ' không thấy dòng này ở đầu Nguyệt biểu Hán đã ghim.'}{' '}
+        Dù có hay thiếu dòng đầu tháng, <strong>không phải chứng cứ đúng/sai Kị theo ngày</strong>.
+      </p>
+      {source && (
+        <>
+          <p>
+            Việt Tập II Quyển {source.quyen}, trang in {source.vietTrangIn}/PDF{' '}
+            {source.vietTrangPdf}; Hán <strong>{source.han}</strong>:
+          </p>
+          <p lang="zh-Hant">{source.chuHan}</p>
+          <p>
+            {source.mauThuongBanViet === null
+              ? 'Bản Việt KHÔNG IN DÒNG Mẫu thương ở trang này, dù bản Hán có 日添母倉.'
+              : 'Bản Việt có dòng riêng: “Ngày Tị Ngọ thêm Mẫu thương”.'}
+            {chungCu.saiKhacNguonMauThuong === 'HAN_Q28_KY_NGO_VIET_THIEU_MAU_THUONG_GLYPH_KHAC'
+              ? ' Riêng Hán tháng chín ghi 己午 (Can Kỷ), khác 巳午 (Chi Tị) của ba tháng Hán còn lại.'
+              : ''}
+          </p>
+        </>
+      )}
+      <p>
+        Chữ <span lang="zh-Hant">土王用事後</span> chưa có ranh ngày được chứng bằng chính sách;
+        không xác nhận Nên Mẫu Thương, Kị tu tạo/động thổ hay kết luận ngày. Quyển 10 vẫn chưa có
+        phép cân và ngoại lệ toàn ngày.
+      </p>
+    </div>
+  );
+}
+
 /** Original bilingual source-cell disagreement, NOT a wedding-day judgement. */
 export function ChungCuGioiHanBatTuongQ4({
   chungCu,
@@ -588,6 +641,7 @@ export function TraChungCuNguonQ11TheoNgay({ muc }: { muc: readonly MucNguonQ11[
               khớp;
               {ketQua.soMucChuaCoCrosswalk} mục chưa có crosswalk.
             </p>
+            <ChungCuPhuChuThoVuongNguyetBieuQ20Q31 chungCu={ketQua.phuChuThoVuongNguyetBieu} />
             {ketQua.maKhoanQ10BiChanNguon.length > 0 && (
               <p>
                 Một số khoản Phô chú Q10 vẫn bị chặn nguồn; việc này không có nghĩa các khoản ấy áp

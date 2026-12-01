@@ -1,3 +1,4 @@
+import type { ChungCuPhuChuThoVuongQ20Q31 } from '../evaluation/q11-after-earth-four-month-month-table';
 import { GioiHanNguonBatTuongQ4TheoNgay } from '../factors/q4-bat-tuong-12-original-han-months';
 import { ChungCuRanhSauThoVuongQ5 } from '../factors/q5-mau-thuong-after-earth-source';
 import { BadRequestException, Controller, Get, Query } from '@nestjs/common';
@@ -112,6 +113,8 @@ export interface ChungCuNgayNguonQ11CongKhai {
     duocKetLuanNgay: false;
   }[];
   soMucChuaCoCrosswalk: number;
+  /** Source-only 12 month HEADINGS, not date-specific Q11 Ji. */
+  phuChuThoVuongNguyetBieu: Readonly<ChungCuPhuChuThoVuongQ20Q31>;
   chiTietMucDaChon: ChiTietChungCuMucCongKhaiQ11 | null;
   /** Canonical three-axis outcome, NEVER inferred from raw Yi/Ji counters. */
   ketQuaLuanSachTheoMuc: KetQuaLuanHiepKy | null;
@@ -550,6 +553,7 @@ export class ChungCuNguonQ11CongKhaiController {
       mucCoKhoangTiet,
       mucDaKhoaTronNguonQ11,
       soMucChuaCoCrosswalk: entry.soMucChuaCoQuyTacNguon,
+      phuChuThoVuongNguyetBieu: entry.phuChuThoVuongNguyetBieu,
       chiTietMucDaChon,
       ketQuaLuanSachTheoMuc,
       maKhoanQ10BiChanNguon: MUC_NGUON_PHO_CHU_Q10.filter(
