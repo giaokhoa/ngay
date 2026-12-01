@@ -48,6 +48,10 @@ import {
   chungNhanViTriGocQ4ChoQuanSuQ11,
   type ViTriGocQuanSuQ4,
 } from './q11-military-q4-position-witness';
+import {
+  doiChieuChiMuaMauThuongQ5,
+  type ChiTheoMuaMauThuongQ5,
+} from './q11-q5-mau-thuong-seasonal-position';
 
 /**
  * ONE generic whole-section compiler for the original Q11 source clauses.
@@ -2234,6 +2238,8 @@ export type MenhDeDaDoiChieuGocQ11 = MenhDeGocQ11 & {
   ketQuaDieuKien: KetQuaDieuKienNguon;
   /** Only for 兵福/兵寶: Q4 position is verifiable; Q11 military Yi remains UNKNOWN. */
   viTriNguonQ4?: Readonly<ViTriGocQuanSuQ4>;
+  /** Narrow Q5 four-season branch position only, never Q11 Yi. */
+  chiMuaNguonMauThuongQ5?: Readonly<ChiTheoMuaMauThuongQ5>;
 };
 
 export interface ChungNhanTronMenhDeNguonQ11 {
@@ -3808,9 +3814,14 @@ function chungNhanDieuKien(
       ),
     };
   }
+  const chiMuaNguonMauThuongQ5 =
+    item.maYeuTo === MaYeuTo.MAU_THUONG && item.chuHan === '母倉'
+      ? doiChieuChiMuaMauThuongQ5(context)
+      : undefined;
   const known = chungNhanDungYeuToNguon(item.maYeuTo, context);
   return {
     ...item,
+    ...(chiMuaNguonMauThuongQ5 ? { chiMuaNguonMauThuongQ5 } : {}),
     ketQuaDieuKien: docBieuThucDieuKienNguon(
       { loai: 'YEU_TO', ma: item.maYeuTo },
       {
