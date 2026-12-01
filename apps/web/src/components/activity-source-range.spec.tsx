@@ -23,6 +23,34 @@ describe('D5 shared source-only J1↔J2 entry, legacy remains but cannot claim a
     expect(html).not.toContain('ngày đề xuất');
     expect(html).not.toContain('Ngày tốt nhất');
   });
+  it('opens the multi-month source mode from a cross-month deep link, never a good-day list', () => {
+    const html = renderToStaticMarkup(
+      <MemoryRouter
+        initialEntries={[
+          '/chon-ngay?maMucNguon=Q11%3ASECTION_51&tuNgay=2028-02-28&denNgay=2028-03-02',
+        ]}
+      >
+        <TraChungCuTheoViecTrongKhoang />
+      </MemoryRouter>,
+    );
+    expect(html).toContain('type="checkbox" checked=""');
+    expect(html).toContain('Tối đa 366 ngày liên tục');
+    expect(html).toContain('Không cần ngày sinh');
+    expect(html).not.toContain('Ngày tốt nhất');
+  });
+
+  it('explicit source-only deep link preserves the multi-month mode even inside one month', () => {
+    const html = renderToStaticMarkup(
+      <MemoryRouter
+        initialEntries={['/chon-ngay?traNhieuThang=1&tuNgay=2026-12-01&denNgay=2026-12-02']}
+      >
+        <TraChungCuTheoViecTrongKhoang />
+      </MemoryRouter>,
+    );
+    expect(html).toContain('type="checkbox" checked=""');
+    expect(html).toContain('Tối đa 366 ngày liên tục');
+  });
+
   it('wraps the old route with shared lookup without removing legacy fallback', () => {
     const html = renderToStaticMarkup(
       <MemoryRouter initialEntries={['/chon-ngay']}>
