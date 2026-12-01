@@ -232,6 +232,13 @@ export function TraChungCuTheoViecTrongKhoang() {
                   Dấu vết Nên gốc khớp: {row.chungCuNguon.soDieuKienNenNguonKhop} · Kị gốc khớp:{' '}
                   {row.chungCuNguon.soDieuKienKyNguonKhop}
                 </span>
+                <span>
+                  Quyển 11: đã đối chiếu văn bản 73/73 mục, nhưng chỉ xác minh đầy đủ điều kiện theo
+                  ngày {row.chungCuNguon.trangThaiNguonNgayPC01.soMucQ11DaKhoaDieuKienTrongNgay}/73
+                  mục. Còn{' '}
+                  {row.chungCuNguon.trangThaiNguonNgayPC01.soMucQ11ChuaKhoaDieuKienTrongNgay} mục
+                  chưa đủ điều kiện; đây không phải số ngày tốt.
+                </span>
                 <strong>Chưa đủ chứng cứ kết luận</strong>
               </li>
             ))}

@@ -16,6 +16,14 @@ export interface TrangChungCuNguonQ11Api {
     phamVi: 'CHUNG_CU_NGUON_CHUA_DU_PHO_CHU';
     /** Match counts of raw Yi/Ji clause witnesses, NEVER a day score. */
     chungCuNguon: {
+      trangThaiNguonNgayPC01: {
+        soMucQ11DaKhoaVanBan: 73;
+        soMucQ11DaKhoaDieuKienTrongNgay: number;
+        soMucQ11ChuaKhoaDieuKienTrongNgay: number;
+        soMenhDeGocChuaKhoaDieuKienTrongNgay: number;
+        daKhoaCanCatHungVaNgoaiLeQ10: false;
+        duocQuyetDinhChuNenKy: false;
+      };
       soDieuKienNenNguonKhop: number;
       soDieuKienKyNguonKhop: number;
       lyDoChan: readonly string[];
@@ -105,6 +113,26 @@ export async function layTrangChungCuNguonQ11(
         row.chungCuNguon.soDieuKienNenNguonKhop < 0 ||
         !Number.isInteger(row.chungCuNguon.soDieuKienKyNguonKhop) ||
         row.chungCuNguon.soDieuKienKyNguonKhop < 0 ||
+        !row.chungCuNguon.trangThaiNguonNgayPC01 ||
+        row.chungCuNguon.trangThaiNguonNgayPC01.soMucQ11DaKhoaVanBan !== 73 ||
+        !Number.isInteger(
+          row.chungCuNguon.trangThaiNguonNgayPC01.soMucQ11DaKhoaDieuKienTrongNgay,
+        ) ||
+        !Number.isInteger(
+          row.chungCuNguon.trangThaiNguonNgayPC01.soMucQ11ChuaKhoaDieuKienTrongNgay,
+        ) ||
+        row.chungCuNguon.trangThaiNguonNgayPC01.soMucQ11DaKhoaDieuKienTrongNgay < 0 ||
+        row.chungCuNguon.trangThaiNguonNgayPC01.soMucQ11ChuaKhoaDieuKienTrongNgay < 0 ||
+        row.chungCuNguon.trangThaiNguonNgayPC01.soMucQ11DaKhoaDieuKienTrongNgay +
+          row.chungCuNguon.trangThaiNguonNgayPC01.soMucQ11ChuaKhoaDieuKienTrongNgay !==
+          73 ||
+        !Number.isInteger(
+          row.chungCuNguon.trangThaiNguonNgayPC01.soMenhDeGocChuaKhoaDieuKienTrongNgay,
+        ) ||
+        row.chungCuNguon.trangThaiNguonNgayPC01.soMenhDeGocChuaKhoaDieuKienTrongNgay <
+          row.chungCuNguon.trangThaiNguonNgayPC01.soMucQ11ChuaKhoaDieuKienTrongNgay ||
+        row.chungCuNguon.trangThaiNguonNgayPC01.daKhoaCanCatHungVaNgoaiLeQ10 !== false ||
+        row.chungCuNguon.trangThaiNguonNgayPC01.duocQuyetDinhChuNenKy !== false ||
         row.chungCuNguon.duocKetLuanNgay !== false ||
         !Array.isArray(row.chungCuNguon.lyDoChan) ||
         !row.chungCuNguon.lyDoChan.includes('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE'),
