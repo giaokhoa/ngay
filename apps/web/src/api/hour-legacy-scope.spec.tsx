@@ -28,10 +28,12 @@ const makePayload = (hours: unknown, scope = 'LEGACY_RULES_NOT_FULL_HIEP_KY_PHO_
   gio: hours,
 });
 function stubResult(data: unknown) {
-  const fetchMock = vi.fn(async (_url: string, _input: unknown) => ({
-    ok: true,
-    json: async () => data,
-  }));
+  const fetchMock = vi.fn(async (url: string, input: unknown) => {
+    if (!url.startsWith('/date-selection/chi-tiet?') || !input) {
+      throw new Error('Invalid hourly route');
+    }
+    return { ok: true, json: async () => data };
+  });
   vi.stubGlobal('fetch', fetchMock);
   return fetchMock;
 }
