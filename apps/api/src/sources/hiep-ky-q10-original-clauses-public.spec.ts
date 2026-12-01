@@ -40,6 +40,26 @@ describe('D8: one pinned Hán Q10 clause source lookup, NOT a full Q10 annotatio
         expect(got.chiTietSaiKhac?.anchorHan).toBe(
           laySaiKhacNguonHan('Q10_PHO_CHU_PC23_VIET_OMISSION')?.anchorHan,
         );
+      } else if (i === 30) {
+        expect(got.tinhTrangBanViet).toBe('BI_LUOC_CAP_THANG_BAY_PC31');
+        expect(got.trangVietDinhVi).toBe(837);
+        expect(got.chiTietSaiKhac).toMatchObject({
+          ma: 'Q10_PHO_CHU_PC31_VIET_THIEU_THANG_BAY_MAU_THAN',
+          loai: 'VIET_HAN_NOI_DUNG',
+          quyen: 10,
+          anchorHan: 'KR3g0051_WYG_010-77a',
+          banViet: 'BAY_CAP_THIEU_THANG_BAY_MAU_THAN',
+          tapVietKhaoSat: 1,
+          trangInVietDaKhaoSat: [837, 838],
+          trangPdfVietDaKhaoSat: [844, 845],
+          capThieuChinhXac: '七月戊申',
+          soCapHan: 8,
+          soCapViet: 7,
+          chinhSach: 'KHONG_TU_THEM_CAP_VIET_HOAC_TUYEN_BO_PHO_CHU_PC31',
+          duocPhepPhoChu: false,
+          duocKetLuanNgay: false,
+        });
+        expect(got.chiTietSaiKhac?.ma).toBe(clause.saiKhacIds?.[0]);
       } else {
         expect(got.tinhTrangBanViet).toBe('DA_DINH_VI_CHUA_DU_ORACLE');
         expect(got.trangVietDinhVi).toBe(clause.trangViet);

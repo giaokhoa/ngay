@@ -17,6 +17,18 @@ describe('Hán source discrepancy registry', () => {
     }
   });
 
+  it('Q10 PC31 exact seventh-month Mậu Thân omission is not patched into Việt p837', () => {
+    expect(laySaiKhacNguonHan('Q10_PHO_CHU_PC31_VIET_THIEU_THANG_BAY_MAU_THAN')).toMatchObject({
+      loai: 'VIET_HAN_NOI_DUNG',
+      quyen: 10,
+      muc: '鋪註條例・第31款',
+      anchorHan: 'KR3g0051_WYG_010-77a',
+    });
+    expect(laySaiKhacNguonHan('Q10_PHO_CHU_PC31_VIET_THIEU_THANG_BAY_MAU_THAN')?.moTa).toContain(
+      'BẢY cặp',
+    );
+  });
+
   it('registers Hán-only Q10 PC23 without fabricating the omitted Việt translation', () => {
     expect(laySaiKhacNguonHan('Q10_PHO_CHU_PC23_VIET_OMISSION')).toMatchObject({
       loai: 'VIET_HAN_NOI_DUNG',

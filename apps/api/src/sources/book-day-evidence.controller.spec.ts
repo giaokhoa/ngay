@@ -39,6 +39,7 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     expect(result.duocKetLuanNgay).toBe(false);
     expect(result.soMucChuaCoCrosswalk).toBe(35);
     expect(result.maKhoanQ10BiChanNguon).toContain('Q10:PHO_CHU_23');
+    expect(result.maKhoanQ10BiChanNguon).toContain('Q10:PHO_CHU_31');
     expect(result.chiTietMucDaChon).toBeNull();
     expect(result.ketQuaLuanSachTheoMuc).toBeNull();
     expect(

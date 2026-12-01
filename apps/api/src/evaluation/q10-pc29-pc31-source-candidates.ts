@@ -7,7 +7,11 @@ import {
   type LichThangAmNguon,
   type ThangAmDuongLich,
 } from '../calendar/lunar-month';
-import { DIEU_LE_PHO_CHU_Q10, MUC_NGUON_PHO_CHU_Q10 } from '../sources/hiep-ky-q10-pho-chu';
+import {
+  CAP_NGAY_PC31_BAN_VIET,
+  DIEU_LE_PHO_CHU_Q10,
+  MUC_NGUON_PHO_CHU_Q10,
+} from '../sources/hiep-ky-q10-pho-chu';
 import { NGAY_TUE_BAC_TRUC_TRAN_Q4 } from './q4-yem-special-days';
 
 /**
@@ -47,6 +51,9 @@ export interface UngVienNgayPC29PC31 {
   pc31: {
     /** Matching DAY Can-Chi only, not a matching LUNAR month/day pair. */
     cacCapChiTrungCanChiNgay: readonly string[];
+    /** Verified Vietnamese p837 has SEVEN rows, omitting Hán 七月戊申. */
+    cacCapChiTrungCanChiNgayTrongCaHaiBan: readonly string[];
+    saiKhacVietHan: 'VIET_7_CAP_THIEU_THANG_BAY_MAU_THAN_HAN_8_CAP';
     vanTuNguyenBan: '九月辛夘';
     thangAm: 'CHUA_CO_CHUNG_CU_THANG_AM_VA_THANG_NHUAN';
     ducHopXaNguyen: 'CHUA_CO_ORACLE_DONG_HOI';
@@ -102,6 +109,10 @@ export function doiChieuUngVienNguonPC29PC31TheoNgay(
     },
     pc31: {
       cacCapChiTrungCanChiNgay,
+      cacCapChiTrungCanChiNgayTrongCaHaiBan: cacCapChiTrungCanChiNgay.filter((han) =>
+        CAP_NGAY_PC31_BAN_VIET.some((v) => v.doiChieuHan === han),
+      ),
+      saiKhacVietHan: 'VIET_7_CAP_THIEU_THANG_BAY_MAU_THAN_HAN_8_CAP',
       vanTuNguyenBan: '九月辛夘',
       thangAm: 'CHUA_CO_CHUNG_CU_THANG_AM_VA_THANG_NHUAN',
       ducHopXaNguyen: 'CHUA_CO_ORACLE_DONG_HOI',
@@ -128,6 +139,9 @@ export interface UngVienThangAmThienVanPC31 {
   cacCapTrungCanChiNgay: readonly string[];
   /** Filtered by modern HKO-compatible NON-LEAP month ordinal only, not Q10 book-approved Yi/Ji. */
   cacCapTrungUngVienThangHienDai: readonly string[];
+  /** Only textual pairs present in BOTH independently read editions. */
+  cacCapTrungUngVienThangHienDaiTrongCaHaiBan: readonly string[];
+  saiKhacVietHan: 'VIET_7_CAP_THIEU_THANG_BAY_MAU_THAN_HAN_8_CAP';
   coTheXetPhepThangLichHienDai: boolean;
   tinhTrangThangNguonQ10: 'CHUA_CHUNG_NHAN_THANG_GOC_Q10_DAC_BIET_THANG_NHUAN';
   tinhTrangDucHopXaNguyen: 'CHUA_CO_ORACLE_DONG_HOI';
@@ -150,7 +164,10 @@ function kiemTraNguonPC31KhongTuMo(): void {
     clause.trangViet !== 837 ||
     clause.nguyenVanHan !== han ||
     witness?.ma !== clause.ma ||
-    witness.trangThai !== 'DA_DOI_CHIEU_VIET_HAN'
+    witness.trangThai !== 'BI_CHAN_NGUON' ||
+    witness.saiKhacIds?.[0] !== 'Q10_PHO_CHU_PC31_VIET_THIEU_THANG_BAY_MAU_THAN' ||
+    CAP_NGAY_PC31_BAN_VIET.length !== 7 ||
+    CAP_NGAY_PC31_BAN_VIET.some((x) => x.soThang === 7)
   )
     throw new Error(
       'Q10 PC31: tám cặp tháng CanChi hoặc điều kiện Đức/Xá/Nguyện không khớp nguyên thư',
@@ -184,6 +201,10 @@ export function doiChieuPC31UngVienThangAmThienVan(
     thangAmHienDai,
     cacCapTrungCanChiNgay: dayMatches.map((x) => x.han),
     cacCapTrungUngVienThangHienDai: monthCandidates,
+    cacCapTrungUngVienThangHienDaiTrongCaHaiBan: monthCandidates.filter((han) =>
+      CAP_NGAY_PC31_BAN_VIET.some((v) => v.doiChieuHan === han),
+    ),
+    saiKhacVietHan: 'VIET_7_CAP_THIEU_THANG_BAY_MAU_THAN_HAN_8_CAP',
     coTheXetPhepThangLichHienDai:
       thangAmHienDai.thang !== null && thangAmHienDai.laThangNhuan === false,
     tinhTrangThangNguonQ10: 'CHUA_CHUNG_NHAN_THANG_GOC_Q10_DAC_BIET_THANG_NHUAN',

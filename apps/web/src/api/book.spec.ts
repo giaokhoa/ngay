@@ -107,7 +107,7 @@ describe('Public book catalog API client', () => {
       q10: {
         soKhoanGoc: 31,
         soKhoanDaCoOracleDayDu: 0,
-        maKhoanBiChanNguon: ['Q10:PHO_CHU_23'],
+        maKhoanBiChanNguon: ['Q10:PHO_CHU_23', 'Q10:PHO_CHU_31'],
       },
       muc: Array.from({ length: 73 }, (_, i) => ({
         so: i + 1,
@@ -128,6 +128,7 @@ describe('Public book catalog API client', () => {
     expect(result.soRuleCoPhepDocTrongCode).toBe(1);
     expect(result.muc).toHaveLength(73);
     expect(result.q10.maKhoanBiChanNguon).toContain('Q10:PHO_CHU_23');
+    expect(result.q10.maKhoanBiChanNguon).toContain('Q10:PHO_CHU_31');
     expect(result).not.toHaveProperty('ngayTot');
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(fetchMock.mock.calls[0]?.[0]).toBe('/book/volumes/11/code-evidence-audit');

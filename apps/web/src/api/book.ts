@@ -128,6 +128,66 @@ export function kiemTraSaiKhacPhoChuPC23(row: unknown): row is SaiKhacPhoChuPC23
   );
 }
 
+/** Q10 PC31 source conflict: EXACT Hán eight-pair verse vs SEVEN Vietnamese p837 pairs. */
+export interface SaiKhacPhoChuPC31Api {
+  ma: 'Q10_PHO_CHU_PC31_VIET_THIEU_THANG_BAY_MAU_THAN';
+  loai: 'VIET_HAN_NOI_DUNG';
+  quyen: 10;
+  anchorHan: 'KR3g0051_WYG_010-77a';
+  banViet: 'BAY_CAP_THIEU_THANG_BAY_MAU_THAN';
+  tapVietKhaoSat: 1;
+  trangInVietDaKhaoSat: readonly [837, 838];
+  trangPdfVietDaKhaoSat: readonly [844, 845];
+  capThieuChinhXac: '七月戊申';
+  soCapHan: 8;
+  soCapViet: 7;
+  chinhSach: 'KHONG_TU_THEM_CAP_VIET_HOAC_TUYEN_BO_PHO_CHU_PC31';
+  duocPhepPhoChu: false;
+  duocKetLuanNgay: false;
+}
+
+export const HAN_PC31_NGUYEN_THU_GOC =
+  '二月甲戌四月丙申六月甲子七月戊申八月庚辰九月辛夘十月甲子十二月甲子徳合與赦願所㑹之辰諸事不忌';
+
+export function kiemTraSaiKhacPhoChuPC31(row: unknown): row is SaiKhacPhoChuPC31Api {
+  if (!row || typeof row !== 'object' || Array.isArray(row)) return false;
+  const data = row as Record<string, unknown>;
+  const keys = [
+    'ma',
+    'loai',
+    'quyen',
+    'anchorHan',
+    'banViet',
+    'tapVietKhaoSat',
+    'trangInVietDaKhaoSat',
+    'trangPdfVietDaKhaoSat',
+    'capThieuChinhXac',
+    'soCapHan',
+    'soCapViet',
+    'chinhSach',
+    'duocPhepPhoChu',
+    'duocKetLuanNgay',
+  ];
+  return (
+    Object.keys(data).length === keys.length &&
+    Object.keys(data).every((k) => keys.includes(k)) &&
+    data.ma === 'Q10_PHO_CHU_PC31_VIET_THIEU_THANG_BAY_MAU_THAN' &&
+    data.loai === 'VIET_HAN_NOI_DUNG' &&
+    data.quyen === 10 &&
+    data.anchorHan === 'KR3g0051_WYG_010-77a' &&
+    data.banViet === 'BAY_CAP_THIEU_THANG_BAY_MAU_THAN' &&
+    data.tapVietKhaoSat === 1 &&
+    JSON.stringify(data.trangInVietDaKhaoSat) === JSON.stringify([837, 838]) &&
+    JSON.stringify(data.trangPdfVietDaKhaoSat) === JSON.stringify([844, 845]) &&
+    data.capThieuChinhXac === '七月戊申' &&
+    data.soCapHan === 8 &&
+    data.soCapViet === 7 &&
+    data.chinhSach === 'KHONG_TU_THEM_CAP_VIET_HOAC_TUYEN_BO_PHO_CHU_PC31' &&
+    data.duocPhepPhoChu === false &&
+    data.duocKetLuanNgay === false
+  );
+}
+
 /** Verbatim pinned Hán Q10 30 凡 + final exception; NOT runnable annotation rules. */
 export interface NguyenVanHanQ10Api {
   quyen: 10;
@@ -136,8 +196,9 @@ export interface NguyenVanHanQ10Api {
   trangHan: readonly string[];
   nguyenVanHan: string;
   trangVietDinhVi: number | null;
-  tinhTrangBanViet: 'BI_LUOC_KHOAN_PC23' | 'DA_DINH_VI_CHUA_DU_ORACLE';
-  chiTietSaiKhac: SaiKhacPhoChuPC23Api | null;
+  tinhTrangBanViet:
+    'BI_LUOC_KHOAN_PC23' | 'BI_LUOC_CAP_THANG_BAY_PC31' | 'DA_DINH_VI_CHUA_DU_ORACLE';
+  chiTietSaiKhac: SaiKhacPhoChuPC23Api | SaiKhacPhoChuPC31Api | null;
   phamVi: 'NGUYEN_VAN_HAN_Q10_CHUA_ORACLE_PHO_CHU_31_KHOAN';
   duocPhepPhoChu: false;
   duocKetLuanNgay: false;
@@ -157,6 +218,7 @@ export async function layNguyenVanHanQ10(
     throw new Error('Không tải được nguyên văn Hán Q10 (HTTP ' + response.status + ')');
   const data = (await response.json()) as NguyenVanHanQ10Api;
   const pc23 = maKhoan === 'Q10:PHO_CHU_23';
+  const pc31 = maKhoan === 'Q10:PHO_CHU_31';
   if (
     data.quyen !== 10 ||
     data.maKhoan !== maKhoan ||
@@ -173,11 +235,17 @@ export async function layNguyenVanHanQ10(
         data.nguyenVanHan === HAN_PC23_NGUYEN_THU_GOC &&
         JSON.stringify(data.trangHan) === JSON.stringify(['WYG_010-76a']) &&
         kiemTraSaiKhacPhoChuPC23(data.chiTietSaiKhac)
-      : data.tinhTrangBanViet === 'DA_DINH_VI_CHUA_DU_ORACLE' &&
-        data.chiTietSaiKhac === null &&
-        Number.isInteger(data.trangVietDinhVi) &&
-        data.trangVietDinhVi! >= 835 &&
-        data.trangVietDinhVi! <= 837) ||
+      : pc31
+        ? data.tinhTrangBanViet === 'BI_LUOC_CAP_THANG_BAY_PC31' &&
+          data.trangVietDinhVi === 837 &&
+          data.nguyenVanHan === HAN_PC31_NGUYEN_THU_GOC &&
+          JSON.stringify(data.trangHan) === JSON.stringify(['WYG_010-77a']) &&
+          kiemTraSaiKhacPhoChuPC31(data.chiTietSaiKhac)
+        : data.tinhTrangBanViet === 'DA_DINH_VI_CHUA_DU_ORACLE' &&
+          data.chiTietSaiKhac === null &&
+          Number.isInteger(data.trangVietDinhVi) &&
+          data.trangVietDinhVi! >= 835 &&
+          data.trangVietDinhVi! <= 837) ||
     (data.so === 31
       ? !data.nguyenVanHan?.startsWith('二月甲戌')
       : !data.nguyenVanHan?.startsWith('凡'))

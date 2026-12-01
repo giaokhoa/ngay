@@ -42,6 +42,11 @@ describe('Q10 鋪註條例 — inventory exact Việt T1 p835–837 / Hán WYG_0
         expect(muc.thamChieu.map((ref) => ref.loaiNguon)).toEqual(['HAN_BAN']);
         expect(muc.saiKhacIds).toEqual(['Q10_PHO_CHU_PC23_VIET_OMISSION']);
         expect(muc.lyDoChan).toContain('bản Việt Tập I p837 lược');
+      } else if (muc.ma === 'Q10:PHO_CHU_31') {
+        expect(muc.trangThai).toBe('BI_CHAN_NGUON');
+        expect(muc.thamChieu.map((x) => x.loaiNguon)).toEqual(['BAN_VIET', 'HAN_BAN']);
+        expect(muc.saiKhacIds).toEqual(['Q10_PHO_CHU_PC31_VIET_THIEU_THANG_BAY_MAU_THAN']);
+        expect(muc.lyDoChan).toContain('tháng bảy Mậu Thân');
       } else {
         expect(muc.trangThai).toBe('DA_DOI_CHIEU_VIET_HAN');
         expect(muc.thamChieu.map((ref) => ref.loaiNguon)).toEqual(['BAN_VIET', 'HAN_BAN']);

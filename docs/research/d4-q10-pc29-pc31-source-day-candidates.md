@@ -24,3 +24,5 @@
 **Trạng thái:** Tiến độ source-day evidence và bảo vệ hợp đồng; **D4, D5, D6 gate vẫn chưa đạt**.
 
 **Cập nhật 01/12/2026 — tháng âm hiện đại chỉ làm ứng viên PC31, không phải phép giải Kị:** [Tám cặp tháng–Can Chi gốc Q10 WYG_010-77a + số tháng Sóc–Đông chí hiện đại](d4-q10-pc31-lunar-candidate-bridge-not-book-verdict.md) nay có phép `doiChieuPC31UngVienThangAmThienVan` **tùy gọi**, không sửa phép Tuế Bạc/Trục Trận PC29–30, không thay `phạm vi` nguồn và không lặng lẽ mở quyền `諸事不忌`. Tháng nhuận luôn chưa khóa theo nguyên thư; Đức Hợp/Xá/Nguyện chưa có oracle. **Q10 0/31** full-day phép cân.
+
+**Sai khác nguồn mới xem trực tiếp 01/12/2026:** [Bản Hán khoản 31 có 8 cặp, bản Việt in p837/PDF844 chỉ có 7](d4-q10-pc31-seven-eight-bilingual-discrepancy.md), lược **tháng bảy Mậu Thân** (`七月戊申`). Các dòng ở trên là tám cặp **Hán**, tuyệt đối không được chú thích là tám cặp hai bản đồng nhất. Q10 PC31 nguồn song bản `BI_CHAN_NGUON`, không phô chú hay xóa Kị.
