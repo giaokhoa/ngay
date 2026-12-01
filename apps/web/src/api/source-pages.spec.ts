@@ -28,6 +28,24 @@ function sample(conTro?: string) {
           soMucQ11DaKhoaDieuKienTrongNgay: 37,
           soMucQ11ChuaKhoaDieuKienTrongNgay: 36,
           soMenhDeGocChuaKhoaDieuKienTrongNgay: 66,
+          soNhomMenhDeGocChuaKhoa: 25,
+          namNhomMenhDeGocChuaKhoaXuatHienNhieu: [
+            ['土王用事後', 'THO_VUONG', 15],
+            ['母倉', 'YEU_TO', 4],
+            ['臨日', 'CHUA_KHOA', 4],
+            ['兵吉', 'CHUA_KHOA', 3],
+            ['兵寶', 'CHUA_KHOA', 3],
+          ].map(([chuHan, loai, count]) => ({
+            chuHan,
+            loai,
+            soLanChuaKhoa: Number(count),
+            soMucLienQuan: Number(count),
+            mucLienQuan: Array.from({ length: Number(count) }, (_, i) => ({
+              maMucNguon: 'Q11:SECTION_' + String(i + 1).padStart(2, '0'),
+              trangHanMoDau: '16a',
+              trangViet: 853,
+            })),
+          })),
           daKhoaCanCatHungVaNgoaiLeQ10: false,
           duocQuyetDinhChuNenKy: false,
         },
@@ -79,6 +97,10 @@ describe('D5 web source pagination only; no good-day selection', () => {
       soMucQ11DaKhoaVanBan: 73,
       soMucQ11DaKhoaDieuKienTrongNgay: 37,
       soMucQ11ChuaKhoaDieuKienTrongNgay: 36,
+      soNhomMenhDeGocChuaKhoa: 25,
+      namNhomMenhDeGocChuaKhoaXuatHienNhieu: expect.arrayContaining([
+        expect.objectContaining({ chuHan: '土王用事後', soMucLienQuan: 15 }),
+      ]),
       daKhoaCanCatHungVaNgoaiLeQ10: false,
       duocQuyetDinhChuNenKy: false,
     });
@@ -198,6 +220,16 @@ describe('D5 web source pagination only; no good-day selection', () => {
       },
       (r: ReturnType<typeof sample>) => {
         r.dong[1]!.chungCuNguon.trangThaiNguonNgayPC01.daKhoaCanCatHungVaNgoaiLeQ10 = true;
+      },
+      (r: ReturnType<typeof sample>) => {
+        r.dong[1]!.chungCuNguon.trangThaiNguonNgayPC01.soNhomMenhDeGocChuaKhoa = 0;
+      },
+      (r: ReturnType<typeof sample>) => {
+        r.dong[1]!.chungCuNguon.trangThaiNguonNgayPC01.namNhomMenhDeGocChuaKhoaXuatHienNhieu[0]!.soMucLienQuan = 99;
+      },
+      (r: ReturnType<typeof sample>) => {
+        r.dong[1]!.chungCuNguon.trangThaiNguonNgayPC01.namNhomMenhDeGocChuaKhoaXuatHienNhieu[0]!.mucLienQuan[0]!.maMucNguon =
+          'Q11:SECTION_74';
       },
     ]) {
       const forged = sample();

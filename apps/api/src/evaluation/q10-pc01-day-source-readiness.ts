@@ -15,11 +15,39 @@ export interface MucQ11ChuaKhoaNgayPC01 {
   trangThai: Exclude<TrangThaiMenhDeNguonQ11, 'DA_KHOA_MENH_DE_TRONG_NGAY'>;
   soMenhDeChuaKhoa: number;
 }
+/** Group by EXACT Hán glyphs and original Q11 predicate kind, not by
+ * translated names or UI IDs; these are missing source predicates, NOT Ji.
+ * The groups are ordered by frequency only for RESEARCH PRIORITIZATION;
+ * NEVER sort or recommend dates by this ordering. */
+export interface NhomMenhDeQ11ChuaKhoa {
+  chuHan: string;
+  loai:
+    | 'YEU_TO'
+    | 'TRUC'
+    | 'CAN_NGAY'
+    | 'CHI_NGAY'
+    | 'NGAY_AM'
+    | 'THO_VUONG'
+    | 'CHUA_KHOA'
+    | 'VA'
+    | 'HOAC';
+  soLanChuaKhoa: number;
+  soMucLienQuan: number;
+  mucLienQuan: readonly {
+    maMucNguon: string;
+    trangHanMoDau: string;
+    trangViet: number;
+  }[];
+}
+
 export interface TrangThaiNguonNgayPC01 {
   soMucQ11DaKhoaVanBan: 73;
   soMucQ11DaKhoaDieuKienTrongNgay: number;
   soMucQ11ChuaKhoaDieuKienTrongNgay: number;
   soMenhDeGocChuaKhoaDieuKienTrongNgay: number;
+  /** Exact Hán source blockers, not a score/decision of any day. */
+  soNhomMenhDeGocChuaKhoa: number;
+  namNhomMenhDeGocChuaKhoaXuatHienNhieu: readonly NhomMenhDeQ11ChuaKhoa[];
   mucQ11ChuaKhoaDieuKienTrongNgay: readonly MucQ11ChuaKhoaNgayPC01[];
   /** Even a day with all 73 source predicates resolved needs Q10 balance. */
   duDieuKienQ11DeBatDauCanQ10: boolean;
@@ -35,6 +63,8 @@ export type TomTatNguonNgayPC01 = Pick<
   | 'soMucQ11DaKhoaDieuKienTrongNgay'
   | 'soMucQ11ChuaKhoaDieuKienTrongNgay'
   | 'soMenhDeGocChuaKhoaDieuKienTrongNgay'
+  | 'soNhomMenhDeGocChuaKhoa'
+  | 'namNhomMenhDeGocChuaKhoaXuatHienNhieu'
   | 'daKhoaCanCatHungVaNgoaiLeQ10'
   | 'duocQuyetDinhChuNenKy'
 >;
@@ -47,6 +77,8 @@ export function tomTatNguonNgayPC01(
     soMucQ11DaKhoaDieuKienTrongNgay: source.soMucQ11DaKhoaDieuKienTrongNgay,
     soMucQ11ChuaKhoaDieuKienTrongNgay: source.soMucQ11ChuaKhoaDieuKienTrongNgay,
     soMenhDeGocChuaKhoaDieuKienTrongNgay: source.soMenhDeGocChuaKhoaDieuKienTrongNgay,
+    soNhomMenhDeGocChuaKhoa: source.soNhomMenhDeGocChuaKhoa,
+    namNhomMenhDeGocChuaKhoaXuatHienNhieu: source.namNhomMenhDeGocChuaKhoaXuatHienNhieu,
     daKhoaCanCatHungVaNgoaiLeQ10: false,
     duocQuyetDinhChuNenKy: false,
   };
@@ -64,6 +96,15 @@ export function kiemTraNguonQ11TheoNgayTruocPC01(
   let soMucQ11DaKhoaDieuKienTrongNgay = 0;
   let soMenhDeGocChuaKhoaDieuKienTrongNgay = 0;
   const mucQ11ChuaKhoaDieuKienTrongNgay: MucQ11ChuaKhoaNgayPC01[] = [];
+  const nhomChuaKhoa = new Map<
+    string,
+    {
+      chuHan: string;
+      loai: NhomMenhDeQ11ChuaKhoa['loai'];
+      soLanChuaKhoa: number;
+      mucLienQuan: Map<string, NhomMenhDeQ11ChuaKhoa['mucLienQuan'][number]>;
+    }
+  >();
 
   for (let i = 0; i < 73; i++) {
     const muc = q11.theoMuc[i];
@@ -106,6 +147,28 @@ export function kiemTraNguonQ11TheoNgayTruocPC01(
       soMucQ11DaKhoaDieuKienTrongNgay++;
     } else {
       soMenhDeGocChuaKhoaDieuKienTrongNgay += unknown;
+      // No new calendar/factor pass: use the SAME unknown original clauses
+      // already attached to this Q11 section by the one-day source kernel.
+      for (const clause of clauses) {
+        if (clause.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU') continue;
+        const key = clause.loai + ':' + clause.chuHan;
+        let group = nhomChuaKhoa.get(key);
+        if (!group) {
+          group = {
+            chuHan: clause.chuHan,
+            loai: clause.loai,
+            soLanChuaKhoa: 0,
+            mucLienQuan: new Map(),
+          };
+          nhomChuaKhoa.set(key, group);
+        }
+        group.soLanChuaKhoa++;
+        group.mucLienQuan.set(id, {
+          maMucNguon: id,
+          trangHanMoDau: cert.trangHanMoDau,
+          trangViet: cert.trangViet,
+        });
+      }
       mucQ11ChuaKhoaDieuKienTrongNgay.push({
         maMucNguon: id,
         trangThai: cert.trangThai as MucQ11ChuaKhoaNgayPC01['trangThai'],
@@ -118,11 +181,42 @@ export function kiemTraNguonQ11TheoNgayTruocPC01(
   if (soMucQ11DaKhoaDieuKienTrongNgay + soMucQ11ChuaKhoaDieuKienTrongNgay !== 73) {
     throw new Error('Q10 PC01: mất mục nguồn Q11 trong lượt kiểm đủ ngày');
   }
+  const ordered = [...nhomChuaKhoa.values()]
+    .map((group): NhomMenhDeQ11ChuaKhoa => ({
+      chuHan: group.chuHan,
+      loai: group.loai,
+      soLanChuaKhoa: group.soLanChuaKhoa,
+      soMucLienQuan: group.mucLienQuan.size,
+      mucLienQuan: [...group.mucLienQuan.values()],
+    }))
+    .sort(
+      (a, b) =>
+        b.soMucLienQuan - a.soMucLienQuan ||
+        b.soLanChuaKhoa - a.soLanChuaKhoa ||
+        (a.chuHan < b.chuHan
+          ? -1
+          : a.chuHan > b.chuHan
+            ? 1
+            : a.loai < b.loai
+              ? -1
+              : a.loai > b.loai
+                ? 1
+                : 0),
+    );
+  if (
+    ordered.reduce((n, group) => n + group.soLanChuaKhoa, 0) !==
+    soMenhDeGocChuaKhoaDieuKienTrongNgay
+  ) {
+    throw new Error('Q10 PC01: nhóm mệnh đề chưa khóa không khớp tổng nguồn Q11');
+  }
+
   return {
     soMucQ11DaKhoaVanBan: 73,
     soMucQ11DaKhoaDieuKienTrongNgay,
     soMucQ11ChuaKhoaDieuKienTrongNgay,
     soMenhDeGocChuaKhoaDieuKienTrongNgay,
+    soNhomMenhDeGocChuaKhoa: ordered.length,
+    namNhomMenhDeGocChuaKhoaXuatHienNhieu: ordered.slice(0, 5),
     mucQ11ChuaKhoaDieuKienTrongNgay,
     duDieuKienQ11DeBatDauCanQ10: soMucQ11ChuaKhoaDieuKienTrongNgay === 0,
     daKhoaCanCatHungVaNgoaiLeQ10: false,

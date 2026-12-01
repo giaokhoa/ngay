@@ -21,6 +21,14 @@ export interface TrangChungCuNguonQ11Api {
         soMucQ11DaKhoaDieuKienTrongNgay: number;
         soMucQ11ChuaKhoaDieuKienTrongNgay: number;
         soMenhDeGocChuaKhoaDieuKienTrongNgay: number;
+        soNhomMenhDeGocChuaKhoa: number;
+        namNhomMenhDeGocChuaKhoaXuatHienNhieu: readonly {
+          chuHan: string;
+          loai: string;
+          soLanChuaKhoa: number;
+          soMucLienQuan: number;
+          mucLienQuan: readonly { maMucNguon: string; trangHanMoDau: string; trangViet: number }[];
+        }[];
         daKhoaCanCatHungVaNgoaiLeQ10: false;
         duocQuyetDinhChuNenKy: false;
       };
@@ -40,6 +48,10 @@ export interface TrangChungCuNguonQ11Api {
     };
   }[];
 }
+
+type NhomUi =
+  TrangChungCuNguonQ11Api['dong'][number]['chungCuNguon']['trangThaiNguonNgayPC01']['namNhomMenhDeGocChuaKhoaXuatHienNhieu'][number];
+type MucNhomUi = NhomUi['mucLienQuan'][number];
 
 const maQ11 = /^Q11:SECTION_(?:0[1-9]|[1-6]\d|7[0-3])$/;
 
@@ -131,6 +143,40 @@ export async function layTrangChungCuNguonQ11(
         ) ||
         row.chungCuNguon.trangThaiNguonNgayPC01.soMenhDeGocChuaKhoaDieuKienTrongNgay <
           row.chungCuNguon.trangThaiNguonNgayPC01.soMucQ11ChuaKhoaDieuKienTrongNgay ||
+        !Number.isInteger(row.chungCuNguon.trangThaiNguonNgayPC01.soNhomMenhDeGocChuaKhoa) ||
+        row.chungCuNguon.trangThaiNguonNgayPC01.soNhomMenhDeGocChuaKhoa < 0 ||
+        row.chungCuNguon.trangThaiNguonNgayPC01.soNhomMenhDeGocChuaKhoa >
+          row.chungCuNguon.trangThaiNguonNgayPC01.soMenhDeGocChuaKhoaDieuKienTrongNgay ||
+        !Array.isArray(
+          row.chungCuNguon.trangThaiNguonNgayPC01.namNhomMenhDeGocChuaKhoaXuatHienNhieu,
+        ) ||
+        row.chungCuNguon.trangThaiNguonNgayPC01.namNhomMenhDeGocChuaKhoaXuatHienNhieu.length !==
+          Math.min(5, row.chungCuNguon.trangThaiNguonNgayPC01.soNhomMenhDeGocChuaKhoa) ||
+        row.chungCuNguon.trangThaiNguonNgayPC01.namNhomMenhDeGocChuaKhoaXuatHienNhieu.some(
+          (group: NhomUi, j: number, groups: readonly NhomUi[]) =>
+            !group ||
+            typeof group.chuHan !== 'string' ||
+            !group.chuHan ||
+            typeof group.loai !== 'string' ||
+            !group.loai ||
+            !Number.isInteger(group.soLanChuaKhoa) ||
+            !Number.isInteger(group.soMucLienQuan) ||
+            group.soMucLienQuan < 1 ||
+            group.soLanChuaKhoa < group.soMucLienQuan ||
+            group.soMucLienQuan > 73 ||
+            (j > 0 && groups[j - 1]!.soMucLienQuan < group.soMucLienQuan) ||
+            !Array.isArray(group.mucLienQuan) ||
+            group.mucLienQuan.length !== group.soMucLienQuan ||
+            new Set(group.mucLienQuan.map((muc: MucNhomUi) => muc.maMucNguon)).size !==
+              group.soMucLienQuan ||
+            group.mucLienQuan.some(
+              (muc: MucNhomUi) =>
+                !maQ11.test(muc.maMucNguon) ||
+                !/^\d+[ab]$/.test(muc.trangHanMoDau) ||
+                !Number.isInteger(muc.trangViet) ||
+                muc.trangViet < 1,
+            ),
+        ) ||
         row.chungCuNguon.trangThaiNguonNgayPC01.daKhoaCanCatHungVaNgoaiLeQ10 !== false ||
         row.chungCuNguon.trangThaiNguonNgayPC01.duocQuyetDinhChuNenKy !== false ||
         row.chungCuNguon.duocKetLuanNgay !== false ||

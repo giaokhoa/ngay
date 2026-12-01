@@ -120,6 +120,16 @@ describe('D5 public Q11 evidence pages, common source route (no date selection)'
       { soMucQ11DaKhoaDieuKienTrongNgay: 73 },
       { soMucQ11ChuaKhoaDieuKienTrongNgay: -1 },
       { soMenhDeGocChuaKhoaDieuKienTrongNgay: 0 },
+      { soNhomMenhDeGocChuaKhoa: 0 },
+      { namNhomMenhDeGocChuaKhoaXuatHienNhieu: [] },
+      {
+        namNhomMenhDeGocChuaKhoaXuatHienNhieu: [
+          {
+            ...original.trangThaiNguonNgayPC01.namNhomMenhDeGocChuaKhoaXuatHienNhieu[0]!,
+            soMucLienQuan: 99,
+          },
+        ],
+      },
       { daKhoaCanCatHungVaNgoaiLeQ10: true },
       { duocQuyetDinhChuNenKy: true },
     ];
