@@ -29,3 +29,5 @@ Ba ô khác có chữ tên Thần giờ bị ngắt bởi bố cục Hán transc
 - Unit tests kiểm SHA file Hán đã ghim, đúng 5 headings, 60 chữ Hán có ngữ cảnh, 3 ô bố cục tách và 1 ô sai, các tình huống thay folio/trang, đảo/thiếu hàng, đổi marker, tự gán oracle. Cổng Nest startup và source-build fingerprint đều chứa ledger này.
 - Cộng với các batch trước: **12/60 hàng ngày** có nguồn Việt đã đọc chính xác, **144/720 ô nguồn hẹp** Thần giờ/Ngũ Bất Ngộ. Trong 10 hàng đầu đối chiếu Hán, có 2 ô bất đồng/thiếu tên Thần giờ trong transcript (Bính Dần–Tuất, Canh Ngọ–Dậu). Hai hàng còn lại là Kỷ Hợi/Nhâm Tý với sai khác transcript đã ghi riêng.
 - **Q10 0/31 full-day oracle**; Q32 còn 48/60 hàng chưa được kiểm đủ chi tiết, hai mục về giờ vi phân và vị trí vẫn blocked. Không lấy kết quả này làm giấy phép “giờ tốt”.
+
+**Bước kế tiếp (01/12/2026):** [Giáp Tuất–Mậu Dần, 5 hàng/60 ô nguồn](d2-q32-hours-11-15-source.md). Tổng D2.4 đã khóa **17 hàng / 204 ô** có chứng hẹp Thần giờ và Ngũ Bất Ngộ; phép chọn giờ vẫn blocked.
