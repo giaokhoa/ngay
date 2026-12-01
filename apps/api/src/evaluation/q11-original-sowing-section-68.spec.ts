@@ -88,7 +88,7 @@ const jie = [
   TietKhi.TIEU_HAN,
 ];
 
-describe('D4 Q11 §68 栽種 Trồng trọt: 13 Yi/21 Ji, independent 地火, 母倉 Q5 and 後 Thổ Vượng still UNKNOWN', () => {
+describe('D4 Q11 §68 栽種 Trồng trọt: 13 Yi/21 Ji, independent 地火; 母倉 Q5 source-negative only, AFTER Thổ Vượng UNKNOWN', () => {
   it('exact Vietnamese I p861/PDF868 and Hán WYG_011-24a; all 13 Yi/21 Ji and source grammar AFTER', () => {
     expect(source).toMatchObject({
       so: 68,
@@ -150,7 +150,7 @@ describe('D4 Q11 §68 栽種 Trồng trọt: 13 Yi/21 Ji, independent 地火, �
     expect(proof).not.toHaveProperty('ngayTot');
   });
 
-  it('720 month×60 CanChi: 地火 is separately named Q4 month-Yếm position, 月建/土府 different names at Q4 Kiến; 母倉 and 後 UNKNOWN', () => {
+  it('720 month×60 CanChi: 地火 is separately named Q4 month-Yếm position, 月建/土府 different names at Q4 Kiến; 母倉 negative-only or UNKNOWN; AFTER always UNKNOWN', () => {
     let yen = 0,
       fire = 0,
       kien = 0,
@@ -183,7 +183,10 @@ describe('D4 Q11 §68 栽種 Trồng trọt: 13 Yi/21 Ji, independent 地火, �
         expect(k('死氣')).toBe(truth(officer === ThapNhiTruc.DINH));
         expect(k('地火')).toBe(k('月厭'));
         expect(k('乙日')).toBe(truth(day.can === ThienCan.AT));
-        expect(proof.cacMenhDeNen[5]!.ketQuaDieuKien).toBe(unknown);
+        expect(proof.cacMenhDeNen[5]!.ketQuaDieuKien).toBe(
+          proof.cacMenhDeNen[5]!.chiMuaNguonMauThuongQ5!.ketQuaMenhDeNenQ11,
+        );
+        expect(proof.cacMenhDeNen[5]!.ketQuaDieuKien).not.toBe('KHOP_DIEU_KIEN');
         expect(k('土王用事後')).toBe(unknown);
         expect(proof.daKhoaToanBoMucQ11TrongNgay).toBe(false);
         expect(proof.duocKetLuanNgay).toBe(false);
@@ -198,7 +201,7 @@ describe('D4 Q11 §68 栽種 Trồng trọt: 13 Yi/21 Ji, independent 地火, �
     expect(at).toBe(72);
   }, 45000);
 
-  it('365 real dates have 67 bilingual Q11 source texts, but no §68 whole-day source proof (母倉 and AFTER Thổ Vượng)', () => {
+  it('365 real dates have 67 bilingual Q11 source texts, but no §68 whole-day source proof due independent AFTER Thổ Vượng', () => {
     let during = 0,
       outside = 0;
     for (let i = 0; i < 365; i++) {
@@ -210,7 +213,10 @@ describe('D4 Q11 §68 栽種 Trồng trọt: 13 Yi/21 Ji, independent 地火, �
       expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(73);
       expect(proof.cacMenhDeNen).toHaveLength(13);
       expect(proof.cacMenhDeKy).toHaveLength(21);
-      expect(proof.cacMenhDeNen[5]!.ketQuaDieuKien).toBe(unknown);
+      expect(proof.cacMenhDeNen[5]!.ketQuaDieuKien).toBe(
+        proof.cacMenhDeNen[5]!.chiMuaNguonMauThuongQ5!.ketQuaMenhDeNenQ11,
+      );
+      expect(proof.cacMenhDeNen[5]!.ketQuaDieuKien).not.toBe('KHOP_DIEU_KIEN');
       expect(proof.cacMenhDeKy[20]!.ketQuaDieuKien).toBe(unknown);
       expect(proof.daKhoaToanBoMucQ11TrongNgay).toBe(false);
       expect(proof.duocKetLuanNgay).toBe(false);
@@ -257,7 +263,10 @@ describe('D4 Q11 §68 栽種 Trồng trọt: 13 Yi/21 Ji, independent 地火, �
       const proof = both.theoViec!.chungNhanNguonQ11TheoNgay[i]!.chungNhan!;
       const raw = both.theoViec!.chiTietChungCuTheoNgay[i]!.mucNguon;
       expect(raw.chungNhanTronMenhDeNguon).toBe(proof);
-      expect(proof.cacMenhDeNen[5]!.ketQuaDieuKien).toBe(unknown);
+      expect(proof.cacMenhDeNen[5]!.ketQuaDieuKien).toBe(
+        proof.cacMenhDeNen[5]!.chiMuaNguonMauThuongQ5!.ketQuaMenhDeNenQ11,
+      );
+      expect(proof.cacMenhDeNen[5]!.ketQuaDieuKien).not.toBe('KHOP_DIEU_KIEN');
       expect(proof.cacMenhDeKy[20]!.ketQuaDieuKien).toBe(unknown);
       expect(proof.duocKetLuanNgay).toBe(false);
       expect(both.theoViec!.ngayChuaDuChungCuKetLuan).toContain(dates[i]);
