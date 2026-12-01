@@ -128,7 +128,10 @@ describe('D5 public Q11 evidence pages, common source route (no date selection)'
         ...original,
         ngayDanSu: date!,
         ketQuaLuanSachTheoMuc: { ...original.ketQuaLuanSachTheoMuc!, ngayIso: date! },
-        trangThaiNguonNgayPC01: { ...original.trangThaiNguonNgayPC01, ...patch },
+        trangThaiNguonNgayPC01: {
+          ...original.trangThaiNguonNgayPC01,
+          ...patch,
+        } as unknown as typeof original.trangThaiNguonNgayPC01,
       }));
       await expect(
         c.xemTrangChungCuKhoangTheoViec('Q11:SECTION_17', '2026-11-29', '2026-11-29', tz),
