@@ -1342,7 +1342,7 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
           chuHan: '官日',
           loai: 'CHUA_KHOA',
           maDieuKienNguon: 'Q11:SOURCE:官日',
-          ketQuaDieuKien: 'CHUA_DU_CHUNG_CU',
+          ketQuaDieuKien: 'KHONG_KHOP_DIEU_KIEN',
         }),
         expect.objectContaining({
           chuHan: '守日',

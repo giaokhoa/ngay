@@ -35,8 +35,8 @@ function sample(conTro?: string) {
           soMucQ11DaKhoaVanBan: 73,
           soMucQ11DaKhoaDieuKienTrongNgay: 37,
           soMucQ11ChuaKhoaDieuKienTrongNgay: 36,
-          soMenhDeGocChuaKhoaDieuKienTrongNgay: 60,
-          soNhomMenhDeGocChuaKhoa: 23,
+          soMenhDeGocChuaKhoaDieuKienTrongNgay: 58,
+          soNhomMenhDeGocChuaKhoa: 22,
           namNhomMenhDeGocChuaKhoaXuatHienNhieu: [
             ['土王用事後', 'THO_VUONG', 15],
             ['母倉', 'YEU_TO', 4],
@@ -105,7 +105,7 @@ describe('D5 web source pagination only; no good-day selection', () => {
       soMucQ11DaKhoaVanBan: 73,
       soMucQ11DaKhoaDieuKienTrongNgay: 37,
       soMucQ11ChuaKhoaDieuKienTrongNgay: 36,
-      soNhomMenhDeGocChuaKhoa: 23,
+      soNhomMenhDeGocChuaKhoa: 22,
       namNhomMenhDeGocChuaKhoaXuatHienNhieu: expect.arrayContaining([
         expect.objectContaining({ chuHan: '土王用事後', soMucLienQuan: 15 }),
       ]),

@@ -27,3 +27,5 @@ Ngày giao tiết đổi Chi tháng trong một ngày dân sự IANA: **toàn b�
 Liên quan: [§10](d4-q11-upright-section-10.md), [Q5 phương quẻ](d4-q5-seven-yi-original-oracles.md), [§31 Ngũ Mộ](d4-q11-bed-placement-section-31.md), [Q4 Lục Nghi](q4-aliases-bat-tuong.md), [cổng Q10/Q11](d4-q10-q11-source-readiness-gate.md).
 
 **Cập nhật 01/12/2026:** [Quyển 5: Thủ nhật 守日 hiệu chính theo lời biện giải trong nguyên thư](d4-q5-guard-day-author-correction.md) đã có kiểm điều kiện Nghi Q11 độc lập cho riêng §23 và §24: Xuân Thìn, Hạ Mùi, Thu Tuất, Đông Sửu. Vẫn `UNKNOWN` với ba tên riêng **官日, 相日, 臨日** và ngày đổi tháng Jie. Không dùng Vương Nhật làm alias Thủ nhật, không cấp Q10 Nên hay tuyển ngày.
+
+**Cập nhật 01/12/2026 — Quan nhật 官日 không được đảo với Vương nhật 王日:** [Quyển 5 Việt I p426–429/Hán WYG_005-34b..36a, bảng nguồn và lời bình 不如舊說為高](d4-q5-official-day-original-not-swapped.md) xác minh trực tiếp Quan nhật Xuân Mão, Hạ Ngọ, Thu Dậu, Đông Tý là lá Nghi nguồn §§23/24. Quan nhật khác Vương nhật Xuân Dần, Hạ Tỵ, Thu Thân, Đông Hợi. Hai nhãn **相日, 臨日** và câu ghép khác vẫn UNKNOWN; Q10 0/31 full-day oracle, không tuyển ngày.

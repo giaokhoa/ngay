@@ -46,6 +46,7 @@ import { canhBaoNguPhapNguonQ11, layDauHieuNguPhapHanMucQ11 } from './q11-origin
 import { docBieuThucDieuKienNguon, KetQuaDieuKienNguon } from './source-condition';
 import { doiChieuTuKichNguonQ5 } from '../factors/q5-four-strikes-military-source';
 import { doiChieuThuNhatHieuDinhQ5 } from '../factors/q5-guard-day-corrected-source';
+import { doiChieuQuanNhatKhongDaoQ5 } from '../factors/q5-official-day-source';
 import {
   chungNhanViTriGocQ4ChoQuanSuQ11,
   type ViTriGocQuanSuQ4,
@@ -3798,6 +3799,23 @@ function chungNhanDieuKien(
         { loai: 'CHUA_KHOA', maDieuKienNguon: item.maDieuKienNguon },
         {},
       ),
+    };
+  }
+  if (
+    item.loai === 'CHUA_KHOA' &&
+    item.chuHan === '官日' &&
+    item.maDieuKienNguon === 'Q11:SOURCE:官日'
+  ) {
+    // Exact Q5 官日: 春卯夏午秋酉冬子, distinct from 王日.
+    // Q5 rejects the LATER swapped nomenclature, Việt I p426–429 and
+    // Hán WYG_005-34b..36a; applies only to this original Q11 Yi leaf.
+    return {
+      ...item,
+      ketQuaDieuKien: doiChieuQuanNhatKhongDaoQ5(
+        context?.chiThangTheoTiet,
+        context?.canChiNgay?.chi,
+        context?.tietKhiDoiChiThangTrongNgay?.length === 0 ? true : undefined,
+      ).ketQuaDieuKien,
     };
   }
   if (
