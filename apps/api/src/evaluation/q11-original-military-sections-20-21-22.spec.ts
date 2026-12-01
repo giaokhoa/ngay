@@ -104,7 +104,24 @@ const baseJi = [
 ];
 const sharedJi =
   '忌月破平日死神收日劫煞災煞月煞月刑月害月厭大時天吏死氣四擊四耗四廢四忌四窮五墓兵禁大煞往亡八專專日伐日';
-const militaryUnknown = ['兵禁', '大煞', '專日', '伐日'];
+const militaryUnknown = ['大煞', '專日', '伐日'];
+/** Direct Q6 兵禁 Hán WYG_006-52b and Việt I p534: six Yang day branches
+ * backwards from 寅, repeated across the second six Jie months. */
+const BINH_CAM_MONTH: ReadOnlyBinhCam = {
+  [DiaChi.DAN]: DiaChi.DAN,
+  [DiaChi.MAO]: DiaChi.TY,
+  [DiaChi.THIN]: DiaChi.TUAT,
+  [DiaChi.TI]: DiaChi.THAN,
+  [DiaChi.NGO]: DiaChi.NGO,
+  [DiaChi.MUI]: DiaChi.THIN,
+  [DiaChi.THAN]: DiaChi.DAN,
+  [DiaChi.DAU]: DiaChi.TY,
+  [DiaChi.TUAT]: DiaChi.TUAT,
+  [DiaChi.HOI]: DiaChi.THAN,
+  [DiaChi.TY]: DiaChi.NGO,
+  [DiaChi.SUU]: DiaChi.THIN,
+};
+type ReadOnlyBinhCam = Readonly<Record<DiaChi, DiaChi>>;
 const cases = [
   {
     n: 20,
@@ -194,6 +211,7 @@ describe('D4 original Q11 §§20/21/22 frontier, generals and deployment: exact 
       expect(unknownYi.map((x) => x.chuHan)).toContain('兵吉');
       expect(unknownYi.map((x) => x.chuHan)).toContain('兵福');
       expect(unknownYi.map((x) => x.chuHan)).toContain('兵寶');
+      expect(unknownJi.map((x) => x.chuHan)).toContain('兵禁');
       // With NO day context, *all* Q4/Q5/Q6 methods are UNKNOWN too.
       // Q5 四擊 now has a real 4-season source-day Ji oracle, but
       // the other FOUR military Ji below still lack a proved day oracle.
@@ -259,6 +277,7 @@ describe('D4 original Q11 §§20/21/22 frontier, generals and deployment: exact 
                 ? DiaChi.THIN
                 : DiaChi.MUI;
           expect(at('四擊')).toBe(truth(pair.chi === season));
+          expect(at('兵禁')).toBe(truth(pair.chi === BINH_CAM_MONTH[month]));
           expect(proof.cacMenhDeNen.find((x) => x.chuHan === '兵吉')?.ketQuaDieuKien).toBe(
             truth(BINH_CAT_MONTH[month].includes(pair.chi)),
           );
@@ -300,6 +319,11 @@ describe('D4 original Q11 §§20/21/22 frontier, generals and deployment: exact 
         expect(r.nenCoChungCu).toEqual([]);
         expect(r.kyCoChungCu).toEqual([]);
         expect(proof.cacMenhDeNen).toHaveLength(c.yiNames.length);
+        expect(proof.cacMenhDeKy.find((x) => x.chuHan === '兵禁')?.ketQuaDieuKien).toBe(
+          b.q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0
+            ? unknown
+            : truth(canChi.chi === BINH_CAM_MONTH[b.q10.ngay.chiThangTaiGiuaNgay]),
+        );
         expect(proof.cacMenhDeNen.find((x) => x.chuHan === '兵吉')?.ketQuaDieuKien).toBe(
           b.q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0
             ? unknown
@@ -343,7 +367,17 @@ describe('D4 original Q11 §§20/21/22 frontier, generals and deployment: exact 
         expect(b.q10.ngay.tietKhiDoiChiThangTrongNgay).toContain(term);
         for (const c of cases) {
           const proof = row(b, c.n).chungNhanTronMenhDeNguon!;
-          for (const name of ['月破', '平日', '死神', '收日', '劫煞', '月煞', '死氣', '四擊']) {
+          for (const name of [
+            '月破',
+            '平日',
+            '死神',
+            '收日',
+            '劫煞',
+            '月煞',
+            '死氣',
+            '四擊',
+            '兵禁',
+          ]) {
             // Q6 兵吉's four day branches depend on the complete Jie-month.
             expect(proof.cacMenhDeNen.find((x) => x.chuHan === '兵吉')?.ketQuaDieuKien).toBe(
               unknown,
@@ -413,7 +447,7 @@ describe('D4 original Q11 §§20/21/22 frontier, generals and deployment: exact 
         (x: ReturnType<typeof bundle>) => {
           x.q11.theoMuc[c.n - 1]!.chungNhanTronMenhDeNguon!.cacMenhDeKy.find(
             (t) => t.chuHan === '兵禁',
-          )!.ketQuaDieuKien = 'KHOP_DIEU_KIEN';
+          )!.ketQuaDieuKien = 'CHUA_DU_CHUNG_CU';
         },
         (x: ReturnType<typeof bundle>) => {
           Object.assign(x.q11.theoMuc[c.n - 1]!.chungNhanTronMenhDeNguon!, {

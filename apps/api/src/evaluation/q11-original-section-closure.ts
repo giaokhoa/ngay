@@ -50,6 +50,7 @@ import { doiChieuQuanNhatKhongDaoQ5 } from '../factors/q5-official-day-source';
 import { doiChieuTuongNhatNguonQ5 } from '../factors/q5-minister-day-original-source';
 import { doiChieuLamNhatNguonQ6 } from '../factors/q6-lam-nhat-original-source';
 import { doiChieuBinhCatNguonQ6 } from '../factors/q6-binh-cat-original-military-source';
+import { doiChieuBinhCamNguonQ6Q10 } from '../factors/q6-binh-cam-q10-nonwaivable-military-ji';
 import {
   chungNhanViTriGocQ4ChoQuanSuQ11,
   type ViTriGocQuanSuQ4,
@@ -3802,6 +3803,22 @@ function chungNhanDieuKien(
         { loai: 'CHUA_KHOA', maDieuKienNguon: item.maDieuKienNguon },
         {},
       ),
+    };
+  }
+  if (
+    item.loai === 'CHUA_KHOA' &&
+    item.chuHan === '兵禁' &&
+    item.maDieuKienNguon === 'Q11:MILITARY:兵禁'
+  ) {
+    // Q6 正月寅, backwards six 陽辰; Q10 explicitly forbids waiving
+    // this Ji even with 德合赦願. Still NOT a final Q10 day verdict.
+    return {
+      ...item,
+      ketQuaDieuKien: doiChieuBinhCamNguonQ6Q10(
+        context?.chiThangTheoTiet,
+        context?.canChiNgay?.chi,
+        context?.tietKhiDoiChiThangTrongNgay?.length === 0 ? true : undefined,
+      ).ketQuaDieuKien,
     };
   }
   if (
