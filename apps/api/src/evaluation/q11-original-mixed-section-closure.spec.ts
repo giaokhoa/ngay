@@ -458,6 +458,7 @@ describe('D4 three COMPLETE bilingual Q11 original-source sections through ONE m
       'Q11:SECTION_30',
       'Q11:SECTION_31',
       'Q11:SECTION_32',
+      'Q11:SECTION_33', // Kị Phục/Xã excluded ONLY outside overinclusive Q12 windows
       'Q11:SECTION_34',
       'Q11:SECTION_35',
       'Q11:SECTION_37',

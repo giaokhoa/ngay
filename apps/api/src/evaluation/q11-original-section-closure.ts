@@ -52,6 +52,7 @@ import { doiChieuLamNhatNguonQ6 } from '../factors/q6-lam-nhat-original-source';
 import { doiChieuBinhCatNguonQ6 } from '../factors/q6-binh-cat-original-military-source';
 import { doiChieuBinhCamNguonQ6Q10 } from '../factors/q6-binh-cam-q10-nonwaivable-military-ji';
 import type { ChungCuPhuDinhNghiMuaVuQ11 } from './q11-seasonal-necessary-predicate';
+import type { ChungCuPhuDinhPhucXaQ12 } from './q11-q12-fu-she-negative';
 import { doiChieuDaiSatNguonQ6Q10 } from '../factors/q6-dai-sat-q10-original-military-ji';
 import { doiChieuChuyenPhatNguonQ5Q10 } from '../factors/q5-chuyen-phat-original-military-ji';
 import {
@@ -2280,6 +2281,8 @@ export interface BoiCanhChungNhanGocQ11 {
   ngayAm?: Readonly<ChungCuNgayAmQ11>; // SAME local sóc-derived calendar witness; no new lunar engine
   /** Negative-only proof from the SAME Q1 solar terms and Q4 month/officer; never a positive Yi. */
   phuDinhNghiMuaVuQ11?: readonly ChungCuPhuDinhNghiMuaVuQ11[];
+  /** Very broad, negative-only Q12 date envelopes, NEVER a proved 伏社 Ji. */
+  phuDinhPhucXaQ12?: Readonly<ChungCuPhuDinhPhucXaQ12>;
 }
 
 /** Verify both a positive and a NEGATIVE factor predicate from source
@@ -4135,6 +4138,27 @@ function chungNhanDieuKien(
               {},
             ),
     };
+  }
+  if (item.loai === 'YEU_TO' && item.maYeuTo === MaYeuTo.PHUC_XA) {
+    // Q11 §33 浴: 忌伏社日; source Q12 has two possible She dates
+    // on ties and an unresolved fifth-Wu legacy algorithm. Outside a
+    // deliberately wide Fu/She envelope only, this Ji cannot match.
+    // Inside all windows it ALWAYS remains UNKNOWN, never TRUE.
+    const proof = context?.phuDinhPhucXaQ12;
+    const original = layNguyenVanHanMucQ11('Q11:SECTION_33');
+    if (
+      item.chuHan !== '伏社' ||
+      original?.kyHan !== '忌伏社日' ||
+      (proof &&
+        (proof.maMucNguon !== 'Q11:SECTION_33' ||
+          proof.chuHanKiNguon !== '忌伏社日' ||
+          proof.phamVi !== 'CHI_PHU_DINH_NGOAI_MOI_KHOANG_Q12_KHONG_XAC_NHAN_NGAY_PHUC_XA' ||
+          proof.duocKetLuanNgay !== false ||
+          !['KHONG_KHOP_DIEU_KIEN', 'CHUA_DU_CHUNG_CU'].includes(proof.ketQuaDieuKien)))
+    ) {
+      throw new Error('Q11 §33 Phục/Xã thiếu chứng cứ nguyên thư Q12');
+    }
+    return { ...item, ketQuaDieuKien: proof?.ketQuaDieuKien ?? 'CHUA_DU_CHUNG_CU' };
   }
   const chiMuaNguonMauThuongQ5 =
     item.maYeuTo === MaYeuTo.MAU_THUONG && item.chuHan === '母倉'

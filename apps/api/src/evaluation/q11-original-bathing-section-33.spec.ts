@@ -17,6 +17,7 @@ import { lapBoChungCuNguonQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
 import { kiemTraTinhNhatQuanNguonQ10Q11 } from './q10-q11-source-consistency';
 import { traChungCuHaiChieuQ11 } from './q11-dual-source-query';
 import { chungNhanTronMenhDeNguonQ11 } from './q11-original-section-closure';
+import { phuDinhPhucXaNgoaiKhoangNguonQ12 } from './q11-q12-fu-she-negative';
 import { timChuHanChoRuleNguonQ11 } from './q11-original-lexical-proof';
 
 const solar = new TinhTietKhiService();
@@ -46,7 +47,7 @@ const jie = [
   TietKhi.TIEU_HAN,
 ];
 
-describe('D4 Q11 §33 沐浴 Tắm gội: 5 source Yi and 伏社 Ji UNKNOWN', () => {
+describe('D4 Q11 §33 沐浴 5 Yi and 伏社 Ji NEGATIVE only off Q12 wide source envelopes', () => {
   it('exact Vietnamese T1 p853 / PDF860 and Hán WYG_011-15b, five Yi + one Ji; combined 亥子日 keeps BOTH fixed Chi', () => {
     expect(section).toMatchObject({
       so: 33,
@@ -145,8 +146,13 @@ describe('D4 Q11 §33 沐浴 Tắm gội: 5 source Yi and 伏社 Ji UNKNOWN', ()
       expect(r.soRuleChuaDuPhuongPhap).toBeGreaterThan(0);
       expect(proof.cacMenhDeNen).toHaveLength(5);
       expect(proof.cacMenhDeKy).toHaveLength(1);
-      expect(proof.cacMenhDeKy[0]!.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
-      expect(proof.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+      expect(proof.cacMenhDeKy[0]!.ketQuaDieuKien).toBe(b.phuDinhPhucXaQ12.ketQuaDieuKien);
+      expect(proof.cacMenhDeKy[0]!.ketQuaDieuKien).not.toBe('KHOP_DIEU_KIEN');
+      expect(proof.daKhoaToanBoMucQ11TrongNgay).toBe(
+        [...proof.cacMenhDeNen, ...proof.cacMenhDeKy].every(
+          (c) => c.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU',
+        ),
+      );
       expect(proof.duocKetLuanNgay).toBe(false);
       expect(r.daKhoaToanBoMucQ11).toBe(false);
       if (b.thoVuong.dangThoVuong) during++;
@@ -172,7 +178,8 @@ describe('D4 Q11 §33 沐浴 Tắm gội: 5 source Yi and 伏社 Ji UNKNOWN', ()
         );
         expect(proof.cacMenhDeNen[3]!.ketQuaDieuKien).toBe(yesNo(chi === DiaChi.HOI));
         expect(proof.cacMenhDeNen[4]!.ketQuaDieuKien).toBe(yesNo(chi === DiaChi.TY));
-        expect(proof.cacMenhDeKy[0]!.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
+        expect(proof.cacMenhDeKy[0]!.ketQuaDieuKien).toBe(b.phuDinhPhucXaQ12.ketQuaDieuKien);
+        expect(proof.cacMenhDeKy[0]!.ketQuaDieuKien).not.toBe('KHOP_DIEU_KIEN');
         expect(proof.duocKetLuanNgay).toBe(false);
       }
   }, 20000);
@@ -192,7 +199,9 @@ describe('D4 Q11 §33 沐浴 Tắm gội: 5 source Yi and 伏社 Ji UNKNOWN', ()
       expect(both.theoViec!.chiTietChungCuTheoNgay[i]!.mucNguon.chungNhanTronMenhDeNguon).toBe(
         cert,
       );
-      expect(cert.cacMenhDeKy[0]!.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
+      expect(cert.cacMenhDeKy[0]!.ketQuaDieuKien).toBe(
+        phuDinhPhucXaNgoaiKhoangNguonQ12(dates[i]!, tz, lich).ketQuaDieuKien,
+      );
       expect(cert.duocKetLuanNgay).toBe(false);
       expect(both.theoViec!.ngayChuaDuChungCuKetLuan).toContain(dates[i]);
     }
@@ -215,6 +224,12 @@ describe('D4 Q11 §33 沐浴 Tắm gội: 5 source Yi and 伏社 Ji UNKNOWN', ()
         chiNgay: pair.chi,
         dangThoVuong: b.thoVuong.dangThoVuong,
       });
+    expect(b.phuDinhPhucXaQ12.ketQuaDieuKien).toBe('KHONG_KHOP_DIEU_KIEN');
+    const bothForged = structuredClone(b);
+    Object.assign(bothForged.phuDinhPhucXaQ12, { ketQuaDieuKien: 'CHUA_DU_CHUNG_CU' });
+    bothForged.q11.theoMuc[32]!.chungNhanTronMenhDeNguon!.cacMenhDeKy[0]!.ketQuaDieuKien =
+      'CHUA_DU_CHUNG_CU';
+    expect(() => kiemTraTinhNhatQuanNguonQ10Q11(bothForged, pair, factorsForDay, lich)).toThrow();
     for (const poison of [
       (x: ReturnType<typeof bundle>) => {
         x.q11.theoMuc[32]!.chungNhanTronMenhDeNguon!.cacMenhDeKy[0]!.ketQuaDieuKien =
@@ -222,7 +237,8 @@ describe('D4 Q11 §33 沐浴 Tắm gội: 5 source Yi and 伏社 Ji UNKNOWN', ()
       },
       (x: ReturnType<typeof bundle>) => {
         Object.assign(x.q11.theoMuc[32]!.chungNhanTronMenhDeNguon!, {
-          daKhoaToanBoMucQ11TrongNgay: true,
+          daKhoaToanBoMucQ11TrongNgay:
+            !x.q11.theoMuc[32]!.chungNhanTronMenhDeNguon!.daKhoaToanBoMucQ11TrongNgay,
         });
       },
       (x: ReturnType<typeof bundle>) => {

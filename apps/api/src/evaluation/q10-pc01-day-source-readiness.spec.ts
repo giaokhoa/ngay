@@ -24,11 +24,11 @@ const day = (date: string, muiGio = zone) =>
 
 describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => {
   it.each([
-    ['2026-01-01', 21],
+    ['2026-01-01', 22],
     ['2026-02-04', 0],
-    ['2026-05-01', 50],
-    ['2026-11-29', 51],
-    ['2028-02-29', 50],
+    ['2026-05-01', 51],
+    ['2026-11-29', 52],
+    ['2028-02-29', 51],
   ] as const)(
     '%s: text is 73/73 but only %i/73 Q11 daily conditions independently resolved',
     (date, verified) => {
@@ -48,9 +48,9 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
     },
   );
 
-  it('Q10 PC01 reads the ORIGINAL selected activity: 51/73 on sampled normal day (including Q4 military positional Yi negatives); 0/73 during Lập Xuân', () => {
+  it('Q10 PC01 reads the ORIGINAL selected activity: 52/73 on sampled normal day (plus Q12 safely off-window Fu/She negative); 0/73 during Lập Xuân', () => {
     for (const [date, expected] of [
-      ['2026-11-29', 51],
+      ['2026-11-29', 52],
       ['2026-02-04', 0],
     ] as const) {
       const b = day(date);
@@ -106,8 +106,8 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
   it('aggregates exact Hán-source missing predicates by ORIGINAL glyph, with source pages and no extra factor pass', () => {
     const b = day('2026-11-29');
     const status = b.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay;
-    expect(status.soNhomMenhDeGocChuaKhoa).toBe(6);
-    expect(status.soMenhDeGocChuaKhoaDieuKienTrongNgay).toBe(23);
+    expect(status.soNhomMenhDeGocChuaKhoa).toBe(5);
+    expect(status.soMenhDeGocChuaKhoaDieuKienTrongNgay).toBe(22);
     expect(status.namNhomMenhDeGocChuaKhoaXuatHienNhieu).toHaveLength(5);
     expect(status.namNhomMenhDeGocChuaKhoaXuatHienNhieu[0]).toMatchObject({
       chuHan: '土王用事後',
@@ -132,7 +132,7 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
     expect(b.soLanTinhYeuToNgay).toBe(1);
   });
 
-  it('Q10 PC01 ledger keeps 6 unresolved groups on sampled day after negative-only Q4 military positions', () => {
+  it('Q10 PC01 ledger keeps 5 unresolved groups on sampled day after off-season Fu/She negative', () => {
     const bundle = day('2026-11-29');
     const groups = new Map<string, string[]>();
     for (const section of bundle.q11.theoMuc) {
@@ -176,6 +176,7 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
           '官日守日相日止宜襲爵受封',
           '兵福',
           '兵寶',
+          '伏社',
         ].some((prefix) => glyph.includes(prefix)),
     );
     expect([...groups.entries()].sort(([a], [b]) => a.localeCompare(b))).toEqual(
@@ -215,15 +216,19 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
       }
       expect(cert.duocKetLuanNgay).toBe(false);
     }
-    expect(groups.size).toBe(6);
-    expect([...groups.values()].reduce((n, group) => n + group.length, 0)).toBe(23);
+    const phucXa33 = bundle.q11.theoMuc[32]!.chungNhanTronMenhDeNguon!;
+    expect(phucXa33.cacMenhDeKy[0]!.chuHan).toBe('伏社');
+    expect(phucXa33.cacMenhDeKy[0]!.ketQuaDieuKien).toBe('KHONG_KHOP_DIEU_KIEN');
+    expect(phucXa33.duocKetLuanNgay).toBe(false);
+    expect(groups.size).toBe(5);
+    expect([...groups.values()].reduce((n, group) => n + group.length, 0)).toBe(22);
     expect(bundle.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay.soNhomMenhDeGocChuaKhoa).toBe(
-      6,
+      5,
     );
     expect(
       bundle.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay
         .soMenhDeGocChuaKhoaDieuKienTrongNgay,
-    ).toBe(23);
+    ).toBe(22);
     expect(bundle.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay.duocQuyetDinhChuNenKy).toBe(
       false,
     );
@@ -251,7 +256,7 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
 
   it('Jie is an UNKNOWN time-scope proof, not proof that monthly factor formulas do not exist', () => {
     const status = day('2026-02-04').nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay;
-    expect(status.soNhomMenhDeGocChuaKhoa).toBe(110);
+    expect(status.soNhomMenhDeGocChuaKhoa).toBe(109);
     expect(status.namNhomMenhDeGocChuaKhoaXuatHienNhieu[0]).toMatchObject({
       chuHan: '月厭',
       loai: 'YEU_TO',
