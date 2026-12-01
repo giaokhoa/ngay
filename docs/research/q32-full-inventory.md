@@ -49,6 +49,10 @@ Các source vectors hiện production được khóa trong:
 
 [Sổ chứng Giáp Tý, Ất Sửu, Bính Dần, Đinh Mão, Mậu Thìn](d2-q32-first-five-hour-rows-bilingual-audit.md): đúng hai trang Việt in653–654/PDF656–657 và Hán WYG_031-2a..4a. **60 ô** được kiểm bằng cùng bộ tính giờ, **5 marker Ngũ Bất Ngộ** trùng; duy nhất Bính Dần – giờ Tuất **Việt có Tư Mệnh, transcript Hán không có `司命`**. Có thêm 3 chỗ Hán bị tách bố cục một tên Thần giờ: không tự sửa chữ nguồn. Tổng **7/60 hàng, 84/720 ô chỉ về Thần giờ/Ngũ Bất Ngộ**, không phải full cell với mọi dấu hoặc 7 ngày/giờ đã được phép chọn.
 
+## Ra soát hàng Q32 6–10, giữ sai khác Hán Minh Không (01/12/2026)
+
+[Chứng cứ Kỷ Tị–Quý Dậu](d2-q32-next-five-hour-rows-source.md) đã đọc trực tiếp Việt Tập II in655–656/PDF658–659 và Hán WYG_031-4a..6a. Thêm **60 ô/7 Ngũ Bất Ngộ**; Hán **明空** trong Canh Ngọ–giờ Dậu khác Minh Đường ở Việt, bị khoá discrepancy riêng, không được chuẩn hoá thành bảng chọn giờ. Tổng source coverage hẹp: **12 hàng/144 ô** đã kiểm Thần giờ và Ngũ Bất Ngộ, vẫn không là oracle 720 ô đầy đủ.
+
 ## Kết luận
 
 **Q32 đã exact Việt/Hán structural-double-entry đủ 3/3 mục.** Ngũ Bất Ngộ operational mapping đã được exact Việt source-lock cùng hai defect Kanripo; oracle toàn bảng vẫn partial vì chưa claim mọi nhãn trong 60×12 cell. Quý Đăng Thiên Môn và Tứ Đại Cát Thời giữ blocked đúng theo input/time model.

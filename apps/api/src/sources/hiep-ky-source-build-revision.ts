@@ -1,3 +1,7 @@
+import {
+  NAM_DONG_TIEP_NHAT_BIEU_Q32,
+  kiemTraNamDongTiepQ32,
+} from '../date-selection/q32-next-five-hour-rows-source';
 import { createHash } from 'node:crypto';
 import { MaYeuTo } from '../factors/domain/factor-code';
 import {
@@ -68,10 +72,11 @@ export interface PhienBanKhoNguonHiepKy {
   soCapHanBatTuongQ4: 150;
   soCapVietBatTuongQ4: 152;
   soSaiKhacBatTuongChuaKhoaQ4: 3;
-  soDongGioQ32DaKhoaNguon: 7;
-  soOGioQ32DaKhoaNguon: 84;
-  soDongGioQ32DaRaSoatHaiBan: 5;
+  soDongGioQ32DaKhoaNguon: 12;
+  soOGioQ32DaKhoaNguon: 144;
+  soDongGioQ32DaRaSoatHaiBan: 10;
   soOQ32Dau5ChiCoVietHanThieuThan: 1;
+  soOQ32Tiep5KhacChuThanHan: 1;
   soNguonMauThuongQ5CoRanhNgayBiChan: 1;
   soOracleNgayMauThuongQ5: 0;
   soKhoanQ10: 31;
@@ -102,6 +107,7 @@ export function taoPhienBanKhoNguonHiepKy(
     ...kiemTraBang12ThangBatTuongHanQ4(),
     ...kiemTraHaiDongGioNguonQ32(),
     ...kiemTraNamDongDauQ32(),
+    ...kiemTraNamDongTiepQ32(),
     ...kiemTraNguonMauThuongQ5(),
   ];
   if (
@@ -113,6 +119,8 @@ export function taoPhienBanKhoNguonHiepKy(
     HAI_DONG_12_GIO_NGUON_Q32.reduce((sum, row) => sum + row.oGio.length, 0) !== 24 ||
     NAM_DONG_DAU_NHAT_BIEU_Q32.length !== 5 ||
     NAM_DONG_DAU_NHAT_BIEU_Q32.reduce((sum, row) => sum + row.oGio.length, 0) !== 60 ||
+    NAM_DONG_TIEP_NHAT_BIEU_Q32.length !== 5 ||
+    NAM_DONG_TIEP_NHAT_BIEU_Q32.reduce((sum, row) => sum + row.oGio.length, 0) !== 60 ||
     DIEU_LE_PHO_CHU_Q10.length !== 31 ||
     MUC_NGUON_PHO_CHU_Q10.length !== 31 ||
     DANH_MUC_73_DUNG_SU_Q11.length !== 73 ||
@@ -165,6 +173,10 @@ export function taoPhienBanKhoNguonHiepKy(
     // Hán WYG_031-2a..4a; Bính Dần/Tuất has Tư Mệnh only in Việt.\n    // 59 bilingual hour-god cells, 1 Vietnamese-only; 84 cells total.
     // Pinned witness vectors, NEVER permission to decide a good hour.
     q32FirstFiveBilingualHourRows: NAM_DONG_DAU_NHAT_BIEU_Q32,
+    // Next 5 day rows 己巳..癸酉 / Tập II printed 655–656, Hán
+    // WYG_031-4a..6a: 59 god labels bilingual, 1 Han 明空 differs
+    // from Vietnamese Minh Đường. Still no day/hour verdict.
+    q32NextFiveSourceHourRows: NAM_DONG_TIEP_NHAT_BIEU_Q32,
     // The 4 seasonal sets are source-backed, but a legacy DURING flag
     // cannot prove Q5 土王後 for any Q11 Yi. Keep the boundary blocked.
     q5MauThuongOriginalAfterEarthSource: NGUON_MAU_THUONG_Q5,
@@ -189,10 +201,11 @@ export function taoPhienBanKhoNguonHiepKy(
     soCapHanBatTuongQ4: 150,
     soCapVietBatTuongQ4: 152,
     soSaiKhacBatTuongChuaKhoaQ4: 3,
-    soDongGioQ32DaKhoaNguon: 7,
-    soOGioQ32DaKhoaNguon: 84,
-    soDongGioQ32DaRaSoatHaiBan: 5,
+    soDongGioQ32DaKhoaNguon: 12,
+    soOGioQ32DaKhoaNguon: 144,
+    soDongGioQ32DaRaSoatHaiBan: 10,
     soOQ32Dau5ChiCoVietHanThieuThan: 1,
+    soOQ32Tiep5KhacChuThanHan: 1,
     soNguonMauThuongQ5CoRanhNgayBiChan: 1,
     soOracleNgayMauThuongQ5: 0,
     soKhoanQ10: 31,

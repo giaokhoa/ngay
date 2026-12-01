@@ -20,7 +20,8 @@ export interface OChungCuGioQ32 {
   thanGio: TenThanHoangHac;
   nguBatNgo: boolean;
   /** Bính Dần giờ Tuất: Việt có Tư Mệnh, Hán transcript thiếu 司命. */
-  xacMinhThanGioHan: 'DONG_HAI_BAN' | 'CHI_CO_BAN_VIET_HAN_THIEU_TU_MENH';
+  xacMinhThanGioHan:
+    'DONG_HAI_BAN' | 'CHI_CO_BAN_VIET_HAN_THIEU_TU_MENH' | 'HAN_GHI_MINH_KHONG_VIET_MINH_DUONG';
 }
 export interface DongDauNhatBieuQ32 {
   id: 'Q32:GIAP_TY' | 'Q32:AT_SUU' | 'Q32:BINH_DAN' | 'Q32:DINH_MAO' | 'Q32:MAU_THIN';

@@ -34,3 +34,5 @@ Do vậy **56 ô có tên Thần giờ Hán liền chữ**, **3 ô chỉ có m�
 - Kiểm thử mở từng heading/folio từ **byte archive Hán đúng SHA**, chứng 56 tên Thần giờ liên tục, **3 ô chữ tách** và **1 ô thiếu**; đối chiếu independently 60 ô Việt với runtime. Không tự sinh cả 60×12 từ công thức.
 - Cổng `xacNhanRegistryHiepKyTruocKhoiDong` và `sourceRegistryRevision` giữ **cả hai ledger**: 2 hàng cũ Kỷ Hợi/Nhâm Tý và 5 hàng đầu mới. Số hàng có ít nhất nguồn Việt xác minh là **7/60**, số **84/720 ô chứng cứ hẹp** được khóa; **5 hàng đầu đã rà cả hai bản, một ô thiếu Thần giờ Hán**.
 - Q10 vẫn **0/31 oracle đầy đủ**, còn 53/60 hàng giờ chưa có bảng chứng từng ô. Giữ `duocKetLuanGio=false` và `duocKetLuanNgay=false`, không dùng một nhãn Hoàng đạo để chọn giờ trước khi đã chọn ngày theo sách.
+
+**Batch kế tiếp:** [Kỷ Tị–Quý Dậu ra soát thêm 60 ô ở Tập II in655–656](d2-q32-next-five-hour-rows-source.md). Tổng hợp mới 12/60 hàng, 144/720 ô chứng hẹp, không đổi kết luận giờ.

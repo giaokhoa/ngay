@@ -1,6 +1,7 @@
 import { kiemTraBang12ThangBatTuongHanQ4 } from './factors/q4-bat-tuong-12-original-han-months';
 import { kiemTraHaiDongGioNguonQ32 } from './date-selection/q32-two-hour-rows-original-proof';
 import { kiemTraNamDongDauQ32 } from './date-selection/q32-first-five-hour-rows-source';
+import { kiemTraNamDongTiepQ32 } from './date-selection/q32-next-five-hour-rows-source';
 import { kiemTraNguonMauThuongQ5 } from './factors/q5-mau-thuong-after-earth-source';
 import { lapBaoCaoCauTrucHiepKy, type BaoCaoCauTrucHiepKy } from './sources/hiep-ky-rule-admission';
 import { kiemTraNguonSinhKhiQ4 } from './factors/q4-sinh-khi-original-proof';
@@ -37,6 +38,7 @@ export function xacNhanRegistryHiepKyTruocKhoiDong(
     ...kiemTraBang12ThangBatTuongHanQ4(),
     ...kiemTraHaiDongGioNguonQ32(),
     ...kiemTraNamDongDauQ32(),
+    ...kiemTraNamDongTiepQ32(),
     ...kiemTraNguonMauThuongQ5(),
   ];
   if (
