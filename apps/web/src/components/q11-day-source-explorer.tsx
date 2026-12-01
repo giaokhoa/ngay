@@ -80,7 +80,13 @@ export function ChungNhanNguonTronMucQ11({
                       ? 'Yếu tố ' + row.maYeuTo
                       : row.chuHan === '四擊' && row.maDieuKienNguon === 'Q11:MILITARY:四擊'
                         ? 'Tứ Kích Q5 theo mùa, Việt I tr.430–431 / Hán WYG_005-38b..39a'
-                        : 'Chưa có oracle ngày ' + row.maDieuKienNguon) +
+                        : row.chuHan === '官日' && row.maDieuKienNguon === 'Q11:SOURCE:官日'
+                          ? 'Quan Nhật Q5 gốc Xuân Mão/Hạ Ngọ/Thu Dậu/Đông Tý; khác Vương Nhật (Việt I tr.429 / Hán WYG_005-34b..36a)'
+                          : row.chuHan === '守日' &&
+                              (row.maDieuKienNguon === 'Q11:MILITARY:守日' ||
+                                row.maDieuKienNguon === 'Q11:SOURCE:守日')
+                            ? 'Thủ Nhật Q5 hiệu đính Xuân Thìn/Hạ Mùi/Thu Tuất/Đông Sửu (Việt I tr.429 / Hán WYG_005-36a..37b)'
+                            : 'Chưa có oracle ngày ' + row.maDieuKienNguon) +
               ': ' +
               meaning[row.ketQuaDieuKien]}
             {row.chiMuaNguonMauThuongQ5 ? (
@@ -137,11 +143,13 @@ export function ChungNhanNguonTronMucQ11({
                         ? 'Yếu tố ' + row.maYeuTo
                         : row.chuHan === '四擊' && row.maDieuKienNguon === 'Q11:MILITARY:四擊'
                           ? 'Tứ Kích Q5 theo mùa, Việt I tr.430–431 / Hán WYG_005-38b..39a'
-                          : row.chuHan === '守日' &&
-                              (row.maDieuKienNguon === 'Q11:MILITARY:守日' ||
-                                row.maDieuKienNguon === 'Q11:SOURCE:守日')
-                            ? 'Thủ Nhật Q5 hiệu đính: Xuân Thìn/Hạ Mùi/Thu Tuất/Đông Sửu, Việt I tr.429 / Hán WYG_005-36a..37b'
-                            : 'Chưa có oracle ngày ' + row.maDieuKienNguon) +
+                          : row.chuHan === '官日' && row.maDieuKienNguon === 'Q11:SOURCE:官日'
+                            ? 'Quan Nhật Q5 gốc Xuân Mão/Hạ Ngọ/Thu Dậu/Đông Tý; khác Vương Nhật (Việt I tr.429 / Hán WYG_005-34b..36a)'
+                            : row.chuHan === '守日' &&
+                                (row.maDieuKienNguon === 'Q11:MILITARY:守日' ||
+                                  row.maDieuKienNguon === 'Q11:SOURCE:守日')
+                              ? 'Thủ Nhật Q5 hiệu đính: Xuân Thìn/Hạ Mùi/Thu Tuất/Đông Sửu, Việt I tr.429 / Hán WYG_005-36a..37b'
+                              : 'Chưa có oracle ngày ' + row.maDieuKienNguon) +
                 ': ' +
                 meaning[row.ketQuaDieuKien]}
             </li>

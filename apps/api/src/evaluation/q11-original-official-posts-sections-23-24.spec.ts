@@ -54,6 +54,21 @@ const NGU_MO: Readonly<Record<DiaChi, readonly [ThienCan, DiaChi]>> = {
 };
 const UNKNOWN = ['官日', '守日', '相日', '臨日'] as const;
 // Q5 WYG_005-36a..37b corrects the old 守日 table (春酉夏子秋卯冬午).
+// Canonical Q5 OFFICIAL uses original 官日; later swapping with 王日 is rejected.
+const CORRECTED_OFFICIAL: Readonly<Record<DiaChi, DiaChi>> = {
+  [DAN]: MAO,
+  [MAO]: MAO,
+  [THIN]: MAO,
+  [TI]: NGO,
+  [NGO]: NGO,
+  [MUI]: NGO,
+  [THAN]: DAU,
+  [DAU]: DAU,
+  [TUAT]: DAU,
+  [HOI]: TY,
+  [TY]: TY,
+  [SUU]: TY,
+};
 const CORRECTED_GUARD: Readonly<Record<DiaChi, DiaChi>> = {
   [DAN]: THIN,
   [MAO]: THIN,
@@ -164,9 +179,11 @@ function oracle(
   const resultYi = [
     ...baseYi.slice(0, 10),
     ...UNKNOWN.map((name) =>
-      name === '守日' && !changing
-        ? status(day.chi === CORRECTED_GUARD[month])
-        : 'CHUA_DU_CHUNG_CU',
+      !changing && name === '官日'
+        ? status(day.chi === CORRECTED_OFFICIAL[month])
+        : !changing && name === '守日'
+          ? status(day.chi === CORRECTED_GUARD[month])
+          : 'CHUA_DU_CHUNG_CU',
     ),
     ...baseYi.slice(10),
     ...(extra ? [changing ? 'CHUA_DU_CHUNG_CU' : status(day.chi === LUC_NGHI[pos])] : []),
@@ -178,7 +195,7 @@ function oracle(
   ];
   return { yi: resultYi, ji: resultJi };
 }
-describe('D4 Q11 §23 上官赴任 and §24 臨政親民: full bilingual text, three remaining unknown Yi plus a source-certified Q5 guard day', () => {
+describe('D4 Q11 §23 上官赴任 and §24 臨政親民: full bilingual text, two remaining unknown Yi plus source-certified Q5 official/guard days', () => {
   it('two separate original headings share 18 Yi/15 Ji; §24 adds ONLY 六儀, no legacy vertical', () => {
     for (const h of SOURCE) {
       const sec = DANH_MUC_73_DUNG_SU_Q11[h.index]!;
@@ -248,7 +265,7 @@ describe('D4 Q11 §23 上官赴任 and §24 臨政親民: full bilingual text, t
     ]);
   });
 
-  it('720 month×60 sexagenary pairs: all 15 Ji known, 守日 source-certified, 3 Yi unknown, optional 六儀 Q4 known', () => {
+  it('720 month×60 sexagenary pairs: all 15 Ji known, 官日/守日 source-certified, 2 Yi unknown, optional 六儀 Q4 known', () => {
     let luNghi = 0,
       wuMu = 0,
       wangVong = 0,
@@ -279,7 +296,7 @@ describe('D4 Q11 §23 上官赴任 and §24 臨政親民: full bilingual text, t
           expect(cert.duocKetLuanNgay).toBe(false);
           expect(
             cert.cacMenhDeNen.filter((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU'),
-          ).toHaveLength([MAO, NGO, DAU, TY].includes(month) ? 5 : 3);
+          ).toHaveLength([MAO, NGO, DAU, TY].includes(month) ? 4 : 2);
           expect(cert.cacMenhDeKy.every((x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU')).toBe(true);
           if (h.extra && exp.yi.at(-1) === 'KHOP_DIEU_KIEN') luNghi++;
         }
