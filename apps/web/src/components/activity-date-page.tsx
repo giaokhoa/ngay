@@ -15,6 +15,7 @@ import {
 } from '../api/date-selection';
 import { DUONG_DAN } from '../routes';
 import { CanhBaoDanhGiaLegacy } from './legacy-evaluation-notice';
+import { nhanDauHieuNgayLegacy, GIOI_HAN_NHAN_NGAY_LEGACY } from '../api/legacy-date-indication';
 import { layDanhMucDungSuQ11, type DanhMucDungSuQ11Api } from '../api/book';
 import { taoLinkNguonTheoVertical } from '../api/canonical-legacy-crosswalk';
 
@@ -332,11 +333,11 @@ function KetQuaThang({
           </h2>
         </div>
         <div className="thong-ke-thang">
-          <ThongKeNgay value={ketQua.thongKe.TOT} label="Tốt" loai="tot" />
-          <ThongKeNgay value={ketQua.thongKe.TRUNG_BINH} label="Trung bình" loai="trung-binh" />
-          <ThongKeNgay value={ketQua.thongKe.NEN_TRANH} label="Nên tránh" loai="nen-tranh" />
-          <ThongKeNgay value={ketQua.thongKe.DAI_KY} label="Đại kỵ" loai="dai-ky" />
-          <ThongKeNgay value={ketQua.thongKe.XUNG_TUOI} label="Xung tuổi" loai="xung-tuoi" />
+          <ThongKeNgay value={ketQua.thongKe.TOT} label="Dấu thuận" loai="tham-khao" />
+          <ThongKeNgay value={ketQua.thongKe.TRUNG_BINH} label="Chưa rõ" loai="tham-khao" />
+          <ThongKeNgay value={ketQua.thongKe.NEN_TRANH} label="Dấu tránh" loai="tham-khao" />
+          <ThongKeNgay value={ketQua.thongKe.DAI_KY} label="Dấu cản trở" loai="tham-khao" />
+          <ThongKeNgay value={ketQua.thongKe.XUNG_TUOI} label="Dấu xung tuổi" loai="tham-khao" />
         </div>
       </div>
 
@@ -357,8 +358,8 @@ function KetQuaThang({
       </div>
 
       <p className="giai-thich-xep-loai">
-        Không dùng điểm cộng trừ. Ngày xung năm sinh được loại trước; tiếp đến đại kỵ và các điều kị
-        đang hiệu lực. “Tốt” là ngày có điều nên mà không còn điều kị hiệu lực.
+        {GIOI_HAN_NHAN_NGAY_LEGACY} Các nhóm bên trên chỉ là số ngày khớp tiêu chí cũ, không phải số
+        ngày đã được sách cho phép chọn.
       </p>
 
       <div className="lich-thang">
@@ -384,7 +385,7 @@ function KetQuaThang({
   );
 }
 
-function NgayCard({
+export function NgayCard({
   ngay,
   nhanNguoi,
   dangChon,
@@ -400,11 +401,7 @@ function NgayCard({
   return (
     <button
       type="button"
-      className={
-        'o-ngay ngay-' +
-        ngay.xepLoai.toLowerCase().replace('_', '-') +
-        (dangChon ? ' dang-chon' : '')
-      }
+      className={'o-ngay ngay-legacy' + (dangChon ? ' dang-chon' : '')}
       onClick={onChon}
     >
       <span className="so-ngay">{ngaySo}</span>
@@ -415,7 +412,7 @@ function NgayCard({
       <small className={'than-hoang-hac than-' + ngay.thanHoangHac.loai.toLowerCase()}>
         {ngay.thanHoangHac.loai === 'HOANG_DAO' ? 'Hoàng đạo' : 'Hắc đạo'} · {ngay.thanHoangHac.ten}
       </small>
-      <strong className="nhan-xep-loai">{nhanXepLoai(ngay.xepLoai)}</strong>
+      <strong className="nhan-xep-loai">{nhanDauHieuNgayLegacy(ngay.xepLoai)}</strong>
       {ngay.xungTuoi.length > 0 ? (
         <small className="ly-do-tuoi">
           {ngay.xungTuoi
@@ -677,17 +674,6 @@ function nhanDieuKien(item: DongGopDanhGiaApi): string {
     return 'Ngày âm ' + String(condition.ngay ?? '');
   }
   return 'Thổ Vượng dụng sự';
-}
-
-function nhanXepLoai(value: NgayTrongThangApi['xepLoai']): string {
-  const map: Readonly<Record<NgayTrongThangApi['xepLoai'], string>> = {
-    TOT: 'Tốt',
-    TRUNG_BINH: 'Trung bình',
-    NEN_TRANH: 'Nên tránh',
-    DAI_KY: 'Đại kỵ',
-    XUNG_TUOI: 'Xung tuổi',
-  };
-  return map[value];
 }
 
 function nhanDauGioThamKhao(value: GioThucHienApi['dauGioThamKhao'][number]): string {

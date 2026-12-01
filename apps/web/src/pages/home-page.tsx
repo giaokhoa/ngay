@@ -6,11 +6,11 @@ import {
   KetQuaTongQuanThangApi,
   MaCongViecApi,
   NgayTongQuanApi,
-  XepLoaiNgayApi,
   xemTongQuanThang,
 } from '../api/date-selection';
 import { DUONG_DAN } from '../routes';
 import { CanhBaoDanhGiaLegacy } from '../components/legacy-evaluation-notice';
+import { nhanDauHieuNgayLegacy, GIOI_HAN_NHAN_NGAY_LEGACY } from '../api/legacy-date-indication';
 
 const THU = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'] as const;
 
@@ -378,15 +378,16 @@ export function TrangChu() {
 
         <div>
           <p className="nhan">Xem ngày theo người</p>
-          <h1>Nhập ngày sinh. Xem ngày nào hợp với việc gì.</h1>
+          <h1>Đối chiếu dấu hiệu lịch theo ngày và công việc.</h1>
           <p className="hero-mo-ta">
-            Không cần biết trước mình đang tìm “ngày cưới”, “ngày khai trương” hay một nhãn nào
-            khác. Xem cả tháng trước, rồi lọc theo việc khi cần.
+            Tra cứu các dấu hiệu lịch từ quy tắc cũ, chưa phải kết luận nên chọn ngày nào. Có thể
+            xem từng ngày rồi tra lại nguyên thư theo công việc.
           </p>
         </div>
       </header>
 
       <CanhBaoDanhGiaLegacy gioiHan={ketQua?.gioiHanNguon} />
+      <p className="lk-muted">{GIOI_HAN_NHAN_NGAY_LEGACY}</p>
 
       <form className="bo-chon-tong-quan" onSubmit={gui}>
         <label>
@@ -508,7 +509,7 @@ export function TrangChu() {
   );
 }
 
-function LichTongQuan({
+export function LichTongQuan({
   ketQua,
   boLoc,
   ngayDangXem,
@@ -543,7 +544,7 @@ function LichTongQuan({
               key={ngay.ngayDanSu}
               className={[
                 'o-ngay-tong-quan',
-                xepLoai ? 'tong-quan-' + xepLoai.toLowerCase().replace('_', '-') : 'tong-quan-moi',
+                xepLoai ? 'tong-quan-legacy' : 'tong-quan-moi',
                 ngayDangXem === ngay.ngayDanSu ? 'dang-xem' : '',
               ]
                 .filter(Boolean)
@@ -561,8 +562,8 @@ function LichTongQuan({
               </small>
 
               {danhGia ? (
-                <span className={'nhan-xep-loai nhan-' + danhGia.xepLoai.toLowerCase()}>
-                  {nhanXepLoai(danhGia.xepLoai)}
+                <span className="nhan-xep-loai nhan-legacy">
+                  {nhanDauHieuNgayLegacy(danhGia.xepLoai)}
                 </span>
               ) : (
                 <TomTatNgay ngay={ngay} />
@@ -580,10 +581,10 @@ function TomTatNgay({ ngay }: { ngay: NgayTongQuanApi }) {
 
   return (
     <span className="tom-tat-ngay">
-      {ngay.thongKe.TOT > 0 ? <em>{ngay.thongKe.TOT} tốt</em> : null}
-      {tranh > 0 ? <em>{tranh} tránh</em> : null}
-      {ngay.thongKe.XUNG_TUOI > 0 ? <em>{ngay.thongKe.XUNG_TUOI} xung</em> : null}
-      {ngay.thongKe.TRUNG_BINH > 0 ? <em>{ngay.thongKe.TRUNG_BINH} TB</em> : null}
+      {ngay.thongKe.TOT > 0 ? <em>{ngay.thongKe.TOT} dấu thuận</em> : null}
+      {tranh > 0 ? <em>{tranh} dấu tránh</em> : null}
+      {ngay.thongKe.XUNG_TUOI > 0 ? <em>{ngay.thongKe.XUNG_TUOI} dấu xung</em> : null}
+      {ngay.thongKe.TRUNG_BINH > 0 ? <em>{ngay.thongKe.TRUNG_BINH} chưa rõ</em> : null}
     </span>
   );
 }
@@ -656,15 +657,13 @@ function TheDanhGiaCongViec({
     thang: ngayDanSu.slice(0, 7),
   });
   return (
-    <article className={'the-danh-gia-cong-viec muc-' + danhGia.xepLoai.toLowerCase()}>
+    <article className="the-danh-gia-cong-viec muc-legacy">
       <div className="dau-the-danh-gia">
         <div>
           <h3>{item.ten}</h3>
           <p>{item.moTa}</p>
         </div>
-        <span className={'nhan-xep-loai nhan-' + danhGia.xepLoai.toLowerCase()}>
-          {nhanXepLoai(danhGia.xepLoai)}
-        </span>
+        <span className="nhan-xep-loai nhan-legacy">{nhanDauHieuNgayLegacy(danhGia.xepLoai)}</span>
       </div>
 
       {danhGia.caNhanHoa === 'CAN_THEM_NGUOI' ? (
@@ -710,17 +709,6 @@ function nhanLyDo(value: string): string {
   }
   if (value === 'THO_VUONG') return 'Thổ Vượng';
   return NHAN_YEU_TO[value] ?? value.replaceAll('_', ' ');
-}
-
-function nhanXepLoai(value: XepLoaiNgayApi): string {
-  const map: Readonly<Record<XepLoaiNgayApi, string>> = {
-    TOT: 'Tốt',
-    TRUNG_BINH: 'Trung bình',
-    NEN_TRANH: 'Nên tránh',
-    DAI_KY: 'Đại kỵ',
-    XUNG_TUOI: 'Xung tuổi',
-  };
-  return map[value];
 }
 
 function nhanTru(value: 'NAM' | 'THANG' | 'NGAY' | 'GIO'): string {
