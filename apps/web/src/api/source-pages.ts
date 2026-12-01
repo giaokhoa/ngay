@@ -1,0 +1,101 @@
+import { soThuTuNgay } from './source-range';
+
+/** Public projection, not Yi/Ji classification or selected-day result. */
+export interface TrangChungCuNguonQ11Api {
+  maMucNguonQ11: string;
+  tuNgay: string;
+  denNgay: string;
+  muiGio: string;
+  soDong: number;
+  conTroTiepTheo: string | null;
+  ketLuanToanKhoang: 'CHUA_DU_ORACLE_Q10_Q11';
+  duocPhepXepHangNgay: false;
+  ngayDaDuocChon: readonly never[];
+  dong: readonly {
+    ngayIso: string;
+    phamVi: 'CHUNG_CU_NGUON_CHUA_DU_PHO_CHU';
+    ketQua: {
+      maDungSu: string;
+      ngayIso: string;
+      ruleRevision: string;
+      trangThaiChungMinh: string;
+      phoChu: { loai: 'CHUA_KET_LUAN' };
+      khaNangTuyenChon: 'CHUA_THE_KET_LUAN';
+      bangChung: { gioiHanPhamVi: string };
+    };
+  }[];
+}
+
+const maQ11 = /^Q11:SECTION_(?:0[1-9]|[1-6]\d|7[0-3])$/;
+
+/**
+ * D5: each page contains every civil day, not a filtered or ranked list.
+ * The server's Q10/Q11 publication gate is authoritative; these checks
+ * additionally reject malformed/forged HTTP payloads before displaying.
+ */
+export async function layTrangChungCuNguonQ11(
+  maMucNguonQ11: string,
+  tuNgay: string,
+  denNgay: string,
+  muiGio = 'Asia/Ho_Chi_Minh',
+  conTro?: string,
+  gioiHan = 31,
+  signal?: AbortSignal,
+): Promise<TrangChungCuNguonQ11Api> {
+  if (!maQ11.test(maMucNguonQ11)) throw new Error('Mã nguồn không thuộc 73 đề mục Q11');
+  const dau = soThuTuNgay(tuNgay);
+  const cuoi = soThuTuNgay(denNgay);
+  if (cuoi < dau || cuoi - dau + 1 > 366) {
+    throw new Error('Khoảng chứng cứ chỉ được 1–366 ngày liên tục');
+  }
+  if (!Number.isInteger(gioiHan) || gioiHan < 1 || gioiHan > 31) {
+    throw new Error('Mỗi trang chứng cứ chỉ được 1–31 ngày');
+  }
+  if (!muiGio.trim()) throw new Error('Thiếu múi giờ');
+  const start = conTro === undefined ? dau : soThuTuNgay(conTro);
+  if (start < dau || start > cuoi) throw new Error('Con trỏ không nằm trong khoảng nguồn');
+  const params = new URLSearchParams({ maMucNguon: maMucNguonQ11, tuNgay, denNgay, muiGio });
+  if (conTro !== undefined) params.set('conTro', conTro);
+  params.set('gioiHan', String(gioiHan));
+  const response = await fetch('/book/volumes/11/activity-source-pages?' + params.toString(), {
+    signal,
+  });
+  if (!response.ok) throw new Error('Không tra được trang chứng cứ (HTTP ' + response.status + ')');
+  const value = (await response.json()) as TrangChungCuNguonQ11Api;
+  const count = Math.min(gioiHan, cuoi - start + 1);
+  const expectNext =
+    start + count <= cuoi ? new Date((start + count) * 86400000).toISOString().slice(0, 10) : null;
+  if (
+    !value ||
+    typeof value !== 'object' ||
+    value.maMucNguonQ11 !== maMucNguonQ11 ||
+    value.tuNgay !== tuNgay ||
+    value.denNgay !== denNgay ||
+    value.muiGio !== muiGio ||
+    value.soDong !== count ||
+    value.conTroTiepTheo !== expectNext ||
+    value.ketLuanToanKhoang !== 'CHUA_DU_ORACLE_Q10_Q11' ||
+    value.duocPhepXepHangNgay !== false ||
+    !Array.isArray(value.ngayDaDuocChon) ||
+    value.ngayDaDuocChon.length !== 0 ||
+    !Array.isArray(value.dong) ||
+    value.dong.length !== count ||
+    value.dong.some(
+      (row, i) =>
+        !row ||
+        row.ngayIso !== new Date((start + i) * 86400000).toISOString().slice(0, 10) ||
+        row.phamVi !== 'CHUNG_CU_NGUON_CHUA_DU_PHO_CHU' ||
+        !row.ketQua ||
+        row.ketQua.ngayIso !== row.ngayIso ||
+        row.ketQua.maDungSu !== maMucNguonQ11 ||
+        !/^Q10:[a-f0-9]{64};Q11:[a-f0-9]{64}$/.test(row.ketQua.ruleRevision) ||
+        row.ketQua.phoChu?.loai !== 'CHUA_KET_LUAN' ||
+        row.ketQua.khaNangTuyenChon !== 'CHUA_THE_KET_LUAN' ||
+        row.ketQua.trangThaiChungMinh === 'DA_KHOA_TRONG_PHAM_VI' ||
+        !row.ketQua.bangChung?.gioiHanPhamVi,
+    )
+  ) {
+    throw new Error('Trang chứng cứ không đúng thứ tự nguồn hoặc giả kết luận chọn ngày');
+  }
+  return value;
+}

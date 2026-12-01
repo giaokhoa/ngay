@@ -2797,3 +2797,12 @@ button.o-ngay .than-hoang-hac {
 .lk-source-range-results li strong {
   font-weight: 500;
 }
+/* D5 source-evidence pagination only; checkbox is not an auspiciousness filter. */
+.lk-source-range-multi-month {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.lk-source-range-multi-month input {
+  width: auto;
+}

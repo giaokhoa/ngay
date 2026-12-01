@@ -15,6 +15,8 @@ describe('D5 shared source-only J1↔J2 entry, legacy remains but cannot claim a
     expect(html).toContain('Tra chứng cứ một việc trong khoảng ngày');
     expect(html).toContain('Quyển 11');
     expect(html).toContain('Tối đa 31 ngày trong cùng một tháng');
+    expect(html).toContain('Tra nhiều tháng');
+    expect(html).toContain('tối đa 366 ngày');
     expect(html).toContain('Không cần ngày sinh');
     expect(html).toContain('Đây không phải danh sách ngày tốt');
     expect(html).toContain('disabled=""');

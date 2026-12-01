@@ -1,0 +1,146 @@
+import { BadRequestException } from '@nestjs/common';
+import { describe, expect, it, vi } from 'vitest';
+import { DungSuService } from '../activities/activities.service';
+import { TinhLichService } from '../calendar/calendar.service';
+import { TinhThoVuongService } from '../calendar/earth-reign.service';
+import { TinhTietKhiService } from '../calendar/solar-term.service';
+import { TinhYeuToNgayService } from '../factors/factors.service';
+import { ChungCuNguonQ11CongKhaiController } from './book-day-evidence.controller';
+
+const tiet = new TinhTietKhiService();
+const lich = new TinhLichService(tiet, new TinhThoVuongService(tiet));
+const factors = new TinhYeuToNgayService();
+const rules = new DungSuService();
+const tz = 'Asia/Ho_Chi_Minh';
+const make = () => new ChungCuNguonQ11CongKhaiController(lich, factors, rules);
+
+/** D5 HTTP controller reuses its existing Q10/Q11 one-day source kernel. */
+describe('D5 public Q11 evidence pages, common source route (no date selection)', () => {
+  it('has ONE common route, not new activity-specific pages', () => {
+    expect(
+      Reflect.getMetadata(
+        'path',
+        ChungCuNguonQ11CongKhaiController.prototype.xemTrangChungCuKhoangTheoViec,
+      ),
+    ).toBe('activity-source-pages');
+  });
+
+  it('paginates across leap-February to March without dropping or ranking blocked days', async () => {
+    const original = factors.tinh.bind(factors);
+    const spy = vi.fn((...args: Parameters<TinhYeuToNgayService['tinh']>) => original(...args));
+    const controller = new ChungCuNguonQ11CongKhaiController(
+      lich,
+      { tinh: spy } as TinhYeuToNgayService,
+      rules,
+    );
+    const first = await controller.xemTrangChungCuKhoangTheoViec(
+      'Q11:SECTION_51',
+      '2028-02-28',
+      '2028-03-02',
+      tz,
+      undefined,
+      '2',
+    );
+    expect(first).toMatchObject({
+      maMucNguonQ11: 'Q11:SECTION_51',
+      muiGio: tz,
+      tuNgay: '2028-02-28',
+      denNgay: '2028-03-02',
+      soDong: 2,
+      conTroTiepTheo: '2028-03-01',
+      ketLuanToanKhoang: 'CHUA_DU_ORACLE_Q10_Q11',
+      duocPhepXepHangNgay: false,
+      ngayDaDuocChon: [],
+    });
+    expect(first.dong.map((row) => row.ngayIso)).toEqual(['2028-02-28', '2028-02-29']);
+    const second = await controller.xemTrangChungCuKhoangTheoViec(
+      'Q11:SECTION_51',
+      '2028-02-28',
+      '2028-03-02',
+      tz,
+      first.conTroTiepTheo!,
+      '2',
+    );
+    expect(second.dong.map((row) => row.ngayIso)).toEqual(['2028-03-01', '2028-03-02']);
+    expect(second.conTroTiepTheo).toBeNull();
+    expect(spy).toHaveBeenCalledTimes(4);
+    expect(
+      [...first.dong, ...second.dong].every(
+        (row) =>
+          row.ketQua.phoChu.loai === 'CHUA_KET_LUAN' &&
+          row.ketQua.khaNangTuyenChon === 'CHUA_THE_KET_LUAN' &&
+          row.phamVi === 'CHUNG_CU_NGUON_CHUA_DU_PHO_CHU',
+      ),
+    ).toBe(true);
+  }, 90000);
+
+  it('a source-only section without a legacy activity stays visible and undecided', async () => {
+    const page = await make().xemTrangChungCuKhoangTheoViec(
+      'Q11:SECTION_12',
+      '2026-12-01',
+      '2026-12-03',
+      tz,
+    );
+    expect(page.dong.map((row) => row.ngayIso)).toEqual(['2026-12-01', '2026-12-02', '2026-12-03']);
+    expect(page.dong.every((row) => row.ketQua.maDungSu === 'Q11:SECTION_12')).toBe(true);
+    expect(page.duocPhepXepHangNgay).toBe(false);
+    expect(page.ngayDaDuocChon).toEqual([]);
+  }, 90000);
+
+  it('the one-day source outcome equals the page outcome, with same pinned Q10/Q11 revision', async () => {
+    const controller = make();
+    const day = controller.xemChungCuNgay('2026-12-01', tz, 'Q11:SECTION_51');
+    const page = await controller.xemTrangChungCuKhoangTheoViec(
+      'Q11:SECTION_51',
+      '2026-12-01',
+      '2026-12-01',
+      tz,
+    );
+    expect(page.dong).toHaveLength(1);
+    expect(page.dong[0]?.ketQua).toEqual(day.ketQuaLuanSachTheoMuc);
+    expect(page.conTroTiepTheo).toBeNull();
+  });
+
+  it('rejects invalid source code, dates, calendar bounds, cursor and page size as HTTP 400', async () => {
+    const controller = make();
+    const original = vi.spyOn(controller, 'xemChungCuNgay');
+    const requests: Parameters<typeof controller.xemTrangChungCuKhoangTheoViec>[] = [
+      [undefined, '2026-12-01', '2026-12-02', tz],
+      ['Q11:SECTION_74', '2026-12-01', '2026-12-02', tz],
+      ['Q11:SECTION_51', '2026-02-30', '2026-03-02', tz],
+      ['Q11:SECTION_51', '2026-12-31', '2026-12-01', tz],
+      ['Q11:SECTION_51', '2026-01-01', '2027-01-02', tz],
+      ['Q11:SECTION_51', '2026-12-01', '2026-12-02', 'Mars/Phobos'],
+      ['Q11:SECTION_51', '2026-12-01', '2026-12-02', tz, '2026-11-30'],
+      ['Q11:SECTION_51', '2026-12-01', '2026-12-02', tz, '2026-12-03'],
+      ['Q11:SECTION_51', '2026-12-01', '2026-12-02', tz, '2026-12-09', '2'],
+      ['Q11:SECTION_51', '2026-12-01', '2026-12-02', tz, undefined, '0'],
+      ['Q11:SECTION_51', '2026-12-01', '2026-12-02', tz, undefined, '32'],
+      ['Q11:SECTION_51', '2026-12-01', '2026-12-02', tz, undefined, '1.5'],
+      ['Q11:SECTION_51', '2026-12-01', '2026-12-02', tz, undefined, '01'],
+    ];
+    for (const args of requests) {
+      await expect(controller.xemTrangChungCuKhoangTheoViec(...args)).rejects.toThrow(
+        BadRequestException,
+      );
+    }
+    expect(original).not.toHaveBeenCalled();
+  });
+
+  it('aborts a whole page if the day source tries to claim forged Nên/Kị', async () => {
+    const c = make();
+    const base = c.xemChungCuNgay('2026-12-01', tz, 'Q11:SECTION_51');
+    const actual = base.ketQuaLuanSachTheoMuc!;
+    vi.spyOn(c, 'xemChungCuNgay').mockImplementation((day) => ({
+      ...base,
+      ketQuaLuanSachTheoMuc: {
+        ...actual,
+        ngayIso: day!,
+        phoChu: { loai: 'NEN', quyTacQ10: [] },
+      },
+    }));
+    await expect(
+      c.xemTrangChungCuKhoangTheoViec('Q11:SECTION_51', '2026-12-01', '2026-12-03', tz),
+    ).rejects.toThrow('CHƯA_KẾT_LUẬN');
+  });
+});

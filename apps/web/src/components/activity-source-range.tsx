@@ -7,6 +7,7 @@ import {
   type ChungCuNguonKhoangTheoViecQ11Api,
 } from '../api/source-range';
 import { taoDuongDanNguyenVanQ11 } from '../api/source-deep-links';
+import { layTrangChungCuNguonQ11, type TrangChungCuNguonQ11Api } from '../api/source-pages';
 
 function homNayTaiVietNam(): string {
   const parts = new Intl.DateTimeFormat('en-CA', {
@@ -31,6 +32,9 @@ export function TraChungCuTheoViecTrongKhoang() {
   const [danhMuc, setDanhMuc] = useState<DanhMucDungSuQ11Api | null>(null);
   const [loi, setLoi] = useState<string | null>(null);
   const [ketQua, setKetQua] = useState<ChungCuNguonKhoangTheoViecQ11Api | null>(null);
+  const [traNhieuThang, setTraNhieuThang] = useState(false);
+  const [trangNguon, setTrangNguon] = useState<TrangChungCuNguonQ11Api | null>(null);
+  const [dongNguon, setDongNguon] = useState<TrangChungCuNguonQ11Api['dong']>([]);
   const [dangTai, setDangTai] = useState(false);
   const active = useRef<AbortController | null>(null);
 
@@ -61,6 +65,8 @@ export function TraChungCuTheoViecTrongKhoang() {
     active.current?.abort();
     setDangTai(false);
     setKetQua(null);
+    setTrangNguon(null);
+    setDongNguon([]);
     setLoi(null);
     sua();
   }
@@ -72,8 +78,26 @@ export function TraChungCuTheoViecTrongKhoang() {
     active.current = abort;
     setDangTai(true);
     setKetQua(null);
+    setTrangNguon(null);
+    setDongNguon([]);
     setLoi(null);
     try {
+      if (traNhieuThang) {
+        const result = await layTrangChungCuNguonQ11(
+          maMucNguon,
+          tuNgay,
+          denNgay,
+          'Asia/Ho_Chi_Minh',
+          undefined,
+          31,
+          abort.signal,
+        );
+        if (!abort.signal.aborted) {
+          setTrangNguon(result);
+          setDongNguon(result.dong);
+        }
+        return;
+      }
       const result = await layChungCuNguonQ11TheoKhoang(
         maMucNguon,
         tuNgay,
@@ -86,6 +110,35 @@ export function TraChungCuTheoViecTrongKhoang() {
       if (!abort.signal.aborted) {
         setLoi(error instanceof Error ? error.message : 'Không tra được chứng cứ nguồn');
       }
+    } finally {
+      if (!abort.signal.aborted) setDangTai(false);
+    }
+  }
+
+  async function xemTrangTiep() {
+    if (!trangNguon?.conTroTiepTheo || dangTai) return;
+    active.current?.abort();
+    const abort = new AbortController();
+    active.current = abort;
+    setDangTai(true);
+    setLoi(null);
+    try {
+      const result = await layTrangChungCuNguonQ11(
+        maMucNguon,
+        tuNgay,
+        denNgay,
+        'Asia/Ho_Chi_Minh',
+        trangNguon.conTroTiepTheo,
+        31,
+        abort.signal,
+      );
+      if (!abort.signal.aborted) {
+        setTrangNguon(result);
+        setDongNguon((previous) => [...previous, ...result.dong]);
+      }
+    } catch (error: unknown) {
+      if (!abort.signal.aborted)
+        setLoi(error instanceof Error ? error.message : 'Không tra được trang chứng cứ tiếp theo');
     } finally {
       if (!abort.signal.aborted) setDangTai(false);
     }
@@ -138,8 +191,19 @@ export function TraChungCuTheoViecTrongKhoang() {
             />
           </label>
         </div>
+        <label className="lk-source-range-multi-month">
+          <input
+            type="checkbox"
+            checked={traNhieuThang}
+            onChange={(event) => doiInput(() => setTraNhieuThang(event.target.checked))}
+          />
+          Tra nhiều tháng (tối đa 366 ngày; mỗi trang chứng cứ 31 ngày)
+        </label>
         <p className="lk-muted">
-          Tối đa 31 ngày trong cùng một tháng, múi giờ Việt Nam. Không cần ngày sinh.
+          {traNhieuThang
+            ? 'Tối đa 366 ngày liên tục, xem từng trang tối đa 31 ngày. Không xếp hạng hay chọn ngày.'
+            : 'Tối đa 31 ngày trong cùng một tháng, múi giờ Việt Nam.'}{' '}
+          Không cần ngày sinh.
         </p>
         <button type="submit" disabled={dangTai || !danhMuc || !maMucNguon}>
           {dangTai ? 'Đang đối chiếu nguồn…' : 'Tra chứng cứ nguồn'}
@@ -149,6 +213,35 @@ export function TraChungCuTheoViecTrongKhoang() {
         <p role="alert" className="lk-notice">
           Chưa tra được nguồn: {loi}
         </p>
+      )}
+      {trangNguon && (
+        <div className="lk-source-range-results" aria-live="polite">
+          <h3>Chứng cứ nguồn qua nhiều tháng, chưa được chọn ngày</h3>
+          <p role="status">
+            Đã đọc {dongNguon.length} ngày từ {trangNguon.tuNgay} đến {trangNguon.denNgay}.{' '}
+            <strong>0 ngày được kết luận theo sách</strong>: Q10 chưa đủ oracle phô chú. Mọi hàng là
+            chứng cứ cần đối chiếu, không phải ngày được đề xuất.
+          </p>
+          <ol>
+            {dongNguon.map((row) => (
+              <li key={row.ngayIso}>
+                <Link to={'/lich/' + row.ngayIso}>{row.ngayIso}</Link>
+                <strong>Chưa đủ chứng cứ kết luận</strong>
+              </li>
+            ))}
+          </ol>
+          {trangNguon.conTroTiepTheo && (
+            <button type="button" onClick={() => void xemTrangTiep()} disabled={dangTai}>
+              {dangTai ? 'Đang đọc thêm nguồn…' : 'Xem trang chứng cứ tiếp theo (tối đa 31 ngày)'}
+            </button>
+          )}
+          <p>
+            <Link to={taoDuongDanNguyenVanQ11(trangNguon.maMucNguonQ11)}>
+              Đọc nguyên văn mục Q11 được tra
+            </Link>
+            {' · '}Bảng này không phải danh sách ngày tốt hoặc ngày đã được xếp hạng.
+          </p>
+        </div>
       )}
       {ketQua && (
         <div className="lk-source-range-results" aria-live="polite">
