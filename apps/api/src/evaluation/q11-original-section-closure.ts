@@ -48,6 +48,7 @@ import { doiChieuTuKichNguonQ5 } from '../factors/q5-four-strikes-military-sourc
 import { doiChieuThuNhatHieuDinhQ5 } from '../factors/q5-guard-day-corrected-source';
 import { doiChieuQuanNhatKhongDaoQ5 } from '../factors/q5-official-day-source';
 import { doiChieuTuongNhatNguonQ5 } from '../factors/q5-minister-day-original-source';
+import { doiChieuLamNhatNguonQ6 } from '../factors/q6-lam-nhat-original-source';
 import {
   chungNhanViTriGocQ4ChoQuanSuQ11,
   type ViTriGocQuanSuQ4,
@@ -3800,6 +3801,23 @@ function chungNhanDieuKien(
         { loai: 'CHUA_KHOA', maDieuKienNguon: item.maDieuKienNguon },
         {},
       ),
+    };
+  }
+  if (
+    item.loai === 'CHUA_KHOA' &&
+    item.chuHan === '臨日' &&
+    item.maDieuKienNguon === 'Q11:SOURCE:臨日'
+  ) {
+    // Q6 WYG_006-6b..7a / Việt Tập I p479–480: 正月午...十二月酉.
+    // Corrects the rejected older '忌臨民訴訟' to a positive source
+    // identity, but does not authorize any final Q10/selected-day Yi.
+    return {
+      ...item,
+      ketQuaDieuKien: doiChieuLamNhatNguonQ6(
+        context?.chiThangTheoTiet,
+        context?.canChiNgay?.chi,
+        context?.tietKhiDoiChiThangTrongNgay?.length === 0 ? true : undefined,
+      ).ketQuaDieuKien,
     };
   }
   if (

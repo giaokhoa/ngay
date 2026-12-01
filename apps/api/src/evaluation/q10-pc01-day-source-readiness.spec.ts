@@ -26,9 +26,9 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
   it.each([
     ['2026-01-01', 20],
     ['2026-02-04', 0],
-    ['2026-05-01', 37],
-    ['2026-11-29', 37],
-    ['2028-02-29', 37],
+    ['2026-05-01', 41],
+    ['2026-11-29', 41],
+    ['2028-02-29', 41],
   ] as const)(
     '%s: text is 73/73 but only %i/73 Q11 daily conditions independently resolved',
     (date, verified) => {
@@ -48,9 +48,9 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
     },
   );
 
-  it('Q10 PC01 reads the ORIGINAL selected activity: 37/73 verified on normal day, 0/73 during Lập Xuân', () => {
+  it('Q10 PC01 reads the ORIGINAL selected activity: 41/73 verified on normal day, 0/73 during Lập Xuân', () => {
     for (const [date, expected] of [
-      ['2026-11-29', 37],
+      ['2026-11-29', 41],
       ['2026-02-04', 0],
     ] as const) {
       const b = day(date);
@@ -106,8 +106,8 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
   it('aggregates exact Hán-source missing predicates by ORIGINAL glyph, with source pages and no extra factor pass', () => {
     const b = day('2026-11-29');
     const status = b.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay;
-    expect(status.soNhomMenhDeGocChuaKhoa).toBe(21);
-    expect(status.soMenhDeGocChuaKhoaDieuKienTrongNgay).toBe(56);
+    expect(status.soNhomMenhDeGocChuaKhoa).toBe(20);
+    expect(status.soMenhDeGocChuaKhoaDieuKienTrongNgay).toBe(52);
     expect(status.namNhomMenhDeGocChuaKhoaXuatHienNhieu).toHaveLength(5);
     expect(status.namNhomMenhDeGocChuaKhoaXuatHienNhieu[0]).toMatchObject({
       chuHan: '土王用事後',
@@ -115,10 +115,7 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
       soMucLienQuan: 15,
       soLanChuaKhoa: 15,
     });
-    for (const [label, count] of [
-      ['母倉', 4],
-      ['臨日', 4],
-    ] as const) {
+    for (const [label, count] of [['母倉', 4]] as const) {
       expect(status.namNhomMenhDeGocChuaKhoaXuatHienNhieu).toContainEqual(
         expect.objectContaining({ chuHan: label, soMucLienQuan: count, soLanChuaKhoa: count }),
       );

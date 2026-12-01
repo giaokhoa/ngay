@@ -429,6 +429,8 @@ describe('D4 three COMPLETE bilingual Q11 original-source sections through ONE m
     expect(cert.map((x) => x.maMucNguon)).toEqual([
       'Q11:SECTION_01', // 16 original Hán Yi/2 Ji now decidable on this stable date
       'Q11:SECTION_03', // 12 Yi/14 Ji direct §3 now source-day decidable off Jie; Q10 still blocks verdict
+      'Q11:SECTION_04', // Q6 Lâm Nhật root read, but Q10 final still blocked
+      'Q11:SECTION_05', // own original Yi with extra 月空/解神
       'Q11:SECTION_07',
       'Q11:SECTION_10',
       'Q11:SECTION_11',
@@ -439,6 +441,8 @@ describe('D4 three COMPLETE bilingual Q11 original-source sections through ONE m
       'Q11:SECTION_17',
       'Q11:SECTION_18',
       'Q11:SECTION_19',
+      'Q11:SECTION_23', // Q6 臨日 + Q5 官/守/相 source predicates
+      'Q11:SECTION_24', // own Q4 六儀 positive source
       'Q11:SECTION_25',
       'Q11:SECTION_26',
       'Q11:SECTION_27',

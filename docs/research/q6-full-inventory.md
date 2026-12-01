@@ -21,54 +21,54 @@ Khóa phạm vi toàn bộ Quyển 6 để phân biệt ba việc khác nhau:
 
 ## Inventory 40 mục
 
-|   # | Mục Q6                        | Research      | Product hiện tại   | Ghi chú                                                                                                 |
-| --: | ----------------------------- | ------------- | ------------------ | ------------------------------------------------------------------------------------------------------- |
-|   1 | Tam Hợp / 三合                | ORACLE_TESTED | IMPLEMENTED        | Q6 production oracle                                                                                    |
-|   2 | Lâm Nhật / 臨日               | COMPARED      | OUT_OF_SCOPE       | tháng→chi ngày rõ; không có dependency trong 38 vertical hiện tại                                       |
-|   3 | Dịch Mã / 驛馬〈天后〉        | ORACLE_TESTED | IMPLEMENTED        | Thiên Hậu là tên cùng vị trí trong mục này                                                              |
-|   4 | Kiếp Sát / 劫煞               | ORACLE_TESTED | IMPLEMENTED        | Q6 production oracle                                                                                    |
-|   5 | Tai Sát / 災煞〈天火〉        | ORACLE_TESTED | IMPLEMENTED        | sách sửa Thiên Hỏa theo cùng vị trí; không tạo Thiên Ngục riêng                                         |
-|   6 | Nguyệt Sát / 月煞〈月虚〉     | ORACLE_TESTED | IMPLEMENTED        | Nguyệt Hư là cùng vị trí                                                                                |
-|   7 | Nguyệt Hình / 月刑            | ORACLE_TESTED | IMPLEMENTED        | explicit lookup                                                                                         |
-|   8 | Nguyệt Hại / 月害             | ORACLE_TESTED | IMPLEMENTED        | Lục Hại                                                                                                 |
-|   9 | Đại Thời / 大時〈大敗、咸池〉 | ORACLE_TESTED | IMPLEMENTED        | Q6 production oracle                                                                                    |
-|  10 | Du Họa / 遊禍                 | ORACLE_TESTED | IMPLEMENTED        | Việt p499 + Hán `WYG_006-22b..23a`; Cầu phúc prerequisite                                               |
-|  11 | Thiên Lại / 天吏〈致死〉      | ORACLE_TESTED | IMPLEMENTED        | Q6 production oracle                                                                                    |
-|  12 | Lục Hợp / 六合〈無翹〉        | ORACLE_TESTED | IMPLEMENTED        | sách bác kiêng cưới theo tên Vô Kiều                                                                    |
-|  13 | Binh Cát / 兵吉               | COMPARED      | OUT_OF_SCOPE       | thần dụng binh; product không có military vertical                                                      |
-|  14 | Ngũ Phú / 五富                | ORACLE_TESTED | IMPLEMENTED        | Q6 production oracle                                                                                    |
-|  15 | Thiên Thương / 天倉           | ORACLE_TESTED | IMPLEMENTED        | Q6 production oracle                                                                                    |
-|  16 | Thiên Tặc / 天賊              | ORACLE_TESTED | IMPLEMENTED        | Q6 production oracle                                                                                    |
-|  17 | Yếu An / 要安                 | COMPARED      | OUT_OF_SCOPE       | monthly factor; không có dependency trong 38 vertical hiện tại                                          |
-|  18 | Ngọc Vũ / 玉宇                | COMPARED      | OUT_OF_SCOPE       | Việt p513; monthly factor                                                                               |
-|  19 | Kim Đường / 金堂              | COMPARED      | OUT_OF_SCOPE       | monthly factor                                                                                          |
-|  20 | Kính An / 敬安                | COMPARED      | OUT_OF_SCOPE       | Việt p515; monthly factor                                                                               |
-|  21 | Phổ Hộ / 普護                 | ORACLE_TESTED | IMPLEMENTED        | Việt p516 “Phả Hộ” + Hán `WYG_006-39b..40a`; Tế tự prerequisite                                         |
-|  22 | Phúc Sinh / 福生              | ORACLE_TESTED | IMPLEMENTED        | Việt p517 + Hán `WYG_006-40b..41a`; Tế tự prerequisite                                                  |
-|  23 | Thánh Tâm / 聖心              | ORACLE_TESTED | IMPLEMENTED        | Việt p518 + Hán `WYG_006-41b..42a`; Tế tự prerequisite                                                  |
-|  24 | Ích Hậu / 益後                | ORACLE_TESTED | IMPLEMENTED        | Việt p520 + Hán `WYG_006-43b..44a`; Tế tự prerequisite                                                  |
-|  25 | Tục Thế / 續世〈血忌〉        | ORACLE_TESTED | IMPLEMENTED        | Việt p522 + Hán `WYG_006-44b..45a`; không suy Huyết Kị thành alias                                      |
-|  26 | Cửu Thần Tổng Luận / 九神總論 | COMPARED      | META               | đoạn luận chung Yếu An→Tục Thế, không phải factor thứ mười                                              |
-|  27 | Dương Đức / 陽徳              | ORACLE_TESTED | IMPLEMENTED        | [Việt p527/Hán WYG_006-48b](d4-q6-yang-yin-virtue-original-oracles.md); Càn Nạp Giáp 12 tháng→chi ngày  |
-|  28 | Âm Đức / 隂徳                 | ORACLE_TESTED | IMPLEMENTED        | [Việt p529/Hán WYG_006-49b](d4-q6-yang-yin-virtue-original-oracles.md); Khôn Nạp Giáp 12 tháng→chi ngày |
-|  29 | Thiên Mã / 天馬               | ORACLE_TESTED | IMPLEMENTED        | Q6 production oracle                                                                                    |
-|  30 | Binh Cấm / 兵禁               | COMPARED      | OUT_OF_SCOPE       | Việt p535; military-only                                                                                |
-|  31 | Địa Nang / 地囊               | ORACLE_TESTED | IMPLEMENTED        | dùng bảng đính chính, không dùng 歴例 sai 23/48 chữ                                                     |
-|  32 | Thổ Phù / 土符                | ORACLE_TESTED | IMPLEMENTED        | Q6 production oracle                                                                                    |
-|  33 | Đại Sát / 大煞                | COMPARED      | OUT_OF_SCOPE       | Việt p545; không có dependency trong 38 vertical hiện tại                                               |
-|  34 | Quy Kị / 歸忌                 | ORACLE_TESTED | IMPLEMENTED        | Q6 production oracle; sách bác mở rộng kị cưới                                                          |
-|  35 | Vãng Vong / 往亡              | ORACLE_TESTED | IMPLEMENTED        | Q6 production oracle                                                                                    |
-|  36 | Khí Vãng Vong / 氣往亡        | COMPARED      | OUT_OF_SCOPE       | offset ngày sau 12 tiết; Việt p553–555; không có exact Q11 dependency hiện tại                          |
-|  37 | Thượng Sóc / 上朔             | ORACLE_TESTED | IMPLEMENTED_FACTOR | Can năm đã đi vào factor context; lookup 10 Can năm → Can Chi ngày                                      |
-|  38 | Phản Chi / 反支               | ORACLE_TESTED | IMPLEMENTED_FACTOR | dùng chi ngày sóc + ngày âm 1..6 từ astronomical new-moon civil date                                    |
-|  39 | Tứ Ly / 四離; Tứ Tuyệt / 四絶 | ORACLE_TESTED | IMPLEMENTED        | Việt p560 + Hán Q6/Q9; ngày dân sự trước phân/chí và tứ lập                                             |
-|  40 | Ngày Nguyệt Kị / 月忌日       | ORACLE_TESTED | IMPLEMENTED_FACTOR | mồng 5/14/23 từ lunar-day primitive; không blanket veto                                                 |
+|   # | Mục Q6                        | Research      | Product hiện tại   | Ghi chú                                                                                                                                 |
+| --: | ----------------------------- | ------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+|   1 | Tam Hợp / 三合                | ORACLE_TESTED | IMPLEMENTED        | Q6 production oracle                                                                                                                    |
+|   2 | Lâm Nhật / 臨日               | ORACLE_TESTED | Q11_SOURCE_4_YI    | [Bảng 12 tháng Hán–Việt, bác lịch cổ Kị](d4-q6-lam-nhat-author-corrected-four-q11-yi.md); nguồn Nên §§4/5/23/24, không phải Q10 verdict |
+|   3 | Dịch Mã / 驛馬〈天后〉        | ORACLE_TESTED | IMPLEMENTED        | Thiên Hậu là tên cùng vị trí trong mục này                                                                                              |
+|   4 | Kiếp Sát / 劫煞               | ORACLE_TESTED | IMPLEMENTED        | Q6 production oracle                                                                                                                    |
+|   5 | Tai Sát / 災煞〈天火〉        | ORACLE_TESTED | IMPLEMENTED        | sách sửa Thiên Hỏa theo cùng vị trí; không tạo Thiên Ngục riêng                                                                         |
+|   6 | Nguyệt Sát / 月煞〈月虚〉     | ORACLE_TESTED | IMPLEMENTED        | Nguyệt Hư là cùng vị trí                                                                                                                |
+|   7 | Nguyệt Hình / 月刑            | ORACLE_TESTED | IMPLEMENTED        | explicit lookup                                                                                                                         |
+|   8 | Nguyệt Hại / 月害             | ORACLE_TESTED | IMPLEMENTED        | Lục Hại                                                                                                                                 |
+|   9 | Đại Thời / 大時〈大敗、咸池〉 | ORACLE_TESTED | IMPLEMENTED        | Q6 production oracle                                                                                                                    |
+|  10 | Du Họa / 遊禍                 | ORACLE_TESTED | IMPLEMENTED        | Việt p499 + Hán `WYG_006-22b..23a`; Cầu phúc prerequisite                                                                               |
+|  11 | Thiên Lại / 天吏〈致死〉      | ORACLE_TESTED | IMPLEMENTED        | Q6 production oracle                                                                                                                    |
+|  12 | Lục Hợp / 六合〈無翹〉        | ORACLE_TESTED | IMPLEMENTED        | sách bác kiêng cưới theo tên Vô Kiều                                                                                                    |
+|  13 | Binh Cát / 兵吉               | COMPARED      | OUT_OF_SCOPE       | thần dụng binh; product không có military vertical                                                                                      |
+|  14 | Ngũ Phú / 五富                | ORACLE_TESTED | IMPLEMENTED        | Q6 production oracle                                                                                                                    |
+|  15 | Thiên Thương / 天倉           | ORACLE_TESTED | IMPLEMENTED        | Q6 production oracle                                                                                                                    |
+|  16 | Thiên Tặc / 天賊              | ORACLE_TESTED | IMPLEMENTED        | Q6 production oracle                                                                                                                    |
+|  17 | Yếu An / 要安                 | COMPARED      | OUT_OF_SCOPE       | monthly factor; không có dependency trong 38 vertical hiện tại                                                                          |
+|  18 | Ngọc Vũ / 玉宇                | COMPARED      | OUT_OF_SCOPE       | Việt p513; monthly factor                                                                                                               |
+|  19 | Kim Đường / 金堂              | COMPARED      | OUT_OF_SCOPE       | monthly factor                                                                                                                          |
+|  20 | Kính An / 敬安                | COMPARED      | OUT_OF_SCOPE       | Việt p515; monthly factor                                                                                                               |
+|  21 | Phổ Hộ / 普護                 | ORACLE_TESTED | IMPLEMENTED        | Việt p516 “Phả Hộ” + Hán `WYG_006-39b..40a`; Tế tự prerequisite                                                                         |
+|  22 | Phúc Sinh / 福生              | ORACLE_TESTED | IMPLEMENTED        | Việt p517 + Hán `WYG_006-40b..41a`; Tế tự prerequisite                                                                                  |
+|  23 | Thánh Tâm / 聖心              | ORACLE_TESTED | IMPLEMENTED        | Việt p518 + Hán `WYG_006-41b..42a`; Tế tự prerequisite                                                                                  |
+|  24 | Ích Hậu / 益後                | ORACLE_TESTED | IMPLEMENTED        | Việt p520 + Hán `WYG_006-43b..44a`; Tế tự prerequisite                                                                                  |
+|  25 | Tục Thế / 續世〈血忌〉        | ORACLE_TESTED | IMPLEMENTED        | Việt p522 + Hán `WYG_006-44b..45a`; không suy Huyết Kị thành alias                                                                      |
+|  26 | Cửu Thần Tổng Luận / 九神總論 | COMPARED      | META               | đoạn luận chung Yếu An→Tục Thế, không phải factor thứ mười                                                                              |
+|  27 | Dương Đức / 陽徳              | ORACLE_TESTED | IMPLEMENTED        | [Việt p527/Hán WYG_006-48b](d4-q6-yang-yin-virtue-original-oracles.md); Càn Nạp Giáp 12 tháng→chi ngày                                  |
+|  28 | Âm Đức / 隂徳                 | ORACLE_TESTED | IMPLEMENTED        | [Việt p529/Hán WYG_006-49b](d4-q6-yang-yin-virtue-original-oracles.md); Khôn Nạp Giáp 12 tháng→chi ngày                                 |
+|  29 | Thiên Mã / 天馬               | ORACLE_TESTED | IMPLEMENTED        | Q6 production oracle                                                                                                                    |
+|  30 | Binh Cấm / 兵禁               | COMPARED      | OUT_OF_SCOPE       | Việt p535; military-only                                                                                                                |
+|  31 | Địa Nang / 地囊               | ORACLE_TESTED | IMPLEMENTED        | dùng bảng đính chính, không dùng 歴例 sai 23/48 chữ                                                                                     |
+|  32 | Thổ Phù / 土符                | ORACLE_TESTED | IMPLEMENTED        | Q6 production oracle                                                                                                                    |
+|  33 | Đại Sát / 大煞                | COMPARED      | OUT_OF_SCOPE       | Việt p545; không có dependency trong 38 vertical hiện tại                                                                               |
+|  34 | Quy Kị / 歸忌                 | ORACLE_TESTED | IMPLEMENTED        | Q6 production oracle; sách bác mở rộng kị cưới                                                                                          |
+|  35 | Vãng Vong / 往亡              | ORACLE_TESTED | IMPLEMENTED        | Q6 production oracle                                                                                                                    |
+|  36 | Khí Vãng Vong / 氣往亡        | COMPARED      | OUT_OF_SCOPE       | offset ngày sau 12 tiết; Việt p553–555; không có exact Q11 dependency hiện tại                                                          |
+|  37 | Thượng Sóc / 上朔             | ORACLE_TESTED | IMPLEMENTED_FACTOR | Can năm đã đi vào factor context; lookup 10 Can năm → Can Chi ngày                                                                      |
+|  38 | Phản Chi / 反支               | ORACLE_TESTED | IMPLEMENTED_FACTOR | dùng chi ngày sóc + ngày âm 1..6 từ astronomical new-moon civil date                                                                    |
+|  39 | Tứ Ly / 四離; Tứ Tuyệt / 四絶 | ORACLE_TESTED | IMPLEMENTED        | Việt p560 + Hán Q6/Q9; ngày dân sự trước phân/chí và tứ lập                                                                             |
+|  40 | Ngày Nguyệt Kị / 月忌日       | ORACLE_TESTED | IMPLEMENTED_FACTOR | mồng 5/14/23 từ lunar-day primitive; không blanket veto                                                                                 |
 
 ## Các công thức đã khóa nhưng chưa production
 
 ### Lâm Nhật
 
-Hán Q6 cho bảng tháng trực tiếp (`正月午...`). Có thể encode bằng `chiThang → chiNgay`, nhưng không xuất hiện trong exact Q11 của 38 vertical hiện tại nên không thêm vào engine chỉ để tăng số lượng thần sát.
+[Đã khóa **12×60 tháng tiết khí–Can Chi** Hán WYG_006-6b..7a và Việt Tập I p479–480](d4-q6-lam-nhat-author-corrected-four-q11-yi.md). Đây là **một evaluator nguồn gốc** dùng trong bốn mệnh đề Nghi Q11 §§4/5/23/24, không tạo factor legacy hoặc phô chú Q10. Chính tác giả bác quan niệm lịch cũ cho Lâm Nhật là Kị vào dân/kiện tụng. Giao tiết đổi tháng vẫn UNKNOWN, Q10 0/31 full-day oracle.
 
 ### Du Họa
 

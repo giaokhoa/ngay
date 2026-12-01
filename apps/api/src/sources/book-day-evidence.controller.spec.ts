@@ -174,6 +174,8 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     expect(data.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).toEqual([
       'Q11:SECTION_01', // 16 Hán Yi including one Hán-only 福生, 2 Ji, source-only conclusion
       'Q11:SECTION_03', // source-only 12 Yi/14 Ji; inherited Q10 still no day verdict
+      'Q11:SECTION_04', // Q6 臨日 source Yi solved, Q10 still unproven
+      'Q11:SECTION_05', // separate 11-Yi original heading
       'Q11:SECTION_07',
       'Q11:SECTION_10',
       'Q11:SECTION_11',
@@ -184,6 +186,8 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       'Q11:SECTION_17',
       'Q11:SECTION_18',
       'Q11:SECTION_19',
+      'Q11:SECTION_23', // Q6 臨日 + independent three Q5 source Yi
+      'Q11:SECTION_24', // retains separate 六儀 Yi from Q4
       'Q11:SECTION_25',
       'Q11:SECTION_26',
       'Q11:SECTION_27',
@@ -687,7 +691,7 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     expect(jie.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).not.toContain('Q11:SECTION_13');
   });
 
-  it('§4/§5 Dâng sớ & biểu chương: 9/11 Yi and 15 Ji, original 臨日 remains unknown', () => {
+  it('§4/§5 Dâng sớ & biểu chương: 9/11 Yi and 15 Ji, original Q6 臨日 source-readiness, not date verdict', () => {
     for (const h of [
       {
         id: 'Q11:SECTION_04',
@@ -727,8 +731,8 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
         chuHanKy: '忌月建月破平日收日閉日劫煞災煞月煞月刑月害月厭大時天吏四廢往亡',
         soMenhDeKyGoc: 15,
         daKhoaVanBanHaiChungBan: true,
-        daKhoaToanBoMucQ11TrongNgay: false,
-        trangThai: 'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO',
+        daKhoaToanBoMucQ11TrongNgay: true,
+        trangThai: 'DA_KHOA_MENH_DE_TRONG_NGAY',
         duocKetLuanNgay: false,
       });
       expect(cert.cacMenhDeNen).toHaveLength(h.len);
@@ -737,16 +741,14 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
         chuHan: '臨日',
         loai: 'CHUA_KHOA',
         maDieuKienNguon: 'Q11:SOURCE:臨日',
-        ketQuaDieuKien: 'CHUA_DU_CHUNG_CU',
+        ketQuaDieuKien: 'KHOP_DIEU_KIEN',
       });
-      expect(cert.cacMenhDeNen.filter((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU')).toHaveLength(
-        1,
-      );
+      expect(cert.cacMenhDeNen.every((x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU')).toBe(true);
       expect(cert.cacMenhDeKy.every((x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU')).toBe(true);
-      expect(row.lyDoChuaDuKetLuan).toContain('Q11_CHUA_KHOA_TOAN_BO_MENH_DE');
+      expect(row.lyDoChuaDuKetLuan).not.toContain('Q11_CHUA_KHOA_TOAN_BO_MENH_DE');
       expect(row.lyDoChuaDuKetLuan).toContain('Q11_CHUA_CO_CROSSWALK');
       expect(row.lyDoChuaDuKetLuan).toContain('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE');
-      expect(stable.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).not.toContain(h.id);
+      expect(stable.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).toContain(h.id);
       expect(stable.duocKetLuanNgay).toBe(false);
       expect(stable).not.toHaveProperty('ngayTot');
 
@@ -754,9 +756,10 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       const quatrigram = directional.chiTietMucDaChon!.chungNhanTronMenhDeNguon!;
       expect(
         quatrigram.cacMenhDeNen.filter((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU'),
-      ).toHaveLength(3);
-      for (const i of [0, 2, h.unknown])
+      ).toHaveLength(2);
+      for (const i of [0, 2])
         expect(quatrigram.cacMenhDeNen[i]?.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
+      expect(quatrigram.cacMenhDeNen[h.unknown]?.ketQuaDieuKien).not.toBe('CHUA_DU_CHUNG_CU');
       expect(quatrigram.cacMenhDeKy.every((x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU')).toBe(
         true,
       );
@@ -1332,8 +1335,8 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
         chuHanKy: '忌月破平日收日滿日閉日劫煞災煞月煞月刑月厭大時天吏四廢五墓往亡',
         soMenhDeKyGoc: 15,
         daKhoaVanBanHaiChungBan: true,
-        daKhoaToanBoMucQ11TrongNgay: false,
-        trangThai: 'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO',
+        daKhoaToanBoMucQ11TrongNgay: true,
+        trangThai: 'DA_KHOA_MENH_DE_TRONG_NGAY',
         duocKetLuanNgay: false,
       });
       expect(proof.cacMenhDeNen).toHaveLength(info.count);
@@ -1362,7 +1365,7 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
           chuHan: '臨日',
           loai: 'CHUA_KHOA',
           maDieuKienNguon: 'Q11:SOURCE:臨日',
-          ketQuaDieuKien: 'CHUA_DU_CHUNG_CU',
+          ketQuaDieuKien: 'KHOP_DIEU_KIEN',
         }),
       ]);
       expect(proof.cacMenhDeKy.every((x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU')).toBe(true);
@@ -1375,10 +1378,10 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
           maYeuTo: 'LUC_NGHI',
         });
       }
-      expect(detail.lyDoChuaDuKetLuan).toContain('Q11_CHUA_KHOA_TOAN_BO_MENH_DE');
+      expect(detail.lyDoChuaDuKetLuan).not.toContain('Q11_CHUA_KHOA_TOAN_BO_MENH_DE');
       expect(detail.lyDoChuaDuKetLuan).toContain('Q11_CHUA_CO_CROSSWALK');
       expect(detail.lyDoChuaDuKetLuan).toContain('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE');
-      expect(out.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).not.toContain(info.id);
+      expect(out.mucDaKhoaTronNguonQ11.map((x) => x.maMucNguon)).toContain(info.id);
       expect(out.duocKetLuanNgay).toBe(false);
       const date = tinhNgayDanSuTaiMuiGio(terms.tinhThoiDiemTietKhi(2026, TietKhi.LAP_DONG), tz);
       const jie = ctrl().xemChungCuNgay(date, tz, info.id);
@@ -2168,7 +2171,7 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
     >;
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanNen).toBe('宜成日開日');
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanKy).toBe('忌無');
-    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(37);
+    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(41);
     expect(fullResponse.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
       'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
     );

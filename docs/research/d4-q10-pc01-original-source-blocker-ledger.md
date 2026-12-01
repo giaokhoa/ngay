@@ -26,3 +26,5 @@ Hán bản nguyên byte Q11 hiện có **10 chuỗi liền mạch** `土王用�
 ## Công việc nguồn tiếp theo (chưa hoàn thành)
 
 Ưu tiên khảo chứng cụ thể **sau Thổ vượng** (§§40–44/46/55–58/60–62/68/71), **Mẫu Thương**, **Lâm Nhật** bằng câu nguồn Việt và Hán từng mục, oracle ngày/tiết độc lập và kiểm ngoại lệ. Không kích hoạt khi chỉ có thống kê `UNKNOWN`. Quyển 10 **31/31 chữ nguồn nhưng 0/31 full-day balanced oracle**, Q11 không thể công bố ngày Nên/Kị cuối cùng; toàn dự án vẫn **PARTIAL**.
+
+**Cập nhật 01/12/2026 — gỡ đúng 4 lá 臨日:** [Q6 Lâm Nhật nguyên thư, Hán WYG_006-6b..7a/Việt I p479–480](d4-q6-lam-nhat-author-corrected-four-q11-yi.md) giải bốn lá Q11 §§4/5/23/24 khi cả ngày có tháng tiết khí ổn định. Mốc **29/11/2026** thay 21 nhóm/56 lá UNKNOWN bằng **20 nhóm/52 lá**; Q11 **41/73** mục trọn điều kiện nguồn. Các số trong phần nghiên cứu trước đó là snapshot cũ, không phải trạng thái hiện hành. Q10 vẫn 0/31.

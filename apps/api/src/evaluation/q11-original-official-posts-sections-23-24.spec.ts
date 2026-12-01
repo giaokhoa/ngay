@@ -53,6 +53,21 @@ const NGU_MO: Readonly<Record<DiaChi, readonly [ThienCan, DiaChi]>> = {
   [SUU]: [MAU, THIN],
 };
 const UNKNOWN = ['官日', '守日', '相日', '臨日'] as const;
+/** Direct Q6 Lâm Nhật: 12 lunar-named solar Jie months, original p479/PDF486. */
+const LAM_NHAT: Readonly<Record<DiaChi, DiaChi>> = {
+  [DAN]: NGO,
+  [MAO]: HOI,
+  [THIN]: THAN,
+  [TI]: SUU,
+  [NGO]: TUAT,
+  [MUI]: MAO,
+  [THAN]: TY,
+  [DAU]: TI,
+  [TUAT]: DAN,
+  [HOI]: MUI,
+  [TY]: THIN,
+  [SUU]: DAU,
+};
 // Q5 WYG_005-36a..37b corrects the old 守日 table (春酉夏子秋卯冬午).
 // Canonical Q5 OFFICIAL uses original 官日; later swapping with 王日 is rejected.
 // Q5 minister 相日 is Yang 巳申亥寅, not the separate commoner 民日 午酉子卯.
@@ -200,7 +215,9 @@ function oracle(
           ? status(day.chi === CORRECTED_GUARD[month])
           : !changing && name === '相日'
             ? status(day.chi === ORIGINAL_MINISTER[month])
-            : 'CHUA_DU_CHUNG_CU',
+            : !changing && name === '臨日'
+              ? status(day.chi === LAM_NHAT[month])
+              : 'CHUA_DU_CHUNG_CU',
     ),
     ...baseYi.slice(10),
     ...(extra ? [changing ? 'CHUA_DU_CHUNG_CU' : status(day.chi === LUC_NGHI[pos])] : []),
@@ -212,7 +229,7 @@ function oracle(
   ];
   return { yi: resultYi, ji: resultJi };
 }
-describe('D4 Q11 §23 上官赴任 and §24 臨政親民: full bilingual text, only 臨日 still unknown plus source-certified Q5 official/guard/minister days', () => {
+describe('D4 Q11 §23 上官赴任 and §24 臨政親民: full bilingual text, 臨日 Q6 plus Q5 official/guard/minister original source predicates, Q10 still blocked', () => {
   it('two separate original headings share 18 Yi/15 Ji; §24 adds ONLY 六儀, no legacy vertical', () => {
     for (const h of SOURCE) {
       const sec = DANH_MUC_73_DUNG_SU_Q11[h.index]!;
@@ -282,7 +299,7 @@ describe('D4 Q11 §23 上官赴任 and §24 臨政親民: full bilingual text, o
     ]);
   });
 
-  it('720 month×60 sexagenary pairs: all 15 Ji known, 官日/守日/相日 source-certified, only 臨日 unknown, optional 六儀 Q4 known', () => {
+  it('720 month×60 sexagenary pairs: all 15 Ji known, 官日/守日/相日 source-certified, 臨日 Q6 verified, optional 六儀 Q4 known', () => {
     let luNghi = 0,
       wuMu = 0,
       wangVong = 0,
@@ -308,12 +325,16 @@ describe('D4 Q11 §23 上官赴任 and §24 臨政親民: full bilingual text, o
           const exp = oracle(month, pair, b, h.extra, false);
           expect(cert.cacMenhDeNen.map((x) => x.ketQuaDieuKien)).toEqual(exp.yi);
           expect(cert.cacMenhDeKy.map((x) => x.ketQuaDieuKien)).toEqual(exp.ji);
-          expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(false);
-          expect(cert.trangThai).toBe('CHUA_CO_ORACLE_DINH_NGAY_YEU_TO');
+          expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(![MAO, NGO, DAU, TY].includes(month));
+          expect(cert.trangThai).toBe(
+            [MAO, NGO, DAU, TY].includes(month)
+              ? 'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO'
+              : 'DA_KHOA_MENH_DE_TRONG_NGAY',
+          );
           expect(cert.duocKetLuanNgay).toBe(false);
           expect(
             cert.cacMenhDeNen.filter((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU'),
-          ).toHaveLength([MAO, NGO, DAU, TY].includes(month) ? 3 : 1);
+          ).toHaveLength([MAO, NGO, DAU, TY].includes(month) ? 2 : 0);
           expect(cert.cacMenhDeKy.every((x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU')).toBe(true);
           if (h.extra && exp.yi.at(-1) === 'KHOP_DIEU_KIEN') luNghi++;
         }
@@ -360,13 +381,16 @@ describe('D4 Q11 §23 上官赴任 and §24 臨政親民: full bilingual text, o
         expect(row.kyCoChungCu).toEqual([]);
         expect(cert.cacMenhDeNen.map((x) => x.ketQuaDieuKien)).toEqual(exp.yi);
         expect(cert.cacMenhDeKy.map((x) => x.ketQuaDieuKien)).toEqual(exp.ji);
-        expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+        expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(
+          !change && ![MAO, NGO, DAU, TY].includes(month),
+        );
         expect(cert.duocKetLuanNgay).toBe(false);
         expect(
           b.q11.theoMuc
             .filter((x) => x.chungNhanTronMenhDeNguon?.daKhoaToanBoMucQ11TrongNgay)
-            .map((x) => x.maMucNguon),
-        ).not.toContain(h.id);
+            .map((x) => x.maMucNguon)
+            .includes(h.id),
+        ).toBe(!change && ![MAO, NGO, DAU, TY].includes(month));
       }
       if (change) changing++;
       else stable++;
@@ -414,7 +438,14 @@ describe('D4 Q11 §23 上官赴任 and §24 臨政親民: full bilingual text, o
           query.theoViec!.chungNhanNguonQ11TheoNgay[i]!.chungNhan,
         );
         expect(selected.chungNhanTronMenhDeNguon?.duocKetLuanNgay).toBe(false);
-        expect(selected.chungNhanTronMenhDeNguon?.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+        expect(selected.chungNhanTronMenhDeNguon?.daKhoaToanBoMucQ11TrongNgay).toBe(
+          selected.chungNhanTronMenhDeNguon?.cacMenhDeNen.every(
+            (x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU',
+          ) &&
+            selected.chungNhanTronMenhDeNguon?.cacMenhDeKy.every(
+              (x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU',
+            ),
+        );
         expect(query.theoViec!.ngayChuaDuChungCuKetLuan).toContain(day.ngayDanSu);
       }
     }
@@ -436,7 +467,7 @@ describe('D4 Q11 §23 上官赴任 and §24 臨政親民: full bilingual text, o
         },
         (x: ReturnType<typeof bundle>) => {
           x.q11.theoMuc[h.index]!.chungNhanTronMenhDeNguon!.cacMenhDeNen[10]!.ketQuaDieuKien =
-            'KHOP_DIEU_KIEN';
+            'CHUA_DU_CHUNG_CU';
         },
         (x: ReturnType<typeof bundle>) => {
           Object.assign(x.q11.theoMuc[h.index]!.chungNhanTronMenhDeNguon!.cacMenhDeNen[13]!, {
@@ -448,7 +479,7 @@ describe('D4 Q11 §23 上官赴任 and §24 臨政親民: full bilingual text, o
             'CHUA_DU_CHUNG_CU';
         },
         (x: ReturnType<typeof bundle>) => {
-          x.q11.theoMuc[h.index]!.chungNhanTronMenhDeNguon!.daKhoaToanBoMucQ11TrongNgay = true;
+          x.q11.theoMuc[h.index]!.chungNhanTronMenhDeNguon!.daKhoaToanBoMucQ11TrongNgay = false;
         },
         (x: ReturnType<typeof bundle>) => {
           Object.assign(x.q11.theoMuc[h.index]!.chungNhanTronMenhDeNguon!, {

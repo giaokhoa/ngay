@@ -39,6 +39,8 @@ const NGUYET_KHONG: readonly ThienCan[] = [
   BINH,
   GIAP,
 ];
+/** Independent transcription of Q6 臨日 Vietnamese p479 / Hán WYG_006-6b. */
+const LAM_NHAT: readonly DiaChi[] = [NGO, HOI, THAN, SUU, TUAT, MAO, TY, TI, DAN, MUI, THIN, DAU];
 const GIAI_THAN: readonly DiaChi[] = [
   THAN,
   THAN,
@@ -140,13 +142,14 @@ function oracle(
   const officer = tinhThapNhiTruc(month, day.chi);
   const q5Yi = baseline.cacMenhDeNen.slice(0, 6).map((x) => x.ketQuaDieuKien);
   const unknown = 'CHUA_DU_CHUNG_CU';
+  const lam = changing ? unknown : state(day.chi === LAM_NHAT[idx]);
   const monthStem = changing ? unknown : state(day.can === NGUYET_KHONG[idx]);
   const fude = changing ? unknown : state(officer === ThapNhiTruc.MAN);
   const khai = changing ? unknown : state(officer === ThapNhiTruc.KHAI);
   const giai = changing ? unknown : state(day.chi === GIAI_THAN[idx]);
   const yi = section.add
-    ? [...q5Yi.slice(0, 4), monthStem, ...q5Yi.slice(4), unknown, fude, khai, giai]
-    : [...q5Yi, unknown, fude, khai];
+    ? [...q5Yi.slice(0, 4), monthStem, ...q5Yi.slice(4), lam, fude, khai, giai]
+    : [...q5Yi, lam, fude, khai];
   const ji10 = baseline.cacMenhDeKy.map((x) => x.ketQuaDieuKien);
   const ji = [
     changing ? unknown : state(officer === ThapNhiTruc.KIEN),
@@ -159,7 +162,7 @@ function oracle(
   ];
   return { yi, ji };
 }
-describe('D4 Q11 §§4/5 上冊進表章, 上表章: 9/11 original Yi and 15 Ji, named 臨日 UNKNOWN', () => {
+describe('D4 Q11 §§4/5 上冊進表章, 上表章: 9/11 original Yi and 15 Ji, named 臨日 Q6 independently source-verified, never Q10 final', () => {
   it('locks exact Hán+Việt p845 with §4 long original heading and short display name', () => {
     for (const h of sections) {
       const source = DANH_MUC_73_DUNG_SU_Q11[h.index]!;
@@ -234,7 +237,7 @@ describe('D4 Q11 §§4/5 上冊進表章, 上表章: 9/11 original Yi and 15 Ji,
       expect.objectContaining({ loaiNguon: 'HAN_BAN', quyen: 5, tenGoc: '解神' }),
     ]);
   });
-  it('720 month×CanChi: §4/5 each 15 known Ji, only 臨日 unknown (+2 trigram-only Yi)', () => {
+  it('720 month×CanChi: §4/5 each 15 known Ji, 臨日 verified (+2 trigram-only Yi)', () => {
     let full = 0,
       trigram = 0,
       moon = 0,
@@ -260,13 +263,15 @@ describe('D4 Q11 §§4/5 上冊進表章, 上表章: 9/11 original Yi and 15 Ji,
           const exp = oracle(h, month, day, base, false);
           expect(cert.cacMenhDeNen.map((x) => x.ketQuaDieuKien)).toEqual(exp.yi);
           expect(cert.cacMenhDeKy.map((x) => x.ketQuaDieuKien)).toEqual(exp.ji);
-          const unknownCount = [MAO, NGO, DAU, TY].includes(month) ? 3 : 1;
+          const unknownCount = [MAO, NGO, DAU, TY].includes(month) ? 2 : 0;
           expect(
             cert.cacMenhDeNen.filter((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU'),
           ).toHaveLength(unknownCount);
           expect(cert.cacMenhDeKy.every((x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU')).toBe(true);
-          expect(cert.trangThai).toBe('CHUA_CO_ORACLE_DINH_NGAY_YEU_TO');
-          expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+          expect(cert.trangThai).toBe(
+            unknownCount === 0 ? 'DA_KHOA_MENH_DE_TRONG_NGAY' : 'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO',
+          );
+          expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(unknownCount === 0);
           expect(cert.duocKetLuanNgay).toBe(false);
           if (h.add && exp.yi[4] === 'KHOP_DIEU_KIEN') moon++;
           if (h.add && exp.yi[10] === 'KHOP_DIEU_KIEN') salvation++;
@@ -280,7 +285,7 @@ describe('D4 Q11 §§4/5 上冊進表章, 上表章: 9/11 original Yi and 15 Ji,
     expect(moon).toBe(72);
     expect(salvation).toBe(60);
   }, 20000);
-  it('365 real 2026 civil days have 25 full bilingual text contracts, never completed §4/5 day', () => {
+  it('365 real 2026 civil days: §4/5 source-day complete only in months without directional trigram and not Jie', () => {
     let stable = 0,
       boundaries = 0;
     for (let i = 0; i < 365; i++) {
@@ -308,7 +313,9 @@ describe('D4 Q11 §§4/5 上冊進表章, 上表章: 9/11 original Yi and 15 Ji,
         const exp = oracle(h, month, pair, base, changing);
         expect(cert.cacMenhDeNen.map((x) => x.ketQuaDieuKien)).toEqual(exp.yi);
         expect(cert.cacMenhDeKy.map((x) => x.ketQuaDieuKien)).toEqual(exp.ji);
-        expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+        expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(
+          !changing && ![MAO, NGO, DAU, TY].includes(month),
+        );
         expect(cert.duocKetLuanNgay).toBe(false);
         expect(bundleDay.q11.theoMuc[h.index]!.nenCoChungCu).toEqual([]);
         expect(bundleDay.q11.theoMuc[h.index]!.kyCoChungCu).toEqual([]);
@@ -357,13 +364,20 @@ describe('D4 Q11 §§4/5 上冊進表章, 上表章: 9/11 original Yi and 15 Ji,
         expect(row.chungNhanTronMenhDeNguon).toBe(
           query.theoViec!.chungNhanNguonQ11TheoNgay[i]!.chungNhan,
         );
-        expect(row.chungNhanTronMenhDeNguon?.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+        expect(row.chungNhanTronMenhDeNguon?.daKhoaToanBoMucQ11TrongNgay).toBe(
+          row.chungNhanTronMenhDeNguon?.cacMenhDeNen.every(
+            (x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU',
+          ) &&
+            row.chungNhanTronMenhDeNguon?.cacMenhDeKy.every(
+              (x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU',
+            ),
+        );
         expect(row.chungNhanTronMenhDeNguon?.duocKetLuanNgay).toBe(false);
         expect(query.theoViec!.ngayChuaDuChungCuKetLuan).toContain(date.ngayDanSu);
       }
     }
   }, 20000);
-  it('forged 臨日 positivity, original long title, missing Ji, or Q10 verdict fail closed', () => {
+  it('forged 臨日 condition, original long title, missing Ji, or Q10 verdict fail closed', () => {
     const b = bundle('2026-11-29'),
       day = lich.tinhCanChiNgay('2026-11-29');
     const source = factors.tinh({
@@ -380,7 +394,7 @@ describe('D4 Q11 §§4/5 上冊進表章, 上表章: 9/11 original Yi and 15 Ji,
         (x: ReturnType<typeof bundle>) => {
           x.q11.theoMuc[h.index]!.chungNhanTronMenhDeNguon!.cacMenhDeNen[
             h.add ? 7 : 6
-          ]!.ketQuaDieuKien = 'KHOP_DIEU_KIEN';
+          ]!.ketQuaDieuKien = 'CHUA_DU_CHUNG_CU';
         },
         (x: ReturnType<typeof bundle>) => {
           x.q11.theoMuc[h.index]!.chungNhanTronMenhDeNguon!.cacMenhDeKy[14]!.ketQuaDieuKien =
@@ -390,7 +404,7 @@ describe('D4 Q11 §§4/5 上冊進表章, 上表章: 9/11 original Yi and 15 Ji,
           Object.assign(x.q11.theoMuc[h.index]!.chungNhanTronMenhDeNguon!, { cacMenhDeNen: [] });
         },
         (x: ReturnType<typeof bundle>) => {
-          x.q11.theoMuc[h.index]!.chungNhanTronMenhDeNguon!.daKhoaToanBoMucQ11TrongNgay = true;
+          x.q11.theoMuc[h.index]!.chungNhanTronMenhDeNguon!.daKhoaToanBoMucQ11TrongNgay = false;
         },
         (x: ReturnType<typeof bundle>) => {
           Object.assign(x.q11.theoMuc[h.index]!.chungNhanTronMenhDeNguon!, {
