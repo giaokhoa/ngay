@@ -32,6 +32,7 @@ describe('Q10 PC12 one-day original-source bridge: 祈福 → 求嗣, NO annotat
       maMucDich: 'Q11:SECTION_03',
       daKhoaVanBanNguonDichQ11: true,
       thuongSocNguon: proof.thuongSocQ6Q9,
+      voLocNguon: proof.voLocUngVienQ5Q9,
       tinhTrangCanBang: 'CHUA_CO_ORACLE_CAN_CAT_HUNG_Q10',
       chuKyCauTu: 'GIU_NGUYEN_CHUA_DU_CHUNG_CU_PHO_CHU',
       duocPhepPhoChu: false,

@@ -1,3 +1,4 @@
+import { phuDinhVoLocNgoaiMuoUngVienQ5Q9 } from './q11-q5-q9-vo-loc-candidate-negative';
 import { lapChungCuThuongSocQ6Q9TheoNgay } from './q11-q6-q9-shangshuo-original-source';
 import { phuDinhKySocHuyenVongNgoaiPhaNguonQ10Q11 } from './q11-q10-lunar-phase-negative';
 import { phuDinhPhucXaNgoaiKhoangNguonQ12 } from './q11-q12-fu-she-negative';
@@ -148,6 +149,17 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
   // Independently recompute the restricted negative-only seasonal proof
   // from the already authenticated interval and day facts. Refuse tampering
   // with either FALSE/UNKNOWN or invented positive Yi, even on no-CI runs.
+  // Independent original Q5 + Q9 ten-day list. No year/month/virtue
+  // exception is ever inferred from absence of the legacy factor.
+  const originalVoLoc = bundle.voLocUngVienQ5Q9;
+  const expectedVoLoc = phuDinhVoLocNgoaiMuoUngVienQ5Q9(
+    q10.ngay.ngayDanSu,
+    q10.ngay.muiGio,
+    canChiNgay,
+  );
+  if (JSON.stringify(originalVoLoc) !== JSON.stringify(expectedVoLoc)) {
+    throw new Error('Q5/Q9 無禄 bị giả 10 cặp nguồn, năm ngày hoặc vượt chứng âm tính');
+  }
   const originalThuongSoc = bundle.thuongSocQ6Q9;
   if (
     originalThuongSoc.ngayDanSu !== q10.ngay.ngayDanSu ||

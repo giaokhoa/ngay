@@ -1,3 +1,4 @@
+import type { ChungCuUngVienVoLocQ5Q9AmTinh } from './q11-q5-q9-vo-loc-candidate-negative';
 import type { ChungCuThuongSocQ6Q9Nguon } from './q11-q6-q9-shangshuo-original-source';
 import type { NgayDanSu } from '../calendar/civil-date';
 import { DIEU_LE_PHO_CHU_Q10, MUC_NGUON_PHO_CHU_Q10 } from '../sources/hiep-ky-q10-pho-chu';
@@ -19,6 +20,8 @@ export interface ChungCuPC12CauPhucCauTuTrongNgay {
   maMucDich: 'Q11:SECTION_03';
   /** Q11 source headings are fully transcribed, NOT necessarily day-predicate-complete. */
   daKhoaVanBanNguonDichQ11: true;
+  /** Q5/Q9 source only: named 禄空 necessarily ABSENT if CanChi not among ten candidates. */
+  voLocNguon: Readonly<ChungCuUngVienVoLocQ5Q9AmTinh>;
   /** One Q6/Q9 source operand 上朔, NOT §2's full (禄空上朔等日) note. */
   thuongSocNguon: Readonly<ChungCuThuongSocQ6Q9Nguon>;
   /** Absence of a validated Q10 吉凶相抵 oracle makes omission indeterminate. */
@@ -30,7 +33,10 @@ export interface ChungCuPC12CauPhucCauTuTrongNgay {
 
 export function doiChieuPC12CauPhucCauTuTheoNgayNguon(
   bundle: Readonly<
-    Pick<BoChungCuQ10Q11TheoNgay, 'q10' | 'q11' | 'thuongSocQ6Q9' | 'soLanTinhYeuToNgay' | 'phamVi'>
+    Pick<
+      BoChungCuQ10Q11TheoNgay,
+      'q10' | 'q11' | 'thuongSocQ6Q9' | 'voLocUngVienQ5Q9' | 'soLanTinhYeuToNgay' | 'phamVi'
+    >
   >,
 ): ChungCuPC12CauPhucCauTuTrongNgay {
   const q10 = DIEU_LE_PHO_CHU_Q10[11];
@@ -85,6 +91,13 @@ export function doiChieuPC12CauPhucCauTuTheoNgayNguon(
     bundle.thuongSocQ6Q9.muiGio !== bundle.q10.ngay.muiGio ||
     bundle.thuongSocQ6Q9.maNguon !== 'Q6_Q9_THUONG_SOC_YEAR_DAY' ||
     bundle.thuongSocQ6Q9.phamViCanNam !== 'CHI_KHOA_THANG_3_DEN_12_GIU_UNKNOWN_THANG_1_2' ||
+    bundle.voLocUngVienQ5Q9.ngayDanSu !== bundle.q10.ngay.ngayDanSu ||
+    bundle.voLocUngVienQ5Q9.muiGio !== bundle.q10.ngay.muiGio ||
+    bundle.voLocUngVienQ5Q9.maNguon !== 'Q5_Q9_VO_LOC_10_CAN_CHI_CAN_THIET' ||
+    bundle.voLocUngVienQ5Q9.ngoaiLeDienThucTheoNamThang !== 'CHUA_DU_CHUNG_CU' ||
+    bundle.voLocUngVienQ5Q9.phuChuGocQ11Muc02 !== 'CHUA_DU_CHUNG_CU' ||
+    bundle.voLocUngVienQ5Q9.duocPhepPhoChu !== false ||
+    bundle.voLocUngVienQ5Q9.duocKetLuanNgay !== false ||
     bundle.thuongSocQ6Q9.phuChuGocQ11Muc02 !== 'CHUA_DU_CHUNG_CU' ||
     bundle.thuongSocQ6Q9.duocPhepPhoChu !== false ||
     bundle.thuongSocQ6Q9.duocKetLuanNgay !== false
@@ -136,6 +149,7 @@ export function doiChieuPC12CauPhucCauTuTheoNgayNguon(
     maMucDich: 'Q11:SECTION_03',
     daKhoaVanBanNguonDichQ11: true,
     thuongSocNguon: bundle.thuongSocQ6Q9,
+    voLocNguon: bundle.voLocUngVienQ5Q9,
     tinhTrangCanBang: 'CHUA_CO_ORACLE_CAN_CAT_HUNG_Q10',
     chuKyCauTu: 'GIU_NGUYEN_CHUA_DU_CHUNG_CU_PHO_CHU',
     duocPhepPhoChu: false,
