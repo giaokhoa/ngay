@@ -4,6 +4,7 @@ import { Link, useSearchParams } from 'react-router';
 import {
   DongGopDanhGiaApi,
   GioThucHienApi,
+  kiemTraGioLegacyChuaKetLuan,
   KetQuaChiTietNgayApi,
   KetQuaXemNgayApi,
   KetQuaXemThangApi,
@@ -439,21 +440,33 @@ function ThongKeNgay({ value, label, loai }: { value: number; label: string; loa
   );
 }
 
-function BangGio({
+export function BangGio({
   gio,
   nhanNguoi,
 }: {
   gio: readonly GioThucHienApi[];
   nhanNguoi: readonly string[];
 }) {
+  if (!kiemTraGioLegacyChuaKetLuan(gio)) {
+    return (
+      <section className="the bang-gio" aria-label="Giờ chưa đủ nguồn">
+        <p role="alert">
+          Không hiển thị nhãn giờ: dữ liệu chưa đủ xác nhận phạm vi tham khảo Q32/Q10.
+        </p>
+      </section>
+    );
+  }
   return (
     <section className="the bang-gio">
       <div className="dau-bang-gio">
         <div>
           <p className="nhan">Giờ thực hiện</p>
-          <h3>Chọn giờ sau khi đã chọn ngày</h3>
+          <h3>Đối chiếu dấu hiệu giờ (tham khảo)</h3>
         </div>
-        <p>Ưu tiên giờ trợ ngày; tránh giờ phá, hình, Ngũ Bất Ngộ và giờ xung năm sinh.</p>
+        <p>
+          Chỉ là dấu hiệu lịch pháp, chưa có oracle đủ để chọn giờ tốt theo toàn bộ sách. Không dùng
+          nhãn này như kết luận cát/hung.
+        </p>
       </div>
       <div className="luoi-gio">
         {gio.map((item) => (
@@ -687,10 +700,10 @@ function nhanDauGioThamKhao(value: GioThucHienApi['dauGioThamKhao'][number]): st
 
 function nhanXepLoaiGio(value: GioThucHienApi['xepLoai']): string {
   const map: Readonly<Record<GioThucHienApi['xepLoai'], string>> = {
-    NEN_DUNG: 'Nên dùng',
-    TRUNG_BINH: 'Trung bình',
-    NEN_TRANH: 'Nên tránh',
-    XUNG_TUOI: 'Xung tuổi',
+    NEN_DUNG: 'Có dấu hiệu thuận',
+    TRUNG_BINH: 'Chưa rõ',
+    NEN_TRANH: 'Có dấu hiệu tránh',
+    XUNG_TUOI: 'Có dấu hiệu xung tuổi',
   };
   return map[value];
 }

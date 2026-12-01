@@ -21,6 +21,9 @@ import {
 export type XepLoaiGio = 'NEN_DUNG' | 'TRUNG_BINH' | 'NEN_TRANH' | 'XUNG_TUOI';
 
 export interface GioDuocChon {
+  /** Legacy indications only; Q32 two narrow signs are NOT a full book hour oracle. */
+  phamVi: 'GIO_THAM_KHAO_LEGACY_CHUA_DU_Q32_Q10';
+  duocKetLuanGioTheoSach: false;
   chiGio: DiaChi;
   canChiGio: CanChi;
   thanHoangHac: ThanHoangHac;
@@ -182,6 +185,26 @@ const KHOANG_GIO: Readonly<Record<DiaChi, string>> = {
   [DiaChi.HOI]: '21:00–22:59',
 };
 
+/** Fails closed if an old hour rank is altered to claim a canonical book verdict.
+ * Returns diagnostics, not a positive Q32 selection certificate.
+ */
+export function kiemTraGioLegacyTruocCongBo(rows: readonly GioDuocChon[]): readonly string[] {
+  const errors: string[] = [];
+  if (!Array.isArray(rows) || rows.length !== 12)
+    return ['Thiếu đúng mười hai giờ nguồn tham khảo'];
+  for (let i = 0; i < 12; i++) {
+    const row = rows[i];
+    if (
+      !row ||
+      row.chiGio !== DIA_CHI_THEO_THU_TU[i] ||
+      row.phamVi !== 'GIO_THAM_KHAO_LEGACY_CHUA_DU_Q32_Q10' ||
+      row.duocKetLuanGioTheoSach !== false
+    )
+      errors.push('Giờ bị sai scope hoặc giả kết luận: ' + DIA_CHI_THEO_THU_TU[i]);
+  }
+  return errors;
+}
+
 export function tinhCanChiGio(canNgay: ThienCan, chiGio: DiaChi): CanChi {
   const canTy = CAN_GIO_TY_THEO_CAN_NGAY[canNgay];
   const offset = DIA_CHI_THEO_THU_TU.indexOf(chiGio);
@@ -282,6 +305,8 @@ export function xetCacGioTrongNgay(input: {
             : 'TRUNG_BINH';
 
     return {
+      phamVi: 'GIO_THAM_KHAO_LEGACY_CHUA_DU_Q32_Q10',
+      duocKetLuanGioTheoSach: false,
       chiGio,
       canChiGio,
       thanHoangHac,

@@ -146,6 +146,8 @@ export interface NgayTrongThangApi {
 }
 
 export interface GioThucHienApi {
+  phamVi: 'GIO_THAM_KHAO_LEGACY_CHUA_DU_Q32_Q10';
+  duocKetLuanGioTheoSach: false;
   chiGio: string;
   thanHoangHac: ThanHoangHacApi;
   dauThanGio: readonly string[];
@@ -166,6 +168,37 @@ export interface GioThucHienApi {
       moTa: string;
     };
   }[];
+}
+
+/** Never display a client-supplied legacy NEN_DUNG as a book-certified hour.
+ * This guard applies to both old and birth-date-based detail endpoints.
+ */
+export function kiemTraGioLegacyChuaKetLuan(
+  rows: readonly Pick<GioThucHienApi, 'chiGio' | 'phamVi' | 'duocKetLuanGioTheoSach'>[],
+): boolean {
+  const chi = ['TY', 'SUU', 'DAN', 'MAO', 'THIN', 'TI', 'NGO', 'MUI', 'THAN', 'DAU', 'TUAT', 'HOI'];
+  return (
+    Array.isArray(rows) &&
+    rows.length === 12 &&
+    rows.every(
+      (row, i) =>
+        row?.chiGio === chi[i] &&
+        row.phamVi === 'GIO_THAM_KHAO_LEGACY_CHUA_DU_Q32_Q10' &&
+        row.duocKetLuanGioTheoSach === false,
+    )
+  );
+}
+
+function docKetQuaGioLegacy(data: KetQuaChiTietNgayApi): KetQuaChiTietNgayApi {
+  if (
+    !data ||
+    data.gioiHanNguon?.phamVi !== 'LEGACY_RULES_NOT_FULL_HIEP_KY_PHO_CHU' ||
+    data.gioiHanNguon?.coDuCoSoDeChonNgay !== false ||
+    !kiemTraGioLegacyChuaKetLuan(data.gio)
+  ) {
+    throw new Error('Phản hồi giờ chưa có giới hạn chứng cứ Q32/Q10 đúng chuẩn');
+  }
+  return data;
 }
 
 export interface KetQuaChiTietNgayApi {
@@ -395,7 +428,7 @@ export async function xemChiTietNgayTheoNgaySinh(
     throw new Error(body?.message ?? 'Không thể xem chi tiết ngày (HTTP ' + response.status + ')');
   }
 
-  return (await response.json()) as KetQuaChiTietNgayApi;
+  return docKetQuaGioLegacy((await response.json()) as KetQuaChiTietNgayApi);
 }
 
 export function taoUrlXemThang(
@@ -456,7 +489,7 @@ export async function xemChiTietNgay(
     throw new Error(body?.message ?? 'Không thể xem chi tiết ngày (HTTP ' + response.status + ')');
   }
 
-  return (await response.json()) as KetQuaChiTietNgayApi;
+  return docKetQuaGioLegacy((await response.json()) as KetQuaChiTietNgayApi);
 }
 
 export async function xemThang(
