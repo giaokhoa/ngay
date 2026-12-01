@@ -470,6 +470,7 @@ describe('D4 three COMPLETE bilingual Q11 original-source sections through ONE m
       'Q11:SECTION_50',
       'Q11:SECTION_51',
       'Q11:SECTION_52',
+      'Q11:SECTION_53', // Q5 seasonal/巳午 two-set necessary-negative, NEVER a positive Yi
       'Q11:SECTION_54',
       'Q11:SECTION_59',
       'Q11:SECTION_63', // only original Yi disproven, not a positive Yi
@@ -477,6 +478,8 @@ describe('D4 three COMPLETE bilingual Q11 original-source sections through ONE m
       'Q11:SECTION_65',
       'Q11:SECTION_66',
       'Q11:SECTION_67',
+      'Q11:SECTION_69', // Q5 Mother-storehouse original Yi FALSE, not recognized auspicious day
+      'Q11:SECTION_70',
       'Q11:SECTION_72',
       'Q11:SECTION_73',
     ]);

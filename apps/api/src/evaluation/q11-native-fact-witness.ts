@@ -603,7 +603,14 @@ export function layChungCuTungRuleNguonQ11(
                 chungNhanTronMenhDeNguon.cacMenhDeKy.find((c) => c.chuHan === '朔弦望')
                   ?.ketQuaDieuKien === 'KHONG_KHOP_DIEU_KIEN'
               ? 1 // Q10 phase evidence is NEGATIVE only; legacy phase Ji is still method-incomplete.
-              : 0))
+              : ['Q11:SECTION_53', 'Q11:SECTION_68', 'Q11:SECTION_69', 'Q11:SECTION_70'].includes(
+                    muc.maMucNguon,
+                  ) &&
+                  chungNhanTronMenhDeNguon.cacMenhDeNen.some(
+                    (c) => c.chuHan === '母倉' && c.ketQuaDieuKien === 'KHONG_KHOP_DIEU_KIEN',
+                  )
+                ? 1 // Only a necessary Q5 branch union FALSE; legacy 母倉 is NEVER an admitted positive Yi.
+                : 0))
     ) {
       throw new Error(
         'Nguồn Q11 đã khóa toàn mục khác dấu vết Nên/Kị và oracle điều kiện cùng ngày',

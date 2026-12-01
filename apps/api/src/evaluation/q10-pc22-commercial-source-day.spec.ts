@@ -75,7 +75,7 @@ describe('Q10 PC22: §51/52/53 commercial source-only six edges, PC23 remains H�
     expect(source.quanHeThuongMaiPC22.duocPhepBoChuKy).toBe(false);
   });
 
-  it('12 months×60 CanChi: all original Yi/Ji still separate; 母倉 Q5 remains UNKNOWN', () => {
+  it('12 months×60 CanChi: all original Yi/Ji still separate; 母倉 Q5 FALSE only when absent from BOTH source sets, never positive', () => {
     for (const chiThangTheoTiet of DIA_CHI_THEO_THU_TU) {
       for (let i = 0; i < 60; i++) {
         const canChiNgay = {
@@ -109,9 +109,9 @@ describe('Q10 PC22: §51/52/53 commercial source-only six edges, PC23 remains H�
           expect(cert.soMenhDeKyGoc).toBe(ji);
           expect(cert.duocKetLuanNgay).toBe(false);
           if (index === 52) {
-            expect(cert.cacMenhDeNen.find((x) => x.chuHan === '母倉')?.ketQuaDieuKien).toBe(
-              'CHUA_DU_CHUNG_CU',
-            );
+            const mother = cert.cacMenhDeNen.find((x) => x.chuHan === '母倉')!;
+            expect(mother.ketQuaDieuKien).toBe(mother.chiMuaNguonMauThuongQ5!.ketQuaMenhDeNenQ11);
+            expect(mother.ketQuaDieuKien).not.toBe('KHOP_DIEU_KIEN');
           }
         }
       }
