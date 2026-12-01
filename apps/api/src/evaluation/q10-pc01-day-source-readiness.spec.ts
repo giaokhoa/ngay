@@ -106,8 +106,8 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
   it('aggregates exact Hán-source missing predicates by ORIGINAL glyph, with source pages and no extra factor pass', () => {
     const b = day('2026-11-29');
     const status = b.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay;
-    expect(status.soNhomMenhDeGocChuaKhoa).toBe(17);
-    expect(status.soMenhDeGocChuaKhoaDieuKienTrongNgay).toBe(43);
+    expect(status.soNhomMenhDeGocChuaKhoa).toBe(15);
+    expect(status.soMenhDeGocChuaKhoaDieuKienTrongNgay).toBe(37);
     expect(status.namNhomMenhDeGocChuaKhoaXuatHienNhieu).toHaveLength(5);
     expect(status.namNhomMenhDeGocChuaKhoaXuatHienNhieu[0]).toMatchObject({
       chuHan: '土王用事後',
@@ -153,7 +153,7 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
 
   it('Jie is an UNKNOWN time-scope proof, not proof that monthly factor formulas do not exist', () => {
     const status = day('2026-02-04').nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay;
-    expect(status.soNhomMenhDeGocChuaKhoa).toBe(113);
+    expect(status.soNhomMenhDeGocChuaKhoa).toBe(111);
     expect(status.namNhomMenhDeGocChuaKhoaXuatHienNhieu[0]).toMatchObject({
       chuHan: '月厭',
       loai: 'YEU_TO',

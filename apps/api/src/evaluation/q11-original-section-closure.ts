@@ -52,6 +52,7 @@ import { doiChieuLamNhatNguonQ6 } from '../factors/q6-lam-nhat-original-source';
 import { doiChieuBinhCatNguonQ6 } from '../factors/q6-binh-cat-original-military-source';
 import { doiChieuBinhCamNguonQ6Q10 } from '../factors/q6-binh-cam-q10-nonwaivable-military-ji';
 import { doiChieuDaiSatNguonQ6Q10 } from '../factors/q6-dai-sat-q10-original-military-ji';
+import { doiChieuChuyenPhatNguonQ5Q10 } from '../factors/q5-chuyen-phat-original-military-ji';
 import {
   chungNhanViTriGocQ4ChoQuanSuQ11,
   type ViTriGocQuanSuQ4,
@@ -3804,6 +3805,19 @@ function chungNhanDieuKien(
         { loai: 'CHUA_KHOA', maDieuKienNguon: item.maDieuKienNguon },
         {},
       ),
+    };
+  }
+  if (
+    item.loai === 'CHUA_KHOA' &&
+    (item.chuHan === '專日' || item.chuHan === '伐日') &&
+    item.maDieuKienNguon === `Q11:MILITARY:${item.chuHan}`
+  ) {
+    // Q5 exact sexagenary CanChi day; independent of solar month changes.
+    // Original Q5 author limits Chuyên Ji to military, Q10 preserves Ji
+    // with 德合/赦/願. Not same as the separate 八專 factor.
+    return {
+      ...item,
+      ketQuaDieuKien: doiChieuChuyenPhatNguonQ5Q10(item.chuHan, context?.canChiNgay).ketQuaDieuKien,
     };
   }
   if (
