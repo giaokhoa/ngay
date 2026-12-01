@@ -89,7 +89,8 @@ describe('D4: exact fifteen original Q11 AFTER-earth Kị are UNKNOWN at every Q
           expect(q.soLanTinhYeuToNgay).toBe(1);
           const expectedInside = index >= 1 && index <= 3;
           expect(q.thoVuong.dangThoVuong).toBe(expectedInside);
-          expectedInside ? during++ : outside++;
+          if (expectedInside) during++;
+          else outside++;
           expect(q).not.toHaveProperty('duocKetLuanNgay');
           expect(q.nguonSauKhoanConLaiQ10.pc31.duocPhepTuyenBoMoiViecKhongKy).toBe(false);
           for (const n of fifteen) {
