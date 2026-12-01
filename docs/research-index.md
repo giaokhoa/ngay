@@ -599,3 +599,5 @@ Q10 shared calendar annotations đã source-lock thêm `無祿日` và `上朔 /
 Q6 `上朔 / 反支 / 月忌日` đã được mở khóa bằng Can Chi năm theo Lập Xuân và astronomical new-moon civil date theo múi giờ. Ngày chứa sóc được coi là mồng 1 cho toàn ngày dân sự địa phương. Xem `apps/api/src/calendar/lunar-day.ts` và `docs/research/q6-full-inventory.md`.
 
 > **ĐÍNH CHÍNH NGUYÊN THƯ Q1/Q5/Q11 (01/12/2026):** [Động thổ/Sửa cung thất: hồ sơ legacy **không chứng** Q11 `土王用事後` từ 18 ngày Q1 DURING](research/activity-dong-tho-sua-cung-that.md); [chứng thư 15 mục Q11 + 900 mệnh đề UNKNOWN](research/d4-q11-all-15-after-earth-source-boundaries.md). Cả lúc đang Thổ Vượng, trước kỳ và ngày Lập, điều kiện AFTER vẫn UNKNOWN; Q10 0/31 oracle.
+
+> **D4 Q6 LÂM NHẬT 臨日 (01/12/2026):** [Việt I p479–480/PDF486–487 và Hán WYG_006-6b..7a, bảng 12 tháng, hiệu đính **cát chứ không Kị theo lịch cổ**](research/d4-q6-lam-nhat-author-corrected-four-q11-yi.md). Bốn lá Nghi §4/5/23/24 đã có phép nguồn ngày ổn định; Jie UNKNOWN; Q11 41/73 đủ điều kiện ngày (29/11/2026), 20 nhóm/52 lá chưa khóa, Q10 0/31 full-day vẫn chặn tuyển ngày.
