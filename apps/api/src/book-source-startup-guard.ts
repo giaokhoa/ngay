@@ -5,6 +5,7 @@ import { kiemTraNamDongTiepQ32 } from './date-selection/q32-next-five-hour-rows-
 import { kiemTraNamDong11_15Q32 } from './date-selection/q32-hours-11-15-source';
 import { kiemTraNamDong16_20Q32 } from './date-selection/q32-hours-16-20-source';
 import { kiemTraNamDong21_25Q32 } from './date-selection/q32-hours-21-25-source';
+import { kiemTraNamDong26_30Q32 } from './date-selection/q32-hours-26-30-source';
 import { kiemTraNguonMauThuongQ5 } from './factors/q5-mau-thuong-after-earth-source';
 import { lapBaoCaoCauTrucHiepKy, type BaoCaoCauTrucHiepKy } from './sources/hiep-ky-rule-admission';
 import { kiemTraNguonSinhKhiQ4 } from './factors/q4-sinh-khi-original-proof';
@@ -45,6 +46,7 @@ export function xacNhanRegistryHiepKyTruocKhoiDong(
     ...kiemTraNamDong11_15Q32(),
     ...kiemTraNamDong16_20Q32(),
     ...kiemTraNamDong21_25Q32(),
+    ...kiemTraNamDong26_30Q32(),
     ...kiemTraNguonMauThuongQ5(),
   ];
   if (
