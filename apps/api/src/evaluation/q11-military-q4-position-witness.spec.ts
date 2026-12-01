@@ -94,7 +94,15 @@ describe('Q11 §§20–22: 兵福/兵寶 exact Q4 officer POSITIONS, never milit
           }
           expect(
             certificate.cacMenhDeNen.find((item) => item.chuHan === '兵吉')?.ketQuaDieuKien,
-          ).toBe(statusUnknown);
+          ).toBe(
+            (DIA_CHI_THEO_THU_TU.indexOf(ctx.canChiNgay.chi) -
+              ((12 - ((month + 10) % 12)) % 12) +
+              12) %
+              12 <
+              4
+              ? 'KHOP_DIEU_KIEN'
+              : 'KHONG_KHOP_DIEU_KIEN',
+          );
           expect(
             certificate.cacMenhDeNen.find((item) => item.chuHan === '兵吉')?.viTriNguonQ4,
           ).toBeUndefined();
