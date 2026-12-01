@@ -228,6 +228,10 @@ export function TraChungCuTheoViecTrongKhoang() {
             {dongNguon.map((row) => (
               <li key={row.ngayIso}>
                 <Link to={'/lich/' + row.ngayIso}>{row.ngayIso}</Link>
+                <span>
+                  Dấu vết Nên gốc khớp: {row.chungCuNguon.soDieuKienNenNguonKhop} · Kị gốc khớp:{' '}
+                  {row.chungCuNguon.soDieuKienKyNguonKhop}
+                </span>
                 <strong>Chưa đủ chứng cứ kết luận</strong>
               </li>
             ))}

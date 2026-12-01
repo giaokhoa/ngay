@@ -14,6 +14,13 @@ export interface TrangChungCuNguonQ11Api {
   dong: readonly {
     ngayIso: string;
     phamVi: 'CHUNG_CU_NGUON_CHUA_DU_PHO_CHU';
+    /** Match counts of raw Yi/Ji clause witnesses, NEVER a day score. */
+    chungCuNguon: {
+      soDieuKienNenNguonKhop: number;
+      soDieuKienKyNguonKhop: number;
+      lyDoChan: readonly string[];
+      duocKetLuanNgay: false;
+    };
     ketQua: {
       maDungSu: string;
       ngayIso: string;
@@ -92,7 +99,15 @@ export async function layTrangChungCuNguonQ11(
         row.ketQua.phoChu?.loai !== 'CHUA_KET_LUAN' ||
         row.ketQua.khaNangTuyenChon !== 'CHUA_THE_KET_LUAN' ||
         row.ketQua.trangThaiChungMinh === 'DA_KHOA_TRONG_PHAM_VI' ||
-        !row.ketQua.bangChung?.gioiHanPhamVi,
+        !row.ketQua.bangChung?.gioiHanPhamVi ||
+        !row.chungCuNguon ||
+        !Number.isInteger(row.chungCuNguon.soDieuKienNenNguonKhop) ||
+        row.chungCuNguon.soDieuKienNenNguonKhop < 0 ||
+        !Number.isInteger(row.chungCuNguon.soDieuKienKyNguonKhop) ||
+        row.chungCuNguon.soDieuKienKyNguonKhop < 0 ||
+        row.chungCuNguon.duocKetLuanNgay !== false ||
+        !Array.isArray(row.chungCuNguon.lyDoChan) ||
+        !row.chungCuNguon.lyDoChan.includes('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE'),
     )
   ) {
     throw new Error('Trang chứng cứ không đúng thứ tự nguồn hoặc giả kết luận chọn ngày');
