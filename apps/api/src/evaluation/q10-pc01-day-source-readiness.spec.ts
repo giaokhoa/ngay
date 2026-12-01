@@ -28,7 +28,7 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
     ['2026-02-04', 0],
     ['2026-05-01', 51],
     ['2026-11-29', 52],
-    ['2028-02-29', 51],
+    ['2028-02-29', 52],
   ] as const)(
     '%s: text is 73/73 but only %i/73 Q11 daily conditions independently resolved',
     (date, verified) => {

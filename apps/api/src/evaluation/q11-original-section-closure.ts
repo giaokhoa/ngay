@@ -53,6 +53,7 @@ import { doiChieuBinhCatNguonQ6 } from '../factors/q6-binh-cat-original-military
 import { doiChieuBinhCamNguonQ6Q10 } from '../factors/q6-binh-cam-q10-nonwaivable-military-ji';
 import type { ChungCuPhuDinhNghiMuaVuQ11 } from './q11-seasonal-necessary-predicate';
 import type { ChungCuPhuDinhPhucXaQ12 } from './q11-q12-fu-she-negative';
+import type { ChungCuPhaTrangQ10Q11AmTinh } from './q11-q10-lunar-phase-negative';
 import { doiChieuDaiSatNguonQ6Q10 } from '../factors/q6-dai-sat-q10-original-military-ji';
 import { doiChieuChuyenPhatNguonQ5Q10 } from '../factors/q5-chuyen-phat-original-military-ji';
 import {
@@ -2283,6 +2284,8 @@ export interface BoiCanhChungNhanGocQ11 {
   phuDinhNghiMuaVuQ11?: readonly ChungCuPhuDinhNghiMuaVuQ11[];
   /** Very broad, negative-only Q12 date envelopes, NEVER a proved 伏社 Ji. */
   phuDinhPhucXaQ12?: Readonly<ChungCuPhuDinhPhucXaQ12>;
+  /** Q10 朔弦朢 is a negative-only broad ±3 local-civil-day phase envelope. */
+  phuDinhKyPhaQ10?: Readonly<ChungCuPhaTrangQ10Q11AmTinh>;
 }
 
 /** Verify both a positive and a NEGATIVE factor predicate from source
@@ -4158,6 +4161,28 @@ function chungNhanDieuKien(
     ) {
       throw new Error('Q11 §33 Phục/Xã thiếu chứng cứ nguyên thư Q12');
     }
+    return { ...item, ketQuaDieuKien: proof?.ketQuaDieuKien ?? 'CHUA_DU_CHUNG_CU' };
+  }
+  if (item.loai === 'YEU_TO' && item.maYeuTo === MaYeuTo.SOC_HUYEN_VONG) {
+    // Q11 §36 has an INDEPENDENT original Ji 朔弦望日, NOT its
+    // separate lunar 十五日. Q10 WYG_010-71a/Việt p829 confirms
+    // new / quarter / full phase GEOMETRY but not a complete native
+    // date-assignment convention. Outside an overinclusive ±3 civil
+    // date envelope around all four precise ephemeris instants, only
+    // this one Ji is false. Near those phases it stays UNKNOWN.
+    const proof = context?.phuDinhKyPhaQ10;
+    const original = layNguyenVanHanMucQ11('Q11:SECTION_36');
+    if (
+      item.chuHan !== '朔弦望' ||
+      !original?.kyHan.endsWith('十五日朔弦望日') ||
+      (proof &&
+        (proof.maMucNguon !== 'Q11:SECTION_36' ||
+          proof.kieuMenhDe !== '忌朔弦望日' ||
+          proof.phamVi !== 'CHI_PHU_DINH_NGOAI_PHA_3_NGAY_KHONG_XAC_NHAN_KY_DUONG_TINH' ||
+          proof.duocKetLuanNgay !== false ||
+          !['KHONG_KHOP_DIEU_KIEN', 'CHUA_DU_CHUNG_CU'].includes(proof.ketQuaDieuKien)))
+    )
+      throw new Error('Q11 §36 朔弦望 sai chữ Kị hoặc không có đối chiếu gốc Q10');
     return { ...item, ketQuaDieuKien: proof?.ketQuaDieuKien ?? 'CHUA_DU_CHUNG_CU' };
   }
   const chiMuaNguonMauThuongQ5 =

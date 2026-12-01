@@ -1,5 +1,6 @@
 import type { ChungCuPhuDinhNghiMuaVuQ11 } from './q11-seasonal-necessary-predicate';
 import type { ChungCuPhuDinhPhucXaQ12 } from './q11-q12-fu-she-negative';
+import type { ChungCuPhaTrangQ10Q11AmTinh } from './q11-q10-lunar-phase-negative';
 import { QuyTacDungSu, TacDongDungSu } from '../activities/activity-rule';
 import { DungSuService } from '../activities/activities.service';
 import { CanChi } from '../calendar/domain/sexagenary-cycle';
@@ -167,6 +168,7 @@ export function layChungCuTungRuleNguonQ11(
   thoVuong?: Readonly<ChungCuThoVuongQ11>,
   phuDinhNghiMuaVuQ11?: readonly ChungCuPhuDinhNghiMuaVuQ11[],
   phuDinhPhucXaQ12?: Readonly<ChungCuPhuDinhPhucXaQ12>,
+  phuDinhKyPhaQ10?: Readonly<ChungCuPhaTrangQ10Q11AmTinh>,
 ): ChungCuTungRuleQ11 {
   const nen: DauVetYeuToNguonQ11[] = [];
   const ky: DauVetYeuToNguonQ11[] = [];
@@ -517,6 +519,7 @@ export function layChungCuTungRuleNguonQ11(
     ngayAm, // SAME verified lunar civil-day witness as original raw source rules,
     phuDinhNghiMuaVuQ11,
     phuDinhPhucXaQ12,
+    phuDinhKyPhaQ10,
   });
   if (chungNhanTronMenhDeNguon) {
     // Completeness is a FULL original-source claim: compare EACH admitted
@@ -595,7 +598,12 @@ export function layChungCuTungRuleNguonQ11(
           phuDinhPhucXaQ12?.ketQuaDieuKien === 'KHONG_KHOP_DIEU_KIEN' &&
           chungNhanTronMenhDeNguon.cacMenhDeKy[0]?.ketQuaDieuKien === 'KHONG_KHOP_DIEU_KIEN'
             ? 1 // The legacy 伏社 Ji still has NO positive source oracle.
-            : 0))
+            : muc.maMucNguon === 'Q11:SECTION_36' &&
+                phuDinhKyPhaQ10?.ketQuaDieuKien === 'KHONG_KHOP_DIEU_KIEN' &&
+                chungNhanTronMenhDeNguon.cacMenhDeKy.find((c) => c.chuHan === '朔弦望')
+                  ?.ketQuaDieuKien === 'KHONG_KHOP_DIEU_KIEN'
+              ? 1 // Q10 phase evidence is NEGATIVE only; legacy phase Ji is still method-incomplete.
+              : 0))
     ) {
       throw new Error(
         'Nguồn Q11 đã khóa toàn mục khác dấu vết Nên/Kị và oracle điều kiện cùng ngày',
@@ -730,6 +738,7 @@ export function lapChiMucChungCuNguonQ11(
   thoVuong?: Readonly<ChungCuThoVuongQ11>,
   phuDinhNghiMuaVuQ11?: readonly ChungCuPhuDinhNghiMuaVuQ11[],
   phuDinhPhucXaQ12?: Readonly<ChungCuPhuDinhPhucXaQ12>,
+  phuDinhKyPhaQ10?: Readonly<ChungCuPhaTrangQ10Q11AmTinh>,
 ): ChiMucChungCuNguonQ11 {
   const loi = kiemTraDanhMuc73Q11();
   if (loi.length) throw new Error('Bảng gốc Q11 không hợp lệ: ' + loi.join('; '));
@@ -745,6 +754,7 @@ export function lapChiMucChungCuNguonQ11(
       thoVuong,
       phuDinhNghiMuaVuQ11,
       phuDinhPhucXaQ12,
+      phuDinhKyPhaQ10,
     ),
   );
 

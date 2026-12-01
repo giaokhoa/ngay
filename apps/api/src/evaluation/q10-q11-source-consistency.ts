@@ -1,3 +1,4 @@
+import { phuDinhKySocHuyenVongNgoaiPhaNguonQ10Q11 } from './q11-q10-lunar-phase-negative';
 import { phuDinhPhucXaNgoaiKhoangNguonQ12 } from './q11-q12-fu-she-negative';
 import { lapGioiHanNguonBatTuongQ4TheoNgay } from '../factors/q4-bat-tuong-12-original-han-months';
 import {
@@ -204,6 +205,16 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
     : seasonalSource;
   if (JSON.stringify(bundle.phuDinhPhucXaQ12) !== JSON.stringify(expectedFuSheNegative)) {
     throw new Error('Q12 Phục/Xã bị sửa chứng cứ phủ định hoặc bịa Kị theo ngày');
+  }
+  // Recompute four phase-angle candidates from the SAME shared
+  // ephemeris, independently of any mutable Q11 factor list. A faked
+  // source-negative or fabricated phase-positive must fail.
+  const expectedPhaseNegative = phuDinhKySocHuyenVongNgoaiPhaNguonQ10Q11(
+    q10.ngay.ngayDanSu,
+    q10.ngay.muiGio,
+  );
+  if (JSON.stringify(bundle.phuDinhKyPhaQ10) !== JSON.stringify(expectedPhaseNegative)) {
+    throw new Error('Q10/Q11 朔弦望 giả chứng cứ thiên văn hoặc giả nguồn Kị');
   }
   const sourceMa = new Set(factors.map((factor) => factor.ma));
   const vangVong = q10.vangVong.tinhTrang === 'DA_XAC_MINH_VANG_VONG';
@@ -504,6 +515,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
           ngayAm, // independent verification of SAME lunar source witness,
           phuDinhNghiMuaVuQ11: expectedSeasonalNecessary,
           phuDinhPhucXaQ12: expectedFuSheNegative,
+          phuDinhKyPhaQ10: expectedPhaseNegative,
         })
       : null;
     if (JSON.stringify(row.chungNhanTronMenhDeNguon) !== JSON.stringify(expectedWholeSource)) {
