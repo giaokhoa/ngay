@@ -226,6 +226,7 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       'Q11:SECTION_50',
       'Q11:SECTION_51',
       'Q11:SECTION_52',
+      'Q11:SECTION_53', // Q5 seasonal/巳午 two-set necessary-negative, NEVER a positive Yi
       'Q11:SECTION_54',
       'Q11:SECTION_59',
       'Q11:SECTION_63', // source-negative conjunctive Yi is proved false, not admitted Yi
@@ -233,6 +234,8 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       'Q11:SECTION_65',
       'Q11:SECTION_66',
       'Q11:SECTION_67',
+      'Q11:SECTION_69', // Q5 Mother-storehouse original Yi FALSE, not recognized auspicious day
+      'Q11:SECTION_70',
       'Q11:SECTION_72',
       'Q11:SECTION_73',
     ]);
@@ -2193,7 +2196,7 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
     >;
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanNen).toBe('宜成日開日');
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanKy).toBe('忌無');
-    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(52);
+    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(55);
     expect(fullResponse.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
       'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
     );

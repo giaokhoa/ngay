@@ -4193,13 +4193,19 @@ function chungNhanDieuKien(
   return {
     ...item,
     ...(chiMuaNguonMauThuongQ5 ? { chiMuaNguonMauThuongQ5 } : {}),
-    ketQuaDieuKien: docBieuThucDieuKienNguon(
-      { loai: 'YEU_TO', ma: item.maYeuTo },
-      {
-        canChiNgay: context?.canChiNgay,
-        daKhoaYeuTo: known === undefined ? undefined : { [item.maYeuTo]: known },
-      },
-    ),
+    // The source Q5 day-branch union is a NECESSARY operand. If the
+    // current branch is outside BOTH seasonal and 巳午 alternative sets,
+    // this one Q11 original Yi cannot match. Unknown 土王後 boundary
+    // forbids positive Yi, even if a branch is in either source set.
+    ketQuaDieuKien: chiMuaNguonMauThuongQ5
+      ? chiMuaNguonMauThuongQ5.ketQuaMenhDeNenQ11
+      : docBieuThucDieuKienNguon(
+          { loai: 'YEU_TO', ma: item.maYeuTo },
+          {
+            canChiNgay: context?.canChiNgay,
+            daKhoaYeuTo: known === undefined ? undefined : { [item.maYeuTo]: known },
+          },
+        ),
   };
 }
 

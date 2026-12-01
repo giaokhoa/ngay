@@ -97,7 +97,10 @@ export function ChungNhanNguonTronMucQ11({
                   (row.chiMuaNguonMauThuongQ5.mua ?? 'chưa rõ mùa') +
                   ': ' +
                   meaning[row.chiMuaNguonMauThuongQ5.ketQuaViTriChiTheoMua] +
-                  ' (Việt Tập I tr.415–416, Hán WYG_005-26b..27a). '}
+                  ' (Việt Tập I tr.415–416, Hán WYG_005-26b..27a). ' +
+                  (row.chiMuaNguonMauThuongQ5.ketQuaMenhDeNenQ11 === 'KHONG_KHOP_DIEU_KIEN'
+                    ? 'Chi ngày ngoài CẢ tập mùa VÀ tập Tị/Ngọ: chỉ loại trừ Nghi Mẫu Thương gốc. '
+                    : 'Chi ngày còn có thể thuộc một tập nguồn: chưa xác định Nghi gốc. ')}
                 <strong>
                   Chưa xác minh mốc “sau Thổ vượng” của Q5; KHÔNG phải Nên Q11 hay ngày tốt.
                 </strong>

@@ -462,8 +462,10 @@ export interface ChiMuaMauThuongQ5Api {
   chiTheoMuaNguonQ5: readonly string[];
   chiRiengSauThoVuongNguonQ5: readonly ['TI', 'NGO'];
   ketQuaViTriChiTheoMua: 'KHOP_DIEU_KIEN' | 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
+  chiNgayXetNguonQ5: string | null;
   ketQuaRanhSauThoVuong: 'CHUA_DU_CHUNG_CU';
-  ketQuaMenhDeNenQ11: 'CHUA_DU_CHUNG_CU';
+  /** This original Yi can only be disproven, NEVER affirmed, by two SOURCE branch sets. */
+  ketQuaMenhDeNenQ11: 'CHUA_DU_CHUNG_CU' | 'KHONG_KHOP_DIEU_KIEN';
   duocKetLuanNgay: false;
 }
 
@@ -477,11 +479,46 @@ export function kiemTraChiMuaMauThuongQ5KhongThangHang(row: MenhDeNguonDaKhoaQ11
     THU: ['THIN', 'TUAT', 'SUU', 'MUI'],
     DONG: ['THAN', 'DAU'],
   };
+  const diaChi = [
+    'TY',
+    'SUU',
+    'DAN',
+    'MAO',
+    'THIN',
+    'TI',
+    'NGO',
+    'MUI',
+    'THAN',
+    'DAU',
+    'TUAT',
+    'HOI',
+  ] as const;
+  // Original Q5 gives an EXHAUSTIVE seasonal table plus the alternative
+  // 巳午 after 土王後. Missing BOTH is a necessary-source nonmatch;
+  // a match with either does NOT prove the ambiguous AFTER day boundary.
+  const isRefutedByBothSets =
+    proof.mua !== null &&
+    proof.chiNgayXetNguonQ5 !== null &&
+    !lookup[proof.mua].includes(proof.chiNgayXetNguonQ5) &&
+    !['TI', 'NGO'].includes(proof.chiNgayXetNguonQ5) &&
+    proof.ketQuaViTriChiTheoMua === 'KHONG_KHOP_DIEU_KIEN';
+  const expected = isRefutedByBothSets ? 'KHONG_KHOP_DIEU_KIEN' : 'CHUA_DU_CHUNG_CU';
+  const expectedSeasonalPosition =
+    proof.mua === null || proof.chiNgayXetNguonQ5 === null
+      ? 'CHUA_DU_CHUNG_CU'
+      : lookup[proof.mua].includes(proof.chiNgayXetNguonQ5)
+        ? 'KHOP_DIEU_KIEN'
+        : 'KHONG_KHOP_DIEU_KIEN';
+  // Full civil-day Jie (not carried by this separate source field) can
+  // legitimately downgrade a month position to UNKNOWN, never to TRUE.
+  const seasonalPositionConsistent =
+    proof.ketQuaViTriChiTheoMua === 'CHUA_DU_CHUNG_CU' ||
+    proof.ketQuaViTriChiTheoMua === expectedSeasonalPosition;
   return Boolean(
     row.loai === 'YEU_TO' &&
     row.chuHan === '母倉' &&
     row.maYeuTo === 'MAU_THUONG' &&
-    row.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU' &&
+    row.ketQuaDieuKien === expected &&
     proof.maNguon === 'Q5:MAU_THUONG' &&
     proof.tenHan === '母倉' &&
     proof.tapViet === 1 &&
@@ -495,8 +532,12 @@ export function kiemTraChiMuaMauThuongQ5KhongThangHang(row: MenhDeNguonDaKhoaQ11
       proof.ketQuaViTriChiTheoMua,
     ) &&
     (proof.mua !== null || proof.ketQuaViTriChiTheoMua === 'CHUA_DU_CHUNG_CU') &&
+    (proof.chiNgayXetNguonQ5 === null ||
+      diaChi.includes(proof.chiNgayXetNguonQ5 as (typeof diaChi)[number])) &&
     proof.ketQuaRanhSauThoVuong === 'CHUA_DU_CHUNG_CU' &&
-    proof.ketQuaMenhDeNenQ11 === 'CHUA_DU_CHUNG_CU' &&
+    seasonalPositionConsistent &&
+    (proof.mua === null ? proof.chiNgayXetNguonQ5 === null : proof.chiNgayXetNguonQ5 !== null) &&
+    proof.ketQuaMenhDeNenQ11 === expected &&
     proof.duocKetLuanNgay === false,
   );
 }

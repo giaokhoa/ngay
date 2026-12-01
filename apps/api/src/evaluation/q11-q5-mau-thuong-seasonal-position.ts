@@ -25,8 +25,11 @@ export interface ChiTheoMuaMauThuongQ5 {
   chiRiengSauThoVuongNguonQ5: readonly [DiaChi.TI, DiaChi.NGO];
   /** This *seasonal-table* branch position can be proven, not Q5 whole predicate. */
   ketQuaViTriChiTheoMua: KetQuaDieuKienNguon;
+  /** Civil-day branch for independently checking the union exclusion, NOT a Q5 AFTER date. */
+  chiNgayXetNguonQ5: DiaChi | null;
   ketQuaRanhSauThoVuong: 'CHUA_DU_CHUNG_CU';
-  ketQuaMenhDeNenQ11: 'CHUA_DU_CHUNG_CU';
+  /** FALSE only if the day branch is outside BOTH the seasonal AND after-earth sets. */
+  ketQuaMenhDeNenQ11: 'CHUA_DU_CHUNG_CU' | 'KHONG_KHOP_DIEU_KIEN';
   duocKetLuanNgay: false;
 }
 
@@ -55,6 +58,17 @@ export function doiChieuChiMuaMauThuongQ5(
       : chiTheoMuaNguonQ5.includes(context.canChiNgay.chi)
         ? 'KHOP_DIEU_KIEN'
         : 'KHONG_KHOP_DIEU_KIEN';
+  // Even without the unproved date boundary of '土王後', the original
+  // source exhaustively gives the FOUR seasonal sets and a separate
+  // 巳午 alternative. A day branch absent from BOTH can never be 母倉.
+  // This is a source-necessary FALSE, NOT a positive original Yi.
+  const ketQuaMenhDeNenQ11 =
+    context &&
+    context.tietKhiDoiChiThangTrongNgay.length === 0 &&
+    !chiTheoMuaNguonQ5.includes(context.canChiNgay.chi) &&
+    !NGUON_MAU_THUONG_Q5.chiSauThoVuong.includes(context.canChiNgay.chi as DiaChi.TI | DiaChi.NGO)
+      ? ('KHONG_KHOP_DIEU_KIEN' as const)
+      : ('CHUA_DU_CHUNG_CU' as const);
   return {
     maNguon: 'Q5:MAU_THUONG',
     tenHan: '母倉',
@@ -65,8 +79,9 @@ export function doiChieuChiMuaMauThuongQ5(
     chiTheoMuaNguonQ5,
     chiRiengSauThoVuongNguonQ5: [DiaChi.TI, DiaChi.NGO],
     ketQuaViTriChiTheoMua,
+    chiNgayXetNguonQ5: context?.canChiNgay.chi ?? null,
     ketQuaRanhSauThoVuong: 'CHUA_DU_CHUNG_CU',
-    ketQuaMenhDeNenQ11: 'CHUA_DU_CHUNG_CU',
+    ketQuaMenhDeNenQ11,
     duocKetLuanNgay: false,
   };
 }

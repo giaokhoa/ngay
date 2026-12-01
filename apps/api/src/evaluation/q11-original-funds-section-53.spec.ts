@@ -130,7 +130,7 @@ describe('D4 Q11 §53 納財 12 Yi/16 Ji bilingual text, 母倉 UNKNOWN until Q5
     expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(false);
   });
 
-  it('720 12-month×60 CanChi cases: 27 Q11 leaves are decidable on stable dates; 母倉 Yi is ALWAYS UNKNOWN', () => {
+  it('720 12-month×60 CanChi cases: 27 Q11 leaves are decidable on stable dates; 母倉 Yi can be FALSE outside BOTH source sets, never TRUE', () => {
     let man = 0,
       thu = 0,
       unknown = 0;
@@ -150,7 +150,10 @@ describe('D4 Q11 §53 納財 12 Yi/16 Ji bilingual text, 母倉 UNKNOWN until Q5
           yeuTo,
         })!;
         const officer = tinhThapNhiTruc(month, pair.chi);
-        expect(cert.cacMenhDeNen[0]!.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
+        expect(cert.cacMenhDeNen[0]!.ketQuaDieuKien).toBe(
+          cert.cacMenhDeNen[0]!.chiMuaNguonMauThuongQ5!.ketQuaMenhDeNenQ11,
+        );
+        expect(cert.cacMenhDeNen[0]!.ketQuaDieuKien).not.toBe('KHOP_DIEU_KIEN');
         expect(cert.cacMenhDeNen[7]!.ketQuaDieuKien).toBe(truth(officer === ThapNhiTruc.MAN));
         expect(cert.cacMenhDeNen[8]!.ketQuaDieuKien).toBe(truth(officer === ThapNhiTruc.THU));
         expect(cert.cacMenhDeKy[2]!.ketQuaDieuKien).toBe(truth(officer === ThapNhiTruc.BINH));
@@ -159,7 +162,9 @@ describe('D4 Q11 §53 納財 12 Yi/16 Ji bilingual text, 母倉 UNKNOWN until Q5
             (x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU',
           ),
         ).toBe(true);
-        expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+        expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(
+          cert.cacMenhDeNen[0]!.ketQuaDieuKien === 'KHONG_KHOP_DIEU_KIEN',
+        );
         expect(cert.duocKetLuanNgay).toBe(false);
         if (officer === ThapNhiTruc.MAN) man++;
         if (officer === ThapNhiTruc.THU) thu++;
@@ -167,10 +172,10 @@ describe('D4 Q11 §53 納財 12 Yi/16 Ji bilingual text, 母倉 UNKNOWN until Q5
       }
     expect(man).toBe(60);
     expect(thu).toBe(60);
-    expect(unknown).toBe(720);
+    expect(unknown).toBe(270);
   }, 20000);
 
-  it('365 real civil days keep a 32-section text inventory, 1 unknown MAU_THUONG and never a Q10 verdict', () => {
+  it('365 real civil days keep a 32-section text inventory, Mau Thuong necessary-negative or UNKNOWN and never a Q10 verdict', () => {
     let stable = 0,
       jie = 0;
     for (let i = 0; i < 365; i++) {
@@ -183,8 +188,15 @@ describe('D4 Q11 §53 納財 12 Yi/16 Ji bilingual text, 母倉 UNKNOWN until Q5
       expect(r.daKhoaToanBoMucQ11).toBe(false);
       expect(cert.cacMenhDeNen.map((x) => x.chuHan)).toEqual(YI);
       expect(cert.cacMenhDeKy.map((x) => x.chuHan)).toEqual(JI);
-      expect(cert.cacMenhDeNen[0]!.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
-      expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+      expect(cert.cacMenhDeNen[0]!.ketQuaDieuKien).toBe(
+        cert.cacMenhDeNen[0]!.chiMuaNguonMauThuongQ5!.ketQuaMenhDeNenQ11,
+      );
+      expect(cert.cacMenhDeNen[0]!.ketQuaDieuKien).not.toBe('KHOP_DIEU_KIEN');
+      expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(
+        [...cert.cacMenhDeNen, ...cert.cacMenhDeKy].every(
+          (item) => item.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU',
+        ),
+      );
       expect(cert.duocKetLuanNgay).toBe(false);
       if (b.q10.ngay.tietKhiDoiChiThangTrongNgay.length) jie++;
       else {

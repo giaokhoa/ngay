@@ -115,7 +115,7 @@ describe('D4 Q11 §70 納畜 13 Yi / 13 Ji with unresolved Q5 母倉 and directi
     expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(false);
   });
 
-  it('720 months × 60 CanChi: 1 universal UNKNOWN 母倉, plus two trigram Yi UNKNOWN only in four Q5 months', () => {
+  it('720 months × 60 CanChi: Q5 seasonal/巳午 union FALSE-only, two trigram Yi remain UNKNOWN in four months', () => {
     let eightMonths = 0,
       fourMonths = 0,
       thu = 0;
@@ -137,13 +137,18 @@ describe('D4 Q11 §70 納畜 13 Yi / 13 Ji with unresolved Q5 母倉 and directi
         const officer = tinhThapNhiTruc(month, pair.chi);
         expect(cert.cacMenhDeNen[9]!.ketQuaDieuKien).toBe(truth(officer === ThapNhiTruc.THU));
         expect(cert.cacMenhDeKy[1]!.ketQuaDieuKien).toBe(truth(officer === ThapNhiTruc.BINH));
-        expect(cert.cacMenhDeNen[5]!.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
+        expect(cert.cacMenhDeNen[5]!.ketQuaDieuKien).toBe(
+          cert.cacMenhDeNen[5]!.chiMuaNguonMauThuongQ5!.ketQuaMenhDeNenQ11,
+        );
+        expect(cert.cacMenhDeNen[5]!.ketQuaDieuKien).not.toBe('KHOP_DIEU_KIEN');
         expect(cert.cacMenhDeKy.every((x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU')).toBe(true);
         const unknown = cert.cacMenhDeNen.filter((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU');
-        expect(unknown.map((x) => x.chuHan)).toEqual(
-          TRIGRAM.includes(month) ? ['天徳', '天徳合', '母倉'] : ['母倉'],
-        );
-        expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+        const expectedUnknown = TRIGRAM.includes(month) ? ['天徳', '天徳合'] : [];
+        if (cert.cacMenhDeNen[5]!.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU') {
+          expectedUnknown.push('母倉');
+        }
+        expect(unknown.map((x) => x.chuHan)).toEqual(expectedUnknown);
+        expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(expectedUnknown.length === 0);
         expect(cert.duocKetLuanNgay).toBe(false);
         if (TRIGRAM.includes(month)) fourMonths++;
         else eightMonths++;
@@ -165,8 +170,15 @@ describe('D4 Q11 §70 納畜 13 Yi / 13 Ji with unresolved Q5 母倉 and directi
       expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon)).toHaveLength(73);
       expect(cert.cacMenhDeNen).toHaveLength(13);
       expect(cert.cacMenhDeKy).toHaveLength(13);
-      expect(cert.cacMenhDeNen[5]!.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
-      expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+      expect(cert.cacMenhDeNen[5]!.ketQuaDieuKien).toBe(
+        cert.cacMenhDeNen[5]!.chiMuaNguonMauThuongQ5!.ketQuaMenhDeNenQ11,
+      );
+      expect(cert.cacMenhDeNen[5]!.ketQuaDieuKien).not.toBe('KHOP_DIEU_KIEN');
+      expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(
+        [...cert.cacMenhDeNen, ...cert.cacMenhDeKy].every(
+          (item) => item.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU',
+        ),
+      );
       expect(cert.duocKetLuanNgay).toBe(false);
       expect(r.daKhoaToanBoMucQ11).toBe(false);
       if (b.q10.ngay.tietKhiDoiChiThangTrongNgay.length) jie++;
