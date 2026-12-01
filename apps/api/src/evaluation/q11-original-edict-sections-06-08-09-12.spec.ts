@@ -303,7 +303,7 @@ describe('D4 Q11 §§6/8/9/12 exact imperial edict source clauses: grouped Yi vs
         const officer = tinhThapNhiTruc(month, day.chi);
         for (const c of cases) {
           const cert = chungNhanTronMenhDeNguonQ11(source(c.n), [], ctx)!;
-          if (c.n === 9) {
+          if (c.n === 9 || c.n === 8) {
             expect(['KHONG_KHOP_DIEU_KIEN', unknown]).toContain(
               cert.cacMenhDeNen.at(-1)!.ketQuaDieuKien,
             );
@@ -355,7 +355,7 @@ describe('D4 Q11 §§6/8/9/12 exact imperial edict source clauses: grouped Yi vs
         expect(r.kyCoChungCu).toEqual([]);
         expect(cert.cacMenhDeNen).toHaveLength(c.y.length);
         expect(cert.cacMenhDeKy).toHaveLength(c.j.length);
-        if (c.n === 9) {
+        if (c.n === 9 || c.n === 8) {
           expect(['KHONG_KHOP_DIEU_KIEN', unknown]).toContain(
             cert.cacMenhDeNen.at(-1)!.ketQuaDieuKien,
           );
@@ -420,7 +420,7 @@ describe('D4 Q11 §§6/8/9/12 exact imperial edict source clauses: grouped Yi vs
         const r = dual.theoViec!.chiTietChungCuTheoNgay[i]!.mucNguon;
         expect(r.chungNhanTronMenhDeNguon).toBe(cert);
         const pair = lich.tinhCanChiNgay(dates[i]!);
-        if (c.n === 9) {
+        if (c.n === 9 || c.n === 8) {
           expect(['KHONG_KHOP_DIEU_KIEN', unknown]).toContain(
             cert.cacMenhDeNen.at(-1)!.ketQuaDieuKien,
           );

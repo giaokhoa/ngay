@@ -189,6 +189,7 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       'Q11:SECTION_05', // separate 11-Yi original heading
       'Q11:SECTION_06', // joined Yi refuted from absent Q5 Tianen; never positive
       'Q11:SECTION_07',
+      'Q11:SECTION_08', // Q5 scoped investiture Yi disproven, not general auspiciousness
       'Q11:SECTION_09', // two-horse B-group source-negative; never an Yi
       'Q11:SECTION_10',
       'Q11:SECTION_11',
@@ -2188,7 +2189,7 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
     >;
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanNen).toBe('宜成日開日');
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanKy).toBe('忌無');
-    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(47);
+    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(48);
     expect(fullResponse.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
       'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
     );
