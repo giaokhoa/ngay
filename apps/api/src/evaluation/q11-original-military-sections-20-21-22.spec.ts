@@ -223,6 +223,18 @@ describe('D4 original Q11 §§20/21/22 frontier, generals and deployment: exact 
             truth(pair.chi === DIA_CHI_THEO_THU_TU[(DIA_CHI_THEO_THU_TU.indexOf(month) + 6) % 12]),
           );
           if (c.n === 22) expect(at('閉日')).toBe(truth(officer === ThapNhiTruc.BE));
+          if (c.n === 20) {
+            const guard = [DiaChi.DAN, DiaChi.MAO, DiaChi.THIN].includes(month)
+              ? DiaChi.THIN
+              : [DiaChi.TI, DiaChi.NGO, DiaChi.MUI].includes(month)
+                ? DiaChi.MUI
+                : [DiaChi.THAN, DiaChi.DAU, DiaChi.TUAT].includes(month)
+                  ? DiaChi.TUAT
+                  : DiaChi.SUU;
+            expect(proof.cacMenhDeNen.find((x) => x.chuHan === '守日')?.ketQuaDieuKien).toBe(
+              truth(pair.chi === guard),
+            );
+          }
           const season = [DiaChi.DAN, DiaChi.MAO, DiaChi.THIN].includes(month)
             ? DiaChi.TUAT
             : [DiaChi.TI, DiaChi.NGO, DiaChi.MUI].includes(month)

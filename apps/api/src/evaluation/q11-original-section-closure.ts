@@ -45,6 +45,7 @@ import { layCauNguonCoPhamViQ11 } from './q11-source-proposition';
 import { canhBaoNguPhapNguonQ11, layDauHieuNguPhapHanMucQ11 } from './q11-original-grammar-ledger';
 import { docBieuThucDieuKienNguon, KetQuaDieuKienNguon } from './source-condition';
 import { doiChieuTuKichNguonQ5 } from '../factors/q5-four-strikes-military-source';
+import { doiChieuThuNhatHieuDinhQ5 } from '../factors/q5-guard-day-corrected-source';
 import {
   chungNhanViTriGocQ4ChoQuanSuQ11,
   type ViTriGocQuanSuQ4,
@@ -3797,6 +3798,23 @@ function chungNhanDieuKien(
         { loai: 'CHUA_KHOA', maDieuKienNguon: item.maDieuKienNguon },
         {},
       ),
+    };
+  }
+  if (
+    item.loai === 'CHUA_KHOA' &&
+    item.chuHan === '守日' &&
+    (item.maDieuKienNguon === 'Q11:MILITARY:守日' || item.maDieuKienNguon === 'Q11:SOURCE:守日')
+  ) {
+    // Q5 original EXPLICITLY revises the older 春酉夏子秋卯冬午
+    // table to 春辰夏未秋戌冬丑, Việt I p427–429, Hán WYG_005-36a..37b.
+    // Decides only this Q11 Yi membership, NEVER any Q10 final annotation.
+    return {
+      ...item,
+      ketQuaDieuKien: doiChieuThuNhatHieuDinhQ5(
+        context?.chiThangTheoTiet,
+        context?.canChiNgay?.chi,
+        context?.tietKhiDoiChiThangTrongNgay?.length === 0 ? true : undefined,
+      ).ketQuaDieuKien,
     };
   }
   if (
