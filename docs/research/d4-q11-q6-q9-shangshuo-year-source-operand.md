@@ -14,9 +14,9 @@
 
 ## Nguyên tắc thực hiện
 
-Mã không tạo lịch khác hoặc factor service khác. Chỉ từ **đúng ngày dân sự + múi giờ IANA**, lấy **thời điểm Lập Xuân** của lịch chung; xét Can năm ở **trưa địa phương** nhưng **nếu Lập Xuân rơi vào bất kỳ thời điểm nào của cùng ngày dân sự đó thì bỏ cả kết quả Can năm của ngày**: `CHUA_DU_CHUNG_CU`. Như vậy **đổi Can năm giữa ngày** không biến phép tính tại trưa thành chứng cả ngày. Ngày ngoài 1900–2100 cũng UNKNOWN.
+Mã không tạo lịch khác hoặc factor service khác. Chỉ từ **đúng ngày dân sự + múi giờ IANA**, có thể lấy **thời điểm Lập Xuân** của lịch chung. Tuy nhiên bản Q6/Q9 **không quy định minh thị rằng Can năm của tên `上朔` đổi đúng vào Lập Xuân thay vì một mốc đầu năm khác**. Do vậy **TOÀN BỘ tháng 1 và tháng 2** (kể cả ngày Lập Xuân, các ngày lân cận và ngày 29/02 năm nhuận) luôn `CHUA_DU_CHUNG_CU` cho toán hạng Q6/Q9, **không khẳng định kể cả sự VẮNG MẶT của sao**. Đây là **khoảng bất định rộng do phần mềm cố ý giữ**, **không phải quy tắc ngày Thượng Sóc do sách đề ra**. Chỉ từ **tháng 3 đến tháng 12** mới dùng Can năm ở trưa IANA và bảng 10 cặp Q9 để lập toán hạng TRUE/FALSE; số Can năm khi ấy được đối chiếu với lịch chung. Năm ngoài 1900–2100 vẫn UNKNOWN.
 
-Trong ngày Can năm ổn định, dùng **đúng 10 cặp từ bảng nguyên Q9**, so với Can Chi ngày **cùng** lịch chung: chỉ toán hạng `上朔` của Q6/Q9 nhận `KHOP_DIEU_KIEN` hoặc `KHONG_KHOP_DIEU_KIEN`. Cả hai dấu đều chỉ nói **một ngày thuộc/không thuộc tên thần sát nguồn**, không nói có/không có Kị phô chú và **không đủ** chứng `禄空` hoặc `等日`.
+Trong ngày tháng 3–12 Can năm đã nằm ngoài vùng bất đồng mốc đầu năm, dùng **đúng 10 cặp từ bảng nguyên Q9**, so với Can Chi ngày **cùng** lịch chung: chỉ toán hạng `上朔` của Q6/Q9 nhận `KHOP_DIEU_KIEN` hoặc `KHONG_KHOP_DIEU_KIEN`. Cả hai dấu đều chỉ nói **một ngày thuộc/không thuộc tên thần sát nguồn**, không nói có/không có Kị phô chú và **không đủ** chứng `禄空` hoặc `等日`.
 
 Chứng thư `thuongSocQ6Q9` nằm trong **một** `lapBoChungCuNguonQ10Q11TheoNgay`, **một** factor pass/ngày, gắn reference nguồn Q6/Q9, hai đối tượng `canChiNgay` và `canNamTheoLapXuan`, kết quả ba trạng thái, cờ `phuChuGocQ11Muc02=CHUA_DU_CHUNG_CU`, `duocPhepPhoChu=false`, `duocKetLuanNgay=false`. Trong chính chứng thư liên kết Q10 PC12 **Cầu phúc → Cầu tự** chỉ **tham chiếu cùng object** `thuongSocNguon`; quan hệ PC12 vẫn chặn `CHUA_CO_ORACLE_CAN_CAT_HUNG_Q10`, cả phần Q11 §2 và §3 không đổi.
 
@@ -26,7 +26,7 @@ Cổng `kiemTraTinhNhatQuanNguonQ10Q11` kiểm ngày/múi giờ, nguồn gốc Q
 
 - SHA byte-exact **4 bản Hán Q6/Q9/Q10/Q11**, đúng các dòng Hán bị xuống dòng, 10 cặp `甲→癸亥` ... `癸→丁巳`. Khóa `Q9` vào `source-archive` theo checksum manifest có từ trước.
 - **10 Can năm ×10 Can ngày×12 Chi ngày** kiểm bảng Q9 độc lập với legacy Q6; **10 năm 2024–2033** phủ đủ Can năm và so lịch `tinhCanChiNamTaiThoiDiem` tại trưa đúng IANA.
-- **365 ngày thật 2026 + 366 ngày năm nhuận 2028**, tách 2 ngày Lập Xuân UNKNOWN; các ngày khác đúng 10 cặp Q9, cùng 1 factor pass và phụ chú §2 vẫn UNKNOWN.
-- **12 năm có Lập Xuân ×3 múi giờ IANA ×3 ngày trước/trong/sau**: ngày chứa instant Lập Xuân luôn UNKNOWN, không chọn trưa; 29 ngày kết nối Q10 PC12 và Q11 §2 vẫn chứng một nguồn; chống giả ngày/Can năm/cặp CanChi/đối chiếu Hán/cờ phô chú và JSON cùng tham chiếu.
+- **365 ngày thật 2026 + 366 ngày năm nhuận 2028**: **119 ngày** thuộc tháng 1–2 UNKNOWN (59 ngày 2026 và 60 ngày nhuận 2028), chỉ các ngày tháng 3–12 được đối chiếu đúng 10 cặp Q9, cùng 1 factor pass và phụ chú §2 vẫn UNKNOWN.
+- **12 năm có Lập Xuân ×3 múi giờ IANA ×3 ngày trước/trong/sau**: cả ba ngày quanh Lập Xuân luôn UNKNOWN (cùng vùng rộng đầu năm), không chọn trưa; 12 năm ×2 ngày tháng 3/12 theo IANA giữ được Can năm nguồn; 29 ngày kết nối Q10 PC12 và Q11 §2 vẫn chứng một nguồn; chống giả ngày/Can năm/cặp CanChi/đối chiếu Hán/cờ phô chú và JSON cùng tham chiếu.
 
 **Nhóm chưa giải trên mẫu 29/11/2026 sau #386 vẫn 4 nhóm/18 lá, 55/73 source-day-complete, Q10 0/31.** Có thêm một toán hạng nguồn có thể đối chiếu độc lập, không có **bất kỳ** mệnh đề Nên/Kị gốc nào được cấp thêm hay giờ/ngày tốt được chọn.

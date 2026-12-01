@@ -45,6 +45,13 @@ export interface ChungCuThuongSocQ6Q9Nguon {
   canChiThuongSocTuBangQ9: Readonly<CanChi> | null;
   ketQuaDieuKien: 'KHOP_DIEU_KIEN' | 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
   /** The Q11 §2 note includes 禄空 and 等日; this one operand NEVER closes it. */
+  /**
+   * Original Q6/Q9 gives a YEAR STEM but does not explicitly pin every
+   * NEW-YEAR convention. January/February are a conservative SOURCE
+   * UNCERTAINTY region (not a rule of the book); even a Lập Xuân-based
+   * calendar year may differ from a lunar/Gregorian year there.
+   */
+  phamViCanNam: 'CHI_KHOA_THANG_3_DEN_12_GIU_UNKNOWN_THANG_1_2';
   phuChuGocQ11Muc02: 'CHUA_DU_CHUNG_CU';
   duocPhepPhoChu: false;
   duocKetLuanNgay: false;
@@ -62,6 +69,9 @@ export function layBangThuongSocQ9GhimNguon(): Readonly<Record<ThienCan, Readonl
 }
 
 /**
+ * First hold January and February UNKNOWN for unresolved source year
+ * conventions; only March–December are eligible for a source-day match.
+ *
  * Map the *same* local-civil day and shared solar-term Lập Xuân instant to
  * a year stem. On any civil day that CONTAINS Lập Xuân, return UNKNOWN even
  * if midday year happens to agree with one side. No accidental Jan 1 or
@@ -77,7 +87,7 @@ export function lapChungCuThuongSocQ6Q9TheoNgay(
   canChiNgay: Readonly<CanChi>,
   lich: Pick<TinhLichService, 'tinhThoiDiemTietKhi'>,
 ): Readonly<ChungCuThuongSocQ6Q9Nguon> {
-  const { nam } = phanTichNgayDanSu(ngayDanSu);
+  const { nam, thang } = phanTichNgayDanSu(ngayDanSu);
   const baseline = {
     ngayDanSu,
     muiGio,
@@ -87,6 +97,7 @@ export function lapChungCuThuongSocQ6Q9TheoNgay(
     nguonHanQ9: 'WYG_009-33a..33b',
     chuHan: '上朔',
     canChiNgay: { ...canChiNgay },
+    phamViCanNam: 'CHI_KHOA_THANG_3_DEN_12_GIU_UNKNOWN_THANG_1_2',
     phuChuGocQ11Muc02: 'CHUA_DU_CHUNG_CU',
     duocPhepPhoChu: false,
     duocKetLuanNgay: false,
@@ -94,7 +105,12 @@ export function lapChungCuThuongSocQ6Q9TheoNgay(
 
   // Out-of-range, original source cannot establish that astronomy/year
   // convention for those dates from this local proof. Never infer FALSE.
-  if (nam < 1900 || nam > 2100) {
+  // The Q6/Q9 source does not independently establish which
+  // annual-stem boundary governs 上朔 in every early-year civil date.
+  // Not even a NEGATIVE named-star result is permitted in Jan or Feb.
+  // This deliberately wider unknown interval exceeds both usual
+  // Lập Xuân and new-year shifts. It is an engineering guard only.
+  if (nam < 1900 || nam > 2100 || thang <= 2) {
     return {
       ...baseline,
       canNamTheoLapXuan: null,

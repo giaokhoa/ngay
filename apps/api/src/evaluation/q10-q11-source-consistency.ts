@@ -154,6 +154,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
     originalThuongSoc.muiGio !== q10.ngay.muiGio ||
     originalThuongSoc.maNguon !== 'Q6_Q9_THUONG_SOC_YEAR_DAY' ||
     originalThuongSoc.chuHan !== '上朔' ||
+    originalThuongSoc.phamViCanNam !== 'CHI_KHOA_THANG_3_DEN_12_GIU_UNKNOWN_THANG_1_2' ||
     originalThuongSoc.nguonViet !== 'T1_Q6_556_557' ||
     originalThuongSoc.nguonHanQ6 !== 'WYG_006-70b..71a' ||
     originalThuongSoc.nguonHanQ9 !== 'WYG_009-33a..33b' ||

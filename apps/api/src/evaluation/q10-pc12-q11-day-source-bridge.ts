@@ -84,6 +84,7 @@ export function doiChieuPC12CauPhucCauTuTheoNgayNguon(
     bundle.thuongSocQ6Q9.ngayDanSu !== bundle.q10.ngay.ngayDanSu ||
     bundle.thuongSocQ6Q9.muiGio !== bundle.q10.ngay.muiGio ||
     bundle.thuongSocQ6Q9.maNguon !== 'Q6_Q9_THUONG_SOC_YEAR_DAY' ||
+    bundle.thuongSocQ6Q9.phamViCanNam !== 'CHI_KHOA_THANG_3_DEN_12_GIU_UNKNOWN_THANG_1_2' ||
     bundle.thuongSocQ6Q9.phuChuGocQ11Muc02 !== 'CHUA_DU_CHUNG_CU' ||
     bundle.thuongSocQ6Q9.duocPhepPhoChu !== false ||
     bundle.thuongSocQ6Q9.duocKetLuanNgay !== false

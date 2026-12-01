@@ -162,19 +162,15 @@ describe('Q6/Q9 上朔 independent SOURCE operand for Q11 §2 note, never a fina
         const noon = taoThoiDiemGiuaNgayTaiMuiGio(date, zone);
         const annual = calendar.tinhCanChiNamTaiThoiDiem(noon);
         const actualDay = calendar.tinhCanChiNgay(date);
-        const boundary =
-          tinhNgayDanSuTaiMuiGio(
-            calendar.tinhThoiDiemTietKhi(Number(date.slice(0, 4)), TietKhi.LAP_XUAN),
-            zone,
-          ) === date;
+        const sourceYearNotPinnedByQ6Q9 = Number(date.slice(5, 7)) <= 2;
         const sourcePair = ten.find(([can]) => can === annual.can)!;
-        const expected = boundary
+        const expected = sourceYearNotPinnedByQ6Q9
           ? UNKNOWN
           : actualDay.can === sourcePair[1] && actualDay.chi === sourcePair[2]
             ? TRUE
             : FALSE;
         expect(proof.ketQuaDieuKien).toBe(expected);
-        expect(proof.canNamTheoLapXuan).toBe(boundary ? null : annual.can);
+        expect(proof.canNamTheoLapXuan).toBe(sourceYearNotPinnedByQ6Q9 ? null : annual.can);
         expect(pc12.thuongSocNguon).toBe(proof);
         expect(pc12.duocPhepPhoChu).toBe(false);
         expect(pc12.duocKetLuanNgay).toBe(false);
@@ -189,11 +185,11 @@ describe('Q6/Q9 上朔 independent SOURCE operand for Q11 §2 note, never a fina
       }
     }
     expect(found).toBeGreaterThan(8);
-    expect(absent).toBeGreaterThan(700);
-    expect(unknown).toBe(2);
+    expect(absent).toBeGreaterThan(590);
+    expect(unknown).toBe(119);
   }, 90000);
 
-  it('12 Lập Xuân ×3 IANA dates NEVER use middle-of-day annual stem as whole-day taboo; adjacent dates match true/false', () => {
+  it('12 Lập Xuân ×3 IANA dates: early-year source year convention unresolved, all ±1 dates UNKNOWN; March/December stable', () => {
     for (const year of [2000, 2001, 2002, 2010, 2016, 2024, 2025, 2026, 2027, 2028, 2029, 2030])
       for (const timezone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {
         const t = calendar.tinhThoiDiemTietKhi(year, TietKhi.LAP_XUAN);
@@ -206,17 +202,23 @@ describe('Q6/Q9 上朔 independent SOURCE operand for Q11 §2 note, never a fina
             calendar.tinhCanChiNgay(date),
             calendar,
           );
-          if (delta === 0) {
-            expect(proof.canNamTheoLapXuan).toBeNull();
-            expect(proof.ketQuaDieuKien).toBe(UNKNOWN);
-          } else {
-            const annual = calendar.tinhCanChiNamTaiThoiDiem(
-              taoThoiDiemGiuaNgayTaiMuiGio(date, timezone),
-            );
-            expect(proof.canNamTheoLapXuan).toBe(annual.can);
-            expect(proof.ketQuaDieuKien).not.toBe(UNKNOWN);
-          }
+          expect(proof.canNamTheoLapXuan).toBeNull();
+          expect(proof.ketQuaDieuKien).toBe(UNKNOWN);
+          expect(proof.phamViCanNam).toBe('CHI_KHOA_THANG_3_DEN_12_GIU_UNKNOWN_THANG_1_2');
           expect(proof.phuChuGocQ11Muc02).toBe(UNKNOWN);
+          expect(proof.duocPhepPhoChu).toBe(false);
+        }
+        for (const date of [year + '-03-01', year + '-12-30']) {
+          const proof = lapChungCuThuongSocQ6Q9TheoNgay(
+            date,
+            timezone,
+            calendar.tinhCanChiNgay(date),
+            calendar,
+          );
+          expect(proof.canNamTheoLapXuan).toBe(
+            calendar.tinhCanChiNamTaiThoiDiem(taoThoiDiemGiuaNgayTaiMuiGio(date, timezone)).can,
+          );
+          expect(proof.ketQuaDieuKien).not.toBe(UNKNOWN);
           expect(proof.duocPhepPhoChu).toBe(false);
         }
       }
@@ -228,6 +230,7 @@ describe('Q6/Q9 上朔 independent SOURCE operand for Q11 §2 note, never a fina
       const date = congNgayDanSu('2028-02-01', i);
       const b = lapBoChungCuNguonQ10Q11TheoNgay(date, zone, calendar, { tinh: spy }, rules);
       expect(b.quanHeCauPhucCauTuPC12.thuongSocNguon).toBe(b.thuongSocQ6Q9);
+      expect(b.thuongSocQ6Q9.ketQuaDieuKien).toBe(UNKNOWN);
       const q11Note = b.q11.theoMuc[1]!.chungNhanTronMenhDeNguon!.cacMenhDeKy.at(-1)!;
       expect(q11Note.loai).toBe('CHUA_KHOA');
       if (q11Note.loai !== 'CHUA_KHOA') throw new Error('Q11 §2 note not source UNKNOWN');
@@ -270,6 +273,9 @@ describe('Q6/Q9 上朔 independent SOURCE operand for Q11 §2 note, never a fina
         });
       },
       (x) => {
+        Object.assign(x.thuongSocQ6Q9, { phamViCanNam: 'TOAN_NAM_DA_KHOA' });
+      },
+      (x) => {
         Object.assign(x.thuongSocQ6Q9, { chuHan: '血忌' });
       },
       (x) => {
@@ -299,6 +305,27 @@ describe('Q6/Q9 上朔 independent SOURCE operand for Q11 §2 note, never a fina
       expect(() => kiemTraTinhNhatQuanNguonQ10Q11(fake, pair, sourceFactors, calendar)).toThrow();
     }
   }, 90000);
+
+  it('January and February UNKNOWN for all 3 IANA zones even on dates not containing Lập Xuân', () => {
+    for (const year of [2026, 2028]) {
+      for (const timezone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {
+        const days = year === 2028 ? 60 : 59;
+        for (let i = 0; i < days; i++) {
+          const date = congNgayDanSu(year + '-01-01', i);
+          const proof = lapChungCuThuongSocQ6Q9TheoNgay(
+            date,
+            timezone,
+            calendar.tinhCanChiNgay(date),
+            calendar,
+          );
+          expect(proof.ketQuaDieuKien).toBe(UNKNOWN);
+          expect(proof.canNamTheoLapXuan).toBeNull();
+          expect(proof.canChiThuongSocTuBangQ9).toBeNull();
+          expect(proof.duocPhepPhoChu).toBe(false);
+        }
+      }
+    }
+  }, 30000);
 
   it('out-of-range dates remain UNKNOWN with no implied Q11 note closure', () => {
     for (const date of ['1800-07-01', '2200-01-01']) {
