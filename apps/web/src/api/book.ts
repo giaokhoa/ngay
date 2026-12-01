@@ -344,6 +344,46 @@ export interface QuanHeNguonPhamViQ10Q11Api {
   phamVi: 'Q10_PC08_CHI_CHUNG_CU_DIEU_KIEN_CHUA_PHO_CHU';
 }
 
+export interface ViTriQuanSuQ4Api {
+  maDieuKienNguon: 'Q11:MILITARY:兵福' | 'Q11:MILITARY:兵寶';
+  chuHan: '兵福' | '兵寶';
+  maYeuToNguonQ4: 'BINH_PHUC' | 'BINH_BAO';
+  trucGoc: 'KIEN' | 'TRU';
+  trangVietQ4: 303 | 306;
+  folioHanQ4: 'WYG_004-1a';
+  ketQuaViTriQ4: 'KHOP_DIEU_KIEN' | 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
+  ketQuaNenQuanSuQ11: 'CHUA_DU_CHUNG_CU';
+  duocKetLuanNgay: false;
+}
+
+export function kiemTraViTriQuanSuQ4KhongThangHang(row: MenhDeNguonDaKhoaQ11Api): boolean {
+  const position = row.viTriNguonQ4;
+  if (!position) return true; // Older read-only source fixtures have no narrow positional field.
+  const expected =
+    row.chuHan === '兵福'
+      ? { ma: 'Q11:MILITARY:兵福', factor: 'BINH_PHUC', truc: 'KIEN', page: 303 }
+      : row.chuHan === '兵寶'
+        ? { ma: 'Q11:MILITARY:兵寶', factor: 'BINH_BAO', truc: 'TRU', page: 306 }
+        : null;
+  return Boolean(
+    expected &&
+    row.loai === 'CHUA_KHOA' &&
+    row.maDieuKienNguon === expected.ma &&
+    row.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU' &&
+    position.chuHan === row.chuHan &&
+    position.maDieuKienNguon === expected.ma &&
+    position.maYeuToNguonQ4 === expected.factor &&
+    position.trucGoc === expected.truc &&
+    position.trangVietQ4 === expected.page &&
+    position.folioHanQ4 === 'WYG_004-1a' &&
+    ['KHOP_DIEU_KIEN', 'KHONG_KHOP_DIEU_KIEN', 'CHUA_DU_CHUNG_CU'].includes(
+      position.ketQuaViTriQ4,
+    ) &&
+    position.ketQuaNenQuanSuQ11 === 'CHUA_DU_CHUNG_CU' &&
+    position.duocKetLuanNgay === false,
+  );
+}
+
 export type MenhDeNguonDaKhoaQ11Api = (
   | { chuHan: string; loai: 'CHI_NGAY'; chi: string }
   | { chuHan: string; loai: 'CAN_NGAY'; can: string }
@@ -352,6 +392,8 @@ export type MenhDeNguonDaKhoaQ11Api = (
   | { chuHan: string; loai: 'CHUA_KHOA'; maDieuKienNguon: string }
 ) & {
   ketQuaDieuKien: 'KHOP_DIEU_KIEN' | 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
+  /** Independent Q4 position ONLY; never promotes military Q11 Yi. */
+  viTriNguonQ4?: Readonly<ViTriQuanSuQ4Api>;
 };
 
 export interface CauGhepNguonQ11Api {
@@ -1596,6 +1638,7 @@ function kiemTraTapMenhDeGoc(
       !clause ||
       clause.chuHan !== e.chuHan ||
       clause.loai !== e.loai ||
+      !kiemTraViTriQuanSuQ4KhongThangHang(clause) ||
       !['KHOP_DIEU_KIEN', 'KHONG_KHOP_DIEU_KIEN', 'CHUA_DU_CHUNG_CU'].includes(
         clause.ketQuaDieuKien,
       )

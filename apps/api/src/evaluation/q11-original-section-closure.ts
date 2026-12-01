@@ -44,6 +44,10 @@ import { layCauGhepNguonQ11 } from './q11-compound-source-proposition';
 import { layCauNguonCoPhamViQ11 } from './q11-source-proposition';
 import { canhBaoNguPhapNguonQ11, layDauHieuNguPhapHanMucQ11 } from './q11-original-grammar-ledger';
 import { docBieuThucDieuKienNguon, KetQuaDieuKienNguon } from './source-condition';
+import {
+  chungNhanViTriGocQ4ChoQuanSuQ11,
+  type ViTriGocQuanSuQ4,
+} from './q11-military-q4-position-witness';
 
 /**
  * ONE generic whole-section compiler for the original Q11 source clauses.
@@ -2228,6 +2232,8 @@ export type TrangThaiMenhDeNguonQ11 =
 
 export type MenhDeDaDoiChieuGocQ11 = MenhDeGocQ11 & {
   ketQuaDieuKien: KetQuaDieuKienNguon;
+  /** Only for 兵福/兵寶: Q4 position is verifiable; Q11 military Yi remains UNKNOWN. */
+  viTriNguonQ4?: Readonly<ViTriGocQuanSuQ4>;
 };
 
 export interface ChungNhanTronMenhDeNguonQ11 {
@@ -3786,8 +3792,16 @@ function chungNhanDieuKien(
     };
   }
   if (item.loai === 'CHUA_KHOA') {
+    // Same generic source-clause compiler for ALL 73 Q11 original sections.
+    // These two military identities have an independently pinned Q4
+    // POSITION, not an authorized final military YI/JI or date choice.
+    const viTriNguonQ4 =
+      item.maDieuKienNguon === 'Q11:MILITARY:兵福' || item.maDieuKienNguon === 'Q11:MILITARY:兵寶'
+        ? chungNhanViTriGocQ4ChoQuanSuQ11(item.maDieuKienNguon, context)
+        : undefined;
     return {
       ...item,
+      ...(viTriNguonQ4 ? { viTriNguonQ4 } : {}),
       ketQuaDieuKien: docBieuThucDieuKienNguon(
         { loai: 'CHUA_KHOA', maDieuKienNguon: item.maDieuKienNguon },
         {},

@@ -81,6 +81,22 @@ export function ChungNhanNguonTronMucQ11({
                       : 'Chưa có oracle ngày ' + row.maDieuKienNguon) +
               ': ' +
               meaning[row.ketQuaDieuKien]}
+            {row.viTriNguonQ4 ? (
+              <small>
+                {' · Chỉ vị trí nguồn Q4: Trực ' +
+                  row.viTriNguonQ4.trucGoc +
+                  ' — ' +
+                  meaning[row.viTriNguonQ4.ketQuaViTriQ4] +
+                  ' (Việt tr. ' +
+                  row.viTriNguonQ4.trangVietQ4 +
+                  ', Hán ' +
+                  row.viTriNguonQ4.folioHanQ4 +
+                  '). '}
+                <strong>
+                  Chưa đủ hướng/điều kiện quân sự và phép cân Q10; KHÔNG phải Nên xuất quân.
+                </strong>
+              </small>
+            ) : null}
           </li>
         ))}
       </ul>
