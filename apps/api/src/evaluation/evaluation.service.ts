@@ -82,113 +82,10 @@ export class DanhGiaNgayService {
       }));
 
     const congViec = xacDinhCongViec(quyTacDungSu);
-    if (congViec === LoaiCongViec.DI_CHUYEN) {
-      return danhGiaDiChuyen(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.AN_GIUONG) {
-      return danhGiaAnGiuong(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.QUAN_DAI) {
-      return danhGiaQuanDai(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.NHAP_HOC) {
-      return danhGiaNhapHoc(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.YEN_HOI) {
-      return danhGiaYenHoi(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.KHANH_THUONG) {
-      return danhGiaKhanhThuong(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.TE_TU) {
-      return danhGiaTeTu(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.CAU_PHUC) {
-      return danhGiaCauPhuc(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.CAU_TU) {
-      return danhGiaCauTu(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.GIAI_TRU) {
-      return danhGiaGiaiTru(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.CHINH_DUNG_CAT_TOC) {
-      return danhGiaChinhDungCatToc(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.TAM_GOI) {
-      return danhGiaTamGoi(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.CHUA_MAT) {
-      return danhGiaChuaMat(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.CAU_Y_TRI_BENH) {
-      return danhGiaCauYTriBenh(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.SUA_MONG_TAY_CHAN) {
-      return danhGiaSuaMongTayChan(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.MAY_DO) {
-      return danhGiaMayDo(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.LAP_KHE_UOC_GIAO_DICH) {
-      return danhGiaLapKheUocGiaoDich(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.NAP_TAI) {
-      return danhGiaNapTai(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.MO_KHO_XUAT_HANG_TIEN) {
-      return danhGiaMoKhoXuatHangTien(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.SUA_BUONG_SAN_PHU) {
-      return danhGiaSuaBuongSanPhu(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.DAT_COI_XAY_GIA) {
-      return danhGiaDatCoiXayGia(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.QUET_DON_NHA_CUA) {
-      return danhGiaQuetDonNhaCua(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.TRANG_TRI_TUONG) {
-      return danhGiaTrangTriTuong(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.SUA_SANG_DUONG_SA) {
-      return danhGiaSuaSangDuongSa(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.PHA_NHA_HUY_TUONG) {
-      return danhGiaPhaNhaHuyTuong(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.TROC_NA_BAT_BO) {
-      return danhGiaTrocNaBatBo(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.DI_THUYEN_VUOT_SONG_NUOC) {
-      return danhGiaDiThuyenVuotSongNuoc(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.TRONG_TROT) {
-      return danhGiaTrongTrot(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.CHAN_THA_GIA_SUC_GIA_CAM) {
-      return danhGiaChanThaGiaSucGiaCam(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.NHAN_NAP_GIA_SUC) {
-      return danhGiaNhanNapGiaSuc(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.DONG_THO || congViec === LoaiCongViec.SUA_CUNG_THAT) {
-      return danhGiaCongViecDat(congViec, dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.KHAI_TRUONG) {
-      return danhGiaKhaiTruong(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.XUAT_HANH) {
-      return danhGiaXuatHanh(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.PHA_VO_DAT) {
-      return danhGiaPhaVoDat(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.CAI_TANG_KHAI_TOAN) {
-      return danhGiaCaiTangKhaiToan(dongGop, boiCanh);
-    }
-    if (congViec === LoaiCongViec.AN_TANG) {
-      return danhGiaAnTang(dongGop, boiCanh);
+    // Legacy support only: one data-configured Q10 resolver for every
+    // non-wedding activity. The canonical Q10/Q11 book gate remains separate.
+    if (congViec !== LoaiCongViec.CUOI_HOI) {
+      return danhGiaDungSuTheoCauHinh(congViec, dongGop, boiCanh);
     }
 
     const q4Resolved = apDungResolverTheoCongViec(
@@ -414,776 +311,93 @@ function xacDinhCongViec(quyTacDungSu: readonly QuyTacDungSu[]): LoaiCongViec {
   return congViec;
 }
 
-function danhGiaDiChuyen(dongGop: DongGopDanhGia[], boiCanh: BoiCanhDanhGiaNgay): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.DI_CHUYEN,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_DI_CHUYEN,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-
-  return {
-    coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
-    coKy:
-      resolved.camMoiViec ||
-      resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
+/**
+ * Compatibility configuration for the historical per-activity Q10 evaluator.
+ * These are declared rule arrays, NOT an oracle that can authorize book-grade
+ * date decisions. Each key is checked exhaustively by TypeScript.
+ *
+ * Two old activities intentionally ignored raw Q11 Ky in their legacy
+ * aggregate. Preserve that behavior while flagging its narrower scope;
+ * NEVER carry this exception into the canonical Q10/Q11 source engine.
+ */
+interface CauHinhDanhGiaLegacy {
+  quyTacQ10: readonly QuyTacXungDotDataDriven[];
+  /** False only for two historical compatibility quirks, not a book rule. */
+  tinhKyTuQ11: boolean;
 }
 
-function danhGiaAnGiuong(dongGop: DongGopDanhGia[], boiCanh: BoiCanhDanhGiaNgay): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.AN_GIUONG,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_AN_GIUONG,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
+const CAU_HINH_DANH_GIA_LEGACY = {
+  [LoaiCongViec.DI_CHUYEN]: { quyTacQ10: QUY_TAC_Q10_DI_CHUYEN, tinhKyTuQ11: true },
+  [LoaiCongViec.AN_GIUONG]: { quyTacQ10: QUY_TAC_Q10_AN_GIUONG, tinhKyTuQ11: true },
+  [LoaiCongViec.QUAN_DAI]: { quyTacQ10: QUY_TAC_Q10_QUAN_DAI, tinhKyTuQ11: true },
+  [LoaiCongViec.NHAP_HOC]: { quyTacQ10: QUY_TAC_Q10_NHAP_HOC, tinhKyTuQ11: false },
+  [LoaiCongViec.YEN_HOI]: { quyTacQ10: QUY_TAC_Q10_YEN_HOI, tinhKyTuQ11: true },
+  [LoaiCongViec.KHANH_THUONG]: { quyTacQ10: QUY_TAC_Q10_KHANH_THUONG, tinhKyTuQ11: true },
+  [LoaiCongViec.TE_TU]: { quyTacQ10: QUY_TAC_Q10_TE_TU, tinhKyTuQ11: true },
+  [LoaiCongViec.CAU_PHUC]: { quyTacQ10: QUY_TAC_Q10_CAU_PHUC, tinhKyTuQ11: true },
+  [LoaiCongViec.CAU_TU]: { quyTacQ10: QUY_TAC_Q10_CAU_TU, tinhKyTuQ11: true },
+  [LoaiCongViec.GIAI_TRU]: { quyTacQ10: QUY_TAC_Q10_GIAI_TRU, tinhKyTuQ11: true },
+  [LoaiCongViec.CHINH_DUNG_CAT_TOC]: {
+    quyTacQ10: QUY_TAC_Q10_CHINH_DUNG_CAT_TOC,
+    tinhKyTuQ11: true,
+  },
+  [LoaiCongViec.CAU_Y_TRI_BENH]: { quyTacQ10: QUY_TAC_Q10_CAU_Y_TRI_BENH, tinhKyTuQ11: true },
+  [LoaiCongViec.SUA_MONG_TAY_CHAN]: { quyTacQ10: QUY_TAC_Q10_SUA_MONG_TAY_CHAN, tinhKyTuQ11: true },
+  [LoaiCongViec.MAY_DO]: { quyTacQ10: QUY_TAC_Q10_MAY_DO, tinhKyTuQ11: true },
+  [LoaiCongViec.LAP_KHE_UOC_GIAO_DICH]: {
+    quyTacQ10: QUY_TAC_Q10_LAP_KHE_UOC_GIAO_DICH,
+    tinhKyTuQ11: true,
+  },
+  [LoaiCongViec.NAP_TAI]: { quyTacQ10: QUY_TAC_Q10_NAP_TAI, tinhKyTuQ11: true },
+  [LoaiCongViec.MO_KHO_XUAT_HANG_TIEN]: {
+    quyTacQ10: QUY_TAC_Q10_MO_KHO_XUAT_HANG_TIEN,
+    tinhKyTuQ11: true,
+  },
+  [LoaiCongViec.SUA_BUONG_SAN_PHU]: { quyTacQ10: QUY_TAC_Q10_SUA_BUONG_SAN_PHU, tinhKyTuQ11: true },
+  [LoaiCongViec.DAT_COI_XAY_GIA]: { quyTacQ10: QUY_TAC_Q10_DAT_COI_XAY_GIA, tinhKyTuQ11: true },
+  [LoaiCongViec.QUET_DON_NHA_CUA]: { quyTacQ10: QUY_TAC_Q10_QUET_DON_NHA_CUA, tinhKyTuQ11: false },
+  [LoaiCongViec.TRANG_TRI_TUONG]: { quyTacQ10: QUY_TAC_Q10_TRANG_TRI_TUONG, tinhKyTuQ11: true },
+  [LoaiCongViec.SUA_SANG_DUONG_SA]: { quyTacQ10: QUY_TAC_Q10_SUA_SANG_DUONG_SA, tinhKyTuQ11: true },
+  [LoaiCongViec.PHA_NHA_HUY_TUONG]: { quyTacQ10: QUY_TAC_Q10_PHA_NHA_HUY_TUONG, tinhKyTuQ11: true },
+  [LoaiCongViec.TROC_NA_BAT_BO]: { quyTacQ10: QUY_TAC_Q10_TROC_NA_BAT_BO, tinhKyTuQ11: true },
+  [LoaiCongViec.DI_THUYEN_VUOT_SONG_NUOC]: {
+    quyTacQ10: QUY_TAC_Q10_DI_THUYEN_VUOT_SONG_NUOC,
+    tinhKyTuQ11: true,
+  },
+  [LoaiCongViec.TRONG_TROT]: { quyTacQ10: QUY_TAC_Q10_TRONG_TROT, tinhKyTuQ11: true },
+  [LoaiCongViec.CHAN_THA_GIA_SUC_GIA_CAM]: {
+    quyTacQ10: QUY_TAC_Q10_CHAN_THA_GIA_SUC_GIA_CAM,
+    tinhKyTuQ11: true,
+  },
+  [LoaiCongViec.NHAN_NAP_GIA_SUC]: { quyTacQ10: QUY_TAC_Q10_NHAN_NAP_GIA_SUC, tinhKyTuQ11: true },
+  [LoaiCongViec.CAI_TANG_KHAI_TOAN]: {
+    quyTacQ10: QUY_TAC_Q10_CAI_TANG_KHAI_TOAN,
+    tinhKyTuQ11: true,
+  },
+  [LoaiCongViec.TAM_GOI]: { quyTacQ10: QUY_TAC_Q10_TAM_GOI, tinhKyTuQ11: true },
+  [LoaiCongViec.CHUA_MAT]: { quyTacQ10: QUY_TAC_Q10_CHUA_MAT, tinhKyTuQ11: true },
+  [LoaiCongViec.DONG_THO]: { quyTacQ10: QUY_TAC_Q10_CONG_VIEC_DAT, tinhKyTuQ11: true },
+  [LoaiCongViec.SUA_CUNG_THAT]: { quyTacQ10: QUY_TAC_Q10_CONG_VIEC_DAT, tinhKyTuQ11: true },
+  [LoaiCongViec.KHAI_TRUONG]: { quyTacQ10: QUY_TAC_Q10_KHAI_TRUONG, tinhKyTuQ11: true },
+  [LoaiCongViec.XUAT_HANH]: { quyTacQ10: QUY_TAC_Q10_XUAT_HANH, tinhKyTuQ11: true },
+  [LoaiCongViec.PHA_VO_DAT]: { quyTacQ10: QUY_TAC_Q10_PHA_VO_DAT, tinhKyTuQ11: true },
+  [LoaiCongViec.AN_TANG]: { quyTacQ10: QUY_TAC_Q10_AN_TANG, tinhKyTuQ11: true },
+} satisfies Readonly<Record<Exclude<LoaiCongViec, LoaiCongViec.CUOI_HOI>, CauHinhDanhGiaLegacy>>;
 
-  return {
-    coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
-    coKy:
-      resolved.camMoiViec ||
-      resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaQuanDai(dongGop: DongGopDanhGia[], boiCanh: BoiCanhDanhGiaNgay): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.QUAN_DAI,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_QUAN_DAI,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-
-  return {
-    coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
-    coKy:
-      resolved.camMoiViec ||
-      resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaNhapHoc(dongGop: DongGopDanhGia[], boiCanh: BoiCanhDanhGiaNgay): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.NHAP_HOC,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_NHAP_HOC,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-
-  return {
-    coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
-    coKy: resolved.camMoiViec || resolved.coKyBoSung,
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaYenHoi(dongGop: DongGopDanhGia[], boiCanh: BoiCanhDanhGiaNgay): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.YEN_HOI,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_YEN_HOI,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-
-  return {
-    coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
-    coKy:
-      resolved.camMoiViec ||
-      resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaKhanhThuong(dongGop: DongGopDanhGia[], boiCanh: BoiCanhDanhGiaNgay): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.KHANH_THUONG,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_KHANH_THUONG,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-
-  return {
-    coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
-    coKy:
-      resolved.camMoiViec ||
-      resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaTeTu(dongGop: DongGopDanhGia[], boiCanh: BoiCanhDanhGiaNgay): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.TE_TU,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_TE_TU,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-
-  return {
-    coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
-    coKy:
-      resolved.camMoiViec ||
-      resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaCauPhuc(dongGop: DongGopDanhGia[], boiCanh: BoiCanhDanhGiaNgay): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.CAU_PHUC,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_CAU_PHUC,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-
-  return {
-    coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
-    coKy:
-      resolved.camMoiViec ||
-      resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaCauTu(dongGop: DongGopDanhGia[], boiCanh: BoiCanhDanhGiaNgay): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.CAU_TU,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_CAU_TU,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-
-  return {
-    coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
-    coKy:
-      resolved.camMoiViec ||
-      resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaGiaiTru(dongGop: DongGopDanhGia[], boiCanh: BoiCanhDanhGiaNgay): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.GIAI_TRU,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_GIAI_TRU,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-
-  return {
-    coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
-    coKy:
-      resolved.camMoiViec ||
-      resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaChinhDungCatToc(
+function danhGiaDungSuTheoCauHinh(
+  congViec: Exclude<LoaiCongViec, LoaiCongViec.CUOI_HOI>,
   dongGop: DongGopDanhGia[],
   boiCanh: BoiCanhDanhGiaNgay,
 ): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.CHINH_DUNG_CAT_TOC,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_CHINH_DUNG_CAT_TOC,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-
-  return {
-    coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
-    coKy:
-      resolved.camMoiViec ||
-      resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaCauYTriBenh(dongGop: DongGopDanhGia[], boiCanh: BoiCanhDanhGiaNgay): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.CAU_Y_TRI_BENH,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_CAU_Y_TRI_BENH,
-  );
+  const cauHinh = CAU_HINH_DANH_GIA_LEGACY[congViec];
+  const resolved = apDungResolverTheoCongViec(congViec, dongGop, boiCanh, cauHinh.quyTacQ10);
   const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
   return {
     coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
     coKy:
       resolved.camMoiViec ||
       resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaSuaMongTayChan(
-  dongGop: DongGopDanhGia[],
-  boiCanh: BoiCanhDanhGiaNgay,
-): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.SUA_MONG_TAY_CHAN,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_SUA_MONG_TAY_CHAN,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-  return {
-    coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
-    coKy:
-      resolved.camMoiViec ||
-      resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaMayDo(dongGop: DongGopDanhGia[], boiCanh: BoiCanhDanhGiaNgay): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.MAY_DO,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_MAY_DO,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-  return {
-    coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
-    coKy:
-      resolved.camMoiViec ||
-      resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaLapKheUocGiaoDich(
-  dongGop: DongGopDanhGia[],
-  boiCanh: BoiCanhDanhGiaNgay,
-): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.LAP_KHE_UOC_GIAO_DICH,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_LAP_KHE_UOC_GIAO_DICH,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-  return {
-    coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
-    coKy:
-      resolved.camMoiViec ||
-      resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaNapTai(dongGop: DongGopDanhGia[], boiCanh: BoiCanhDanhGiaNgay): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.NAP_TAI,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_NAP_TAI,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-  return {
-    coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
-    coKy:
-      resolved.camMoiViec ||
-      resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaMoKhoXuatHangTien(
-  dongGop: DongGopDanhGia[],
-  boiCanh: BoiCanhDanhGiaNgay,
-): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.MO_KHO_XUAT_HANG_TIEN,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_MO_KHO_XUAT_HANG_TIEN,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-  return {
-    coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
-    coKy:
-      resolved.camMoiViec ||
-      resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaSuaBuongSanPhu(
-  dongGop: DongGopDanhGia[],
-  boiCanh: BoiCanhDanhGiaNgay,
-): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.SUA_BUONG_SAN_PHU,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_SUA_BUONG_SAN_PHU,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-  return {
-    coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
-    coKy:
-      resolved.camMoiViec ||
-      resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaDatCoiXayGia(
-  dongGop: DongGopDanhGia[],
-  boiCanh: BoiCanhDanhGiaNgay,
-): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.DAT_COI_XAY_GIA,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_DAT_COI_XAY_GIA,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-  return {
-    coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
-    coKy:
-      resolved.camMoiViec ||
-      resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaQuetDonNhaCua(
-  dongGop: DongGopDanhGia[],
-  boiCanh: BoiCanhDanhGiaNgay,
-): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.QUET_DON_NHA_CUA,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_QUET_DON_NHA_CUA,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-  return {
-    coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
-    coKy: resolved.camMoiViec || resolved.coKyBoSung,
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaTrangTriTuong(
-  dongGop: DongGopDanhGia[],
-  boiCanh: BoiCanhDanhGiaNgay,
-): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.TRANG_TRI_TUONG,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_TRANG_TRI_TUONG,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-  return {
-    coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
-    coKy:
-      resolved.camMoiViec ||
-      resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaSuaSangDuongSa(
-  dongGop: DongGopDanhGia[],
-  boiCanh: BoiCanhDanhGiaNgay,
-): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.SUA_SANG_DUONG_SA,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_SUA_SANG_DUONG_SA,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-  return {
-    coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
-    coKy:
-      resolved.camMoiViec ||
-      resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaPhaNhaHuyTuong(
-  dongGop: DongGopDanhGia[],
-  boiCanh: BoiCanhDanhGiaNgay,
-): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.PHA_NHA_HUY_TUONG,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_PHA_NHA_HUY_TUONG,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-  return {
-    coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
-    coKy:
-      resolved.camMoiViec ||
-      resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaTrocNaBatBo(dongGop: DongGopDanhGia[], boiCanh: BoiCanhDanhGiaNgay): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.TROC_NA_BAT_BO,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_TROC_NA_BAT_BO,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-  return {
-    coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
-    coKy:
-      resolved.camMoiViec ||
-      resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaDiThuyenVuotSongNuoc(
-  dongGop: DongGopDanhGia[],
-  boiCanh: BoiCanhDanhGiaNgay,
-): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.DI_THUYEN_VUOT_SONG_NUOC,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_DI_THUYEN_VUOT_SONG_NUOC,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-  return {
-    coNen: false,
-    coKy:
-      resolved.camMoiViec ||
-      resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaTrongTrot(dongGop: DongGopDanhGia[], boiCanh: BoiCanhDanhGiaNgay): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.TRONG_TROT,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_TRONG_TROT,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-  return {
-    coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
-    coKy:
-      resolved.camMoiViec ||
-      resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaChanThaGiaSucGiaCam(
-  dongGop: DongGopDanhGia[],
-  boiCanh: BoiCanhDanhGiaNgay,
-): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.CHAN_THA_GIA_SUC_GIA_CAM,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_CHAN_THA_GIA_SUC_GIA_CAM,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-  return {
-    coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
-    coKy:
-      resolved.camMoiViec ||
-      resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaNhanNapGiaSuc(
-  dongGop: DongGopDanhGia[],
-  boiCanh: BoiCanhDanhGiaNgay,
-): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.NHAN_NAP_GIA_SUC,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_NHAN_NAP_GIA_SUC,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-  return {
-    coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
-    coKy:
-      resolved.camMoiViec ||
-      resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaCaiTangKhaiToan(
-  dongGop: DongGopDanhGia[],
-  boiCanh: BoiCanhDanhGiaNgay,
-): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.CAI_TANG_KHAI_TOAN,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_CAI_TANG_KHAI_TOAN,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-  return {
-    coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
-    coKy:
-      resolved.camMoiViec ||
-      resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaTamGoi(dongGop: DongGopDanhGia[], boiCanh: BoiCanhDanhGiaNgay): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.TAM_GOI,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_TAM_GOI,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-  return {
-    coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
-    coKy:
-      resolved.camMoiViec ||
-      resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaChuaMat(dongGop: DongGopDanhGia[], boiCanh: BoiCanhDanhGiaNgay): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.CHUA_MAT,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_CHUA_MAT,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-  return {
-    coNen: false,
-    coKy:
-      resolved.camMoiViec ||
-      resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaCongViecDat(
-  congViec: LoaiCongViec.DONG_THO | LoaiCongViec.SUA_CUNG_THAT,
-  dongGop: DongGopDanhGia[],
-  boiCanh: BoiCanhDanhGiaNgay,
-): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    congViec,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_CONG_VIEC_DAT,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-
-  return {
-    coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
-    coKy:
-      resolved.camMoiViec ||
-      resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaKhaiTruong(dongGop: DongGopDanhGia[], boiCanh: BoiCanhDanhGiaNgay): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.KHAI_TRUONG,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_KHAI_TRUONG,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-
-  return {
-    coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
-    coKy:
-      resolved.camMoiViec ||
-      resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaXuatHanh(dongGop: DongGopDanhGia[], boiCanh: BoiCanhDanhGiaNgay): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.XUAT_HANH,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_XUAT_HANH,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-
-  return {
-    coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
-    coKy:
-      resolved.camMoiViec ||
-      resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaPhaVoDat(dongGop: DongGopDanhGia[], boiCanh: BoiCanhDanhGiaNgay): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.PHA_VO_DAT,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_PHA_VO_DAT,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-
-  return {
-    coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
-    coKy:
-      resolved.camMoiViec ||
-      resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
-    camMoiViec: resolved.camMoiViec,
-    dongGop,
-    xungDotDaApDung: resolved.xungDotDaApDung,
-  };
-}
-
-function danhGiaAnTang(dongGop: DongGopDanhGia[], boiCanh: BoiCanhDanhGiaNgay): KetQuaDanhGia {
-  const resolved = apDungResolverTheoCongViec(
-    LoaiCongViec.AN_TANG,
-    dongGop,
-    boiCanh,
-    QUY_TAC_Q10_AN_TANG,
-  );
-  const hieuLuc = dongGop.filter((item) => item.trangThai === TrangThaiDongGop.HIEU_LUC);
-
-  return {
-    coNen: hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.NEN),
-    coKy:
-      resolved.camMoiViec ||
-      resolved.coKyBoSung ||
-      hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY),
+      (cauHinh.tinhKyTuQ11 && hieuLuc.some((item) => item.quyTac.tacDong === TacDongDungSu.KY)),
     camMoiViec: resolved.camMoiViec,
     dongGop,
     xungDotDaApDung: resolved.xungDotDaApDung,
