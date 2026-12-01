@@ -35,3 +35,5 @@ Hàm `taoPhienBanKhoNguonHiepKy` ở `apps/api/src/sources/hiep-ky-source-build-
 `GET /book/volumes/33/source-evidence` kèm `phienBanKhoNguon` ở mỗi response. Client Q33 chỉ hiển thị **đuôi 16 ký tự** để người đọc nhận diện bản code đang được phục vụ; việc **chống sửa 60 cặp** vẫn dựa vào **đối chiếu WebCrypto của SHA256 bảng Việt pinned**, không tin một mã revision do server tự khai. Frontend không lấy revision này làm quyền cho phép chấm điểm ngày.
 
 Kiểm thử độc lập bao gồm hai lần tạo revision ổn định, thay đổi content rule tuy cùng dữ liệu Q10/Q11 pinned phải thay SHA, nguồn giả/khác tập phải từ chối, và API/frontend vẫn không thể tự mở Nên/Kị. Focused unit/HTTP/web tests, TypeScript và lint đều đã đạt. GitHub CI còn tắt theo yêu cầu người dùng; chưa nghiệm thu D1.7 hay D4/D5.
+
+**Q32 21–25 / 01-12-2026:** Fingerprint/boot source gate nhận thêm `NAM_DONG_21_25_Q32` (5 hàng/60 ô hẹp, Việt Tập II PDF664–665/in661–662; Hán WYG_031-10b..13a). Tổng **27 hàng/324 ô**, 25 hàng đầu Hán Việt đối chiếu. Hai ô Hán tách bố cục không được xem là đồng chữ liền; không mở full-day/day-hour verdict.
