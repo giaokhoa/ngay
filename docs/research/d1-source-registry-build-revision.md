@@ -26,6 +26,8 @@ Hàm `taoPhienBanKhoNguonHiepKy` ở `apps/api/src/sources/hiep-ky-source-build-
 
 **D2.4 Q32 hàng 11–15 (01/12/2026):** fingerprint đã thêm [Giáp Tuất–Mậu Dần, 60 ô giờ từ Việt Tập II in657–658 và Hán WYG_031-6a..8b](d2-q32-hours-11-15-source.md) có **một sai khác `旬陳`/Câu Trận** và ba ô tách chữ Hán. Đếm **soDongGioQ32DaKhoaNguon=17**, **soOGioQ32DaKhoaNguon=204**, **soDongGioQ32DaRaSoatHaiBan=15**, **soOQ32Ngay11Den15KhacChuThanHan=1**. Không sửa runtime hoặc mở quyền phán giờ.
 
+**D2.4 Q32 hàng 16–20 (01/12/2026):** [Kỷ Mão–Quý Mùi Tập II in659–660/PDF662–663 và Hán WYG_031-8b..10b](d2-q32-hours-16-20-source.md) được thêm vào fingerprint nguồn với **54/5/1** Hán theo từng ô. `soDongGioQ32DaKhoaNguon=22`, `soOGioQ32DaKhoaNguon=264`, `soDongGioQ32DaRaSoatHaiBan=20`, `soOQ32Ngay16Den20HanThieuBaoQuang=1`. **Không phát hành giờ Nên hoặc ngày Nên.**
+
 **D2.2/D4 Q5 母倉 (01/12/2026):** source revision bao gồm đúng chứng bản [“Sau Thổ vượng” / \`土王後\`](d2-q5-mau-thuong-after-earth-day-boundary.md), bốn tập Chi mùa và Tị/Ngọ; \`soNguonMauThuongQ5CoRanhNgayBiChan=1\`, \`soOracleNgayMauThuongQ5=0\`. Cổng startup kiểm chữ/nguồn/policy, **không** sửa factor legacy hoặc mở nguồn Q11.
 
 ## Sử dụng trong reader

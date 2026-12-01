@@ -30,3 +30,5 @@ Tổng **56 ô chữ tên Thần giờ Hán liên tục, 3 ô ngắt bố cục 
 - Test so từng chữ Hán ở đúng ô qua Hán archive pinned: **56 + 3 + 1**; test 60 ô Việt/runtime, 5 NBN và giả sửa chứng.
 - Cổng `xacNhanRegistryHiepKyTruocKhoiDong` và `sourceRegistryRevision` thêm ledger này từ **cùng kho nguồn**. Tổng nguồn hẹp đã kiểm đến đây **17/60 hàng = 204/720 ô**, riêng 15 hàng đầu được đối chiếu với Hán transcript (3 ô chênh chữ/thiếu chữ gốc qua ba batch).
 - **D2.4 PARTIAL**: còn **43/60 hàng** bảng giờ Q32 chưa khóa đủ ô, cộng hai bảng giờ chuyên biệt chưa đủ nguồn. Q10 vẫn **0/31 oracle đầy đủ** để luận ngày; đây không phải bằng chứng đủ để công bố “giờ tốt” hoặc “ngày tốt”.
+
+**Tiến độ mới 01/12/2026:** [Kỷ Mão–Quý Mùi, 60 ô hẹp cùng nguồn Q32](d2-q32-hours-16-20-source.md) đã kiểm trực tiếp. Tổng **22/60 hàng, 264/720 ô**, D2.4 vẫn PARTIAL và không dùng để chọn giờ.
