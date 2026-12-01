@@ -75,9 +75,10 @@ Không phải đợi số hóa 36 quyển rồi mới kiểm thử một kết q
    thời điểm tích hợp có kiểm chứng.
 5. [Roadmap này](implementation-roadmap.md) + trang root tài liệu trỏ đúng.
 
-**Gate D0:** docs merged to main, PR Verify xanh; người vào repo
-thấy roadmap **ACTIVE**, đường nâng cấp rõ, issue Q11-by-route bị đóng
-băng; **chưa có code logic/UI mới**.
+**Gate D0 (đã nhập main):** docs và roadmap **ACTIVE**, đường nâng cấp rõ,
+issue Q11-by-route bị đóng băng; **chưa có code logic/UI mới** tại mốc D0.
+Cổng `Verify` GitHub không còn bắt buộc khi workflow `CI` được chủ repo
+chủ động tắt; kiểm thử độc lập trên đúng commit/tree theo [ADR 0016](decisions/0016-local-verification-while-github-ci-disabled.md).
 
 ## D1 — Nền móng chuyển nội dung sách thành dữ liệu/công thức (P0)
 
@@ -660,9 +661,11 @@ cập public tới internal knowledge DB hay thông tin cá nhân.
 
 **DoD áp dụng cho mọi PR logic:** source-lock exact Việt/Hán
 tại đúng trang/mục → typed semantics → independent oracle →
-code → API/UI contract tests → CI Verify xanh → provenance
-và documented unknowns. Không được sửa expected đơn thuần để
-làm CI xanh.
+code → API/UI contract tests → kiểm thử phù hợp trên **đúng commit/tree**
+(cục bộ khi GitHub CI `disabled_manually`) → provenance và documented unknowns.
+[ADR 0016](decisions/0016-local-verification-while-github-ci-disabled.md)
+cấm lấy CI tắt làm cớ chặn merge nhưng **không** miễn kiểm thử nguồn;
+không sửa expected chỉ để làm pipeline xanh.
 
 **Được song song:** research Q2/Q3/Q8, công cụ validate,
 frontend shell sau khi schema/contract đóng; không được để hai

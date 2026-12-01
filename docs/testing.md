@@ -1,17 +1,19 @@
 # Testing Strategy
 
-## CI là chuẩn
+## Kiểm chứng khi GitHub CI tắt thủ công
 
-Workflow .github/workflows/ci.yml là nguồn kiểm chứng chính.
+**ADR 0016 (02/12/2026):** GitHub Actions workflow `CI` đang `disabled_manually` theo yêu cầu chủ repo; không tự bật lại, không đòi status `Verify` xanh để merge. Chỉ được tuyên bố **GitHub CI PASS** khi có kết quả nhà cung cấp thực sự; **local PASS không phải GitHub CI PASS**.
 
-Pipeline bắt buộc:
+Trong mỗi PR, chạy focused tests có nguồn độc lập, typecheck và các bước thích hợp **trên commit/tree cuối**. Khi khả thi, dùng `bash scripts/verify-local.sh` trên cây Git sạch, ghi SHA commit/tree và kết quả:
 
-1. install frozen lockfile;
-2. format check;
-3. lint;
-4. typecheck;
-5. unit tests;
-6. production build.
+1. `pnpm install --frozen-lockfile`;
+2. `pnpm format:check`;
+3. `pnpm lint`;
+4. `pnpm typecheck`;
+5. `pnpm test`;
+6. `pnpm build`.
+
+Tùy chọn `--with-docker` kiểm thêm `docker compose config`, build API image và Web image nếu môi trường có Docker. Nếu không chạy bước nào, ghi rõ **NOT_RUN**. Không merge khi các kiểm thử áp dụng thất bại. Các source gates Quyển 10/11, witness Việt–Hán và `UNKNOWN` độc lập với việc pipeline xanh.
 
 ## Các tầng test
 

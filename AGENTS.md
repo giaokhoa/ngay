@@ -66,11 +66,11 @@ Nếu source chưa đủ:
 
 ## Luật test
 
-- GitHub Actions là nguồn kiểm chứng chuẩn.
-- Mọi thay đổi logic phải có test.
+- **Quyết định hiện hành (ADR 0016):** chủ repo chủ động tắt GitHub Actions (`CI: disabled_manually`) và bỏ required check `Verify`; **không tự bật CI**, không giữ PR chỉ vì không có provider check.
+- Mỗi PR phải kiểm thử cục bộ **trên đúng commit/tree sẽ merge**: focused tests, TypeScript/typecheck, và các kiểm tra liên quan; ưu tiên `pnpm run ci` toàn bộ khi khả thi. `bash scripts/verify-local.sh` ghi chính xác snapshot và các bước chạy. Không nhận local PASS là GitHub CI PASS.
+- Mọi thay đổi logic phải có test; không merge khi kiểm thử áp dụng bị lỗi. Mọi bước chưa chạy phải ghi rõ NOT_RUN.
 - Ưu tiên fixture/oracle lấy từ bảng trong sách thay vì test tự suy ra từ implementation.
-- Không sửa expected chỉ để làm CI xanh nếu chưa kiểm tra lại nguồn.
-- Không merge khi CI đỏ.
+- Không sửa expected chỉ để làm kiểm thử xanh nếu chưa kiểm tra lại nguồn; CI tắt không làm giảm yêu cầu oracle nguyên thư.
 
 ## Phạm vi module
 
@@ -90,6 +90,6 @@ PR/commit phải nêu:
 - nguồn nào hỗ trợ;
 - test nào chứng minh;
 - còn điểm nào chưa chắc;
-- CI run tương ứng.
+- kết quả test cục bộ gắn với commit/tree và các bước NOT_RUN; GitHub CI vẫn tắt theo ADR 0016.
 
 Nếu thay đổi kiến trúc hoặc convention, thêm ADR trong docs/decisions/.

@@ -117,21 +117,19 @@ Observability:
 
 Production exit checklist: `docs/production-readiness.md`.
 
-## CI là nguồn kiểm chứng chuẩn
+## Kiểm thử và trạng thái CI
 
-Mọi push lên main và mọi pull request đều phải qua:
+**GitHub Actions CI đang tắt thủ công (`disabled_manually`) theo chỉ đạo chủ repo.**
+Không tự bật lại hoặc đòi status `Verify` để merge. Xem
+[ADR 0016](docs/decisions/0016-local-verification-while-github-ci-disabled.md).
 
-1. pnpm install --frozen-lockfile
-2. pnpm format:check
-3. pnpm lint
-4. pnpm typecheck
-5. pnpm test
-6. pnpm build
-7. docker compose -f compose.production.yml config
-8. docker build API image
-9. docker build web image
-
-Không coi môi trường dev cục bộ là bằng chứng build/test thành công.
+Mỗi PR cần kiểm tra **đúng commit/tree**. Lệnh `pnpm run verify:local`
+trên cây Git sạch chạy frozen install + format/lint/typecheck/tests/build,
+in commit/tree và thông báo rõ **GITHUB_ACTIONS=NOT_RUN**.
+Muốn kiểm thêm production Compose và hai Docker image, dùng
+`pnpm run verify:local --with-docker` tại máy có Docker. Không coi
+kiểm thử cục bộ là chứng nhận GitHub CI và không coi test xanh là
+oracle chọn ngày của Quyển 10/11. Không merge khi kiểm thử áp dụng thất bại.
 
 ## Kiến trúc dự kiến
 
