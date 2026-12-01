@@ -22,6 +22,28 @@ const calendar = new TinhLichService(solar, new TinhThoVuongService(solar));
 const factors = new TinhYeuToNgayService();
 const activities = new DungSuService();
 const zone = 'Asia/Ho_Chi_Minh';
+// Original Q5 天恩 circle/list, Việt T1 p404–405/PDF411–412,
+// Hán WYG_005-18b..19a; independent from the production factor table.
+const THIEN_AN_Q5_ORACLE = new Set([
+  'GIAP:TY',
+  'AT:SUU',
+  'BINH:DAN',
+  'DINH:MAO',
+  'MAU:THIN',
+  'KY:MAO',
+  'CANH:THIN',
+  'TAN:TI',
+  'NHAM:NGO',
+  'QUY:MUI',
+  'KY:DAU',
+  'CANH:TUAT',
+  'TAN:HOI',
+  'NHAM:TY',
+  'QUY:SUU',
+]);
+const ketQuaNghiGhepTheoNgay = (can: string, chi: string) =>
+  THIEN_AN_Q5_ORACLE.has(can + ':' + chi) ? 'CHUA_DU_CHUNG_CU' : 'KHONG_KHOP_DIEU_KIEN';
+
 const bundle = (d: string, tz = zone) =>
   lapBoChungCuNguonQ10Q11TheoNgay(d, tz, calendar, factors, activities);
 
@@ -99,7 +121,7 @@ describe('Q10 PC02/03 2 preferred-Yi source pairs, never suppress raw Q11 source
             expect(cert.cacMenhDeNen.at(-1)).toMatchObject({
               chuHan: '又天恩與驛馬天馬建日併者',
               loai: 'CHUA_KHOA',
-              ketQuaDieuKien: 'CHUA_DU_CHUNG_CU',
+              ketQuaDieuKien: ketQuaNghiGhepTheoNgay(canChiNgay.can, canChiNgay.chi),
             });
           }
           if (index === 39 || index === 40) {
@@ -152,7 +174,10 @@ describe('Q10 PC02/03 2 preferred-Yi source pairs, never suppress raw Q11 source
         const b = bundle(d, tz);
         expect(b.q10.ngay.tietKhiDoiChiThangTrongNgay).toContain(term);
         const proof = b.uuTienChuNenPC02PC03;
-        expect(proof.bonMucNguonQ11[0]?.nghiNguon.at(-1)?.ketQua).toBe('CHUA_DU_CHUNG_CU');
+        const pair = calendar.tinhCanChiNgay(d);
+        expect(proof.bonMucNguonQ11[0]?.nghiNguon.at(-1)?.ketQua).toBe(
+          ketQuaNghiGhepTheoNgay(pair.can, pair.chi),
+        );
         expect(proof.bonMucNguonQ11[2]?.kyNguon.at(-1)?.ketQua).toBe('CHUA_DU_CHUNG_CU');
         expect(proof.bonMucNguonQ11[3]?.kyNguon.at(-1)?.ketQua).toBe('CHUA_DU_CHUNG_CU');
         expect(

@@ -431,9 +431,13 @@ describe('D4 three COMPLETE bilingual Q11 original-source sections through ONE m
       'Q11:SECTION_03', // 12 Yi/14 Ji direct §3 now source-day decidable off Jie; Q10 still blocks verdict
       'Q11:SECTION_04', // Q6 Lâm Nhật root read, but Q10 final still blocked
       'Q11:SECTION_05', // own original Yi with extra 月空/解神
+      'Q11:SECTION_06', // source-negative joined Yi; never Q10 positive permission
       'Q11:SECTION_07',
+      'Q11:SECTION_08', // Q5 author-corrected 官/守/相 all absent => scoped Yi false, not positive
+      'Q11:SECTION_09', // both Q6 驛馬/天馬 absent; joined Yi FALSE, never Q10 Yi
       'Q11:SECTION_10',
       'Q11:SECTION_11',
+      'Q11:SECTION_12', // Q5 Tianen absent disproves only joined clause
       'Q11:SECTION_13',
       'Q11:SECTION_14',
       'Q11:SECTION_15',
@@ -441,6 +445,9 @@ describe('D4 three COMPLETE bilingual Q11 original-source sections through ONE m
       'Q11:SECTION_17',
       'Q11:SECTION_18',
       'Q11:SECTION_19',
+      'Q11:SECTION_20', // Q4 兵福/兵寶 source positions both FALSE, not military approval
+      'Q11:SECTION_21',
+      'Q11:SECTION_22',
       'Q11:SECTION_23', // Q6 臨日 + Q5 官/守/相 source predicates
       'Q11:SECTION_24', // own Q4 六儀 positive source
       'Q11:SECTION_25',
@@ -451,9 +458,11 @@ describe('D4 three COMPLETE bilingual Q11 original-source sections through ONE m
       'Q11:SECTION_30',
       'Q11:SECTION_31',
       'Q11:SECTION_32',
+      'Q11:SECTION_33', // Kị Phục/Xã excluded ONLY outside overinclusive Q12 windows
       'Q11:SECTION_34',
       'Q11:SECTION_35',
       'Q11:SECTION_37',
+      'Q11:SECTION_38', // Q4 血支/Bế and Q6/Q9 血忌: whole original source; no raw Ji or Q10 permission
       'Q11:SECTION_39',
       'Q11:SECTION_45',
       'Q11:SECTION_47',
@@ -462,10 +471,16 @@ describe('D4 three COMPLETE bilingual Q11 original-source sections through ONE m
       'Q11:SECTION_50',
       'Q11:SECTION_51',
       'Q11:SECTION_52',
+      'Q11:SECTION_53', // Q5 seasonal/巳午 two-set necessary-negative, NEVER a positive Yi
       'Q11:SECTION_54',
       'Q11:SECTION_59',
+      'Q11:SECTION_63', // only original Yi disproven, not a positive Yi
       'Q11:SECTION_64',
+      'Q11:SECTION_65',
+      'Q11:SECTION_66',
       'Q11:SECTION_67',
+      'Q11:SECTION_69', // Q5 Mother-storehouse original Yi FALSE, not recognized auspicious day
+      'Q11:SECTION_70',
       'Q11:SECTION_72',
       'Q11:SECTION_73',
     ]);

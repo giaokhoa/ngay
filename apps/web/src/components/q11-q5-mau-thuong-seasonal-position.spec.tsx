@@ -17,6 +17,7 @@ const witness: Readonly<ChiMuaMauThuongQ5Api> = {
   chiTheoMuaNguonQ5: ['HOI', 'TY'],
   chiRiengSauThoVuongNguonQ5: ['TI', 'NGO'],
   ketQuaViTriChiTheoMua: 'KHOP_DIEU_KIEN',
+  chiNgayXetNguonQ5: 'HOI',
   ketQuaRanhSauThoVuong: 'CHUA_DU_CHUNG_CU',
   ketQuaMenhDeNenQ11: 'CHUA_DU_CHUNG_CU',
   duocKetLuanNgay: false,
@@ -57,6 +58,36 @@ describe('Q5 母倉: Web displays original four-season source operand WITHOUT Q1
     expect(html).toContain('KHÔNG phải Nên Q11 hay ngày tốt');
     expect(html).toContain('chưa cân Phô chú');
   });
+  it('permits only a verifiable negative original Yi if branch misses BOTH Q5 source sets', () => {
+    const negativeRow: MenhDeNguonDaKhoaQ11Api = {
+      ...row,
+      ketQuaDieuKien: 'KHONG_KHOP_DIEU_KIEN',
+      chiMuaNguonMauThuongQ5: {
+        ...witness,
+        mua: 'DONG',
+        chiTheoMuaNguonQ5: ['THAN', 'DAU'],
+        chiNgayXetNguonQ5: 'MUI',
+        ketQuaViTriChiTheoMua: 'KHONG_KHOP_DIEU_KIEN',
+        ketQuaMenhDeNenQ11: 'KHONG_KHOP_DIEU_KIEN',
+      },
+    };
+    expect(kiemTraChiMuaMauThuongQ5KhongThangHang(negativeRow)).toBe(true);
+    for (const invalid of [
+      { chiNgayXetNguonQ5: 'THAN' },
+      { chiNgayXetNguonQ5: 'TI' },
+      { ketQuaMenhDeNenQ11: 'KHOP_DIEU_KIEN' },
+      { ketQuaViTriChiTheoMua: 'KHOP_DIEU_KIEN' },
+    ]) {
+      const forged = {
+        ...negativeRow,
+        chiMuaNguonMauThuongQ5: {
+          ...negativeRow.chiMuaNguonMauThuongQ5!,
+          ...invalid,
+        } as ChiMuaMauThuongQ5Api,
+      };
+      expect(kiemTraChiMuaMauThuongQ5KhongThangHang(forged)).toBe(false);
+    }
+  });
   it('rejects forged source, season/branch, wrong after-earth scope and fake positive Yi', () => {
     expect(kiemTraChiMuaMauThuongQ5KhongThangHang(row)).toBe(true);
     for (const patch of [
@@ -71,6 +102,9 @@ describe('Q5 母倉: Web displays original four-season source operand WITHOUT Q1
       { chiTheoMuaNguonQ5: ['TY'] },
       { chiRiengSauThoVuongNguonQ5: ['SUU', 'NGO'] },
       { ketQuaViTriChiTheoMua: 'TOT' },
+      { chiNgayXetNguonQ5: 'BAD' },
+      { chiNgayXetNguonQ5: null },
+      { chiNgayXetNguonQ5: 'HOI', ketQuaViTriChiTheoMua: 'KHONG_KHOP_DIEU_KIEN' },
     ]) {
       expect(
         kiemTraChiMuaMauThuongQ5KhongThangHang({

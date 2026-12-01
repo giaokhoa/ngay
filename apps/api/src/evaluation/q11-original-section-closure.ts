@@ -1,3 +1,4 @@
+import { doiChieuViTriHuyetKiQ6Q9ChoMuc38 } from './q11-q6-q9-huyet-ki-source-position';
 import { QuyTacDungSu, TacDongDungSu } from '../activities/activity-rule';
 import { CanChi } from '../calendar/domain/sexagenary-cycle';
 import { soSanhNgayDanSu } from '../calendar/civil-date';
@@ -51,6 +52,9 @@ import { doiChieuTuongNhatNguonQ5 } from '../factors/q5-minister-day-original-so
 import { doiChieuLamNhatNguonQ6 } from '../factors/q6-lam-nhat-original-source';
 import { doiChieuBinhCatNguonQ6 } from '../factors/q6-binh-cat-original-military-source';
 import { doiChieuBinhCamNguonQ6Q10 } from '../factors/q6-binh-cam-q10-nonwaivable-military-ji';
+import type { ChungCuPhuDinhNghiMuaVuQ11 } from './q11-seasonal-necessary-predicate';
+import type { ChungCuPhuDinhPhucXaQ12 } from './q11-q12-fu-she-negative';
+import type { ChungCuPhaTrangQ10Q11AmTinh } from './q11-q10-lunar-phase-negative';
 import { doiChieuDaiSatNguonQ6Q10 } from '../factors/q6-dai-sat-q10-original-military-ji';
 import { doiChieuChuyenPhatNguonQ5Q10 } from '../factors/q5-chuyen-phat-original-military-ji';
 import {
@@ -2277,6 +2281,12 @@ export interface BoiCanhChungNhanGocQ11 {
   /** Canonical ONE factor pass reused from the same Q10/Q11 day bundle. */
   yeuTo?: readonly YeuToNgay[];
   ngayAm?: Readonly<ChungCuNgayAmQ11>; // SAME local sóc-derived calendar witness; no new lunar engine
+  /** Negative-only proof from the SAME Q1 solar terms and Q4 month/officer; never a positive Yi. */
+  phuDinhNghiMuaVuQ11?: readonly ChungCuPhuDinhNghiMuaVuQ11[];
+  /** Very broad, negative-only Q12 date envelopes, NEVER a proved 伏社 Ji. */
+  phuDinhPhucXaQ12?: Readonly<ChungCuPhuDinhPhucXaQ12>;
+  /** Q10 朔弦朢 is a negative-only broad ±3 local-civil-day phase envelope. */
+  phuDinhKyPhaQ10?: Readonly<ChungCuPhaTrangQ10Q11AmTinh>;
 }
 
 /** Verify both a positive and a NEGATIVE factor predicate from source
@@ -3953,6 +3963,182 @@ function chungNhanDieuKien(
       ).ketQuaDieuKien,
     };
   }
+  if (item.loai === 'CHUA_KHOA' && item.maDieuKienNguon === 'Q11:SECTION_08:SCOPED_YI') {
+    // Q11 WYG_011-8a / Việt Tập I in846 (PDF853):
+    // 官日守日相日止宜襲爵受封. The Yi belongs ONLY to the
+    // subactivity 襲爵受封; not a general source Yi for 施恩封拜.
+    // All three Q5 dates being demonstrably ABSENT disproves only
+    // this one scoped Yi, without opening any positive entitlement.
+    const sourceId = 'Q11:SECTION_08';
+    const original = layNguyenVanHanMucQ11(sourceId);
+    const scopes = layCauNguonCoPhamViQ11(sourceId);
+    if (
+      item.chuHan !== '官日守日相日止宜襲爵受封' ||
+      original?.nenHan !==
+        '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳王日建日吉期天喜開日官日守日相日止宜襲爵受封' ||
+      scopes.length !== 1 ||
+      scopes[0]?.chuHanNguon !== '止宜襲爵受封' ||
+      scopes[0]?.tenViecConHan !== '襲爵受封' ||
+      scopes[0]?.phiaVanBanHan !== 'YI'
+    ) {
+      throw new Error('Q11 §8 câu Nghi riêng việc tập tước/thụ phong bị đổi nguồn');
+    }
+    const month = context?.chiThangTheoTiet;
+    const day = context?.canChiNgay?.chi;
+    const stable = context?.tietKhiDoiChiThangTrongNgay?.length === 0 ? true : undefined;
+    const threeOriginalQ5 = [
+      doiChieuQuanNhatKhongDaoQ5(month, day, stable).ketQuaDieuKien,
+      doiChieuThuNhatHieuDinhQ5(month, day, stable).ketQuaDieuKien,
+      doiChieuTuongNhatNguonQ5(month, day, stable).ketQuaDieuKien,
+    ];
+    return {
+      ...item,
+      ketQuaDieuKien: threeOriginalQ5.every((result) => result === 'KHONG_KHOP_DIEU_KIEN')
+        ? 'KHONG_KHOP_DIEU_KIEN'
+        : 'CHUA_DU_CHUNG_CU',
+    };
+  }
+  if (
+    item.loai === 'CHUA_KHOA' &&
+    (item.maDieuKienNguon === 'Q11:SECTION_09:JOINED_YI' ||
+      item.maDieuKienNguon === 'Q11:SECTION_46:CONJUNCTIVE_YI')
+  ) {
+    // Q11 WYG_011-8a/19a, VN I p846/856: 又 A 與 B 併者.
+    // Each entire B group is a NECESSARY grouped operand. The
+    // original does not specify AND versus OR WITHIN B, so we can
+    // only rule out the whole joined Yi when EVERY B member is
+    // independently proved absent. Never infer a positive Yi.
+    const is09 = item.maDieuKienNguon === 'Q11:SECTION_09:JOINED_YI';
+    const maMucNguon = is09 ? 'Q11:SECTION_09' : 'Q11:SECTION_46';
+    const expectedSource = is09
+      ? '又月恩四相時徳吉期天喜與驛馬天馬併者'
+      : '又收日母倉六合五富天倉與月徳四相時徳開日併者';
+    const before = is09
+      ? ['月恩', '四相', '時徳', '吉期', '天喜']
+      : ['收日', '母倉', '六合', '五富', '天倉'];
+    const after = is09 ? ['驛馬', '天馬'] : ['月徳', '四相', '時徳', '開日'];
+    const group = layCauGhepNguonQ11(maMucNguon);
+    const original = layNguyenVanHanMucQ11(maMucNguon);
+    if (
+      group.length !== 1 ||
+      group[0]?.chuHanNguon !== expectedSource ||
+      group[0]?.nhomTruoc.chuHan !== before.join('') ||
+      group[0]?.nhomSau.chuHan !== after.join('') ||
+      JSON.stringify(group[0]?.nhomTruoc.cacThanhPhanHan) !== JSON.stringify(before) ||
+      JSON.stringify(group[0]?.nhomSau.cacThanhPhanHan) !== JSON.stringify(after) ||
+      item.chuHan !== expectedSource ||
+      !original?.nenHan?.includes(expectedSource)
+    ) {
+      throw new Error('Q11 nhóm Nghi ghép §9/§46 bị đổi nguồn hoặc cách phân nhóm');
+    }
+    const necessary: readonly (boolean | undefined)[] = is09
+      ? [
+          chungNhanDungYeuToNguon(MaYeuTo.DICH_MA, context),
+          chungNhanDungYeuToNguon(MaYeuTo.THIEN_MA, context),
+        ]
+      : [
+          chungNhanDungYeuToNguon(MaYeuTo.NGUYET_DUC, context),
+          chungNhanDungYeuToNguon(MaYeuTo.TU_TUONG, context),
+          chungNhanDungYeuToNguon(MaYeuTo.THOI_DUC, context),
+          trucNgay === undefined ? undefined : trucNgay === ThapNhiTruc.KHAI,
+        ];
+    return {
+      ...item,
+      ketQuaDieuKien: necessary.every((x) => x === false)
+        ? 'KHONG_KHOP_DIEU_KIEN'
+        : 'CHUA_DU_CHUNG_CU',
+    };
+  }
+  if (
+    item.loai === 'CHUA_KHOA' &&
+    (item.maDieuKienNguon === 'Q11:SECTION_06:JOINED_YI' ||
+      item.maDieuKienNguon === 'Q11:SECTION_12:JOINED_YI')
+  ) {
+    // Q11 WYG_011-7b/9a, Việt I p845/847: 又天恩與驛馬天馬建日併者
+    // is a JOINED Yi, not four independent good-day predicates.
+    // "天恩" is the ONE member of its first mandatory group.
+    // If and ONLY if Q5's 15 fixed CanChi prove 天恩 absent, that entire
+    // joined Yi is FALSE. Tianen PRESENT never proves Yi: ambiguity of
+    // 驛馬/天馬/建日 intra-group binding and Q10 remain unresolved.
+    const sourceId =
+      item.maDieuKienNguon === 'Q11:SECTION_06:JOINED_YI' ? 'Q11:SECTION_06' : 'Q11:SECTION_12';
+    const group = layCauGhepNguonQ11(sourceId);
+    const original = layNguyenVanHanMucQ11(sourceId);
+    if (
+      group.length !== 1 ||
+      group[0]?.chuHanNguon !== '又天恩與驛馬天馬建日併者' ||
+      group[0]?.nhomTruoc.chuHan !== '天恩' ||
+      JSON.stringify(group[0]?.nhomTruoc.cacThanhPhanHan) !== JSON.stringify(['天恩']) ||
+      JSON.stringify(group[0]?.nhomSau.cacThanhPhanHan) !==
+        JSON.stringify(['驛馬', '天馬', '建日']) ||
+      item.chuHan !== group[0]?.chuHanNguon ||
+      !original?.nenHan?.includes(item.chuHan)
+    ) {
+      throw new Error('Q11 nhóm Nghi ghép Thiên Ân bị tráo chữ hoặc phạm vi');
+    }
+    const coThienAnQ5 = chungNhanDungYeuToNguon(MaYeuTo.THIEN_AN, context);
+    return {
+      ...item,
+      ketQuaDieuKien: coThienAnQ5 === false ? 'KHONG_KHOP_DIEU_KIEN' : 'CHUA_DU_CHUNG_CU',
+    };
+  }
+  if (
+    item.loai === 'CHUA_KHOA' &&
+    [
+      'Q11:SECTION_63:WINDOW_AND_OFFICER_BRANCHES',
+      'Q11:SECTION_65:WINDOW_AND_OFFICERS',
+      'Q11:SECTION_66:WINDOW_AND_OFFICERS',
+    ].includes(item.maDieuKienNguon)
+  ) {
+    // The exact seasonal conjunctive SOURCE has a separately verified
+    // necessary-condition proof: a FALSE season or FALSE officer/branch
+    // refutes only this original Yi. A matching operand NEVER admits Yi.
+    // Direct source calls lacking the shared calendar stay UNKNOWN.
+    const ids = ['Q11:SECTION_63', 'Q11:SECTION_65', 'Q11:SECTION_66'] as const;
+    const sourceId = item.maDieuKienNguon.slice(0, 'Q11:SECTION_63'.length);
+    const index = ids.findIndex((id) => id === sourceId);
+    const proof = context?.phuDinhNghiMuaVuQ11?.[index];
+    const original = layNguyenVanHanMucQ11(sourceId);
+    if (
+      index < 0 ||
+      (context?.phuDinhNghiMuaVuQ11 &&
+        (context.phuDinhNghiMuaVuQ11.length !== 3 ||
+          !proof ||
+          proof.maMucNguon !== sourceId ||
+          proof.chuHanNghiNguon !== original?.nenHan ||
+          item.chuHan !== original?.nenHan?.slice(1) ||
+          proof.phamVi !== 'CHI_PHU_DINH_NGHI_GHEP_KHI_CO_CHUNG_CU' ||
+          proof.duocKetLuanNgay !== false ||
+          !['KHONG_KHOP_DIEU_KIEN', 'CHUA_DU_CHUNG_CU'].includes(proof.ketQuaToanMenhDe)))
+    ) {
+      throw new Error('Q11 mệnh đề Nghi mùa vụ thiếu chứng cứ phủ định nguyên chữ');
+    }
+    return {
+      ...item,
+      ketQuaDieuKien: proof?.ketQuaToanMenhDe ?? 'CHUA_DU_CHUNG_CU',
+    };
+  }
+  if (
+    item.loai === 'CHUA_KHOA' &&
+    item.chuHan === '血忌' &&
+    item.maDieuKienNguon === 'Q11:SECTION_38:血忌'
+  ) {
+    // Q6 WYG_006-2b writes 續世(血忌/), Q6 44b supplies all 12
+    // branches, and Việt Q9 printed p747/PDF754 explicitly puts
+    // "Tục thế - Huyết kị" in ONE original month/day-position row.
+    // Different ACTIVITY effects stay separate: Q10 63a says
+    // 血忌 忌針刺, including 德合赦願 co-occurrence. No global
+    // synonym registration, raw new Ji factor, Q10 balance, or date verdict.
+    return {
+      ...item,
+      ketQuaDieuKien: doiChieuViTriHuyetKiQ6Q9ChoMuc38(
+        context?.chiThangTheoTiet,
+        context?.canChiNgay?.chi,
+        context?.tietKhiDoiChiThangTrongNgay?.length === 0,
+        context?.yeuTo,
+      ),
+    };
+  }
   if (item.loai === 'CHUA_KHOA') {
     // Same generic source-clause compiler for ALL 73 Q11 original sections.
     // These two military identities have an independently pinned Q4
@@ -3964,11 +4150,62 @@ function chungNhanDieuKien(
     return {
       ...item,
       ...(viTriNguonQ4 ? { viTriNguonQ4 } : {}),
-      ketQuaDieuKien: docBieuThucDieuKienNguon(
-        { loai: 'CHUA_KHOA', maDieuKienNguon: item.maDieuKienNguon },
-        {},
-      ),
+      // Q4 confirms 兵福 at 建, 兵寶 at 除. A certified FALSE
+      // POSITION refutes only the corresponding original Q11 Yi.
+      // A TRUE position does NOT grant a military Yi: enemy and
+      // direction constraints plus Q10 full-day balance are unverified.
+      // viTriNguonQ4.ketQuaNenQuanSuQ11 stays UNKNOWN forever here.
+      ketQuaDieuKien:
+        viTriNguonQ4?.ketQuaViTriQ4 === 'KHONG_KHOP_DIEU_KIEN'
+          ? 'KHONG_KHOP_DIEU_KIEN'
+          : docBieuThucDieuKienNguon(
+              { loai: 'CHUA_KHOA', maDieuKienNguon: item.maDieuKienNguon },
+              {},
+            ),
     };
+  }
+  if (item.loai === 'YEU_TO' && item.maYeuTo === MaYeuTo.PHUC_XA) {
+    // Q11 §33 浴: 忌伏社日; source Q12 has two possible She dates
+    // on ties and an unresolved fifth-Wu legacy algorithm. Outside a
+    // deliberately wide Fu/She envelope only, this Ji cannot match.
+    // Inside all windows it ALWAYS remains UNKNOWN, never TRUE.
+    const proof = context?.phuDinhPhucXaQ12;
+    const original = layNguyenVanHanMucQ11('Q11:SECTION_33');
+    if (
+      item.chuHan !== '伏社' ||
+      original?.kyHan !== '忌伏社日' ||
+      (proof &&
+        (proof.maMucNguon !== 'Q11:SECTION_33' ||
+          proof.chuHanKiNguon !== '忌伏社日' ||
+          proof.phamVi !== 'CHI_PHU_DINH_NGOAI_MOI_KHOANG_Q12_KHONG_XAC_NHAN_NGAY_PHUC_XA' ||
+          proof.duocKetLuanNgay !== false ||
+          !['KHONG_KHOP_DIEU_KIEN', 'CHUA_DU_CHUNG_CU'].includes(proof.ketQuaDieuKien)))
+    ) {
+      throw new Error('Q11 §33 Phục/Xã thiếu chứng cứ nguyên thư Q12');
+    }
+    return { ...item, ketQuaDieuKien: proof?.ketQuaDieuKien ?? 'CHUA_DU_CHUNG_CU' };
+  }
+  if (item.loai === 'YEU_TO' && item.maYeuTo === MaYeuTo.SOC_HUYEN_VONG) {
+    // Q11 §36 has an INDEPENDENT original Ji 朔弦望日, NOT its
+    // separate lunar 十五日. Q10 WYG_010-71a/Việt p829 confirms
+    // new / quarter / full phase GEOMETRY but not a complete native
+    // date-assignment convention. Outside an overinclusive ±3 civil
+    // date envelope around all four precise ephemeris instants, only
+    // this one Ji is false. Near those phases it stays UNKNOWN.
+    const proof = context?.phuDinhKyPhaQ10;
+    const original = layNguyenVanHanMucQ11('Q11:SECTION_36');
+    if (
+      item.chuHan !== '朔弦望' ||
+      !original?.kyHan.endsWith('十五日朔弦望日') ||
+      (proof &&
+        (proof.maMucNguon !== 'Q11:SECTION_36' ||
+          proof.kieuMenhDe !== '忌朔弦望日' ||
+          proof.phamVi !== 'CHI_PHU_DINH_NGOAI_PHA_3_NGAY_KHONG_XAC_NHAN_KY_DUONG_TINH' ||
+          proof.duocKetLuanNgay !== false ||
+          !['KHONG_KHOP_DIEU_KIEN', 'CHUA_DU_CHUNG_CU'].includes(proof.ketQuaDieuKien)))
+    )
+      throw new Error('Q11 §36 朔弦望 sai chữ Kị hoặc không có đối chiếu gốc Q10');
+    return { ...item, ketQuaDieuKien: proof?.ketQuaDieuKien ?? 'CHUA_DU_CHUNG_CU' };
   }
   const chiMuaNguonMauThuongQ5 =
     item.maYeuTo === MaYeuTo.MAU_THUONG && item.chuHan === '母倉'
@@ -3978,13 +4215,19 @@ function chungNhanDieuKien(
   return {
     ...item,
     ...(chiMuaNguonMauThuongQ5 ? { chiMuaNguonMauThuongQ5 } : {}),
-    ketQuaDieuKien: docBieuThucDieuKienNguon(
-      { loai: 'YEU_TO', ma: item.maYeuTo },
-      {
-        canChiNgay: context?.canChiNgay,
-        daKhoaYeuTo: known === undefined ? undefined : { [item.maYeuTo]: known },
-      },
-    ),
+    // The source Q5 day-branch union is a NECESSARY operand. If the
+    // current branch is outside BOTH seasonal and 巳午 alternative sets,
+    // this one Q11 original Yi cannot match. Unknown 土王後 boundary
+    // forbids positive Yi, even if a branch is in either source set.
+    ketQuaDieuKien: chiMuaNguonMauThuongQ5
+      ? chiMuaNguonMauThuongQ5.ketQuaMenhDeNenQ11
+      : docBieuThucDieuKienNguon(
+          { loai: 'YEU_TO', ma: item.maYeuTo },
+          {
+            canChiNgay: context?.canChiNgay,
+            daKhoaYeuTo: known === undefined ? undefined : { [item.maYeuTo]: known },
+          },
+        ),
   };
 }
 

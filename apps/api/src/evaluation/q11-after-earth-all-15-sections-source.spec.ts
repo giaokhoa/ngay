@@ -131,7 +131,13 @@ describe('D4: exact fifteen original Q11 AFTER-earth Kị are UNKNOWN at every Q
         const cert = source(out, n);
         const member = cert.cacMenhDeNen.filter((x) => x.chuHan === '母倉');
         expect(member).toHaveLength(1);
-        expect(member[0]?.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
+        expect(member[0]?.ketQuaDieuKien).toBe(
+          member[0]!.chiMuaNguonMauThuongQ5!.ketQuaMenhDeNenQ11,
+        );
+        expect(member[0]?.ketQuaDieuKien).not.toBe('KHOP_DIEU_KIEN');
+        // Q1 DURING cannot decide Q5 AFTER: even when this one Mother
+        // Yi is refuted by BOTH branch sets, its AFTER boundary is UNKNOWN.
+        expect(member[0]?.chiMuaNguonMauThuongQ5?.ketQuaRanhSauThoVuong).toBe('CHUA_DU_CHUNG_CU');
         expect(cert.duocKetLuanNgay).toBe(false);
       }
     }

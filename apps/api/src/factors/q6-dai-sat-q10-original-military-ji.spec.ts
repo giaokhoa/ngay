@@ -166,7 +166,11 @@ describe('D4 original Q6 大煞 12-month Ji and Q10 author-restricted three mili
               .filter((x) => ['專日', '伐日'].includes(x.chuHan))
               .every((x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU'),
           ).toBe(true);
-          expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+          expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(
+            [...cert.cacMenhDeNen, ...cert.cacMenhDeKy].every(
+              (x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU',
+            ),
+          );
           expect(cert.duocKetLuanNgay).toBe(false);
         }
       }
@@ -188,8 +192,11 @@ describe('D4 original Q6 大煞 12-month Ji and Q10 author-restricted three mili
       for (const n of MILITARY) {
         expect(leaf(q, n).ketQuaDieuKien).toBe(status);
         expect(q.q11.theoMuc[n - 1]!.chungNhanTronMenhDeNguon!.duocKetLuanNgay).toBe(false);
-        expect(q.q11.theoMuc[n - 1]!.chungNhanTronMenhDeNguon!.daKhoaToanBoMucQ11TrongNgay).toBe(
-          false,
+        const originalCert = q.q11.theoMuc[n - 1]!.chungNhanTronMenhDeNguon!;
+        expect(originalCert.daKhoaToanBoMucQ11TrongNgay).toBe(
+          [...originalCert.cacMenhDeNen, ...originalCert.cacMenhDeKy].every(
+            (x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU',
+          ),
         );
       }
       expect(proof.duocPhepHoaGiaiKyDaiSatBoiDucHop).toBe(false);

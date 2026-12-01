@@ -1,4 +1,24 @@
 import {
+  lapChungCuPhuChuThoVuongQ20Q31,
+  type ChungCuPhuChuThoVuongQ20Q31,
+} from './q11-after-earth-four-month-month-table';
+import {
+  phuDinhVoLocNgoaiMuoUngVienQ5Q9,
+  type ChungCuUngVienVoLocQ5Q9AmTinh,
+} from './q11-q5-q9-vo-loc-candidate-negative';
+import {
+  lapChungCuThuongSocQ6Q9TheoNgay,
+  type ChungCuThuongSocQ6Q9Nguon,
+} from './q11-q6-q9-shangshuo-original-source';
+import {
+  phuDinhKySocHuyenVongNgoaiPhaNguonQ10Q11,
+  type ChungCuPhaTrangQ10Q11AmTinh,
+} from './q11-q10-lunar-phase-negative';
+import {
+  phuDinhPhucXaNgoaiKhoangNguonQ12,
+  type ChungCuPhuDinhPhucXaQ12,
+} from './q11-q12-fu-she-negative';
+import {
   lapGioiHanNguonBatTuongQ4TheoNgay,
   GioiHanNguonBatTuongQ4TheoNgay,
 } from '../factors/q4-bat-tuong-12-original-han-months';
@@ -133,6 +153,18 @@ export interface BoChungCuQ10Q11TheoNgay {
   khoangTietNguonQ11: readonly ChungCuKhoangTietNguonQ11[];
   /** Narrow Q11 seasonal Yi non-match proof, NEVER a positive date verdict. */
   phuDinhNghiMuaVuQ11: readonly ChungCuPhuDinhNghiMuaVuQ11[];
+  /** Q12 only proves an off-season NEGATIVE for §33 浴, never Ji-positive. */
+  phuDinhPhucXaQ12: Readonly<ChungCuPhuDinhPhucXaQ12>;
+  /** All 12 Q20–31 month headers: four have AFTER-earth notes.
+   * Notes are NOT Q11 day-specific proof or Q10 balancing.
+   */
+  phuChuThoVuongNguyetBieu: Readonly<ChungCuPhuChuThoVuongQ20Q31>;
+  /** Q5/Q9 ten Vô Lộc candidates: FALSE outside the ten, never positive calendar Ji. */
+  voLocUngVienQ5Q9: Readonly<ChungCuUngVienVoLocQ5Q9AmTinh>;
+  /** Q6/Q9 上朔 is a source-level 10-year-stem/day table, NEVER Q11 §2 complete. */
+  thuongSocQ6Q9: Readonly<ChungCuThuongSocQ6Q9Nguon>;
+  /** Q10/Q11 lunar-phase source-only nonmatch, never an all-day health decision. */
+  phuDinhKyPhaQ10: Readonly<ChungCuPhaTrangQ10Q11AmTinh>;
   /** Q11 §27 disputed Q4 source cells, not a source-approved positive Yi. */
   gioiHanBatTuongQ4: GioiHanNguonBatTuongQ4TheoNgay | null;
   /** Q5 母倉: Q1's 18-day window is known, but 土王後 day predicate is UNKNOWN. */
@@ -224,24 +256,6 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
   if (ranhMauThuongQ5.dangThoVuongQ1 !== dangThoVuong) {
     throw new Error('Q1/Q5 không thống nhất mốc Thổ Vượng tại ngày nguồn');
   }
-  const q11 = lapChiMucChungCuNguonQ11(
-    nguonQuyTac,
-    sourceFactors,
-    canChiNgay,
-    {
-      chiThangTheoTiet: q10.ngay.chiThangTaiGiuaNgay,
-      tietKhiDoiChiThangTrongNgay: q10.ngay.tietKhiDoiChiThangTrongNgay,
-    },
-    ngayAm,
-    thoVuong,
-  );
-
-  const q11Scope = q11.theoMuc[55];
-  if (q11Scope?.maMucNguon !== 'Q11:SECTION_56') {
-    throw new Error('Q10 PC08 không tìm được mục Q11 §56 nguyên thư');
-  }
-  const lienHePhamViQ10Q11 = doiChieuQuanHePhamViQ10Q11({ canChiNgay }, q11Scope.menhDeCoPhamVi);
-  const lienHeNgayCanChiQ10Q11 = doiChieuPC09PC11TheoNgayNguonQ10Q11({ canChiNgay });
   const khoangTietNguonQ11 = lapChungCuKhoangTietNguonQ11(ngayDanSu, muiGio, lich);
   const gioiHanBatTuongQ4 = lapGioiHanNguonBatTuongQ4TheoNgay(
     q10.ngay.chiThangTaiGiuaNgay,
@@ -255,6 +269,35 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
     q10.ngay.chiThangTaiGiuaNgay,
     q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0,
   );
+  const phuChuThoVuongNguyetBieu = lapChungCuPhuChuThoVuongQ20Q31(
+    q10.ngay.chiThangTaiGiuaNgay,
+    q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0,
+  );
+  const phuDinhPhucXaQ12 = phuDinhPhucXaNgoaiKhoangNguonQ12(ngayDanSu, muiGio, lich);
+  const phuDinhKyPhaQ10 = phuDinhKySocHuyenVongNgoaiPhaNguonQ10Q11(ngayDanSu, muiGio);
+  const voLocUngVienQ5Q9 = phuDinhVoLocNgoaiMuoUngVienQ5Q9(ngayDanSu, muiGio, canChiNgay);
+  const thuongSocQ6Q9 = lapChungCuThuongSocQ6Q9TheoNgay(ngayDanSu, muiGio, canChiNgay, lich);
+  const q11 = lapChiMucChungCuNguonQ11(
+    nguonQuyTac,
+    sourceFactors,
+    canChiNgay,
+    {
+      chiThangTheoTiet: q10.ngay.chiThangTaiGiuaNgay,
+      tietKhiDoiChiThangTrongNgay: q10.ngay.tietKhiDoiChiThangTrongNgay,
+    },
+    ngayAm,
+    thoVuong,
+    phuDinhNghiMuaVuQ11,
+    phuDinhPhucXaQ12,
+    phuDinhKyPhaQ10,
+  );
+
+  const q11Scope = q11.theoMuc[55];
+  if (q11Scope?.maMucNguon !== 'Q11:SECTION_56') {
+    throw new Error('Q10 PC08 không tìm được mục Q11 §56 nguyên thư');
+  }
+  const lienHePhamViQ10Q11 = doiChieuQuanHePhamViQ10Q11({ canChiNgay }, q11Scope.menhDeCoPhamVi);
+  const lienHeNgayCanChiQ10Q11 = doiChieuPC09PC11TheoNgayNguonQ10Q11({ canChiNgay });
   const sourceBundle: BoChungCuQ10Q11TheoNgay = {
     q10,
     q11,
@@ -262,6 +305,11 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
     lienHeNgayCanChiQ10Q11,
     khoangTietNguonQ11,
     phuDinhNghiMuaVuQ11,
+    phuDinhPhucXaQ12,
+    phuChuThoVuongNguyetBieu,
+    phuDinhKyPhaQ10,
+    thuongSocQ6Q9,
+    voLocUngVienQ5Q9,
     gioiHanBatTuongQ4,
     ranhMauThuongQ5,
     ngayAm,
@@ -349,6 +397,8 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
     quanHeCauPhucCauTuPC12: doiChieuPC12CauPhucCauTuTheoNgayNguon({
       q10,
       q11,
+      thuongSocQ6Q9,
+      voLocUngVienQ5Q9,
       soLanTinhYeuToNgay: 1,
       phamVi: 'D4_SOURCE_EVIDENCE_ONLY_NO_Q10_BALANCE_OR_DATE_VERDICT',
     }),

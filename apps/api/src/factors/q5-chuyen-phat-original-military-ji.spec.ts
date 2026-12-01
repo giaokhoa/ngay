@@ -189,7 +189,11 @@ describe('D4 Q5 寶義制專伐日 original 專/伐 twelve day CanChi sets, Q10 
             expected(phat),
           );
           expect(cert.duocKetLuanNgay).toBe(false);
-          expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+          expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(
+            [...cert.cacMenhDeNen, ...cert.cacMenhDeKy].every(
+              (x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU',
+            ),
+          );
         }
       }
     }

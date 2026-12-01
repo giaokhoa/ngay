@@ -69,7 +69,11 @@ describe('Q11 §§20–22: 兵福/兵寶 exact Q4 officer POSITIONS, never milit
         const officer = tinhThapNhiTruc(ctx.chiThangTheoTiet, ctx.canChiNgay.chi);
         for (const n of sections) {
           const certificate = chungNhanTronMenhDeNguonQ11(source(n), [], ctx)!;
-          expect(certificate.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+          expect(certificate.daKhoaToanBoMucQ11TrongNgay).toBe(
+            [...certificate.cacMenhDeNen, ...certificate.cacMenhDeKy].every(
+              (item) => item.ketQuaDieuKien !== statusUnknown,
+            ),
+          );
           expect(certificate.duocKetLuanNgay).toBe(false);
           for (const [name, target, expectedCode, page] of [
             ['兵福', ThapNhiTruc.KIEN, MaYeuTo.BINH_PHUC, 303],
@@ -77,7 +81,12 @@ describe('Q11 §§20–22: 兵福/兵寶 exact Q4 officer POSITIONS, never milit
           ] as const) {
             const clause = certificate.cacMenhDeNen.find((item) => item.chuHan === name);
             expect(clause?.loai).toBe('CHUA_KHOA');
-            expect(clause?.ketQuaDieuKien).toBe(statusUnknown);
+            expect(clause?.ketQuaDieuKien).toBe(
+              officer === target ? statusUnknown : 'KHONG_KHOP_DIEU_KIEN',
+            );
+            // The separate military Yi witness remains UNKNOWN even where
+            // the Q4 source POSITION can refute an impossible original Yi.
+            expect(clause?.ketQuaDieuKien).not.toBe('KHOP_DIEU_KIEN');
             expect(clause?.viTriNguonQ4).toMatchObject({
               chuHan: name,
               maYeuToNguonQ4: expectedCode,

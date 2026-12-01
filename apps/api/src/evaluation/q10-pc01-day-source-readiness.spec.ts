@@ -24,11 +24,11 @@ const day = (date: string, muiGio = zone) =>
 
 describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => {
   it.each([
-    ['2026-01-01', 20],
+    ['2026-01-01', 24],
     ['2026-02-04', 0],
-    ['2026-05-01', 41],
-    ['2026-11-29', 41],
-    ['2028-02-29', 41],
+    ['2026-05-01', 52],
+    ['2026-11-29', 56],
+    ['2028-02-29', 56],
   ] as const)(
     '%s: text is 73/73 but only %i/73 Q11 daily conditions independently resolved',
     (date, verified) => {
@@ -48,9 +48,9 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
     },
   );
 
-  it('Q10 PC01 reads the ORIGINAL selected activity: 41/73 verified on normal day, 0/73 during Lập Xuân', () => {
+  it('Q10 PC01 reads the ORIGINAL selected activity: 56/73 on sampled normal day (Q5 Mother both-set nonmatch; still no positive Yi); 0/73 during Lập Xuân', () => {
     for (const [date, expected] of [
-      ['2026-11-29', 41],
+      ['2026-11-29', 56],
       ['2026-02-04', 0],
     ] as const) {
       const b = day(date);
@@ -106,20 +106,18 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
   it('aggregates exact Hán-source missing predicates by ORIGINAL glyph, with source pages and no extra factor pass', () => {
     const b = day('2026-11-29');
     const status = b.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay;
-    expect(status.soNhomMenhDeGocChuaKhoa).toBe(15);
-    expect(status.soMenhDeGocChuaKhoaDieuKienTrongNgay).toBe(37);
-    expect(status.namNhomMenhDeGocChuaKhoaXuatHienNhieu).toHaveLength(5);
+    expect(status.soNhomMenhDeGocChuaKhoa).toBe(3);
+    expect(status.soMenhDeGocChuaKhoaDieuKienTrongNgay).toBe(17);
+    expect(status.namNhomMenhDeGocChuaKhoaXuatHienNhieu).toHaveLength(3);
     expect(status.namNhomMenhDeGocChuaKhoaXuatHienNhieu[0]).toMatchObject({
       chuHan: '土王用事後',
       loai: 'THO_VUONG',
       soMucLienQuan: 15,
       soLanChuaKhoa: 15,
     });
-    for (const [label, count] of [['母倉', 4]] as const) {
-      expect(status.namNhomMenhDeGocChuaKhoaXuatHienNhieu).toContainEqual(
-        expect.objectContaining({ chuHan: label, soMucLienQuan: count, soLanChuaKhoa: count }),
-      );
-    }
+    expect(status.namNhomMenhDeGocChuaKhoaXuatHienNhieu.some((row) => row.chuHan === '母倉')).toBe(
+      false,
+    ); // Mùi day outside winter Thân/Dậu AND fallback Tị/Ngọ.
     expect(
       status.namNhomMenhDeGocChuaKhoaXuatHienNhieu.every(
         (entry) =>
@@ -130,6 +128,119 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
     expect(status.daKhoaCanCatHungVaNgoaiLeQ10).toBe(false);
     expect(status.duocQuyetDinhChuNenKy).toBe(false);
     expect(b.soLanTinhYeuToNgay).toBe(1);
+  });
+
+  it('Q10 PC01 ledger keeps 3 unresolved groups after Q5 Mother both-set necessary negative', () => {
+    const bundle = day('2026-11-29');
+    const groups = new Map<string, string[]>();
+    for (const section of bundle.q11.theoMuc) {
+      const cert = section.chungNhanTronMenhDeNguon!;
+      for (const clause of [...cert.cacMenhDeNen, ...cert.cacMenhDeKy]) {
+        if (clause.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU') continue;
+        const key = clause.loai + ':' + clause.chuHan;
+        groups.set(key, [...(groups.get(key) ?? []), section.maMucNguon]);
+      }
+    }
+    const ids = (...numbers: number[]) =>
+      numbers.map((n) => 'Q11:SECTION_' + String(n).padStart(2, '0'));
+    const expected: readonly (readonly [string, readonly string[]])[] = [
+      ['THO_VUONG:土王用事後', ids(40, 41, 42, 43, 44, 46, 55, 56, 57, 58, 60, 61, 62, 68, 71)],
+      ['YEU_TO:母倉', ids(53, 68, 69, 70)],
+      ['CHUA_KHOA:兵福', ids(20, 21, 22)],
+      ['CHUA_KHOA:兵寶', ids(20, 21, 22)],
+      ['CHUA_KHOA:又天恩與驛馬天馬建日併者', ids(6, 12)],
+      ['CHUA_KHOA:(又忌禄空上朔等日/見鋪註條例餘倣此)', ids(2)],
+      ['CHUA_KHOA:官日守日相日止宜襲爵受封', ids(8)],
+      ['CHUA_KHOA:又月恩四相時徳吉期天喜與驛馬天馬併者', ids(9)],
+      ['YEU_TO:伏社', ids(33)],
+      ['YEU_TO:朔弦望', ids(36)],
+      ['CHUA_KHOA:血忌', ids(38)],
+      ['CHUA_KHOA:又收日母倉六合五富天倉與月徳四相時徳開日併者', ids(46)],
+      ['CHUA_KHOA:立冬後立春前危日午日申日', ids(63)],
+      ['CHUA_KHOA:霜降後立春前執日危日收日', ids(65)],
+      ['CHUA_KHOA:雨水後立夏前執日危日收日', ids(66)],
+    ];
+    // The original corpus still has fifteen SOURCE patterns. On this specific
+    // day the THREE seasonal Yi are proven NOT APPLICABLE (never promoted to Yi).
+    const unresolvedOnThisDay = expected.filter(
+      ([glyph]) =>
+        ![
+          '立冬後',
+          '霜降後',
+          '雨水後',
+          '又天恩與驛馬天馬建日併者',
+          '又月恩四相時徳吉期天喜與驛馬天馬併者',
+          '又收日母倉六合五富天倉與月徳四相時徳開日併者',
+          '官日守日相日止宜襲爵受封',
+          '兵福',
+          '兵寶',
+          '伏社',
+          '母倉',
+          '血忌',
+        ].some((prefix) => glyph.includes(prefix)),
+    );
+    expect([...groups.entries()].sort(([a], [b]) => a.localeCompare(b))).toEqual(
+      [...unresolvedOnThisDay].sort(([a], [b]) => a.localeCompare(b)),
+    );
+    for (const id of ids(63, 65, 66)) {
+      const cert = bundle.q11.theoMuc.find((x) => x.maMucNguon === id)!.chungNhanTronMenhDeNguon!;
+      expect(cert.cacMenhDeNen).toHaveLength(1);
+      expect(cert.cacMenhDeNen[0]!.ketQuaDieuKien).toBe('KHONG_KHOP_DIEU_KIEN');
+      expect(cert.duocKetLuanNgay).toBe(false);
+    }
+    for (const id of ids(6, 12)) {
+      const cert = bundle.q11.theoMuc.find((x) => x.maMucNguon === id)!.chungNhanTronMenhDeNguon!;
+      expect(cert.cacMenhDeNen.at(-1)!.chuHan).toBe('又天恩與驛馬天馬建日併者');
+      expect(cert.cacMenhDeNen.at(-1)!.ketQuaDieuKien).toBe('KHONG_KHOP_DIEU_KIEN');
+      expect(cert.duocKetLuanNgay).toBe(false);
+    }
+    for (const id of ids(9, 46)) {
+      const cert = bundle.q11.theoMuc.find((x) => x.maMucNguon === id)!.chungNhanTronMenhDeNguon!;
+      expect(cert.cacMenhDeNen.at(-1)!.ketQuaDieuKien).toBe('KHONG_KHOP_DIEU_KIEN');
+      expect(cert.duocKetLuanNgay).toBe(false);
+    }
+    // §46 is still source-INCOMPLETE: its separate 土王用事後 Ji remains UNKNOWN.
+    expect(
+      bundle.q11.theoMuc[45]!.chungNhanTronMenhDeNguon!.cacMenhDeKy.at(-1)!.ketQuaDieuKien,
+    ).toBe('CHUA_DU_CHUNG_CU');
+    const cert08 = bundle.q11.theoMuc[7]!.chungNhanTronMenhDeNguon!;
+    expect(cert08.cacMenhDeNen.at(-1)!.chuHan).toBe('官日守日相日止宜襲爵受封');
+    expect(cert08.cacMenhDeNen.at(-1)!.ketQuaDieuKien).toBe('KHONG_KHOP_DIEU_KIEN');
+    expect(cert08.duocKetLuanNgay).toBe(false);
+    for (const id of ids(20, 21, 22)) {
+      const cert = bundle.q11.theoMuc.find((x) => x.maMucNguon === id)!.chungNhanTronMenhDeNguon!;
+      for (const han of ['兵福', '兵寶']) {
+        const leaf = cert.cacMenhDeNen.find((x) => x.chuHan === han)!;
+        expect(leaf.ketQuaDieuKien).toBe('KHONG_KHOP_DIEU_KIEN');
+        expect(leaf.viTriNguonQ4?.ketQuaNenQuanSuQ11).toBe('CHUA_DU_CHUNG_CU');
+      }
+      expect(cert.duocKetLuanNgay).toBe(false);
+    }
+    const phucXa33 = bundle.q11.theoMuc[32]!.chungNhanTronMenhDeNguon!;
+    expect(phucXa33.cacMenhDeKy[0]!.chuHan).toBe('伏社');
+    expect(phucXa33.cacMenhDeKy[0]!.ketQuaDieuKien).toBe('KHONG_KHOP_DIEU_KIEN');
+    expect(phucXa33.duocKetLuanNgay).toBe(false);
+    for (const n of [53, 68, 69, 70]) {
+      const cert = bundle.q11.theoMuc[n - 1]!.chungNhanTronMenhDeNguon!;
+      const mother = cert.cacMenhDeNen.find((x) => x.chuHan === '母倉')!;
+      expect(mother.ketQuaDieuKien).toBe('KHONG_KHOP_DIEU_KIEN');
+      expect(mother.chiMuaNguonMauThuongQ5?.ketQuaMenhDeNenQ11).toBe('KHONG_KHOP_DIEU_KIEN');
+      expect(mother.chiMuaNguonMauThuongQ5?.ketQuaRanhSauThoVuong).toBe('CHUA_DU_CHUNG_CU');
+      expect(cert.duocKetLuanNgay).toBe(false);
+    }
+    expect(groups.size).toBe(3);
+    expect([...groups.values()].reduce((n, group) => n + group.length, 0)).toBe(17);
+    expect(bundle.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay.soNhomMenhDeGocChuaKhoa).toBe(
+      3,
+    );
+    expect(
+      bundle.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay
+        .soMenhDeGocChuaKhoaDieuKienTrongNgay,
+    ).toBe(17);
+    expect(bundle.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay.duocQuyetDinhChuNenKy).toBe(
+      false,
+    );
+    expect(bundle.soLanTinhYeuToNgay).toBe(1);
   });
 
   it('Hán Q11 archive really contains the five leading glyphs; source contracts are NOT literal token counts', () => {
@@ -152,8 +263,19 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
   });
 
   it('Jie is an UNKNOWN time-scope proof, not proof that monthly factor formulas do not exist', () => {
-    const status = day('2026-02-04').nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay;
-    expect(status.soNhomMenhDeGocChuaKhoa).toBe(111);
+    const source = day('2026-02-04');
+    const status = source.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay;
+    // On this real Lập Xuân civil day, the editorial alternate in
+    // Việt Q12 p870/PDF877 prevents the old overconfident 伏社=FALSE.
+    // That's ONE more distinct UNKNOWN source token than before,
+    // not one more unreviewed Q11 heading (73/73 TEXT stays complete).
+    expect(status.soNhomMenhDeGocChuaKhoa).toBe(110);
+    // This UI summary contains only TOP FIVE missing groups; one-off
+    // §33 伏社 is not one of the five. Inspect actual source leaf.
+    expect(source.phuDinhPhucXaQ12.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
+    expect(source.q11.theoMuc[32]!.chungNhanTronMenhDeNguon!.cacMenhDeKy[0]!.ketQuaDieuKien).toBe(
+      'CHUA_DU_CHUNG_CU',
+    );
     expect(status.namNhomMenhDeGocChuaKhoaXuatHienNhieu[0]).toMatchObject({
       chuHan: '月厭',
       loai: 'YEU_TO',

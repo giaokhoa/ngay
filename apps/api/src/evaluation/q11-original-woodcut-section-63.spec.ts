@@ -145,13 +145,20 @@ describe('D4 Q11 §63 伐木: ONE winter-window conjunctive Yi and four source J
       expect(b.q11.theoMuc.filter((x) => x.chungNhanTronMenhDeNguon !== null)).toHaveLength(73);
       expect(r.nenCoChungCu).toEqual([]);
       expect(r.kyCoChungCu).toEqual([]);
-      expect(proof.cacMenhDeNen[0]!.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
+      expect(proof.cacMenhDeNen[0]!.ketQuaDieuKien).toBe(
+        b.phuDinhNghiMuaVuQ11.find((x) => x.maMucNguon === source.maMucNguon)!.ketQuaToanMenhDe,
+      );
+      expect(proof.cacMenhDeNen[0]!.ketQuaDieuKien).not.toBe('KHOP_DIEU_KIEN');
       if (b.q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0) {
         expect(proof.cacMenhDeKy[3]!.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
       } else {
         expect(proof.cacMenhDeKy[3]!.ketQuaDieuKien).not.toBe('CHUA_DU_CHUNG_CU');
       }
-      expect(proof.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+      expect(proof.daKhoaToanBoMucQ11TrongNgay).toBe(
+        [...proof.cacMenhDeNen, ...proof.cacMenhDeKy].every(
+          (item) => item.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU',
+        ),
+      );
       expect(proof.duocKetLuanNgay).toBe(false);
       expect(r.daKhoaToanBoMucQ11).toBe(false);
       const seasonal = b.khoangTietNguonQ11.find((x) => x.maMucNguon === source.maMucNguon)!;
@@ -170,7 +177,10 @@ describe('D4 Q11 §63 伐木: ONE winter-window conjunctive Yi and four source J
         const b = bundle(date, zone),
           proof = row(b).chungNhanTronMenhDeNguon!;
         expect(b.q10.ngay.tietKhiDoiChiThangTrongNgay).toContain(term);
-        expect(proof.cacMenhDeNen.every((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU')).toBe(true);
+        expect(proof.cacMenhDeNen[0]!.ketQuaDieuKien).toBe(
+          b.phuDinhNghiMuaVuQ11.find((x) => x.maMucNguon === source.maMucNguon)!.ketQuaToanMenhDe,
+        );
+        expect(proof.cacMenhDeNen[0]!.ketQuaDieuKien).not.toBe('KHOP_DIEU_KIEN');
         expect(proof.cacMenhDeKy.every((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU')).toBe(true);
         expect(proof.daKhoaToanBoMucQ11TrongNgay).toBe(false);
         expect(proof.duocKetLuanNgay).toBe(false);

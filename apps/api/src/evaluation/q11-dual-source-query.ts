@@ -1,3 +1,4 @@
+import type { ChungCuPhuChuThoVuongQ20Q31 } from './q11-after-earth-four-month-month-table';
 import { GioiHanNguonBatTuongQ4TheoNgay } from '../factors/q4-bat-tuong-12-original-han-months';
 import {
   ChungCuRanhSauThoVuongQ5,
@@ -45,6 +46,8 @@ export interface ChungCuNguonTheoNgayQ11 {
   gioiHanBatTuongQ4: GioiHanNguonBatTuongQ4TheoNgay | null;
   /** Q5 Mother Storehouse: Q1 fact is known, but AFTER-earth Yi stays UNKNOWN. */
   ranhMauThuongQ5: ChungCuRanhSauThoVuongQ5;
+  /** Q20–31 monthly HEADER source only; never Q11 AFTER Ji or Q10 day verdict. */
+  phuChuThoVuongNguyetBieu: Readonly<ChungCuPhuChuThoVuongQ20Q31>;
   /** Q10 PC01: all 73 source TEXTS exist, fewer source PREDICATES resolve on the day. */
   trangThaiNguonNgayPC01: Readonly<TomTatNguonNgayPC01>;
   /** Whole original Q11 section source certificates; Q10 remains UNVERIFIED. */
@@ -183,6 +186,7 @@ export function traChungCuHaiChieuQ11(
     chiTietPhuDinhNghiMuaVu: bundle.phuDinhNghiMuaVuQ11,
     gioiHanBatTuongQ4: bundle.gioiHanBatTuongQ4,
     ranhMauThuongQ5: bundle.ranhMauThuongQ5,
+    phuChuThoVuongNguyetBieu: bundle.phuChuThoVuongNguyetBieu,
     trangThaiNguonNgayPC01: tomTatNguonNgayPC01(
       bundle.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay,
     ),

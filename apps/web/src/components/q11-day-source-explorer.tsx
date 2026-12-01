@@ -13,6 +13,7 @@ import type {
   PhuDinhNghiMuaVuQ11Api,
   GioiHanBatTuongQ4Api,
   RanhMauThuongQ5Api,
+  PhuChuThoVuongNguyetBieuApi,
 } from '../api/book';
 
 type MucNguonQ11 = { maMucNguon: string; tieuDeHan: string };
@@ -97,7 +98,10 @@ export function ChungNhanNguonTronMucQ11({
                   (row.chiMuaNguonMauThuongQ5.mua ?? 'chưa rõ mùa') +
                   ': ' +
                   meaning[row.chiMuaNguonMauThuongQ5.ketQuaViTriChiTheoMua] +
-                  ' (Việt Tập I tr.415–416, Hán WYG_005-26b..27a). '}
+                  ' (Việt Tập I tr.415–416, Hán WYG_005-26b..27a). ' +
+                  (row.chiMuaNguonMauThuongQ5.ketQuaMenhDeNenQ11 === 'KHONG_KHOP_DIEU_KIEN'
+                    ? 'Chi ngày ngoài CẢ tập mùa VÀ tập Tị/Ngọ: chỉ loại trừ Nghi Mẫu Thương gốc. '
+                    : 'Chi ngày còn có thể thuộc một tập nguồn: chưa xác định Nghi gốc. ')}
                 <strong>
                   Chưa xác minh mốc “sau Thổ vượng” của Q5; KHÔNG phải Nên Q11 hay ngày tốt.
                 </strong>
@@ -153,7 +157,10 @@ export function ChungNhanNguonTronMucQ11({
                               ? 'Thủ Nhật Q5 hiệu đính: Xuân Thìn/Hạ Mùi/Thu Tuất/Đông Sửu, Việt I tr.429 / Hán WYG_005-36a..37b'
                               : row.chuHan === '相日' && row.maDieuKienNguon === 'Q11:SOURCE:相日'
                                 ? 'Tướng Nhật Q5: Xuân Tỵ/Hạ Thân/Thu Hợi/Đông Dần; khác Dân Nhật (Việt I tr.429 / Hán WYG_005-34b..37a)'
-                                : 'Chưa có oracle ngày ' + row.maDieuKienNguon) +
+                                : row.chuHan === '血忌' &&
+                                    row.maDieuKienNguon === 'Q11:SECTION_38:血忌'
+                                  ? 'Vị trí Huyết Kị theo hàng Tục Thế–Huyết Kị Q6/Q9 (Việt I tr.522–523/747; Hán WYG_006-44b), chỉ điều kiện nguồn §38, chưa cân Quyển 10'
+                                  : 'Chưa có oracle ngày ' + row.maDieuKienNguon) +
                 ': ' +
                 meaning[row.ketQuaDieuKien]}
             </li>
@@ -299,6 +306,58 @@ export function ChungCuRanhMauThuongQ5({
       <p>
         Điều kiện Nên <span lang="zh-Hant">母倉</span> của Quyển 11 chưa đủ chứng cứ. Đây không phải
         khuyến nghị ngày, cũng không phải lời kết luận ngày tốt hoặc ngày xấu.
+      </p>
+    </div>
+  );
+}
+
+/**
+ * Exact source-page comparison, NOT an original AFTER-THỔ-VƯỢNG day verdict.
+ * Hán Q28's 己 is preserved, and the Vietnamese MONTH 9 & 12 lines are
+ * COMPLETELY OMITTED (rather than "Tị, Ngọ" variants).
+ */
+export function ChungCuPhuChuThoVuongNguyetBieuQ20Q31({
+  chungCu,
+}: {
+  chungCu: PhuChuThoVuongNguyetBieuApi | null | undefined;
+}) {
+  if (!chungCu) return null;
+  const source = chungCu.ghiChuNguon;
+  const ambiguous = chungCu.coGhiChuTrongDauThang === 'CHUA_XAC_DINH_CA_NGAY_GIAO_TIET';
+  return (
+    <div className="lk-q11-seasonal-source" role="note">
+      <strong>Q20–31: đối chiếu dòng đầu Nguyệt biểu về Thổ vượng dụng sự</strong>
+      <p>
+        {ambiguous
+          ? 'Ngày chứa tiết khí đổi chi tháng: không gán duy nhất một đầu tháng cho toàn ngày.'
+          : source
+            ? 'Tháng ' + source.soThang + ' theo tiết khí có dòng đầu tháng về Thổ vượng hậu.'
+            : 'Tháng ' +
+              chungCu.soThangTrongNguyetBieu +
+              ' không thấy dòng này ở đầu Nguyệt biểu Hán đã ghim.'}{' '}
+        Dù có hay thiếu dòng đầu tháng, <strong>không phải chứng cứ đúng/sai Kị theo ngày</strong>.
+      </p>
+      {source && (
+        <>
+          <p>
+            Việt Tập II Quyển {source.quyen}, trang in {source.vietTrangIn}/PDF{' '}
+            {source.vietTrangPdf}; Hán <strong>{source.han}</strong>:
+          </p>
+          <p lang="zh-Hant">{source.chuHan}</p>
+          <p>
+            {source.mauThuongBanViet === null
+              ? 'Bản Việt KHÔNG IN DÒNG Mẫu thương ở trang này, dù bản Hán có 日添母倉.'
+              : 'Bản Việt có dòng riêng: “Ngày Tị Ngọ thêm Mẫu thương”.'}
+            {chungCu.saiKhacNguonMauThuong === 'HAN_Q28_KY_NGO_VIET_THIEU_MAU_THUONG_GLYPH_KHAC'
+              ? ' Riêng Hán tháng chín ghi 己午 (Can Kỷ), khác 巳午 (Chi Tị) của ba tháng Hán còn lại.'
+              : ''}
+          </p>
+        </>
+      )}
+      <p>
+        Chữ <span lang="zh-Hant">土王用事後</span> chưa có ranh ngày được chứng bằng chính sách;
+        không xác nhận Nên Mẫu Thương, Kị tu tạo/động thổ hay kết luận ngày. Quyển 10 vẫn chưa có
+        phép cân và ngoại lệ toàn ngày.
       </p>
     </div>
   );
@@ -454,7 +513,7 @@ export function ChungCuCauNguonCoPhamViQ11({
 /** One presentation layer for Q10/Q11 source-readiness reasons, not new Yi/Ji rules. */
 const GIAI_THICH_CHAN_NGUON: Readonly<Record<string, string>> = {
   Q11_SECTION_38_HUYET_KI_CHUA_CO_ORACLE_NGAY:
-    'Châm cứu: có đủ chữ Kị 血忌 trong nguyên bản nhưng chưa tìm được công thức xác định ngày theo nguồn Q4/Q5/Q6; không được thay bằng sao khác',
+    'Châm cứu: ngày đổi chi tháng khi giao tiết còn chưa đủ chứng cứ cho cả ngày; Q6 và bảng Q9 dùng chung vị trí Tục Thế–Huyết Kị, nhưng phép cân/ngoại lệ Q10 chưa hoàn tất',
   Q11_CHUA_CO_CROSSWALK: 'Mục gốc chưa có liên kết với quy tắc triển khai',
   Q11_CHUA_KHOA_TOAN_BO_MENH_DE: 'Chưa đối chiếu đầy đủ các mệnh đề nguyên văn của mục Quyển 11',
   Q11_CON_RULE_KHONG_THUOC_NGUON_GOC: 'Một số quy tắc code không có nguồn Q11 nguyên bản',
@@ -582,6 +641,7 @@ export function TraChungCuNguonQ11TheoNgay({ muc }: { muc: readonly MucNguonQ11[
               khớp;
               {ketQua.soMucChuaCoCrosswalk} mục chưa có crosswalk.
             </p>
+            <ChungCuPhuChuThoVuongNguyetBieuQ20Q31 chungCu={ketQua.phuChuThoVuongNguyetBieu} />
             {ketQua.maKhoanQ10BiChanNguon.length > 0 && (
               <p>
                 Một số khoản Phô chú Q10 vẫn bị chặn nguồn; việc này không có nghĩa các khoản ấy áp

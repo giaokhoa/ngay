@@ -126,7 +126,10 @@ export function lapCongNguonKetLuanQ10Q11(
       'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
     ];
     if (!coverage.maVerticalHienTai) lyDoChan.push('Q11_CHUA_CO_CROSSWALK');
-    if (muc.maMucNguon === 'Q11:SECTION_38') {
+    // §38 Huyết Kị has a SOURCE-DAY 12-month position oracle in Q6/Q9.
+    // Only a civil day containing month-changing Jie stays UNKNOWN.
+    // Q10 balance/crosswalk remain blocked even when Q11 source closes.
+    if (muc.maMucNguon === 'Q11:SECTION_38' && !daKhoaMenhDeNguonQ11TrongNgay) {
       lyDoChan.push('Q11_SECTION_38_HUYET_KI_CHUA_CO_ORACLE_NGAY');
     }
     if (coverage.maRuleKhongThuocNguonQ11.length > 0) {

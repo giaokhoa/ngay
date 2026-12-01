@@ -334,17 +334,27 @@ describe('D4 original Q11 §§20/21/22 frontier, generals and deployment: exact 
           expect(proof.cacMenhDeNen.find((x) => x.chuHan === '兵吉')?.ketQuaDieuKien).toBe(
             truth(BINH_CAT_MONTH[month].includes(pair.chi)),
           );
-          expect(
-            proof.cacMenhDeNen
-              .filter((x) => ['兵福', '兵寶'].includes(x.chuHan))
-              .every((x) => x.ketQuaDieuKien === unknown),
-          ).toBe(true);
+          for (const [han, officerTarget] of [
+            ['兵福', ThapNhiTruc.KIEN],
+            ['兵寶', ThapNhiTruc.TRU],
+          ] as const) {
+            const clause = proof.cacMenhDeNen.find((x) => x.chuHan === han)!;
+            expect(clause.ketQuaDieuKien).toBe(
+              officer === officerTarget ? unknown : 'KHONG_KHOP_DIEU_KIEN',
+            );
+            expect(clause.ketQuaDieuKien).not.toBe('KHOP_DIEU_KIEN');
+            expect(clause.viTriNguonQ4?.ketQuaNenQuanSuQ11).toBe(unknown);
+          }
           expect(
             proof.cacMenhDeKy
               .filter((x) => militaryUnknown.includes(x.chuHan))
               .every((x) => x.ketQuaDieuKien !== unknown),
           ).toBe(true);
-          expect(proof.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+          expect(proof.daKhoaToanBoMucQ11TrongNgay).toBe(
+            [...proof.cacMenhDeNen, ...proof.cacMenhDeKy].every(
+              (x) => x.ketQuaDieuKien !== unknown,
+            ),
+          );
           expect(proof.duocKetLuanNgay).toBe(false);
         }
         if (officer === ThapNhiTruc.BINH) ping++;
@@ -416,7 +426,9 @@ describe('D4 original Q11 §§20/21/22 frontier, generals and deployment: exact 
                           : DiaChi.MUI),
               ),
         );
-        expect(proof.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+        expect(proof.daKhoaToanBoMucQ11TrongNgay).toBe(
+          [...proof.cacMenhDeNen, ...proof.cacMenhDeKy].every((x) => x.ketQuaDieuKien !== unknown),
+        );
         expect(proof.duocKetLuanNgay).toBe(false);
         expect(r.daKhoaToanBoMucQ11).toBe(false);
       }
@@ -517,6 +529,20 @@ describe('D4 original Q11 §§20/21/22 frontier, generals and deployment: exact 
           )!.ketQuaDieuKien = 'CHUA_DU_CHUNG_CU';
         },
         (x: ReturnType<typeof bundle>) => {
+          const clause = x.q11.theoMuc[c.n - 1]!.chungNhanTronMenhDeNguon!.cacMenhDeNen.find(
+            (t) => t.chuHan === '兵福',
+          )!;
+          clause.ketQuaDieuKien =
+            clause.ketQuaDieuKien === 'KHONG_KHOP_DIEU_KIEN'
+              ? 'CHUA_DU_CHUNG_CU'
+              : 'KHOP_DIEU_KIEN';
+        },
+        (x: ReturnType<typeof bundle>) => {
+          x.q11.theoMuc[c.n - 1]!.chungNhanTronMenhDeNguon!.cacMenhDeNen.find(
+            (t) => t.chuHan === '兵寶',
+          )!.ketQuaDieuKien = 'KHOP_DIEU_KIEN';
+        },
+        (x: ReturnType<typeof bundle>) => {
           x.q11.theoMuc[c.n - 1]!.chungNhanTronMenhDeNguon!.cacMenhDeKy.find(
             (t) => t.chuHan === '兵禁',
           )!.ketQuaDieuKien = 'CHUA_DU_CHUNG_CU';
@@ -538,7 +564,8 @@ describe('D4 original Q11 §§20/21/22 frontier, generals and deployment: exact 
         },
         (x: ReturnType<typeof bundle>) => {
           Object.assign(x.q11.theoMuc[c.n - 1]!.chungNhanTronMenhDeNguon!, {
-            daKhoaToanBoMucQ11TrongNgay: true,
+            daKhoaToanBoMucQ11TrongNgay:
+              !x.q11.theoMuc[c.n - 1]!.chungNhanTronMenhDeNguon!.daKhoaToanBoMucQ11TrongNgay,
           });
         },
         (x: ReturnType<typeof bundle>) => {

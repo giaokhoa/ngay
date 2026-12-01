@@ -87,11 +87,17 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
         // standalone Yi for the joined 又…與…併者 clause (still UNKNOWN).
         expect(proof.chungNhanTronMenhDeNguon).toMatchObject({
           daKhoaVanBanHaiChungBan: true,
-          daKhoaToanBoMucQ11TrongNgay: false,
+          daKhoaToanBoMucQ11TrongNgay: [
+            'Q11:SECTION_06',
+            'Q11:SECTION_09',
+            'Q11:SECTION_12',
+          ].includes(id),
           duocKetLuanNgay: false,
         });
+        // Grammar metadata stays UNKNOWN; the SAME day-source compiler
+        // can prove a joined Yi FALSE from an absent mandatory Q5 天恩.
         expect(proof.chungNhanTronMenhDeNguon?.cacMenhDeNen.at(-1)?.ketQuaDieuKien).toBe(
-          'CHUA_DU_CHUNG_CU',
+          'KHONG_KHOP_DIEU_KIEN',
         );
       } else {
         expect(proof.chungNhanTronMenhDeNguon).toBeNull();
@@ -141,11 +147,16 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       daKhoaVanBanHaiChungBan: true,
       chuHanNen: '宜立冬後立春前危日午日申日',
       chuHanKy: '忌月建月破月厭生氣',
-      daKhoaToanBoMucQ11TrongNgay: false,
+      daKhoaToanBoMucQ11TrongNgay: true,
       duocKetLuanNgay: false,
     });
+    // Negative-only seasonal conjunction is now inside the ORIGINAL clause
+    // certificate, not an independent permission to issue a Q10 Yi.
     expect(detail.chungNhanTronMenhDeNguon?.cacMenhDeNen[0]?.ketQuaDieuKien).toBe(
-      'CHUA_DU_CHUNG_CU',
+      detail.phuDinhNghiMuaVuQ11?.ketQuaToanMenhDe,
+    );
+    expect(detail.chungNhanTronMenhDeNguon?.cacMenhDeNen[0]?.ketQuaDieuKien).toBe(
+      'KHONG_KHOP_DIEU_KIEN',
     );
     // Q4 生氣 is now Trực Khai; 2026-11-29 does not cross a month Jie.
     expect(detail.chungNhanTronMenhDeNguon?.cacMenhDeKy[3]?.ketQuaDieuKien).not.toBe(
@@ -176,9 +187,13 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       'Q11:SECTION_03', // source-only 12 Yi/14 Ji; inherited Q10 still no day verdict
       'Q11:SECTION_04', // Q6 臨日 source Yi solved, Q10 still unproven
       'Q11:SECTION_05', // separate 11-Yi original heading
+      'Q11:SECTION_06', // joined Yi refuted from absent Q5 Tianen; never positive
       'Q11:SECTION_07',
+      'Q11:SECTION_08', // Q5 scoped investiture Yi disproven, not general auspiciousness
+      'Q11:SECTION_09', // two-horse B-group source-negative; never an Yi
       'Q11:SECTION_10',
       'Q11:SECTION_11',
+      'Q11:SECTION_12', // same Tianen negative; Q10 annotations still unknown
       'Q11:SECTION_13',
       'Q11:SECTION_14',
       'Q11:SECTION_15',
@@ -186,6 +201,9 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       'Q11:SECTION_17',
       'Q11:SECTION_18',
       'Q11:SECTION_19',
+      'Q11:SECTION_20', // Q4 military names ABSENT, not admissible military Yi
+      'Q11:SECTION_21',
+      'Q11:SECTION_22',
       'Q11:SECTION_23', // Q6 臨日 + independent three Q5 source Yi
       'Q11:SECTION_24', // retains separate 六儀 Yi from Q4
       'Q11:SECTION_25',
@@ -196,9 +214,11 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       'Q11:SECTION_30',
       'Q11:SECTION_31',
       'Q11:SECTION_32',
+      'Q11:SECTION_33', // Q12 OFF-SEASON necessary negative, not Phuc/Xa truth
       'Q11:SECTION_34',
       'Q11:SECTION_35',
       'Q11:SECTION_37',
+      'Q11:SECTION_38', // two original Ji Q4 血支 and Q6/Q9 血忌: no vertical, no Q10
       'Q11:SECTION_39',
       'Q11:SECTION_45',
       'Q11:SECTION_47',
@@ -207,10 +227,16 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       'Q11:SECTION_50',
       'Q11:SECTION_51',
       'Q11:SECTION_52',
+      'Q11:SECTION_53', // Q5 seasonal/巳午 two-set necessary-negative, NEVER a positive Yi
       'Q11:SECTION_54',
       'Q11:SECTION_59',
+      'Q11:SECTION_63', // source-negative conjunctive Yi is proved false, not admitted Yi
       'Q11:SECTION_64',
+      'Q11:SECTION_65',
+      'Q11:SECTION_66',
       'Q11:SECTION_67',
+      'Q11:SECTION_69', // Q5 Mother-storehouse original Yi FALSE, not recognized auspicious day
+      'Q11:SECTION_70',
       'Q11:SECTION_72',
       'Q11:SECTION_73',
     ]);
@@ -1699,7 +1725,7 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
     );
   });
 
-  it('§38 針刺 is original book-only with BOTH Kị source tokens but NO legacy vertical or Huyết Kị dated oracle', () => {
+  it('§38 針刺 original Q4 血支 and Q6/Q9 血忌 dated only; still NO legacy vertical or Q10 verdict', () => {
     const date = '2026-11-29';
     const data = ctrl().xemChungCuNgay(date, tz, 'Q11:SECTION_38');
     const detail = data.chiTietMucDaChon!;
@@ -1722,8 +1748,8 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
       cacMenhDeNen: [],
       soMenhDeKyGoc: 2,
       daKhoaVanBanHaiChungBan: true,
-      daKhoaToanBoMucQ11TrongNgay: false,
-      trangThai: 'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO',
+      daKhoaToanBoMucQ11TrongNgay: true,
+      trangThai: 'DA_KHOA_MENH_DE_TRONG_NGAY',
       duocKetLuanNgay: false,
     });
     expect(detail.chungNhanTronMenhDeNguon?.cacMenhDeKy).toEqual([
@@ -1732,15 +1758,15 @@ describe('D8 Q11 public one-day raw source evidence, not a selected-day API', ()
         chuHan: '血忌',
         loai: 'CHUA_KHOA',
         maDieuKienNguon: 'Q11:SECTION_38:血忌',
-        ketQuaDieuKien: 'CHUA_DU_CHUNG_CU',
+        ketQuaDieuKien: 'KHONG_KHOP_DIEU_KIEN',
       },
     ]);
     expect(detail.lyDoChuaDuKetLuan).toContain('Q11_CHUA_CO_CROSSWALK');
-    expect(detail.lyDoChuaDuKetLuan).toContain('Q11_SECTION_38_HUYET_KI_CHUA_CO_ORACLE_NGAY');
-    expect(detail.lyDoChuaDuKetLuan).toContain('Q11_CHUA_KHOA_TOAN_BO_MENH_DE');
+    expect(detail.lyDoChuaDuKetLuan).not.toContain('Q11_SECTION_38_HUYET_KI_CHUA_CO_ORACLE_NGAY');
+    expect(detail.lyDoChuaDuKetLuan).not.toContain('Q11_CHUA_KHOA_TOAN_BO_MENH_DE');
     expect(detail.lyDoChuaDuKetLuan).toContain('Q11_NGUON_KHONG_CO_DONG_NEN_RIENG_XEM_LOI_KET');
     expect(detail.lyDoChuaDuKetLuan).toContain('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE');
-    expect(data.mucDaKhoaTronNguonQ11).not.toContainEqual(
+    expect(data.mucDaKhoaTronNguonQ11).toContainEqual(
       expect.objectContaining({ maMucNguon: 'Q11:SECTION_38' }),
     );
     expect(data.soMucChuaCoCrosswalk).toBe(35);
@@ -2171,7 +2197,7 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
     >;
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanNen).toBe('宜成日開日');
     expect(fullResponse.chiTietMucDaChon?.chungNhanTronMenhDeNguon?.chuHanKy).toBe('忌無');
-    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(41);
+    expect(fullResponse.mucDaKhoaTronNguonQ11).toHaveLength(56);
     expect(fullResponse.chiTietMucDaChon?.lyDoChuaDuKetLuan).toContain(
       'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE',
     );

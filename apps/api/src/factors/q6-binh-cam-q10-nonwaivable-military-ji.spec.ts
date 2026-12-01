@@ -163,7 +163,11 @@ describe('D4 Q6/Q10 兵禁 original 12-month Ji and nonwaivable even in coincide
               .every((x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU'),
           ).toBe(true);
           expect(cert.duocKetLuanNgay).toBe(false);
-          expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+          expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(
+            [...cert.cacMenhDeNen, ...cert.cacMenhDeKy].every(
+              (x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU',
+            ),
+          );
         }
       }
     expect([hits, misses]).toEqual([60, 660]);
@@ -186,8 +190,11 @@ describe('D4 Q6/Q10 兵禁 original 12-month Ji and nonwaivable even in coincide
       for (const n of military) {
         expect(leaf(b, n).ketQuaDieuKien).toBe(expectedJi);
         expect(b.q11.theoMuc[n - 1]!.chungNhanTronMenhDeNguon!.duocKetLuanNgay).toBe(false);
-        expect(b.q11.theoMuc[n - 1]!.chungNhanTronMenhDeNguon!.daKhoaToanBoMucQ11TrongNgay).toBe(
-          false,
+        const originalCert = b.q11.theoMuc[n - 1]!.chungNhanTronMenhDeNguon!;
+        expect(originalCert.daKhoaToanBoMucQ11TrongNgay).toBe(
+          [...originalCert.cacMenhDeNen, ...originalCert.cacMenhDeKy].every(
+            (x) => x.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU',
+          ),
         );
       }
       if (expectedJi === 'KHOP_DIEU_KIEN') present++;

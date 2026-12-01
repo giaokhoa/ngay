@@ -249,7 +249,7 @@ describe('D4 Q11 §46 修倉庫 joined Yi & §56 開渠穿井 scoped Ji: source-
         const c56 = chungNhanTronMenhDeNguonQ11(source(56), [], ctx)!;
         const officer = tinhThapNhiTruc(month, pair.chi);
         expect(c46.cacMenhDeNen[7]!.ketQuaDieuKien).toBe(truth(officer === ThapNhiTruc.MAN));
-        expect(c46.cacMenhDeNen[8]!.ketQuaDieuKien).toBe(unknown);
+        expect(['KHONG_KHOP_DIEU_KIEN', unknown]).toContain(c46.cacMenhDeNen[8]!.ketQuaDieuKien);
         expect(c46.cacMenhDeKy[0]!.ketQuaDieuKien).toBe(truth(officer === ThapNhiTruc.KIEN));
         expect(c46.cacMenhDeKy[7]!.ketQuaDieuKien).toBe(c46.cacMenhDeKy[8]!.ketQuaDieuKien);
         expect(c46.cacMenhDeKy.slice(0, -1).every((x) => x.ketQuaDieuKien !== unknown)).toBe(true);
@@ -291,7 +291,9 @@ describe('D4 Q11 §46 修倉庫 joined Yi & §56 開渠穿井 scoped Ji: source-
         expect(c.chungNhanTronMenhDeNguon?.duocKetLuanNgay).toBe(false);
         expect(c.daKhoaToanBoMucQ11).toBe(false);
       }
-      expect(for46.chungNhanTronMenhDeNguon!.cacMenhDeNen[8]!.ketQuaDieuKien).toBe(unknown);
+      expect(['KHONG_KHOP_DIEU_KIEN', unknown]).toContain(
+        for46.chungNhanTronMenhDeNguon!.cacMenhDeNen[8]!.ketQuaDieuKien,
+      );
       expect(for46.chungNhanTronMenhDeNguon!.cacMenhDeKy.at(-1)!.ketQuaDieuKien).toBe(unknown);
       expect(for56.chungNhanTronMenhDeNguon!.cacMenhDeKy.at(-1)!.ketQuaDieuKien).toBe(unknown);
       expect(layCauGhepNguonQ11('Q11:SECTION_46')).toHaveLength(1);

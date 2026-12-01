@@ -1,3 +1,8 @@
+import { lapChungCuPhuChuThoVuongQ20Q31 } from './q11-after-earth-four-month-month-table';
+import { phuDinhVoLocNgoaiMuoUngVienQ5Q9 } from './q11-q5-q9-vo-loc-candidate-negative';
+import { lapChungCuThuongSocQ6Q9TheoNgay } from './q11-q6-q9-shangshuo-original-source';
+import { phuDinhKySocHuyenVongNgoaiPhaNguonQ10Q11 } from './q11-q10-lunar-phase-negative';
+import { phuDinhPhucXaNgoaiKhoangNguonQ12 } from './q11-q12-fu-she-negative';
 import { lapGioiHanNguonBatTuongQ4TheoNgay } from '../factors/q4-bat-tuong-12-original-han-months';
 import {
   xetRanhSauThoVuongNguonQ5,
@@ -5,6 +10,7 @@ import {
 } from '../factors/q5-mau-thuong-after-earth-source';
 import { CanChi } from '../calendar/domain/sexagenary-cycle';
 import { TinhLichService } from '../calendar/calendar.service';
+import { soSanhNgayDanSu } from '../calendar/civil-date';
 import { QUY_TAC_NHAP_HOC } from '../activities/nhap-hoc-rules';
 import { QUY_TAC_TAM_GOI } from '../activities/tam-goi-rules';
 import { QUY_TAC_SUA_SANG_DUONG_SA } from '../activities/sua-sang-duong-sa-rules';
@@ -144,6 +150,49 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
   // Independently recompute the restricted negative-only seasonal proof
   // from the already authenticated interval and day facts. Refuse tampering
   // with either FALSE/UNKNOWN or invented positive Yi, even on no-CI runs.
+  // Independent original Q5 + Q9 ten-day list. No year/month/virtue
+  // exception is ever inferred from absence of the legacy factor.
+  const originalVoLoc = bundle.voLocUngVienQ5Q9;
+  const expectedVoLoc = phuDinhVoLocNgoaiMuoUngVienQ5Q9(
+    q10.ngay.ngayDanSu,
+    q10.ngay.muiGio,
+    canChiNgay,
+  );
+  if (JSON.stringify(originalVoLoc) !== JSON.stringify(expectedVoLoc)) {
+    throw new Error('Q5/Q9 無禄 bị giả 10 cặp nguồn, năm ngày hoặc vượt chứng âm tính');
+  }
+  const originalThuongSoc = bundle.thuongSocQ6Q9;
+  if (
+    originalThuongSoc.ngayDanSu !== q10.ngay.ngayDanSu ||
+    originalThuongSoc.muiGio !== q10.ngay.muiGio ||
+    originalThuongSoc.maNguon !== 'Q6_Q9_THUONG_SOC_YEAR_DAY' ||
+    originalThuongSoc.chuHan !== '上朔' ||
+    originalThuongSoc.phamViCanNam !== 'CHI_KHOA_THANG_3_DEN_12_GIU_UNKNOWN_THANG_1_2' ||
+    originalThuongSoc.nguonViet !== 'T1_Q6_556_557' ||
+    originalThuongSoc.nguonHanQ6 !== 'WYG_006-70b..71a' ||
+    originalThuongSoc.nguonHanQ9 !== 'WYG_009-33a..33b' ||
+    originalThuongSoc.canChiNgay.can !== canChiNgay.can ||
+    originalThuongSoc.canChiNgay.chi !== canChiNgay.chi ||
+    originalThuongSoc.phuChuGocQ11Muc02 !== 'CHUA_DU_CHUNG_CU' ||
+    originalThuongSoc.duocPhepPhoChu !== false ||
+    originalThuongSoc.duocKetLuanNgay !== false ||
+    !['KHOP_DIEU_KIEN', 'KHONG_KHOP_DIEU_KIEN', 'CHUA_DU_CHUNG_CU'].includes(
+      originalThuongSoc.ketQuaDieuKien,
+    )
+  ) {
+    throw new Error('Q6/Q9 上朔 bị giả source operand, năm ngày hoặc cấp phép Q10');
+  }
+  // Re-evaluate the 10-entry original Hán Q9 table using the authenticated
+  // calendar's SAME Lập Xuân instant, never a second factor calculation.
+  if (
+    lich &&
+    JSON.stringify(originalThuongSoc) !==
+      JSON.stringify(
+        lapChungCuThuongSocQ6Q9TheoNgay(q10.ngay.ngayDanSu, q10.ngay.muiGio, canChiNgay, lich),
+      )
+  ) {
+    throw new Error('Q6/Q9 上朔 bị giả Can năm theo Lập Xuân hoặc kết quả ngày');
+  }
   const expectedBatTuongQ4 = lapGioiHanNguonBatTuongQ4TheoNgay(
     q10.ngay.chiThangTaiGiuaNgay,
     canChiNgay.can,
@@ -175,6 +224,60 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
   );
   if (JSON.stringify(bundle.phuDinhNghiMuaVuQ11) !== JSON.stringify(expectedSeasonalNecessary)) {
     throw new Error('Q11 Nghi mùa vụ bị sửa dấu vết phủ định hoặc giả chứng nhận Nên');
+  }
+  // A caller with the calendar can independently replay both date
+  // envelopes. Existing call sites without a calendar may only check the
+  // internal negative-only shape; they cannot certify the season itself.
+  const expectedMonthlyEarthNote = lapChungCuPhuChuThoVuongQ20Q31(
+    q10.ngay.chiThangTaiGiuaNgay,
+    giaoTiet,
+  );
+  if (
+    JSON.stringify(bundle.phuChuThoVuongNguyetBieu) !== JSON.stringify(expectedMonthlyEarthNote) ||
+    bundle.phuChuThoVuongNguyetBieu.duocKetLuanNgay !== false ||
+    bundle.phuChuThoVuongNguyetBieu.duocPhepGanKyTuTaoDongTho !== false ||
+    bundle.phuChuThoVuongNguyetBieu.duocPhepGanMauThuongQ5 !== false ||
+    bundle.phuChuThoVuongNguyetBieu.ketQuaMenhDeQ11ThoVuongDungSuHau !== 'CHUA_DU_CHUNG_CU'
+  ) {
+    throw new Error('Q20–31 bốn phú chú Thổ Vượng bị sửa thành oracle ngày Q11/Q10');
+  }
+  const seasonalSource = bundle.phuDinhPhucXaQ12;
+  const fitsWindow = (p: { tuNgay: string; denNgay: string }) =>
+    soSanhNgayDanSu(p.tuNgay, q10.ngay.ngayDanSu) <= 0 &&
+    soSanhNgayDanSu(q10.ngay.ngayDanSu, p.denNgay) <= 0;
+  const mayBeFuShe =
+    fitsWindow(seasonalSource.khoangCoThePhuc) ||
+    fitsWindow(seasonalSource.khoangCoTheXuanXa) ||
+    fitsWindow(seasonalSource.khoangCoTheThuXa) ||
+    fitsWindow(seasonalSource.khoangChuThichVietXuanXaGanLapXuan) ||
+    fitsWindow(seasonalSource.khoangChuThichVietThuXaGanLapThu);
+  if (
+    seasonalSource.ngayDanSu !== q10.ngay.ngayDanSu ||
+    seasonalSource.muiGio !== q10.ngay.muiGio ||
+    seasonalSource.maMucNguon !== 'Q11:SECTION_33' ||
+    seasonalSource.chuHanKiNguon !== '忌伏社日' ||
+    seasonalSource.phamVi !== 'CHI_PHU_DINH_NGOAI_MOI_KHOANG_Q12_KHONG_XAC_NHAN_NGAY_PHUC_XA' ||
+    seasonalSource.nguonChuThichViet !== 'T1_Q12_870_PDF877_CHU_THICH_THIEN_CHU' ||
+    seasonalSource.tinhTrangChuThichHaiXa !== 'CHU_THICH_VIET_KHAC_CHINH_VAN_HAN_CHUA_PHAN_XU' ||
+    seasonalSource.duocKetLuanNgay !== false ||
+    seasonalSource.ketQuaDieuKien !== (mayBeFuShe ? 'CHUA_DU_CHUNG_CU' : 'KHONG_KHOP_DIEU_KIEN')
+  )
+    throw new Error('Q12 Phục/Xã mất cổng phủ định hẹp nguồn nguyên thư');
+  const expectedFuSheNegative = lich
+    ? phuDinhPhucXaNgoaiKhoangNguonQ12(q10.ngay.ngayDanSu, q10.ngay.muiGio, lich)
+    : seasonalSource;
+  if (JSON.stringify(bundle.phuDinhPhucXaQ12) !== JSON.stringify(expectedFuSheNegative)) {
+    throw new Error('Q12 Phục/Xã bị sửa chứng cứ phủ định hoặc bịa Kị theo ngày');
+  }
+  // Recompute four phase-angle candidates from the SAME shared
+  // ephemeris, independently of any mutable Q11 factor list. A faked
+  // source-negative or fabricated phase-positive must fail.
+  const expectedPhaseNegative = phuDinhKySocHuyenVongNgoaiPhaNguonQ10Q11(
+    q10.ngay.ngayDanSu,
+    q10.ngay.muiGio,
+  );
+  if (JSON.stringify(bundle.phuDinhKyPhaQ10) !== JSON.stringify(expectedPhaseNegative)) {
+    throw new Error('Q10/Q11 朔弦望 giả chứng cứ thiên văn hoặc giả nguồn Kị');
   }
   const sourceMa = new Set(factors.map((factor) => factor.ma));
   const vangVong = q10.vangVong.tinhTrang === 'DA_XAC_MINH_VANG_VONG';
@@ -472,7 +575,10 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
           tietKhiDoiChiThangTrongNgay: q10.ngay.tietKhiDoiChiThangTrongNgay,
           canChiNgay,
           yeuTo: factors,
-          ngayAm, // independent verification of SAME lunar source witness
+          ngayAm, // independent verification of SAME lunar source witness,
+          phuDinhNghiMuaVuQ11: expectedSeasonalNecessary,
+          phuDinhPhucXaQ12: expectedFuSheNegative,
+          phuDinhKyPhaQ10: expectedPhaseNegative,
         })
       : null;
     if (JSON.stringify(row.chungNhanTronMenhDeNguon) !== JSON.stringify(expectedWholeSource)) {
@@ -560,8 +666,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
           original.coVerticalHienTai !== false ||
           original.maVerticalHienTai !== undefined ||
           row.nenCoChungCu.length ||
-          row.kyCoChungCu.length ||
-          (row.maMucNguon === 'Q11:SECTION_38' && expectedWholeSource.daKhoaToanBoMucQ11TrongNgay)
+          row.kyCoChungCu.length
         ) {
           throw new Error(
             'Q11 §7/11/13/14/30/38/47/48/49/50 nguồn không vertical không thể giả rule hoặc phô chú',

@@ -141,7 +141,9 @@ export function doiChieuPC02PC03UuTienNghiTheoNgay(
           (x) =>
             x.chuHan === '又天恩與驛馬天馬建日併者' &&
             x.loai === 'CHUA_KHOA' &&
-            x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU',
+            // Q5 fixed 天恩 can now disprove this JOINED Yi on an absent day;
+            // even a present 天恩 still cannot authorize a positive joined Yi.
+            x.ketQuaDieuKien !== 'KHOP_DIEU_KIEN',
         )) ||
       (m.so === 13 && cert.cacMenhDeNen[0]?.chuHan !== '天恩') ||
       ([40, 41].includes(m.so) &&
