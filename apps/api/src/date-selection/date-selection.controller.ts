@@ -4,6 +4,7 @@ import { LoaiCongViec } from '../activities/activity-rule';
 import { ThamChieuNguon } from '../sources/source-reference';
 import { KetQuaXemNgay, NguoiLienQuanXemNgay, XemNgayService } from './date-selection.service';
 import { GIOI_HAN_DANH_GIA_LEGACY } from './legacy-evaluation-scope';
+import { kiemTraGioLegacyTruocCongBo } from './selected-hour';
 
 @Controller('date-selection')
 export class XemNgayController {
@@ -433,6 +434,10 @@ export class XemNgayController {
           ? this.xemNgay.xemChiTietNgayTheoNgaySinh(thoiDiem, muiGioHopLe, congViec, ngaySinh)
           : this.xemNgay.xemChiTietNgay(thoiDiem, muiGioHopLe, congViec, nguoiLienQuan ?? []);
 
+      const saiPhamViGio = kiemTraGioLegacyTruocCongBo(result.gio);
+      if (saiPhamViGio.length > 0) {
+        throw new Error('Không công bố giờ legacy giả kết luận: ' + saiPhamViGio.join('; '));
+      }
       return {
         ketQuaNgay: taoKetQuaCongKhai(result.ketQuaNgay),
         gio: result.gio,

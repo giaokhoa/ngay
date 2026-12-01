@@ -1,10 +1,44 @@
 import { describe, expect, it } from 'vitest';
 
-import { DiaChi } from '../calendar/domain/earthly-branch';
-import { ThienCan } from '../calendar/domain/heavenly-stem';
-import { tinhCanChiGio, xetCacGioTrongNgay } from './selected-hour';
+import { DiaChi, DIA_CHI_THEO_THU_TU } from '../calendar/domain/earthly-branch';
+import { ThienCan, THIEN_CAN_THEO_THU_TU } from '../calendar/domain/heavenly-stem';
+import { tinhCanChiGio, xetCacGioTrongNgay, kiemTraGioLegacyTruocCongBo } from './selected-hour';
 
 describe('giờ thực hiện theo bảng giờ Hán', () => {
+  it('all 720 legacy hour outcomes carry an explicit false canonical-book verdict; forgery is blocked', () => {
+    let checked = 0;
+    for (let i = 0; i < 60; i++) {
+      const hour = xetCacGioTrongNgay({
+        canChiNgay: { can: THIEN_CAN_THEO_THU_TU[i % 10]!, chi: DIA_CHI_THEO_THU_TU[i % 12]! },
+        canChiNam: { can: ThienCan.GIAP, chi: DiaChi.DAN },
+        canChiThang: { can: ThienCan.BINH, chi: DiaChi.MAO },
+        nguoiLienQuan: [],
+      });
+      expect(kiemTraGioLegacyTruocCongBo(hour)).toEqual([]);
+      expect(
+        hour.every(
+          (cell) =>
+            cell.phamVi === 'GIO_THAM_KHAO_LEGACY_CHUA_DU_Q32_Q10' &&
+            cell.duocKetLuanGioTheoSach === false,
+        ),
+      ).toBe(true);
+      checked += hour.length;
+      for (let h = 0; h < 12; h++) {
+        const fakedVerdict = hour.map((cell, x) =>
+          x === h ? { ...cell, duocKetLuanGioTheoSach: true as never } : cell,
+        );
+        const fakedScope = hour.map((cell, x) =>
+          x === h ? { ...cell, phamVi: 'CERTIFIED' as never } : cell,
+        );
+        expect(kiemTraGioLegacyTruocCongBo(fakedVerdict)).not.toEqual([]);
+        expect(kiemTraGioLegacyTruocCongBo(fakedScope)).not.toEqual([]);
+      }
+      expect(kiemTraGioLegacyTruocCongBo([...hour].reverse())).not.toEqual([]);
+      expect(kiemTraGioLegacyTruocCongBo(hour.slice(0, 11))).not.toEqual([]);
+    }
+    expect(checked).toBe(720);
+  });
+
   it('Ngũ Thử Độn tính đúng Can giờ', () => {
     expect(tinhCanChiGio(ThienCan.GIAP, DiaChi.TY)).toEqual({
       can: ThienCan.GIAP,
