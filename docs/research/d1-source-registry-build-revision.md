@@ -24,6 +24,8 @@ Hàm `taoPhienBanKhoNguonHiepKy` ở `apps/api/src/sources/hiep-ky-source-build-
 
 **D2.4 Q32 5 hàng kế tiếp (01/12/2026):** [Kỷ Tị–Quý Dậu, thêm 60 ô từ Việt Tập II và Hán WYG_031-4a..6a](d2-q32-next-five-hour-rows-source.md). Fingerprint gồm 12/60 hàng và 144/720 ô hẹp; 10 hàng đầu đã rà hai bản, 2 ô chênh chữ/mất Thần giờ Hán (Bính Dần/Tuất, Canh Ngọ/Dậu). Đếm **soDongGioQ32DaKhoaNguon=12**, **soOGioQ32DaKhoaNguon=144**, **soDongGioQ32DaRaSoatHaiBan=10**, **soOQ32Tiep5KhacChuThanHan=1**; quyền luận ngày/giờ vẫn false.
 
+**D2.4 Q32 hàng 11–15 (01/12/2026):** fingerprint đã thêm [Giáp Tuất–Mậu Dần, 60 ô giờ từ Việt Tập II in657–658 và Hán WYG_031-6a..8b](d2-q32-hours-11-15-source.md) có **một sai khác `旬陳`/Câu Trận** và ba ô tách chữ Hán. Đếm **soDongGioQ32DaKhoaNguon=17**, **soOGioQ32DaKhoaNguon=204**, **soDongGioQ32DaRaSoatHaiBan=15**, **soOQ32Ngay11Den15KhacChuThanHan=1**. Không sửa runtime hoặc mở quyền phán giờ.
+
 **D2.2/D4 Q5 母倉 (01/12/2026):** source revision bao gồm đúng chứng bản [“Sau Thổ vượng” / \`土王後\`](d2-q5-mau-thuong-after-earth-day-boundary.md), bốn tập Chi mùa và Tị/Ngọ; \`soNguonMauThuongQ5CoRanhNgayBiChan=1\`, \`soOracleNgayMauThuongQ5=0\`. Cổng startup kiểm chữ/nguồn/policy, **không** sửa factor legacy hoặc mở nguồn Q11.
 
 ## Sử dụng trong reader
