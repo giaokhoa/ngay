@@ -384,6 +384,55 @@ export function kiemTraViTriQuanSuQ4KhongThangHang(row: MenhDeNguonDaKhoaQ11Api)
   );
 }
 
+export interface ChiMuaMauThuongQ5Api {
+  maNguon: 'Q5:MAU_THUONG';
+  tenHan: '母倉';
+  tapViet: 1;
+  trangInViet: readonly [415, 416];
+  folioHan: 'WYG_005-26b..27a';
+  mua: 'XUAN' | 'HA' | 'THU' | 'DONG' | null;
+  chiTheoMuaNguonQ5: readonly string[];
+  chiRiengSauThoVuongNguonQ5: readonly ['TI', 'NGO'];
+  ketQuaViTriChiTheoMua: 'KHOP_DIEU_KIEN' | 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
+  ketQuaRanhSauThoVuong: 'CHUA_DU_CHUNG_CU';
+  ketQuaMenhDeNenQ11: 'CHUA_DU_CHUNG_CU';
+  duocKetLuanNgay: false;
+}
+
+/** Independent UI boundary: source Q5 SEASONAL operand != original Yi/Q10 day verdict. */
+export function kiemTraChiMuaMauThuongQ5KhongThangHang(row: MenhDeNguonDaKhoaQ11Api): boolean {
+  const proof = row.chiMuaNguonMauThuongQ5;
+  if (!proof) return true; // Pre-existing read-only source fixtures may lack optional operand.
+  const lookup: Readonly<Record<Exclude<ChiMuaMauThuongQ5Api['mua'], null>, readonly string[]>> = {
+    XUAN: ['HOI', 'TY'],
+    HA: ['DAN', 'MAO'],
+    THU: ['THIN', 'TUAT', 'SUU', 'MUI'],
+    DONG: ['THAN', 'DAU'],
+  };
+  return Boolean(
+    row.loai === 'YEU_TO' &&
+    row.chuHan === '母倉' &&
+    row.maYeuTo === 'MAU_THUONG' &&
+    row.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU' &&
+    proof.maNguon === 'Q5:MAU_THUONG' &&
+    proof.tenHan === '母倉' &&
+    proof.tapViet === 1 &&
+    JSON.stringify(proof.trangInViet) === '[415,416]' &&
+    proof.folioHan === 'WYG_005-26b..27a' &&
+    Array.isArray(proof.chiTheoMuaNguonQ5) &&
+    JSON.stringify(proof.chiTheoMuaNguonQ5) ===
+      JSON.stringify(proof.mua === null ? [] : lookup[proof.mua]) &&
+    JSON.stringify(proof.chiRiengSauThoVuongNguonQ5) === '["TI","NGO"]' &&
+    ['KHOP_DIEU_KIEN', 'KHONG_KHOP_DIEU_KIEN', 'CHUA_DU_CHUNG_CU'].includes(
+      proof.ketQuaViTriChiTheoMua,
+    ) &&
+    (proof.mua !== null || proof.ketQuaViTriChiTheoMua === 'CHUA_DU_CHUNG_CU') &&
+    proof.ketQuaRanhSauThoVuong === 'CHUA_DU_CHUNG_CU' &&
+    proof.ketQuaMenhDeNenQ11 === 'CHUA_DU_CHUNG_CU' &&
+    proof.duocKetLuanNgay === false,
+  );
+}
+
 export type MenhDeNguonDaKhoaQ11Api = (
   | { chuHan: string; loai: 'CHI_NGAY'; chi: string }
   | { chuHan: string; loai: 'CAN_NGAY'; can: string }
@@ -394,6 +443,8 @@ export type MenhDeNguonDaKhoaQ11Api = (
   ketQuaDieuKien: 'KHOP_DIEU_KIEN' | 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
   /** Independent Q4 position ONLY; never promotes military Q11 Yi. */
   viTriNguonQ4?: Readonly<ViTriQuanSuQ4Api>;
+  /** Source Q5 season-position only, not whole-day 母倉 or Q11 original Yi. */
+  chiMuaNguonMauThuongQ5?: Readonly<ChiMuaMauThuongQ5Api>;
 };
 
 export interface CauGhepNguonQ11Api {
@@ -1639,6 +1690,7 @@ function kiemTraTapMenhDeGoc(
       clause.chuHan !== e.chuHan ||
       clause.loai !== e.loai ||
       !kiemTraViTriQuanSuQ4KhongThangHang(clause) ||
+      !kiemTraChiMuaMauThuongQ5KhongThangHang(clause) ||
       !['KHOP_DIEU_KIEN', 'KHONG_KHOP_DIEU_KIEN', 'CHUA_DU_CHUNG_CU'].includes(
         clause.ketQuaDieuKien,
       )

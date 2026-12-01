@@ -81,6 +81,18 @@ export function ChungNhanNguonTronMucQ11({
                       : 'Chưa có oracle ngày ' + row.maDieuKienNguon) +
               ': ' +
               meaning[row.ketQuaDieuKien]}
+            {row.chiMuaNguonMauThuongQ5 ? (
+              <small>
+                {' · Chỉ vị trí Chi Mẫu Thương Q5 theo mùa ' +
+                  (row.chiMuaNguonMauThuongQ5.mua ?? 'chưa rõ mùa') +
+                  ': ' +
+                  meaning[row.chiMuaNguonMauThuongQ5.ketQuaViTriChiTheoMua] +
+                  ' (Việt Tập I tr.415–416, Hán WYG_005-26b..27a). '}
+                <strong>
+                  Chưa xác minh mốc “sau Thổ vượng” của Q5; KHÔNG phải Nên Q11 hay ngày tốt.
+                </strong>
+              </small>
+            ) : null}
             {row.viTriNguonQ4 ? (
               <small>
                 {' · Chỉ vị trí nguồn Q4: Trực ' +
