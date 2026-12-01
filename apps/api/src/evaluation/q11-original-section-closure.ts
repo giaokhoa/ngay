@@ -51,6 +51,7 @@ import { doiChieuTuongNhatNguonQ5 } from '../factors/q5-minister-day-original-so
 import { doiChieuLamNhatNguonQ6 } from '../factors/q6-lam-nhat-original-source';
 import { doiChieuBinhCatNguonQ6 } from '../factors/q6-binh-cat-original-military-source';
 import { doiChieuBinhCamNguonQ6Q10 } from '../factors/q6-binh-cam-q10-nonwaivable-military-ji';
+import { doiChieuDaiSatNguonQ6Q10 } from '../factors/q6-dai-sat-q10-original-military-ji';
 import {
   chungNhanViTriGocQ4ChoQuanSuQ11,
   type ViTriGocQuanSuQ4,
@@ -3803,6 +3804,22 @@ function chungNhanDieuKien(
         { loai: 'CHUA_KHOA', maDieuKienNguon: item.maDieuKienNguon },
         {},
       ),
+    };
+  }
+  if (
+    item.loai === 'CHUA_KHOA' &&
+    item.chuHan === '大煞' &&
+    item.maDieuKienNguon === 'Q11:MILITARY:大煞'
+  ) {
+    // Original Q6 12-month Dai Sat Ji; Q10 expressly keeps Ji with 德合
+    // and disallows 赦願 coexistence. Older nonmilitary Ji was DELETED.
+    return {
+      ...item,
+      ketQuaDieuKien: doiChieuDaiSatNguonQ6Q10(
+        context?.chiThangTheoTiet,
+        context?.canChiNgay?.chi,
+        context?.tietKhiDoiChiThangTrongNgay?.length === 0 ? true : undefined,
+      ).ketQuaDieuKien,
     };
   }
   if (
