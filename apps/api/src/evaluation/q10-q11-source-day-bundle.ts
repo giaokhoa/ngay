@@ -1,4 +1,8 @@
 import {
+  lapChungCuPhuChuThoVuongQ20Q31,
+  type ChungCuPhuChuThoVuongQ20Q31,
+} from './q11-after-earth-four-month-month-table';
+import {
   phuDinhVoLocNgoaiMuoUngVienQ5Q9,
   type ChungCuUngVienVoLocQ5Q9AmTinh,
 } from './q11-q5-q9-vo-loc-candidate-negative';
@@ -151,6 +155,10 @@ export interface BoChungCuQ10Q11TheoNgay {
   phuDinhNghiMuaVuQ11: readonly ChungCuPhuDinhNghiMuaVuQ11[];
   /** Q12 only proves an off-season NEGATIVE for §33 浴, never Ji-positive. */
   phuDinhPhucXaQ12: Readonly<ChungCuPhuDinhPhucXaQ12>;
+  /** All 12 Q20–31 month headers: four have AFTER-earth notes.
+   * Notes are NOT Q11 day-specific proof or Q10 balancing.
+   */
+  phuChuThoVuongNguyetBieu: Readonly<ChungCuPhuChuThoVuongQ20Q31>;
   /** Q5/Q9 ten Vô Lộc candidates: FALSE outside the ten, never positive calendar Ji. */
   voLocUngVienQ5Q9: Readonly<ChungCuUngVienVoLocQ5Q9AmTinh>;
   /** Q6/Q9 上朔 is a source-level 10-year-stem/day table, NEVER Q11 §2 complete. */
@@ -261,6 +269,10 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
     q10.ngay.chiThangTaiGiuaNgay,
     q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0,
   );
+  const phuChuThoVuongNguyetBieu = lapChungCuPhuChuThoVuongQ20Q31(
+    q10.ngay.chiThangTaiGiuaNgay,
+    q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0,
+  );
   const phuDinhPhucXaQ12 = phuDinhPhucXaNgoaiKhoangNguonQ12(ngayDanSu, muiGio, lich);
   const phuDinhKyPhaQ10 = phuDinhKySocHuyenVongNgoaiPhaNguonQ10Q11(ngayDanSu, muiGio);
   const voLocUngVienQ5Q9 = phuDinhVoLocNgoaiMuoUngVienQ5Q9(ngayDanSu, muiGio, canChiNgay);
@@ -294,6 +306,7 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
     khoangTietNguonQ11,
     phuDinhNghiMuaVuQ11,
     phuDinhPhucXaQ12,
+    phuChuThoVuongNguyetBieu,
     phuDinhKyPhaQ10,
     thuongSocQ6Q9,
     voLocUngVienQ5Q9,
