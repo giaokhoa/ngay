@@ -39,3 +39,5 @@ Kiểm thử độc lập bao gồm hai lần tạo revision ổn định, thay 
 **Q32 21–25 / 01-12-2026:** Fingerprint/boot source gate nhận thêm `NAM_DONG_21_25_Q32` (5 hàng/60 ô hẹp, Việt Tập II PDF664–665/in661–662; Hán WYG_031-10b..13a). Tổng **27 hàng/324 ô**, 25 hàng đầu Hán Việt đối chiếu. Hai ô Hán tách bố cục không được xem là đồng chữ liền; không mở full-day/day-hour verdict.
 
 **Q32 Kỷ Sửu–Quý Tị (01/12/2026):** Source fingerprint và bootstrap nhận `NAM_DONG_26_30_Q32`, khóa 60 chứng ô Việt PDF666–667/in663–664/Hán WYG_031-13a..15b. Thêm 7 五不, 3 Hán tách bố cục. Tổng **32/60 hàng, 384/720 ô hẹp, 30 hàng đầu đối chiếu song ngữ**, không suy full oracle hoặc giờ tốt.
+
+**Q32 ngày 31–35 (01/12/2026):** Registry build fingerprint và Nest startup thêm ledger `NAM_DONG_31_35_Q32` (Việt PDF668–669/in665–666, Hán 15a..17a). Đủ 60 ô hẹp, 5 五不, 4 Hán split, 1 thiếu Bảo Quang. Tổng **37/60 hàng, 444/720 ô**; không suy full-hour/civil-day oracle.

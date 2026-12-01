@@ -76,3 +76,7 @@ Các source vectors hiện production được khóa trong:
 ## Đối chiếu tiếp Kỷ Sửu–Quý Tị (01/12/2026)
 
 [Đã đọc Tập II PDF666–667/in663–664 và Hán WYG_031-13a..15b](d2-q32-hours-26-30-bilingual-source.md): thêm 60 ô Thần giờ + 7 Ngũ Bất Ngộ, 57 tên Hán viết liền / 3 tên tách bố cục. Tổng hiện tại **32/60 hàng, 384/720 ô hẹp**. Các mốc 27/324 và thấp hơn ở trên chỉ là lịch sử, không phải phạm vi oracle mới. Chưa có phép chọn giờ/ngày.
+
+## Giáp Ngọ–Mậu Tuất: sai khác Bảo Quang cần giữ (01/12/2026)
+
+[Bản Việt Tập II PDF668–669/in665–666 và Hán WYG_031-15a..17a](d2-q32-hours-31-35-bilingual-source.md): thêm 60 ô Thần giờ và 5 Ngũ Bất Ngộ; **55 tên Hán liền, 4 tách bố cục, 1 Giáp Ngọ–Sửu Việt ghi Bảo Quang mà Hán không ghi**. Tổng **37/60 hàng, 444/720 ô phạm vi hẹp**; 35 hàng đầu so Hán, không cấp phép chọn giờ/ngày.
