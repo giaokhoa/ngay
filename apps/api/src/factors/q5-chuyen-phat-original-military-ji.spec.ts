@@ -6,8 +6,8 @@ import { DungSuService } from '../activities/activities.service';
 import { TinhLichService } from '../calendar/calendar.service';
 import { congNgayDanSu } from '../calendar/civil-date';
 import { tinhNgayDanSuTaiMuiGio } from '../calendar/civil-date-timezone';
-import { DIA_CHI_THEO_THU_TU, DiaChi } from '../calendar/domain/earthly-branch';
-import { THIEN_CAN_THEO_THU_TU, ThienCan } from '../calendar/domain/heavenly-stem';
+import { DiaChi } from '../calendar/domain/earthly-branch';
+import { ThienCan } from '../calendar/domain/heavenly-stem';
 import { TietKhi } from '../calendar/domain/solar-term';
 import { tinhCanChiTheoChiSo } from '../calendar/sexagenary-day';
 import { TinhThoVuongService } from '../calendar/earth-reign.service';
@@ -213,7 +213,10 @@ describe('D4 Q5 寶義制專伐日 original 專/伐 twelve day CanChi sets, Q10 
           expect(leaf(b, n, name).ketQuaDieuKien).toBe(want);
           expect(b.q11.theoMuc[n - 1]!.chungNhanTronMenhDeNguon!.duocKetLuanNgay).toBe(false);
         }
-        if (want === 'KHOP_DIEU_KIEN') name === '專日' ? chuyen++ : phat++;
+        if (want === 'KHOP_DIEU_KIEN') {
+          if (name === '專日') chuyen++;
+          else phat++;
+        }
       }
     }
     expect(chuyen).toBeGreaterThan(0);
