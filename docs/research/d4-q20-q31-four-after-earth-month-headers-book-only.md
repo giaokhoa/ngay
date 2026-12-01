@@ -26,3 +26,5 @@ Kiểm thử trực tiếp: 12 SHA nguyên Hán + 4 ảnh Việt tự chép, 12 
 ## Tiến độ và điều kiện gỡ blocker
 
 **73/73** văn bản Q11 đã đối chiếu. Trên **ngày mẫu 29/11/2026**, **56/73** mục có đủ mệnh đề nguồn ngày, còn **3 nhóm/17 lá UNKNOWN**; việc ghim bốn đầu Nguyệt biểu **chưa tăng số 56** vì thiếu ranh ngày. **Q10 0/31** phép cân/ngoại lệ toàn ngày, không có kết luận tuyển trạch. Cần chứng nguồn chính xác **định nghĩa ngày bắt đầu và kết thúc 土王用事後**, cách xử lý giao tiết và **hai dòng Mẫu Thương bị lược ở Việt tháng 9/12 cùng sai khác 己/巳 Hán tháng chín** để tiếp tục [#377](https://github.com/giaokhoa/ngay/issues/377). Q10 [#388](https://github.com/giaokhoa/ngay/issues/388), CI GitHub disabled_manually [#381](https://github.com/giaokhoa/ngay/issues/381) vẫn chặn.
+
+**HIỂN THỊ NGUỒN CÔNG KHAI (PR stack D8):** [Bộ chứng thư theo ngày đã được chiếu ra API + Web cùng một Q10/Q11 snapshot](d8-q20-q31-four-month-public-source-discrepancy.md), diễn đạt minh bạch rằng Việt Q28/Q31 **không in cả dòng** Mẫu thương, không được gọi là `Tị Ngọ` của hai bản. Khi giao tiết đổi chi tháng thì chỉ hiển thị UNKNOWN; không biến ghi chú thành ngày Kị/Ngày tốt.

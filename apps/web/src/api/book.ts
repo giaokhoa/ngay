@@ -683,6 +683,174 @@ export interface QuanHeCanChiNguonPC09PC11Api {
 }
 
 /** Proof only that a seasonal Yi CANNOT match when a necessary predicate fails. */
+/** Q20–31 source audit only: MONTH HEADER presence, never dated Q11 Ji. */
+export interface PhuChuThoVuongNguyetBieuApi {
+  chiThangTheoTiet: string;
+  soThangTrongNguyetBieu: number | null;
+  coGhiChuTrongDauThang:
+    'CO_GHI_CHU_O_THANG' | 'KHONG_CO_GHI_CHU_O_DAU_THANG' | 'CHUA_XAC_DINH_CA_NGAY_GIAO_TIET';
+  ghiChuNguon: {
+    soThang: number;
+    chiThangTheoTiet: string;
+    quyen: number;
+    han: string;
+    vietTrangIn: number;
+    vietTrangPdf: number;
+    chuHan: string;
+    mauThuongBanHan: string;
+    /** Null means the ENTIRE Mother Storehouse line is absent in Vietnamese. */
+    mauThuongBanViet: 'Tị, Ngọ' | null;
+  } | null;
+  saiKhacNguonMauThuong:
+    | 'HAN_Q28_KY_NGO_VIET_THIEU_MAU_THUONG_GLYPH_KHAC'
+    | 'HAN_Q31_TY_NGO_VIET_THIEU_DONG_MAU_THUONG'
+    | 'KHONG_CO_SAI_KHAC_DA_BIET'
+    | 'KHONG_THE_XET_KHI_GIAO_TIET';
+  ketQuaMenhDeQ11ThoVuongDungSuHau: 'CHUA_DU_CHUNG_CU';
+  duocPhepGanKyTuTaoDongTho: false;
+  duocPhepGanMauThuongQ5: false;
+  duocKetLuanNgay: false;
+}
+
+const THANG_HAN_VIET_Q20_Q31 = {
+  DAN: 1,
+  MAO: 2,
+  THIN: 3,
+  TI: 4,
+  NGO: 5,
+  MUI: 6,
+  THAN: 7,
+  DAU: 8,
+  TUAT: 9,
+  HOI: 10,
+  TY: 11,
+  SUU: 12,
+} as const;
+
+/**
+ * These FOUR expected source lines were independently transcribed from
+ * the pinned original Hán WYG Q21/Q24/Q27/Q30 and user's exact Vietnamese
+ * scan p368/453/538/625 (Tập II). No OCR or inferred missing translation.
+ * Original month NINE Hán 己 is intentionally NOT auto-corrected to 巳.
+ */
+const BON_GHI_CHU_THO_VUONG_HAN_VIET = {
+  3: {
+    soThang: 3,
+    chiThangTheoTiet: 'THIN',
+    quyen: 22,
+    han: 'WYG_021-2b',
+    vietTrangIn: 367,
+    vietTrangPdf: 368,
+    chuHan: '土王用事後忌修造動土巳午日添母倉',
+    mauThuongBanHan: '巳午',
+    mauThuongBanViet: 'Tị, Ngọ',
+  },
+  6: {
+    soThang: 6,
+    chiThangTheoTiet: 'MUI',
+    quyen: 25,
+    han: 'WYG_024-2b',
+    vietTrangIn: 451,
+    vietTrangPdf: 453,
+    chuHan: '土王用事後忌修造動土巳午日添母倉',
+    mauThuongBanHan: '巳午',
+    mauThuongBanViet: 'Tị, Ngọ',
+  },
+  9: {
+    soThang: 9,
+    chiThangTheoTiet: 'TUAT',
+    quyen: 28,
+    han: 'WYG_027-2a',
+    vietTrangIn: 535,
+    vietTrangPdf: 538,
+    chuHan: '土王用事後忌修造動土己午日添母倉',
+    mauThuongBanHan: '己午',
+    mauThuongBanViet: null,
+  },
+  12: {
+    soThang: 12,
+    chiThangTheoTiet: 'SUU',
+    quyen: 31,
+    han: 'WYG_030-2b',
+    vietTrangIn: 622,
+    vietTrangPdf: 625,
+    chuHan: '土王用事後忌修造動土巳午日添母倉',
+    mauThuongBanHan: '巳午',
+    mauThuongBanViet: null,
+  },
+} as const;
+
+/** Client verifies textual identity, source omissions, and ONLY false flags.
+ * The server's stronger consistency gate verifies solar-Jie day↔month.
+ * Client must NOT create its own calendar/month clock to decide Kị.
+ */
+export function kiemTraPhuChuThoVuongNguyetBieuQ20Q31(
+  value: unknown,
+): value is PhuChuThoVuongNguyetBieuApi {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+  const obj = value as Record<string, unknown>;
+  const keys = [
+    'chiThangTheoTiet',
+    'soThangTrongNguyetBieu',
+    'coGhiChuTrongDauThang',
+    'ghiChuNguon',
+    'saiKhacNguonMauThuong',
+    'ketQuaMenhDeQ11ThoVuongDungSuHau',
+    'duocPhepGanKyTuTaoDongTho',
+    'duocPhepGanMauThuongQ5',
+    'duocKetLuanNgay',
+  ];
+  if (
+    Object.keys(obj).length !== keys.length ||
+    keys.some((key) => !Object.hasOwn(obj, key)) ||
+    obj.ketQuaMenhDeQ11ThoVuongDungSuHau !== 'CHUA_DU_CHUNG_CU' ||
+    obj.duocPhepGanKyTuTaoDongTho !== false ||
+    obj.duocPhepGanMauThuongQ5 !== false ||
+    obj.duocKetLuanNgay !== false
+  )
+    return false;
+  const n = THANG_HAN_VIET_Q20_Q31[obj.chiThangTheoTiet as keyof typeof THANG_HAN_VIET_Q20_Q31];
+  if (!n) return false;
+  if (obj.coGhiChuTrongDauThang === 'CHUA_XAC_DINH_CA_NGAY_GIAO_TIET') {
+    return (
+      obj.soThangTrongNguyetBieu === null &&
+      obj.ghiChuNguon === null &&
+      obj.saiKhacNguonMauThuong === 'KHONG_THE_XET_KHI_GIAO_TIET'
+    );
+  }
+  const note = BON_GHI_CHU_THO_VUONG_HAN_VIET[n as keyof typeof BON_GHI_CHU_THO_VUONG_HAN_VIET];
+  if (obj.soThangTrongNguyetBieu !== n) return false;
+  if (!note) {
+    return (
+      obj.coGhiChuTrongDauThang === 'KHONG_CO_GHI_CHU_O_DAU_THANG' &&
+      obj.ghiChuNguon === null &&
+      obj.saiKhacNguonMauThuong === 'KHONG_CO_SAI_KHAC_DA_BIET'
+    );
+  }
+  if (
+    obj.coGhiChuTrongDauThang !== 'CO_GHI_CHU_O_THANG' ||
+    !obj.ghiChuNguon ||
+    typeof obj.ghiChuNguon !== 'object' ||
+    Array.isArray(obj.ghiChuNguon)
+  )
+    return false;
+  const noteFromServer = obj.ghiChuNguon as Record<string, unknown>;
+  const noteEntries = Object.entries(note);
+  if (
+    Object.keys(noteFromServer).length !== noteEntries.length ||
+    noteEntries.some(([k, v]) => noteFromServer[k] !== v)
+  )
+    return false;
+  return (
+    obj.saiKhacNguonMauThuong ===
+    (n === 9
+      ? 'HAN_Q28_KY_NGO_VIET_THIEU_MAU_THUONG_GLYPH_KHAC'
+      : n === 12
+        ? 'HAN_Q31_TY_NGO_VIET_THIEU_DONG_MAU_THUONG'
+        : 'KHONG_CO_SAI_KHAC_DA_BIET')
+  );
+}
+
 /** Q5 母倉: source-day-boundary reason from ONE shared Q1/Q11 bundle. */
 export interface RanhMauThuongQ5Api {
   ngay: string;
@@ -1036,6 +1204,8 @@ export interface ChungCuNgayQ11Api {
     duocKetLuanNgay: false;
   }[];
   soMucChuaCoCrosswalk: number;
+  /** Presence-only original month-header note, NEVER a source-day Ji. */
+  phuChuThoVuongNguyetBieu?: PhuChuThoVuongNguyetBieuApi;
   chiTietMucDaChon:
     | (MucChungCuTheoNgayQ11Api & {
         nenNguonTungRule: readonly ChungCuNguonRuleCongKhaiQ11Api[];
@@ -2406,6 +2576,8 @@ export async function layChungCuNguonQ11TheoNgay(
     result.phamVi !== 'CHUNG_CU_NGUON_GOC_Q11_CHUA_PHO_CHU_Q10' ||
     result.trangThaiKetLuan !== 'CHUA_DU_CHUNG_CU_KET_LUAN_THEO_SACH' ||
     result.duocKetLuanNgay !== false ||
+    (result.phuChuThoVuongNguyetBieu !== undefined &&
+      !kiemTraPhuChuThoVuongNguyetBieuQ20Q31(result.phuChuThoVuongNguyetBieu)) ||
     !Array.isArray(result.mucCoChungCuTungRule) ||
     !Array.isArray(result.lienHeNgayCanChiQ10Q11) ||
     !kiemTraQuanHePC09PC11(result.lienHeNgayCanChiQ10Q11) ||
