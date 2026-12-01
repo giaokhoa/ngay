@@ -1,3 +1,5 @@
+> **D9 43 ROUTES CHỈ TẢI KHI MỞ:** [Route.lazy cho 38 nghiệp vụ + 5 điều hướng, giữ nguồn/nghiệp vụ nguyên vẹn và kiểm AST module/export thực](research/d9-lazy-43-routes-source-safe-build.md). Giảm JS entry Vite 511,91→329,34 kB; gzip 152,28→103,55 kB; không phải LCP thực đo, không phải oracle chọn ngày. **D9 PARTIAL / D4 0/31**.
+
 # Research Index
 
 > **D6 PARITY REGISTRY Q11 THẬT VỚI 38 ROUTES:** [Dùng 73 mục gốc API và 38 URL frontend, không phải fixture giả](research/d6-real-backend-q11-catalog-parity.md). 3 test, 35 mục chưa vertical vẫn source-only; chưa migrate evaluator và **D6 Gate CHƯA ĐẠT**.
