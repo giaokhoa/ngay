@@ -22,3 +22,5 @@
 ## Điều KHÔNG được nâng trạng thái
 
 Bản chất các mệnh đề Quân sự Q11 §20–22 **vẫn chưa có full source-dated Yi/Ji** do nhiều factor và ngữ cảnh chưa chứng minh. Nguồn Q4 theo Trực chỉ là **chứng cứ một toán hạng**; không thể cấp `KHOP_DIEU_KIEN` cho lời Nên quân sự, không thay thế `兵吉` bằng `兵福`, không mở tuyển chọn ngày hoặc giờ. Quyển 10 **0/31 full-day balancing oracle**, D4 **PARTIAL**.
+
+**Bổ sung 01/12/2026:** [Binh Cát 兵吉 thuộc phép lịch riêng Q6 12×4](d4-q6-binh-cat-four-branches-three-military-yi.md) nay đã có source-day predicate cho ba lá Nghi Q11; Binh Phúc 兵福 và Binh Bảo 兵寶 Q4 vẫn chỉ có **vị trí** cần ngữ cảnh hướng/quân địch, không được đồng nhất. Những câu trong báo cáo cũ nói “Binh Cát UNKNOWN” nay chỉ đúng **ngày giao Jie/thiếu tháng**, không đúng ngày ổn định. Không có kết luận quân sự Q10.

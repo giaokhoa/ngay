@@ -44,6 +44,22 @@ const jie = [
   TietKhi.DAI_TUYET,
   TietKhi.TIEU_HAN,
 ];
+/** Independent Vietnamese T1 printed p504–505 / Hán Q6 WYG_006-28b..
+ * 29a original 12×4 table; NOT the Q4 military officer aliases. */
+const BINH_CAT_MONTH: Readonly<Record<DiaChi, readonly DiaChi[]>> = {
+  [DiaChi.DAN]: [DiaChi.TY, DiaChi.SUU, DiaChi.DAN, DiaChi.MAO],
+  [DiaChi.MAO]: [DiaChi.HOI, DiaChi.TY, DiaChi.SUU, DiaChi.DAN],
+  [DiaChi.THIN]: [DiaChi.TUAT, DiaChi.HOI, DiaChi.TY, DiaChi.SUU],
+  [DiaChi.TI]: [DiaChi.DAU, DiaChi.TUAT, DiaChi.HOI, DiaChi.TY],
+  [DiaChi.NGO]: [DiaChi.THAN, DiaChi.DAU, DiaChi.TUAT, DiaChi.HOI],
+  [DiaChi.MUI]: [DiaChi.MUI, DiaChi.THAN, DiaChi.DAU, DiaChi.TUAT],
+  [DiaChi.THAN]: [DiaChi.NGO, DiaChi.MUI, DiaChi.THAN, DiaChi.DAU],
+  [DiaChi.DAU]: [DiaChi.TI, DiaChi.NGO, DiaChi.MUI, DiaChi.THAN],
+  [DiaChi.TUAT]: [DiaChi.THIN, DiaChi.TI, DiaChi.NGO, DiaChi.MUI],
+  [DiaChi.HOI]: [DiaChi.MAO, DiaChi.THIN, DiaChi.TI, DiaChi.NGO],
+  [DiaChi.TY]: [DiaChi.DAN, DiaChi.MAO, DiaChi.THIN, DiaChi.TI],
+  [DiaChi.SUU]: [DiaChi.SUU, DiaChi.DAN, DiaChi.MAO, DiaChi.THIN],
+};
 const baseYi = [
   '天徳',
   '月徳',
@@ -243,6 +259,14 @@ describe('D4 original Q11 §§20/21/22 frontier, generals and deployment: exact 
                 ? DiaChi.THIN
                 : DiaChi.MUI;
           expect(at('四擊')).toBe(truth(pair.chi === season));
+          expect(proof.cacMenhDeNen.find((x) => x.chuHan === '兵吉')?.ketQuaDieuKien).toBe(
+            truth(BINH_CAT_MONTH[month].includes(pair.chi)),
+          );
+          expect(
+            proof.cacMenhDeNen
+              .filter((x) => ['兵福', '兵寶'].includes(x.chuHan))
+              .every((x) => x.ketQuaDieuKien === unknown),
+          ).toBe(true);
           expect(
             proof.cacMenhDeKy
               .filter((x) => militaryUnknown.includes(x.chuHan))
@@ -276,6 +300,11 @@ describe('D4 original Q11 §§20/21/22 frontier, generals and deployment: exact 
         expect(r.nenCoChungCu).toEqual([]);
         expect(r.kyCoChungCu).toEqual([]);
         expect(proof.cacMenhDeNen).toHaveLength(c.yiNames.length);
+        expect(proof.cacMenhDeNen.find((x) => x.chuHan === '兵吉')?.ketQuaDieuKien).toBe(
+          b.q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0
+            ? unknown
+            : truth(BINH_CAT_MONTH[b.q10.ngay.chiThangTaiGiuaNgay].includes(canChi.chi)),
+        );
         expect(proof.cacMenhDeKy).toHaveLength(c.jiNames.length);
         expect(
           proof.cacMenhDeKy
@@ -315,6 +344,10 @@ describe('D4 original Q11 §§20/21/22 frontier, generals and deployment: exact 
         for (const c of cases) {
           const proof = row(b, c.n).chungNhanTronMenhDeNguon!;
           for (const name of ['月破', '平日', '死神', '收日', '劫煞', '月煞', '死氣', '四擊']) {
+            // Q6 兵吉's four day branches depend on the complete Jie-month.
+            expect(proof.cacMenhDeNen.find((x) => x.chuHan === '兵吉')?.ketQuaDieuKien).toBe(
+              unknown,
+            );
             expect(proof.cacMenhDeKy.find((x) => x.chuHan === name)?.ketQuaDieuKien).toBe(unknown);
           }
           expect(proof.daKhoaToanBoMucQ11TrongNgay).toBe(false);
@@ -372,6 +405,11 @@ describe('D4 original Q11 §§20/21/22 frontier, generals and deployment: exact 
     });
     for (const c of cases) {
       for (const poison of [
+        (x: ReturnType<typeof bundle>) => {
+          x.q11.theoMuc[c.n - 1]!.chungNhanTronMenhDeNguon!.cacMenhDeNen.find(
+            (t) => t.chuHan === '兵吉',
+          )!.ketQuaDieuKien = 'CHUA_DU_CHUNG_CU';
+        },
         (x: ReturnType<typeof bundle>) => {
           x.q11.theoMuc[c.n - 1]!.chungNhanTronMenhDeNguon!.cacMenhDeKy.find(
             (t) => t.chuHan === '兵禁',

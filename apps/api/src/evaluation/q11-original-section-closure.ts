@@ -49,6 +49,7 @@ import { doiChieuThuNhatHieuDinhQ5 } from '../factors/q5-guard-day-corrected-sou
 import { doiChieuQuanNhatKhongDaoQ5 } from '../factors/q5-official-day-source';
 import { doiChieuTuongNhatNguonQ5 } from '../factors/q5-minister-day-original-source';
 import { doiChieuLamNhatNguonQ6 } from '../factors/q6-lam-nhat-original-source';
+import { doiChieuBinhCatNguonQ6 } from '../factors/q6-binh-cat-original-military-source';
 import {
   chungNhanViTriGocQ4ChoQuanSuQ11,
   type ViTriGocQuanSuQ4,
@@ -219,7 +220,7 @@ const NGUON_KY_QUAN_SU_Q11: readonly MenhDeGocQ11[] = Object.freeze([
   { chuHan: '伐日', loai: 'CHUA_KHOA', maDieuKienNguon: 'Q11:MILITARY:伐日' },
 ]);
 
-/** §20 source Yi list. 守日 and 兵吉 lack a verified day oracle;
+/** §20 source Yi list. 守日/兵吉 now have narrow Q5/Q6 source membership;
  * 兵福/兵寶 Q4 建/除 aliases are not silently promoted from Q10 use
  * without an independently checked clause predicate. */
 const NGUON_NEN_QUAN_SU_20_Q11: readonly MenhDeGocQ11[] = Object.freeze([
@@ -3801,6 +3802,22 @@ function chungNhanDieuKien(
         { loai: 'CHUA_KHOA', maDieuKienNguon: item.maDieuKienNguon },
         {},
       ),
+    };
+  }
+  if (
+    item.loai === 'CHUA_KHOA' &&
+    item.chuHan === '兵吉' &&
+    item.maDieuKienNguon === 'Q11:MILITARY:兵吉'
+  ) {
+    // Source Q6 original 12 months × 4 positions per month, NOT
+    // Q4 兵福/兵寶 officer aliases and NEVER an approved troop/date Yi.
+    return {
+      ...item,
+      ketQuaDieuKien: doiChieuBinhCatNguonQ6(
+        context?.chiThangTheoTiet,
+        context?.canChiNgay?.chi,
+        context?.tietKhiDoiChiThangTrongNgay?.length === 0 ? true : undefined,
+      ).ketQuaDieuKien,
     };
   }
   if (
