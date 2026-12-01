@@ -3956,6 +3956,41 @@ function chungNhanDieuKien(
       ).ketQuaDieuKien,
     };
   }
+  if (item.loai === 'CHUA_KHOA' && item.maDieuKienNguon === 'Q11:SECTION_08:SCOPED_YI') {
+    // Q11 WYG_011-8a / Việt Tập I in846 (PDF853):
+    // 官日守日相日止宜襲爵受封. The Yi belongs ONLY to the
+    // subactivity 襲爵受封; not a general source Yi for 施恩封拜.
+    // All three Q5 dates being demonstrably ABSENT disproves only
+    // this one scoped Yi, without opening any positive entitlement.
+    const sourceId = 'Q11:SECTION_08';
+    const original = layNguyenVanHanMucQ11(sourceId);
+    const scopes = layCauNguonCoPhamViQ11(sourceId);
+    if (
+      item.chuHan !== '官日守日相日止宜襲爵受封' ||
+      original?.nenHan !==
+        '宜天徳月徳天徳合月徳合天赦天願月恩四相時徳王日建日吉期天喜開日官日守日相日止宜襲爵受封' ||
+      scopes.length !== 1 ||
+      scopes[0]?.chuHanNguon !== '止宜襲爵受封' ||
+      scopes[0]?.tenViecConHan !== '襲爵受封' ||
+      scopes[0]?.phiaVanBanHan !== 'YI'
+    ) {
+      throw new Error('Q11 §8 câu Nghi riêng việc tập tước/thụ phong bị đổi nguồn');
+    }
+    const month = context?.chiThangTheoTiet;
+    const day = context?.canChiNgay?.chi;
+    const stable = context?.tietKhiDoiChiThangTrongNgay?.length === 0 ? true : undefined;
+    const threeOriginalQ5 = [
+      doiChieuQuanNhatKhongDaoQ5(month, day, stable).ketQuaDieuKien,
+      doiChieuThuNhatHieuDinhQ5(month, day, stable).ketQuaDieuKien,
+      doiChieuTuongNhatNguonQ5(month, day, stable).ketQuaDieuKien,
+    ];
+    return {
+      ...item,
+      ketQuaDieuKien: threeOriginalQ5.every((result) => result === 'KHONG_KHOP_DIEU_KIEN')
+        ? 'KHONG_KHOP_DIEU_KIEN'
+        : 'CHUA_DU_CHUNG_CU',
+    };
+  }
   if (
     item.loai === 'CHUA_KHOA' &&
     (item.maDieuKienNguon === 'Q11:SECTION_09:JOINED_YI' ||
