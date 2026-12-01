@@ -47,6 +47,10 @@ describe('D4 Q10 PC29–31 source candidates, never a final Yi/Ji annotation', (
       const expected = expectedPC31.find((x) => x[0] === can && x[1] === chi)?.[2] ?? [];
       const result = doiChieuUngVienNguonPC29PC31TheoNgay(date, DiaChi.DAN, chi, false);
       expect(result.pc31.cacCapChiTrungCanChiNgay).toEqual(expected);
+      expect(result.pc31.cacCapChiTrungCanChiNgayTrongCaHaiBan).toEqual(
+        expected.filter((han) => han !== '七月戊申'),
+      );
+      expect(result.pc31.saiKhacVietHan).toBe('VIET_7_CAP_THIEU_THANG_BAY_MAU_THAN_HAN_8_CAP');
       expected.forEach((han) => matched.add(han));
       expect(result.pc31.vanTuNguyenBan).toBe('九月辛夘');
       expect(result.pc31.thangAm).toBe('CHUA_CO_CHUNG_CU_THANG_AM_VA_THANG_NHUAN');

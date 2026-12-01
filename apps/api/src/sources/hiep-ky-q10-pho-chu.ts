@@ -286,10 +286,29 @@ export const DIEU_LE_PHO_CHU_Q10: readonly DieuLePhoChuQ10[] = [
     ma: 'Q10:PHO_CHU_31',
     trangViet: 837,
     trangHan: ['77a'],
+    saiKhacIds: ['Q10_PHO_CHU_PC31_VIET_THIEU_THANG_BAY_MAU_THAN'],
     loai: 'NGAY_NGOAI_LE',
     nguyenVanHan:
       '二月甲戌四月丙申六月甲子七月戊申八月庚辰九月辛夘十月甲子十二月甲子徳合與赦願所㑹之辰諸事不忌',
   },
+];
+
+/** EXACT seven pairs transcribed from VIETNAMESE Tập I printed p837/PDF844.
+ * Hán has an eighth pair 七月戊申, missing from THIS Vietnamese paragraph.
+ * Pair crosswalk is a SOURCE inventory, never an inferred date-selection rule.
+ */
+export const CAP_NGAY_PC31_BAN_VIET: readonly {
+  soThang: number;
+  chuViet: string;
+  doiChieuHan: string;
+}[] = [
+  { soThang: 2, chuViet: 'Tháng hai: Giáp tuất', doiChieuHan: '二月甲戌' },
+  { soThang: 4, chuViet: 'tháng tư: Bính thân', doiChieuHan: '四月丙申' },
+  { soThang: 6, chuViet: 'tháng sáu: Giáp tý', doiChieuHan: '六月甲子' },
+  { soThang: 8, chuViet: 'tháng tám: Canh thìn', doiChieuHan: '八月庚辰' },
+  { soThang: 9, chuViet: 'tháng chín: Tân mão', doiChieuHan: '九月辛夘' },
+  { soThang: 10, chuViet: 'tháng mười: Giáp tý', doiChieuHan: '十月甲子' },
+  { soThang: 12, chuViet: 'tháng chạp: Giáp tý', doiChieuHan: '十二月甲子' },
 ];
 
 /** Quy ước tác dụng trình bày: không dùng như phép chọn ngày trước source-lock. */
@@ -435,13 +454,14 @@ export const LIEN_THONG_DUNG_SU_Q10: readonly LienThongDungSuQ10[] = [
 export const MUC_NGUON_PHO_CHU_Q10: readonly MucNguonHiepKy[] = DIEU_LE_PHO_CHU_Q10.map(
   (dieuLe): MucNguonHiepKy => {
     const biLuocViet = dieuLe.banDichViet === 'BI_LUOC_KHOAN';
+    const thieuCapPC31 = dieuLe.so === 31;
     return {
       ma: dieuLe.ma,
       quyen: 10,
       tenHan: `鋪註條例·第${dieuLe.so}款`,
       tenViet: `Điều lệ phô chú, khoản ${dieuLe.so}`,
       vaiTro: 'QUY_TAC_NGHI_KI',
-      trangThai: biLuocViet ? 'BI_CHAN_NGUON' : 'DA_DOI_CHIEU_VIET_HAN',
+      trangThai: biLuocViet || thieuCapPC31 ? 'BI_CHAN_NGUON' : 'DA_DOI_CHIEU_VIET_HAN',
       ...(biLuocViet
         ? {
             saiKhacIds: dieuLe.saiKhacIds ?? [],
@@ -449,7 +469,13 @@ export const MUC_NGUON_PHO_CHU_Q10: readonly MucNguonHiepKy[] = DIEU_LE_PHO_CHU_
               'Khoản chỉ tìm thấy trong Hán; bản Việt Tập I p837 lược câu gốc, ' +
               'chưa có kiểm chứng ngữ nghĩa chuyên Kị PC23 để kích hoạt runtime',
           }
-        : {}),
+        : thieuCapPC31
+          ? {
+              saiKhacIds: dieuLe.saiKhacIds ?? [],
+              lyDoChan:
+                'Bản Hán Q10 PC31 tám cặp; Việt Tập I p837/PDF844 lược cặp tháng bảy Mậu Thân, chỉ bảy cặp. Chưa có oracle đồng hội Đức Hợp/Xá/Nguyện.',
+            }
+          : {}),
       thamChieu: [
         // A nearby Vietnamese PAGE is not a verified per-CLAUSE reference.
         ...(!biLuocViet
@@ -501,7 +527,25 @@ export function kiemTraMaTranPhoChuQ10(): readonly string[] {
     ) {
       loi.push('PC23 phải khóa sai khác Việt-Hán và chặn nguồn dịch thiếu');
     }
+    if (
+      dieuLe.so === 31 &&
+      (dieuLe.saiKhacIds?.length !== 1 ||
+        dieuLe.saiKhacIds[0] !== 'Q10_PHO_CHU_PC31_VIET_THIEU_THANG_BAY_MAU_THAN' ||
+        CAP_NGAY_PC31_BAN_VIET.length !== 7 ||
+        CAP_NGAY_PC31_BAN_VIET.some((x) => x.soThang === 7) ||
+        CAP_NGAY_PC31_BAN_VIET.map((x) => x.soThang).join(',') !== '2,4,6,8,9,10,12' ||
+        !dieuLe.nguyenVanHan.includes('六月甲子七月戊申八月庚辰'))
+    )
+      loi.push('PC31 phải giữ bất đồng 7 cặp Việt/8 cặp Hán, thiếu tháng bảy Mậu Thân');
     const mucNguon = MUC_NGUON_PHO_CHU_Q10[i];
+    if (
+      dieuLe.so === 31 &&
+      (mucNguon?.trangThai !== 'BI_CHAN_NGUON' ||
+        mucNguon.saiKhacIds?.[0] !== 'Q10_PHO_CHU_PC31_VIET_THIEU_THANG_BAY_MAU_THAN' ||
+        !mucNguon.lyDoChan?.includes('tháng bảy') ||
+        mucNguon.thamChieu.length !== 2)
+    )
+      loi.push('PC31 không được công bố là đã khóa hai bản hoặc bỏ mismatch ở khoản 31');
     if (
       dieuLe.so === 23 &&
       (mucNguon?.trangThai !== 'BI_CHAN_NGUON' ||

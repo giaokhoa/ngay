@@ -19,6 +19,16 @@ export interface SaiKhacNguonHan {
 
 export const SAI_KHAC_NGUON_HAN: readonly SaiKhacNguonHan[] = [
   {
+    ma: 'Q10_PHO_CHU_PC31_VIET_THIEU_THANG_BAY_MAU_THAN',
+    loai: 'VIET_HAN_NOI_DUNG',
+    quyen: 10,
+    muc: '鋪註條例・第31款',
+    anchorHan: 'KR3g0051_WYG_010-77a',
+    moTa: 'Hán Q10 PC31 có tám cặp, gồm 七月戊申 (tháng bảy Mậu Thân). Bản Việt Tập I trang in 837/PDF 844 có BẢY cặp: tháng hai Giáp Tuất, tư Bính Thân, sáu Giáp Tý, tám Canh Thìn, chín Tân Mão, mười Giáp Tý, chạp Giáp Tý; nhảy thẳng tháng sáu sang tháng tám. Trang kế tiếp in 838/PDF 845 đã sang Gợi ý; không có cặp tháng bảy ở trang tiếp theo.',
+    chinhSachProduction:
+      'Giữ cả hai bản nguyên dạng và ghi sai khác cấp từng cặp; không bịa bản dịch cho 七月戊申, không lấy 8 cặp Hán làm 8 cặp chung Việt/Hán, KHÔNG cấp ngoại lệ xóa Kị Q10 PC31 (cả phép đồng hội Đức Hợp/Xá/Nguyện chưa chứng).',
+  },
+  {
     ma: 'Q10_PHO_CHU_PC23_VIET_OMISSION',
     loai: 'VIET_HAN_NOI_DUNG',
     quyen: 10,

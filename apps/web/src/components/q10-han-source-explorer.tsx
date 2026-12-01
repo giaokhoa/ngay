@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 
 import { layNguyenVanHanQ10 } from '../api/book';
-import type { NguyenVanHanQ10Api, SaiKhacPhoChuPC23Api } from '../api/book';
+import type { NguyenVanHanQ10Api, SaiKhacPhoChuPC23Api, SaiKhacPhoChuPC31Api } from '../api/book';
 
 /** Safe replay of the ONE actual Q10 PC23 bilingual omission. No fabricated Vietnamese rule. */
 export function ChungCuSaiKhacPhoChuPC23({ saiKhac }: { saiKhac: SaiKhacPhoChuPC23Api }) {
@@ -22,6 +22,25 @@ export function ChungCuSaiKhacPhoChuPC23({ saiKhac }: { saiKhac: SaiKhacPhoChuPC
         Câu Hán về <span lang="zh-Hant">開倉庫出貨財</span> và <span lang="zh-Hant">專忌</span> phải
         được nghiên cứu riêng trước khi phô chú.{' '}
         <strong>Không kích hoạt quy tắc hoặc kết luận ngày.</strong>
+      </p>
+    </div>
+  );
+}
+
+/** Verbatim Q10 PC31: Hán has eight, Việt p837 only seven month×CanChi pairs. */
+export function ChungCuSaiKhacPhoChuPC31({ saiKhac }: { saiKhac: SaiKhacPhoChuPC31Api }) {
+  return (
+    <div role="note">
+      <strong>Sai khác nguyên thư: bản Hán có tám cặp, bản Việt chỉ bảy cặp.</strong>
+      <p>
+        Hán {saiKhac.anchorHan}: có <span lang="zh-Hant">{saiKhac.capThieuChinhXac}</span> (tháng
+        bảy Mậu Thân). Việt Tập {saiKhac.tapVietKhaoSat} trang in {saiKhac.trangInVietDaKhaoSat[0]}{' '}
+        (PDF {saiKhac.trangPdfVietDaKhaoSat[0]}) chuyển thẳng từ tháng sáu Giáp Tý sang tháng tám
+        Canh Thìn; trang tiếp theo là Gợi ý.
+      </p>
+      <p>
+        <strong>Không tự bổ sung vào bản Việt, không kết luận “mọi việc không Kị”.</strong>
+        Chưa giải riêng phép Đức Hợp cùng Xá/Nguyện hội và phép cân cát–hung.
       </p>
     </div>
   );
@@ -66,7 +85,8 @@ export function TraNguyenVanHanQ10() {
       <p>
         Đây là <strong>chữ Hán của điều lệ cân và ghi Nên/Kị</strong>, không phải 31 phép chọn ngày
         đã có oracle. Bản Việt Tập I trang 835–837 dùng để định vị; riêng khoản 23 bị lược trong bản
-        Việt và <strong>chưa đủ nguồn song bản</strong>.
+        Việt; khoản 31 bản Việt lược cặp tháng bảy Mậu Thân. Cả hai{' '}
+        <strong>chưa đủ nguồn song bản</strong>.
       </p>
       <form className="bo-chon-chung-cu-q11" onSubmit={tra}>
         <label htmlFor="khoan-pho-chu-q10">Khoản nguyên thư</label>
@@ -86,7 +106,7 @@ export function TraNguyenVanHanQ10() {
             return (
               <option key={id} value={id}>
                 Khoản {String(i + 1).padStart(2, '0')}
-                {i === 22 ? ' · Thiếu câu Việt' : ''}
+                {i === 22 ? ' · Thiếu câu Việt' : i === 30 ? ' · Việt thiếu tháng bảy' : ''}
               </option>
             );
           })}
@@ -106,7 +126,11 @@ export function TraNguyenVanHanQ10() {
               {nguyenVan.nguyenVanHan}
             </p>
             {nguyenVan.chiTietSaiKhac ? (
-              <ChungCuSaiKhacPhoChuPC23 saiKhac={nguyenVan.chiTietSaiKhac} />
+              nguyenVan.chiTietSaiKhac.ma === 'Q10_PHO_CHU_PC23_VIET_OMISSION' ? (
+                <ChungCuSaiKhacPhoChuPC23 saiKhac={nguyenVan.chiTietSaiKhac} />
+              ) : (
+                <ChungCuSaiKhacPhoChuPC31 saiKhac={nguyenVan.chiTietSaiKhac} />
+              )
             ) : (
               <p>
                 Trang định vị bản Việt Tập I: {nguyenVan.trangVietDinhVi}. Chưa phải bản dịch từng

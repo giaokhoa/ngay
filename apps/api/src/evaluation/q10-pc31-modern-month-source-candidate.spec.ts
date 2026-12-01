@@ -87,6 +87,10 @@ describe('D4 Q10 PC31: real modern lunar-month candidate is NOT a source-certifi
       expect(proof.thangAmHienDai.laThangNhuan).toBe(false);
       expect(proof.cacCapTrungCanChiNgay).toEqual(dayExpected);
       expect(proof.cacCapTrungUngVienThangHienDai).toEqual(combinedExpected);
+      expect(proof.cacCapTrungUngVienThangHienDaiTrongCaHaiBan).toEqual(
+        combinedExpected.filter((han) => han !== '七月戊申'),
+      );
+      expect(proof.saiKhacVietHan).toBe('VIET_7_CAP_THIEU_THANG_BAY_MAU_THAN_HAN_8_CAP');
       expect(proof.tinhTrangThangNguonQ10).toBe(
         'CHUA_CHUNG_NHAN_THANG_GOC_Q10_DAC_BIET_THANG_NHUAN',
       );

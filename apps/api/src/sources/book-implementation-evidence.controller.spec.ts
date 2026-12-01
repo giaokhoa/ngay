@@ -23,7 +23,7 @@ describe('D8 — public CODE-EVIDENCE audit of one Q11 source registry, not 73 s
     expect(audit.q10).toEqual({
       soKhoanGoc: 31,
       soKhoanDaCoOracleDayDu: 0,
-      maKhoanBiChanNguon: ['Q10:PHO_CHU_23'],
+      maKhoanBiChanNguon: ['Q10:PHO_CHU_23', 'Q10:PHO_CHU_31'],
     });
     expect(audit).not.toHaveProperty('phanTramHoanTatSach');
     expect(audit).not.toHaveProperty('ngayTot');
@@ -100,7 +100,7 @@ describe('GET /book/volumes/11/code-evidence-audit — public metadata without D
     expect(response.status).toBe(200);
     const data = (await response.json()) as ReturnType<typeof ctrl.kiemKe>;
     expect(data.soRuleCoPhepDocTrongCode).toBe(749);
-    expect(data.q10.maKhoanBiChanNguon).toEqual(['Q10:PHO_CHU_23']);
+    expect(data.q10.maKhoanBiChanNguon).toEqual(['Q10:PHO_CHU_23', 'Q10:PHO_CHU_31']);
     expect(data.muc).toHaveLength(73);
     expect((await fetch(base + '/book/volumes/11/sections')).status).toBe(200);
     expect(JSON.stringify(data)).not.toContain('ngaySinh');

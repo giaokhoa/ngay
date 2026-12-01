@@ -29,7 +29,7 @@ Nguồn đối chứng ngoài sách là **Hồng Kông Thiên Văn Đài / Hong 
 ## 4. Điều còn chặn Q10
 
 1. Khóa theo **quy tắc lịch và thứ tự các tháng được sách sử dụng**, gồm ranh giới tháng nhuận, tại Việt Tập I và Hán Q9/Q12/13 cùng những quyển liên quan. HKO là bộ QA hiện đại, **không phải sách**.
-2. Chỉ sau khi lịch tháng và Can Chi **cùng lịch pháp** đã chứng minh, mới có ứng viên chính xác hơn cho tám cặp PC31. Trước đó mọi match chỉ là **ứng viên**; tuyệt đối không coi vắng tháng nhuận là điều kiện đúng mặc nhiên.
+2. Chỉ sau khi lịch tháng và Can Chi **cùng lịch pháp** đã chứng minh, mới có ứng viên chính xác hơn cho **tám cặp Hán PC31 (bản Việt chỉ bảy)**. Trước đó mọi match chỉ là **ứng viên**; tuyệt đối không coi vắng tháng nhuận là điều kiện đúng mặc nhiên.
 3. Giải **đồng hội** chữ Hán `徳合與赦願所㑹之辰` theo đúng bản sách, so với từng ngày và Q10 các khoản cát–hung khác, rồi mới xét `諸事不忌`. Đoạn chữ Hán không tự cho phép xóa mọi Kị từ phép tính tháng âm.
 
 **Kết quả:** bổ sung một **calendar primitive** xác định tháng/năm/nhuận theo quy ước thiên văn hiện đại có đối chứng, không có outcome lựa ngày mới. D2 PARTIAL; D4/D5/Quyển 10 full-day oracle vẫn BLOCKED. Không tuyên bố hệ thống 36 quyển hoàn chỉnh.

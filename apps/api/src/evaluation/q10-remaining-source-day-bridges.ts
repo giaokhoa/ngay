@@ -163,6 +163,7 @@ function chungThucSauKhoanQ10(): void {
     const clause = DIEU_LE_PHO_CHU_Q10[m.so - 1];
     const reg = MUC_NGUON_PHO_CHU_Q10[m.so - 1];
     const isOmitted = m.so === 23;
+    const isPartial = m.so === 31;
     if (
       clause?.so !== m.so ||
       clause.ma !== 'Q10:PHO_CHU_' + String(m.so).padStart(2, '0') ||
@@ -171,8 +172,13 @@ function chungThucSauKhoanQ10(): void {
       clause.nguyenVanHan !== m.han ||
       clause.banDichViet !== (isOmitted ? 'BI_LUOC_KHOAN' : undefined) ||
       (isOmitted && clause.saiKhacIds?.join(',') !== 'Q10_PHO_CHU_PC23_VIET_OMISSION') ||
+      (isPartial &&
+        clause.saiKhacIds?.join(',') !== 'Q10_PHO_CHU_PC31_VIET_THIEU_THANG_BAY_MAU_THAN') ||
       reg?.ma !== clause.ma ||
-      reg.trangThai !== (isOmitted ? 'BI_CHAN_NGUON' : 'DA_DOI_CHIEU_VIET_HAN') ||
+      reg.trangThai !== (isOmitted || isPartial ? 'BI_CHAN_NGUON' : 'DA_DOI_CHIEU_VIET_HAN') ||
+      (isPartial &&
+        (reg.saiKhacIds?.[0] !== 'Q10_PHO_CHU_PC31_VIET_THIEU_THANG_BAY_MAU_THAN' ||
+          !reg.lyDoChan?.includes('tháng bảy'))) ||
       reg.thamChieu.length !== (isOmitted ? 1 : 2) ||
       !reg.thamChieu.some(
         (r) =>
