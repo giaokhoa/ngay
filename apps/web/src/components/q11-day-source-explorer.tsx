@@ -86,7 +86,9 @@ export function ChungNhanNguonTronMucQ11({
                               (row.maDieuKienNguon === 'Q11:MILITARY:守日' ||
                                 row.maDieuKienNguon === 'Q11:SOURCE:守日')
                             ? 'Thủ Nhật Q5 hiệu đính Xuân Thìn/Hạ Mùi/Thu Tuất/Đông Sửu (Việt I tr.429 / Hán WYG_005-36a..37b)'
-                            : 'Chưa có oracle ngày ' + row.maDieuKienNguon) +
+                            : row.chuHan === '相日' && row.maDieuKienNguon === 'Q11:SOURCE:相日'
+                              ? 'Tướng Nhật Q5: Xuân Tỵ/Hạ Thân/Thu Hợi/Đông Dần; khác Dân Nhật (Việt I tr.429 / Hán WYG_005-34b..37a)'
+                              : 'Chưa có oracle ngày ' + row.maDieuKienNguon) +
               ': ' +
               meaning[row.ketQuaDieuKien]}
             {row.chiMuaNguonMauThuongQ5 ? (
@@ -149,7 +151,9 @@ export function ChungNhanNguonTronMucQ11({
                                 (row.maDieuKienNguon === 'Q11:MILITARY:守日' ||
                                   row.maDieuKienNguon === 'Q11:SOURCE:守日')
                               ? 'Thủ Nhật Q5 hiệu đính: Xuân Thìn/Hạ Mùi/Thu Tuất/Đông Sửu, Việt I tr.429 / Hán WYG_005-36a..37b'
-                              : 'Chưa có oracle ngày ' + row.maDieuKienNguon) +
+                              : row.chuHan === '相日' && row.maDieuKienNguon === 'Q11:SOURCE:相日'
+                                ? 'Tướng Nhật Q5: Xuân Tỵ/Hạ Thân/Thu Hợi/Đông Dần; khác Dân Nhật (Việt I tr.429 / Hán WYG_005-34b..37a)'
+                                : 'Chưa có oracle ngày ' + row.maDieuKienNguon) +
                 ': ' +
                 meaning[row.ketQuaDieuKien]}
             </li>
