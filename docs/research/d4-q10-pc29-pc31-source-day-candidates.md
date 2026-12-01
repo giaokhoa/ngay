@@ -22,3 +22,5 @@
 - Kernel Q10/Q11 đầy đủ 73 Q11 source sections và cổng chống chứng cứ giả vẫn chạy; không tạo thêm API phán ngày hoặc vertical mới.
 
 **Trạng thái:** Tiến độ source-day evidence và bảo vệ hợp đồng; **D4, D5, D6 gate vẫn chưa đạt**.
+
+**Cập nhật 01/12/2026 — tháng âm hiện đại chỉ làm ứng viên PC31, không phải phép giải Kị:** [Tám cặp tháng–Can Chi gốc Q10 WYG_010-77a + số tháng Sóc–Đông chí hiện đại](d4-q10-pc31-lunar-candidate-bridge-not-book-verdict.md) nay có phép `doiChieuPC31UngVienThangAmThienVan` **tùy gọi**, không sửa phép Tuế Bạc/Trục Trận PC29–30, không thay `phạm vi` nguồn và không lặng lẽ mở quyền `諸事不忌`. Tháng nhuận luôn chưa khóa theo nguyên thư; Đức Hợp/Xá/Nguyện chưa có oracle. **Q10 0/31** full-day phép cân.
