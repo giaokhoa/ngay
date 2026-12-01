@@ -83,6 +83,37 @@ describe('D5 public Q11 evidence pages, common source route (no date selection)'
     ).toBe(true);
   }, 90000);
 
+  it('public Q11 military §20 prints distinct Q4 兵福/兵寶 positions, NOT verified military Yi', () => {
+    const c = make();
+    for (const [date, expected] of [
+      ['2026-11-29', 'CONTEXT'],
+      ['2026-02-04', 'CHUA_DU_CHUNG_CU'],
+    ] as const) {
+      const day = c.xemChungCuNgay(date, tz, 'Q11:SECTION_20');
+      const cert = day.chiTietMucDaChon!.chungNhanTronMenhDeNguon!;
+      expect(cert.maMucNguon).toBe('Q11:SECTION_20');
+      for (const name of ['兵福', '兵寶'] as const) {
+        const clause = cert.cacMenhDeNen.find((row) => row.chuHan === name)!;
+        expect(clause.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
+        expect(clause.viTriNguonQ4).toMatchObject({
+          chuHan: name,
+          folioHanQ4: 'WYG_004-1a',
+          ketQuaNenQuanSuQ11: 'CHUA_DU_CHUNG_CU',
+          duocKetLuanNgay: false,
+        });
+        if (expected === 'CHUA_DU_CHUNG_CU') {
+          expect(clause.viTriNguonQ4!.ketQuaViTriQ4).toBe('CHUA_DU_CHUNG_CU');
+        } else {
+          expect(clause.viTriNguonQ4!.ketQuaViTriQ4).not.toBe('CHUA_DU_CHUNG_CU');
+        }
+      }
+      expect(cert.cacMenhDeNen.find((row) => row.chuHan === '兵吉')?.viTriNguonQ4).toBeUndefined();
+      expect(day.chiTietMucDaChon!.soDieuKienNenNguon).toBe(0);
+      expect(day.duocKetLuanNgay).toBe(false);
+      expect(day.chiTietMucDaChon!.chungNhanTronMenhDeNguon!.duocKetLuanNgay).toBe(false);
+    }
+  });
+
   it('public source pages distinguish 73 bilingual source texts from 0/73 Jie and 37/73 stable-day predicates', async () => {
     const c = make();
     const jie = c.xemChungCuNgay('2026-02-04', tz, 'Q11:SECTION_17');
