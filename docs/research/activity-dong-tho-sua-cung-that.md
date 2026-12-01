@@ -1,12 +1,12 @@
 # Research: Động thổ / Sửa cung thất
 
-Status: VERIFIED
+Status: Q11_SOURCE_TEXT_VERIFIED / Q1_DURING_CALENDAR_VERIFIED / Q11_AFTER_EARTH_REIGN_UNKNOWN
 
 Issue: #63
 
 ## Phạm vi
 
-Vertical tiếp theo của Phase 5 dùng hai mục Quyển 11 có cùng tập Kị nhưng khác tập Nên:
+Tài liệu đối chiếu hai mục Quyển 11 có cùng tập Kị nhưng khác tập Nên (các vertical mã cũ dùng cho tương thích **không phải kết luận chọn ngày theo đủ Quyển 10**):
 
 - `SUA_CUNG_THAT` — Sửa cung thất — 修宮室.
 - `DONG_THO` — Khởi tạo động thổ / tu tạo — 興造動土〈修造同〉.
@@ -261,11 +261,15 @@ Semantics hiện có:
 - start inclusive;
 - ngày Lập exclusive.
 
-Q11 nói `土王用事後`. Trong project convention đã khóa cho Mẫu Thương, “sau Thổ Vượng dụng sự” là từ ngày marker Thổ Vượng bắt đầu tới trước ngày Lập.
+**CẢNH BÁO NGỮ NGHĨA NGUỒN (hiệu chính 01/12/2026):** Q11 ghi `土王用事後` (“**sau Thổ Vượng dụng sự**”), **KHÔNG** ghi `土王用事中` (“đang/trong Thổ Vượng”). Q1 Hán/Việt chứng bốn khoảng **18 ngày trước bốn tiết Lập**; `dangThoVuong=true` chỉ chứng **đang trong** một khoảng Q1, **không đủ chứng** rằng chữ `後` của Q11 áp ngay từ ngày đầu hoặc toàn bộ 18 ngày. Mốc ngày dân sự chuyển quy tắc Q5 `土王後` cũng **chưa có oracle độc lập**; đặc biệt **ngày đầu** không được tự khẳng định là “sau”.
+
+Đây từng là một **khẳng định nhầm** trong bản ghi nghiên cứu: phiên bản cũ nói đã khóa “sau = từ ngày marker bắt đầu đến trước Lập”. Cách đồng nhất đó **KHÔNG còn hiệu lực** trong D4 hiện hành. Các nguồn kiểm chéo: [Q1 kỳ Thổ Vượng và phạm vi lịch](tho-vuong.md), [Q5 Mẫu Thương / ranh ngày sau](d2-q5-mau-thuong-after-earth-day-boundary.md), [cổng Q11 chống đọc nhầm DURING thành AFTER](d4-q11-earth-reign-witness.md).
+
+**Quy tắc an toàn:** chỉ dùng `dangThoVuong` để xác nhận Q1 DURING và giải thích phần **legacy**; mọi nguyên mệnh đề Q11 `土王用事後` trong **15 mục** còn `CHUA_DU_CHUNG_CU` dù trước, đầu kỳ, cuối kỳ hay ngày Lập. Không lấy `false` bên ngoài kỳ để chứng không có Kị; không xuất verdict Q10 (0/31 full-day oracle).
 
 ### Typed activity target
 
-Mở rộng `DieuKienDungSu` bằng calendar fact thật:
+Giữ cấu trúc `DieuKienDungSu` của **compatibility/legacy** (nó không phải phép đọc Q11 `後` đã khóa):
 
 ```ts
 | { loai: 'THO_VUONG' }
@@ -273,7 +277,7 @@ Mở rộng `DieuKienDungSu` bằng calendar fact thật:
 
 Không thêm `MaYeuTo.THO_VUONG`.
 
-Evaluation context phải nhận `dangThoVuong` đã tính từ calendar/date-selection.
+Evaluation context **legacy** có thể nhận `dangThoVuong` đã tính từ calendar/date-selection, **nhưng chứng thư Q11 theo nguyên văn vẫn giữ UNKNOWN**. Không tạo một MaYeuTo/điều kiện mới để biến DURING thành AFTER. Các mệnh đề nguồn Q11 theo ngày được giải duy nhất qua `q11-source-grammar-boundary.ts` và `q11-original-section-closure.ts` khi có oracle riêng, chứ không tự kế thừa boolean Q1.
 
 ## Q10 — Thổ Phù / Địa Nang
 
