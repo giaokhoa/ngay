@@ -54,6 +54,10 @@ import {
   kiemTraNguonMauThuongQ5,
 } from '../factors/q5-mau-thuong-after-earth-source';
 import {
+  BON_NGUYET_BIEU_HAU_THO_VUONG,
+  kiemTraBonNguyetBieuHauThoVuong,
+} from './hiep-ky-q20-q31-after-earth-month-headings';
+import {
   HAI_DONG_12_GIO_NGUON_Q32,
   kiemTraHaiDongGioNguonQ32,
 } from '../date-selection/q32-two-hour-rows-original-proof';
@@ -136,6 +140,9 @@ export interface PhienBanKhoNguonHiepKy {
   soOQ32Ngay46Den50HanGhiLaVu: 1;
   soNguonMauThuongQ5CoRanhNgayBiChan: 1;
   soOracleNgayMauThuongQ5: 0;
+  soTieuDeNguyetBieuSauThoVuongCoNguon: 4;
+  soTieuDeNguyetBieuChuaDongNhatMauThuong: 2;
+  soOracleRanhNgaySauThoVuongQ20Q31: 0;
   soKhoanQ10: 31;
   soMucQ11: 73;
   soCapTuongChuQ33: 60;
@@ -177,6 +184,7 @@ export function taoPhienBanKhoNguonHiepKy(
     ...kiemTraNamDong56_60Q32(),
     ...kiemTraPhu60DongQ32(),
     ...kiemTraNguonMauThuongQ5(),
+    ...kiemTraBonNguyetBieuHauThoVuong(),
   ];
   if (
     errors.length ||
@@ -310,6 +318,7 @@ export function taoPhienBanKhoNguonHiepKy(
     // The 4 seasonal sets are source-backed, but a legacy DURING flag
     // cannot prove Q5 土王後 for any Q11 Yi. Keep the boundary blocked.
     q5MauThuongOriginalAfterEarthSource: NGUON_MAU_THUONG_Q5,
+    q20Q31FourAfterEarthMonthHeadings: BON_NGUYET_BIEU_HAU_THO_VUONG,
     bangQ33: BANG_60_CAP_TUONG_CHU_Q33,
     menhDeQ33TruocBang: MENH_DE_MO_BANG_TUONG_CHU_Q33,
     menhDeQ33TuTao: MENH_DE_TU_TAO_Q33,
@@ -354,6 +363,9 @@ export function taoPhienBanKhoNguonHiepKy(
     soOQ32Ngay46Den50HanGhiLaVu: 1,
     soNguonMauThuongQ5CoRanhNgayBiChan: 1,
     soOracleNgayMauThuongQ5: 0,
+    soTieuDeNguyetBieuSauThoVuongCoNguon: 4,
+    soTieuDeNguyetBieuChuaDongNhatMauThuong: 2,
+    soOracleRanhNgaySauThoVuongQ20Q31: 0,
     soKhoanQ10: 31,
     soMucQ11: 73,
     soCapTuongChuQ33: 60,
