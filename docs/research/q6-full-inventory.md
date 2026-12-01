@@ -35,7 +35,7 @@ Khóa phạm vi toàn bộ Quyển 6 để phân biệt ba việc khác nhau:
 |  10 | Du Họa / 遊禍                 | ORACLE_TESTED | IMPLEMENTED        | Việt p499 + Hán `WYG_006-22b..23a`; Cầu phúc prerequisite                                                                               |
 |  11 | Thiên Lại / 天吏〈致死〉      | ORACLE_TESTED | IMPLEMENTED        | Q6 production oracle                                                                                                                    |
 |  12 | Lục Hợp / 六合〈無翹〉        | ORACLE_TESTED | IMPLEMENTED        | sách bác kiêng cưới theo tên Vô Kiều                                                                                                    |
-|  13 | Binh Cát / 兵吉               | COMPARED      | OUT_OF_SCOPE       | thần dụng binh; product không có military vertical                                                                                      |
+|  13 | Binh Cát / 兵吉               | ORACLE_TESTED | Q11_SOURCE_3_YI    | [Q6 Hán/Việt 12 tháng × 4 Chi](d4-q6-binh-cat-four-branches-three-military-yi.md), chỉ Nghi §§20/21/22, không phải bộ chọn ngày quân sự |
 |  14 | Ngũ Phú / 五富                | ORACLE_TESTED | IMPLEMENTED        | Q6 production oracle                                                                                                                    |
 |  15 | Thiên Thương / 天倉           | ORACLE_TESTED | IMPLEMENTED        | Q6 production oracle                                                                                                                    |
 |  16 | Thiên Tặc / 天賊              | ORACLE_TESTED | IMPLEMENTED        | Q6 production oracle                                                                                                                    |
@@ -140,3 +140,7 @@ Bản Việt p562–563 và Hán `WYG_006-74b..76a` cùng ghi tục lấy **mồ
 ## Kết luận
 
 **Quyển 6 đã inventory đủ 40/40 mục.** 29 factor hiện production-computable/Hán-oracle; phần còn lại có trạng thái explicit. Thượng Sóc/Phản Chi/Nguyệt Kị không còn blocker calendar/context.
+
+### Binh Cát / 兵吉 — có phép nguồn, chưa có verdict quân sự
+
+[Việt I in504–505/PDF511–512, Hán WYG_006-28b..29a](d4-q6-binh-cat-four-branches-three-military-yi.md) khóa **12 bảng tháng × 4 Chi ngày** và lời `按` Thái Dương sau bốn vị trí. Chỉ ba lá Nghi nguyên gốc Q11 §§20/21/22 được đối chiếu; các thần Binh Phúc/Binh Bảo, quân địch, Kị quân sự và Q10 cân Nên/Kị vẫn chặn. Hệ thống không chọn ngày xuất quân.
