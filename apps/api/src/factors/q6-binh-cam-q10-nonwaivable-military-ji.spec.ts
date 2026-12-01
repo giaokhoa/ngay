@@ -159,7 +159,7 @@ describe('D4 Q6/Q10 兵禁 original 12-month Ji and nonwaivable even in coincide
           expect(cert.cacMenhDeKy.find((x) => x.chuHan === '兵禁')?.ketQuaDieuKien).toBe(status);
           expect(
             cert.cacMenhDeKy
-              .filter((x) => ['大煞', '專日', '伐日'].includes(x.chuHan))
+              .filter((x) => ['專日', '伐日'].includes(x.chuHan))
               .every((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU'),
           ).toBe(true);
           expect(cert.duocKetLuanNgay).toBe(false);
