@@ -1,4 +1,5 @@
 import type { ChiMucChungCuNguonQ11 } from './q11-native-fact-witness';
+import type { ChungNhanTronMenhDeNguonQ11 } from './q11-original-section-closure';
 import type { TrangThaiMenhDeNguonQ11 } from './q11-original-section-closure';
 
 /**
@@ -81,6 +82,62 @@ export function tomTatNguonNgayPC01(
     namNhomMenhDeGocChuaKhoaXuatHienNhieu: source.namNhomMenhDeGocChuaKhoaXuatHienNhieu,
     daKhoaCanCatHungVaNgoaiLeQ10: false,
     duocQuyetDinhChuNenKy: false,
+  };
+}
+
+/** Q10 PC01 first reads the original Yi/Ji of the SELECTED ACTIVITY,
+ * not the 73-section-wide completeness count. Even if source predicates
+ * for this activity resolve, Q10 weight/exception balancing is unproved.
+ * This function reads one existing Q11 source certificate, no new factor pass.
+ */
+export interface TrangThaiMucDaChonPC01 {
+  maMucNguon: string;
+  daKhoaVanBanNguonQ11: true;
+  soMenhDeGocChuaDinhNguonTrongNgay: number;
+  duDieuKienNguonQ11TheoNgay: boolean;
+  daKhoaCanCatHungQ10: false;
+  duocKetLuanNgay: false;
+}
+
+export function kiemTraMucDaChonTheoPC01(
+  cert: Readonly<ChungNhanTronMenhDeNguonQ11> | null | undefined,
+  expectedId: string,
+): Readonly<TrangThaiMucDaChonPC01> {
+  if (
+    !/^Q11:SECTION_(?:0[1-9]|[1-6]\d|7[0-3])$/.test(expectedId) ||
+    !cert ||
+    cert.maMucNguon !== expectedId ||
+    cert.daKhoaVanBanHaiChungBan !== true ||
+    cert.duocKetLuanNgay !== false ||
+    !Number.isInteger(cert.soMenhDeKyGoc) ||
+    cert.soMenhDeKyGoc < 0 ||
+    cert.soMenhDeKyGoc > cert.cacMenhDeKy.length
+  ) {
+    throw new Error('Q10 PC01: danh tính/mệnh đề nguồn của việc đang tra chưa đủ chứng cứ');
+  }
+  const all = [...cert.cacMenhDeNen, ...cert.cacMenhDeKy];
+  const unknown = all.filter((x) => x.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU').length;
+  if (
+    all.some(
+      (x) =>
+        !['KHOP_DIEU_KIEN', 'KHONG_KHOP_DIEU_KIEN', 'CHUA_DU_CHUNG_CU'].includes(x.ketQuaDieuKien),
+    ) ||
+    cert.daKhoaToanBoMucQ11TrongNgay !== (unknown === 0) ||
+    (cert.trangThai === 'DA_KHOA_MENH_DE_TRONG_NGAY') !== (unknown === 0) ||
+    ![
+      'DA_KHOA_MENH_DE_TRONG_NGAY',
+      'CHUA_DU_NGU_CANH_CA_NGAY_GIAO_TIET',
+      'CHUA_CO_ORACLE_DINH_NGAY_YEU_TO',
+    ].includes(cert.trangThai)
+  )
+    throw new Error('Q10 PC01: toàn ngày/mệnh đề việc đang tra mâu thuẫn nguồn Q11');
+  return {
+    maMucNguon: expectedId,
+    daKhoaVanBanNguonQ11: true,
+    soMenhDeGocChuaDinhNguonTrongNgay: unknown,
+    duDieuKienNguonQ11TheoNgay: unknown === 0,
+    daKhoaCanCatHungQ10: false,
+    duocKetLuanNgay: false,
   };
 }
 

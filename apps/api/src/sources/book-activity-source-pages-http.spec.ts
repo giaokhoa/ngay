@@ -38,6 +38,15 @@ describe('D5 public HTTP common Q11 source evidence pagination (not a selected-d
     expect(
       first.dong.every(
         (row) =>
+          row.chungCuNguon.trangThaiMucDaChonPC01.maMucNguon === 'Q11:SECTION_12' &&
+          row.chungCuNguon.trangThaiMucDaChonPC01.daKhoaVanBanNguonQ11 === true &&
+          Number.isInteger(
+            row.chungCuNguon.trangThaiMucDaChonPC01.soMenhDeGocChuaDinhNguonTrongNgay,
+          ) &&
+          row.chungCuNguon.trangThaiMucDaChonPC01.duDieuKienNguonQ11TheoNgay ===
+            (row.chungCuNguon.trangThaiMucDaChonPC01.soMenhDeGocChuaDinhNguonTrongNgay === 0) &&
+          row.chungCuNguon.trangThaiMucDaChonPC01.daKhoaCanCatHungQ10 === false &&
+          row.chungCuNguon.trangThaiMucDaChonPC01.duocKetLuanNgay === false &&
           row.chungCuNguon.trangThaiNguonNgayPC01.soNhomMenhDeGocChuaKhoa >= 0 &&
           row.chungCuNguon.trangThaiNguonNgayPC01.namNhomMenhDeGocChuaKhoaXuatHienNhieu.length ===
             Math.min(5, row.chungCuNguon.trangThaiNguonNgayPC01.soNhomMenhDeGocChuaKhoa) &&

@@ -7,7 +7,10 @@ import { TinhThoVuongService } from '../calendar/earth-reign.service';
 import { TinhLichService } from '../calendar/calendar.service';
 import { TinhYeuToNgayService } from '../factors/factors.service';
 import { DungSuService } from '../activities/activities.service';
-import { kiemTraNguonQ11TheoNgayTruocPC01 } from './q10-pc01-day-source-readiness';
+import {
+  kiemTraNguonQ11TheoNgayTruocPC01,
+  kiemTraMucDaChonTheoPC01,
+} from './q10-pc01-day-source-readiness';
 import { lapBoChungCuNguonQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
 import { doiChieuSauKhoanNguonConLaiQ10TheoNgay } from './q10-remaining-source-day-bridges';
 
@@ -44,6 +47,61 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
       expect(b.nguonSauKhoanConLaiQ10.duocKetLuanNgay).toBe(false);
     },
   );
+
+  it('Q10 PC01 reads the ORIGINAL selected activity: 37/73 verified on normal day, 0/73 during Lập Xuân', () => {
+    for (const [date, expected] of [
+      ['2026-11-29', 37],
+      ['2026-02-04', 0],
+    ] as const) {
+      const b = day(date);
+      let complete = 0;
+      for (const section of b.q11.theoMuc) {
+        const status = kiemTraMucDaChonTheoPC01(
+          section.chungNhanTronMenhDeNguon,
+          section.maMucNguon,
+        );
+        expect(status.daKhoaVanBanNguonQ11).toBe(true);
+        expect(status.duDieuKienNguonQ11TheoNgay).toBe(
+          status.soMenhDeGocChuaDinhNguonTrongNgay === 0,
+        );
+        expect(status.daKhoaCanCatHungQ10).toBe(false);
+        expect(status.duocKetLuanNgay).toBe(false);
+        if (status.duDieuKienNguonQ11TheoNgay) complete++;
+      }
+      expect(complete).toBe(expected);
+      expect(complete).toBe(
+        b.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay.soMucQ11DaKhoaDieuKienTrongNgay,
+      );
+      expect(b.soLanTinhYeuToNgay).toBe(1);
+    }
+  });
+
+  it('73 individual per-activity proofs reject mutation of original identity, Q10 day authorization and predicate completion', () => {
+    const b = day('2026-11-29');
+    let forgeries = 0;
+    for (const section of b.q11.theoMuc) {
+      const cert = section.chungNhanTronMenhDeNguon!;
+      const id = section.maMucNguon;
+      const corrupted = [
+        { ...cert, maMucNguon: 'Q11:SECTION_74' },
+        { ...cert, duocKetLuanNgay: true as never },
+        { ...cert, daKhoaToanBoMucQ11TrongNgay: !cert.daKhoaToanBoMucQ11TrongNgay },
+        {
+          ...cert,
+          trangThai:
+            cert.trangThai === 'DA_KHOA_MENH_DE_TRONG_NGAY'
+              ? ('CHUA_CO_ORACLE_DINH_NGAY_YEU_TO' as never)
+              : ('DA_KHOA_MENH_DE_TRONG_NGAY' as never),
+        },
+        { ...cert, daKhoaVanBanHaiChungBan: false as never },
+      ];
+      for (const forged of corrupted) {
+        expect(() => kiemTraMucDaChonTheoPC01(forged, id)).toThrow('Q10 PC01');
+        forgeries++;
+      }
+    }
+    expect(forgeries).toBe(365);
+  });
 
   it('aggregates exact Hán-source missing predicates by ORIGINAL glyph, with source pages and no extra factor pass', () => {
     const b = day('2026-11-29');

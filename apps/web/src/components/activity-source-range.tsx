@@ -239,6 +239,15 @@ export function TraChungCuTheoViecTrongKhoang() {
                   {row.chungCuNguon.trangThaiNguonNgayPC01.soMucQ11ChuaKhoaDieuKienTrongNgay} mục
                   chưa đủ điều kiện; đây không phải số ngày tốt.
                 </span>
+                <span>
+                  Riêng việc {row.chungCuNguon.trangThaiMucDaChonPC01.maMucNguon}:{' '}
+                  {row.chungCuNguon.trangThaiMucDaChonPC01.duDieuKienNguonQ11TheoNgay
+                    ? 'đã kiểm đủ các điều kiện mệnh đề Q11 trong ngày.'
+                    : 'còn ' +
+                      row.chungCuNguon.trangThaiMucDaChonPC01.soMenhDeGocChuaDinhNguonTrongNgay +
+                      ' mệnh đề Q11 chưa xác định theo ngày.'}{' '}
+                  Dù Q11 đủ cho riêng việc này, Quyển 10 vẫn chưa cân cát–hung và ngoại lệ.
+                </span>
                 {row.chungCuNguon.trangThaiNguonNgayPC01.namNhomMenhDeGocChuaKhoaXuatHienNhieu
                   .length > 0 && (
                   <details>
