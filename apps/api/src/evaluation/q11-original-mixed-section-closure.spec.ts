@@ -462,6 +462,7 @@ describe('D4 three COMPLETE bilingual Q11 original-source sections through ONE m
       'Q11:SECTION_34',
       'Q11:SECTION_35',
       'Q11:SECTION_37',
+      'Q11:SECTION_38', // Q4 血支/Bế and Q6/Q9 血忌: whole original source; no raw Ji or Q10 permission
       'Q11:SECTION_39',
       'Q11:SECTION_45',
       'Q11:SECTION_47',
