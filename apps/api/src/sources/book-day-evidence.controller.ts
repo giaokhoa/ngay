@@ -27,7 +27,10 @@ import { QuanHeNguonCoPhamViQ10Q11 } from '../evaluation/q10-q11-scoped-clause-c
 import { QuanHeNgayKhongChuNenQ10Q11 } from '../evaluation/q10-q11-pc09-pc11-source-day-clauses';
 import { ChungNhanTronMenhDeNguonQ11 } from '../evaluation/q11-original-section-closure';
 import { traChungCuHaiChieuQ11 } from '../evaluation/q11-dual-source-query';
-import type { TomTatNguonNgayPC01 } from '../evaluation/q10-pc01-day-source-readiness';
+import type {
+  TomTatNguonNgayPC01,
+  NhomMenhDeQ11ChuaKhoa,
+} from '../evaluation/q10-pc01-day-source-readiness';
 import { MUC_NGUON_PHO_CHU_Q10 } from './hiep-ky-q10-pho-chu';
 import { DANH_MUC_73_DUNG_SU_Q11 } from './hiep-ky-q11-73-sections';
 
@@ -267,6 +270,39 @@ export class ChungCuNguonQ11CongKhaiController {
       pc01.soMucQ11DaKhoaDieuKienTrongNgay + pc01.soMucQ11ChuaKhoaDieuKienTrongNgay !== 73 ||
       !Number.isInteger(pc01.soMenhDeGocChuaKhoaDieuKienTrongNgay) ||
       pc01.soMenhDeGocChuaKhoaDieuKienTrongNgay < pc01.soMucQ11ChuaKhoaDieuKienTrongNgay ||
+      !Number.isInteger(pc01.soNhomMenhDeGocChuaKhoa) ||
+      pc01.soNhomMenhDeGocChuaKhoa < 0 ||
+      pc01.soNhomMenhDeGocChuaKhoa > pc01.soMenhDeGocChuaKhoaDieuKienTrongNgay ||
+      !Array.isArray(pc01.namNhomMenhDeGocChuaKhoaXuatHienNhieu) ||
+      pc01.namNhomMenhDeGocChuaKhoaXuatHienNhieu.length !==
+        Math.min(5, pc01.soNhomMenhDeGocChuaKhoa) ||
+      pc01.namNhomMenhDeGocChuaKhoaXuatHienNhieu.some(
+        (group, i, groups) =>
+          !group ||
+          !group.chuHan ||
+          !group.loai ||
+          !Number.isInteger(group.soLanChuaKhoa) ||
+          !Number.isInteger(group.soMucLienQuan) ||
+          group.soLanChuaKhoa < group.soMucLienQuan ||
+          group.soMucLienQuan < 1 ||
+          group.soMucLienQuan > 73 ||
+          group.soLanChuaKhoa > pc01.soMenhDeGocChuaKhoaDieuKienTrongNgay ||
+          (i > 0 && groups[i - 1]!.soMucLienQuan < group.soMucLienQuan) ||
+          !Array.isArray(group.mucLienQuan) ||
+          group.mucLienQuan.length !== group.soMucLienQuan ||
+          new Set(
+            group.mucLienQuan.map(
+              (muc: NhomMenhDeQ11ChuaKhoa['mucLienQuan'][number]) => muc.maMucNguon,
+            ),
+          ).size !== group.soMucLienQuan ||
+          group.mucLienQuan.some(
+            (muc: NhomMenhDeQ11ChuaKhoa['mucLienQuan'][number]) =>
+              !/^Q11:SECTION_(?:0[1-9]|[1-6]\d|7[0-3])$/.test(muc.maMucNguon) ||
+              !/^\d+[ab]$/.test(muc.trangHanMoDau) ||
+              !Number.isInteger(muc.trangViet) ||
+              muc.trangViet < 1,
+          ),
+      ) ||
       pc01.daKhoaCanCatHungVaNgoaiLeQ10 !== false ||
       pc01.duocQuyetDinhChuNenKy !== false
     )

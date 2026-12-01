@@ -239,6 +239,42 @@ export function TraChungCuTheoViecTrongKhoang() {
                   {row.chungCuNguon.trangThaiNguonNgayPC01.soMucQ11ChuaKhoaDieuKienTrongNgay} mục
                   chưa đủ điều kiện; đây không phải số ngày tốt.
                 </span>
+                {row.chungCuNguon.trangThaiNguonNgayPC01.namNhomMenhDeGocChuaKhoaXuatHienNhieu
+                  .length > 0 && (
+                  <details>
+                    <summary>
+                      Xem tối đa 5 nhóm mệnh đề gốc còn UNKNOWN trong ngày (
+                      {row.chungCuNguon.trangThaiNguonNgayPC01.soNhomMenhDeGocChuaKhoa} nhóm)
+                    </summary>
+                    <ul>
+                      {row.chungCuNguon.trangThaiNguonNgayPC01.namNhomMenhDeGocChuaKhoaXuatHienNhieu.map(
+                        (group) => (
+                          <li key={group.loai + group.chuHan}>
+                            <span lang="zh-Hant">{group.chuHan}</span> · {group.soMucLienQuan} mục
+                            Q11 còn UNKNOWN.{' '}
+                            <span>
+                              {group.mucLienQuan
+                                .map(
+                                  (ref) =>
+                                    ref.maMucNguon +
+                                    ' (Việt tr. ' +
+                                    ref.trangViet +
+                                    ', Hán WYG_011-' +
+                                    ref.trangHanMoDau +
+                                    ')',
+                                )
+                                .join(' · ')}
+                            </span>
+                          </li>
+                        ),
+                      )}
+                    </ul>
+                    <p>
+                      Nhóm lặp nhiều nhất chỉ để định hướng xác minh nguồn; không phải thứ hạng
+                      ngày. Ngày giao tiết có thể làm UNKNOWN dù phương pháp tháng đã được kiểm.
+                    </p>
+                  </details>
+                )}
                 <strong>Chưa đủ chứng cứ kết luận</strong>
               </li>
             ))}

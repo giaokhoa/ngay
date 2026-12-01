@@ -1,3 +1,6 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { TinhTietKhiService } from '../calendar/solar-term.service';
 import { TinhThoVuongService } from '../calendar/earth-reign.service';
@@ -41,6 +44,69 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
       expect(b.nguonSauKhoanConLaiQ10.duocKetLuanNgay).toBe(false);
     },
   );
+
+  it('aggregates exact Hán-source missing predicates by ORIGINAL glyph, with source pages and no extra factor pass', () => {
+    const b = day('2026-11-29');
+    const status = b.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay;
+    expect(status.soNhomMenhDeGocChuaKhoa).toBe(25);
+    expect(status.namNhomMenhDeGocChuaKhoaXuatHienNhieu).toHaveLength(5);
+    expect(status.namNhomMenhDeGocChuaKhoaXuatHienNhieu[0]).toMatchObject({
+      chuHan: '土王用事後',
+      loai: 'THO_VUONG',
+      soMucLienQuan: 15,
+      soLanChuaKhoa: 15,
+    });
+    for (const [label, count] of [
+      ['母倉', 4],
+      ['臨日', 4],
+    ] as const) {
+      expect(status.namNhomMenhDeGocChuaKhoaXuatHienNhieu).toContainEqual(
+        expect.objectContaining({ chuHan: label, soMucLienQuan: count, soLanChuaKhoa: count }),
+      );
+    }
+    expect(
+      status.namNhomMenhDeGocChuaKhoaXuatHienNhieu.every(
+        (entry) =>
+          entry.mucLienQuan.length === entry.soMucLienQuan &&
+          entry.mucLienQuan.every((ref) => ref.trangHanMoDau.length > 1 && ref.trangViet >= 838),
+      ),
+    ).toBe(true);
+    expect(status.daKhoaCanCatHungVaNgoaiLeQ10).toBe(false);
+    expect(status.duocQuyetDinhChuNenKy).toBe(false);
+    expect(b.soLanTinhYeuToNgay).toBe(1);
+  });
+
+  it('Hán Q11 archive really contains the five leading glyphs; source contracts are NOT literal token counts', () => {
+    const bytes = readFileSync(
+      resolve(process.cwd(), 'src/sources/source-archive/KR3g0051_011.txt'),
+    );
+    expect(createHash('sha256').update(bytes).digest('hex')).toBe(
+      'b81db33eba341b0de0e2cc36b704db8e6d89200fb8182b6cb85e69df619df1be',
+    );
+    const archive = bytes.toString('utf8');
+    const stable = day('2026-11-29').nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay;
+    for (const group of stable.namNhomMenhDeGocChuaKhoaXuatHienNhieu) {
+      // Some Hán clauses are split at folio line breaks or inherited from
+      // sections referred to as 同; count of literal tokens is NOT the
+      // count of affected original Q11 activity sections.
+      expect(archive.includes(group.chuHan), group.chuHan).toBe(true);
+    }
+    expect(archive.split('土王用事後').length - 1).toBe(10);
+    expect(stable.namNhomMenhDeGocChuaKhoaXuatHienNhieu[0]?.soMucLienQuan).toBe(15);
+  });
+
+  it('Jie is an UNKNOWN time-scope proof, not proof that monthly factor formulas do not exist', () => {
+    const status = day('2026-02-04').nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay;
+    expect(status.soNhomMenhDeGocChuaKhoa).toBe(113);
+    expect(status.namNhomMenhDeGocChuaKhoaXuatHienNhieu[0]).toMatchObject({
+      chuHan: '月厭',
+      loai: 'YEU_TO',
+      soMucLienQuan: 59,
+      soLanChuaKhoa: 59,
+    });
+    expect(status.mucQ11ChuaKhoaDieuKienTrongNgay).toHaveLength(73);
+    expect(status.duocQuyetDinhChuNenKy).toBe(false);
+  });
 
   it('day-changing Lập Xuân is UNKNOWN for all 73 original predicates, never falsely labeled verified absence', () => {
     const value = day('2026-02-04').nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay;
