@@ -165,7 +165,7 @@ describe('D8 Q20–31 original Hán/Viet 2 omitted Mother lines and source-only 
     ).toBe(false);
   });
 
-  it('31 mutations: forged Vietnamese line, hidden Hán 己 difference, false source-negative and fabricated selection all rejected', () => {
+  it('21 mutations: forged Vietnamese line, hidden Hán 己 difference, false source-negative and fabricated selection all rejected', () => {
     expect(kiemTraPhuChuThoVuongNguyetBieuQ20Q31(sept())).toBe(true);
     const changes = [
       (x: PhuChuThoVuongNguyetBieuApi) => Object.assign(x, { chiThangTheoTiet: 'DAN' }),
