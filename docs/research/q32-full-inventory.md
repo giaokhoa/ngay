@@ -100,3 +100,5 @@ Các source vectors hiện production được khóa trong:
 ## Năm ngày cuối Kỷ Mùi–Quý Hợi: hoàn tất 60/60 hàng ở phạm vi hẹp (01/12/2026)
 
 [Ảnh Tập II PDF678–679/in675–676 và Hán WYG_031-25b..28a](d2-q32-hours-56-60-bilingual-source.md): thêm 60 ô Thần giờ/7 五不, Hán 53 tên liền, 6 tên tách, 1 Canh Thân–Mùi **thiếu 玉堂** so Việt Ngọc Đường. **Tổng duy nhất 60/60 hàng và 720/720 ô hẹp**; các mốc thấp hơn phía trên là lịch sử; chưa kiểm đầy đủ Lộc/Mã/Hình/Không và điều kiện ngày/giờ tốt. Q10 0/31 full-day oracle; D2.4/D4 vẫn PARTIAL.
+
+**Kiểm tra độc lập corpus Hán + mutation (01/12/2026):** xem [D2.4 Q32 independent Hán corpus mutation](d2-q32-independent-han-corpus-mutation-audit.md). 59/60 Hán rows thật, 708/708 NBN khớp, 659 tên giờ Hán–Việt nguyên chữ trùng, 2 khác tên được ghi minh thị, 47 không nguyên chữ, 12 Nhâm Tý thiếu cả hàng Hán. Test thực sự thay **từng ô** và xác nhận 1.369 lỗi được bắt, không tái tính expected từ engine; KHÔNG phải chứng nhận kết luận giờ.
