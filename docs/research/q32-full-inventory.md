@@ -57,6 +57,10 @@ Các source vectors hiện production được khóa trong:
 
 [Đã đọc trực tiếp Việt Tập II in657–658/PDF660–661 và Hán WYG_031-6a..8b](d2-q32-hours-11-15-source.md), có **60 ô Thần giờ + năm marker Ngũ Bất Ngộ**; Hán phiên chép tại **Ất Hợi giờ Tị** in `旬陳`, Việt in **Câu Trận** `勾陳`. Ba ô Hán còn lại tên Thần giờ bị chia bố cục. Tổng D2.4 **17/60 hàng / 204/720 ô hẹp**, chưa là phép chọn giờ.
 
+## Bổ sung Kỷ Mão–Quý Mùi (01/12/2026)
+
+[Đối chiếu trực tiếp 60 ô nguyên thư Việt Tập II in659–660/PDF662–663 và Hán WYG_031-8b..10b](d2-q32-hours-16-20-source.md). **Chỉ có 60 ô Thần giờ/7 Ngũ Bất Ngộ mới**; Hán có **54 chữ liền, 5 chữ bị ngắt bởi bố cục, 1 Kỷ Mão–Mùi Việt ghi Bảo Quang nhưng Hán không ghi \`寳光\`**. Tổng D2.4 **22/60 hàng, 264/720 ô hẹp**, vẫn chưa chọn ngày/giờ.
+
 ## Kết luận
 
 **Q32 đã exact Việt/Hán structural-double-entry đủ 3/3 mục.** Ngũ Bất Ngộ operational mapping đã được exact Việt source-lock cùng hai defect Kanripo; oracle toàn bảng vẫn partial vì chưa claim mọi nhãn trong 60×12 cell. Quý Đăng Thiên Môn và Tứ Đại Cát Thời giữ blocked đúng theo input/time model.
