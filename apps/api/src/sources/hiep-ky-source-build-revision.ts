@@ -1,4 +1,8 @@
 import {
+  NAM_DONG_37_40_Q32,
+  kiemTraNamDong37_40Q32,
+} from '../date-selection/q32-hours-37-40-source';
+import {
   NAM_DONG_31_35_Q32,
   kiemTraNamDong31_35Q32,
 } from '../date-selection/q32-hours-31-35-source';
@@ -92,9 +96,9 @@ export interface PhienBanKhoNguonHiepKy {
   soCapHanBatTuongQ4: 150;
   soCapVietBatTuongQ4: 152;
   soSaiKhacBatTuongChuaKhoaQ4: 3;
-  soDongGioQ32DaKhoaNguon: 37;
-  soOGioQ32DaKhoaNguon: 444;
-  soDongGioQ32DaRaSoatHaiBan: 35;
+  soDongGioQ32DaKhoaNguon: 41;
+  soOGioQ32DaKhoaNguon: 492;
+  soDongGioQ32DaRaSoatHaiBan: 39;
   soOQ32Dau5ChiCoVietHanThieuThan: 1;
   soOQ32Tiep5KhacChuThanHan: 1;
   soOQ32Ngay11Den15KhacChuThanHan: 1;
@@ -103,6 +107,7 @@ export interface PhienBanKhoNguonHiepKy {
   soOQ32Ngay26Den30HanBoCucTach: 3;
   soOQ32Ngay31Den35HanBoCucTach: 4;
   soOQ32Ngay31Den35HanThieuBaoQuang: 1;
+  soOQ32Ngay37Den40HanBoCucTach: 3;
   soNguonMauThuongQ5CoRanhNgayBiChan: 1;
   soOracleNgayMauThuongQ5: 0;
   soKhoanQ10: 31;
@@ -139,6 +144,7 @@ export function taoPhienBanKhoNguonHiepKy(
     ...kiemTraNamDong21_25Q32(),
     ...kiemTraNamDong26_30Q32(),
     ...kiemTraNamDong31_35Q32(),
+    ...kiemTraNamDong37_40Q32(),
     ...kiemTraNguonMauThuongQ5(),
   ];
   if (
@@ -162,6 +168,8 @@ export function taoPhienBanKhoNguonHiepKy(
     NAM_DONG_26_30_Q32.reduce((sum, row) => sum + row.oGio.length, 0) !== 60 ||
     NAM_DONG_31_35_Q32.length !== 5 ||
     NAM_DONG_31_35_Q32.reduce((sum, row) => sum + row.oGio.length, 0) !== 60 ||
+    NAM_DONG_37_40_Q32.length !== 4 ||
+    NAM_DONG_37_40_Q32.reduce((sum, row) => sum + row.oGio.length, 0) !== 48 ||
     DIEU_LE_PHO_CHU_Q10.length !== 31 ||
     MUC_NGUON_PHO_CHU_Q10.length !== 31 ||
     DANH_MUC_73_DUNG_SU_Q11.length !== 73 ||
@@ -240,6 +248,9 @@ export function taoPhienBanKhoNguonHiepKy(
     // 55 contiguous Hán labels, 4 layout splits, one 甲午丑 missing 寶光,
     // five 五不 and NO right to conclude a good hour/day.
     q32Hours31To35SourceLedger: NAM_DONG_31_35_Q32,
+    // 37–40 only: already-verified Q32 day 36 己亥 is NOT double counted.
+    // Tập II in667–668/PDF670–671: 48 cells, five 五不, 3 layout splits.
+    q32Hours37To40SourceLedger: NAM_DONG_37_40_Q32,
     // The 4 seasonal sets are source-backed, but a legacy DURING flag
     // cannot prove Q5 土王後 for any Q11 Yi. Keep the boundary blocked.
     q5MauThuongOriginalAfterEarthSource: NGUON_MAU_THUONG_Q5,
@@ -264,9 +275,9 @@ export function taoPhienBanKhoNguonHiepKy(
     soCapHanBatTuongQ4: 150,
     soCapVietBatTuongQ4: 152,
     soSaiKhacBatTuongChuaKhoaQ4: 3,
-    soDongGioQ32DaKhoaNguon: 37,
-    soOGioQ32DaKhoaNguon: 444,
-    soDongGioQ32DaRaSoatHaiBan: 35,
+    soDongGioQ32DaKhoaNguon: 41,
+    soOGioQ32DaKhoaNguon: 492,
+    soDongGioQ32DaRaSoatHaiBan: 39,
     soOQ32Dau5ChiCoVietHanThieuThan: 1,
     soOQ32Tiep5KhacChuThanHan: 1,
     soOQ32Ngay11Den15KhacChuThanHan: 1,
@@ -275,6 +286,7 @@ export function taoPhienBanKhoNguonHiepKy(
     soOQ32Ngay26Den30HanBoCucTach: 3,
     soOQ32Ngay31Den35HanBoCucTach: 4,
     soOQ32Ngay31Den35HanThieuBaoQuang: 1,
+    soOQ32Ngay37Den40HanBoCucTach: 3,
     soNguonMauThuongQ5CoRanhNgayBiChan: 1,
     soOracleNgayMauThuongQ5: 0,
     soKhoanQ10: 31,

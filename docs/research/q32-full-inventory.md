@@ -80,3 +80,7 @@ Các source vectors hiện production được khóa trong:
 ## Giáp Ngọ–Mậu Tuất: sai khác Bảo Quang cần giữ (01/12/2026)
 
 [Bản Việt Tập II PDF668–669/in665–666 và Hán WYG_031-15a..17a](d2-q32-hours-31-35-bilingual-source.md): thêm 60 ô Thần giờ và 5 Ngũ Bất Ngộ; **55 tên Hán liền, 4 tách bố cục, 1 Giáp Ngọ–Sửu Việt ghi Bảo Quang mà Hán không ghi**. Tổng **37/60 hàng, 444/720 ô phạm vi hẹp**; 35 hàng đầu so Hán, không cấp phép chọn giờ/ngày.
+
+## Canh Tý–Quý Mão: bốn hàng không đếm trùng Kỷ Hợi (01/12/2026)
+
+[Đọc Tập II PDF670–671/in667–668, đối chiếu Hán WYG_031-17b..19b](d2-q32-hours-37-40-bilingual-source.md), xác minh **48 ô mới/5 dấu Ngũ Bất Ngộ**, 45 tên Hán liền/3 tách bố cục. Kỷ Hợi cùng trang đã khóa trong hai hàng trước, không tăng lại. **Tổng 41/60 hàng và 492/720 ô hẹp**, chưa được chọn giờ/ngày.
