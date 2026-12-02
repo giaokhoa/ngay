@@ -4167,8 +4167,11 @@ function chungNhanDieuKien(
   if (item.loai === 'YEU_TO' && item.maYeuTo === MaYeuTo.PHUC_XA) {
     // Q11 §33 浴: 忌伏社日; source Q12 has two possible She dates
     // on ties and an unresolved fifth-Wu legacy algorithm. Outside a
-    // deliberately wide Fu/She envelope only, this Ji cannot match.
-    // Inside all windows it ALWAYS remains UNKNOWN, never TRUE.
+    // broad possible-Fu period, She independently REQUIRES an original
+    // book Mậu day across BOTH competing Hán/Vietnamese variants.
+    // A non-Mậu day cannot be She even inside an uncertain equinox/Lập
+    // window. Fu periods remain UNKNOWN. Never grant a Ji-positive
+    // or an annotation/date verdict from this source-negative condition.
     const proof = context?.phuDinhPhucXaQ12;
     const original = layNguyenVanHanMucQ11('Q11:SECTION_33');
     if (

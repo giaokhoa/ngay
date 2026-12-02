@@ -13,6 +13,8 @@ import {
 } from '../factors/q5-mau-thuong-after-earth-source';
 import { CanChi } from '../calendar/domain/sexagenary-cycle';
 import { TinhLichService } from '../calendar/calendar.service';
+import { tinhCanChiNgay } from '../calendar/sexagenary-day';
+import { ThienCan } from '../calendar/domain/heavenly-stem';
 import { soSanhNgayDanSu } from '../calendar/civil-date';
 import { QUY_TAC_NHAP_HOC } from '../activities/nhap-hoc-rules';
 import { QUY_TAC_TAM_GOI } from '../activities/tam-goi-rules';
@@ -293,12 +295,20 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
   const fitsWindow = (p: { tuNgay: string; denNgay: string }) =>
     soSanhNgayDanSu(p.tuNgay, q10.ngay.ngayDanSu) <= 0 &&
     soSanhNgayDanSu(q10.ngay.ngayDanSu, p.denNgay) <= 0;
-  const mayBeFuShe =
-    fitsWindow(seasonalSource.khoangCoThePhuc) ||
+  const inFu = fitsWindow(seasonalSource.khoangCoThePhuc);
+  const inShe =
     fitsWindow(seasonalSource.khoangCoTheXuanXa) ||
     fitsWindow(seasonalSource.khoangCoTheThuXa) ||
     fitsWindow(seasonalSource.khoangChuThichVietXuanXaGanLapXuan) ||
     fitsWindow(seasonalSource.khoangChuThichVietThuXaGanLapThu);
+  const originalCan = tinhCanChiNgay(q10.ngay.ngayDanSu).can;
+  if (originalCan !== canChiNgay.can) {
+    throw new Error('Q12 Phục/Xã Can ngày không khớp lịch Can Chi dùng chung');
+  }
+  const canMauCanThietChoXa = originalCan === ThienCan.MAU;
+  // Only SHE requires the fixed 戊 stem. Fu may cover entire periods,
+  // and remains UNKNOWN within the conservative summer envelope.
+  const mayBeFuShe = inFu || (inShe && canMauCanThietChoXa);
   if (
     seasonalSource.ngayDanSu !== q10.ngay.ngayDanSu ||
     seasonalSource.muiGio !== q10.ngay.muiGio ||
@@ -307,6 +317,13 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
     seasonalSource.phamVi !== 'CHI_PHU_DINH_NGOAI_MOI_KHOANG_Q12_KHONG_XAC_NHAN_NGAY_PHUC_XA' ||
     seasonalSource.nguonChuThichViet !== 'T1_Q12_870_PDF877_CHU_THICH_THIEN_CHU' ||
     seasonalSource.tinhTrangChuThichHaiXa !== 'CHU_THICH_VIET_KHAC_CHINH_VAN_HAN_CHUA_PHAN_XU' ||
+    seasonalSource.canNgay !== originalCan ||
+    seasonalSource.ketQuaCanMauCanThietChoXa !==
+      (canMauCanThietChoXa
+        ? 'CAN_MAU_CHI_DU_DIEU_KIEN_CAN_THIET_CHUA_XAC_NHAN_XA'
+        : 'KHONG_PHAI_CAN_MAU_KHONG_THE_LA_XA') ||
+    seasonalSource.trongKhoangCoThePhuc !== inFu ||
+    seasonalSource.trongMotKhoangCoTheXa !== inShe ||
     seasonalSource.duocKetLuanNgay !== false ||
     seasonalSource.ketQuaDieuKien !== (mayBeFuShe ? 'CHUA_DU_CHUNG_CU' : 'KHONG_KHOP_DIEU_KIEN')
   )

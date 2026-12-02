@@ -265,17 +265,22 @@ describe('Q10 PC01 original-book operation order, NOT a full-day oracle', () => 
   it('Jie is an UNKNOWN time-scope proof, not proof that monthly factor formulas do not exist', () => {
     const source = day('2026-02-04');
     const status = source.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay;
-    // On this real Lập Xuân civil day, the editorial alternate in
-    // Việt Q12 p870/PDF877 prevents the old overconfident 伏社=FALSE.
-    // That's ONE more distinct UNKNOWN source token than before,
-    // not one more unreviewed Q11 heading (73/73 TEXT stays complete).
-    expect(status.soNhomMenhDeGocChuaKhoa).toBe(110);
-    // This UI summary contains only TOP FIVE missing groups; one-off
-    // §33 伏社 is not one of the five. Inspect actual source leaf.
-    expect(source.phuDinhPhucXaQ12.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
+    // Both the main Hán Q12 equinox rule and the different Vietnamese
+    // Lập parenthesis REQUIRE a Mậu day for She. This Lập Xuân date
+    // (2026-02-04) is Kỷ and falls OUTSIDE all possible Fu periods,
+    // so the single §33 Ji leaf is now source-negative, not UNKNOWN.
+    // Jie still leaves all 73 Q11 headings source-INCOMPLETE due to
+    // independent monthly predicates, never a date verdict.
+    expect(status.soNhomMenhDeGocChuaKhoa).toBe(109);
+    expect(source.phuDinhPhucXaQ12.ketQuaDieuKien).toBe('KHONG_KHOP_DIEU_KIEN');
     expect(source.q11.theoMuc[32]!.chungNhanTronMenhDeNguon!.cacMenhDeKy[0]!.ketQuaDieuKien).toBe(
-      'CHUA_DU_CHUNG_CU',
+      'KHONG_KHOP_DIEU_KIEN',
     );
+    const adjacentMau = day('2026-02-03');
+    expect(adjacentMau.phuDinhPhucXaQ12.ketQuaDieuKien).toBe('CHUA_DU_CHUNG_CU');
+    expect(
+      adjacentMau.q11.theoMuc[32]!.chungNhanTronMenhDeNguon!.cacMenhDeKy[0]!.ketQuaDieuKien,
+    ).toBe('CHUA_DU_CHUNG_CU');
     expect(status.namNhomMenhDeGocChuaKhoaXuatHienNhieu[0]).toMatchObject({
       chuHan: '月厭',
       loai: 'YEU_TO',

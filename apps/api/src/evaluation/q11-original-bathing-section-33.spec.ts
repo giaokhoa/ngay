@@ -162,7 +162,7 @@ describe('D4 Q11 §33 沐浴 5 Yi and 伏社 Ji NEGATIVE only off Q12 wide sourc
     expect(other).toBeGreaterThan(0);
   }, 90000);
 
-  it('all 12 changing-month Jie ×3 zones: fixed day branches / Q5 除神 stay proven while Trừ/解神/伏社 remain UNKNOWN', () => {
+  it('all 12 changing-month Jie ×3 zones: fixed branches/Q5 除神 proven, monthly conditions UNKNOWN, 伏社 source-negative only outside Fu on non-Mậu', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'])
       for (const term of jie) {
         const date = tinhNgayDanSuTaiMuiGio(solar.tinhThoiDiemTietKhi(2026, term), zone),

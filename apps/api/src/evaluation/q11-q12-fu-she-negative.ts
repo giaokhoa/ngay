@@ -7,6 +7,8 @@ import {
 import { tinhNgayDanSuTaiMuiGio } from '../calendar/civil-date-timezone';
 import { TinhLichService } from '../calendar/calendar.service';
 import { TietKhi } from '../calendar/domain/solar-term';
+import { ThienCan } from '../calendar/domain/heavenly-stem';
+import { tinhCanChiNgay } from '../calendar/sexagenary-day';
 
 /**
  * Negative-only original Q11 §33 伏社日 evidence. Original Q12:
@@ -32,9 +34,15 @@ import { TietKhi } from '../calendar/domain/solar-term';
  * regardless of whether "năm ngày" means five civil days or a fifth-Wu
  * count. Fifth Wu after Lap happens near the Fen window already.
  *
+ * A new, INDEPENDENT NECESSARY condition narrows only She: both the
+ * original Hán main rule and the distinct Vietnamese editor's alternatives
+ * expressly require a 戊 (Mậu) day. A non-Mậu day outside the entire
+ * broad possible-FU period is source-NEGATIVE for 伏社, even if it falls
+ * inside an uncertain She/equinox/Lập window. This is not a chosen She day.
+ *
  * NO positive 伏社 result; NO fifth-Wu-after-Lap legacy She witness.
- * These intervals are deliberately OVERinclusive, not source-certified
- * "dates of Phuc/Xa", and cannot issue Ji, Yi, or day selection.
+ * The Fu interval remains deliberately OVERinclusive because the lengths
+ * of original 伏 periods are unproven. Never infer a Ji from a Mậu day.
  */
 export interface ChungCuPhuDinhPhucXaQ12 {
   ngayDanSu: NgayDanSu;
@@ -51,6 +59,13 @@ export interface ChungCuPhuDinhPhucXaQ12 {
   khoangChuThichVietThuXaGanLapThu: { tuNgay: NgayDanSu; denNgay: NgayDanSu };
   tinhTrangChuThichHaiXa: 'CHU_THICH_VIET_KHAC_CHINH_VAN_HAN_CHUA_PHAN_XU';
   nguonChuThichViet: 'T1_Q12_870_PDF877_CHU_THICH_THIEN_CHU';
+  /** Source-independent fixed calendar stem. Every interpretation of She
+   * demands 戊; this must not be used to classify possible Fu intervals. */
+  canNgay: ThienCan;
+  ketQuaCanMauCanThietChoXa:
+    'CAN_MAU_CHI_DU_DIEU_KIEN_CAN_THIET_CHUA_XAC_NHAN_XA' | 'KHONG_PHAI_CAN_MAU_KHONG_THE_LA_XA';
+  trongKhoangCoThePhuc: boolean;
+  trongMotKhoangCoTheXa: boolean;
   ketQuaDieuKien: 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
   duocKetLuanNgay: false;
 }
@@ -102,8 +117,8 @@ export function phuDinhPhucXaNgoaiKhoangNguonQ12(
     tuNgay: congNgayDanSu(lapThu, -8),
     denNgay: congNgayDanSu(lapThu, 8),
   };
-  const coThe =
-    inRange(ngayDanSu, khoangCoThePhuc.tuNgay, khoangCoThePhuc.denNgay) ||
+  const trongKhoangCoThePhuc = inRange(ngayDanSu, khoangCoThePhuc.tuNgay, khoangCoThePhuc.denNgay);
+  const trongMotKhoangCoTheXa =
     inRange(ngayDanSu, khoangCoTheXuanXa.tuNgay, khoangCoTheXuanXa.denNgay) ||
     inRange(ngayDanSu, khoangCoTheThuXa.tuNgay, khoangCoTheThuXa.denNgay) ||
     inRange(
@@ -116,6 +131,11 @@ export function phuDinhPhucXaNgoaiKhoangNguonQ12(
       khoangChuThichVietThuXaGanLapThu.tuNgay,
       khoangChuThichVietThuXaGanLapThu.denNgay,
     );
+  // Q12 Hán 二分前後近戊 and Vietnamese note both require 戊 for SHE.
+  // They DO NOT establish the length of FU, so never narrow Fu this way.
+  const canNgay = tinhCanChiNgay(ngayDanSu).can;
+  const coCanMauChoXa = canNgay === ThienCan.MAU;
+  const coThe = trongKhoangCoThePhuc || (trongMotKhoangCoTheXa && coCanMauChoXa);
   return {
     ngayDanSu,
     muiGio,
@@ -129,6 +149,12 @@ export function phuDinhPhucXaNgoaiKhoangNguonQ12(
     khoangChuThichVietThuXaGanLapThu,
     tinhTrangChuThichHaiXa: 'CHU_THICH_VIET_KHAC_CHINH_VAN_HAN_CHUA_PHAN_XU',
     nguonChuThichViet: 'T1_Q12_870_PDF877_CHU_THICH_THIEN_CHU',
+    canNgay,
+    ketQuaCanMauCanThietChoXa: coCanMauChoXa
+      ? 'CAN_MAU_CHI_DU_DIEU_KIEN_CAN_THIET_CHUA_XAC_NHAN_XA'
+      : 'KHONG_PHAI_CAN_MAU_KHONG_THE_LA_XA',
+    trongKhoangCoThePhuc,
+    trongMotKhoangCoTheXa,
     ketQuaDieuKien: coThe ? 'CHUA_DU_CHUNG_CU' : 'KHONG_KHOP_DIEU_KIEN',
     duocKetLuanNgay: false,
   };
