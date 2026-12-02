@@ -92,6 +92,7 @@ import {
 } from './q11-original-section-closure';
 import { sourceRuleQ11DaKhoa } from './q11-native-fact-witness';
 import { doiChieuQuanHePhamViQ10Q11 } from './q10-q11-scoped-clause-crosswalk';
+import { kiemTraChuNguonCuaCacThaoTacQ10 } from './q10-original-action-proof';
 import { doiChieuPC09PC11TheoNgayNguonQ10Q11 } from './q10-q11-pc09-pc11-source-day-clauses';
 import { doiChieuPC12CauPhucCauTuTheoNgayNguon } from './q10-pc12-q11-day-source-bridge';
 import { doiChieuPC07TeTuCauPhucCauTuTheoNgay } from './q10-pc07-q11-prayer-source-day';
@@ -827,5 +828,46 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
   }
   if (JSON.stringify(bundle.lienHePhamViQ10Q11) !== JSON.stringify(q10Scope)) {
     throw new Error('Q10/Q11 thiếu hoặc giả mạo liên hệ nguồn PC08');
+  }
+
+  // A scoped Q10 suppression verb must ALSO have exact original Hán lexical
+  // provenance: §56 has TWO different verbs in ONE heading; PC09 spans
+  // TWO original Q11 sections; PC11 is a single subaction of §34.
+  // This reuses the ALREADY source-audited one-day link rows. It is NOT
+  // a Q10 balance/annotation rule and NEVER adds a second factor pass.
+  const lexicalSubActions = [
+    ...q10Scope.map((row) => ({
+      maKhoan: row.maKhoanQ10,
+      maMucNguon: row.maMucNguonQ11,
+      lyDo: 'LUOC_CHU_NEN_KHI_KY_NGUON' as const,
+      viecConDichHan: row.viecConDichKhongChuNenHan,
+      expected: row.chuHanKhoanQ10,
+    })),
+    ...q10DayClauses.flatMap((row) => {
+      if (row.maKhoanQ10 === 'Q10:PHO_CHU_10') return [];
+      if (row.viecConDichKhongChuNenHan === '慶賜賞賀')
+        throw new Error('Q10 PC09/11 không được mượn việc con của PC10');
+      return [
+        {
+          maKhoan: row.maKhoanQ10,
+          maMucNguon: row.maMucDichQ11,
+          lyDo: 'LUOC_CHU_NEN_KHI_KY_NGUON' as const,
+          viecConDichHan: row.viecConDichKhongChuNenHan,
+          expected: row.chuThaoTacQ10Han,
+        },
+      ];
+    }),
+  ];
+  const originalLexical = kiemTraChuNguonCuaCacThaoTacQ10(lexicalSubActions);
+  if (
+    originalLexical.length !== 5 ||
+    originalLexical.some(
+      (row, i) =>
+        row.chuThaoTacHan !== lexicalSubActions[i]?.expected ||
+        row.viecConDichHan !== lexicalSubActions[i]?.viecConDichHan ||
+        row.duocPhepPhoChu !== false,
+    )
+  ) {
+    throw new Error('Q10 PC08/09/11 giả chữ Hán hoặc phạm vi việc con lược Nên');
   }
 }
