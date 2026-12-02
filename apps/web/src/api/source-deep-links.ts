@@ -16,3 +16,34 @@ export function xacNhanMucNguonTuDuongDan(
   if (!/^Q11:SECTION_(?:0[1-9]|[1-6]\d|7[0-3])$/.test(maMucNguon)) return null;
   return muc.some((row) => row.maMucNguon === maMucNguon) ? maMucNguon : null;
 }
+
+/** A civil date is user intent, NOT a verdict. No invalid URL may prefill
+ * the Q11 source-day reader or a J2 source-only search silently.
+ */
+export function xacNhanNgayNguonTuDuongDan(ngay: string): string | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ngay) || ngay.slice(0, 4) === '0000') return null;
+  const instant = new Date(ngay + 'T12:00:00Z');
+  return !Number.isNaN(instant.getTime()) && instant.toISOString().slice(0, 10) === ngay
+    ? ngay
+    : null;
+}
+
+/** J1 day → J8 original Q11 day-source reader, with optional exact book item. */
+export function taoDuongDanTraNguonTheoNgay(ngay: string, maMucNguon?: string): string {
+  if (!xacNhanNgayNguonTuDuongDan(ngay)) throw new Error('Ngày dân sự nguồn không hợp lệ');
+  const params = new URLSearchParams({ ngayDanSu: ngay });
+  if (maMucNguon !== undefined) {
+    if (!/^Q11:SECTION_(?:0[1-9]|[1-6]\d|7[0-3])$/.test(maMucNguon))
+      throw new Error('Mục nguồn phải thuộc 73 mục gốc Q11');
+    params.set('maMucNguon', maMucNguon);
+  }
+  return DUONG_DAN.TRA_CUU + '?' + params.toString();
+}
+
+/** J1 day → J2 same-day *source* search; no DOB or fabricated candidate. */
+export function taoDuongDanTraNguonTheoViecTrongNgay(ngay: string): string {
+  if (!xacNhanNgayNguonTuDuongDan(ngay)) throw new Error('Ngày dân sự nguồn không hợp lệ');
+  return (
+    DUONG_DAN.CHON_NGAY + '?' + new URLSearchParams({ tuNgay: ngay, denNgay: ngay }).toString()
+  );
+}

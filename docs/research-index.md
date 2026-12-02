@@ -34,6 +34,8 @@
 
 > **D4/Q6–Q9 THƯỢNG SÓC — HAI GIẢ THUYẾT CAN NĂM THÁNG 1–2 KHÔNG PHÁN NGÀY:** [Ảnh T1 Q6 in556–557/PDF563–564 và Hán Q6 WYG_006-70b/Q9 WYG_009-33a](research/d4-q6-q9-shangshuo-year-stem-epoch-counterfactual.md). Giữ hai Can năm giả định liền kề, kiểm mọi Jan–Feb 201 năm ×3 IANA, 731 ngày, Jie, anti-tamper; giữ chính thức UNKNOWN, #390 vẫn mở, không nhập ngày Kị.
 
+> **D5 J1 NGÀY ĐÃ CHỌN → D8 NGUỒN Q11 / J2 CHỨNG CỨ VIỆC:** [Deep link ngày–mục Q11 và hủy HTTP cũ](research/d5-j1-calendar-source-day-deeplink-stale-response-guard.md). Một ngày dân sự qua lịch/tra cứu/chọn việc, URL có kiểm ngày nhuận + 73 IDs; reader chỉ prefill, không tự fetch. Cổng yêu cầu chung loại bỏ source response cũ ngay cả nếu proxy trả muộn; tuyệt đối không đổi Nên/Kị toàn ngày. D5 D8 vẫn PARTIAL.
+
 > **D8 Q10 PC31/Q5 — FOUR-SOURCE DAY READER TỪ CÙNG KERNEL:** [Q5 Việt in398–399/PDF405–406 và Hán WYG_005-12b–13a](research/d8-q10-pc31-q5-four-source-factors-public-day-replay.md). HTTP GET nguồn Q11 theo ngày hiện trả bốn Q5 source operands độc lập, client anti-tamper và panel giải thích tháng trọng chỉ có phương quẻ. Không thêm factor pass hoặc quyền xóa Kị, Q10 0/31 full-day.
 
 > **D4 Q10 PC31/Q5 — BỐN THÁNG TRỌNG THIÊN ĐỨC HỢP PHẢI UNKNOWN:** [Việt T1 in398–399/PDF405–406, Hán WYG_005-12b–13a](research/d4-q10-pc31-q5-directional-cells-unknown-shared-bundle.md). Sửa lỗi nhầm ô trống Can ngày thành điều kiện âm tính: 240/720 tháng×Can Chi Thiên Đức Hợp UNKNOWN, giữ 48 ngày có Can gốc và 4 factor Q5 độc lập, gắn một snapshot Q10/Q11 + anti-forgery; PC31 vẫn không phô chú, Q10 full-day 0/31.
