@@ -3,7 +3,7 @@
  * Independent expected: any mismatch in identity/date/factor pass MUST reject;
  * no literal 2026 Yi/Ji outcome is imported from implementation.
  *
- * SPEC ONLY — NOT_RUN per owner issue; a failure should BLOCK the PR,
+ * Source-only QA tested locally; a failure should BLOCK the PR,
  * never be fixed by changing a book-source expected to match production.
  */
 import { describe, expect, it } from 'vitest';
@@ -24,11 +24,10 @@ const CHECKED_ID = 'Q11:SECTION_36';
 const DAY = '2026-11-29';
 const ZONE = 'Asia/Ho_Chi_Minh';
 
-const original = () =>
-  lapBoChungCuNguonQ10Q11TheoNgay(DAY, ZONE, LICH, FACTORS, RULES);
+const original = () => lapBoChungCuNguonQ10Q11TheoNgay(DAY, ZONE, LICH, FACTORS, RULES);
 const audit = () => kiemKeRuleNguonQ11(RULES);
 
-describe('A5 rejects source-day identity and promotion mutations (contract, NOT_RUN)', () => {
+describe('A5 rejects source-day identity and promotion mutations (source-only contract)', () => {
   it('keeps one source bundle as source-only, never Q10 full-day oracle', () => {
     const gate = lapCongNguonKetLuanQ10Q11(original(), audit());
     expect(gate.ngayDanSu).toBe(DAY);
@@ -66,17 +65,16 @@ describe('A5 rejects source-day identity and promotion mutations (contract, NOT_
 
   it('rejects unauthorized source completion and raw list mutations', () => {
     const src = original();
+    // Deliberately illegal runtime payload: the DTO types forbid `true`.
+    // The assertion must test rejection of untrusted JSON, not widen production types.
     const forged = src.q11.theoMuc.map((row, i) =>
       i === 35 ? { ...row, daKhoaToanBoMucQ11: true as const } : row,
-    );
+    ) as unknown as typeof src.q11.theoMuc;
     expect(() =>
       lapCongNguonKetLuanQ10Q11({ ...src, q11: { ...src.q11, theoMuc: forged } }, audit()),
     ).toThrow();
     expect(() =>
-      lapCongNguonKetLuanQ10Q11(
-        { ...src, q11: { ...src.q11, maMucCoNenChungCu: [] } },
-        audit(),
-      ),
+      lapCongNguonKetLuanQ10Q11({ ...src, q11: { ...src.q11, maMucCoNenChungCu: [] } }, audit()),
     ).toThrow();
   });
 });

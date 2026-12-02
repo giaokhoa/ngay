@@ -4,7 +4,7 @@
  * I printed 415–416/PDF 422–423 (母倉) and 870/PDF 877 (二社/三伏).
  * None of these source clauses is permission to issue a day/hour verdict.
  * Expected manually transcribed from BOOK text, not A1–A4 code outputs.
- * NOT_RUN — execution prohibited by owner issue #444.
+ * Source-only focused test; execution locally permitted under updated issue #444.
  */
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -30,7 +30,7 @@ const source = (quyen: keyof typeof SO) => {
   return bytes.toString('utf8');
 };
 const chuanHoa = (text: string) =>
-  text.replace(/<pb:KR3g0051_WYG_[^>]+>/g, '').replace(/[\s　¶]/g, '');
+  text.replace(/<pb:KR3g0051_WYG_[^>]+>/g, '').replace(/[\s\u3000¶]/g, '');
 /** Source scope by original heading, NOT by code's Q11 certificates. */
 const mucGoc = (text: string, title: string, next: string) => {
   const begin = text.indexOf('\n' + title + '¶');

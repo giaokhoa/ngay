@@ -8,7 +8,7 @@
  * output. Production registry is compared AGAINST the source, not used as
  * source of truth. These are clause/grammar oracles, NOT date-level Yi/Ji.
  *
- * NOT_RUN: issue #444 forbids executing tests during this workstream.
+ * Focused local test executed under corrected issue #444; CI remains prohibited.
  */
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -16,8 +16,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { DIEU_LE_PHO_CHU_Q10 } from '../sources/hiep-ky-q10-pho-chu';
 
-const VIET_CANONICAL_SHA =
-  '60908370f63cbb0e7c8d14a3a977053198e0aa8d0d732ef7f553e0df56d9829d';
+const VIET_CANONICAL_SHA = '60908370f63cbb0e7c8d14a3a977053198e0aa8d0d732ef7f553e0df56d9829d';
 const HAN_Q10_SHA = '48327766b9f9b1acaaac986e7f86a653d06a15e532d835dce9316ef40d8acdd5';
 
 /** Manually annotated FROM BOOK Q10. Prefix identifies each author paragraph;
@@ -62,13 +61,18 @@ const GOC_BA_MUOI_MOT_KHOAN = [
  * an import of DIEU_LE_PHO_CHU_Q10 or any implementation lexer.
  */
 function docBaMuoiMotDoanGoc(han: string): readonly string[] {
-  const begin = han.indexOf('鋪註條例¶');
+  // This title occurs in the table of contents AND at the actual WYG_010-73b
+  // body; anchor on the original folio to avoid accidentally parsing the TOC.
+  const folio = han.indexOf('<pb:KR3g0051_WYG_010-73b>');
+  const begin = han.indexOf('鋪註條例¶', folio);
   const end = han.indexOf('欽定協紀辨方書卷十¶', begin + 1);
+  if (folio < 0 || begin < folio) throw new Error('Thiếu đầu trang nguyên văn WYG_010-73b');
   if (begin < 0 || end < begin) throw new Error('Thiếu ranh nguyên văn Q10');
   const body = han.slice(begin + '鋪註條例¶'.length, end);
-  const lines = body.split('\n').map((line) =>
-    line.replace(/<pb:KR3g0051_WYG_010-[^>]+>/g, '').replace(/[\s　¶]/g, ''),
-  ).filter(Boolean);
+  const lines = body
+    .split('\n')
+    .map((line) => line.replace(/<pb:KR3g0051_WYG_010-[^>]+>/g, '').replace(/[\s\u3000¶]/g, ''))
+    .filter(Boolean);
   const clauses: string[] = [];
   for (const line of lines) {
     if (/^(?:凡|二月甲戌)/.test(line)) {

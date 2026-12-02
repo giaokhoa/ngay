@@ -7,15 +7,14 @@
  * No production section table, agent A1 fixture or evaluator is imported.
  * This proves the BOOK's 15 AFTER clauses, NOT their civil-day truth values.
  *
- * Verification status: NOT_RUN under the issue's explicit restriction.
+ * Verification: A5 focused suite executed locally; CI remains prohibited.
  */
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-const HAN_Q11_SHA =
-  'b81db33eba341b0de0e2cc36b704db8e6d89200fb8182b6cb85e69df619df1be';
+const HAN_Q11_SHA = 'b81db33eba341b0de0e2cc36b704db8e6d89200fb8182b6cb85e69df619df1be';
 
 const nguonHauThoVuong = [
   { so: 40, ten: '營建宮室', tiep: '修宮室', viet: 854, han: '17a', hanChe: null },
@@ -25,7 +24,14 @@ const nguonHauThoVuong = [
   { so: 44, ten: '興造動土(修造同/)', tiep: '豎柱上梁', viet: 855, han: '18a', hanChe: null },
   { so: 46, ten: '修倉庫', tiep: '鼓鑄', viet: 856, han: '19a', hanChe: null },
   { so: 55, ten: '修置産室', tiep: '開渠穿井', viet: 858, han: '21b', hanChe: null },
-  { so: 56, ten: '開渠穿井', tiep: '安碓磑', viet: 858, han: '21b', hanChe: '壬日止忌開渠卯日止忌穿井' },
+  {
+    so: 56,
+    ten: '開渠穿井',
+    tiep: '安碓磑',
+    viet: 858,
+    han: '21b',
+    hanChe: '壬日止忌開渠卯日止忌穿井',
+  },
   { so: 57, ten: '安碓磑', tiep: '補垣塞穴', viet: 859, han: '22a', hanChe: null },
   { so: 58, ten: '補垣塞穴', tiep: '掃舍宇', viet: 859, han: '22a', hanChe: '止忌補垣' },
   { so: 60, ten: '修飾垣墻', tiep: '平治道塗', viet: 859, han: '22b', hanChe: null },

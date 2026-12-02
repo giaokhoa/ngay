@@ -3,7 +3,7 @@
  *
  * These are ARCHITECTURE invariants, NOT a business-date oracle.
  * The sole allowable date-level book output remains UNKNOWN pending all Q10.
- * All tests are NOT_RUN per issue restriction; never report PASS from source.
+ * Report actual local test PASS separately from original-book oracle admission.
  */
 import { describe, expect, it, vi } from 'vitest';
 import { DungSuService } from '../activities/activities.service';
@@ -59,9 +59,7 @@ describe('A5: date → activity and activity → date are one shared source proj
           expect(gateByWork.congNguon.duocPhepPhoChu).toBe(false);
           expect(gateByWork.congNguon.duocKetLuanNgay).toBe(false);
 
-          const seenDay = dayRow.chiTietMucCoChungCuNguon.find(
-            (r) => r.maMucNguon === maMucNguon,
-          );
+          const seenDay = dayRow.chiTietMucCoChungCuNguon.find((r) => r.maMucNguon === maMucNguon);
           const hasRawEvidence =
             sourceByWork.mucNguon.nenCoChungCu.length > 0 ||
             sourceByWork.mucNguon.kyCoChungCu.length > 0;
@@ -69,9 +67,7 @@ describe('A5: date → activity and activity → date are one shared source proj
             // BOTH views must point to the very same source object, not a
             // second independently calculated date-selection evaluator.
             expect(seenDay).toBe(sourceByWork.mucNguon);
-            const seenGate = dayRow.congNguonMucCoChungCu.find(
-              (r) => r.maMucNguon === maMucNguon,
-            );
+            const seenGate = dayRow.congNguonMucCoChungCu.find((r) => r.maMucNguon === maMucNguon);
             expect(seenGate).toBe(gateByWork.congNguon);
           } else {
             expect(seenDay).toBeUndefined();
@@ -88,20 +84,10 @@ describe('A5: date → activity and activity → date are one shared source proj
       traChungCuHaiChieuQ11(NGAY, 'Asia/Ho_Chi_Minh', service, 'Q11:SECTION_99'),
     ).toThrow();
     expect(() =>
-      traChungCuHaiChieuQ11(
-        ['2026-11-29', '2026-11-28'],
-        'Asia/Ho_Chi_Minh',
-        service,
-        MUC_Q11[0],
-      ),
+      traChungCuHaiChieuQ11(['2026-11-29', '2026-11-28'], 'Asia/Ho_Chi_Minh', service, MUC_Q11[0]),
     ).toThrow();
     expect(() =>
-      traChungCuHaiChieuQ11(
-        ['2026-11-29', '2026-11-29'],
-        'Asia/Ho_Chi_Minh',
-        service,
-        MUC_Q11[1],
-      ),
+      traChungCuHaiChieuQ11(['2026-11-29', '2026-11-29'], 'Asia/Ho_Chi_Minh', service, MUC_Q11[1]),
     ).toThrow();
     expect(() =>
       traChungCuHaiChieuQ11(['2026-02-30'], 'Asia/Ho_Chi_Minh', service, MUC_Q11[1]),

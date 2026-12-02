@@ -1,5 +1,5 @@
 /**
- * A5 / issue #444 — SPEC ONLY, NOT_RUN.
+ * A5 / issue #444 — SOURCE-ONLY QA SPEC; focused tests run locally.
  *
  * Expected comes from independently reopened Hiệp Kỷ canonical Vietnamese PDF
  * (I: p83/835/844/853/858/861) and pinned Han Q10/Q11 WYG transcription,
@@ -38,17 +38,27 @@ const docHan = [
   },
 ] as const;
 
-const han = (index: 0 | 1) =>
-  readFileSync(resolve(__dirname, docHan[index].path), 'utf8');
+const han = (index: 0 | 1) => readFileSync(resolve(__dirname, docHan[index].path), 'utf8');
 const sha = (data: string) => createHash('sha256').update(data).digest('hex');
 
 const ungVienNgay = [
   // Date inputs: candidate probes only. These ARE NOT oracle solar-term timestamps.
-  '2026-02-02', '2026-02-04', '2026-02-06',
-  '2026-05-03', '2026-05-05', '2026-05-08',
-  '2026-08-05', '2026-08-07', '2026-08-10',
-  '2026-11-05', '2026-11-07', '2026-11-10',
-  '2026-01-15', '2026-05-20', '2026-08-20', '2026-11-29',
+  '2026-02-02',
+  '2026-02-04',
+  '2026-02-06',
+  '2026-05-03',
+  '2026-05-05',
+  '2026-05-08',
+  '2026-08-05',
+  '2026-08-07',
+  '2026-08-10',
+  '2026-11-05',
+  '2026-11-07',
+  '2026-11-10',
+  '2026-01-15',
+  '2026-05-20',
+  '2026-08-20',
+  '2026-11-29',
   '2028-02-29',
 ] as const;
 const maMucKhaoSat = [
@@ -167,4 +177,4 @@ describe('A5 source-only calendar probes never grant an original-book verdict', 
 
 // A1–A4 date+zone+phase, source-day SHA mutation, actual API parity and one
 // factor-pass/day are NOT covered by these shape/source assertions.
-// See docs/research/a5-independent-oracle-dossier.md: BLOCKED / NOT_RUN.
+// See docs/research/a5-independent-oracle-dossier.md: BLOCKED_SOURCE despite passing source-only tests.

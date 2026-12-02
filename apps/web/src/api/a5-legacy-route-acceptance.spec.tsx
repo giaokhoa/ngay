@@ -6,7 +6,7 @@
  * and the product's registered legacy URL names. These are migration keys,
  * NOT 38 production book-level oracles.
  *
- * NOT_RUN: issue forbids running all tests in this workstream.
+ * Focused tests executed locally (5 passed, 2 TODO); CI is prohibited.
  */
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router';
@@ -14,10 +14,7 @@ import { describe, expect, it } from 'vitest';
 
 import { DANH_MUC_73_DUNG_SU_Q11 } from '../../../api/src/sources/hiep-ky-q11-73-sections';
 import type { DanhMucDungSuQ11Api } from './book';
-import {
-  taoLinkNguonTheoVertical,
-  timMucNguonQ11TheoVertical,
-} from './canonical-legacy-crosswalk';
+import { taoLinkNguonTheoVertical, timMucNguonQ11TheoVertical } from './canonical-legacy-crosswalk';
 import {
   taoDuongDanTraNguonTheoNgay,
   taoDuongDanTraNguonTheoViecTrongNgay,
@@ -28,19 +25,44 @@ import { CanhBaoDanhGiaLegacy } from '../components/legacy-evaluation-notice';
 import { DUONG_DAN } from '../routes';
 
 const EXPECTED_Q11_TO_ROUTE = [
-  [1, 'TE_TU'], [2, 'CAU_PHUC'], [3, 'CAU_TU'], [15, 'KHANH_THUONG'],
-  [16, 'YEN_HOI'], [17, 'NHAP_HOC'], [18, 'QUAN_DAI'], [19, 'XUAT_HANH'],
-  [27, 'CUOI_HOI'], [29, 'DI_CHUYEN'], [31, 'AN_GIUONG'], [32, 'GIAI_TRU'],
-  [33, 'TAM_GOI'], [34, 'CHINH_DUNG_CAT_TOC'], [35, 'SUA_MONG_TAY_CHAN'],
-  [36, 'CAU_Y_TRI_BENH'], [37, 'CHUA_MAT'], [39, 'MAY_DO'],
-  [41, 'SUA_CUNG_THAT'], [44, 'DONG_THO'], [51, 'KHAI_TRUONG'],
-  [52, 'LAP_KHE_UOC_GIAO_DICH'], [53, 'NAP_TAI'], [54, 'MO_KHO_XUAT_HANG_TIEN'],
-  [55, 'SUA_BUONG_SAN_PHU'], [57, 'DAT_COI_XAY_GIA'], [59, 'QUET_DON_NHA_CUA'],
-  [60, 'TRANG_TRI_TUONG'], [61, 'SUA_SANG_DUONG_SA'],
-  [62, 'PHA_NHA_HUY_TUONG'], [64, 'TROC_NA_BAT_BO'],
-  [67, 'DI_THUYEN_VUOT_SONG_NUOC'], [68, 'TRONG_TROT'],
-  [69, 'CHAN_THA_GIA_SUC_GIA_CAM'], [70, 'NHAN_NAP_GIA_SUC'],
-  [71, 'PHA_VO_DAT'], [72, 'AN_TANG'], [73, 'CAI_TANG_KHAI_TOAN'],
+  [1, 'TE_TU'],
+  [2, 'CAU_PHUC'],
+  [3, 'CAU_TU'],
+  [15, 'KHANH_THUONG'],
+  [16, 'YEN_HOI'],
+  [17, 'NHAP_HOC'],
+  [18, 'QUAN_DAI'],
+  [19, 'XUAT_HANH'],
+  [27, 'CUOI_HOI'],
+  [29, 'DI_CHUYEN'],
+  [31, 'AN_GIUONG'],
+  [32, 'GIAI_TRU'],
+  [33, 'TAM_GOI'],
+  [34, 'CHINH_DUNG_CAT_TOC'],
+  [35, 'SUA_MONG_TAY_CHAN'],
+  [36, 'CAU_Y_TRI_BENH'],
+  [37, 'CHUA_MAT'],
+  [39, 'MAY_DO'],
+  [41, 'SUA_CUNG_THAT'],
+  [44, 'DONG_THO'],
+  [51, 'KHAI_TRUONG'],
+  [52, 'LAP_KHE_UOC_GIAO_DICH'],
+  [53, 'NAP_TAI'],
+  [54, 'MO_KHO_XUAT_HANG_TIEN'],
+  [55, 'SUA_BUONG_SAN_PHU'],
+  [57, 'DAT_COI_XAY_GIA'],
+  [59, 'QUET_DON_NHA_CUA'],
+  [60, 'TRANG_TRI_TUONG'],
+  [61, 'SUA_SANG_DUONG_SA'],
+  [62, 'PHA_NHA_HUY_TUONG'],
+  [64, 'TROC_NA_BAT_BO'],
+  [67, 'DI_THUYEN_VUOT_SONG_NUOC'],
+  [68, 'TRONG_TROT'],
+  [69, 'CHAN_THA_GIA_SUC_GIA_CAM'],
+  [70, 'NHAN_NAP_GIA_SUC'],
+  [71, 'PHA_VO_DAT'],
+  [72, 'AN_TANG'],
+  [73, 'CAI_TANG_KHAI_TOAN'],
 ] as const;
 const NAV = new Set(['TRANG_CHU', 'LICH', 'LICH_NGAY', 'CHON_NGAY', 'TRA_CUU']);
 const SECTION = (n: number) => 'Q11:SECTION_' + String(n).padStart(2, '0');
@@ -91,7 +113,14 @@ describe('A5 M4: all 38 existing URL aliases are traceable to exactly one Q11 he
       expect(params.get('maMucNguon')).toBe(SECTION(n));
       expect(params.get('tuNgay')).toBe('2028-02-01');
       expect(params.get('denNgay')).toBe('2028-02-29');
-      for (const forbidden of ['ngaySinh', 'TOT', 'TRUNG_BINH', 'DAI_KY', 'chuaKetLuan', 'selectedDate']) {
+      for (const forbidden of [
+        'ngaySinh',
+        'TOT',
+        'TRUNG_BINH',
+        'DAI_KY',
+        'chuaKetLuan',
+        'selectedDate',
+      ]) {
         expect(params.has(forbidden)).toBe(false);
       }
     }
@@ -102,7 +131,9 @@ describe('A5 M4: all 38 existing URL aliases are traceable to exactly one Q11 he
     expect(nhanDauHieuNgayLegacy('TRUNG_BINH')).toBe('Chưa rõ');
     expect(nhanDauHieuNgayLegacy('DAI_KY')).toBe('Có dấu hiệu cản trở');
     const markup = renderToStaticMarkup(
-      <MemoryRouter><CanhBaoDanhGiaLegacy /></MemoryRouter>,
+      <MemoryRouter>
+        <CanhBaoDanhGiaLegacy />
+      </MemoryRouter>,
     );
     expect(markup).toContain('chưa phải ngày tốt/xấu theo toàn bộ sách');
     expect(markup).toContain('Nhãn Tốt, Trung bình, Nên tránh và Đại kỵ');
@@ -123,16 +154,26 @@ describe('A5 M4: all 38 existing URL aliases are traceable to exactly one Q11 he
       phoChu: { loai: 'CHUA_KET_LUAN' },
       khaNangTuyenChon: 'CHUA_THE_KET_LUAN',
       bangChung: {
-        nguon: [], yeuTo: [], quyTacQ11: [], quyTacQ10: [],
-        quyTacBiBoQua: [], thieuDauVao: [],
+        nguon: [],
+        yeuTo: [],
+        quyTacQ11: [],
+        quyTacQ10: [],
+        quyTacBiBoQua: [],
+        thieuDauVao: [],
         gioiHanPhamVi: 'SOURCE_ONLY_Q11_NOT_Q10_VERDICT: ' + gate.join('; '),
       },
     };
     expect(kiemTraOutcomeNguonQ11ChuaDuKetLuan(book, id, day, gate)).toBe(true);
     for (const old of ['TOT', 'TRUNG_BINH', 'DAI_KY'] as const) {
-      expect(kiemTraOutcomeNguonQ11ChuaDuKetLuan({ ...book, trangThaiChungMinh: old }, id, day, gate)).toBe(false);
-      expect(kiemTraOutcomeNguonQ11ChuaDuKetLuan({ ...book, phoChu: { loai: old } }, id, day, gate)).toBe(false);
-      expect(kiemTraOutcomeNguonQ11ChuaDuKetLuan({ ...book, khaNangTuyenChon: old }, id, day, gate)).toBe(false);
+      expect(
+        kiemTraOutcomeNguonQ11ChuaDuKetLuan({ ...book, trangThaiChungMinh: old }, id, day, gate),
+      ).toBe(false);
+      expect(
+        kiemTraOutcomeNguonQ11ChuaDuKetLuan({ ...book, phoChu: { loai: old } }, id, day, gate),
+      ).toBe(false);
+      expect(
+        kiemTraOutcomeNguonQ11ChuaDuKetLuan({ ...book, khaNangTuyenChon: old }, id, day, gate),
+      ).toBe(false);
     }
   });
 
