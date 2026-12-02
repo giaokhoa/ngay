@@ -327,6 +327,12 @@ export function TraChungCuTheoViecTrongKhoang() {
                     .{' Chưa kết luận tốt/xấu.'}
                   </span>
                 )}
+                {row.chungCuNguon.phepCanSauDangGiaDinhQ10TheoViec?.ngoaiLeKyKiepSatThuQ10TheoViec
+                  ?.duocBoRiengKyKiepSatQ11 && (
+                  <strong>
+                    {' · Q10: riêng Kiếp Sát không còn Kị cho việc này; các Kị khác chưa xét xong.'}
+                  </strong>
+                )}
                 {row.chungCuNguon.phepCanSauDangGiaDinhQ10TheoViec?.beNhatChuDaoTheoViec
                   ?.kyHuyetChiChuyenKham && (
                   <strong>
@@ -433,6 +439,12 @@ export function TraChungCuTheoViecTrongKhoang() {
                       : ' do Kiến/Phá'}
                     .{' Không phải kết luận ngày xấu.'}
                   </span>
+                )}
+                {row.phepCanSauDangGiaDinhQ10TheoViec?.ngoaiLeKyKiepSatThuQ10TheoViec
+                  ?.duocBoRiengKyKiepSatQ11 && (
+                  <strong>
+                    {' · Q10: bỏ riêng Kị Kiếp Sát theo nguyên thư, không xóa các Kị khác.'}
+                  </strong>
                 )}
                 {row.phepCanSauDangGiaDinhQ10TheoViec?.beNhatChuDaoTheoViec
                   ?.kyHuyetChiChuyenKham && (

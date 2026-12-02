@@ -1,5 +1,9 @@
 import type { BoChungCuQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
 import {
+  dieuChinhKyKiepSatNgayThuNguonQ10,
+  type NgoaiLeKiepSatThuTheoViecQ10,
+} from './q10-kiep-sat-thu-source-exception';
+import {
   doiChieuBeNhatNguonQ10TheoViec,
   type ChungCuBeNhatNguonQ10,
 } from './q10-be-day-original-priority';
@@ -62,6 +66,8 @@ export interface PhepCanSauDangGiaDinhQ10TheoNgay {
   /** Q10 original month-specific 滿日 priority and separate 申+滿祭祀天狗 Kị. */
   manNhatChuDaoTheoViec: Readonly<ChungCuManNhatQ10TheoViec>;
   beNhatChuDaoTheoViec: Readonly<ChungCuBeNhatNguonQ10>;
+  /** Executed Q10 刼煞 exception on 2 申/寅 months 收: factor Ji may truly cease for this use. */
+  ngoaiLeKyKiepSatThuQ10TheoViec: Readonly<NgoaiLeKiepSatThuTheoViecQ10>;
   trangThaiPhepCan:
     | 'KHONG_THU_DUONG_SAU_DANG_DO_LOAI_TRU_NGUON'
     | 'CHI_MO_PHONG_DIEU_KIEN_DO_CHUA_XAC_DINH_DANG_VA_DUC';
@@ -112,6 +118,13 @@ export function tinhNhanhSauDangGiaDinhQ10TheoNgay(
   const thuNhatChuDaoTheoViec = doiChieuNgayThuChuDaoQ10TheoViec(b, maMucNguonQ11);
   const manNhatChuDaoTheoViec = doiChieuManNhatQ10TheoViec(b, maMucNguonQ11);
   const beNhatChuDaoTheoViec = doiChieuBeNhatNguonQ10TheoViec(b, maMucNguonQ11);
+  const ngoaiLeKyKiepSatThuQ10TheoViec = dieuChinhKyKiepSatNgayThuNguonQ10(b, maMucNguonQ11);
+  if (
+    ngoaiLeKyKiepSatThuQ10TheoViec.duocBoRiengKyKiepSatQ11 &&
+    (thuNhatChuDaoTheoViec.nhanToChuDao !== '劫煞' ||
+      thuNhatChuDaoTheoViec.ketQuaNhanToTheoViec !== 'NHAN_TO_Q11_KHOP_KY_GOC')
+  )
+    throw new Error('Q10 Thu nhật: ngoại lệ Kiếp Sát không cùng Q11 ngày/việc');
   const source = b.nguonSauKhoanConLaiQ10.pc01.sauDangLoiDanNguon;
   // Validate the ENTIRE original 6-grade source matrix even on a day
   // excluded by 建/破/專忌; the shortcut must not bypass source identity.
@@ -191,6 +204,7 @@ export function tinhNhanhSauDangGiaDinhQ10TheoNgay(
     thuNhatChuDaoTheoViec,
     manNhatChuDaoTheoViec,
     beNhatChuDaoTheoViec,
+    ngoaiLeKyKiepSatThuQ10TheoViec,
     trangThaiPhepCan: blocked
       ? 'KHONG_THU_DUONG_SAU_DANG_DO_LOAI_TRU_NGUON'
       : 'CHI_MO_PHONG_DIEU_KIEN_DO_CHUA_XAC_DINH_DANG_VA_DUC',

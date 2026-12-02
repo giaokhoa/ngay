@@ -128,6 +128,23 @@ const valid: PhepCanSauDangGiaDinhQ10Api = {
     duocPhepPhoChu: false,
     duocKetLuanNgay: false,
   },
+  ngoaiLeKyKiepSatThuQ10TheoViec: {
+    ngayDanSu: day,
+    muiGio: zone,
+    maMucNguonQ11: id,
+    maNguon: 'Q10:WYG_010-39a..40a',
+    trangViet: [798, 799],
+    chiThangTheoTiet: 'HOI',
+    trucTaiGiuaNgay: 'KHAI',
+    trangThaiNgay: 'KHONG_THUOC_THU_THANG_DAN_THAN',
+    ketQuaKyKiepSatNguonQ11: 'MUC_KHONG_CO_KY_KIEP_SAT',
+    phepDieuChinh: 'CHUA_CO_DIEU_KIEN_XET_NGOAI_LE',
+    duocBoRiengKyKiepSatQ11: false,
+    kyKiepSatVanGiuTheoQ10: false,
+    duocPhepBoKyKhac: false,
+    duocPhepPhoChu: false,
+    duocKetLuanNgay: false,
+  },
   trangThaiPhepCan: 'CHI_MO_PHONG_DIEU_KIEN_DO_CHUA_XAC_DINH_DANG_VA_DUC',
   cacNhanhGiaDinh: labels.flatMap(([bac, han, a, b]) =>
     [a, b].map((meaning, i) => ({
@@ -224,6 +241,12 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
       loaiTru: { ...valid.loaiTru, ngayDanSu: '2028-07-05' },
       manNhatChuDaoTheoViec: { ...valid.manNhatChuDaoTheoViec, ngayDanSu: '2028-07-05' },
       beNhatChuDaoTheoViec: { ...valid.beNhatChuDaoTheoViec, ngayDanSu: '2028-07-05' },
+      ngoaiLeKyKiepSatThuQ10TheoViec: {
+        ...valid.ngoaiLeKyKiepSatThuQ10TheoViec,
+        ngayDanSu: '2028-07-05',
+        chiThangTheoTiet: 'NGO',
+        trucTaiGiuaNgay: 'THU',
+      },
       thuNhatChuDaoTheoViec: {
         ...valid.thuNhatChuDaoTheoViec,
         ngayDanSu: '2028-07-05',
@@ -289,6 +312,13 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
       },
       thuNhatChuDaoTheoViec: {
         ...valid.thuNhatChuDaoTheoViec,
+        ngayDanSu: ritDay,
+        maMucNguonQ11: ritId,
+        chiThangTheoTiet: 'THAN',
+        trucTaiGiuaNgay: 'MAN',
+      },
+      ngoaiLeKyKiepSatThuQ10TheoViec: {
+        ...valid.ngoaiLeKyKiepSatThuQ10TheoViec,
         ngayDanSu: ritDay,
         maMucNguonQ11: ritId,
         chiThangTheoTiet: 'THAN',
@@ -389,6 +419,13 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
         chiThangTheoTiet: 'MAO',
         trucTaiGiuaNgay: 'BE',
       },
+      ngoaiLeKyKiepSatThuQ10TheoViec: {
+        ...valid.ngoaiLeKyKiepSatThuQ10TheoViec,
+        ngayDanSu: bloodDate,
+        maMucNguonQ11: bloodUse,
+        chiThangTheoTiet: 'MAO',
+        trucTaiGiuaNgay: 'BE',
+      },
       beNhatChuDaoTheoViec: {
         ...valid.beNhatChuDaoTheoViec,
         ngayDanSu: bloodDate,
@@ -438,6 +475,90 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
     expect(html).toContain('Bế nhật');
     expect(html).toContain('血支');
     expect(html).toContain('châm cứu');
+  });
+
+  it('06/02/2026 Q10 genuinely removes ONLY a Kiếp Sát Ji of §51, not other Kị or military Ji', () => {
+    const iso = '2026-02-06',
+      use = 'Q11:SECTION_51';
+    const trade: PhepCanSauDangGiaDinhQ10Api = {
+      ...valid,
+      ngayDanSu: iso,
+      loaiTru: { ...valid.loaiTru, ngayDanSu: iso },
+      thuNhatChuDaoTheoViec: {
+        ...valid.thuNhatChuDaoTheoViec,
+        ngayDanSu: iso,
+        chiThangTheoTiet: 'DAN',
+        trucTaiGiuaNgay: 'THU',
+        trangThai: 'THU_THEO_KIEP_SAT',
+        nhanToChuDao: '劫煞',
+        ketQuaNhanToTheoViec: 'NHAN_TO_Q11_KHOP_KY_GOC',
+        soLanNhanToTrongKyGocQ11: 1,
+      },
+      manNhatChuDaoTheoViec: {
+        ...valid.manNhatChuDaoTheoViec,
+        ngayDanSu: iso,
+        chiThangTheoTiet: 'DAN',
+        trucTaiGiuaNgay: 'THU',
+      },
+      beNhatChuDaoTheoViec: {
+        ...valid.beNhatChuDaoTheoViec,
+        ngayDanSu: iso,
+        chiThangTheoTiet: 'DAN',
+        trucTaiGiuaNgay: 'THU',
+      },
+      ngoaiLeKyKiepSatThuQ10TheoViec: {
+        ...valid.ngoaiLeKyKiepSatThuQ10TheoViec,
+        ngayDanSu: iso,
+        chiThangTheoTiet: 'DAN',
+        trucTaiGiuaNgay: 'THU',
+        trangThaiNgay: 'DA_CHUNG_MINH_THU_THANG_DAN_THAN_LUC_HOP',
+        ketQuaKyKiepSatNguonQ11: 'KY_KIEP_SAT_KHOP_GOC',
+        phepDieuChinh: 'KHONG_CON_KY_BOI_RIENG_KIEP_SAT_CHO_VIEC_NAY',
+        duocBoRiengKyKiepSatQ11: true,
+      },
+    };
+    const checkTrade = (x: PhepCanSauDangGiaDinhQ10Api) =>
+      kiemTraPhepCanSauDangGiaDinhQ10TheoViec(x, iso, zone, use);
+    expect(checkTrade(trade)).toBe(true);
+    expect(
+      checkTrade({
+        ...trade,
+        ngoaiLeKyKiepSatThuQ10TheoViec: {
+          ...trade.ngoaiLeKyKiepSatThuQ10TheoViec,
+          duocPhepBoKyKhac: true as false,
+        },
+      }),
+    ).toBe(false);
+    expect(
+      checkTrade({
+        ...trade,
+        thuNhatChuDaoTheoViec: {
+          ...trade.thuNhatChuDaoTheoViec,
+          nhanToChuDao: '月刑',
+        },
+      }),
+    ).toBe(false);
+    const militaryUse = 'Q11:SECTION_20';
+    const military: PhepCanSauDangGiaDinhQ10Api = {
+      ...trade,
+      maMucNguonQ11: militaryUse,
+      loaiTru: { ...trade.loaiTru, maMucNguonQ11: militaryUse },
+      thuNhatChuDaoTheoViec: { ...trade.thuNhatChuDaoTheoViec, maMucNguonQ11: militaryUse },
+      manNhatChuDaoTheoViec: { ...trade.manNhatChuDaoTheoViec, maMucNguonQ11: militaryUse },
+      beNhatChuDaoTheoViec: { ...trade.beNhatChuDaoTheoViec, maMucNguonQ11: militaryUse },
+      ngoaiLeKyKiepSatThuQ10TheoViec: {
+        ...trade.ngoaiLeKyKiepSatThuQ10TheoViec,
+        maMucNguonQ11: militaryUse,
+        phepDieuChinh: 'GIU_NGUYEN_KY_KIEP_SAT_CHO_QUAN_SU_Y_TE',
+        duocBoRiengKyKiepSatQ11: false,
+        kyKiepSatVanGiuTheoQ10: true,
+      },
+    };
+    expect(kiemTraPhepCanSauDangGiaDinhQ10TheoViec(military, iso, zone, militaryUse)).toBe(true);
+    const html = renderToStaticMarkup(<ChungCuPhepCanSauDangQ10TheoViec chungCu={trade} />);
+    expect(html).toContain('Kiếp Sát');
+    expect(html).toContain('không còn Kị bởi riêng Kiếp Sát');
+    expect(html).toContain('không xóa các Kị khác');
   });
 
   it('source UNKNOWN still remains unknown; no branch can be announced as the actual grade', () => {

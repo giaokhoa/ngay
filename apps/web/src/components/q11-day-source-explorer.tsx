@@ -233,6 +233,29 @@ export function ChungCuPhepCanSauDangQ10TheoViec({
           Việt Tập I tr.797–798; Hán WYG_010-37a–38a.
         </p>
       )}
+      {chungCu.ngoaiLeKyKiepSatThuQ10TheoViec.duocBoRiengKyKiepSatQ11 && (
+        <p>
+          <strong>Q10 Kiếp Sát — ngoại lệ đã chứng minh cho đúng việc này:</strong> nguồn Q11 ghi Kị{' '}
+          <span lang="zh-Hant">劫煞</span> nhưng tháng Dần/Thân ngày Thu, Q10 ghi các việc ngoài bốn
+          nhóm quân sự/chữa bệnh
+          <strong> không còn Kị bởi riêng Kiếp Sát</strong>. Đây là điều chỉnh một nhân tố Kị,{' '}
+          <strong>không xóa các Kị khác</strong>
+          hoặc cho phép kết luận ngày tốt. Việt Tập I tr.798–799; Hán WYG_010-39a–40a.
+        </p>
+      )}
+      {chungCu.ngoaiLeKyKiepSatThuQ10TheoViec.kyKiepSatVanGiuTheoQ10 && (
+        <p>
+          <strong>Q10 Kiếp Sát:</strong> tháng Dần/Thân ngày Thu vẫn giữ Kị
+          <span lang="zh-Hant">劫煞</span> cho an phủ biên cảnh, tuyển tướng, xuất sư hoặc cầu y.
+          Không phải phán quyết toàn ngày.
+        </p>
+      )}
+      {chungCu.ngoaiLeKyKiepSatThuQ10TheoViec.phepDieuChinh === 'CHUA_KHOA_PHAM_VI_VIEC_CON' && (
+        <p>
+          Q10 Kiếp Sát: chứng thư Kị có việc con riêng chưa khóa, không được phép xóa Kị cho toàn bộ
+          đề mục.
+        </p>
+      )}
       {blocked ? (
         <p>
           Ngày hoặc đúng công việc đã thuộc diện loại trừ phép cân sáu bậc chung. Không tính các

@@ -113,3 +113,8 @@ Khi merge thay đổi capability: cập nhật ngay **một** file status này (
 
 - Đã trực tiếp đối Việt Tập I **in 797–798/PDF 804–805**, Hán Q10 **WYG_010-37a..38a**: Bế tháng Tý/Ngọ/Mão/Dậu theo Vương nhật (王日), Thìn/Tuất/Sửu/Mùi theo Quan nhật–Thiên Lại (官日天吏) còn ngoại lệ Đức, Dần/Thân/Tị/Hợi theo Nguyệt Sát (月煞) với đúng lá Kị Q11 của việc. Giao tiết không kết luận trọn ngày.
 - **17/03/2026, Q11 §38 Châm thích**: **血支 Huyết Chi khớp**, **血忌 Huyết Kị không khớp**. Q4 Bế–Huyết Chi đã chứng nên **khóa không cho cân sáu bậc xóa Kị chuyên biệt châm cứu**, không gán sang §51 hoặc phán quyết cả ngày. Cùng API/UI ngày, khoảng, trang. Xem research/q10-be-day-original-month-source.md.
+
+## 18. Q10 Kiếp Sát — bắt đầu điều chỉnh Kị thật theo việc, trên ngày Thu Dần/Thân (02/12/2026)
+
+- Đã đọc trực tiếp Việt Tập I **in 798–799/PDF805–806**, Hán Q10 **WYG_010-39a..40a**: Kiếp Sát tháng Dần/Thân gặp Thu và Lục Hợp, tác giả ghi **止忌** cho **§20, §21, §22, §36** nhưng **餘皆不忌** cho các việc còn lại. Đã thực thi phép **bỏ riêng đúng Kị 劫煞 của Q11 đã khớp**, không xóa mọi Kị của công việc; bốn mục quân/y giữ Kị; việc con §58 chưa tự xóa cả mục. Cùng bundle/ba API và J2/J4.
+- **06/02/2026** tháng Dần/Thu: Q11 có Kị Kiếp Sát gốc ở **§51 Khai thị** và nhóm quân/y; Q10 gốc **bỏ đúng Kị Kiếp Sát §51** nhưng giữ ở §20/21/22/36. Những Kị khác còn nguyên, không đổi quyền chọn ngày hay gán bậc. Xem research/q10-kiep-sat-thu-original-author-exception.md.

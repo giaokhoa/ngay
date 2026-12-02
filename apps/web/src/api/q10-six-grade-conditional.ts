@@ -1,3 +1,7 @@
+import {
+  kiemTraKiepSatThuNgoaiLeQ10,
+  type NgoaiLeKiepSatThuQ10Api,
+} from './q10-kiep-sat-thu-source-exception';
 import { kiemTraBeNhatNguonQ10TheoViec, type BeNhatNguonQ10Api } from './q10-be-day-priority';
 import { kiemTraManNhatNguonQ10TheoViec, type ManNhatQ10Api } from './q10-man-day-priority';
 import { kiemTraNguonThuNhatChuDaoQ10, type ThuNhatChuDaoQ10Api } from './q10-thu-day-priority';
@@ -46,6 +50,7 @@ export interface PhepCanSauDangGiaDinhQ10Api {
   thuNhatChuDaoTheoViec: ThuNhatChuDaoQ10Api;
   manNhatChuDaoTheoViec: ManNhatQ10Api;
   beNhatChuDaoTheoViec: BeNhatNguonQ10Api;
+  ngoaiLeKyKiepSatThuQ10TheoViec: NgoaiLeKiepSatThuQ10Api;
   trangThaiPhepCan:
     | 'KHONG_THU_DUONG_SAU_DANG_DO_LOAI_TRU_NGUON'
     | 'CHI_MO_PHONG_DIEU_KIEN_DO_CHUA_XAC_DINH_DANG_VA_DUC';
@@ -121,6 +126,15 @@ export function kiemTraPhepCanSauDangGiaDinhQ10TheoViec(
         ? 'DA_CHUNG_MINH_TOAN_BO_MENH_DE_NGUON_THEO_NGAY'
         : 'CHUA_DU_CHUNG_CU_TOAN_BO_MENH_DE_Q11') ||
     !kiemTraLoaiTruSauDangQ10TheoViec(row.loaiTru, ngayDanSu, muiGio, maMucNguonQ11) ||
+    !kiemTraKiepSatThuNgoaiLeQ10(
+      row.ngoaiLeKyKiepSatThuQ10TheoViec,
+      ngayDanSu,
+      muiGio,
+      maMucNguonQ11,
+    ) ||
+    (row.ngoaiLeKyKiepSatThuQ10TheoViec.duocBoRiengKyKiepSatQ11 &&
+      (row.thuNhatChuDaoTheoViec.nhanToChuDao !== '劫煞' ||
+        row.thuNhatChuDaoTheoViec.ketQuaNhanToTheoViec !== 'NHAN_TO_Q11_KHOP_KY_GOC')) ||
     !kiemTraBeNhatNguonQ10TheoViec(row.beNhatChuDaoTheoViec, ngayDanSu, muiGio, maMucNguonQ11) ||
     row.beNhatChuDaoTheoViec.kyHuyetChiChuyenKham !==
       row.loaiTru.nhanToKyChuyenBietTrungNgay.includes('血支') ||
