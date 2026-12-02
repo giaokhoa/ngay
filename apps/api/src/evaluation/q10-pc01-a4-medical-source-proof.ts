@@ -39,8 +39,7 @@ export type KiemChungKyRiengA4 =
  * This is a rank of the ORIGINAL SOURCE BRANCH, not a scored real date.
  */
 export type DangNhanhNguonA4 =
-  | 'THUONG_THEO_BANG_NGUON_BINH_THANG_HOI'
-  | 'CHUA_CHUNG_DUOC_DANG_BANG_NGUON_CHO_NHANH_KHAC';
+  'THUONG_THEO_BANG_NGUON_BINH_THANG_HOI' | 'CHUA_CHUNG_DUOC_DANG_BANG_NGUON_CHO_NHANH_KHAC';
 
 export interface ChungCuChuoiA4CauY {
   ngayDanSu: string;
@@ -169,8 +168,7 @@ export function docChuoiChungCuA4PC01CauY(
   ) {
     throw new Error('A4 PC01: hai Kị nguyên bản 平日/死神 của cầu y bị tráo');
   }
-  let phamViKyRieng: KiemChungKyRiengA4 =
-    'KHONG_CO_NHANH_BINH_HOI_DUOC_CHUNG';
+  let phamViKyRieng: KiemChungKyRiengA4 = 'KHONG_CO_NHANH_BINH_HOI_DUOC_CHUNG';
   if (binh.phepCan === 'BINH_NHAT_THANG_HOI_DA_KHOA_PHEP_RIENG') {
     // The Bình/Hợi bridge and the original Q11 section must agree about the
     // *same* matched Yi/Ji atoms. Do not silently trust a tampered bundle.
@@ -222,11 +220,6 @@ export function docChuoiChungCuA4PC01CauY(
     phoChu: 'CHUA_DU_CHUNG_CU',
     duocPhepPhoChu: false,
     duocKetLuanNgay: false,
-    nguonHan: [
-      'WYG_011-16a..16b',
-      'WYG_010-31a..33b',
-      'WYG_010-33b..34a',
-      'WYG_010-73b..74a',
-    ],
+    nguonHan: ['WYG_011-16a..16b', 'WYG_010-31a..33b', 'WYG_010-33b..34a', 'WYG_010-73b..74a'],
   };
 }

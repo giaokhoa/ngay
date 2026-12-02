@@ -52,6 +52,26 @@
     "nguonDoiChung": "CHUNG_DUOC_QUAN_HE_THEO_LOAI_NGAY_CHUA_CHUNG_DUOC_NGAY_DAN_SU",
     "duocKetLuanNgay": false
   },
+  "ngayUngVienKyThuatKhongPhaiOracle": [
+    {
+      "ngayDanSu": "2026-05-01",
+      "vaiTroKiem": "TIM_CA_CHI_NGHI_Q11",
+      "nguonNgay": "DU_LIEU_LICH_CHUNG_UNG_VIEN_KHONG_CO_ORACLE_DOC_LAP",
+      "trangThai": "CHUA_DU_CHUNG_CU"
+    },
+    {
+      "ngayDanSu": "2026-11-24",
+      "vaiTroKiem": "HOI_BINH_NGHI_KY_Q11",
+      "nguonNgay": "DU_LIEU_LICH_CHUNG_UNG_VIEN_KHONG_CO_ORACLE_DOC_LAP",
+      "trangThai": "CHUA_DU_CHUNG_CU"
+    },
+    {
+      "ngayDanSu": "2028-11-25",
+      "vaiTroKiem": "HOI_BINH_GIU_KY_RIENG_CAU_Y",
+      "nguonNgay": "DU_LIEU_LICH_CHUNG_UNG_VIEN_KHONG_CO_ORACLE_DOC_LAP",
+      "trangThai": "CHUA_DU_CHUNG_CU"
+    }
+  ],
   "doiChung": [
     {
       "loaiCanChung": "CHI_NGHI_Q11",

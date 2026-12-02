@@ -15,6 +15,12 @@ import { lapBoChungCuNguonQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
 import { docChuoiChungCuA4PC01CauY } from './q10-pc01-a4-medical-source-proof';
 
 interface FixtureA4 {
+  ngayUngVienKyThuatKhongPhaiOracle: readonly {
+    ngayDanSu: string;
+    vaiTroKiem: string;
+    nguonNgay: string;
+    trangThai: 'CHUA_DU_CHUNG_CU';
+  }[];
   nguonHan: Record<string, string>;
   oracleDieuKienTheoLoaiNgay: {
     nguonViet: string;
@@ -52,13 +58,7 @@ const calendar = new TinhLichService(solar, new TinhThoVuongService(solar));
 const factors = new TinhYeuToNgayService();
 const activities = new DungSuService();
 const day = (date: string) =>
-  lapBoChungCuNguonQ10Q11TheoNgay(
-    date,
-    'Asia/Ho_Chi_Minh',
-    calendar,
-    factors,
-    activities,
-  );
+  lapBoChungCuNguonQ10Q11TheoNgay(date, 'Asia/Ho_Chi_Minh', calendar, factors, activities);
 
 describe('A4 #443: Q10 PC01 / Q11 §36 source-only chain, independent original witness', () => {
   it('locks source SHA and Hán wording from the original, NOT from the implementation', () => {
@@ -66,16 +66,15 @@ describe('A4 #443: Q10 PC01 / Q11 §36 source-only chain, independent original w
       readFileSync(resolve(process.cwd(), 'src/sources/source-archive/KR3g0051_' + vol + '.txt'));
     const q10 = corpus('010');
     const q11 = corpus('011');
-    expect(createHash('sha256').update(q10).digest('hex')).toBe(
-      fixture.nguonHan.quyen10Sha256,
-    );
-    expect(createHash('sha256').update(q11).digest('hex')).toBe(
-      fixture.nguonHan.quyen11Sha256,
-    );
+    expect(createHash('sha256').update(q10).digest('hex')).toBe(fixture.nguonHan.quyen10Sha256);
+    expect(createHash('sha256').update(q11).digest('hex')).toBe(fixture.nguonHan.quyen11Sha256);
     // The six-grade phrase spans WYG_010-33b→34a. Strip only folio
     // metadata and original line separators, NOT actual source glyphs.
     const compact = (source: Buffer) =>
-      source.toString('utf8').replace(/<pb:[^>]+>/g, '').replace(/[¶\s]/g, '');
+      source
+        .toString('utf8')
+        .replace(/<pb:[^>]+>/g, '')
+        .replace(/[¶\s]/g, '');
     const text10 = compact(q10);
     const text11 = compact(q11);
     for (const key of [
@@ -120,9 +119,7 @@ describe('A4 #443: Q10 PC01 / Q11 §36 source-only chain, independent original w
     });
     expect(o.q11NghiRieng).toEqual(['時徳']);
     expect(o.q11KyRieng).toEqual(['平日', '死神']);
-    expect(o.nguonDoiChung).toBe(
-      'CHUNG_DUOC_QUAN_HE_THEO_LOAI_NGAY_CHUA_CHUNG_DUOC_NGAY_DAN_SU',
-    );
+    expect(o.nguonDoiChung).toBe('CHUNG_DUOC_QUAN_HE_THEO_LOAI_NGAY_CHUA_CHUNG_DUOC_NGAY_DAN_SU');
     expect(o.duocKetLuanNgay).toBe(false);
   });
 
@@ -145,9 +142,7 @@ describe('A4 #443: Q10 PC01 / Q11 §36 source-only chain, independent original w
         expect(r.kyQ11DaKhop).toContain('平日');
         expect(r.kyQ11DaKhop).toContain('死神');
       } else {
-        expect(r.dangNhanhTheoBangNguon).toBe(
-          'CHUA_CHUNG_DUOC_DANG_BANG_NGUON_CHO_NHANH_KHAC',
-        );
+        expect(r.dangNhanhTheoBangNguon).toBe('CHUA_CHUNG_DUOC_DANG_BANG_NGUON_CHO_NHANH_KHAC');
       }
       expect(r.sauDangCanCatHung).toBe('CHUA_CO_ORACLE_GAN_DANG_CHO_NGAY_VA_VIEC');
       expect(r.phoChu).toBe('CHUA_DU_CHUNG_CU');
@@ -156,6 +151,33 @@ describe('A4 #443: Q10 PC01 / Q11 §36 source-only chain, independent original w
     }
     expect(matched).toBeGreaterThan(0);
   }, 90000);
+
+  it('records three REAL calendar candidates but NEVER counts them as independent book-day oracles', () => {
+    const [yiCandidate, yinJiCandidate, retainedJiCandidate] =
+      fixture.ngayUngVienKyThuatKhongPhaiOracle;
+    expect([
+      yiCandidate?.ngayDanSu,
+      yinJiCandidate?.ngayDanSu,
+      retainedJiCandidate?.ngayDanSu,
+    ]).toEqual(['2026-05-01', '2026-11-24', '2028-11-25']);
+    for (const item of fixture.ngayUngVienKyThuatKhongPhaiOracle) {
+      expect(item.nguonNgay).toBe('DU_LIEU_LICH_CHUNG_UNG_VIEN_KHONG_CO_ORACLE_DOC_LAP');
+      expect(item.trangThai).toBe('CHUA_DU_CHUNG_CU');
+    }
+    for (const d of ['2026-11-24', '2028-11-25'] as const) {
+      const snapshot = day(d);
+      const result = docChuoiChungCuA4PC01CauY(snapshot);
+      // Test only the book's CLASS CONDITIONAL against the technical calendar;
+      // Gregorian date itself has not been independently attested by the book.
+      expect(snapshot.q10.ngay.chiThangTaiGiuaNgay).toBe(DiaChi.HOI);
+      expect(snapshot.q10.ngay.trucTaiGiuaNgay).toBe(ThapNhiTruc.BINH);
+      expect(result.dangNhanhTheoBangNguon).toBe('THUONG_THEO_BANG_NGUON_BINH_THANG_HOI');
+      expect(result.phamViKyRieng).toBe('BINH_HOI_GIU_KY_CAU_Y_DO_BINH_TU_THAN');
+      expect(result.phoChu).toBe('CHUA_DU_CHUNG_CU');
+      expect(result.duocKetLuanNgay).toBe(false);
+      expect(snapshot.soLanTinhYeuToNgay).toBe(1);
+    }
+  });
 
   it('keeps three required counterfactual types BLOCKED without independent civil-day oracles', () => {
     expect(fixture.doiChung.map((c) => c.loaiCanChung)).toEqual([
@@ -205,9 +227,7 @@ describe('A4 #443: Q10 PC01 / Q11 §36 source-only chain, independent original w
         ),
       },
     };
-    expect(() => docChuoiChungCuA4PC01CauY(fake)).toThrow(
-      'hai Kị nguyên bản',
-    );
+    expect(() => docChuoiChungCuA4PC01CauY(fake)).toThrow('hai Kị nguyên bản');
   });
 
   it('rejects altered Q11 §36 original Yi and Ji text even when section name and day agree', () => {
@@ -269,17 +289,15 @@ describe('A4 #443: Q10 PC01 / Q11 §36 source-only chain, independent original w
           ),
         },
       };
-      expect(() => docChuoiChungCuA4PC01CauY(forged)).toThrow(
-        'Q11 chưa chứng Kị Bình/Tử Thần',
-      );
+      expect(() => docChuoiChungCuA4PC01CauY(forged)).toThrow('Q11 chưa chứng Kị Bình/Tử Thần');
     }
   }, 90000);
 
   it('rejects a forged single-day factor pass and unrecognized source identity', () => {
     const b = day('2026-11-29');
-    expect(() =>
-      docChuoiChungCuA4PC01CauY({ ...b, soLanTinhYeuToNgay: 2 as never }),
-    ).toThrow('không nhất quán');
+    expect(() => docChuoiChungCuA4PC01CauY({ ...b, soLanTinhYeuToNgay: 2 as never })).toThrow(
+      'không nhất quán',
+    );
     expect(() =>
       docChuoiChungCuA4PC01CauY({
         ...b,
