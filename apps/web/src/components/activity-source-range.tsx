@@ -330,6 +330,15 @@ export function TraChungCuTheoViecTrongKhoang() {
                   Dấu vết Nên gốc khớp: {row.soDieuKienNenNguonKhop} · Kị gốc khớp:{' '}
                   {row.soDieuKienKyNguonKhop}
                 </span>
+                {row.canBinhThangHoiQ10?.soKyNguonDuocGiaiRieng ? (
+                  <span>
+                    {' · Q10 Bình tháng Hợi: '}
+                    {row.canBinhThangHoiQ10.soKyNguonDuocGiaiRieng}
+                    {' Kị gốc của riêng Bình/Tử Thần được giải, các Kị khác vẫn chưa cân.'}
+                  </span>
+                ) : row.canBinhThangHoiQ10?.soKyNguonVanGiu ? (
+                  <span>{' · Q10 Bình tháng Hợi: vẫn giữ Kị Bình/Tử Thần cho việc này.'}</span>
+                ) : null}
                 {row.kyChuyenBietKhongHoaGiaiQ10?.map((chungCu) => (
                   <span key={chungCu.nhanToKy}>
                     {' · Q10 '}

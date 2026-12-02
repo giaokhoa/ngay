@@ -1,4 +1,6 @@
 import { kiemTraKyKhongHoaGiaiTheoViecQ10 } from './q10-scoped-nonwaivable-ji';
+import { kiemTraCanBinhHoiTheoViec } from './q10-ping-hai-month';
+import type { CanBinhHoiTheoViecApi } from './q10-ping-hai-month';
 import type { VetKyKhongHoaGiaiQ10Api } from './q10-scoped-nonwaivable-ji';
 
 /** Source-only activity→days projection. Never a selected-day verdict. */
@@ -19,6 +21,7 @@ export interface ChungCuNguonKhoangTheoViecQ11Api {
     soDieuKienKyNguonKhop: number;
     lyDoChan: readonly string[];
     kyChuyenBietKhongHoaGiaiQ10?: readonly VetKyKhongHoaGiaiQ10Api[];
+    canBinhThangHoiQ10?: CanBinhHoiTheoViecApi;
     duocKetLuanNgay: false;
   }[];
 }
@@ -89,7 +92,9 @@ export async function layChungCuNguonQ11TheoKhoang(
         !Array.isArray(row.lyDoChan) ||
         !row.lyDoChan.includes('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE') ||
         (row.kyChuyenBietKhongHoaGiaiQ10 !== undefined &&
-          !kiemTraKyKhongHoaGiaiTheoViecQ10(row.kyChuyenBietKhongHoaGiaiQ10, maMucNguon)),
+          !kiemTraKyKhongHoaGiaiTheoViecQ10(row.kyChuyenBietKhongHoaGiaiQ10, maMucNguon)) ||
+        (row.canBinhThangHoiQ10 !== undefined &&
+          !kiemTraCanBinhHoiTheoViec(row.canBinhThangHoiQ10, maMucNguon)),
     )
   ) {
     throw new Error('Dữ liệu chứng cứ bị sai nguồn, thiếu ngày hoặc giả kết luận chọn ngày');

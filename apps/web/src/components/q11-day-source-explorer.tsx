@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 
 import { layChungCuNguonQ11TheoNgay } from '../api/book';
 import type { VetKyKhongHoaGiaiQ10Api } from '../api/q10-scoped-nonwaivable-ji';
+import type { BinhHoiQ10Api } from '../api/q10-ping-hai-month';
 import {
   taoDuongDanTraNguonTheoViecTrongNgay,
   xacNhanMucNguonTuDuongDan,
@@ -65,6 +66,64 @@ export function ChungCuKyChuyenBietKhongHoaGiaiQ10({
       <p>
         <strong>Vẫn chưa khóa phép cân toàn bộ Q10.</strong> Không dùng chứng cứ này để chọn hoặc
         loại ngày.
+      </p>
+    </section>
+  );
+}
+
+/**
+ * Original Q10 平日(死神) source-specific balance for Hợi month, not an
+ * all-day Yi/Ji decision and never medical advice.
+ */
+export function ChungCuCanBinhThangHoiQ10({
+  chungCu,
+  maMucNguon,
+}: {
+  chungCu: BinhHoiQ10Api | undefined;
+  maMucNguon?: string;
+}) {
+  if (!chungCu || chungCu.phepCan === 'KHONG_PHAI_BINH_NHAT') return null;
+  const selected = chungCu.cacMenhDeKy.filter(
+    (row) => !maMucNguon || row.maMucNguon === maMucNguon,
+  );
+  return (
+    <section className="lk-whole-source-q11" aria-label="Quyển 10 phép cân ngày Bình tháng Hợi">
+      <strong>Quyển 10 — Bình nhật (Tử Thần), phép cân riêng tháng Hợi</strong>
+      <p>
+        Việt Tập I trang 791–793 (PDF 798–800), Hán WYG_010-32a..33b. Đây là kết luận
+        <strong> theo riêng nhân tố Bình/Tử Thần</strong>, không tự xóa Kị của thần sát khác hoặc
+        xác nhận ngày thích hợp.
+      </p>
+      {chungCu.phepCan === 'BINH_NHAT_THANG_HOI_DA_KHOA_PHEP_RIENG' ? (
+        <>
+          <p>
+            <strong>Đã khóa nhánh tháng Hợi:</strong> {chungCu.soKyNhanToDuocGiaiRieng} mệnh đề Kị
+            Bình/Tử Thần được giải riêng; {chungCu.soKyNhanToVanGiu} mệnh đề vẫn Kị theo bốn việc
+            quân sự và cầu y trị bệnh. Không phải số ngày tốt hoặc điểm cát–hung.
+          </p>
+          {selected.length > 0 && (
+            <ul>
+              {selected.map((row) => (
+                <li key={row.maMucNguon + row.maNhanToKy}>
+                  {row.tenHan} ({row.maMucNguon}) · <span lang="zh-Hant">{row.maNhanToKy}</span>:{' '}
+                  {row.ketQuaTheoNguonQ10 === 'KY_BINH_TU_THAN_NGUON_VAN_GIU_RIENG'
+                    ? 'sách giữ Kị riêng cho việc này'
+                    : 'sách giải Kị do chính nhân tố này, không giải Kị nguồn khác'}
+                  .
+                </li>
+              ))}
+            </ul>
+          )}
+        </>
+      ) : (
+        <p>
+          {chungCu.phepCan === 'CHUA_DU_CHUNG_CU_GIAO_TIET'
+            ? 'Ngày giao tiết đổi tháng: không được dùng tháng theo giữa ngày để cân cho cả ngày.'
+            : 'Ngày Bình ở tháng khác Hợi: cần nhánh Đức/Hợp/Hình/Sát nguyên bản riêng; chưa được suy miễn Kị.'}
+        </p>
+      )}
+      <p>
+        <strong>Chưa đủ phép luận cả ngày:</strong> không được chọn hay loại ngày từ điều khoản này.
       </p>
     </section>
   );
@@ -838,6 +897,10 @@ export function TraChungCuNguonQ11TheoNgay({
               chungCu={ketQua.bonYeuToNguonQ5ChoPC31}
               ngayDanSu={ketQua.ngayDanSu}
               muiGio={ketQua.muiGio}
+            />
+            <ChungCuCanBinhThangHoiQ10
+              chungCu={ketQua.binhThangHoiCanKyQ10}
+              maMucNguon={ketQua.chiTietMucDaChon?.maMucNguon}
             />
             <ChungCuKyChuyenBietKhongHoaGiaiQ10
               chungCu={

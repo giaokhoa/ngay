@@ -1,5 +1,6 @@
 import type { ChungCuUuTienMauThuongQ10 } from './q10-q5-mau-thuong-relative-source';
 import type { ChungCuBonYeuToQ5PC31 } from './q10-pc31-four-factor-source-presence';
+import type { ChungCuBinhThangHoiQ10 } from './q10-ping-hai-month-balanced-source-day';
 import type {
   ChungCuKyKhongHoaGiaiQ10TheoNgay,
   VetKyGiuNguyenTheoViecQ10,
@@ -60,6 +61,8 @@ export interface ChungCuNguonTheoNgayQ11 {
   bonYeuToNguonQ5ChoPC31: Readonly<ChungCuBonYeuToQ5PC31>;
   /** Original Q10 scoped taboos: cannot cancel the matching source Ji merely by virtue. */
   kyChuyenBietKhongHoaGiaiQ10: Readonly<ChungCuKyKhongHoaGiaiQ10TheoNgay>;
+  /** Actual Q10 平日 Hợi-month rule for scoped source Ji, not whole-day grade. */
+  binhThangHoiCanKyQ10: Readonly<ChungCuBinhThangHoiQ10>;
   /** Q10 PC01: all 73 source TEXTS exist, fewer source PREDICATES resolve on the day. */
   trangThaiNguonNgayPC01: Readonly<TomTatNguonNgayPC01>;
   /** Whole original Q11 section source certificates; Q10 remains UNVERIFIED. */
@@ -212,6 +215,7 @@ export function traChungCuHaiChieuQ11(
     phuChuThoVuongNguyetBieu: bundle.phuChuThoVuongNguyetBieu,
     bonYeuToNguonQ5ChoPC31: bundle.bonYeuToNguonQ5ChoPC31,
     kyChuyenBietKhongHoaGiaiQ10: bundle.kyChuyenBietKhongHoaGiaiQ10,
+    binhThangHoiCanKyQ10: bundle.binhThangHoiCanKyQ10,
     trangThaiNguonNgayPC01: tomTatNguonNgayPC01(
       bundle.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay,
     ),
