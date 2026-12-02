@@ -4004,10 +4004,10 @@ function chungNhanDieuKien(
       item.maDieuKienNguon === 'Q11:SECTION_46:CONJUNCTIVE_YI')
   ) {
     // Q11 WYG_011-8a/19a, VN I p846/856: 又 A 與 B 併者.
-    // Each entire B group is a NECESSARY grouped operand. The
-    // original does not specify AND versus OR WITHIN B, so we can
-    // only rule out the whole joined Yi when EVERY B member is
-    // independently proved absent. Never infer a positive Yi.
+    // BOTH named A and B groups are mandatory joined operands.
+    // The original does not specify AND versus OR WITHIN either group;
+    // if EVERY factor in EITHER entire group is independently absent,
+    // the joined Yi is impossible. Never infer a positive Yi.
     const is09 = item.maDieuKienNguon === 'Q11:SECTION_09:JOINED_YI';
     const maMucNguon = is09 ? 'Q11:SECTION_09' : 'Q11:SECTION_46';
     const expectedSource = is09
@@ -4042,11 +4042,21 @@ function chungNhanDieuKien(
           chungNhanDungYeuToNguon(MaYeuTo.THOI_DUC, context),
           trucNgay === undefined ? undefined : trucNgay === ThapNhiTruc.KHAI,
         ];
+    const truoc09: readonly (boolean | undefined)[] = is09
+      ? [
+          chungNhanDungYeuToNguon(MaYeuTo.NGUYET_AN, context),
+          chungNhanDungYeuToNguon(MaYeuTo.TU_TUONG, context),
+          chungNhanDungYeuToNguon(MaYeuTo.THOI_DUC, context),
+          chungNhanDungYeuToNguon(MaYeuTo.CAT_KY, context),
+          chungNhanDungYeuToNguon(MaYeuTo.THIEN_HY, context),
+        ]
+      : [];
     return {
       ...item,
-      ketQuaDieuKien: necessary.every((x) => x === false)
-        ? 'KHONG_KHOP_DIEU_KIEN'
-        : 'CHUA_DU_CHUNG_CU',
+      ketQuaDieuKien:
+        necessary.every((x) => x === false) || (is09 && truoc09.every((x) => x === false))
+          ? 'KHONG_KHOP_DIEU_KIEN'
+          : 'CHUA_DU_CHUNG_CU',
     };
   }
   if (

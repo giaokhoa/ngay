@@ -24,4 +24,6 @@ Code: `apps/api/src/evaluation/q11-original-section-closure.ts`. Chứng thư g�
 
 Đối chứng độc lập: `q11-joined-tianen-horses-negative.spec.ts` chép **15 ngày Thiên Ân Q5 + 12 tháng × 2 bảng Mã Q6** trực tiếp vào test, đối sánh Q4 ngày Kiến; bao phủ 720 tổ hợp Can Chi/tháng cho cả §§6/12 và **240 ngày thật thuộc hai múi giờ**, giữ một lượt factor và không một phán quyết cuối. Ví dụ nguyên tố Thiên Ân có ở **Giáp Tý**, nhưng tháng Dần thì cả hai Mã Q6 ở Thân/Ngọ và ngày Tý không có Trực Kiến, vì thế chính dòng Nghi ghép bị phủ định. `q10-pc02-pc03-priority-source-day.spec.ts` đối chứng riêng phép âm tính này và ranh ngày giao tiết.
 
+**Ngày dân sự thực nghiệm:** Trong 120 ngày đầu 2026 ở `Asia/Ho_Chi_Minh`, có **20 ngày** Thiên Ân hiện diện nhưng cả Dịch Mã/Thiên Mã/Trực Kiến đều không khớp. **07/01/2026** là ngày **Tân Tị**, tháng tiết **Sửu**, Trực **Định**: Thiên Ân Q5 có nhưng hai Mã tháng Sửu ở Hợi/Thìn, nên cả §§6/12 trả `KHONG_KHOP_DIEU_KIEN` cho đúng một câu Nghi ghép. API `day-source-evidence` đã kiểm HTTP 200 cho hai mục và `duocKetLuanNgay=false`.
+
 **Chưa khóa:** giải phép VÀ/HOẶC nội bộ nhóm, điều kiện Nghi dương tính cho hai mục này, phép cân Q10 đầy đủ và các mệnh đề Q11 khác (đặc biệt 15 khoản 土王用事後). Không dùng số mệnh đề nguồn được phủ định để suy ngày xấu hoặc ngày tốt.

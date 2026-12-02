@@ -76,3 +76,8 @@ Khi merge thay đổi capability: cập nhật ngay **một** file status này (
 
 - Đối chiếu lại hai câu nguyên văn **又天恩與驛馬天馬建日併者** tại Việt Tập I p845/PDF852 và p847/PDF854 cùng Hán Q11 WYG_011-7b/9a. Compiler Q11 chung nay trả **KHONG_KHOP_DIEU_KIEN** cho đúng dòng Nghi ghép nếu **Thiên Ân Q5 vắng**, hoặc **cả Dịch Mã Q6, Thiên Mã Q6 và Trực Kiến Q4 đều vắng trọn ngày**. Trường hợp khác giữ UNKNOWN; không có kết luận Nghi dương tính. Xem [đối chứng nguồn độc lập](research/q11-tianen-joined-right-group-negative.md).
 - Kiểm 720 tổ hợp tháng/Can Chi, 240 ngày thật hai múi giờ, kiểm ngày giao tiết và phản ví dụ Thiên Ân hiện diện nhưng ba toán hạng nhóm sau vắng. Đây không mở quyền Q10 PC02/03, không giải 15 điều kiện Thổ Vượng SAU, không nâng ngày thành ngày được chọn.
+
+## 11. Q11 §9 — phủ định Nghi ghép khi toàn nhóm năm yếu tố nguồn vắng (02/12/2026)
+
+- Đã mở trực tiếp **Việt Tập I in 846/PDF853**, cùng Q5 in 417/PDF424, 420/PDF427, 422/PDF429, đối chiếu Hán Q11 WYG_011-8a. Với câu Nghi ghép `又月恩四相時徳吉期天喜與驛馬天馬併者`, compiler xác định **không khớp** khi toàn năm toán hạng nhóm **trước** `與` đều vắng có chứng cứ Q5/Q4; hoặc cả hai Mã Q6 nhóm **sau** vắng. Không khẳng định phép VÀ/HOẶC, không cấp Nghi dương tính; Q11 §46 và các UNKNOWN khác giữ nguyên. Xem [bảng, mẫu nguồn và test](research/q11-edict-left-joined-source-negative.md).
+- Đối chứng độc lập 720 tổ hợp Can Chi/tháng, 365 ngày thực, 36 giao tiết ba IANA, 29 truy vấn hai chiều; HTTP thật Q11 §9 ngày **06/01/2026 Canh Thìn** trả phủ định đúng câu ghép và không kết luận. Không thay đổi quyền Q10 PC13/14, chọn ngày hay giờ.

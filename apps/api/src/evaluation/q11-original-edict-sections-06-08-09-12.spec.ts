@@ -4,7 +4,7 @@ import { DungSuService } from '../activities/activities.service';
 import { TinhLichService } from '../calendar/calendar.service';
 import { congNgayDanSu } from '../calendar/civil-date';
 import { tinhNgayDanSuTaiMuiGio } from '../calendar/civil-date-timezone';
-import { DIA_CHI_THEO_THU_TU } from '../calendar/domain/earthly-branch';
+import { DIA_CHI_THEO_THU_TU, DiaChi } from '../calendar/domain/earthly-branch';
 import { THIEN_CAN_THEO_THU_TU } from '../calendar/domain/heavenly-stem';
 import { ThapNhiTruc } from '../calendar/domain/twelve-officer';
 import { tinhThapNhiTruc } from '../calendar/twelve-officer';
@@ -51,8 +51,35 @@ const NGAY_THIEN_AN_GOC = new Set([
   'NHAM:TY',
   'QUY:SUU',
 ]);
-const ketQuaCauGhepThienAn = (n: number, can: string, chi: string) =>
-  (n === 6 || n === 12) && !NGAY_THIEN_AN_GOC.has(can + ':' + chi)
+// Q6 8b/51b independent day-branch circles: 驛馬 and 天馬 are TWO
+// operands of Q11 §§6/12, and neither can be substituted for 建日.
+const HAI_MA_Q6_GOC: Readonly<Record<DiaChi, readonly [DiaChi, DiaChi]>> = {
+  DAN: [DiaChi.THAN, DiaChi.NGO],
+  MAO: [DiaChi.TI, DiaChi.THAN],
+  THIN: [DiaChi.DAN, DiaChi.TUAT],
+  TI: [DiaChi.HOI, DiaChi.TY],
+  NGO: [DiaChi.THAN, DiaChi.DAN],
+  MUI: [DiaChi.TI, DiaChi.THIN],
+  THAN: [DiaChi.DAN, DiaChi.NGO],
+  DAU: [DiaChi.HOI, DiaChi.THAN],
+  TUAT: [DiaChi.THAN, DiaChi.TUAT],
+  HOI: [DiaChi.TI, DiaChi.TY],
+  TY: [DiaChi.DAN, DiaChi.DAN],
+  SUU: [DiaChi.HOI, DiaChi.THIN],
+};
+const ketQuaCauGhepThienAn = (
+  n: number,
+  can: string,
+  chi: DiaChi,
+  thang?: DiaChi,
+  dayStable = true,
+) =>
+  (n === 6 || n === 12) &&
+  (!NGAY_THIEN_AN_GOC.has(can + ':' + chi) ||
+    (thang !== undefined &&
+      dayStable &&
+      HAI_MA_Q6_GOC[thang].every((x) => x !== chi) &&
+      chi !== thang))
     ? 'KHONG_KHOP_DIEU_KIEN'
     : unknown;
 
@@ -309,7 +336,7 @@ describe('D4 Q11 §§6/8/9/12 exact imperial edict source clauses: grouped Yi vs
             );
           } else {
             expect(cert.cacMenhDeNen.at(-1)!.ketQuaDieuKien).toBe(
-              ketQuaCauGhepThienAn(c.n, day.can, day.chi),
+              ketQuaCauGhepThienAn(c.n, day.can, day.chi, month),
             );
           }
           expect(cert.cacMenhDeKy.every((x) => x.ketQuaDieuKien !== unknown)).toBe(true);
@@ -361,7 +388,13 @@ describe('D4 Q11 §§6/8/9/12 exact imperial edict source clauses: grouped Yi vs
           );
         } else {
           expect(cert.cacMenhDeNen.at(-1)!.ketQuaDieuKien).toBe(
-            ketQuaCauGhepThienAn(c.n, pair.can, pair.chi),
+            ketQuaCauGhepThienAn(
+              c.n,
+              pair.can,
+              pair.chi,
+              b.q10.ngay.chiThangTaiGiuaNgay,
+              b.q10.ngay.tietKhiDoiChiThangTrongNgay.length === 0,
+            ),
           );
         }
         expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(
@@ -426,7 +459,13 @@ describe('D4 Q11 §§6/8/9/12 exact imperial edict source clauses: grouped Yi vs
           );
         } else {
           expect(cert.cacMenhDeNen.at(-1)!.ketQuaDieuKien).toBe(
-            ketQuaCauGhepThienAn(c.n, pair.can, pair.chi),
+            ketQuaCauGhepThienAn(
+              c.n,
+              pair.can,
+              pair.chi,
+              bundle(dates[i]!).q10.ngay.chiThangTaiGiuaNgay,
+              bundle(dates[i]!).q10.ngay.tietKhiDoiChiThangTrongNgay.length === 0,
+            ),
           );
         }
         expect(cert.duocKetLuanNgay).toBe(false);

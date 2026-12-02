@@ -5,7 +5,7 @@ import { TinhLichService } from '../calendar/calendar.service';
 import { congNgayDanSu } from '../calendar/civil-date';
 import { tinhNgayDanSuTaiMuiGio } from '../calendar/civil-date-timezone';
 import { DIA_CHI_THEO_THU_TU, DiaChi } from '../calendar/domain/earthly-branch';
-import { THIEN_CAN_THEO_THU_TU } from '../calendar/domain/heavenly-stem';
+import { THIEN_CAN_THEO_THU_TU, ThienCan } from '../calendar/domain/heavenly-stem';
 import { TietKhi } from '../calendar/domain/solar-term';
 import { ThapNhiTruc } from '../calendar/domain/twelve-officer';
 import { TinhThoVuongService } from '../calendar/earth-reign.service';
@@ -50,6 +50,67 @@ const HAI_MA_Q6: Readonly<Record<DiaChi, readonly [DiaChi, DiaChi]>> = {
   [DiaChi.TY]: [DiaChi.DAN, DiaChi.DAN],
   [DiaChi.SUU]: [DiaChi.HOI, DiaChi.THIN],
 };
+
+// Q5 Việt T1 in417/PDF424 月恩, 420/PDF427 四相,
+// 422/PDF429 時德; Q4 in306 吉期=除, in323 天喜=成.
+// Independent source fixture: not imported from the factor definitions.
+const CAN_NGUYET_AN_Q5: Readonly<Record<DiaChi, ThienCan>> = {
+  DAN: ThienCan.BINH,
+  MAO: ThienCan.DINH,
+  THIN: ThienCan.CANH,
+  TI: ThienCan.KY,
+  NGO: ThienCan.MAU,
+  MUI: ThienCan.TAN,
+  THAN: ThienCan.NHAM,
+  DAU: ThienCan.QUY,
+  TUAT: ThienCan.CANH,
+  HOI: ThienCan.AT,
+  TY: ThienCan.GIAP,
+  SUU: ThienCan.TAN,
+};
+const MUA_GOC: Readonly<Record<DiaChi, 'XUAN' | 'HA' | 'THU' | 'DONG'>> = {
+  DAN: 'XUAN',
+  MAO: 'XUAN',
+  THIN: 'XUAN',
+  TI: 'HA',
+  NGO: 'HA',
+  MUI: 'HA',
+  THAN: 'THU',
+  DAU: 'THU',
+  TUAT: 'THU',
+  HOI: 'DONG',
+  TY: 'DONG',
+  SUU: 'DONG',
+};
+const TU_TUONG_Q5: Readonly<Record<'XUAN' | 'HA' | 'THU' | 'DONG', readonly ThienCan[]>> = {
+  XUAN: [ThienCan.BINH, ThienCan.DINH],
+  HA: [ThienCan.MAU, ThienCan.KY],
+  THU: [ThienCan.NHAM, ThienCan.QUY],
+  DONG: [ThienCan.GIAP, ThienCan.AT],
+};
+const THOI_DUC_Q5: Readonly<Record<'XUAN' | 'HA' | 'THU' | 'DONG', DiaChi>> = {
+  XUAN: DiaChi.NGO,
+  HA: DiaChi.THIN,
+  THU: DiaChi.TY,
+  DONG: DiaChi.DAN,
+};
+function canPhuDinhTruocCau09(
+  thang: DiaChi,
+  can: ThienCan,
+  chi: DiaChi,
+  truc: ThapNhiTruc,
+  dayStable: boolean,
+): boolean {
+  const mua = MUA_GOC[thang];
+  return (
+    dayStable &&
+    can !== CAN_NGUYET_AN_Q5[thang] &&
+    !TU_TUONG_Q5[mua].includes(can) &&
+    chi !== THOI_DUC_Q5[mua] &&
+    truc !== ThapNhiTruc.TRU && // Q4 吉期
+    truc !== ThapNhiTruc.THANH
+  ); // Q4 天喜
+}
 
 function canPhuDinhSauCau09(thang: DiaChi, ngay: DiaChi, dayStable: boolean): boolean {
   return dayStable && HAI_MA_Q6[thang].every((chi) => chi !== ngay);
@@ -106,7 +167,7 @@ const jie = [
   TietKhi.TIEU_HAN,
 ] as const;
 
-describe('Q11 §§9/46 two mandatory groups: source-negative B side, NEVER a positive Yi', () => {
+describe('Q11 §§9/46 two mandatory groups: source-negative either proven side, NEVER a positive Yi', () => {
   it('locks both exact original Chinese clauses, bilingual page anchors and group operands', () => {
     for (const row of original) {
       const id = source(row.n).maMucNguon;
@@ -135,8 +196,9 @@ describe('Q11 §§9/46 two mandatory groups: source-negative B side, NEVER a pos
     expect(HAI_MA_Q6[DiaChi.HOI]).toEqual([DiaChi.TI, DiaChi.TY]);
   });
 
-  it('12 Q6 months × 60 original CanChi: right-hand horse absence refutes §9 only, Q5/Q4 right-group absence refutes §46 only', () => {
+  it('12 Q6 months × 60 original CanChi: either Q5/Q4 left or Q6 horse right absence refutes §9; §46 still only right', () => {
     let negatives9 = 0;
+    let additionalLeft9 = 0;
     let negatives46 = 0;
     let unknown46 = 0;
     for (const month of DIA_CHI_THEO_THU_TU)
@@ -159,24 +221,59 @@ describe('Q11 §§9/46 two mandatory groups: source-negative B side, NEVER a pos
           const cert = chungNhanTronMenhDeNguonQ11(source(n), [], ctx)!;
           const eligibleFalse =
             n === 9
-              ? canPhuDinhSauCau09(month, pair.chi, true)
+              ? canPhuDinhSauCau09(month, pair.chi, true) ||
+                canPhuDinhTruocCau09(month, pair.can, pair.chi, officer, true)
               : canPhuDinhSauCau46(factors, officer, true);
           const result = cert.cacMenhDeNen.at(-1)!.ketQuaDieuKien;
           expect(result).toBe(eligibleFalse ? negative : unknown);
           expect(result).not.toBe('KHOP_DIEU_KIEN');
           expect(cert.duocKetLuanNgay).toBe(false);
           if (eligibleFalse && n === 9) negatives9++;
+          if (
+            n === 9 &&
+            !canPhuDinhSauCau09(month, pair.chi, true) &&
+            canPhuDinhTruocCau09(month, pair.can, pair.chi, officer, true)
+          )
+            additionalLeft9++;
           if (eligibleFalse && n === 46) negatives46++;
           if (!eligibleFalse && n === 46) unknown46++;
         }
       }
     expect(negatives9).toBeGreaterThan(500);
+    expect(additionalLeft9).toBeGreaterThan(0);
     expect(negatives46).toBeGreaterThan(0);
     expect(unknown46).toBeGreaterThan(0);
   }, 45000);
 
+  it('Q11 §9: even when its Q6 Dịch Mã is PRESENT, all five Q5/Q4 left-source factors being absent disproves only this joined Yi', () => {
+    const month = DiaChi.DAN,
+      stem = ThienCan.GIAP,
+      branch = DiaChi.THAN;
+    // Q6 Dần: 驛馬=申, 天馬=午. The right group is NOT absent.
+    expect(HAI_MA_Q6[month]).toEqual([DiaChi.THAN, DiaChi.NGO]);
+    expect(canPhuDinhSauCau09(month, branch, true)).toBe(false);
+    const officer = tinhThapNhiTruc(month, branch);
+    expect(canPhuDinhTruocCau09(month, stem, branch, officer, true)).toBe(true);
+    const pair = { can: stem, chi: branch };
+    const cert = chungNhanTronMenhDeNguonQ11(source(9), [], {
+      chiThangTheoTiet: month,
+      canChiNgay: pair,
+      tietKhiDoiChiThangTrongNgay: [],
+      yeuTo: factorService.tinh({
+        chiThang: month,
+        canNgay: stem,
+        chiNgay: branch,
+        dangThoVuong: false,
+      }),
+    })!;
+    expect(cert.cacMenhDeNen.at(-1)?.chuHan).toBe('又月恩四相時徳吉期天喜與驛馬天馬併者');
+    expect(cert.cacMenhDeNen.at(-1)?.ketQuaDieuKien).toBe(negative);
+    expect(cert.duocKetLuanNgay).toBe(false);
+  });
+
   it('365 real dates: never grant Yi; §46 keeps a separate UNKNOWN earth-reign Ji even on source-negative days', () => {
     let negatives09 = 0;
+    let extraLeft09 = 0;
     let negatives46 = 0;
     for (let i = 0; i < 365; i++) {
       const day = congNgayDanSu('2026-01-01', i);
@@ -192,8 +289,16 @@ describe('Q11 §§9/46 two mandatory groups: source-negative B side, NEVER a pos
         chiNgay: canChi.chi,
         dangThoVuong: b.thoVuong.dangThoVuong,
       });
-      const should9 = canPhuDinhSauCau09(month, canChi.chi, dayStable);
+      const should9 =
+        canPhuDinhSauCau09(month, canChi.chi, dayStable) ||
+        canPhuDinhTruocCau09(month, canChi.can, canChi.chi, b.q10.ngay.trucTaiGiuaNgay, dayStable);
       const should46 = canPhuDinhSauCau46(factors, b.q10.ngay.trucTaiGiuaNgay, dayStable);
+      if (
+        dayStable &&
+        !canPhuDinhSauCau09(month, canChi.chi, true) &&
+        canPhuDinhTruocCau09(month, canChi.can, canChi.chi, b.q10.ngay.trucTaiGiuaNgay, true)
+      )
+        extraLeft09++;
       expect(proof9.cacMenhDeNen.at(-1)!.ketQuaDieuKien).toBe(should9 ? negative : unknown);
       expect(proof46.cacMenhDeNen.at(-1)!.ketQuaDieuKien).toBe(should46 ? negative : unknown);
       expect(proof46.cacMenhDeKy.at(-1)!.chuHan).toBe('土王用事後');
@@ -206,6 +311,7 @@ describe('Q11 §§9/46 two mandatory groups: source-negative B side, NEVER a pos
       if (should46) negatives46++;
     }
     expect(negatives09).toBeGreaterThan(200);
+    expect(extraLeft09).toBeGreaterThan(0);
     expect(negatives46).toBeGreaterThan(0);
   }, 90000);
 
