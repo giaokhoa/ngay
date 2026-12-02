@@ -73,6 +73,13 @@ export interface ChungCuSauKhoanQ10ConLai {
     trangVietQ10: 837;
     nguonNgay: readonly ['嵗薄', '逐陣'];
     kyHanGioiHan: '月厭';
+    /** Hán Q10 WYG_010-48b independently also says 皆從月厭所忌,
+     * immediately followed by two original 德願 exceptions. It does
+     * NOT rewrite the Vietnamese Nguyệt kiến printed at p837.
+     */
+    nguonHanQ10NoiBo: 'Q10:WYG_010-48b';
+    cauKyHanQ10NoiBo: '皆從月厭所忌';
+    cauHaiNgayDucNguyen: '四月丙午六月戊午亦不從德願所宜';
     kyVietGioiHan: 'Nguyệt kiến';
     saiKhacId: 'Q10_PHO_CHU_PC30_VIET_NGUYET_KIEN_HAN_NGUYET_YEM';
     tinhTrangDanhXungKy: 'VIET_NGUYET_KIEN_KHAC_HAN_NGUYET_YEM_CHUA_PHAN_XU';
@@ -369,6 +376,9 @@ export function doiChieuSauKhoanNguonConLaiQ10TheoNgay(
       trangVietQ10: 837,
       nguonNgay: ['嵗薄', '逐陣'],
       kyHanGioiHan: '月厭',
+      nguonHanQ10NoiBo: 'Q10:WYG_010-48b',
+      cauKyHanQ10NoiBo: '皆從月厭所忌',
+      cauHaiNgayDucNguyen: '四月丙午六月戊午亦不從德願所宜',
       kyVietGioiHan: 'Nguyệt kiến',
       saiKhacId: 'Q10_PHO_CHU_PC30_VIET_NGUYET_KIEN_HAN_NGUYET_YEM',
       tinhTrangDanhXungKy: 'VIET_NGUYET_KIEN_KHAC_HAN_NGUYET_YEM_CHUA_PHAN_XU',

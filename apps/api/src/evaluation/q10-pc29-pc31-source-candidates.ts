@@ -66,6 +66,16 @@ export interface UngVienNgayPC29PC31 {
     /** These identifiers are Q4 source tuples, NOT Q10 final Ji overrides. */
     trungBangQ4TaiGiuaNgay: readonly string[];
     nguonBang: 'Q4:WYG_010-48b';
+    /** Q10 same-volume WYG_010-48b records TWO special exceptions
+     * 四月丙午/六月戊午 亦不從德願所宜. These are SOURCE DAY POSITIONS,
+     * NOT permission to cancel any actually annotated post-Q10 Yi.
+     */
+    haiNgayKhongTheoDucNguyenTaiGiuaNgay: readonly ('四月丙午' | '六月戊午')[];
+    nguonHaiNgayKhongTheoDucNguyen: 'Q10:WYG_010-48b';
+    ketQuaHaiNgayKhongTheoDucNguyenCaNgay:
+      'CHUA_DU_CHUNG_CU' | 'KHOP_DIEU_KIEN' | 'KHONG_KHOP_DIEU_KIEN';
+    tinhTrangPhepDucNguyen: 'CHUA_CO_ORACLE_NEN_SAU_CAN_Q10';
+    duocLoaiNenDucNguyen: false;
     /** PC30 Hán says 月厭 but Việt printed p837/PDF844 says Nguyệt kiến. */
     doiChieuKyHan: '月厭';
     doiChieuKyViet: 'Nguyệt kiến';
@@ -112,6 +122,35 @@ export function doiChieuUngVienNguonPC29PC31TheoNgay(
       item.chiNgay === canChiNgay.chi,
   );
   if (dongBangQ4.length > 1) throw new Error('Q10 PC30: trùng dòng nguồn Tuế Bạc/Trục Trận Q4');
+  // The same pinned Hán Q10 WYG_010-48b has exactly TWO source rows
+  // 四月丙午 and 六月戊午 with 亦不從德願所宜. Fail closed if the
+  // already-verified Q4 table is later expanded/reinterpreted silently.
+  const haiDucNguyenQ4 = NGAY_TUE_BAC_TRUC_TRAN_Q4.filter((row) => row.boNen === 'DUC_NGUYEN');
+  if (
+    haiDucNguyenQ4.length !== 2 ||
+    haiDucNguyenQ4[0]?.suffix !== 'TUE_BAC_4_BINH_NGO' ||
+    haiDucNguyenQ4[0].chiThang !== DiaChi.TI ||
+    haiDucNguyenQ4[0].canNgay !== ThienCan.BINH ||
+    haiDucNguyenQ4[0].chiNgay !== DiaChi.NGO ||
+    haiDucNguyenQ4[1]?.suffix !== 'TRUC_TRAN_6_MAU_NGO' ||
+    haiDucNguyenQ4[1].chiThang !== DiaChi.MUI ||
+    haiDucNguyenQ4[1].canNgay !== ThienCan.MAU ||
+    haiDucNguyenQ4[1].chiNgay !== DiaChi.NGO
+  )
+    throw new Error('Q10 PC30: sai hai ngày Đức/Nguyện Q10 WYG_010-48b');
+  const haiNgayKhongTheoDucNguyenTaiGiuaNgay = dongBangQ4.flatMap(
+    (row): ('四月丙午' | '六月戊午')[] => {
+      if (row.boNen !== 'DUC_NGUYEN') return [];
+      if (row.suffix === 'TUE_BAC_4_BINH_NGO') return ['四月丙午'];
+      if (row.suffix === 'TRUC_TRAN_6_MAU_NGO') return ['六月戊午'];
+      throw new Error('Q10 PC30: ngày Đức/Nguyện ngoài hai cặp Hán nguyên thư');
+    },
+  );
+  const ketQuaHaiNgayKhongTheoDucNguyenCaNgay = coGiaoTietDoiThang
+    ? ('CHUA_DU_CHUNG_CU' as const)
+    : haiNgayKhongTheoDucNguyenTaiGiuaNgay.length > 0
+      ? ('KHOP_DIEU_KIEN' as const)
+      : ('KHONG_KHOP_DIEU_KIEN' as const);
   // Original Q6 WYG_006-20b 大時 and 24b 天吏: two different 4-仲
   // month cycles. Compare their SOURCE branch positions directly from
   // the already-oracled Q6 definitions; no second factor pass.
@@ -191,6 +230,11 @@ export function doiChieuUngVienNguonPC29PC31TheoNgay(
     pc30: {
       trungBangQ4TaiGiuaNgay: dongBangQ4.map((item) => item.suffix),
       nguonBang: 'Q4:WYG_010-48b',
+      haiNgayKhongTheoDucNguyenTaiGiuaNgay,
+      nguonHaiNgayKhongTheoDucNguyen: 'Q10:WYG_010-48b',
+      ketQuaHaiNgayKhongTheoDucNguyenCaNgay,
+      tinhTrangPhepDucNguyen: 'CHUA_CO_ORACLE_NEN_SAU_CAN_Q10',
+      duocLoaiNenDucNguyen: false,
       doiChieuKyHan: '月厭',
       doiChieuKyViet: 'Nguyệt kiến',
       saiKhacId: 'Q10_PHO_CHU_PC30_VIET_NGUYET_KIEN_HAN_NGUYET_YEM',

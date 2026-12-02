@@ -70,6 +70,20 @@ const tueBacTrucTranQ4: readonly [DiaChi, ThienCan, DiaChi, '嵗薄' | '逐陣']
   [DiaChi.SUU, ThienCan.NHAM, DiaChi.TY, '逐陣'],
   [DiaChi.SUU, ThienCan.MAU, DiaChi.TY, '逐陣'],
 ];
+// Independently transcribed from Hán WYG_010-48b:
+const khongTheoDucNguyen: readonly [DiaChi, ThienCan, DiaChi, '四月丙午' | '六月戊午'][] = [
+  [DiaChi.TI, ThienCan.BINH, DiaChi.NGO, '四月丙午'],
+  [DiaChi.MUI, ThienCan.MAU, DiaChi.NGO, '六月戊午'],
+];
+function oracleDucNguyen(
+  month: DiaChi,
+  stem: ThienCan,
+  branch: DiaChi,
+): ('四月丙午' | '六月戊午')[] {
+  return khongTheoDucNguyen
+    .filter(([m, c, b]) => m === month && c === stem && b === branch)
+    .map((row) => row[3]);
+}
 function oracle(m: DiaChi, can: ThienCan, chi: DiaChi): ('四廢' | '嵗薄' | '逐陣')[] {
   const season = tuPheQ5.find((r) => r[0] === m || r[1] === m || r[2] === m);
   if (!season) throw new Error('Missing independently transcribed season');
@@ -124,13 +138,20 @@ describe('Q10 PC29 source exceptions: Q5 四廢 + Q4 嵗薄/逐陣, never a fina
     const c = q6.toString('utf8').replace(/[¶\s\u3000]/g, '');
     expect(c).toContain('大時者正月起夘逆行四仲');
     expect(c).toContain('天吏者正月起酉逆行四仲');
-    expect(b).toContain('WYG_010-48b');
+    const q4 = b.slice(b.indexOf('WYG_010-48b'), b.indexOf('WYG_010-49a'));
+    expect(q4).toContain('四月丙午戊午十月壬子戊子為歲薄');
+    expect(q4).toContain('六月丙午戊午十二月壬子戊子為逐陣');
+    expect(q4).toContain('皆從月厭所忌四月丙午六月戊午亦不從德願所宜');
+    expect(b).toContain('WYG_010-77a');
+    expect(b).toContain('凡嵗薄逐陣日所宜事照月厭所忌刪所忌仍從本日');
   });
 
   it('12 real source month positions × 60 CanChi: exact independent three-exception membership', () => {
     const positives = new Set<string>();
     const seenPremises = new Set<string>();
     let seenIntersections = 0;
+    const seenDucNguyen = new Set<string>();
+    let allDucNguyenHits = 0;
     for (const month of DIA_CHI_THEO_THU_TU) {
       for (let n = 0; n < 60; n++) {
         const date = congNgayDanSu('1949-10-01', n);
@@ -150,6 +171,16 @@ describe('Q10 PC29 source exceptions: Q5 四廢 + Q4 嵗薄/逐陣, never a fina
         );
         if (intersection) seenIntersections++;
         expectedPremises.forEach((name) => seenPremises.add(name));
+        const expectedDucNguyen = oracleDucNguyen(month, can, chi);
+        expect(r.pc30.haiNgayKhongTheoDucNguyenTaiGiuaNgay).toEqual(expectedDucNguyen);
+        expect(r.pc30.nguonHaiNgayKhongTheoDucNguyen).toBe('Q10:WYG_010-48b');
+        expect(r.pc30.ketQuaHaiNgayKhongTheoDucNguyenCaNgay).toBe(
+          expectedDucNguyen.length ? 'KHOP_DIEU_KIEN' : 'KHONG_KHOP_DIEU_KIEN',
+        );
+        expect(r.pc30.tinhTrangPhepDucNguyen).toBe('CHUA_CO_ORACLE_NEN_SAU_CAN_Q10');
+        expect(r.pc30.duocLoaiNenDucNguyen).toBe(false);
+        for (const name of expectedDucNguyen) seenDucNguyen.add(name);
+        allDucNguyenHits += expectedDucNguyen.length;
         expect(r.pc29.baNgoaiLeTaiGiuaNgay).toEqual(expected);
         expect(r.pc29.ketQuaNgoaiLeCaNgay).toBe(
           expected.length ? 'KHOP_DIEU_KIEN' : 'KHONG_KHOP_DIEU_KIEN',
@@ -167,6 +198,8 @@ describe('Q10 PC29 source exceptions: Q5 四廢 + Q4 嵗薄/逐陣, never a fina
     expect([...positives].sort()).toEqual(['四廢', '嵗薄', '逐陣'].sort());
     expect([...seenPremises].sort()).toEqual(['天吏', '大時'].sort());
     expect(seenIntersections).toBeGreaterThan(0);
+    expect([...seenDucNguyen].sort()).toEqual(['四月丙午', '六月戊午'].sort());
+    expect(allDucNguyenHits).toBe(2);
   });
 
   it('month-changing Jie always UNKNOWN for whole civil day even if noon is an exception or a miss', () => {
@@ -188,6 +221,9 @@ describe('Q10 PC29 source exceptions: Q5 四廢 + Q4 嵗薄/逐陣, never a fina
       expect(r.pc29.ketQuaGiaoHaiTapCaNgay).toBe('CHUA_DU_CHUNG_CU');
       expect(r.pc29.ketQuaNgoaiLeCaNgay).toBe('CHUA_DU_CHUNG_CU');
       expect(r.pc29.duocThayDoiPhanLoai).toBe(false);
+      expect(r.pc30.haiNgayKhongTheoDucNguyenTaiGiuaNgay).toEqual(oracleDucNguyen(month, can, chi));
+      expect(r.pc30.ketQuaHaiNgayKhongTheoDucNguyenCaNgay).toBe('CHUA_DU_CHUNG_CU');
+      expect(r.pc30.duocLoaiNenDucNguyen).toBe(false);
     }
   });
 
@@ -231,6 +267,19 @@ describe('Q10 PC29 source exceptions: Q5 四廢 + Q4 嵗薄/逐陣, never a fina
               ? 'KHOP_DIEU_KIEN'
               : 'KHONG_KHOP_DIEU_KIEN',
         );
+        const pc30 = b.nguonSauKhoanConLaiQ10.ungVienPC29PC31.pc30;
+        const expectedDucNguyen = oracleDucNguyen(month, tinhCanChiNgay(date).can, info.chiNgay);
+        expect(pc30.haiNgayKhongTheoDucNguyenTaiGiuaNgay).toEqual(expectedDucNguyen);
+        expect(pc30.ketQuaHaiNgayKhongTheoDucNguyenCaNgay).toBe(
+          info.tietKhiDoiChiThangTrongNgay.length
+            ? 'CHUA_DU_CHUNG_CU'
+            : expectedDucNguyen.length
+              ? 'KHOP_DIEU_KIEN'
+              : 'KHONG_KHOP_DIEU_KIEN',
+        );
+        expect(pc30.duocLoaiNenDucNguyen).toBe(false);
+        expect(pc30.duocXoaKy).toBe(false);
+        expect(pc30.tinhTrangDanhXungKy).toBe('CHUA_PHAN_XU_SAI_KHAC_VIET_HAN_PC30');
         expect(p.duocThayDoiPhanLoai).toBe(false);
         expect(b.nguonSauKhoanConLaiQ10.duocKetLuanNgay).toBe(false);
         expect(b.soLanTinhYeuToNgay).toBe(1);
@@ -256,6 +305,10 @@ describe('Q10 PC29 source exceptions: Q5 四廢 + Q4 嵗薄/逐陣, never a fina
           'CHUA_DU_CHUNG_CU',
         );
         expect(b.nguonSauKhoanConLaiQ10.ungVienPC29PC31.pc29.duocThayDoiPhanLoai).toBe(false);
+        expect(
+          b.nguonSauKhoanConLaiQ10.ungVienPC29PC31.pc30.ketQuaHaiNgayKhongTheoDucNguyenCaNgay,
+        ).toBe('CHUA_DU_CHUNG_CU');
+        expect(b.nguonSauKhoanConLaiQ10.ungVienPC29PC31.pc30.duocLoaiNenDucNguyen).toBe(false);
         expect(b.soLanTinhYeuToNgay).toBe(1);
       }
     }
