@@ -66,6 +66,11 @@ export interface UngVienNgayPC29PC31 {
     /** These identifiers are Q4 source tuples, NOT Q10 final Ji overrides. */
     trungBangQ4TaiGiuaNgay: readonly string[];
     nguonBang: 'Q4:WYG_010-48b';
+    /** PC30 Hán says 月厭 but Việt printed p837/PDF844 says Nguyệt kiến. */
+    doiChieuKyHan: '月厭';
+    doiChieuKyViet: 'Nguyệt kiến';
+    saiKhacId: 'Q10_PHO_CHU_PC30_VIET_NGUYET_KIEN_HAN_NGUYET_YEM';
+    tinhTrangDanhXungKy: 'CHUA_PHAN_XU_SAI_KHAC_VIET_HAN_PC30';
     tinhTrang: 'CHUA_KHOA_PHEP_CAN_KY_NGUYET_YEM';
     giaoTietKhongDuKetLuanCaNgay: boolean;
     duocXoaKy: false;
@@ -186,6 +191,10 @@ export function doiChieuUngVienNguonPC29PC31TheoNgay(
     pc30: {
       trungBangQ4TaiGiuaNgay: dongBangQ4.map((item) => item.suffix),
       nguonBang: 'Q4:WYG_010-48b',
+      doiChieuKyHan: '月厭',
+      doiChieuKyViet: 'Nguyệt kiến',
+      saiKhacId: 'Q10_PHO_CHU_PC30_VIET_NGUYET_KIEN_HAN_NGUYET_YEM',
+      tinhTrangDanhXungKy: 'CHUA_PHAN_XU_SAI_KHAC_VIET_HAN_PC30',
       tinhTrang: 'CHUA_KHOA_PHEP_CAN_KY_NGUYET_YEM',
       giaoTietKhongDuKetLuanCaNgay: coGiaoTietDoiThang,
       duocXoaKy: false,

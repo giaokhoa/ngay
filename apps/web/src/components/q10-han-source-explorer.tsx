@@ -2,7 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 
 import { layNguyenVanHanQ10 } from '../api/book';
-import type { NguyenVanHanQ10Api, SaiKhacPhoChuPC23Api, SaiKhacPhoChuPC31Api } from '../api/book';
+import type {
+  NguyenVanHanQ10Api,
+  SaiKhacPhoChuPC23Api,
+  SaiKhacPhoChuPC30Api,
+  SaiKhacPhoChuPC31Api,
+} from '../api/book';
 
 /** Safe replay of the ONE actual Q10 PC23 bilingual omission. No fabricated Vietnamese rule. */
 export function ChungCuSaiKhacPhoChuPC23({ saiKhac }: { saiKhac: SaiKhacPhoChuPC23Api }) {
@@ -22,6 +27,25 @@ export function ChungCuSaiKhacPhoChuPC23({ saiKhac }: { saiKhac: SaiKhacPhoChuPC
         Câu Hán về <span lang="zh-Hant">開倉庫出貨財</span> và <span lang="zh-Hant">專忌</span> phải
         được nghiên cứu riêng trước khi phô chú.{' '}
         <strong>Không kích hoạt quy tắc hoặc kết luận ngày.</strong>
+      </p>
+    </div>
+  );
+}
+
+/** Q10 PC30 original Việt/Hán names two different Ji factors; do NOT choose one silently. */
+export function ChungCuSaiKhacPhoChuPC30({ saiKhac }: { saiKhac: SaiKhacPhoChuPC30Api }) {
+  return (
+    <div role="note">
+      <strong>Sai khác nguyên thư PC30: Nguyệt Kiến không phải Nguyệt Yếm.</strong>
+      <p>
+        Hán <span lang="zh-Hant">{saiKhac.anchorHan}</span> ghi{' '}
+        <span lang="zh-Hant">{saiKhac.tenKyHan}</span> (Nguyệt Yếm); bản Việt Tập{' '}
+        {saiKhac.tapVietKhaoSat} trang in {saiKhac.trangInVietDaKhaoSat[0]} (PDF{' '}
+        {saiKhac.trangPdfVietDaKhaoSat[0]}) in <strong>{saiKhac.tenKyViet}</strong>.
+      </p>
+      <p>
+        Hai tên thần sát không được đánh đồng; không tự sửa lời Việt thành Nguyệt Yếm và{' '}
+        <strong>không dùng PC30 để xóa Kị hoặc kết luận ngày.</strong>
       </p>
     </div>
   );
@@ -85,8 +109,8 @@ export function TraNguyenVanHanQ10() {
       <p>
         Đây là <strong>chữ Hán của điều lệ cân và ghi Nên/Kị</strong>, không phải 31 phép chọn ngày
         đã có oracle. Bản Việt Tập I trang 835–837 dùng để định vị; riêng khoản 23 bị lược trong bản
-        Việt; khoản 31 bản Việt lược cặp tháng bảy Mậu Thân. Cả hai{' '}
-        <strong>chưa đủ nguồn song bản</strong>.
+        Việt; khoản 30 bản Việt ghi Nguyệt Kiến khác Hán Nguyệt Yếm; khoản 31 bản Việt lược cặp
+        tháng bảy Mậu Thân. Cả ba <strong>chưa đủ nguồn song bản</strong>.
       </p>
       <form className="bo-chon-chung-cu-q11" onSubmit={tra}>
         <label htmlFor="khoan-pho-chu-q10">Khoản nguyên thư</label>
@@ -106,7 +130,13 @@ export function TraNguyenVanHanQ10() {
             return (
               <option key={id} value={id}>
                 Khoản {String(i + 1).padStart(2, '0')}
-                {i === 22 ? ' · Thiếu câu Việt' : i === 30 ? ' · Việt thiếu tháng bảy' : ''}
+                {i === 22
+                  ? ' · Thiếu câu Việt'
+                  : i === 29
+                    ? ' · Việt Nguyệt Kiến / Hán Nguyệt Yếm'
+                    : i === 30
+                      ? ' · Việt thiếu tháng bảy'
+                      : ''}
               </option>
             );
           })}
@@ -128,6 +158,9 @@ export function TraNguyenVanHanQ10() {
             {nguyenVan.chiTietSaiKhac ? (
               nguyenVan.chiTietSaiKhac.ma === 'Q10_PHO_CHU_PC23_VIET_OMISSION' ? (
                 <ChungCuSaiKhacPhoChuPC23 saiKhac={nguyenVan.chiTietSaiKhac} />
+              ) : nguyenVan.chiTietSaiKhac.ma ===
+                'Q10_PHO_CHU_PC30_VIET_NGUYET_KIEN_HAN_NGUYET_YEM' ? (
+                <ChungCuSaiKhacPhoChuPC30 saiKhac={nguyenVan.chiTietSaiKhac} />
               ) : (
                 <ChungCuSaiKhacPhoChuPC31 saiKhac={nguyenVan.chiTietSaiKhac} />
               )

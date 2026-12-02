@@ -73,6 +73,9 @@ export interface ChungCuSauKhoanQ10ConLai {
     trangVietQ10: 837;
     nguonNgay: readonly ['嵗薄', '逐陣'];
     kyHanGioiHan: '月厭';
+    kyVietGioiHan: 'Nguyệt kiến';
+    saiKhacId: 'Q10_PHO_CHU_PC30_VIET_NGUYET_KIEN_HAN_NGUYET_YEM';
+    tinhTrangDanhXungKy: 'VIET_NGUYET_KIEN_KHAC_HAN_NGUYET_YEM_CHUA_PHAN_XU';
     phepXoaKy: 'CHUA_CO_ORACLE_NGU_CAN_NGUYET_YEM_VA_CAC_KY';
     duocPhepBoChuKy: false;
   };
@@ -164,6 +167,7 @@ function chungThucSauKhoanQ10(): void {
     const reg = MUC_NGUON_PHO_CHU_Q10[m.so - 1];
     const isOmitted = m.so === 23;
     const isPartial = m.so === 31;
+    const isNameConflict = m.so === 30;
     if (
       clause?.so !== m.so ||
       clause.ma !== 'Q10:PHO_CHU_' + String(m.so).padStart(2, '0') ||
@@ -174,11 +178,18 @@ function chungThucSauKhoanQ10(): void {
       (isOmitted && clause.saiKhacIds?.join(',') !== 'Q10_PHO_CHU_PC23_VIET_OMISSION') ||
       (isPartial &&
         clause.saiKhacIds?.join(',') !== 'Q10_PHO_CHU_PC31_VIET_THIEU_THANG_BAY_MAU_THAN') ||
+      (isNameConflict &&
+        clause.saiKhacIds?.join(',') !== 'Q10_PHO_CHU_PC30_VIET_NGUYET_KIEN_HAN_NGUYET_YEM') ||
       reg?.ma !== clause.ma ||
-      reg.trangThai !== (isOmitted || isPartial ? 'BI_CHAN_NGUON' : 'DA_DOI_CHIEU_VIET_HAN') ||
+      reg.trangThai !==
+        (isOmitted || isPartial || isNameConflict ? 'BI_CHAN_NGUON' : 'DA_DOI_CHIEU_VIET_HAN') ||
       (isPartial &&
         (reg.saiKhacIds?.[0] !== 'Q10_PHO_CHU_PC31_VIET_THIEU_THANG_BAY_MAU_THAN' ||
           !reg.lyDoChan?.includes('tháng bảy'))) ||
+      (isNameConflict &&
+        (reg.saiKhacIds?.[0] !== 'Q10_PHO_CHU_PC30_VIET_NGUYET_KIEN_HAN_NGUYET_YEM' ||
+          !reg.lyDoChan?.includes('Nguyệt kiến') ||
+          !reg.lyDoChan?.includes('Nguyệt Yếm'))) ||
       reg.thamChieu.length !== (isOmitted ? 1 : 2) ||
       !reg.thamChieu.some(
         (r) =>
@@ -358,6 +369,9 @@ export function doiChieuSauKhoanNguonConLaiQ10TheoNgay(
       trangVietQ10: 837,
       nguonNgay: ['嵗薄', '逐陣'],
       kyHanGioiHan: '月厭',
+      kyVietGioiHan: 'Nguyệt kiến',
+      saiKhacId: 'Q10_PHO_CHU_PC30_VIET_NGUYET_KIEN_HAN_NGUYET_YEM',
+      tinhTrangDanhXungKy: 'VIET_NGUYET_KIEN_KHAC_HAN_NGUYET_YEM_CHUA_PHAN_XU',
       phepXoaKy: 'CHUA_CO_ORACLE_NGU_CAN_NGUYET_YEM_VA_CAC_KY',
       duocPhepBoChuKy: false,
     },

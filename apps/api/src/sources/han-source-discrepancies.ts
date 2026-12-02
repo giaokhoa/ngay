@@ -19,6 +19,22 @@ export interface SaiKhacNguonHan {
 
 export const SAI_KHAC_NGUON_HAN: readonly SaiKhacNguonHan[] = [
   {
+    ma: 'Q10_PHO_CHU_PC30_VIET_NGUYET_KIEN_HAN_NGUYET_YEM',
+    loai: 'VIET_HAN_NOI_DUNG',
+    quyen: 10,
+    muc: '鋪註條例・第30款',
+    anchorHan: 'KR3g0051_WYG_010-77a',
+    moTa:
+      'Hán Q10 PC30 WYG_010-77a chép 凡嵗薄逐陣日所宜事照月厭所忌刪所忌仍從本日, tức nguyên chữ 月厭 (Nguyệt Yếm). ' +
+      'Ảnh gốc Việt Tập I trang in 837 / PDF 844 ghi rõ “kị của Nguyệt kiến mà xóa bỏ”; đây là chữ Kiến, không phải Yếm. ' +
+      'Hai thuật ngữ 月建 (Nguyệt Kiến) và 月厭 (Nguyệt Yếm) không được normalize thành cùng một Kị.',
+    chinhSachProduction:
+      'Chặn nguồn Q10 PC30 cho đến khi phân giải chứng bản Việt-Hán; giữ nguyên cả hai tên và lời văn. ' +
+      'Không chạy phép xóa Kị nào theo Nguyệt Kiến hoặc Nguyệt Yếm từ PC30, không sửa bản Việt thành Yếm, ' +
+      'không cấp oracle cân/giảm Kị hoặc kết luận ngày.',
+  },
+
+  {
     ma: 'Q10_PHO_CHU_PC31_VIET_THIEU_THANG_BAY_MAU_THAN',
     loai: 'VIET_HAN_NOI_DUNG',
     quyen: 10,

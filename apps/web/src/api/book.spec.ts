@@ -107,7 +107,7 @@ describe('Public book catalog API client', () => {
       q10: {
         soKhoanGoc: 31,
         soKhoanDaCoOracleDayDu: 0,
-        maKhoanBiChanNguon: ['Q10:PHO_CHU_23', 'Q10:PHO_CHU_31'],
+        maKhoanBiChanNguon: ['Q10:PHO_CHU_23', 'Q10:PHO_CHU_30', 'Q10:PHO_CHU_31'],
       },
       muc: Array.from({ length: 73 }, (_, i) => ({
         so: i + 1,

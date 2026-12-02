@@ -133,6 +133,9 @@ describe('D4 Q10 final six source-bridges: 31/31 texts, 0/31 Q10 final annotatio
       maKhoan: 'Q10:PHO_CHU_30',
       nguonNgay: ['嵗薄', '逐陣'],
       kyHanGioiHan: '月厭',
+      kyVietGioiHan: 'Nguyệt kiến',
+      saiKhacId: 'Q10_PHO_CHU_PC30_VIET_NGUYET_KIEN_HAN_NGUYET_YEM',
+      tinhTrangDanhXungKy: 'VIET_NGUYET_KIEN_KHAC_HAN_NGUYET_YEM_CHUA_PHAN_XU',
       phepXoaKy: 'CHUA_CO_ORACLE_NGU_CAN_NGUYET_YEM_VA_CAC_KY',
       duocPhepBoChuKy: false,
     });

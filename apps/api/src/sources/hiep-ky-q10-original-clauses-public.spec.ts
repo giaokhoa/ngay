@@ -40,6 +40,29 @@ describe('D8: one pinned Hán Q10 clause source lookup, NOT a full Q10 annotatio
         expect(got.chiTietSaiKhac?.anchorHan).toBe(
           laySaiKhacNguonHan('Q10_PHO_CHU_PC23_VIET_OMISSION')?.anchorHan,
         );
+      } else if (i === 29) {
+        expect(got.tinhTrangBanViet).toBe('KHAC_DANH_XUNG_NGUYET_KIEN_NGUYET_YEM_PC30');
+        expect(got.trangVietDinhVi).toBe(837);
+        expect(got.nguyenVanHan).toBe('凡嵗薄逐陣日所宜事照月厭所忌刪所忌仍從本日');
+        expect(got.chiTietSaiKhac).toMatchObject({
+          ma: 'Q10_PHO_CHU_PC30_VIET_NGUYET_KIEN_HAN_NGUYET_YEM',
+          loai: 'VIET_HAN_NOI_DUNG',
+          quyen: 10,
+          anchorHan: 'KR3g0051_WYG_010-77a',
+          banViet: 'IN_NGUYET_KIEN_KHONG_PHAI_NGUYET_YEM',
+          tenKyViet: 'Nguyệt kiến',
+          tenKyHan: '月厭',
+          tapVietKhaoSat: 1,
+          trangInVietDaKhaoSat: [837],
+          trangPdfVietDaKhaoSat: [844],
+          chinhSach: 'GIU_SAI_KHAC_PC30_KHONG_XOA_KY',
+          duocPhepPhoChu: false,
+          duocKetLuanNgay: false,
+        });
+        expect(got.chiTietSaiKhac?.ma).toBe(clause.saiKhacIds?.[0]);
+        expect(got.chiTietSaiKhac?.anchorHan).toBe(
+          laySaiKhacNguonHan('Q10_PHO_CHU_PC30_VIET_NGUYET_KIEN_HAN_NGUYET_YEM')?.anchorHan,
+        );
       } else if (i === 30) {
         expect(got.tinhTrangBanViet).toBe('BI_LUOC_CAP_THANG_BAY_PC31');
         expect(got.trangVietDinhVi).toBe(837);
@@ -126,6 +149,17 @@ describe('GET /book/volumes/10/original-clauses, original source only', () => {
       duocKetLuanNgay: false,
     });
     expect(data.duocPhepPhoChu).toBe(false);
+    const pc30 = await fetch(base + '/book/volumes/10/original-clauses?maKhoan=Q10%3APHO_CHU_30');
+    expect(pc30.status).toBe(200);
+    const conflict = (await pc30.json()) as ReturnType<typeof controller.nguyenVanHanQ10>;
+    expect(conflict.nguyenVanHan).toBe('凡嵗薄逐陣日所宜事照月厭所忌刪所忌仍從本日');
+    expect(conflict.tinhTrangBanViet).toBe('KHAC_DANH_XUNG_NGUYET_KIEN_NGUYET_YEM_PC30');
+    expect(conflict.chiTietSaiKhac).toMatchObject({
+      tenKyViet: 'Nguyệt kiến',
+      tenKyHan: '月厭',
+      duocPhepPhoChu: false,
+      duocKetLuanNgay: false,
+    });
     const pc31 = await fetch(base + '/book/volumes/10/original-clauses?maKhoan=Q10%3APHO_CHU_31');
     expect(pc31.status).toBe(200);
     expect(

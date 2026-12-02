@@ -17,6 +17,19 @@ describe('Hán source discrepancy registry', () => {
     }
   });
 
+  it('PC30 keeps literal Vietnamese Nguyệt kiến apart from original Hán 月厭', () => {
+    const d = laySaiKhacNguonHan('Q10_PHO_CHU_PC30_VIET_NGUYET_KIEN_HAN_NGUYET_YEM');
+    expect(d).toMatchObject({
+      loai: 'VIET_HAN_NOI_DUNG',
+      quyen: 10,
+      muc: '鋪註條例・第30款',
+      anchorHan: 'KR3g0051_WYG_010-77a',
+    });
+    expect(d?.moTa).toContain('Nguyệt kiến');
+    expect(d?.moTa).toContain('月厭');
+    expect(d?.chinhSachProduction).toContain('Không chạy phép xóa Kị');
+  });
+
   it('Q10 PC31 exact seventh-month Mậu Thân omission is not patched into Việt p837', () => {
     expect(laySaiKhacNguonHan('Q10_PHO_CHU_PC31_VIET_THIEU_THANG_BAY_MAU_THAN')).toMatchObject({
       loai: 'VIET_HAN_NOI_DUNG',

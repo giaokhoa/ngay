@@ -278,6 +278,7 @@ export const DIEU_LE_PHO_CHU_Q10: readonly DieuLePhoChuQ10[] = [
     ma: 'Q10:PHO_CHU_30',
     trangViet: 837,
     trangHan: ['77a'],
+    saiKhacIds: ['Q10_PHO_CHU_PC30_VIET_NGUYET_KIEN_HAN_NGUYET_YEM'],
     loai: 'NGOAI_LE_KY',
     nguyenVanHan: '凡嵗薄逐陣日所宜事照月厭所忌刪所忌仍從本日',
   },
@@ -455,13 +456,15 @@ export const MUC_NGUON_PHO_CHU_Q10: readonly MucNguonHiepKy[] = DIEU_LE_PHO_CHU_
   (dieuLe): MucNguonHiepKy => {
     const biLuocViet = dieuLe.banDichViet === 'BI_LUOC_KHOAN';
     const thieuCapPC31 = dieuLe.so === 31;
+    const khacDanhXungPC30 = dieuLe.so === 30;
     return {
       ma: dieuLe.ma,
       quyen: 10,
       tenHan: `鋪註條例·第${dieuLe.so}款`,
       tenViet: `Điều lệ phô chú, khoản ${dieuLe.so}`,
       vaiTro: 'QUY_TAC_NGHI_KI',
-      trangThai: biLuocViet || thieuCapPC31 ? 'BI_CHAN_NGUON' : 'DA_DOI_CHIEU_VIET_HAN',
+      trangThai:
+        biLuocViet || thieuCapPC31 || khacDanhXungPC30 ? 'BI_CHAN_NGUON' : 'DA_DOI_CHIEU_VIET_HAN',
       ...(biLuocViet
         ? {
             saiKhacIds: dieuLe.saiKhacIds ?? [],
@@ -475,7 +478,13 @@ export const MUC_NGUON_PHO_CHU_Q10: readonly MucNguonHiepKy[] = DIEU_LE_PHO_CHU_
               lyDoChan:
                 'Bản Hán Q10 PC31 tám cặp; Việt Tập I p837/PDF844 lược cặp tháng bảy Mậu Thân, chỉ bảy cặp. Chưa có oracle đồng hội Đức Hợp/Xá/Nguyện.',
             }
-          : {}),
+          : khacDanhXungPC30
+            ? {
+                saiKhacIds: dieuLe.saiKhacIds ?? [],
+                lyDoChan:
+                  'Q10 PC30 Hán WYG_010-77a ghi 月厭 (Nguyệt Yếm), bản Việt Tập I p837/PDF844 in Nguyệt kiến (月建). Không thể chọn một bên để xóa Kị khi chưa phân giải nguồn.',
+              }
+            : {}),
       thamChieu: [
         // A nearby Vietnamese PAGE is not a verified per-CLAUSE reference.
         ...(!biLuocViet
@@ -528,6 +537,15 @@ export function kiemTraMaTranPhoChuQ10(): readonly string[] {
       loi.push('PC23 phải khóa sai khác Việt-Hán và chặn nguồn dịch thiếu');
     }
     if (
+      dieuLe.so === 30 &&
+      (dieuLe.saiKhacIds?.length !== 1 ||
+        dieuLe.saiKhacIds[0] !== 'Q10_PHO_CHU_PC30_VIET_NGUYET_KIEN_HAN_NGUYET_YEM' ||
+        dieuLe.trangViet !== 837 ||
+        dieuLe.trangHan.join(',') !== '77a' ||
+        dieuLe.nguyenVanHan !== '凡嵗薄逐陣日所宜事照月厭所忌刪所忌仍從本日')
+    )
+      loi.push('PC30 phải giữ xung đột Việt Nguyệt kiến vs Hán 月厭, không đồng nhất');
+    if (
       dieuLe.so === 31 &&
       (dieuLe.saiKhacIds?.length !== 1 ||
         dieuLe.saiKhacIds[0] !== 'Q10_PHO_CHU_PC31_VIET_THIEU_THANG_BAY_MAU_THAN' ||
@@ -538,6 +556,15 @@ export function kiemTraMaTranPhoChuQ10(): readonly string[] {
     )
       loi.push('PC31 phải giữ bất đồng 7 cặp Việt/8 cặp Hán, thiếu tháng bảy Mậu Thân');
     const mucNguon = MUC_NGUON_PHO_CHU_Q10[i];
+    if (
+      dieuLe.so === 30 &&
+      (mucNguon?.trangThai !== 'BI_CHAN_NGUON' ||
+        mucNguon.saiKhacIds?.[0] !== 'Q10_PHO_CHU_PC30_VIET_NGUYET_KIEN_HAN_NGUYET_YEM' ||
+        !mucNguon.lyDoChan?.includes('Nguyệt kiến') ||
+        !mucNguon.lyDoChan?.includes('Nguyệt Yếm') ||
+        mucNguon.thamChieu.length !== 2)
+    )
+      loi.push('PC30 không được công bố là hai bản đồng thuận hoặc cho xóa Kị');
     if (
       dieuLe.so === 31 &&
       (mucNguon?.trangThai !== 'BI_CHAN_NGUON' ||

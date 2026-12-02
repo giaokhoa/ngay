@@ -71,6 +71,10 @@ describe('D4 Q10 PC29–31 source candidates, never a final Yi/Ji annotation', (
       expect(yes.pc30).toEqual({
         trungBangQ4TaiGiuaNgay: [suffix],
         nguonBang: 'Q4:WYG_010-48b',
+        doiChieuKyHan: '月厭',
+        doiChieuKyViet: 'Nguyệt kiến',
+        saiKhacId: 'Q10_PHO_CHU_PC30_VIET_NGUYET_KIEN_HAN_NGUYET_YEM',
+        tinhTrangDanhXungKy: 'CHUA_PHAN_XU_SAI_KHAC_VIET_HAN_PC30',
         tinhTrang: 'CHUA_KHOA_PHEP_CAN_KY_NGUYET_YEM',
         giaoTietKhongDuKetLuanCaNgay: false,
         duocXoaKy: false,
