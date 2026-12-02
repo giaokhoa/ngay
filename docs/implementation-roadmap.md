@@ -245,7 +245,7 @@ Prototype không thay thế verification của engine.
 
 **D4 Q11 §66 ĐÁNH BẮT CÁ / 取魚 — MỘT NGHI MÙA VỤ KẾT HỢP, 12 KỊ (29/11/2026):** [Việt T1 p860–861/PDF867–868, Hán WYG_011-24a](research/d4-q11-seasonal-fishing-section-66.md). Không vertical; Nghi `雨水後立夏前執日危日收日` giữ UNKNOWN ở cấp toàn mệnh đề; Kị Sinh Khí chưa đủ phép, Xúc Thủy Long theo Chi ngày vẫn biết khi Jie. 720/365/36 Jie/6 biên mùa/29 hai chiều, một factor pass. **36/73 full-text, 16/73 full-source universal ngày ổn định + 10 conditional, Q10 0/31 full-day**; không chọn ngày.
 
-**D4 PC30 ĐỐI CHIẾU GỐC (02/12/2026):** [Việt T1 p837 Nguyệt kiến khác Hán WYG_010-77a 月厭/Nguyệt Yếm](research/d4-q10-pc30-bilingual-nguyet-kien-yem-conflict.md). Hai thần KHÁC; trước đó registry gắn nhầm đồng thuận. Đổi PC30 BI_CHAN_NGUON; chiếu bất đồng API/Web; cấm xóa Kị, **Q10 full-day 0/31**.
+**D4 PC30 ĐỐI CHIẾU GỐC (02/12/2026):** [Việt T1 p837 Nguyệt kiến khác Hán WYG_010-77a 月厭/Nguyệt Yếm](research/d4-q10-pc30-bilingual-nguyet-kien-yem-conflict.md). Hai thần KHÁC; trước đó registry gắn nhầm đồng thuận. Đổi PC30 BI_CHAN_NGUON; chiếu bất đồng API/Web; WYG_010-48b bổ sung 2/8 cặp 亦不從德願所宜 chỉ ở tầng nguồn, cấm xóa Nên/Kị, **Q10 full-day 0/31**.
 
 **D4 PC29 TIỀN ĐỀ/NGOẠI LỆ NGUYÊN GỐC CHỈ Ở TẦNG TOÁN HẠNG (02/12/2026):** [Ba thần 四廢 Q5, 嵗薄/逐陣 Q4 của Hán Q10 khoản 29](research/d4-q10-pc29-three-original-exceptions-day.md) được chứng riêng theo ngày qua một bundle Q10/Q11; 720 tháng×CanChi, 731 ngày thực, 12 Jie×3 IANA. Chỉ đọc thuộc bảng/không thuộc bảng; chưa có phép Tử/Bại sau cân, không gán Nghi/Kị, **Q10 0/31**.
 

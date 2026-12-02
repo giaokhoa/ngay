@@ -133,6 +133,9 @@ describe('D4 Q10 final six source-bridges: 31/31 texts, 0/31 Q10 final annotatio
       maKhoan: 'Q10:PHO_CHU_30',
       nguonNgay: ['嵗薄', '逐陣'],
       kyHanGioiHan: '月厭',
+      nguonHanQ10NoiBo: 'Q10:WYG_010-48b',
+      cauKyHanQ10NoiBo: '皆從月厭所忌',
+      cauHaiNgayDucNguyen: '四月丙午六月戊午亦不從德願所宜',
       kyVietGioiHan: 'Nguyệt kiến',
       saiKhacId: 'Q10_PHO_CHU_PC30_VIET_NGUYET_KIEN_HAN_NGUYET_YEM',
       tinhTrangDanhXungKy: 'VIET_NGUYET_KIEN_KHAC_HAN_NGUYET_YEM_CHUA_PHAN_XU',
@@ -324,6 +327,51 @@ describe('D4 Q10 final six source-bridges: 31/31 texts, 0/31 Q10 final annotatio
       );
     }
     expect(p.duocThayDoiPhanLoai).toBe(false);
+    expect(original.nguonSauKhoanConLaiQ10.duocKetLuanNgay).toBe(false);
+  });
+
+  it('PC30 WYG_010-48b two Đức/Nguyện source days, Hán 月厭 and no-Yi-waiver cannot be forged', () => {
+    const date = '2026-11-29';
+    const original = day(date);
+    const sex = calendar.tinhCanChiNgay(date);
+    const checkedFactors = factors.tinh({
+      chiThang: original.q10.ngay.chiThangTaiGiuaNgay,
+      canNgay: sex.can,
+      chiNgay: sex.chi,
+      dangThoVuong: original.thoVuong.dangThoVuong,
+    });
+    const pc30 = original.nguonSauKhoanConLaiQ10.ungVienPC29PC31.pc30;
+    const attacks: readonly Record<string, unknown>[] = [
+      { haiNgayKhongTheoDucNguyenTaiGiuaNgay: ['四月丙午'] },
+      { nguonHaiNgayKhongTheoDucNguyen: 'Q10:FAKE_SOURCE' },
+      { ketQuaHaiNgayKhongTheoDucNguyenCaNgay: 'CHUA_DU_CHUNG_CU' },
+      { tinhTrangPhepDucNguyen: 'DA_KHOA_NEN' },
+      { duocLoaiNenDucNguyen: true },
+      { doiChieuKyHan: '月建' },
+      { doiChieuKyViet: 'Nguyệt Yếm' },
+    ];
+    for (const attack of attacks) {
+      const fake = structuredClone(original);
+      Object.assign(fake.nguonSauKhoanConLaiQ10.ungVienPC29PC31.pc30, attack);
+      expect(() => kiemTraTinhNhatQuanNguonQ10Q11(fake, sex, checkedFactors)).toThrow(
+        'Q10 PC01/23/28–31',
+      );
+    }
+    for (const attack of [
+      { nguonHanQ10NoiBo: 'Q10:WYG_010-77a' },
+      { cauKyHanQ10NoiBo: '皆從月建所忌' },
+      { cauHaiNgayDucNguyen: '四月丙午六月戊午諸事不忌' },
+      { duocPhepBoChuKy: true },
+    ]) {
+      const fake = structuredClone(original);
+      Object.assign(fake.nguonSauKhoanConLaiQ10.pc30, attack);
+      expect(() => kiemTraTinhNhatQuanNguonQ10Q11(fake, sex, checkedFactors)).toThrow(
+        'Q10 PC01/23/28–31',
+      );
+    }
+    expect(pc30.haiNgayKhongTheoDucNguyenTaiGiuaNgay).toEqual([]);
+    expect(pc30.duocLoaiNenDucNguyen).toBe(false);
+    expect(pc30.duocXoaKy).toBe(false);
     expect(original.nguonSauKhoanConLaiQ10.duocKetLuanNgay).toBe(false);
   });
 

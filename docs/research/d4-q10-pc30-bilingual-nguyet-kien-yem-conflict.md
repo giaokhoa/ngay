@@ -19,3 +19,13 @@ Hai chứng thư thuộc cùng một bundle Q10/Q11 hiện có ghi **song song**
 D8 **GET /book/volumes/10/original-clauses?maKhoan=Q10:PHO_CHU_30** (endpoint đã có) trả chiTietSaiKhac với exact glyphs, trang chứng bản, cờ false. Web TraNguyenVanHanQ10 hiển thị cả hai; client từ chối sai tên, bịa trang/folio, làm biến mất sai khác hoặc mạo nhận quyền xóa Kị. Các khoản 01–29/31 giữ chứng thư riêng, PC23/31 không bị lẫn PC30.
 
 Kiểm thử gồm fixture chép trực tiếp ảnh Việt và hash Hán, regression 31 khoản Q10, anti-forgery, 8 cặp Tuế Bạc/Trục Trận, HTTP thật và Web SSR/validator. Công việc **không nâng 0/31 oracle Q10 toàn ngày**, không tăng **56/73 Q11 nguồn ngày mẫu** và không giải #377/#390/#395. GitHub Actions tiếp tục disabled_manually.
+
+## 02/12/2026 — Bằng chứng Hán nội bộ và hai ngoại lệ Đức/Nguyện từ Q10 WYG_010-48b
+
+Chính trong Quyển 10 (WYG_010-48b), sau khi liệt kê Tứ nguyệt Bính/Mậu Ngọ, Thập nguyệt Nhâm/Mậu Tý thuộc Tuế Bạc; Lục nguyệt Bính/Mậu Ngọ, Thập nhị nguyệt Nhâm/Mậu Tý thuộc Trục Trận, nguyên văn viết **「皆從月厭所忌四月丙午六月戊午亦不從德願所宜」**. Phần 「皆從月厭所忌」 là đối chứng Hán nội bộ độc lập với khoản PC30 WYG_010-77a cũng ghi 月厭, củng cố cách ghi Hán, **không** cấp phép sửa chữ _Nguyệt kiến_ ở bản Việt. Không có bản dịch Việt xác minh riêng cho câu WYG_010-48b trong lần mở PDF PC30 này; không coi lời Hán là hai bản đã thống nhất.
+
+Điểm nguồn cụ thể chưa được xuất trong chứng thư Q10 PC30: **「四月丙午」** (tháng theo tiết chi Tỵ, ngày Bính Ngọ) và **「六月戊午」** (tháng theo tiết chi Mùi, ngày Mậu Ngọ) có lời thêm **「亦不從德願所宜」**. Không suy rằng mọi ngày Tuế Bạc/Trục Trận đều có lời ngoại lệ Đức/Nguyện: chỉ **2 trong 8** cặp. Bảng nguồn Q4 đang ghim chính hai cặp đó ở thuộc tính boNen=DUC_NGUYEN; nối vào chứng thư pc30 của **cùng Q10/Q11 day-source bundle**, không gọi thêm factor service hoặc chạy engine Q10 thứ hai.
+
+Các trường haiNgayKhongTheoDucNguyenTaiGiuaNgay, nguonHaiNgayKhongTheoDucNguyen=Q10:WYG_010-48b và ketQuaHaiNgayKhongTheoDucNguyenCaNgay chỉ phản ánh **tọa độ hai cặp Hán**. Khi ngày chứa một Jie đổi chi tháng, trạng thái **UNKNOWN cả ngày** dù thuộc cặp ở giữa ngày. tinhTrangPhepDucNguyen=CHUA_CO_ORACLE_NEN_SAU_CAN_Q10, duocLoaiNenDucNguyen=false cùng duocXoaKy=false, duocKetLuanNgay=false vẫn luôn cố định. Nguyên thư Q10 đòi đủ trạng thái Nên của Đức/Nguyện _sau cân_, và PC30 chưa hòa giải dị văn Việt–Hán về Nguyệt Yếm/Kiến.
+
+Test độc lập tách khỏi bảng runtime Q4 gồm **12 tháng × 60 CanChi = 720** (khớp **đúng hai** cặp), **731 ngày thực 2026+2028**, **12 Jie × 3 múi giờ**, cố định SHA Hán WYG_010-48b và cả câu PC30 WYG_010-77a, cùng giả mạo nguồn/cờ/chuỗi Hán bị shared Q10/Q11 gate bác bỏ. **Q10 0/31** full-day oracle, issue **#388 OPEN**.

@@ -26,7 +26,7 @@
 
 > **D5 J1/J2 CHUNG CHỨNG CỨ NGUỒN (CHƯA CHỌN NGÀY):** [Tra một việc Q11 trong khoảng 1–31 ngày và mở từng ngày lịch](research/d5-shared-source-range-j1-j2.md). Một kernel hai chiều, 73 mục; mỗi ngày 1 factor pass, giữ UNKNOWN khi 0 Nghi nguồn, không DOB, không xếp hạng. 6 API + 7 web tests. **D4/D5 gate CHƯA ĐẠT**, Q10 oracle 0/31.
 
-> **D4 Q10 PC30 — SAI KHÁC CHỨNG BẢN:** [Hán WYG_010-77a 月厭 Nguyệt Yếm vs Việt Tập I p837/PDF844 Nguyệt kiến](research/d4-q10-pc30-bilingual-nguyet-kien-yem-conflict.md): PC30 giờ BI_CHAN_NGUON, cả hai tên hiển thị API/Web; không xóa Kị; **Q10 0/31**.
+> **D4 Q10 PC30 — SAI KHÁC CHỨNG BẢN:** [Hán WYG_010-77a 月厭 Nguyệt Yếm vs Việt Tập I p837/PDF844 Nguyệt kiến](research/d4-q10-pc30-bilingual-nguyet-kien-yem-conflict.md): PC30 BI_CHAN_NGUON, cả hai tên hiển thị API/Web; Hán WYG_010-48b bổ sung đúng **2/8** cặp 亦不從德願所宜 ở nguồn ngày, không cho xóa Nên/Kị; **Q10 0/31**.
 
 > **D4 Q10 PC29 — HAI TIỀN ĐỀ Q6 + BA NGOẠI LỆ Q4/Q5 ĐÃ CÓ TOÁN HẠNG NGÀY, CHƯA KẾT LUẬN TỬ/BẠI:** [Tứ Phế Q5 + Tuế Bạc/Trục Trận Q4 đúng ba tên khoản 29](research/d4-q10-pc29-three-original-exceptions-day.md). 12×60 Can Chi, 365+366 ngày, 12 Jie×3 IANA, cùng bundle Q10/Q11 một factor pass; giao tiết UNKNOWN; không bỏ Kị, Q10 0/31.
 

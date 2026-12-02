@@ -71,6 +71,19 @@ describe('D4 Q10 PC29–31 source candidates, never a final Yi/Ji annotation', (
       expect(yes.pc30).toEqual({
         trungBangQ4TaiGiuaNgay: [suffix],
         nguonBang: 'Q4:WYG_010-48b',
+        haiNgayKhongTheoDucNguyenTaiGiuaNgay:
+          suffix === 'TUE_BAC_4_BINH_NGO'
+            ? ['四月丙午']
+            : suffix === 'TRUC_TRAN_6_MAU_NGO'
+              ? ['六月戊午']
+              : [],
+        nguonHaiNgayKhongTheoDucNguyen: 'Q10:WYG_010-48b',
+        ketQuaHaiNgayKhongTheoDucNguyenCaNgay:
+          suffix === 'TUE_BAC_4_BINH_NGO' || suffix === 'TRUC_TRAN_6_MAU_NGO'
+            ? 'KHOP_DIEU_KIEN'
+            : 'KHONG_KHOP_DIEU_KIEN',
+        tinhTrangPhepDucNguyen: 'CHUA_CO_ORACLE_NEN_SAU_CAN_Q10',
+        duocLoaiNenDucNguyen: false,
         doiChieuKyHan: '月厭',
         doiChieuKyViet: 'Nguyệt kiến',
         saiKhacId: 'Q10_PHO_CHU_PC30_VIET_NGUYET_KIEN_HAN_NGUYET_YEM',
@@ -91,6 +104,9 @@ describe('D4 Q10 PC29–31 source candidates, never a final Yi/Ji annotation', (
     const result = doiChieuUngVienNguonPC29PC31TheoNgay(date, DiaChi.TI, DiaChi.NGO, true);
     expect(result.pc30.trungBangQ4TaiGiuaNgay).toEqual(['TUE_BAC_4_BINH_NGO']);
     expect(result.pc30.giaoTietKhongDuKetLuanCaNgay).toBe(true);
+    expect(result.pc30.haiNgayKhongTheoDucNguyenTaiGiuaNgay).toEqual(['四月丙午']);
+    expect(result.pc30.ketQuaHaiNgayKhongTheoDucNguyenCaNgay).toBe('CHUA_DU_CHUNG_CU');
+    expect(result.pc30.duocLoaiNenDucNguyen).toBe(false);
     expect(result.pc30.duocXoaKy).toBe(false);
     expect(result.pc31.duocBoTatCaKy).toBe(false);
   });

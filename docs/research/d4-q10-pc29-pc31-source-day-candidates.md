@@ -23,6 +23,8 @@
 
 **Trạng thái:** Tiến độ source-day evidence và bảo vệ hợp đồng; **D4, D5, D6 gate vẫn chưa đạt**.
 
+**Cập nhật 02/12/2026 — hai câu Đức/Nguyện trên đúng hai ngày PC30:** Hán Q10 WYG_010-48b **「皆從月厭所忌四月丙午六月戊午亦不從德願所宜」** củng cố nguyên chữ Hán 月厭 nhưng không giải quyết sai khác Việt _Nguyệt kiến_. Chứng thư nguồn nay phân biệt **2/8** cặp Tuế Bạc/Trục Trận có 亦不從德願所宜 ([hồ sơ PC30](d4-q10-pc30-bilingual-nguyet-kien-yem-conflict.md)); giao Jie UNKNOWN, không cấp phép xóa Nên/Kị hoặc kết luận ngày, Q10 **0/31**.
+
 **Cập nhật 01/12/2026 — tháng âm hiện đại chỉ làm ứng viên PC31, không phải phép giải Kị:** [Tám cặp tháng–Can Chi gốc Q10 WYG_010-77a + số tháng Sóc–Đông chí hiện đại](d4-q10-pc31-lunar-candidate-bridge-not-book-verdict.md) nay có phép `doiChieuPC31UngVienThangAmThienVan` **tùy gọi**, không sửa phép Tuế Bạc/Trục Trận PC29–30, không thay `phạm vi` nguồn và không lặng lẽ mở quyền `諸事不忌`. Tháng nhuận luôn chưa khóa theo nguyên thư; Đức Hợp/Xá/Nguyện chưa có oracle. **Q10 0/31** full-day phép cân.
 
 **Sai khác nguồn mới xem trực tiếp 01/12/2026:** [Bản Hán khoản 31 có 8 cặp, bản Việt in p837/PDF844 chỉ có 7](d4-q10-pc31-seven-eight-bilingual-discrepancy.md), lược **tháng bảy Mậu Thân** (`七月戊申`). Các dòng ở trên là tám cặp **Hán**, tuyệt đối không được chú thích là tám cặp hai bản đồng nhất. Q10 PC31 nguồn song bản `BI_CHAN_NGUON`, không phô chú hay xóa Kị.
