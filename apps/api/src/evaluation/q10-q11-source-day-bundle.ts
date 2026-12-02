@@ -70,6 +70,10 @@ import {
   doiChieuPC04PC06NgoaiLeNguonTheoNgay,
 } from './q10-pc04-pc06-exception-source-day';
 import {
+  type ChungCuKyKhongHoaGiaiQ10TheoNgay,
+  lapChungCuKyKhongHoaGiaiQ10TheoNgay,
+} from './q10-scoped-nonwaivable-ji-source-day';
+import {
   ChungCuPC18NgoaiLeCuoiHoiTheoNgay,
   doiChieuPC18NgoaiLeCuoiHoiTheoNgay,
 } from './q10-pc18-wedding-exception-source-day';
@@ -139,6 +143,8 @@ export interface BoChungCuQ10Q11TheoNgay {
   nhomXayDungPC21: Readonly<ChungCuPC21XayDungTheoNgay>;
   /** PC04/05/06: opposite balance preconditions, 8 Q11 scope names, exceptions unresolved. */
   ngoaiLeGiuKyPC04PC06: Readonly<ChungCuPC04PC06NgoaiLeNguonTheoNgay>;
+  /** Verified, narrow Q10 nonwaivable taboos for 7 Q11×factor edges, NOT a day verdict. */
+  kyChuyenBietKhongHoaGiaiQ10: Readonly<ChungCuKyKhongHoaGiaiQ10TheoNgay>;
   /** PC18: wedding §27 to six target sections, three unresolved source exceptions. */
   ngoaiLeCuoiHoiPC18: Readonly<ChungCuPC18NgoaiLeCuoiHoiTheoNgay>;
   /** PC02/03: named Yi precedence only if both post-Q10 annotations exist, not from raw Yi. */
@@ -366,6 +372,12 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
       phamVi: 'D4_SOURCE_EVIDENCE_ONLY_NO_Q10_BALANCE_OR_DATE_VERDICT',
     }),
     nhomXayDungPC21: doiChieuPC21XayDungNguonTheoNgay({
+      q10,
+      q11,
+      soLanTinhYeuToNgay: 1,
+      phamVi: 'D4_SOURCE_EVIDENCE_ONLY_NO_Q10_BALANCE_OR_DATE_VERDICT',
+    }),
+    kyChuyenBietKhongHoaGiaiQ10: lapChungCuKyKhongHoaGiaiQ10TheoNgay({
       q10,
       q11,
       soLanTinhYeuToNgay: 1,

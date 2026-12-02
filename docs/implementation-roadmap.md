@@ -507,6 +507,8 @@ Prototype không thay thế verification của engine.
 
 **D4/D5 ADAPTER THEO NGÀY (30/11/2026):** [API Q11 nguồn theo ngày trả thêm outcome ba trục canonical nhưng CHƯA_KET_LUAN](research/d4-canonical-undecided-book-api.md), lấy đúng gate ngày và SHA256 Q10/Q11, gọi publication gate D1.7; không thêm factor pass, không mở date verdict.
 
+**D4/Q10 KIỂM CHỨNG KỊ CHUYÊN BIỆT TRÊN NGÀY (02/12/2026):** [Binh Cấm, Đại Sát, Huyết Kị theo đúng ba việc quân sự và §38 châm cứu; bảy cặp nhân tố×mục trong cùng kernel ngày, dùng hai hướng API và UI, không xóa Kị khi gặp Đức](research/d4-q10-scoped-nonwaivable-original-source-day.md). Kiểm ranh Jie và điều kiện nguồn theo ngày; không tự gộp Xá/Nguyện Đại Sát, không trộn Tục Thế với Huyết Kị. **Đây là chứng cứ Kị có phạm vi, KHÔNG phải phép cân/annotation Q10 toàn ngày; Q10 vẫn 0/31 full-day, D4/D5 CHƯA ĐẠT.**
+
 ## D5 — Ra một sản phẩm dùng được, thay vì 38 trang rời (P0)
 
 **TIẾN ĐỘ D5 SOURCE-RANGE J1/J2 (30/11/2026):** [Một kernel Q10/Q11 cho việc→khoảng và mở lại ngày→nguồn](research/d5-shared-source-range-j1-j2.md). API chung Q11 73 mục, 1–31 ngày cùng tháng, một factor pass/ngày; UI /chon-ngay có form nguồn trước legacy, không DOB, 6 API + 7 web tests. Không lọc ngày ứng viên hay phán tốt/xấu; 0/31 oracle Q10, **D4/D5 gate CHƯA ĐẠT**.

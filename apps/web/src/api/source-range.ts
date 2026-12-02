@@ -1,3 +1,6 @@
+import { kiemTraKyKhongHoaGiaiTheoViecQ10 } from './q10-scoped-nonwaivable-ji';
+import type { VetKyKhongHoaGiaiQ10Api } from './q10-scoped-nonwaivable-ji';
+
 /** Source-only activity→days projection. Never a selected-day verdict. */
 export interface ChungCuNguonKhoangTheoViecQ11Api {
   maMucNguon: string;
@@ -15,6 +18,7 @@ export interface ChungCuNguonKhoangTheoViecQ11Api {
     soDieuKienNenNguonKhop: number;
     soDieuKienKyNguonKhop: number;
     lyDoChan: readonly string[];
+    kyChuyenBietKhongHoaGiaiQ10?: readonly VetKyKhongHoaGiaiQ10Api[];
     duocKetLuanNgay: false;
   }[];
 }
@@ -83,7 +87,9 @@ export async function layChungCuNguonQ11TheoKhoang(
         row.soDieuKienNenNguonKhop < 0 ||
         row.soDieuKienKyNguonKhop < 0 ||
         !Array.isArray(row.lyDoChan) ||
-        !row.lyDoChan.includes('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE'),
+        !row.lyDoChan.includes('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE') ||
+        (row.kyChuyenBietKhongHoaGiaiQ10 !== undefined &&
+          !kiemTraKyKhongHoaGiaiTheoViecQ10(row.kyChuyenBietKhongHoaGiaiQ10, maMucNguon)),
     )
   ) {
     throw new Error('Dữ liệu chứng cứ bị sai nguồn, thiếu ngày hoặc giả kết luận chọn ngày');

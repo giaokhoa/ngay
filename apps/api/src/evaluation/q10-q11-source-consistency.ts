@@ -114,6 +114,7 @@ import { doiChieuPC26BoTuongLapLoTheoNgay } from './q10-pc26-wall-activity-scope
 import { doiChieuPC02PC03UuTienNghiTheoNgay } from './q10-pc02-pc03-priority-source-day';
 import { doiChieuPC18NgoaiLeCuoiHoiTheoNgay } from './q10-pc18-wedding-exception-source-day';
 import { doiChieuPC04PC06NgoaiLeNguonTheoNgay } from './q10-pc04-pc06-exception-source-day';
+import { lapChungCuKyKhongHoaGiaiQ10TheoNgay } from './q10-scoped-nonwaivable-ji-source-day';
 import { doiChieuPC21XayDungNguonTheoNgay } from './q10-pc21-construction-source-day';
 import { doiChieuSauKhoanNguonConLaiQ10TheoNgay } from './q10-remaining-source-day-bridges';
 
@@ -783,6 +784,12 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
   const pc21 = doiChieuPC21XayDungNguonTheoNgay(bundle);
   if (JSON.stringify(pc21) !== JSON.stringify(bundle.nhomXayDungPC21)) {
     throw new Error('Q10 PC21 giả 2 nguồn, 14 tên/13 mục hoặc tự lược Kị');
+  }
+  // Q10 original-specific nonwaivable taboos: verify all seven
+  // source-day pairs from the SAME Q11 certificates; no extra factor pass.
+  const retained = lapChungCuKyKhongHoaGiaiQ10TheoNgay(bundle);
+  if (JSON.stringify(retained) !== JSON.stringify(bundle.kyChuyenBietKhongHoaGiaiQ10)) {
+    throw new Error('Q10 Kị chuyên biệt gặp Đức bị giả nhân tố/ngày/phạm vi hoặc quyền phán ngày');
   }
   // PC04/05/06: raw Ji and virtue names are not Q10 balancing
   // evidence. Check against forged suppression/override permissions.
