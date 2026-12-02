@@ -7,6 +7,7 @@ import {
   type ChungCuNguonKhoangTheoViecQ11Api,
 } from '../api/source-range';
 import { taoDuongDanNguyenVanQ11 } from '../api/source-deep-links';
+import { LienKetChungCuQ11DungNgay } from './q11-day-source-links';
 import { layTrangChungCuNguonQ11, type TrangChungCuNguonQ11Api } from '../api/source-pages';
 
 function homNayTaiVietNam(): string {
@@ -228,6 +229,11 @@ export function TraChungCuTheoViecTrongKhoang() {
             {dongNguon.map((row) => (
               <li key={row.ngayIso}>
                 <Link to={'/lich/' + row.ngayIso}>{row.ngayIso}</Link>
+                {' · '}
+                <LienKetChungCuQ11DungNgay
+                  ngayDanSu={row.ngayIso}
+                  maMucNguon={trangNguon.maMucNguonQ11}
+                />
                 <span>
                   Dấu vết Nên gốc khớp: {row.chungCuNguon.soDieuKienNenNguonKhop} · Kị gốc khớp:{' '}
                   {row.chungCuNguon.soDieuKienKyNguonKhop}
@@ -315,6 +321,11 @@ export function TraChungCuTheoViecTrongKhoang() {
             {ketQua.theoNgay.map((row) => (
               <li key={row.ngayDanSu}>
                 <Link to={'/lich/' + row.ngayDanSu}>{row.ngayDanSu}</Link>
+                {' · '}
+                <LienKetChungCuQ11DungNgay
+                  ngayDanSu={row.ngayDanSu}
+                  maMucNguon={ketQua.maMucNguon}
+                />
                 <span>
                   Dấu vết Nên gốc khớp: {row.soDieuKienNenNguonKhop} · Kị gốc khớp:{' '}
                   {row.soDieuKienKyNguonKhop}
