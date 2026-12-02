@@ -6,9 +6,11 @@ import { layChungCuNguonQ11TheoNgay } from '../api/book';
 import type { VetKyKhongHoaGiaiQ10Api } from '../api/q10-scoped-nonwaivable-ji';
 import type { BinhHoiQ10Api } from '../api/q10-ping-hai-month';
 import {
+  taoDuongDanLichTheoNgay,
   taoDuongDanTraNguonTheoViecTrongNgay,
   xacNhanMucNguonTuDuongDan,
   xacNhanNgayNguonTuDuongDan,
+  xacNhanMuiGioTuDuongDan,
 } from '../api/source-deep-links';
 import { CongYeuCauTraNguon } from '../api/source-reader-request-gate';
 import { kiemTraQ5PC31NguonNgay, type ChungCuQ5PC31NguonNgayApi } from '../api/q10-pc31-q5-source';
@@ -192,15 +194,19 @@ export function ChungCuBonYeuToQ5ChoPC31({
 export function LienKetNguonNgayTroVeLichVaViec({
   ngayDanSu,
   maMucNguon,
+  muiGio,
 }: {
   ngayDanSu: string;
   maMucNguon?: string;
+  muiGio?: string;
 }) {
   return (
     <p className="lk-muted">
-      <Link to={'/lich/' + ngayDanSu}>Xem lại dữ kiện lịch của ngày nguồn này</Link>
+      <Link to={taoDuongDanLichTheoNgay(ngayDanSu, muiGio)}>
+        Xem lại dữ kiện lịch của ngày nguồn này
+      </Link>
       {' · '}
-      <Link to={taoDuongDanTraNguonTheoViecTrongNgay(ngayDanSu, maMucNguon)}>
+      <Link to={taoDuongDanTraNguonTheoViecTrongNgay(ngayDanSu, maMucNguon, muiGio)}>
         Tra cùng ngày và mục gốc Q11 trong luồng chứng cứ theo việc
       </Link>
       . Chỉ chuyển ngữ cảnh tra cứu; không đánh dấu ngày đã được chọn.
@@ -787,14 +793,17 @@ export function TraChungCuNguonQ11TheoNgay({
   muc,
   ngayMacDinh,
   maMucMacDinh,
+  muiGioMacDinh = 'Asia/Ho_Chi_Minh',
 }: {
   muc: readonly MucNguonQ11[];
   /** Explicit URL intent, not an oracle or automatic source search. */
   ngayMacDinh?: string;
   maMucMacDinh?: string;
+  muiGioMacDinh?: string;
 }) {
   const [ngayNguoiDungChon, setNgayNguoiDungChon] = useState<string | null>(null);
   const [mucNguoiDungChon, setMucNguoiDungChon] = useState<string | null>(null);
+  const [muiGio, setMuiGio] = useState(muiGioMacDinh);
   const ngayDanSu = ngayNguoiDungChon ?? xacNhanNgayNguonTuDuongDan(ngayMacDinh ?? '') ?? '';
   const maMucNguon = mucNguoiDungChon ?? xacNhanMucNguonTuDuongDan(maMucMacDinh ?? '', muc) ?? '';
   const [ketQua, setKetQua] = useState<ChungCuNgayQ11Api | null>(null);
@@ -819,10 +828,11 @@ export function TraChungCuNguonQ11TheoNgay({
     setLoi(null);
     setKetQua(null);
     try {
+      if (!xacNhanMuiGioTuDuongDan(muiGio)) throw new Error('Múi giờ IANA không hợp lệ');
       const got = await layChungCuNguonQ11TheoNgay(
         ngayDanSu,
         maMucNguon || undefined,
-        'Asia/Ho_Chi_Minh',
+        muiGio,
         signal,
       );
       if (gate.conHieuLuc(signal)) setKetQua(got);
@@ -858,6 +868,15 @@ export function TraChungCuNguonQ11TheoNgay({
             thayDoiInput(() => setNgayNguoiDungChon(event.target.value));
           }}
         />
+        <label htmlFor="mui-gio-chung-cu-q11">Múi giờ IANA</label>
+        <input
+          id="mui-gio-chung-cu-q11"
+          type="text"
+          required
+          value={muiGio}
+          onChange={(event) => thayDoiInput(() => setMuiGio(event.target.value))}
+          placeholder="Asia/Ho_Chi_Minh"
+        />
         <label htmlFor="muc-chung-cu-q11">Mục nguồn Quyển 11</label>
         <select
           id="muc-chung-cu-q11"
@@ -891,6 +910,7 @@ export function TraChungCuNguonQ11TheoNgay({
             <LienKetNguonNgayTroVeLichVaViec
               ngayDanSu={ketQua.ngayDanSu}
               maMucNguon={ketQua.chiTietMucDaChon?.maMucNguon}
+              muiGio={ketQua.muiGio}
             />
             <ChungCuPhuChuThoVuongNguyetBieuQ20Q31 chungCu={ketQua.phuChuThoVuongNguyetBieu} />
             <ChungCuBonYeuToQ5ChoPC31

@@ -51,8 +51,10 @@ describe('D5 J1 civil calendar → exact J8 source-day ↔ J2 source-range, not 
       </MemoryRouter>,
     );
     expect(html).toContain('Âm lịch: ngày 5');
-    expect(html).toContain('href="/tra-cuu?ngayDanSu=2028-02-29"');
-    expect(html).toContain('href="/chon-ngay?tuNgay=2028-02-29&amp;denNgay=2028-02-29"');
+    expect(html).toContain('href="/tra-cuu?ngayDanSu=2028-02-29&amp;muiGio=Asia%2FHo_Chi_Minh"');
+    expect(html).toContain(
+      'href="/chon-ngay?tuNgay=2028-02-29&amp;denNgay=2028-02-29&amp;muiGio=Asia%2FHo_Chi_Minh"',
+    );
     expect(html).toContain('Đối chiếu nguồn Q11 cho đúng ngày này');
     expect(html).toContain('Tra chứng cứ theo việc trong ngày này');
     expect(html).toContain('Phần phô chú Nên / Kị chưa công bố');

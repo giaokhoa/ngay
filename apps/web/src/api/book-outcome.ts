@@ -1,3 +1,5 @@
+import { PHIEN_BAN_NGUON_Q10_Q11 } from './pinned-source-revision';
+
 /**
  * D1/D4 public-web contract for the book's three independent outcome axes.
  *
@@ -41,8 +43,7 @@ export function kiemTraOutcomeNguonQ11ChuaDuKetLuan(
     x.ngayIso !== ngayIso ||
     x.trangThaiChungMinh !== 'CHUA_KHOA_NGUON' ||
     x.khaNangTuyenChon !== 'CHUA_THE_KET_LUAN' ||
-    typeof x.ruleRevision !== 'string' ||
-    !/^Q10:[0-9a-f]{64};Q11:[0-9a-f]{64}$/.test(x.ruleRevision)
+    x.ruleRevision !== PHIEN_BAN_NGUON_Q10_Q11
   )
     return false;
 

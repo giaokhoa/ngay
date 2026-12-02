@@ -5,7 +5,8 @@ const reason = ['Q11_CHUA_KHOA_TOAN_BO_MENH_DE', 'Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_
 const valid = {
   maDungSu: 'Q11:SECTION_12',
   ngayIso: '2026-11-29',
-  ruleRevision: `Q10:${'a'.repeat(64)};Q11:${'b'.repeat(64)}`,
+  ruleRevision:
+    'Q10:48327766b9f9b1acaaac986e7f86a653d06a15e532d835dce9316ef40d8acdd5;Q11:b81db33eba341b0de0e2cc36b704db8e6d89200fb8182b6cb85e69df619df1be',
   trangThaiChungMinh: 'CHUA_KHOA_NGUON',
   phoChu: { loai: 'CHUA_KET_LUAN' },
   khaNangTuyenChon: 'CHUA_THE_KET_LUAN',
@@ -38,6 +39,7 @@ describe('D1/D4 typed Q11 book outcome publication guard', () => {
       { ...valid, ngayIso: '2026-11-30' },
       { ...valid, maDungSu: 'Q11:SECTION_13' },
       { ...valid, ruleRevision: 'arbitrary' },
+      { ...valid, ruleRevision: 'Q10:' + '0'.repeat(64) + ';Q11:' + 'f'.repeat(64) },
       { ...valid, bangChung: { ...valid.bangChung, quyTacQ10: ['Q10:PHO_CHU_01'] } },
       { ...valid, bangChung: { ...valid.bangChung, gioiHanPhamVi: 'Oracle đã khóa' } },
       null,

@@ -4,8 +4,9 @@ import { describe, expect, it } from 'vitest';
 
 import { TraChungCuTheoViecTrongKhoang } from './activity-source-range';
 import { TrangChonNgayChuyenTiep } from '../pages/public-calendar-page';
+import { TrangChonNgay } from '../pages/chon-ngay-page';
 
-describe('D5 shared source-only J1↔J2 entry, legacy remains but cannot claim auspiciousness', () => {
+describe('D5 shared source-only J1↔J2 entry, no legacy ranking in public J2', () => {
   it('renders one bounded 73-Q11 catalog activity/date form with DOB-free disclosure', () => {
     const html = renderToStaticMarkup(
       <MemoryRouter initialEntries={['/chon-ngay']}>
@@ -51,19 +52,29 @@ describe('D5 shared source-only J1↔J2 entry, legacy remains but cannot claim a
     expect(html).toContain('Tối đa 366 ngày liên tục');
   });
 
-  it('wraps the old route with shared lookup without removing legacy fallback', () => {
+  it('public /chon-ngay does not request DOB or render a legacy ranking engine', () => {
     const html = renderToStaticMarkup(
       <MemoryRouter initialEntries={['/chon-ngay']}>
-        <TrangChonNgayChuyenTiep>
-          <div data-testid="legacy-list">Danh sách legacy cũ</div>
-        </TrangChonNgayChuyenTiep>
+        <TrangChonNgay />
       </MemoryRouter>,
     );
     expect(html).toContain('Xem lịch');
     expect(html).toContain('Tra cứu');
     expect(html).toContain('Tra chứng cứ một việc trong khoảng ngày');
-    expect(html).toContain('Danh sách legacy cũ');
-    expect(html).toContain('giao diện cũ');
+    expect(html).toContain('Chưa có đủ oracle Q10');
+    expect(html).toContain('Không cần ngày sinh');
+    expect(html).not.toContain('Ngày sinh của bạn');
+    expect(html).not.toContain('Danh sách legacy cũ');
     expect(html).not.toContain('ngày nên chọn:');
+  });
+
+  it('shared source-only shell retains navigation without an embedded legacy page', () => {
+    const html = renderToStaticMarkup(
+      <MemoryRouter initialEntries={['/chon-ngay']}>
+        <TrangChonNgayChuyenTiep />
+      </MemoryRouter>,
+    );
+    expect(html).toContain('Tra chứng cứ một việc trong khoảng ngày');
+    expect(html).not.toContain('Ngày sinh của bạn');
   });
 });

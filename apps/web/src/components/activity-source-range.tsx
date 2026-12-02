@@ -6,7 +6,11 @@ import {
   layChungCuNguonQ11TheoKhoang,
   type ChungCuNguonKhoangTheoViecQ11Api,
 } from '../api/source-range';
-import { taoDuongDanNguyenVanQ11 } from '../api/source-deep-links';
+import {
+  taoDuongDanLichTheoNgay,
+  taoDuongDanNguyenVanQ11,
+  xacNhanMuiGioTuDuongDan,
+} from '../api/source-deep-links';
 import { LienKetChungCuQ11DungNgay } from './q11-day-source-links';
 import { layTrangChungCuNguonQ11, type TrangChungCuNguonQ11Api } from '../api/source-pages';
 
@@ -30,6 +34,11 @@ export function TraChungCuTheoViecTrongKhoang() {
   const [tuNgay, setTuNgay] = useState(() => params.get('tuNgay') ?? ngayHomNay);
   const [denNgay, setDenNgay] = useState(() => params.get('denNgay') ?? ngayHomNay);
   const [maMucNguon, setMaMucNguon] = useState(maMucTuDuongDan);
+  const [muiGio, setMuiGio] = useState(() =>
+    params.has('muiGio')
+      ? (xacNhanMuiGioTuDuongDan(params.get('muiGio') ?? '') ?? '')
+      : 'Asia/Ho_Chi_Minh',
+  );
   const [danhMuc, setDanhMuc] = useState<DanhMucDungSuQ11Api | null>(null);
   const [loi, setLoi] = useState<string | null>(null);
   const [ketQua, setKetQua] = useState<ChungCuNguonKhoangTheoViecQ11Api | null>(null);
@@ -85,12 +94,13 @@ export function TraChungCuTheoViecTrongKhoang() {
     setDongNguon([]);
     setLoi(null);
     try {
+      if (!xacNhanMuiGioTuDuongDan(muiGio)) throw new Error('Múi giờ IANA không hợp lệ');
       if (traNhieuThang) {
         const result = await layTrangChungCuNguonQ11(
           maMucNguon,
           tuNgay,
           denNgay,
-          'Asia/Ho_Chi_Minh',
+          muiGio,
           undefined,
           31,
           abort.signal,
@@ -105,7 +115,7 @@ export function TraChungCuTheoViecTrongKhoang() {
         maMucNguon,
         tuNgay,
         denNgay,
-        'Asia/Ho_Chi_Minh',
+        muiGio,
         abort.signal,
       );
       if (!abort.signal.aborted) setKetQua(result);
@@ -130,7 +140,7 @@ export function TraChungCuTheoViecTrongKhoang() {
         maMucNguon,
         tuNgay,
         denNgay,
-        'Asia/Ho_Chi_Minh',
+        muiGio,
         trangNguon.conTroTiepTheo,
         31,
         abort.signal,
@@ -172,6 +182,17 @@ export function TraChungCuTheoViecTrongKhoang() {
             </option>
           ))}
         </select>
+        <label htmlFor="lk-source-range-zone">
+          Múi giờ IANA
+          <input
+            id="lk-source-range-zone"
+            type="text"
+            required
+            value={muiGio}
+            onChange={(event) => doiInput(() => setMuiGio(event.target.value))}
+            placeholder="Asia/Ho_Chi_Minh"
+          />
+        </label>
         <div className="lk-source-range-dates">
           <label htmlFor="lk-source-range-from">
             Từ ngày
@@ -205,7 +226,7 @@ export function TraChungCuTheoViecTrongKhoang() {
         <p className="lk-muted">
           {traNhieuThang
             ? 'Tối đa 366 ngày liên tục, xem từng trang tối đa 31 ngày. Không xếp hạng hay chọn ngày.'
-            : 'Tối đa 31 ngày trong cùng một tháng, múi giờ Việt Nam.'}{' '}
+            : 'Tối đa 31 ngày trong cùng một tháng.'}{' '}
           Không cần ngày sinh.
         </p>
         <button type="submit" disabled={dangTai || !danhMuc || !maMucNguon}>
@@ -228,11 +249,14 @@ export function TraChungCuTheoViecTrongKhoang() {
           <ol>
             {dongNguon.map((row) => (
               <li key={row.ngayIso}>
-                <Link to={'/lich/' + row.ngayIso}>{row.ngayIso}</Link>
+                <Link to={taoDuongDanLichTheoNgay(row.ngayIso, trangNguon.muiGio)}>
+                  {row.ngayIso}
+                </Link>
                 {' · '}
                 <LienKetChungCuQ11DungNgay
                   ngayDanSu={row.ngayIso}
                   maMucNguon={trangNguon.maMucNguonQ11}
+                  muiGio={trangNguon.muiGio}
                 />
                 <span>
                   Dấu vết Nên gốc khớp: {row.chungCuNguon.soDieuKienNenNguonKhop} · Kị gốc khớp:{' '}
@@ -320,11 +344,14 @@ export function TraChungCuTheoViecTrongKhoang() {
           <ol>
             {ketQua.theoNgay.map((row) => (
               <li key={row.ngayDanSu}>
-                <Link to={'/lich/' + row.ngayDanSu}>{row.ngayDanSu}</Link>
+                <Link to={taoDuongDanLichTheoNgay(row.ngayDanSu, ketQua.muiGio)}>
+                  {row.ngayDanSu}
+                </Link>
                 {' · '}
                 <LienKetChungCuQ11DungNgay
                   ngayDanSu={row.ngayDanSu}
                   maMucNguon={ketQua.maMucNguon}
+                  muiGio={ketQua.muiGio}
                 />
                 <span>
                   Dấu vết Nên gốc khớp: {row.soDieuKienNenNguonKhop} · Kị gốc khớp:{' '}

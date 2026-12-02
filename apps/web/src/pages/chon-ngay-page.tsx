@@ -1,11 +1,10 @@
-import { TrangChu } from './home-page';
 import { TrangChonNgayChuyenTiep } from './public-calendar-page';
 
-/** Preserve the existing J1/J2 source-only wrapper, now as one lazily loaded route. */
+/**
+ * Public J2 is source-only until Q10 is independently adjudicated.
+ * Legacy date rankings remain available on their explicit activity routes,
+ * but are never embedded as a second conflicting verdict on /chon-ngay.
+ */
 export function TrangChonNgay() {
-  return (
-    <TrangChonNgayChuyenTiep>
-      <TrangChu />
-    </TrangChonNgayChuyenTiep>
-  );
+  return <TrangChonNgayChuyenTiep />;
 }

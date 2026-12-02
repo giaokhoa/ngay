@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 
 import {
@@ -15,9 +15,11 @@ import { TraLoiDanSauDangQ10, TraNguyenVanHanQ10 } from '../components/q10-han-s
 import { TraBangTuongChuQ33 } from '../components/q33-source-explorer';
 import { TraChungCuTheoViecTrongKhoang } from '../components/activity-source-range';
 import {
+  taoDuongDanLichTheoNgay,
   taoDuongDanTraNguonTheoNgay,
   taoDuongDanTraNguonTheoViecTrongNgay,
   xacNhanNgayNguonTuDuongDan,
+  xacNhanMuiGioTuDuongDan,
 } from '../api/source-deep-links';
 import { DuKienNgayLichApi, DuKienThangLichApi, layDuKienThang } from '../api/calendar';
 import { DUONG_DAN } from '../routes';
@@ -91,9 +93,9 @@ const TEN_TIET: Record<string, string> = {
   DONG_CHI: 'Đông Chí',
 };
 
-function homNayVietNam(): string {
+function homNayTaiMuiGio(muiGio: string): string {
   const phan = new Intl.DateTimeFormat('en-US', {
-    timeZone: MUI_GIO,
+    timeZone: muiGio,
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
@@ -178,11 +180,17 @@ export function ChiTietNgay({ ngay }: { ngay: DuKienNgayLichApi }) {
           </p>
         </div>
         <div>
-          <Link className="lk-soft-link" to={taoDuongDanTraNguonTheoNgay(ngay.ngayDanSu)}>
+          <Link
+            className="lk-soft-link"
+            to={taoDuongDanTraNguonTheoNgay(ngay.ngayDanSu, undefined, ngay.muiGio)}
+          >
             Đối chiếu nguồn Q11 cho đúng ngày này
           </Link>
           {' · '}
-          <Link className="lk-soft-link" to={taoDuongDanTraNguonTheoViecTrongNgay(ngay.ngayDanSu)}>
+          <Link
+            className="lk-soft-link"
+            to={taoDuongDanTraNguonTheoViecTrongNgay(ngay.ngayDanSu, undefined, ngay.muiGio)}
+          >
             Tra chứng cứ theo việc trong ngày này
           </Link>
         </div>
@@ -239,11 +247,15 @@ export function dangTaiYeuCauLichThang(
 export function TrangLichCongKhai() {
   const { date: paramNgay } = useParams<{ date?: string }>();
   const navigate = useNavigate();
-  const homNay = useMemo(() => homNayVietNam(), []);
+  const [thamSoNguon] = useSearchParams();
+  const muiGio = thamSoNguon.has('muiGio')
+    ? xacNhanMuiGioTuDuongDan(thamSoNguon.get('muiGio') ?? '')
+    : MUI_GIO;
+  const homNay = useMemo(() => homNayTaiMuiGio(muiGio ?? MUI_GIO), [muiGio]);
   const ngayDangChon = paramNgay && ngayHopLe(paramNgay) ? paramNgay : homNay;
   const nam = Number(ngayDangChon.slice(0, 4));
   const thang = Number(ngayDangChon.slice(5, 7));
-  const khoa = `${nam}-${thang}`;
+  const khoa = `${nam}-${thang}-${muiGio ?? 'INVALID'}`;
   const [tai, setTai] = useState<{
     khoa: string;
     lanTaiLai: number;
@@ -253,8 +265,9 @@ export function TrangLichCongKhai() {
   const [lanTaiLai, setLanTaiLai] = useState(0);
 
   useEffect(() => {
+    if (!muiGio) return;
     const controller = new AbortController();
-    layDuKienThang(nam, thang, MUI_GIO, controller.signal)
+    layDuKienThang(nam, thang, muiGio, controller.signal)
       .then((data) => {
         if (!controller.signal.aborted) setTai({ khoa, lanTaiLai, data });
       })
@@ -268,11 +281,11 @@ export function TrangLichCongKhai() {
         }
       });
     return () => controller.abort();
-  }, [nam, thang, khoa, lanTaiLai]);
+  }, [nam, thang, khoa, lanTaiLai, muiGio]);
 
-  const dangTai = dangTaiYeuCauLichThang(tai, khoa, lanTaiLai);
+  const dangTai = Boolean(muiGio) && dangTaiYeuCauLichThang(tai, khoa, lanTaiLai);
   const data = !dangTai ? tai.data : undefined;
-  const loi = !dangTai ? tai.loi : undefined;
+  const loi = !muiGio ? 'Múi giờ IANA trên đường dẫn không hợp lệ' : !dangTai ? tai.loi : undefined;
   const ngayHienTai = data?.ngay.find((item) => item.ngayDanSu === ngayDangChon);
   const ngayDauThang = new Date(Date.UTC(nam, thang - 1, 1, 12));
   const oTrongDau = (ngayDauThang.getUTCDay() + 6) % 7;
@@ -280,7 +293,7 @@ export function TrangLichCongKhai() {
   function chuyenThang(huong: -1 | 1) {
     const m = thangKeTiep(nam, thang, huong);
     if (m.nam < 1 || m.nam > 9999) return;
-    navigate(`/lich/${taoNgayTrongThang(m.nam, m.thang, 1)}`);
+    navigate(taoDuongDanLichTheoNgay(taoNgayTrongThang(m.nam, m.thang, 1), muiGio ?? undefined));
   }
 
   return (
@@ -299,7 +312,10 @@ export function TrangLichCongKhai() {
             </p>
           </div>
           <div className="lk-intro-actions">
-            <button onClick={() => navigate(`/lich/${homNay}`)} type="button">
+            <button
+              onClick={() => navigate(taoDuongDanLichTheoNgay(homNay, muiGio ?? undefined))}
+              type="button"
+            >
               Hôm nay
             </button>
             <Link to={DUONG_DAN.CHON_NGAY}>Tìm ngày theo việc</Link>
@@ -309,7 +325,7 @@ export function TrangLichCongKhai() {
         <section className="lk-calendar" aria-labelledby="lk-thang-title">
           <div className="lk-calendar-head">
             <div>
-              <p className="lk-eyebrow">LỊCH DƯƠNG · MÚI GIỜ VIỆT NAM</p>
+              <p className="lk-eyebrow">LỊCH DƯƠNG · MÚI GIỜ {muiGio ?? 'KHÔNG HỢP LỆ'}</p>
               <h2 id="lk-thang-title">
                 Tháng {thang} <span>/ {nam}</span>
               </h2>
@@ -356,7 +372,9 @@ export function TrangLichCongKhai() {
                       className={`lk-day${duocChon ? ' lk-day-selected' : ''}${homNayLa ? ' lk-day-today' : ''}`}
                       aria-pressed={duocChon}
                       aria-label={`${ngayVi(ngay.ngayDanSu)}, ngày âm ${ngay.ngayAmTrongThang}${coTiet ? ', ' + ngay.tietKhiTrongNgay.map((t) => TEN_TIET[t] ?? t).join(', ') : ''}`}
-                      onClick={() => navigate(`/lich/${ngay.ngayDanSu}`)}
+                      onClick={() =>
+                        navigate(taoDuongDanLichTheoNgay(ngay.ngayDanSu, muiGio ?? undefined))
+                      }
                     >
                       <span className="lk-day-num">{Number(ngay.ngayDanSu.slice(-2))}</span>
                       <span className="lk-day-lunar">Âm {ngay.ngayAmTrongThang}</span>
@@ -453,6 +471,9 @@ export function TrangTraCuu() {
   }, [lanTaiLai]);
 
   const ngayNguonDuongDan = xacNhanNgayNguonTuDuongDan(thamSoNguon.get('ngayDanSu') ?? '') ?? '';
+  const muiGioNguonDuongDan = thamSoNguon.has('muiGio')
+    ? (xacNhanMuiGioTuDuongDan(thamSoNguon.get('muiGio') ?? '') ?? '')
+    : 'Asia/Ho_Chi_Minh';
   const mucNguonDuongDan = thamSoNguon.get('maMucNguon') ?? '';
   const mucNguonHopLe =
     mucQ11?.muc.find((row) => row.maMucNguon === mucNguonDuongDan)?.maMucNguon ?? '';
@@ -555,10 +576,11 @@ export function TrangTraCuu() {
                           maMucMacDinh={mucNguonHopLe}
                         />
                         <TraChungCuNguonQ11TheoNgay
-                          key={ngayNguonDuongDan + ':' + mucNguonHopLe}
+                          key={ngayNguonDuongDan + ':' + mucNguonHopLe + ':' + muiGioNguonDuongDan}
                           muc={mucQ11.muc}
                           ngayMacDinh={ngayNguonDuongDan}
                           maMucMacDinh={mucNguonHopLe}
+                          muiGioMacDinh={muiGioNguonDuongDan}
                         />
                         <ol>
                           {mucQ11.muc.map((muc, i) => (
@@ -667,18 +689,17 @@ export function TrangTraCuu() {
   );
 }
 
-export function TrangChonNgayChuyenTiep({ children }: { children: ReactNode }) {
+export function TrangChonNgayChuyenTiep() {
   return (
     <>
       <div className="lk-app">
         <BoDieuHuong dangO="CHON_NGAY" />
         <div className="lk-notice lk-transition-note" role="note">
-          Phần chọn ngày hiện còn sử dụng giao diện cũ theo từng công việc. Hệ thống đang chuyển
-          sang bộ luận chung Q10/Q11; không suy các xếp hạng tổng hợp thành mức tốt/xấu tuyệt đối.
+          Chỉ tra chứng cứ theo từng việc từ Q11. Chưa có đủ oracle Q10 để xếp hạng, chọn ngày hoặc
+          công bố Nên/Kị theo toàn bộ sách. Không cần ngày sinh để tra cứu.
         </div>
         <TraChungCuTheoViecTrongKhoang />
       </div>
-      {children}
     </>
   );
 }

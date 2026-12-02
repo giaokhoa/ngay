@@ -5,7 +5,8 @@ const maMucNguonQ11 = 'Q11:SECTION_51';
 const tuNgay = '2028-02-28';
 const denNgay = '2028-03-02';
 const muiGio = 'Asia/Ho_Chi_Minh';
-const revision = 'Q10:' + 'a'.repeat(64) + ';Q11:' + 'b'.repeat(64);
+const revision =
+  'Q10:48327766b9f9b1acaaac986e7f86a653d06a15e532d835dce9316ef40d8acdd5;Q11:b81db33eba341b0de0e2cc36b704db8e6d89200fb8182b6cb85e69df619df1be';
 
 function sample(conTro?: string) {
   const days = conTro === undefined ? ['2028-02-28', '2028-02-29'] : ['2028-03-01', '2028-03-02'];
@@ -271,5 +272,25 @@ describe('D5 web source pagination only; no good-day selection', () => {
     await expect(
       layTrangChungCuNguonQ11(maMucNguonQ11, tuNgay, denNgay, muiGio, undefined, 2),
     ).rejects.toThrow('HTTP 503');
+  });
+
+  it('rejects a SHA pair that looks valid but differs from the pinned Hán corpus', async () => {
+    const forged = sample();
+    forged.dong[0]!.ketQua.ruleRevision = 'Q10:' + '0'.repeat(64) + ';Q11:' + 'f'.repeat(64);
+    stubFetch(forged);
+    await expect(
+      layTrangChungCuNguonQ11(maMucNguonQ11, tuNgay, denNgay, muiGio, undefined, 2),
+    ).rejects.toThrow('giả kết luận');
+  });
+
+  it('rejects unknown, legacy and seemingly ready statuses in source-page ingress', async () => {
+    for (const trangThai of ['TOT', 'DA_KHOA_TRONG_PHAM_VI', 'UNKNOWN', '']) {
+      const forged = sample();
+      Object.assign(forged.dong[0]!.ketQua, { trangThaiChungMinh: trangThai });
+      stubFetch(forged);
+      await expect(
+        layTrangChungCuNguonQ11(maMucNguonQ11, tuNgay, denNgay, muiGio, undefined, 2),
+      ).rejects.toThrow('giả kết luận');
+    }
   });
 });

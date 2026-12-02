@@ -266,7 +266,6 @@ describe('D6 actual registered browser routes, real Q11 backend registry and imp
     );
     const imports = wrapperAst.statements.filter(ts.isImportDeclaration);
     expect(imports.map((stmt) => (stmt.moduleSpecifier as ts.StringLiteral).text)).toEqual([
-      './home-page',
       './public-calendar-page',
     ]);
     const wrapper = wrapperAst.statements.find(
@@ -282,7 +281,7 @@ describe('D6 actual registered browser routes, real Q11 backend registry and imp
       ts.forEachChild(node, visit);
     };
     visit(wrapper);
-    expect(tags).toEqual(['TrangChonNgayChuyenTiep', 'TrangChu']);
+    expect(tags).toEqual(['TrangChonNgayChuyenTiep']);
   });
 
   it('fails if a route is missing, duplicated, renamed to unknown code or imports are broken', () => {

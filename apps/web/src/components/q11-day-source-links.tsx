@@ -9,12 +9,14 @@ import { taoDuongDanTraNguonTheoNgay } from '../api/source-deep-links';
 export function LienKetChungCuQ11DungNgay({
   ngayDanSu,
   maMucNguon,
+  muiGio,
 }: {
   ngayDanSu: string;
   maMucNguon: string;
+  muiGio?: string;
 }) {
   return (
-    <Link to={taoDuongDanTraNguonTheoNgay(ngayDanSu, maMucNguon)}>
+    <Link to={taoDuongDanTraNguonTheoNgay(ngayDanSu, maMucNguon, muiGio)}>
       Đọc chứng thư nguồn đúng ngày và mục Q11 này
     </Link>
   );

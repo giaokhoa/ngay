@@ -1,4 +1,5 @@
 import { soThuTuNgay } from './source-range';
+import { PHIEN_BAN_NGUON_Q10_Q11 } from './pinned-source-revision';
 
 /** Public projection, not Yi/Ji classification or selected-day result. */
 export interface TrangChungCuNguonQ11Api {
@@ -49,7 +50,7 @@ export interface TrangChungCuNguonQ11Api {
       maDungSu: string;
       ngayIso: string;
       ruleRevision: string;
-      trangThaiChungMinh: string;
+      trangThaiChungMinh: 'CHUA_KHOA_NGUON';
       phoChu: { loai: 'CHUA_KET_LUAN' };
       khaNangTuyenChon: 'CHUA_THE_KET_LUAN';
       bangChung: { gioiHanPhamVi: string };
@@ -123,10 +124,10 @@ export async function layTrangChungCuNguonQ11(
         !row.ketQua ||
         row.ketQua.ngayIso !== row.ngayIso ||
         row.ketQua.maDungSu !== maMucNguonQ11 ||
-        !/^Q10:[a-f0-9]{64};Q11:[a-f0-9]{64}$/.test(row.ketQua.ruleRevision) ||
+        row.ketQua.ruleRevision !== PHIEN_BAN_NGUON_Q10_Q11 ||
         row.ketQua.phoChu?.loai !== 'CHUA_KET_LUAN' ||
         row.ketQua.khaNangTuyenChon !== 'CHUA_THE_KET_LUAN' ||
-        row.ketQua.trangThaiChungMinh === 'DA_KHOA_TRONG_PHAM_VI' ||
+        row.ketQua.trangThaiChungMinh !== 'CHUA_KHOA_NGUON' ||
         !row.ketQua.bangChung?.gioiHanPhamVi ||
         !row.chungCuNguon ||
         !Number.isInteger(row.chungCuNguon.soDieuKienNenNguonKhop) ||
