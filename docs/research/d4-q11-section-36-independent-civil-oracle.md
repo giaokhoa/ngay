@@ -83,15 +83,15 @@ Test mới `q11-section-36-independent-oracle.spec.ts` có **timestamp giả l�
 được ghi tay**, ghi rõ **không phải thời điểm của hiện tượng thiên văn thật**,
 với ngày đích được viết literal; không tạo expected từ output production:
 
-| Nhóm | Mốc thử | Kỳ vọng và giới hạn |
-| --- | --- | --- |
-| 4 góc | 0°, 90°, 180°, 270° | Cả bốn cùng qua projector, đúng ngày mốc nhưng nguyên thư UNKNOWN |
-| 4 múi giờ | UTC, Asia/Ho_Chi_Minh, America/Los_Angeles, Pacific/Auckland | 23:59:59 UTC rơi ngày kế tiếp ở VN/NZ, cùng ngày ở LA/UTC |
-| Ranh ngày | 29/11/2026 23:59:59 UTC | VN 30/11, LA 29/11; ±3 bao gồm; ±4 chỉ âm tính khi có đủ 8 mốc bao quanh 4 pha |
-| Gregorian | 28/02/1900, 29/02/2000, 29/02/2028, 28/02/2100 | Phân biệt hai năm thế kỷ không nhuận, hai năm nhuận |
-| Miền | 1900–2100, 1800, 2200 | Ngoài miền và không chứng nhận mốc đầy đủ: UNKNOWN |
+| Nhóm      | Mốc thử                                                                                      | Kỳ vọng và giới hạn                                                                     |
+| --------- | -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| 4 góc     | 0°, 90°, 180°, 270°                                                                          | Cả bốn cùng qua projector, đúng ngày mốc nhưng nguyên thư UNKNOWN                       |
+| 4 múi giờ | UTC, Asia/Ho_Chi_Minh, America/Los_Angeles, Pacific/Auckland                                 | 23:59:59 UTC rơi ngày kế tiếp ở VN/NZ, cùng ngày ở LA/UTC                               |
+| Ranh ngày | 29/11/2026 23:59:59 UTC                                                                      | VN 30/11, LA 29/11; ±3 bao gồm; ±4 chỉ âm tính khi có đủ 8 mốc bao quanh 4 pha          |
+| Gregorian | 28/02/1900, 29/02/2000, 29/02/2028, 28/02/2100                                               | Phân biệt hai năm thế kỷ không nhuận, hai năm nhuận                                     |
+| Miền      | 1900–2100, 1800, 2200                                                                        | Ngoài miền và không chứng nhận mốc đầy đủ: UNKNOWN                                      |
 | Chống giả | Tráo UTC, góc, múi giờ, mốc trùng, ngày không tồn tại, cờ phủ giả hoặc thiếu một trong 4 góc | Bộc lộ sai lệch/từ chối input giả; không cho âm tính khi thiếu mốc; không Kị dương tính |
-| Nguồn | Q10/Q11 Hán SHA + page anchors | Không chuẩn hóa dị tự; giữ độc lập `十五日` |
+| Nguồn     | Q10/Q11 Hán SHA + page anchors                                                               | Không chuẩn hóa dị tự; giữ độc lập `十五日`                                             |
 
 **Phản ví dụ quyết định:** cùng một mốc UTC
 `2026-11-29T23:59:59.000Z` giả lập được gán **30/11** ở
@@ -101,11 +101,18 @@ quy ước mà hai đoạn sách chưa cho. Vì vậy **không có positive orac
 
 ## 4. Hàng rào nghiệm thu và phép kiểm còn chờ
 
-- Các test hiện có `q11-q10-lunar-phase-negative.spec.ts` chứa các case
-  Q11 source-day mẫu 29/11/2026, 29/02/2028, 365/366 ngày, Jie và
-  anti-tamper; trong đợt A3 này **không chạy lại** nên chưa thể gọi PASS.
-- **NOT_RUN:** focused tests, lint, format, typecheck, build, verify-local,
-  GitHub Actions CI, deploy (theo lệnh giao issue và PR #447).
+- Test gốc `q11-q10-lunar-phase-negative.spec.ts` có case 29/11/2026,
+  29/02/2028, quét 731 ngày, Jie và chống giả. **Đã chạy local:** riêng
+  case quét 731 ngày từng **timeout 90 giây** khi chạy chung bảy spec;
+  sáu spec còn lại PASS. **Đã chạy lại riêng nguyên spec** sau khi tăng
+  giới hạn thời gian (KHÔNG sửa assertions): **8/8 PASS, 52,73 giây**.
+  Timeout ban đầu là bất lợi hiệu năng khi chạy chung nhiều agent,
+  không phải lỗi/lịch Kị theo nguồn.
+- **Đính chính quyền chạy:** chủ repo đã cho phép test, lint, format,
+  typecheck, build cục bộ. CI tổng hợp `pnpm run ci` và GitHub Actions
+  **NOT_RUN**, không bật workflow. Build API và typecheck API đã có lần
+  PASS, focused A3 ba spec đầu 17/17 PASS trước bridge M2 mới.
+  Không gọi toàn bộ kiểm thử PASS khi một test vẫn timeout.
 - **Còn blocker:** oracle **independent source** xác định ngày pha cụ thể
   (nếu nguyên thư có quy tắc ngày nào), cách kiểm tháng nhuận theo nguyên thư,
   thời điểm thiên văn được chứng độc lập với code, kết quả test thực tế,
@@ -113,3 +120,52 @@ quy ước mà hai đoạn sách chưa cho. Vì vậy **không có positive orac
 - Không sửa ba file shared Q10/Q11 bị cấm, không thay helper thời gian,
   không mở công bố Nên/Kị. **PR vẫn Draft, issue vẫn OPEN**; chủ repo/reviewer
   nghiệm thu + merge mới được đóng bằng thao tác riêng.
+
+## A3 M2 tiếp tục — nối §36 vào cùng source-day bundle (02/12/2026)
+
+File mới `apps/api/src/evaluation/q11-section-36-shared-lunar-context.ts`
+đọc **`BoChungCuQ10Q11TheoNgay` đã có thật**, kiểm tra source
+Q11 §36 giữ **hai token cuối Kị `十五日` và `朔弦望` độc lập**;
+đối chiếu ngày âm theo Sóc dùng chung, source-leaf Q11 và proof pha
+âm tính ±3 ngày từ chính bundle, bảo vệ chỉ **một lần tính yếu tố**.
+Với witness sai ngày, IANA, chữ nguyên thư, ngày âm hoặc cờ công bố
+thì fail closed. Tuyệt đối không dựng một evaluator/source compiler Q11
+thứ hai hoặc thay cổng Q10; `duocKetLuanNgay=false` mọi nhánh.
+
+**Bổ sung về tháng nhuận:** `calendar/lunar-day.ts` chỉ trả
+`ngayTrongThang` 1–30 và các Sóc. Repo **còn có**
+`calendar/lunar-month.ts` để tính `laThangNhuan` theo **quy ước
+thiên văn hiện đại** bằng hai Đông chí và trung khí. M2 bridge chỉ đọc
+thông tin này như metadata tham khảo; `phamViThangNhuanNguyenThu`
+vẫn `CHUA_DU_CHUNG_CU`, không có phép xác nhận tháng nhuận
+**của Hiệp Kỷ**. Không lấy chuỗi HKO trong test hiện có làm
+oracle **nguyên thư**. Ba case kiểm **ngày 15** trong các tháng
+nhuận hiện đại (2025 tháng sáu, 2028 tháng năm, 2033 tháng mười một)
+đều giữ điều kiện pha `朔弦望` riêng và **không phán ngày**.
+Đây là kiểm tra kỹ thuật với dữ liệu hiện đại đã có, **không phải
+ngày/chương sách ghi cho ba năm đó**.
+
+**Kiểm chứng cục bộ:** lệnh CI tổng hợp và GitHub Actions vẫn bị cấm;
+chủ repo đã **cho phép riêng** focused tests, Prettier, ESLint,
+typecheck và build. Test mới `q11-section-36-shared-lunar-context.spec.ts`
+**4/4 PASS** tại lượt đầu. Bộ mở rộng 7 spec trước đó **6 PASS,
+1 timeout 90 giây ban đầu** ở test quét 731 ngày của
+`q11-q10-lunar-phase-negative.spec.ts`; **test nguồn này đã chạy lại
+riêng 8/8 PASS sau nâng timeout lên 240 giây, giữ nguyên dữ liệu và
+assertions**. Không biến test thành nguồn Ji, không gọi source-positive.
+Các mốc source-positive civil assignment, tháng nhuận gốc, review,
+shared admission/merge vẫn **BLOCKED/REVIEW_PENDING**.
+
+**Kiểm thử không can thiệp API công khai:**
+`a3-shared-date-hour-noninterference.spec.ts` lấy cùng bundle Q10/Q11,
+đọc read-only proofs §36, Q12/§33 và Q32, rồi so lại
+`XemNgayService.xemCauYTriBenh` trước/sau: **1/1 PASS**;
+không tự thêm trường Nên/Kị hay tên giờ vào output đang dùng.
+Đây không phải quyền sửa source compiler hoặc công bố ngày tốt.
+
+**Final A3 related regression (local, 02/12/2026):** 8 spec
+(§36 source/day bridge, Q9/Q12/§33, Q32 hour and original corpus,
+731-day phase regression) **53/53 PASS**; audit noninterference
+`a3-shared-date-hour-noninterference.spec.ts` **1/1 PASS**,
+tổng **54 PASS** trong 9 spec được chọn. CI vẫn NOT_RUN,
+reviewer chưa xác thực positive oracle nguyên thư.

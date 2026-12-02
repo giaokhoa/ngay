@@ -1,6 +1,6 @@
 # A3 M4 — Q32 giờ hẹp: nguồn–múi giờ–rìa ngày, chưa chọn giờ
 
-**02/12/2026 · VERIFIED_SUBSET / NOT_PRODUCTION_WIRED · NOT_RUN.**
+**02/12/2026 · VERIFIED_SUBSET / NOT_PRODUCTION_WIRED · LOCAL_FOCUSED_TEST_PASS / CI_NOT_RUN.**
 Không mở một hour engine riêng; code chỉ là **audit adapter** dùng hai
 hàng nguồn đã đối Việt và bộ 60 hàng Q32 của đường chung.
 
@@ -82,6 +82,19 @@ hàng nguồn đã đối Việt và bộ 60 hàng Q32 của đường chung.
 API** (file shared/outcome chưa được integrator cho sửa). Nếu thiếu
 calendar convention, vị trí, sunrise/sunset hoặc Nguyệt tướng thì giữ
 `CHUA_DU_CHUNG_CU`. Không tính xếp hạng, không khuyến nghị giờ.
-`TEST/LINT/TYPECHECK/BUILD/CI/DEPLOY = NOT_RUN`;
-chỉ được nghiệm thu khi reviewer độc lập kiểm chứng trên cây cuối
-và chủ repo cho phép chạy các phép kiểm cục bộ.
+Local **A3 focused M4 spec PASS**, Prettier/ESLint scoped PASS, API
+typecheck/build PASS ở lượt đầu. Bổ sung case DST Los Angeles 2026:
+**08/03 09:59Z → 01:59, 10:00Z → 03:00** (nhảy mất 02h);
+**01/11 08:59Z → 01:59, 09:00Z → 01:00** (01h lặp lại);
+cùng nhãn dân sự không thể tráo hai UTC instants. Không suy giờ tốt.
+**CI tổng hợp, GitHub Actions, deploy = NOT_RUN**; chỉ nghiệm thu
+khi reviewer đối chiếu cây cuối và phép kiểm cục bộ PASS.
+
+**Integration noninterference:** cùng test A3 dùng UTC instant thật để
+xác thực Q32 source-only và kiểm output công khai của
+`XemNgayService` trước/sau **không đổi (1/1 PASS)**. Chưa có phép
+mở API chọn giờ hoặc gắn nhãn nguồn Q32 vào kết luận cuối.
+
+**Final A3 related regression:** 8 spec **53/53 PASS** +
+noninterference riêng **1/1 PASS**; các case IANA, DST và
+60/60 / 720/720 đều thuộc test này. CI chưa bật/chạy.

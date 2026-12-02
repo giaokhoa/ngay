@@ -77,5 +77,21 @@ Không tạo fixture thời gian cho năm/âm lịch bằng output implementatio
 **Blocker:** ngày gắn tiết của nguyên thư tại giờ sát 00:00,
 sự khác nhau Hai Xã Hán/chú thích Việt, độ dài kỳ Phục, lịch ngày cụ
 thể và miền 1900–2100 không có oracle nguyên thư đầy đủ.
-`TEST/LINT/TYPECHECK/BUILD/CI/DEPLOY = NOT_RUN` đúng work order.
-Reviewer độc lập + phép kiểm thực tế + merge PR vẫn chưa có.
+Theo đính chính issue, local test/typecheck/build/lint/format được phép chạy:
+**A3 focused M3 spec PASS**, Prettier/ESLint scoped PASS, API typecheck/build
+PASS ở lượt kiểm chứng đầu sau sửa type narrowing. Bộ 7 spec Q11/Q12/Q32
+có **6 PASS, 1 timeout 90 giây** ở test quét 731 ngày của
+`q11-q10-lunar-phase-negative.spec.ts` lúc chạy chung; **đã chạy lại
+riêng nguyên spec 8/8 PASS (52,73 giây)** với timeout 240 giây,
+không sửa assertions. Không ghi toàn suite PASS nếu chưa chạy lại đồng bộ.
+**CI tổng hợp, GitHub Actions, deploy = NOT_RUN**. Reviewer độc lập,
+phép kiểm cuối tree và merge PR vẫn chưa có.
+
+**Integration noninterference:** test A3 riêng gọi các adapter ngày/giờ
+trên bundle thật và so `XemNgayService.xemCauYTriBenh` trước/sau,
+**1/1 PASS**, không chỉnh outcome API. Chỉ khi integrator ký duyệt
+mới nối read-only trace vào DTO dùng chung; chưa thể tự công bố.
+
+**Final A3 related regression:** 8 spec **53/53 PASS** +
+noninterference riêng **1/1 PASS**; 731-day case nguyên bản giữ
+assertions và đã PASS sau gia hạn timeout; không phải toàn repo test.

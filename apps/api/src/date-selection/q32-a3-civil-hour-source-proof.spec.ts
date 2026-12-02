@@ -109,30 +109,87 @@ describe('A3 M4 Q32 source-cell bridge: no hour/date-choice verdict', () => {
     expect(nhamTy.duocKetLuanGio).toBe(false);
   });
 
+  it('IANA DST transitions skip and repeat clock hours without merging UTC instants into book hours', () => {
+    const la = 'America/Los_Angeles';
+    const springBefore = new Date('2026-03-08T09:59:00.000Z');
+    const springAfter = new Date('2026-03-08T10:00:00.000Z');
+    const before = lapChungCuGioNguonHepQ32A3(springBefore, la);
+    const after = lapChungCuGioNguonHepQ32A3(springAfter, la);
+    expect(before.ngayDanSuTaiMuiGio).toBe('2026-03-08');
+    expect(after.ngayDanSuTaiMuiGio).toBe('2026-03-08');
+    expect(before.gioDanSu).toBe(1);
+    expect(after.gioDanSu).toBe(3);
+    expect(before.chiGioTheoDongHo).toBe(DiaChi.SUU);
+    expect(after.chiGioTheoDongHo).toBe(DiaChi.DAN);
+    const autumnEarlier = new Date('2026-11-01T08:59:00.000Z');
+    const autumnLater = new Date('2026-11-01T09:00:00.000Z');
+    const first = lapChungCuGioNguonHepQ32A3(autumnEarlier, la);
+    const second = lapChungCuGioNguonHepQ32A3(autumnLater, la);
+    expect(first.ngayDanSuTaiMuiGio).toBe('2026-11-01');
+    expect(second.ngayDanSuTaiMuiGio).toBe('2026-11-01');
+    expect(first.gioDanSu).toBe(1);
+    expect(second.gioDanSu).toBe(1);
+    expect(first.chiGioTheoDongHo).toBe(DiaChi.SUU);
+    expect(second.chiGioTheoDongHo).toBe(DiaChi.SUU);
+    expect(first.thoiDiemUtc).not.toBe(second.thoiDiemUtc);
+    expect(kiemTraChungCuGioNguonHepQ32A3(first, autumnLater, la)).toBe(false);
+    for (const [ev, instant] of [
+      [before, springBefore],
+      [after, springAfter],
+      [first, autumnEarlier],
+      [second, autumnLater],
+    ] as const) {
+      expect(kiemTraChungCuGioNguonHepQ32A3(ev, instant, la)).toBe(true);
+      expect(ev.ketQuaNguonGio).toBe('CHUA_DU_CHUNG_CU');
+      expect(ev.duocPhepChonGio).toBe(false);
+    }
+  });
+
   it('anti-tamper refuses forged IANA/origin, source metadata, status, extra row or false permissions', () => {
     const utc = new Date('2028-02-29T23:30:00.000Z');
     const original = lapChungCuGioNguonHepQ32A3(utc, zones[0]);
     for (const mutation of [
-      (v: Record<string, unknown>) => { v.muiGio = 'Pacific/Auckland'; },
-      (v: Record<string, unknown>) => { v.ngayDanSuTaiMuiGio = '2028-02-29'; },
-      (v: Record<string, unknown>) => { v.soHangNguonHep = 61; },
-      (v: Record<string, unknown>) => { v.soOGioNguonHep = 721; },
-      (v: Record<string, unknown>) => { v.maNguonHan = 'unverified'; },
-      (v: Record<string, unknown>) => { v.saiKhacHan = 'none'; },
-      (v: Record<string, unknown>) => { v.duocKetLuanGio = true; },
-      (v: Record<string, unknown>) => { v.duocKetLuanNgay = true; },
-      (v: Record<string, unknown>) => { v.duocPhepChonGio = true; },
-      (v: Record<string, unknown>) => { v.ketQuaNguonGio = 'KHOP_DIEU_KIEN'; },
+      (v: Record<string, unknown>) => {
+        v.muiGio = 'Pacific/Auckland';
+      },
+      (v: Record<string, unknown>) => {
+        v.ngayDanSuTaiMuiGio = '2028-02-29';
+      },
+      (v: Record<string, unknown>) => {
+        v.soHangNguonHep = 61;
+      },
+      (v: Record<string, unknown>) => {
+        v.soOGioNguonHep = 721;
+      },
+      (v: Record<string, unknown>) => {
+        v.maNguonHan = 'unverified';
+      },
+      (v: Record<string, unknown>) => {
+        v.saiKhacHan = 'none';
+      },
+      (v: Record<string, unknown>) => {
+        v.duocKetLuanGio = true;
+      },
+      (v: Record<string, unknown>) => {
+        v.duocKetLuanNgay = true;
+      },
+      (v: Record<string, unknown>) => {
+        v.duocPhepChonGio = true;
+      },
+      (v: Record<string, unknown>) => {
+        v.ketQuaNguonGio = 'KHOP_DIEU_KIEN';
+      },
     ]) {
       const forged = structuredClone(original) as Record<string, unknown>;
       mutation(forged);
-      expect(kiemTraChungCuGioNguonHepQ32A3(
-        forged as unknown as typeof original, utc, zones[0],
-      )).toBe(false);
+      expect(
+        kiemTraChungCuGioNguonHepQ32A3(forged as unknown as typeof original, utc, zones[0]),
+      ).toBe(false);
     }
     expect(kiemTraChungCuGioNguonHepQ32A3(original, utc, zones[1])).toBe(false);
-    expect(kiemTraChungCuGioNguonHepQ32A3(original, new Date(utc.getTime() + 1000), zones[0]))
-      .toBe(false);
+    expect(kiemTraChungCuGioNguonHepQ32A3(original, new Date(utc.getTime() + 1000), zones[0])).toBe(
+      false,
+    );
     expect(() => lapChungCuGioNguonHepQ32A3(new Date('invalid'), zones[0])).toThrow();
     expect(() => lapChungCuGioNguonHepQ32A3(utc, 'Fake/Timezone')).toThrow();
     expect(() => lapChungCuGioNguonHepQ32A3(new Date('1800-01-01Z'), zones[0])).toThrow();

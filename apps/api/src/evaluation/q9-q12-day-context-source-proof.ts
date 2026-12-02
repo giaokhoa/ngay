@@ -1,6 +1,9 @@
 import { TinhLichService } from '../calendar/calendar.service';
 import { NgayDanSu, congNgayDanSu, phanTichNgayDanSu } from '../calendar/civil-date';
-import { taoThoiDiemGiuaNgayTaiMuiGio, tinhNgayDanSuTaiMuiGio } from '../calendar/civil-date-timezone';
+import {
+  taoThoiDiemGiuaNgayTaiMuiGio,
+  tinhNgayDanSuTaiMuiGio,
+} from '../calendar/civil-date-timezone';
 import { DiaChi } from '../calendar/domain/earthly-branch';
 import { TietKhi } from '../calendar/domain/solar-term';
 import { doiChieuHaiXaNguonQ12 } from '../calendar/q12-two-she-source-proof';
@@ -90,9 +93,10 @@ export function lapChungCuMocLienQuyenQ9Q12(
   const ji = clause?.cacMenhDeKy.find((item) => item.chuHan === '伏社');
   if (
     section?.maMucNguon !== 'Q11:SECTION_33' ||
-    !ji || !clause || clause.duocKetLuanNgay !== false ||
-    ji.ketQuaDieuKien !== bo.phuDinhPhucXaQ12.ketQuaDieuKien ||
-    ji.ketQuaDieuKien === 'KHOP_DIEU_KIEN'
+    !ji ||
+    !clause ||
+    clause.duocKetLuanNgay !== false ||
+    ji.ketQuaDieuKien !== bo.phuDinhPhucXaQ12.ketQuaDieuKien
   ) {
     throw new Error('A3 Q12 §33 không đồng nhất Kị gốc hoặc bị nâng positive');
   }
@@ -107,17 +111,9 @@ export function lapChungCuMocLienQuyenQ9Q12(
   ) {
     throw new Error('A3 Q9/Q12 Can Mậu Q12 khác cùng Can ngày Q9');
   }
-  const tietTuLy = [
-    TietKhi.DONG_CHI,
-    TietKhi.HA_CHI,
-    TietKhi.XUAN_PHAN,
-    TietKhi.THU_PHAN,
-  ] as const;
+  const tietTuLy = [TietKhi.DONG_CHI, TietKhi.HA_CHI, TietKhi.XUAN_PHAN, TietKhi.THU_PHAN] as const;
   const ungVienTuLyQ9 = tietTuLy.map((tiet) => {
-    const ngayTietTaiMuiGio = tinhNgayDanSuTaiMuiGio(
-      lich.tinhThoiDiemTietKhi(nam, tiet),
-      muiGio,
-    );
+    const ngayTietTaiMuiGio = tinhNgayDanSuTaiMuiGio(lich.tinhThoiDiemTietKhi(nam, tiet), muiGio);
     return {
       tiet,
       ngayTietTaiMuiGio,
@@ -141,11 +137,7 @@ export function lapChungCuMocLienQuyenQ9Q12(
     ngayDanSu,
     muiGio,
     maMucNguon: 'Q11:SECTION_33',
-    nguon: [
-      'HAN:Q9:WYG_009-33a..34b',
-      'HAN:Q12:WYG_012-10b',
-      'VIET:T1:Q12:IN870:PDF877',
-    ],
+    nguon: ['HAN:Q9:WYG_009-33a..34b', 'HAN:Q12:WYG_012-10b', 'VIET:T1:Q12:IN870:PDF877'],
     canNgay: day.can,
     chiNgay: day.chi,
     chiThangTaiGiuaNgay: bo.q10.ngay.chiThangTaiGiuaNgay,
@@ -192,10 +184,13 @@ export function kiemTraChungCuMocLienQuyenQ9Q12(
     chungCu.duocKetLuanNgay !== false ||
     chungCu.duocChonGio !== false ||
     chungCu.ketQuaKyDuongTinh !== 'CHUA_DU_CHUNG_CU'
-  ) return false;
+  )
+    return false;
   try {
-    return JSON.stringify(chungCu) ===
-      JSON.stringify(lapChungCuMocLienQuyenQ9Q12(ngayGoc, muiGioGoc, bo, lich, tietKhi));
+    return (
+      JSON.stringify(chungCu) ===
+      JSON.stringify(lapChungCuMocLienQuyenQ9Q12(ngayGoc, muiGioGoc, bo, lich, tietKhi))
+    );
   } catch {
     return false;
   }

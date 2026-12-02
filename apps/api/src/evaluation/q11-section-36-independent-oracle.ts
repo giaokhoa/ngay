@@ -12,10 +12,7 @@
  */
 export type GocPhaKiemToan = 0 | 90 | 180 | 270;
 export type TinhTrangSieuPhu =
-  | 'CO_PHA_TRONG_NGAY'
-  | 'GAN_PHA_TRONG_BA_NGAY'
-  | 'NGOAI_SIEU_KHOANG'
-  | 'KHONG_DU_MOC';
+  'CO_PHA_TRONG_NGAY' | 'GAN_PHA_TRONG_BA_NGAY' | 'NGOAI_SIEU_KHOANG' | 'KHONG_DU_MOC';
 
 export interface MocPhaDocLap {
   phaDo: GocPhaKiemToan;
@@ -112,8 +109,7 @@ export function doiChieuNgayPhaDocLap(
     (moc) => Math.abs(chiSoNgay(moc.ngayTaiMuiGio) - dayNumber) <= BA_NGAY,
   );
   const exact = nearby.some((moc) => moc.ngayTaiMuiGio === ngayDanSu);
-  const supported =
-    Number(ngayDanSu.slice(0, 4)) >= 1900 && Number(ngayDanSu.slice(0, 4)) <= 2100;
+  const supported = Number(ngayDanSu.slice(0, 4)) >= 1900 && Number(ngayDanSu.slice(0, 4)) <= 2100;
   // A completeness flag alone or one nearby sample can never certify absence.
   // Require two distinct phase events bracketing this date for EACH of four
   // angles, all within a generously bounded 40-civil-day span.
@@ -141,9 +137,7 @@ export function doiChieuNgayPhaDocLap(
     ngayDanSu,
     muiGio,
     trangThaiThienVan,
-    ketQuaSieuPhu: complete && nearby.length === 0
-      ? 'KHONG_KHOP_DIEU_KIEN'
-      : 'CHUA_DU_CHUNG_CU',
+    ketQuaSieuPhu: complete && nearby.length === 0 ? 'KHONG_KHOP_DIEU_KIEN' : 'CHUA_DU_CHUNG_CU',
     ketQuaNguyenThu: 'CHUA_DU_CHUNG_CU',
     phaTrongSieuKhoang: nearby,
     duocKetLuanNgay: false,

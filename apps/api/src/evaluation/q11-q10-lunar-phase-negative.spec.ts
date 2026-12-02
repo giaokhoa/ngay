@@ -145,7 +145,7 @@ describe('Q10 朔弦朢 → Q11 §36 朔弦望: negative ONLY outside ±3 local 
     }
     expect(off).toBeGreaterThan(10);
     expect(unclear).toBeGreaterThan(600);
-  }, 90000);
+  }, 240000); // 731 full source-day bundle evaluations: allow cold runner/parallel agents.
 
   it('36 month-changing Jie across 3 IANA zones do not force false from midday lunar phase', () => {
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {

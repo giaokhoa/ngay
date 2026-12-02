@@ -32,17 +32,13 @@ export interface ChungCuGioNguonHepQ32A3 {
   maNguonHan: 'KR3g0051_031:SHA256:6924cd0e4087bdf2f3f85293b44f21448550472b5a0371895b1e0695ceeaf4ce';
   nguonQ9: 'WYG_009-34b..36b:THOI_THAN';
   nguonDongViet: 'T2_Q32_IN667-668_PDF670-671' | 'T2_Q32_IN671-672_PDF674-675' | null;
-  saiKhacHan:
-    | 'Q32_KY_HOI_KANRIPO_JI_AS_SI'
-    | 'Q32_NHAM_TY_KANRIPO_ROW_OMITTED'
-    | null;
+  saiKhacHan: 'Q32_KY_HOI_KANRIPO_JI_AS_SI' | 'Q32_NHAM_TY_KANRIPO_ROW_OMITTED' | null;
   thanGioNguonDaDoi: TenThanHoangHac | null;
   nguBatNgoNguonDaDoi: boolean | null;
   /** Near 23:00–00:59 a civil day does not settle which sexagenary day
    * is assigned to 子 without an original-book rollover convention. */
   tinhTrangRanhCanChiNgay:
-    | 'CHUA_DU_CHUNG_CU_RANH_GIO_TY'
-    | 'CHI_CO_CAN_CHI_NGAY_DAN_SU_THEO_PHAN_MEM';
+    'CHUA_DU_CHUNG_CU_RANH_GIO_TY' | 'CHI_CO_CAN_CHI_NGAY_DAN_SU_THEO_PHAN_MEM';
   quyDangThienMon: 'CHUA_DU_CHUNG_CU_NGUYET_TUONG_NGAY_DEM_VI_TRI';
   tuDaiCat: 'CHUA_DU_CHUNG_CU_TIEU_PHA_24_VI_TRI_KHAC';
   ketQuaNguonGio: 'CHUA_DU_CHUNG_CU';
@@ -104,9 +100,10 @@ export function lapChungCuGioNguonHepQ32A3(
       row.ngayCanChi.chi === canChiNgayTheoLichDanSu.chi,
   );
   // Never attach a row-specific Hoàng/Hắc name across the disputed 子 day rollover.
-  const cell = gio === 23 || gio === 0
-    ? undefined
-    : direct?.oGio.find((item) => item.chiGio === chiGioTheoDongHo);
+  const cell =
+    gio === 23 || gio === 0
+      ? undefined
+      : direct?.oGio.find((item) => item.chiGio === chiGioTheoDongHo);
   return {
     thoiDiemUtc: thoiDiemUtc.toISOString(),
     muiGio,
@@ -119,17 +116,19 @@ export function lapChungCuGioNguonHepQ32A3(
     folioHan: 'WYG_031-1a..45a',
     maNguonHan: PIN_Q32,
     nguonQ9: 'WYG_009-34b..36b:THOI_THAN',
-    nguonDongViet: direct?.maNguon === 'Q32:GIO_KY_HOI'
-      ? 'T2_Q32_IN667-668_PDF670-671'
-      : direct?.maNguon === 'Q32:GIO_NHAM_TY'
-        ? 'T2_Q32_IN671-672_PDF674-675'
-        : null,
+    nguonDongViet:
+      direct?.maNguon === 'Q32:GIO_KY_HOI'
+        ? 'T2_Q32_IN667-668_PDF670-671'
+        : direct?.maNguon === 'Q32:GIO_NHAM_TY'
+          ? 'T2_Q32_IN671-672_PDF674-675'
+          : null,
     saiKhacHan: direct?.saiKhacId ?? null,
     thanGioNguonDaDoi: cell?.thanGio ?? null,
     nguBatNgoNguonDaDoi: cell?.nguBatNgo ?? null,
-    tinhTrangRanhCanChiNgay: gio === 23 || gio === 0
-      ? 'CHUA_DU_CHUNG_CU_RANH_GIO_TY'
-      : 'CHI_CO_CAN_CHI_NGAY_DAN_SU_THEO_PHAN_MEM',
+    tinhTrangRanhCanChiNgay:
+      gio === 23 || gio === 0
+        ? 'CHUA_DU_CHUNG_CU_RANH_GIO_TY'
+        : 'CHI_CO_CAN_CHI_NGAY_DAN_SU_THEO_PHAN_MEM',
     quyDangThienMon: 'CHUA_DU_CHUNG_CU_NGUYET_TUONG_NGAY_DEM_VI_TRI',
     tuDaiCat: 'CHUA_DU_CHUNG_CU_TIEU_PHA_24_VI_TRI_KHAC',
     ketQuaNguonGio: 'CHUA_DU_CHUNG_CU',
@@ -152,10 +151,13 @@ export function kiemTraChungCuGioNguonHepQ32A3(
     evidence.duocKetLuanGio !== false ||
     evidence.duocKetLuanNgay !== false ||
     evidence.duocPhepChonGio !== false
-  ) return false;
+  )
+    return false;
   try {
-    return JSON.stringify(evidence) ===
-      JSON.stringify(lapChungCuGioNguonHepQ32A3(thoiDiemGoc, muiGioGoc));
+    return (
+      JSON.stringify(evidence) ===
+      JSON.stringify(lapChungCuGioNguonHepQ32A3(thoiDiemGoc, muiGioGoc))
+    );
   } catch {
     return false;
   }

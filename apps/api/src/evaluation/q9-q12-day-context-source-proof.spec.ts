@@ -10,7 +10,10 @@ import { TietKhi } from '../calendar/domain/solar-term';
 import { ThienCan } from '../calendar/domain/heavenly-stem';
 import { TinhYeuToNgayService } from '../factors/factors.service';
 import { lapBoChungCuNguonQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
-import { kiemTraChungCuMocLienQuyenQ9Q12, lapChungCuMocLienQuyenQ9Q12 } from './q9-q12-day-context-source-proof';
+import {
+  kiemTraChungCuMocLienQuyenQ9Q12,
+  lapChungCuMocLienQuyenQ9Q12,
+} from './q9-q12-day-context-source-proof';
 
 const solar = new TinhTietKhiService();
 const lich = new TinhLichService(solar, new TinhThoVuongService(solar));
@@ -61,10 +64,14 @@ describe('A3 M3 — Q9/Q12 day-source adapter on the SAME Q10/Q11 day bundle', (
       for (const day of ['2026-01-01', '2026-11-29', '2028-02-29']) {
         const p = lapChungCuMocLienQuyenQ9Q12(day, zone, evidence(day, zone), lich, solar);
         expect(p.ungVienTuLyQ9.map((x) => x.tiet)).toEqual([
-          TietKhi.DONG_CHI, TietKhi.HA_CHI, TietKhi.XUAN_PHAN, TietKhi.THU_PHAN,
+          TietKhi.DONG_CHI,
+          TietKhi.HA_CHI,
+          TietKhi.XUAN_PHAN,
+          TietKhi.THU_PHAN,
         ]);
-        expect(p.ungVienTuLyQ9.every((x) => x.quyUocNgayNguyenThu === 'CHUA_DU_CHUNG_CU'))
-          .toBe(true);
+        expect(p.ungVienTuLyQ9.every((x) => x.quyUocNgayNguyenThu === 'CHUA_DU_CHUNG_CU')).toBe(
+          true,
+        );
         expect(p.ketQuaKyDuongTinh).toBe('CHUA_DU_CHUNG_CU');
         expect(p.duocKetLuanNgay).toBe(false);
         expect(p.duocChonGio).toBe(false);
@@ -74,17 +81,29 @@ describe('A3 M3 — Q9/Q12 day-source adapter on the SAME Q10/Q11 day bundle', (
 
   it('12 Jie changing month ×3 IANA do not become a full-day month verdict', () => {
     const jies = [
-      TietKhi.TIEU_HAN, TietKhi.LAP_XUAN, TietKhi.KINH_TRAP,
-      TietKhi.THANH_MINH, TietKhi.LAP_HA, TietKhi.MANG_CHUNG,
-      TietKhi.TIEU_THU, TietKhi.LAP_THU, TietKhi.BACH_LO,
-      TietKhi.HAN_LO, TietKhi.LAP_DONG, TietKhi.DAI_TUYET,
+      TietKhi.TIEU_HAN,
+      TietKhi.LAP_XUAN,
+      TietKhi.KINH_TRAP,
+      TietKhi.THANH_MINH,
+      TietKhi.LAP_HA,
+      TietKhi.MANG_CHUNG,
+      TietKhi.TIEU_THU,
+      TietKhi.LAP_THU,
+      TietKhi.BACH_LO,
+      TietKhi.HAN_LO,
+      TietKhi.LAP_DONG,
+      TietKhi.DAI_TUYET,
     ];
     for (const zone of zones) {
       for (const jie of jies) {
         // Use explicit IANA parts rather than relying on locale date-string order.
         const parts = new Intl.DateTimeFormat('en-US', {
-          timeZone: zone, calendar: 'gregory', numberingSystem: 'latn',
-          year: 'numeric', month: '2-digit', day: '2-digit',
+          timeZone: zone,
+          calendar: 'gregory',
+          numberingSystem: 'latn',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
         }).formatToParts(solar.tinhThoiDiemTietKhi(2026, jie));
         const part = (kind: 'year' | 'month' | 'day') => parts.find((x) => x.type === kind)!.value;
         const date = [part('year'), part('month'), part('day')].join('-');
@@ -99,22 +118,31 @@ describe('A3 M3 — Q9/Q12 day-source adapter on the SAME Q10/Q11 day bundle', (
 
   it('anti-tamper rejects forged source date, timezone, Q12 leaf, extra factor passes', () => {
     const original = evidence('2026-11-29');
-    expect(() => lapChungCuMocLienQuyenQ9Q12('2026-11-29', vietNam, original, lich, solar))
-      .not.toThrow();
+    expect(() =>
+      lapChungCuMocLienQuyenQ9Q12('2026-11-29', vietNam, original, lich, solar),
+    ).not.toThrow();
     for (const mutation of [
-      (x: typeof original) => { Object.assign(x.q10.ngay, { ngayDanSu: '2026-11-30' }); },
-      (x: typeof original) => { Object.assign(x.phuDinhPhucXaQ12, { muiGio: 'Pacific/Auckland' }); },
-      (x: typeof original) => { Object.assign(
-        x.q11.theoMuc[32]!.chungNhanTronMenhDeNguon!.cacMenhDeKy
-          .find((row) => row.chuHan === '伏社')!,
-        { ketQuaDieuKien: 'KHOP_DIEU_KIEN' },
-      ); },
-      (x: typeof original) => { Object.assign(x, { soLanTinhYeuToNgay: 2 }); },
+      (x: typeof original) => {
+        Object.assign(x.q10.ngay, { ngayDanSu: '2026-11-30' });
+      },
+      (x: typeof original) => {
+        Object.assign(x.phuDinhPhucXaQ12, { muiGio: 'Pacific/Auckland' });
+      },
+      (x: typeof original) => {
+        Object.assign(
+          x.q11.theoMuc[32]!.chungNhanTronMenhDeNguon!.cacMenhDeKy.find(
+            (row) => row.chuHan === '伏社',
+          )!,
+          { ketQuaDieuKien: 'KHOP_DIEU_KIEN' },
+        );
+      },
+      (x: typeof original) => {
+        Object.assign(x, { soLanTinhYeuToNgay: 2 });
+      },
     ]) {
       const copy = structuredClone(original);
       mutation(copy);
-      expect(() => lapChungCuMocLienQuyenQ9Q12('2026-11-29', vietNam, copy, lich, solar))
-        .toThrow();
+      expect(() => lapChungCuMocLienQuyenQ9Q12('2026-11-29', vietNam, copy, lich, solar)).toThrow();
     }
   }, 90000);
 
@@ -122,23 +150,45 @@ describe('A3 M3 — Q9/Q12 day-source adapter on the SAME Q10/Q11 day bundle', (
     const day = '2026-11-29';
     const b = evidence(day);
     const original = lapChungCuMocLienQuyenQ9Q12(day, vietNam, b, lich, solar);
-    expect(kiemTraChungCuMocLienQuyenQ9Q12(original, day, vietNam, b, lich, solar))
-      .toBe(true);
+    expect(kiemTraChungCuMocLienQuyenQ9Q12(original, day, vietNam, b, lich, solar)).toBe(true);
     for (const mutation of [
-      (v: Record<string, unknown>) => { v.muiGio = 'America/Los_Angeles'; },
-      (v: Record<string, unknown>) => { v.ngayDanSu = '2026-11-30'; },
-      (v: Record<string, unknown>) => { v.canNgay = ThienCan.CANH; },
-      (v: Record<string, unknown>) => { v.tinhTrangThangCaNgay = 'DA_KHOA'; },
-      (v: Record<string, unknown>) => { v.duocKetLuanNgay = true; },
-      (v: Record<string, unknown>) => { v.duocChonGio = true; },
-      (v: Record<string, unknown>) => { v.ketQuaKyDuongTinh = 'KHOP_DIEU_KIEN'; },
-      (v: Record<string, unknown>) => { v.ungVienTuLyQ9 = []; },
+      (v: Record<string, unknown>) => {
+        v.muiGio = 'America/Los_Angeles';
+      },
+      (v: Record<string, unknown>) => {
+        v.ngayDanSu = '2026-11-30';
+      },
+      (v: Record<string, unknown>) => {
+        v.canNgay = ThienCan.CANH;
+      },
+      (v: Record<string, unknown>) => {
+        v.tinhTrangThangCaNgay = 'DA_KHOA';
+      },
+      (v: Record<string, unknown>) => {
+        v.duocKetLuanNgay = true;
+      },
+      (v: Record<string, unknown>) => {
+        v.duocChonGio = true;
+      },
+      (v: Record<string, unknown>) => {
+        v.ketQuaKyDuongTinh = 'KHOP_DIEU_KIEN';
+      },
+      (v: Record<string, unknown>) => {
+        v.ungVienTuLyQ9 = [];
+      },
     ]) {
       const forged = structuredClone(original) as unknown as Record<string, unknown>;
       mutation(forged);
-      expect(kiemTraChungCuMocLienQuyenQ9Q12(
-        forged as unknown as typeof original, day, vietNam, b, lich, solar,
-      )).toBe(false);
+      expect(
+        kiemTraChungCuMocLienQuyenQ9Q12(
+          forged as unknown as typeof original,
+          day,
+          vietNam,
+          b,
+          lich,
+          solar,
+        ),
+      ).toBe(false);
     }
   });
 });

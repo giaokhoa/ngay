@@ -86,9 +86,12 @@ describe('A3 Q11 §36 — independent UTC→civil-day oracle, not a source-posit
     for (const row of BANG_RANH) {
       for (const [zone, column] of zones) {
         for (const phaDo of [0, 90, 180, 270] as const) {
-          const result = doiChieuNgayPhaDocLap(row[column], zone, [
-            { phaDo, thoiDiemUtc: row.moc },
-          ], true);
+          const result = doiChieuNgayPhaDocLap(
+            row[column],
+            zone,
+            [{ phaDo, thoiDiemUtc: row.moc }],
+            true,
+          );
           expect(result.trangThaiThienVan).toBe('CO_PHA_TRONG_NGAY');
           expect(result.phaTrongSieuKhoang).toEqual([
             { phaDo, thoiDiemUtc: row.moc, ngayTaiMuiGio: row[column] },
@@ -105,8 +108,15 @@ describe('A3 Q11 §36 — independent UTC→civil-day oracle, not a source-posit
 
   it('±3 local dates overlap; ±4 with a single event stays UNKNOWN (incomplete)', () => {
     const mocPha = [{ phaDo: 0, thoiDiemUtc: UTC }] as const;
-    const nearVietnam = ['2026-11-27', '2026-11-28', '2026-11-29', '2026-11-30',
-      '2026-12-01', '2026-12-02', '2026-12-03'];
+    const nearVietnam = [
+      '2026-11-27',
+      '2026-11-28',
+      '2026-11-29',
+      '2026-11-30',
+      '2026-12-01',
+      '2026-12-02',
+      '2026-12-03',
+    ];
     for (const date of nearVietnam) {
       const evidence = doiChieuNgayPhaDocLap(date, 'Asia/Ho_Chi_Minh', mocPha, true);
       expect(evidence.ketQuaSieuPhu).toBe(CHUA_DU);
@@ -155,13 +165,18 @@ describe('A3 Q11 §36 — independent UTC→civil-day oracle, not a source-posit
       expect(insufficient.ketQuaSieuPhu).toBe(CHUA_DU);
     }
     expect(doiChieuNgayPhaDocLap(query, 'UTC', all, false).ketQuaSieuPhu).toBe(CHUA_DU);
-    expect(doiChieuNgayPhaDocLap('2200-11-30', 'UTC', all, true).ketQuaSieuPhu)
-      .toBe(CHUA_DU);
+    expect(doiChieuNgayPhaDocLap('2200-11-30', 'UTC', all, true).ketQuaSieuPhu).toBe(CHUA_DU);
   });
 
   it('without an independent complete phase-event witness, absence is UNKNOWN', () => {
-    for (const date of ['1900-01-01', '2000-02-29', '2026-11-29', '2100-12-31',
-      '1800-11-29', '2200-11-29']) {
+    for (const date of [
+      '1900-01-01',
+      '2000-02-29',
+      '2026-11-29',
+      '2100-12-31',
+      '1800-11-29',
+      '2200-11-29',
+    ]) {
       for (const complete of [false, true]) {
         const result = doiChieuNgayPhaDocLap(date, 'Asia/Ho_Chi_Minh', [], complete);
         // No timestamps means no independent coverage witness, even with a forged flag.
@@ -177,25 +192,36 @@ describe('A3 Q11 §36 — independent UTC→civil-day oracle, not a source-posit
     const date = '2026-12-03';
     const source = doiChieuNgayPhaDocLap(date, 'Asia/Ho_Chi_Minh', fixture, true);
     expect(source.ketQuaSieuPhu).toBe(CHUA_DU);
-    expect(doiChieuNgayPhaDocLap(date, 'Asia/Ho_Chi_Minh', fixture, false).ketQuaSieuPhu)
-      .toBe(CHUA_DU);
-    expect(doiChieuNgayPhaDocLap(date, 'America/Los_Angeles', fixture, true).ketQuaSieuPhu)
-      .toBe(CHUA_DU);
-    expect(doiChieuNgayPhaDocLap(date, 'Asia/Ho_Chi_Minh', [
-      { phaDo: 270, thoiDiemUtc: '2026-11-28T23:59:59.000Z' },
-    ], true).ketQuaSieuPhu).toBe(CHUA_DU);
-    const changedAngle = doiChieuNgayPhaDocLap(date, 'Asia/Ho_Chi_Minh', [
-      { phaDo: 90, thoiDiemUtc: UTC },
-    ], true);
+    expect(doiChieuNgayPhaDocLap(date, 'Asia/Ho_Chi_Minh', fixture, false).ketQuaSieuPhu).toBe(
+      CHUA_DU,
+    );
+    expect(doiChieuNgayPhaDocLap(date, 'America/Los_Angeles', fixture, true).ketQuaSieuPhu).toBe(
+      CHUA_DU,
+    );
+    expect(
+      doiChieuNgayPhaDocLap(
+        date,
+        'Asia/Ho_Chi_Minh',
+        [{ phaDo: 270, thoiDiemUtc: '2026-11-28T23:59:59.000Z' }],
+        true,
+      ).ketQuaSieuPhu,
+    ).toBe(CHUA_DU);
+    const changedAngle = doiChieuNgayPhaDocLap(
+      date,
+      'Asia/Ho_Chi_Minh',
+      [{ phaDo: 90, thoiDiemUtc: UTC }],
+      true,
+    );
     expect(changedAngle.phaTrongSieuKhoang[0]?.phaDo).toBe(90);
     expect(changedAngle.ketQuaNguyenThu).toBe(CHUA_DU);
-    expect(() => doiChieuNgayPhaDocLap(date, 'UTC', [...fixture, ...fixture], true))
-      .toThrow('trung lap');
+    expect(() => doiChieuNgayPhaDocLap(date, 'UTC', [...fixture, ...fixture], true)).toThrow(
+      'trung lap',
+    );
     expect(() => doiChieuNgayPhaDocLap(date, 'Bad/Zone', fixture, true)).toThrow();
     expect(() => doiChieuNgayPhaDocLap('1900-02-29', 'UTC', fixture, true)).toThrow();
     expect(() => doiChieuNgayPhaDocLap('2100-02-29', 'UTC', fixture, true)).toThrow();
-    expect(() => doiChieuNgayPhaDocLap(date, 'UTC', [
-      { phaDo: 45 as 0, thoiDiemUtc: UTC },
-    ], true)).toThrow('Goc pha');
+    expect(() =>
+      doiChieuNgayPhaDocLap(date, 'UTC', [{ phaDo: 45 as 0, thoiDiemUtc: UTC }], true),
+    ).toThrow('Goc pha');
   });
 });
