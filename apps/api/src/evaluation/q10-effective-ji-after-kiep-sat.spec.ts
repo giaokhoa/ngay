@@ -92,6 +92,7 @@ describe('Q10 original KiepSat one-factor source Ji ledger (not final whole-day 
             q.ngoaiLeNguyetSatDucNguyenQ10TheoViec,
             q.ngoaiLeNguyetHinhTiBinhQ10TheoViec,
             q.ngoaiLeNguyetHaiHaiDucQ10TheoViec,
+            q.ngoaiLeYemDoiChieuDieuQ10TheoViec,
           );
           expect(ledger).toEqual(same);
           expect(ledger.soKyKhopGocQ11 - ledger.soKyDaBoRiengTheoQ10).toBe(
@@ -113,7 +114,8 @@ describe('Q10 original KiepSat one-factor source Ji ledger (not final whole-day 
                 q.ngoaiLeTaiSatDucQ10TheoViec.duocBoRiengKyTaiSatQ11 ||
                 q.ngoaiLeNguyetSatDucNguyenQ10TheoViec.duocBoRiengKyNguyetSatQ11 ||
                 q.ngoaiLeNguyetHinhTiBinhQ10TheoViec.duocBoRiengKyNguyetHinhQ11 ||
-                q.ngoaiLeNguyetHaiHaiDucQ10TheoViec.duocBoRiengKyNguyetHaiQ11,
+                q.ngoaiLeNguyetHaiHaiDucQ10TheoViec.duocBoRiengKyNguyetHaiQ11 ||
+                q.ngoaiLeYemDoiChieuDieuQ10TheoViec.duocBoRiengKyYemDoiChieuDieuQ11,
             ).toBe(true);
           } else kept++;
           if (ledger.cacKyChuaKhoaNguonQ11.length) unknown++;
@@ -210,6 +212,38 @@ describe('Q10 original KiepSat one-factor source Ji ledger (not final whole-day 
       army.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyConSauRiengNgoaiLeKiepSat.map((x) => x.chuHan),
     ).toContain('月害');
     expect(q.duocKetLuanNgay).toBe(false);
+  });
+
+  it('2026-03-06 wedding 厭對 vs fish/boat 招搖: source Ji remains isolated after Q10', () => {
+    const b = day('2026-03-06');
+    for (const [n, han, remain] of [
+      [27, '厭對', []],
+      [66, '招搖', ['月徳合']],
+      [67, '招搖', []],
+    ] as const) {
+      const q = tinhNhanhSauDangGiaDinhQ10TheoNgay(b, 'Q11:SECTION_' + n);
+      expect(q.ngoaiLeYemDoiChieuDieuQ10TheoViec.duocBoRiengKyYemDoiChieuDieuQ11).toBe(true);
+      expect(q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyBoRiengTheoQ10.map((x) => x.chuHan)).toEqual([
+        han,
+      ]);
+      expect(
+        q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyConSauRiengNgoaiLeKiepSat.map((x) => x.chuHan),
+      ).toEqual(remain);
+      expect(q.duocKetLuanNgay).toBe(false);
+    }
+  });
+  it('2026-07-01 marriage/fish/boat: 午月月破 blocks all Q10 厭對/招搖 waiver despite Q5 月徳', () => {
+    const b = day('2026-07-01');
+    for (const n of [27, 66, 67]) {
+      const q = tinhNhanhSauDangGiaDinhQ10TheoNgay(b, 'Q11:SECTION_' + n);
+      expect(q.ngoaiLeYemDoiChieuDieuQ10TheoViec.trangThaiGioiHan).toBe(
+        'THANG_TY_NGO_PHAM_NGUYET_PHA_VAN_KY',
+      );
+      expect(q.ngoaiLeYemDoiChieuDieuQ10TheoViec.duocBoRiengKyYemDoiChieuDieuQ11).toBe(false);
+      expect(
+        q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyConSauRiengNgoaiLeKiepSat.map((x) => x.chuHan),
+      ).toContain(n === 27 ? '厭對' : '招搖');
+    }
   });
 
   it('fake Q10 deletion or mismatched Q11 Ji source/section fail closed', () => {

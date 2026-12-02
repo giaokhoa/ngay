@@ -233,6 +233,28 @@ export function ChungCuPhepCanSauDangQ10TheoViec({
           Việt Tập I tr.797–798; Hán WYG_010-37a–38a.
         </p>
       )}
+      {chungCu.ngoaiLeYemDoiChieuDieuQ10TheoViec.duocBoRiengKyYemDoiChieuDieuQ11 && (
+        <p>
+          <strong>Q10 Yếm Đối / Chiêu Dao:</strong> Quyển 10 WYG_010-51b–52a cho phép bỏ riêng lá Kị
+          gốc <span lang="zh-Hant">{chungCu.ngoaiLeYemDoiChieuDieuQ10TheoViec.chuHanKyNguon}</span>{' '}
+          của đúng việc này khi gặp Đức hoặc Thiên Xá. Chứng thư Q5 khớp:{' '}
+          <span lang="zh-Hant">
+            {chungCu.ngoaiLeYemDoiChieuDieuQ10TheoViec.ducNguonQ5
+              .filter((x) => x.ketQuaNguon === 'KHOP_DIEU_KIEN')
+              .map((x) => x.chuHanQ11)
+              .join(', ')}
+          </span>
+          . Thiên Nguyện không được thay Đức/Xá; tháng Tý/Ngọ gặp Nguyệt Phá càng Kị. Không xóa các
+          lá Kị Q11 khác hoặc chọn ngày tốt.
+        </p>
+      )}
+      {chungCu.ngoaiLeYemDoiChieuDieuQ10TheoViec.phepDieuChinh === 'GIU_KY_DO_NGUYET_PHA' && (
+        <p>
+          <strong>Q10 Yếm Đối / Chiêu Dao:</strong> gặp Nguyệt Phá, theo nguyên thư vẫn giữ lá Kị{' '}
+          <span lang="zh-Hant">{chungCu.ngoaiLeYemDoiChieuDieuQ10TheoViec.chuHanKyNguon}</span>,
+          không được hóa giải bằng Đức/Xá.
+        </p>
+      )}
       {chungCu.ngoaiLeNguyetHaiHaiDucQ10TheoViec.duocBoRiengKyNguyetHaiQ11 && (
         <p>
           <strong>Q10 Nguyệt Hại:</strong> đúng tháng Mão/Dậu Trực Trừ có Thủ Nhật nguyên nguồn Q5,
@@ -351,7 +373,7 @@ export function ChungCuPhepCanSauDangQ10TheoViec({
             {chungCu.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyBoRiengTheoQ10
               .map((r) => r.chuHan)
               .join(', ')}{' '}
-            theo Hán Q10 WYG_010-39a–46a. Còn{' '}
+            theo Hán Q10 WYG_010-39a–52a. Còn{' '}
             {chungCu.bangKyQ11SauNgoaiLeKiepSatQ10.soKyKhopConSauRiengNgoaiLeKiepSat}
             lá Kị nguồn đang khớp, chưa xử lý hết các ngoại lệ Q10:
           </p>

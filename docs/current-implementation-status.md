@@ -148,3 +148,8 @@ Khi merge thay đổi capability: cập nhật ngay **một** file status này (
 
 - Hán Q10 WYG_010-45b..46a, Việt Tập I in 804–805/PDF811–812: tháng Mão/Dậu Trực Trừ cùng **守日 (Thủ Nhật)** hoặc Sửu/Mùi Trực Chấp cùng **大時 (Đại Thời)**, gặp Thiên Đức/Nguyệt Đức Q5, có thể bỏ riêng Kị **月害** ở việc ngoài §§20–22/36; không gặp Đức thì giữ. Đã bổ sung cả **bảng Thủ Nhật hiệu đính Q5** và **chứng thư Đại Thời Q11 §9**, chứ không chỉ nhìn tháng/Trực; không xóa Kị khác.
 - **31/03/2026 §51 Khai thị:** đúng Q5 Thủ Nhật + Nguyệt Đức, bỏ riêng 月害; §20 quân sự giữ 月害. **19/03/2026** không gặp hai Đức, không bỏ. **08/01/2026** Chấp + Đại Thời mà không gặp Đức, giữ 月害/大時/小耗. Cùng sổ Kị Q10/Q11 và ba API/giao diện; chưa phán đoán ngày/giờ tốt. Xem research/q10-nguyet-hai-two-virtues-guard-day-waiver.md.
+
+## 25. Q10 Yếm Đối / Chiêu Diêu — năm Đức/Xá và ngoại lệ Nguyệt Phá (02/12/2026)
+
+- Đối chiếu đúng Việt **Tập I trang in 811/PDF818** với Hán **WYG_010-51b..52a**. Một vị trí Q4 nhưng các lá Kị nguồn **厭對 của Q11 §27 Giá thú** khác **招搖 của Q11 §§66/67 Đánh cá/Qua thuyền**. Gặp 5 yếu tố Thiên/Nguyệt Đức và Đức Hợp hoặc Thiên Xá, chỉ cho bỏ riêng lá đó ở đúng việc. **Tý/Ngọ gặp 月破 thì càng Kị**, không tự xóa; các chứng thư gốc Q11 khác vẫn giữ nguyên.
+- Bản Hán chú **天願**, Việt dịch **“Thiên ân”**: ghi nhận sự lệch chữ, **không tự dùng cả hai làm căn cứ Đức/Xá**. Ví dụ **06/03/2026 §66** bỏ **招搖** nhưng giữ **月徳合**; **04/05/2026 §66** bỏ **招搖** nhưng giữ **天赦** và **生氣**; **01/07/2026 §27/66/67** giữ Kị vì Nguyệt Phá tháng Ngọ. Đã nối cùng sổ Kị thực ngày/việc Q10/Q11, UI/API, vẫn không quyết định ngày/giờ. Xem research/q10-yem-doi-chieu-dieu-q5-virtue-waiver.md.

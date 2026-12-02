@@ -344,6 +344,12 @@ export function TraChungCuTheoViecTrongKhoang() {
                   </strong>
                 )}
                 {row.chungCuNguon.phepCanSauDangGiaDinhQ10TheoViec
+                  ?.ngoaiLeYemDoiChieuDieuQ10TheoViec?.duocBoRiengKyYemDoiChieuDieuQ11 && (
+                  <strong>
+                    {' · Q10: chỉ bỏ riêng Kị Yếm Đối / Chiêu Dao khi gặp Đức/Xá, Kị khác giữ.'}
+                  </strong>
+                )}
+                {row.chungCuNguon.phepCanSauDangGiaDinhQ10TheoViec
                   ?.ngoaiLeNguyetHaiHaiDucQ10TheoViec?.duocBoRiengKyNguyetHaiQ11 && (
                   <strong>
                     {' · Q10: bỏ riêng Nguyệt Hại 月害 nhờ hai Đức và Thủ Nhật/Đại Thời gốc.'}
@@ -496,6 +502,12 @@ export function TraChungCuTheoViecTrongKhoang() {
                         .soKyKhopConSauRiengNgoaiLeKiepSat
                     }
                     {' Kị nguồn Q11 khớp.'}
+                  </strong>
+                )}
+                {row.phepCanSauDangGiaDinhQ10TheoViec?.ngoaiLeYemDoiChieuDieuQ10TheoViec
+                  ?.duocBoRiengKyYemDoiChieuDieuQ11 && (
+                  <strong>
+                    {' · Q10: Yếm Đối/Chiêu Dao được bỏ riêng đúng việc; chưa đủ chọn ngày.'}
                   </strong>
                 )}
                 {row.phepCanSauDangGiaDinhQ10TheoViec?.ngoaiLeNguyetHaiHaiDucQ10TheoViec
