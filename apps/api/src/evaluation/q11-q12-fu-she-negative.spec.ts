@@ -17,7 +17,10 @@ import { TinhYeuToNgayService } from '../factors/factors.service';
 import { lapBoChungCuNguonQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
 import { kiemTraTinhNhatQuanNguonQ10Q11 } from './q10-q11-source-consistency';
 import { traChungCuHaiChieuQ11 } from './q11-dual-source-query';
-import { phuDinhPhucXaNgoaiKhoangNguonQ12 } from './q11-q12-fu-she-negative';
+import {
+  phuDinhPhucXaNgoaiKhoangNguonQ12,
+  ngayCanhThuBaTinhTuHaChiNguonQ12,
+} from './q11-q12-fu-she-negative';
 
 const solar = new TinhTietKhiService();
 const lich = new TinhLichService(solar, new TinhThoVuongService(solar));
@@ -136,7 +139,10 @@ describe('Q12 source-only FU/SHE overinclusive nonmatching window for Q11 §33 �
       else unclear++;
     }
     expect(neg).toBeGreaterThan(150);
-    expect(unclear).toBeGreaterThan(100);
+    // Canonical Q12 third-Geng FU start now excludes ~20 early-summer
+    // pre-FU days; the old overly broad >100 expectation was invalid.
+    expect(unclear).toBeGreaterThan(70);
+    expect(unclear).toBeLessThan(100);
     expect(neg).toBeGreaterThan(200);
     for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {
       for (const term of jie) {
@@ -394,7 +400,10 @@ describe('Q12 source-only FU/SHE overinclusive nonmatching window for Q11 §33 �
     }
     expect(oldUnknownButNowNegative).toBeGreaterThan(40);
     expect(remainingMau).toBeGreaterThan(2);
-    expect(possibleFu).toBeGreaterThan(200);
+    // 2026 + leap 2028 protected FU envelopes begin only at earliest
+    // source-provable third Geng, not on solstice itself.
+    expect(possibleFu).toBeGreaterThan(150);
+    expect(possibleFu).toBeLessThan(200);
     expect(negativeCount).toBeGreaterThan(350);
   });
 
@@ -446,6 +455,147 @@ describe('Q12 source-only FU/SHE overinclusive nonmatching window for Q11 §33 �
     expect(unresolvedMau).toBeGreaterThan(100);
     expect(protectedFu).toBeGreaterThan(2000);
   }, 120_000);
+
+  it('original Hán third-Geng inclusive solstice rule: 201 years × 3 IANA zones × 3 local-day hypotheticals, only negative before earliest', () => {
+    let candidates = 0,
+      removedOverbroadEarlySummer = 0,
+      protectedEarlyFu = 0;
+    for (let year = 1900; year <= 2100; year++) {
+      for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {
+        const haChi = tinhNgayDanSuTaiMuiGio(lich.tinhThoiDiemTietKhi(year, TietKhi.HA_CHI), zone);
+        const original = phuDinhPhucXaNgoaiKhoangNguonQ12(haChi, zone, lich);
+        const expected: string[] = [];
+        for (const offset of [-1, 0, 1]) {
+          const hypothetical = congNgayDanSu(haChi, offset);
+          const third = ngayCanhThuBaTinhTuHaChiNguonQ12(hypothetical);
+          expect(tinhCanChiNgay(third).can).toBe(ThienCan.CANH);
+          const days = Array.from({ length: 31 }, (_, i) => congNgayDanSu(hypothetical, i));
+          const firstThree = days
+            .filter((x) => tinhCanChiNgay(x).can === ThienCan.CANH)
+            .slice(0, 3);
+          expect(firstThree).toHaveLength(3);
+          expect(firstThree[2]).toBe(third);
+          expect(firstThree[1]).toBe(congNgayDanSu(firstThree[0]!, 10));
+          expect(firstThree[2]).toBe(congNgayDanSu(firstThree[1]!, 10));
+          expected.push(third);
+          candidates++;
+        }
+        expect(original.chuNguonCanhThuBa).toBe('夏至後三庚為初伏');
+        expect(original.ngayHaChiNguon).toBe(haChi);
+        expect(original.baUngVienNgayCanhThuBa).toEqual(expected);
+        const earliest = [...expected].sort()[0]!;
+        expect(original.ngayCanhThuBaSomNhat).toBe(earliest);
+        expect(original.khoangCoThePhuc.tuNgay).toBe(congNgayDanSu(earliest, -1));
+        expect(original.ketQuaDieuKien).toBe(negative);
+        expect(original.duocKetLuanNgay).toBe(false);
+        // On Ha Chi and Ha Chi + 12 the THIRD Geng has not yet
+        // occurred under ANY of the three local-day hypotheses.
+        const definitelyBefore = congNgayDanSu(haChi, 12);
+        const safe = phuDinhPhucXaNgoaiKhoangNguonQ12(definitelyBefore, zone, lich);
+        expect(safe.trongKhoangCoThePhuc).toBe(false);
+        expect(safe.ketQuaDieuKien).toBe(negative);
+        removedOverbroadEarlySummer++;
+        // A potential first Fu day cannot be negatively adjudicated;
+        // source text still does NOT tell us length or exact locale.
+        const during = phuDinhPhucXaNgoaiKhoangNguonQ12(earliest, zone, lich);
+        expect(during.trongKhoangCoThePhuc).toBe(true);
+        expect(during.ketQuaDieuKien).toBe(unknown);
+        expect(during.duocKetLuanNgay).toBe(false);
+        protectedEarlyFu++;
+      }
+    }
+    expect(candidates).toBe(201 * 3 * 3);
+    expect(removedOverbroadEarlySummer).toBe(201 * 3);
+    expect(protectedEarlyFu).toBe(201 * 3);
+  }, 120_000);
+
+  it('731 civil dates in 2026 + leap 2028 refute old broad Fu early-July UNKNOWN without inventing late summer end', () => {
+    let newlyNegative = 0,
+      possibleFu = 0,
+      possibleShe = 0;
+    for (const [start, count] of [
+      ['2026-01-01', 365],
+      ['2028-01-01', 366],
+    ] as const) {
+      for (let i = 0; i < count; i++) {
+        const date = congNgayDanSu(start, i);
+        const year = Number(date.slice(0, 4));
+        const oldSummerSolstice = tinhNgayDanSuTaiMuiGio(
+          lich.tinhThoiDiemTietKhi(year, TietKhi.HA_CHI),
+          tz,
+        );
+        const oldFuStart = congNgayDanSu(oldSummerSolstice, -1);
+        const p = phuDinhPhucXaNgoaiKhoangNguonQ12(date, tz, lich);
+        if (
+          soSanhNgayDanSu(oldFuStart, date) <= 0 &&
+          soSanhNgayDanSu(date, p.khoangCoThePhuc.tuNgay) < 0
+        ) {
+          // Old overly broad summer range would have returned UNKNOWN
+          // solely due to Fu, but first Fu cannot start before third Geng.
+          expect(p.trongKhoangCoThePhuc).toBe(false);
+          expect(p.trongMotKhoangCoTheXa).toBe(false);
+          expect(p.ketQuaDieuKien).toBe(negative);
+          newlyNegative++;
+        }
+        if (p.trongKhoangCoThePhuc) {
+          expect(p.ketQuaDieuKien).toBe(unknown);
+          possibleFu++;
+        } else if (p.trongMotKhoangCoTheXa && p.canNgay === ThienCan.MAU) {
+          expect(p.ketQuaDieuKien).toBe(unknown);
+          possibleShe++;
+        }
+        expect(p.duocKetLuanNgay).toBe(false);
+      }
+    }
+    expect(newlyNegative).toBeGreaterThan(30);
+    expect(possibleFu).toBeGreaterThan(150);
+    expect(possibleShe).toBeGreaterThan(2);
+  });
+
+  it('anti-forgery THIRD Geng early-summer source fields and Q11 Ji leaf cannot become a new good/bad day', () => {
+    for (const date of ['2026-06-22', '2026-07-03', '2026-07-20']) {
+      const b = bundle(date);
+      const dayPair = lich.tinhCanChiNgay(date);
+      const sourceFactors = factors.tinh({
+        chiThang: b.q10.ngay.chiThangTaiGiuaNgay,
+        canNgay: dayPair.can,
+        chiNgay: dayPair.chi,
+        dangThoVuong: b.thoVuong.dangThoVuong,
+      });
+      expect(() => kiemTraTinhNhatQuanNguonQ10Q11(b, dayPair, sourceFactors, lich)).not.toThrow();
+      const original = b.phuDinhPhucXaQ12;
+      const changes = [
+        { chuNguonCanhThuBa: '夏至後二庚為初伏' },
+        { ngayHaChiNguon: '2026-06-01' },
+        { baUngVienNgayCanhThuBa: ['2026-06-20', '2026-07-05', '2026-07-09'] },
+        { ngayCanhThuBaSomNhat: '2026-06-21' },
+        { khoangCoThePhuc: { ...original.khoangCoThePhuc, tuNgay: '2026-06-20' } },
+        { nguonRanTruocPhuc: 'DA_XAC_NHAN_NGAY_KY_PHUC' },
+        { ketQuaDieuKien: original.ketQuaDieuKien === unknown ? negative : unknown },
+        { ketQuaDieuKien: 'KHOP_DIEU_KIEN' },
+        { duocKetLuanNgay: true },
+      ];
+      for (const change of changes) {
+        if (
+          Object.entries(change).every(
+            ([key, val]) =>
+              JSON.stringify((original as unknown as Record<string, unknown>)[key]) ===
+              JSON.stringify(val),
+          )
+        )
+          continue;
+        const forged = structuredClone(b);
+        Object.assign(forged.phuDinhPhucXaQ12, change);
+        if ('ketQuaDieuKien' in change) {
+          forged.q11.theoMuc[32]!.chungNhanTronMenhDeNguon!.cacMenhDeKy[0]!.ketQuaDieuKien =
+            change.ketQuaDieuKien as typeof original.ketQuaDieuKien;
+        }
+        expect(() =>
+          kiemTraTinhNhatQuanNguonQ10Q11(forged, dayPair, sourceFactors, lich),
+        ).toThrow();
+      }
+    }
+  }, 30_000);
 
   it('Q12 necessary-Wu witness and Ji result cannot be forged even by editing BOTH proof and Q11 certificate', () => {
     for (const civil of ['2026-02-04', '2026-03-20', '2026-03-15', '2026-07-20']) {

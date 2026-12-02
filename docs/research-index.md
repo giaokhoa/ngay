@@ -34,6 +34,8 @@
 
 > **D4/Q6–Q9 THƯỢNG SÓC — HAI GIẢ THUYẾT CAN NĂM THÁNG 1–2 KHÔNG PHÁN NGÀY:** [Ảnh T1 Q6 in556–557/PDF563–564 và Hán Q6 WYG_006-70b/Q9 WYG_009-33a](research/d4-q6-q9-shangshuo-year-stem-epoch-counterfactual.md). Giữ hai Can năm giả định liền kề, kiểm mọi Jan–Feb 201 năm ×3 IANA, 731 ngày, Jie, anti-tamper; giữ chính thức UNKNOWN, #390 vẫn mở, không nhập ngày Kị.
 
+> **D4 Q12 TAM PHỤC — TRƯỚC CANH THỨ BA SAU HẠ CHÍ KHÔNG THỂ LÀ PHỤC:** [Việt T1 in870/PDF877 và Hán Q12 WYG_012-10b xác nhận nếu Hạ chí gặp Canh thì tính Canh đầu](research/d4-q12-sanfu-third-geng-earliest-onset-negative-q11-33.md). Thử ba ngày sát Hạ chí và bảo vệ một ngày trước Canh thứ ba sớm nhất; chỉ phủ định Q11 §33 trước ranh đó, còn Phục/Xã tranh chấp giữ UNKNOWN. Không chọn ngày, Q10 0/31.
+
 > **D4 Q10 PC28 — 4 NGUYÊN LIỆU Q5/Q11, PHỦ ĐỊNH ĐIỀU KIỆN CẦN:** [Xem Việt Q5 in439–440/PDF446–447 và Q10 in837/PDF844; Hán Q5 WYG_005-42a/b, Q10 WYG_010-76b, Q11 §71/72/73](research/d4-q10-pc28-q5-necessary-source-negatives-four-factors.md). Tứ Kị mọi mùa Chi Tý, Tứ Cùng mọi mùa Chi Hợi: tất cả Chi khác phủ định hai nguồn kể cả giao tiết. Ô Phệ/Ô Phệ Đối không có thì phủ định vế “như gặp”; không cấp Q10 phô chú hay ghi Kị, full-day 0/31.
 
 > **D4 Q12 HAI XÃ — CAN MẬU BẮT BUỘC, PHỦ ĐỊNH Q11 §33 TRONG CỬA SỔ XÃ:** [Đối chiếu trực tiếp Việt T1 in870/PDF877, T1 Q11 in853/PDF860, Hán Q12 WYG_012-10b](research/d4-q12-she-mau-stem-necessary-negative-q11-section-33.md). Ngoài mùa Phục và không mang Can Mậu thì phủ định riêng Kị 忌伏社日 cả khi ở vùng hai Phân/hai Lập tranh chấp. Mậu chỉ là điều kiện cần, các kỳ Phục vẫn UNKNOWN; Q10 0/31 oracle ngày.
