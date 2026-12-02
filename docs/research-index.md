@@ -2,7 +2,7 @@
 
 # Research Index
 
-> **A5 #444 — INDEPENDENT Q10/Q11 ORACLE / QA (DRAFT, BLOCKED):** [Dossier nguồn Việt I exact full scan + Hán Q10/Q11 pin SHA, 7 case văn bản, 3 nhánh Q10, 4 mùa × 3 IANA, mutation/parity và checklist A1–A4](research/a5-independent-oracle-dossier.md). Các vector/spec-only tại `apps/api/src/evaluation/a5-independent-source-*`; **NOT_RUN** (theo issue), không phải date-level oracle, không nâng Q10 0/31 hay quyền chọn ngày; PR #449 vẫn Draft.
+> **A5 #444 — INDEPENDENT Q10/Q11 ORACLE / QA (DRAFT, BLOCKED):** [Dossier nguồn Việt I exact full scan + Hán Q10/Q11 pin SHA, 7 case văn bản, 3 nhánh Q10, 4 mùa × 3 IANA](research/a5-independent-oracle-dossier.md) và [review độc lập commit A1–A4, 15 câu 後, parity, mutation](research/a5-review-a1-a4-2026-12-02.md). 4 file spec-only mới trong `apps/api/src/evaluation/a5-*.spec.ts` cùng source vectors; **NOT_RUN** (theo issue), không phải date-level oracle, không nâng Q10 0/31 hay quyền chọn ngày; PR #449 vẫn Draft.
 
 > **D6 PARITY REGISTRY Q11 THẬT VỚI 38 ROUTES:** [Dùng 73 mục gốc API và 38 URL frontend, không phải fixture giả](research/d6-real-backend-q11-catalog-parity.md). 3 test, 35 mục chưa vertical vẫn source-only; chưa migrate evaluator và **D6 Gate CHƯA ĐẠT**.
 
