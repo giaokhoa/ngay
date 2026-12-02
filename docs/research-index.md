@@ -34,6 +34,8 @@
 
 > **D4/Q6–Q9 THƯỢNG SÓC — HAI GIẢ THUYẾT CAN NĂM THÁNG 1–2 KHÔNG PHÁN NGÀY:** [Ảnh T1 Q6 in556–557/PDF563–564 và Hán Q6 WYG_006-70b/Q9 WYG_009-33a](research/d4-q6-q9-shangshuo-year-stem-epoch-counterfactual.md). Giữ hai Can năm giả định liền kề, kiểm mọi Jan–Feb 201 năm ×3 IANA, 731 ngày, Jie, anti-tamper; giữ chính thức UNKNOWN, #390 vẫn mở, không nhập ngày Kị.
 
+> **D8 Q10 PC31/Q5 — FOUR-SOURCE DAY READER TỪ CÙNG KERNEL:** [Q5 Việt in398–399/PDF405–406 và Hán WYG_005-12b–13a](research/d8-q10-pc31-q5-four-source-factors-public-day-replay.md). HTTP GET nguồn Q11 theo ngày hiện trả bốn Q5 source operands độc lập, client anti-tamper và panel giải thích tháng trọng chỉ có phương quẻ. Không thêm factor pass hoặc quyền xóa Kị, Q10 0/31 full-day.
+
 > **D4 Q10 PC31/Q5 — BỐN THÁNG TRỌNG THIÊN ĐỨC HỢP PHẢI UNKNOWN:** [Việt T1 in398–399/PDF405–406, Hán WYG_005-12b–13a](research/d4-q10-pc31-q5-directional-cells-unknown-shared-bundle.md). Sửa lỗi nhầm ô trống Can ngày thành điều kiện âm tính: 240/720 tháng×Can Chi Thiên Đức Hợp UNKNOWN, giữ 48 ngày có Can gốc và 4 factor Q5 độc lập, gắn một snapshot Q10/Q11 + anti-forgery; PC31 vẫn không phô chú, Q10 full-day 0/31.
 
 > **D4 Q10 PC31 — PHỦ ĐỊNH ĐIỀU KIỆN CẦN CAN CHI NGÀY:** [T1 Q10 in837/PDF844 và Hán WYG_010-77a, tám cặp Hán/bảy cặp Việt](research/d4-q10-pc31-day-can-chi-necessary-negative-bilingual.md). 54/60 ngày Can Chi không thể nằm trong tám cặp Hán, 55/60 không có cặp Việt; Mậu Thân Hán vẫn UNKNOWN, Việt thiếu. Không giải tháng nguồn/Đức Hợp Xá Nguyện, không xóa Kị/cho ngày tốt, Q10 0/31 full-day.

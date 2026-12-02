@@ -5,7 +5,7 @@ Issue #388 phải vẫn OPEN; bản Việt và Hán là nguồn duy nhất quy �
 
 ## Mở đúng ảnh PDF Việt và bản Hán gốc
 
-Đã mở trực tiếp PDF Tập I người dùng tải lên, **trang PDF405–406 / in 398–399**, mục **THIÊN ĐỨC HỢP**. Đồ hình in p398 có **bốn vị trí trống Can ngày** ở các tháng **Mão, Ngọ, Dậu, Tý**. Lời giải in p399: “Các tháng tứ trọng Thiên đức đóng ở tứ duy vì thế không có hợp vậy”; phần Gợi ý nhấn mạnh cuốn sách này nhận lời “bốn tháng trọng không có hợp” nhưng cũng dẫn cách luận Hợp theo phương để khảo.
+Đã mở trực tiếp PDF Tập I người dùng tải lên, **trang PDF405–406 / in 398–399**, mục **THIÊN ĐỨC HỢP**. Đồ hình in p398 có **bốn vị trí trống Can ngày** ở các tháng **Mão, Ngọ, Dậu, Tý**. Lời dẫn Lịch lệ in p399 nói bốn tháng trọng “không có hợp” khi hiểu theo Can ngày. Phần Khảo nguyên vẫn luận Hợp theo phương quẻ. Đáng chú ý, phần Gợi ý ghi rõ “Lịch lệ thừa nhận là bốn tháng trọng không có hợp, sách này lại nhận cho là có”, nhưng chỉ dưới dạng bàn nghĩa/phương, **không cấp một Can ngày để so**. Không được bóp hai ý đó thành một mệnh đề Hợp/ngày đã chứng nhận.
 
 Hán KR3g0051_005.txt **SHA256 93e4a01b085403bd50da4f1efdd107bab4e39a3b1e2247acb958e87dc51eb9c4**, **WYG_005-12b–13a**, chữ nguyên văn **四仲之月天徳居四維故無合也**; đoạn 按 giải rằng trong bốn quẻ không có thập Can để gọi ngày, nhưng có cách luận **phương**. Đối chiếu với Q5 lập chứng nguồn (q5-extended-source-proof.ts), bốn tháng này đã được xác định **coPhepDocNgay=false**: không được suy thiếu factor ở snapshot thành một mệnh đề **không khớp Can ngày** có thẩm quyền nguồn.
 

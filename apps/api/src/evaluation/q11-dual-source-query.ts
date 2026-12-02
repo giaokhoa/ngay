@@ -1,4 +1,5 @@
 import type { ChungCuUuTienMauThuongQ10 } from './q10-q5-mau-thuong-relative-source';
+import type { ChungCuBonYeuToQ5PC31 } from './q10-pc31-four-factor-source-presence';
 import type { ChungCuPhuChuThoVuongQ20Q31 } from './q11-after-earth-four-month-month-table';
 import { GioiHanNguonBatTuongQ4TheoNgay } from '../factors/q4-bat-tuong-12-original-han-months';
 import {
@@ -51,6 +52,8 @@ export interface ChungCuNguonTheoNgayQ11 {
   thuTuMauThuongQ10: Readonly<ChungCuUuTienMauThuongQ10>;
   /** Q20–31 monthly HEADER source only; never Q11 AFTER Ji or Q10 day verdict. */
   phuChuThoVuongNguyetBieu: Readonly<ChungCuPhuChuThoVuongQ20Q31>;
+  /** Source-only Q10 PC31 × Q5 four separately attested factors; no waiver. */
+  bonYeuToNguonQ5ChoPC31: Readonly<ChungCuBonYeuToQ5PC31>;
   /** Q10 PC01: all 73 source TEXTS exist, fewer source PREDICATES resolve on the day. */
   trangThaiNguonNgayPC01: Readonly<TomTatNguonNgayPC01>;
   /** Whole original Q11 section source certificates; Q10 remains UNVERIFIED. */
@@ -196,6 +199,7 @@ export function traChungCuHaiChieuQ11(
     ranhMauThuongQ5: bundle.ranhMauThuongQ5,
     thuTuMauThuongQ10: bundle.thuTuMauThuongQ10,
     phuChuThoVuongNguyetBieu: bundle.phuChuThoVuongNguyetBieu,
+    bonYeuToNguonQ5ChoPC31: bundle.bonYeuToNguonQ5ChoPC31,
     trangThaiNguonNgayPC01: tomTatNguonNgayPC01(
       bundle.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay,
     ),

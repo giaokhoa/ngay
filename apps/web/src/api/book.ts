@@ -1,4 +1,6 @@
 import { kiemTraOutcomeNguonQ11ChuaDuKetLuan } from './book-outcome';
+import { kiemTraQ5PC31NguonNgay } from './q10-pc31-q5-source';
+import type { ChungCuQ5PC31NguonNgayApi } from './q10-pc31-q5-source';
 import type { KetQuaLuanSachTheoMucApi } from './book-outcome';
 import { xacNhanDanhMucQ11TuApi } from './canonical-legacy-crosswalk';
 
@@ -1395,6 +1397,10 @@ export interface ChungCuNgayQ11Api {
   soMucChuaCoCrosswalk: number;
   /** Presence-only original month-header note, NEVER a source-day Ji. */
   phuChuThoVuongNguyetBieu?: PhuChuThoVuongNguyetBieuApi;
+  /** Source Q5 original operands for Q10 PC31. Optional for older API data
+   * but if supplied must validate source identities and false permissions.
+   */
+  bonYeuToNguonQ5ChoPC31?: ChungCuQ5PC31NguonNgayApi;
   chiTietMucDaChon:
     | (MucChungCuTheoNgayQ11Api & {
         nenNguonTungRule: readonly ChungCuNguonRuleCongKhaiQ11Api[];
@@ -2768,6 +2774,8 @@ export async function layChungCuNguonQ11TheoNgay(
     result.duocKetLuanNgay !== false ||
     (result.phuChuThoVuongNguyetBieu !== undefined &&
       !kiemTraPhuChuThoVuongNguyetBieuQ20Q31(result.phuChuThoVuongNguyetBieu)) ||
+    (result.bonYeuToNguonQ5ChoPC31 !== undefined &&
+      !kiemTraQ5PC31NguonNgay(result.bonYeuToNguonQ5ChoPC31, ngayDanSu, muiGio)) ||
     !Array.isArray(result.mucCoChungCuTungRule) ||
     !Array.isArray(result.lienHeNgayCanChiQ10Q11) ||
     !kiemTraQuanHePC09PC11(result.lienHeNgayCanChiQ10Q11) ||
