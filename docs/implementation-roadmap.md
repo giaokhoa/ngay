@@ -509,6 +509,8 @@ Prototype không thay thế verification của engine.
 
 **D4/Q10 KIỂM CHỨNG KỊ CHUYÊN BIỆT TRÊN NGÀY (02/12/2026):** [Binh Cấm, Đại Sát, Huyết Kị theo đúng ba việc quân sự và §38 châm cứu; bảy cặp nhân tố×mục trong cùng kernel ngày, dùng hai hướng API và UI, không xóa Kị khi gặp Đức](research/d4-q10-scoped-nonwaivable-original-source-day.md). Kiểm ranh Jie và điều kiện nguồn theo ngày; không tự gộp Xá/Nguyện Đại Sát, không trộn Tục Thế với Huyết Kị. **Đây là chứng cứ Kị có phạm vi, KHÔNG phải phép cân/annotation Q10 toàn ngày; Q10 vẫn 0/31 full-day, D4/D5 CHƯA ĐẠT.**
 
+**D4/Q10 BÌNH NHẬT THÁNG HỢI — NHÁNH CÂN CÁT–HUNG RIÊNG NHÂN TỐ ĐÃ XÁC MINH (02/12/2026):** [Tập I trang in 790–793/PDF797–800, Hán Q10 WYG_010-31a..33b](research/d4-q10-ping-hai-month-balanced-ji-source-day.md). Trực Bình tháng Hợi có Tướng/Thời Đức/Lục Hợp: `其吉已足勝凶` nhưng vẫn Kị **§20/§21/§22 quân sự và §36 求醫療病**. Từ cùng 73 chứng thư Q11, theo dõi **chỉ các Kị gốc 平日/死神** được giải riêng hay vẫn giữ; không xóa Kị các nhân tố khác. Cổng nguồn từng việc, API/Web hai chiều, 365+366 ngày thực, 12 Jie×3 IANA, chống giả verdict. Tháng khác Hợi/Jie vẫn UNKNOWN; chưa gán hệ sáu đẳng tổng quát, Q10 PC01–31 **0/31 oracle cả ngày**, **D4/D5 CHƯA ĐẠT**.
+
 ## D5 — Ra một sản phẩm dùng được, thay vì 38 trang rời (P0)
 
 **TIẾN ĐỘ D5 SOURCE-RANGE J1/J2 (30/11/2026):** [Một kernel Q10/Q11 cho việc→khoảng và mở lại ngày→nguồn](research/d5-shared-source-range-j1-j2.md). API chung Q11 73 mục, 1–31 ngày cùng tháng, một factor pass/ngày; UI /chon-ngay có form nguồn trước legacy, không DOB, 6 API + 7 web tests. Không lọc ngày ứng viên hay phán tốt/xấu; 0/31 oracle Q10, **D4/D5 gate CHƯA ĐẠT**.

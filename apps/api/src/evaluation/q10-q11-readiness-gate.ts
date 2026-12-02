@@ -6,6 +6,10 @@ import { BaoCaoKiemKeQ11 } from './q11-source-coverage-audit';
 import { sourceRuleQ11DaKhoa } from './q11-native-fact-witness';
 import { MaChanNguonRuleQ11 } from './q11-unread-source-blockers';
 import { canhBaoNguPhapNguonQ11 } from './q11-original-grammar-ledger';
+import type {
+  PhepCanBinhThangHoiQ10,
+  VetBinhThangHoiQ10,
+} from './q10-ping-hai-month-balanced-source-day';
 
 /**
  * The Q11 individual-rule proof and the Q10 clause inventory are necessary,
@@ -41,6 +45,14 @@ export interface TinhTrangDuNguonTheoMucQ10Q11 {
   maRuleKhongThuocNguonGoc: readonly string[];
   maRuleChuaCoPhepDoc: readonly string[];
   lyDoChan: readonly LyDoChanPhepKetLuanQ10Q11[];
+  /** Scoped Q10 actual Bình/Hợi exception, never a whole-day Yi/Ji grade. */
+  canBinhThangHoiQ10: Readonly<{
+    phepCan: PhepCanBinhThangHoiQ10;
+    cacKyNhanToNguon: readonly VetBinhThangHoiQ10[];
+    soKyNguonDuocGiaiRieng: number;
+    soKyNguonVanGiu: number;
+    duocKetLuanNgay: false;
+  }>;
   /** No conversion into DuKienPhoChuQ10 or chosen-day verdict. */
   duocPhepPhoChu: false;
   duocKetLuanNgay: false;
@@ -160,6 +172,31 @@ export function lapCongNguonKetLuanQ10Q11(
     for (const maChan of coverage.maChanNguonPhepDoc) {
       if (!lyDoChan.includes(maChan)) lyDoChan.push(maChan);
     }
+    const ping = bundle.binhThangHoiCanKyQ10;
+    if (
+      ping.ngayDanSu !== ngayDanSu ||
+      ping.duocPhepKetLuanCaNgay !== false ||
+      ping.duocPhepGhiNenKy !== false ||
+      ping.soMenhDeNguonCoKyBinhTuThan !== ping.cacMenhDeKy.length
+    ) {
+      throw new Error('Q10 Bình Hợi: không đủ chứng thư phân cấp Kị theo ngày');
+    }
+    const cacKyNhanToNguon = ping.cacMenhDeKy.filter((r) => r.maMucNguon === muc.maMucNguon);
+    const soKyNguonDuocGiaiRieng = cacKyNhanToNguon.filter((r) => r.daGiaiRiengKyCuaNhanTo).length;
+    const soKyNguonVanGiu = cacKyNhanToNguon.filter(
+      (r) => r.ketQuaTheoNguonQ10 === 'KY_BINH_TU_THAN_NGUON_VAN_GIU_RIENG',
+    ).length;
+    if (
+      cacKyNhanToNguon.some(
+        (r) =>
+          r.tenHan !== muc.tenHan ||
+          r.duocPhepGhiNenKy !== false ||
+          r.duocPhepKetLuanCaNgay !== false,
+      ) ||
+      (soKyNguonDuocGiaiRieng > 0 &&
+        (ping.phepCan !== 'BINH_NHAT_THANG_HOI_DA_KHOA_PHEP_RIENG' || soKyNguonVanGiu > 0))
+    )
+      throw new Error('Q10 Bình Hợi: Kị được giải riêng bị nhầm cả ngày/việc');
     if (doiChiThang) lyDoChan.push('GIAO_TIET_CHUA_THE_XAC_NHAN_CA_NGAY');
     return {
       ngayDanSu,
@@ -171,6 +208,13 @@ export function lapCongNguonKetLuanQ10Q11(
       soRuleCoPhepDocTrongCode: coverage.soRuleCoPhepDocTungDieuKien,
       maRuleKhongThuocNguonGoc: coverage.maRuleKhongThuocNguonQ11,
       maRuleChuaCoPhepDoc: coverage.maRuleChuaCoPhepDoc,
+      canBinhThangHoiQ10: {
+        phepCan: ping.phepCan,
+        cacKyNhanToNguon,
+        soKyNguonDuocGiaiRieng,
+        soKyNguonVanGiu,
+        duocKetLuanNgay: false,
+      },
       lyDoChan,
       duocPhepPhoChu: false,
       duocKetLuanNgay: false,

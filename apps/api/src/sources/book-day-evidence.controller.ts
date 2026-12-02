@@ -33,7 +33,9 @@ import type {
   ChungCuKyKhongHoaGiaiQ10TheoNgay,
   VetKyGiuNguyenTheoViecQ10,
 } from '../evaluation/q10-scoped-nonwaivable-ji-source-day';
+import type { ChungCuBinhThangHoiQ10 } from '../evaluation/q10-ping-hai-month-balanced-source-day';
 import { traChungCuHaiChieuQ11 } from '../evaluation/q11-dual-source-query';
+import type { TinhTrangDuNguonTheoMucQ10Q11 } from '../evaluation/q10-q11-readiness-gate';
 import {
   kiemTraMucDaChonTheoPC01,
   type TomTatNguonNgayPC01,
@@ -69,6 +71,7 @@ export interface ChiTietChungCuMucCongKhaiQ11 extends MucChungCuNguonCongKhaiQ11
   lienHeNguonQ10TheoViecCon: readonly QuanHeNguonCoPhamViQ10Q11[];
   lienHeKhongChuNenPC09PC11: readonly QuanHeNgayKhongChuNenQ10Q11[];
   kyChuyenBietKhongHoaGiaiQ10: readonly VetKyGiuNguyenTheoViecQ10[];
+  canBinhThangHoiQ10: TinhTrangDuNguonTheoMucQ10Q11['canBinhThangHoiQ10'];
   chungNhanTronMenhDeNguon: ChungNhanTronMenhDeNguonQ11 | null;
   soRuleChuaDuNguon: number;
   soRuleChuaDuPhuongPhap: number;
@@ -126,6 +129,8 @@ export interface ChungCuNgayNguonQ11CongKhai {
   phuChuThoVuongNguyetBieu: Readonly<ChungCuPhuChuThoVuongQ20Q31>;
   /** Seven Q10 original scoped retained-Ji source predicates; NEVER a day verdict. */
   kyChuyenBietKhongHoaGiaiQ10: Readonly<ChungCuKyKhongHoaGiaiQ10TheoNgay>;
+  /** Q10 平日 Hợi-month factor-specific relief, not final Nên/Kị. */
+  binhThangHoiCanKyQ10: Readonly<ChungCuBinhThangHoiQ10>;
   /** Day/zone-bound source-only Q10 PC31 operands, NOT full-day Yi/Ji. */
   bonYeuToNguonQ5ChoPC31: Readonly<ChungCuBonYeuToQ5PC31> &
     Readonly<{ ngayDanSu: string; muiGio: string }>;
@@ -157,6 +162,7 @@ export interface ChungCuNguonQ11TheoKhoangCongKhai {
     soDieuKienKyNguonKhop: number;
     lyDoChan: readonly string[];
     kyChuyenBietKhongHoaGiaiQ10: readonly VetKyGiuNguyenTheoViecQ10[];
+    canBinhThangHoiQ10: TinhTrangDuNguonTheoMucQ10Q11['canBinhThangHoiQ10'];
     duocKetLuanNgay: false;
   }[];
 }
@@ -254,6 +260,7 @@ export class ChungCuNguonQ11CongKhaiController {
         soDieuKienKyNguonKhop: row.mucNguon.kyCoChungCu.length,
         lyDoChan: gate.congNguon.lyDoChan,
         kyChuyenBietKhongHoaGiaiQ10: byUse.kyChuyenBietKhongHoaGiaiTheoNgay[i]!.chungCu,
+        canBinhThangHoiQ10: gate.congNguon.canBinhThangHoiQ10,
         duocKetLuanNgay: false as const,
       };
     });
@@ -550,6 +557,7 @@ export class ChungCuNguonQ11CongKhaiController {
         lienHeNguonQ10TheoViecCon: data.theoViec.lienHeNguonQ10TheoNgay[0]!.lienHeNguonQ10,
         lienHeKhongChuNenPC09PC11: data.theoViec.lienHePC09PC11TheoNgay[0]!.lienHe,
         kyChuyenBietKhongHoaGiaiQ10: data.theoViec.kyChuyenBietKhongHoaGiaiTheoNgay[0]!.chungCu,
+        canBinhThangHoiQ10: gate.canBinhThangHoiQ10,
         chungNhanTronMenhDeNguon: detail.chungNhanTronMenhDeNguon,
         soRuleChuaDuNguon: detail.soRuleChuaDuNguon,
         soRuleChuaDuPhuongPhap: detail.soRuleChuaDuPhuongPhap,
@@ -572,6 +580,7 @@ export class ChungCuNguonQ11CongKhaiController {
       mucDaKhoaTronNguonQ11,
       soMucChuaCoCrosswalk: entry.soMucChuaCoQuyTacNguon,
       kyChuyenBietKhongHoaGiaiQ10: entry.kyChuyenBietKhongHoaGiaiQ10,
+      binhThangHoiCanKyQ10: entry.binhThangHoiCanKyQ10,
       phuChuThoVuongNguyetBieu: entry.phuChuThoVuongNguyetBieu,
       bonYeuToNguonQ5ChoPC31: {
         ...entry.bonYeuToNguonQ5ChoPC31,

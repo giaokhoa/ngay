@@ -9,6 +9,8 @@ import type {
   ChungCuKyKhongHoaGiaiQ10Api,
   VetKyKhongHoaGiaiQ10Api,
 } from './q10-scoped-nonwaivable-ji';
+import { kiemTraBinhHoiQ10, kiemTraCanBinhHoiTheoViec } from './q10-ping-hai-month';
+import type { BinhHoiQ10Api, CanBinhHoiTheoViecApi } from './q10-ping-hai-month';
 import type { KetQuaLuanSachTheoMucApi } from './book-outcome';
 import { xacNhanDanhMucQ11TuApi } from './canonical-legacy-crosswalk';
 
@@ -1538,6 +1540,8 @@ export interface ChungCuNgayQ11Api {
   bonYeuToNguonQ5ChoPC31?: ChungCuQ5PC31NguonNgayApi;
   /** Original Q10 retained specialized Ji by activity, still NOT a day verdict. */
   kyChuyenBietKhongHoaGiaiQ10?: ChungCuKyKhongHoaGiaiQ10Api;
+  /** Original Q10 平日(死神) Hợi-month factor-level Ji scope, not a day grade. */
+  binhThangHoiCanKyQ10?: BinhHoiQ10Api;
   chiTietMucDaChon:
     | (MucChungCuTheoNgayQ11Api & {
         nenNguonTungRule: readonly ChungCuNguonRuleCongKhaiQ11Api[];
@@ -1552,6 +1556,7 @@ export interface ChungCuNgayQ11Api {
         lienHeNguonQ10TheoViecCon: readonly QuanHeNguonPhamViQ10Q11Api[];
         lienHeKhongChuNenPC09PC11: readonly QuanHeCanChiNguonPC09PC11Api[];
         kyChuyenBietKhongHoaGiaiQ10?: readonly VetKyKhongHoaGiaiQ10Api[];
+        canBinhThangHoiQ10?: CanBinhHoiTheoViecApi;
         chungNhanTronMenhDeNguon: ChungNhanTronMenhDeNguonQ11Api | null;
         soRuleChuaDuNguon: number;
         soRuleChuaDuPhuongPhap: number;
@@ -2916,6 +2921,14 @@ export async function layChungCuNguonQ11TheoNgay(
       !kiemTraQ5PC31NguonNgay(result.bonYeuToNguonQ5ChoPC31, ngayDanSu, muiGio)) ||
     (result.kyChuyenBietKhongHoaGiaiQ10 !== undefined &&
       !kiemTraKyKhongHoaGiaiQ10(result.kyChuyenBietKhongHoaGiaiQ10, ngayDanSu)) ||
+    (result.binhThangHoiCanKyQ10 !== undefined &&
+      !kiemTraBinhHoiQ10(result.binhThangHoiCanKyQ10, ngayDanSu)) ||
+    (result.chiTietMucDaChon?.canBinhThangHoiQ10 !== undefined &&
+      !kiemTraCanBinhHoiTheoViec(
+        result.chiTietMucDaChon.canBinhThangHoiQ10,
+        result.chiTietMucDaChon.maMucNguon,
+        result.binhThangHoiCanKyQ10,
+      )) ||
     (result.chiTietMucDaChon?.kyChuyenBietKhongHoaGiaiQ10 !== undefined &&
       !kiemTraKyKhongHoaGiaiTheoViecQ10(
         result.chiTietMucDaChon.kyChuyenBietKhongHoaGiaiQ10,
