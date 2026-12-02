@@ -71,3 +71,8 @@ Khi merge thay đổi capability: cập nhật ngay **một** file status này (
 
 - Đã mở trực tiếp Việt Tập I in 793–794/PDF 800–801, đối Hán Q10 WYG_010-33b..34a: trước sáu bậc phải bỏ ngày Kiến/Phá và ngày Chuyên Kị. q10-six-grade-source-admission-day.ts thực thi điều kiện loại trừ, dùng Trực Q4 cùng bảy cặp Chuyên Kị Q10/Q11 đã chứng (Hán Q10 62b–63a, Việt in 821–822). Kết quả có cùng trong J2 dải/trang và J4 theo việc; không mượn Chuyên Kị của việc khác. Xem research/q10-six-grade-real-day-admission.md.
 - Đây là tính đầu vào của bộ cân, KHÔNG là phép phân sáu bậc đầy đủ. Tất cả nhánh vẫn duocPhepDungSauDang=false, duocKetLuanNgay=false; các trường hợp khác giữ CHUA_DU_CHUNG_CU_DUOC_DUNG_SAU_DANG. Không làm thay đổi 0/31 oracle toàn ngày Q10 hay quyền chọn ngày.
+
+## 10. Q11 §§6/12 — phủ định Nghi ghép qua cả nhóm Mã và Kiến (02/12/2026)
+
+- Đối chiếu lại hai câu nguyên văn **又天恩與驛馬天馬建日併者** tại Việt Tập I p845/PDF852 và p847/PDF854 cùng Hán Q11 WYG_011-7b/9a. Compiler Q11 chung nay trả **KHONG_KHOP_DIEU_KIEN** cho đúng dòng Nghi ghép nếu **Thiên Ân Q5 vắng**, hoặc **cả Dịch Mã Q6, Thiên Mã Q6 và Trực Kiến Q4 đều vắng trọn ngày**. Trường hợp khác giữ UNKNOWN; không có kết luận Nghi dương tính. Xem [đối chứng nguồn độc lập](research/q11-tianen-joined-right-group-negative.md).
+- Kiểm 720 tổ hợp tháng/Can Chi, 240 ngày thật hai múi giờ, kiểm ngày giao tiết và phản ví dụ Thiên Ân hiện diện nhưng ba toán hạng nhóm sau vắng. Đây không mở quyền Q10 PC02/03, không giải 15 điều kiện Thổ Vượng SAU, không nâng ngày thành ngày được chọn.

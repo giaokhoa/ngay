@@ -41,8 +41,27 @@ const THIEN_AN_Q5_ORACLE = new Set([
   'NHAM:TY',
   'QUY:SUU',
 ]);
-const ketQuaNghiGhepTheoNgay = (can: string, chi: string) =>
-  THIEN_AN_Q5_ORACLE.has(can + ':' + chi) ? 'CHUA_DU_CHUNG_CU' : 'KHONG_KHOP_DIEU_KIEN';
+// Two independent Q6 驛馬/天馬 day-branch circles (Vietnamese I in
+// p481/532, WYG_006-8b/51b); Q4 建 day is Chi day == Chi month.
+const MA_Q6_GOC: Readonly<Record<string, readonly [string, string]>> = {
+  DAN: ['THAN', 'NGO'],
+  MAO: ['TI', 'THAN'],
+  THIN: ['DAN', 'TUAT'],
+  TI: ['HOI', 'TY'],
+  NGO: ['THAN', 'DAN'],
+  MUI: ['TI', 'THIN'],
+  THAN: ['DAN', 'NGO'],
+  DAU: ['HOI', 'THAN'],
+  TUAT: ['THAN', 'TUAT'],
+  HOI: ['TI', 'TY'],
+  TY: ['DAN', 'DAN'],
+  SUU: ['HOI', 'THIN'],
+};
+const ketQuaNghiGhepTheoNgay = (can: string, chi: string, chiThang: string) =>
+  !THIEN_AN_Q5_ORACLE.has(can + ':' + chi) ||
+  (MA_Q6_GOC[chiThang]!.every((c) => c !== chi) && chi !== chiThang)
+    ? 'KHONG_KHOP_DIEU_KIEN'
+    : 'CHUA_DU_CHUNG_CU';
 
 const bundle = (d: string, tz = zone) =>
   lapBoChungCuNguonQ10Q11TheoNgay(d, tz, calendar, factors, activities);
@@ -89,7 +108,7 @@ describe('Q10 PC02/03 2 preferred-Yi source pairs, never suppress raw Q11 source
     expect(proof).not.toHaveProperty('chuNen');
   });
 
-  it('12 months×60 CanChi: joined Yi in §12 and Thổ Vượng SAU in §40/41 remain UNKNOWN', () => {
+  it('12 months×60 CanChi: joined Yi in §12 has necessary negatives; Thổ Vượng SAU in §40/41 remains UNKNOWN', () => {
     for (const chiThangTheoTiet of DIA_CHI_THEO_THU_TU) {
       for (let i = 0; i < 60; i++) {
         const canChiNgay = {
@@ -121,7 +140,11 @@ describe('Q10 PC02/03 2 preferred-Yi source pairs, never suppress raw Q11 source
             expect(cert.cacMenhDeNen.at(-1)).toMatchObject({
               chuHan: '又天恩與驛馬天馬建日併者',
               loai: 'CHUA_KHOA',
-              ketQuaDieuKien: ketQuaNghiGhepTheoNgay(canChiNgay.can, canChiNgay.chi),
+              ketQuaDieuKien: ketQuaNghiGhepTheoNgay(
+                canChiNgay.can,
+                canChiNgay.chi,
+                chiThangTheoTiet,
+              ),
             });
           }
           if (index === 39 || index === 40) {
@@ -175,8 +198,13 @@ describe('Q10 PC02/03 2 preferred-Yi source pairs, never suppress raw Q11 source
         expect(b.q10.ngay.tietKhiDoiChiThangTrongNgay).toContain(term);
         const proof = b.uuTienChuNenPC02PC03;
         const pair = calendar.tinhCanChiNgay(d);
+        // Jian and Q6 horses cannot be assigned a single-month whole-day
+        // position on the Jie change date. TianEn's Q5 fixed CanChi is
+        // month-independent and remains a valid necessary negative.
         expect(proof.bonMucNguonQ11[0]?.nghiNguon.at(-1)?.ketQua).toBe(
-          ketQuaNghiGhepTheoNgay(pair.can, pair.chi),
+          THIEN_AN_Q5_ORACLE.has(pair.can + ':' + pair.chi)
+            ? 'CHUA_DU_CHUNG_CU'
+            : 'KHONG_KHOP_DIEU_KIEN',
         );
         expect(proof.bonMucNguonQ11[2]?.kyNguon.at(-1)?.ketQua).toBe('CHUA_DU_CHUNG_CU');
         expect(proof.bonMucNguonQ11[3]?.kyNguon.at(-1)?.ketQua).toBe('CHUA_DU_CHUNG_CU');

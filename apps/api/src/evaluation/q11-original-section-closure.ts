@@ -4057,9 +4057,11 @@ function chungNhanDieuKien(
     // Q11 WYG_011-7b/9a, Việt I p845/847: 又天恩與驛馬天馬建日併者
     // is a JOINED Yi, not four independent good-day predicates.
     // "天恩" is the ONE member of its first mandatory group.
-    // If and ONLY if Q5's 15 fixed CanChi prove 天恩 absent, that entire
-    // joined Yi is FALSE. Tianen PRESENT never proves Yi: ambiguity of
-    // 驛馬/天馬/建日 intra-group binding and Q10 remain unresolved.
+    // If Q5's 15 fixed CanChi prove 天恩 absent, the joined Yi is false.
+    // The entire SECOND mandatory group is also necessarily absent if
+    // BOTH separately proven Q6 馬 positions and Q4 建日 are absent.
+    // Neither group admits a positive Yi: the intra-group OR/AND binding
+    // and Q10 weighing remain unproved.
     const sourceId =
       item.maDieuKienNguon === 'Q11:SECTION_06:JOINED_YI' ? 'Q11:SECTION_06' : 'Q11:SECTION_12';
     const group = layCauGhepNguonQ11(sourceId);
@@ -4077,9 +4079,17 @@ function chungNhanDieuKien(
       throw new Error('Q11 nhóm Nghi ghép Thiên Ân bị tráo chữ hoặc phạm vi');
     }
     const coThienAnQ5 = chungNhanDungYeuToNguon(MaYeuTo.THIEN_AN, context);
+    const nhomSauNguon = [
+      chungNhanDungYeuToNguon(MaYeuTo.DICH_MA, context),
+      chungNhanDungYeuToNguon(MaYeuTo.THIEN_MA, context),
+      trucNgay === undefined ? undefined : trucNgay === ThapNhiTruc.KIEN,
+    ];
     return {
       ...item,
-      ketQuaDieuKien: coThienAnQ5 === false ? 'KHONG_KHOP_DIEU_KIEN' : 'CHUA_DU_CHUNG_CU',
+      ketQuaDieuKien:
+        coThienAnQ5 === false || nhomSauNguon.every((operand) => operand === false)
+          ? 'KHONG_KHOP_DIEU_KIEN'
+          : 'CHUA_DU_CHUNG_CU',
     };
   }
   if (
