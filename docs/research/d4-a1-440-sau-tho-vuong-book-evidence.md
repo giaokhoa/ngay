@@ -39,6 +39,14 @@ Mỗi dòng đều có chữ Hán **`土王用事後` ở phía Kị (忌)**. M�
 
 **Không thấy đủ để chứng minh** `後` là: (a) **point** mốc khởi `土王用事`, sau mốc chính xác ấy; (b) **interval** 18 ngày Thổ Vượng kể từ/qua mốc; hoặc (c) khoảng sau khi 18 ngày kết thúc. Cả ba cách hiểu tạo câu trả lời khác nhau trên ít nhất **ngày đầu kỳ** và **ngày Lập**, chưa có oracle-ngày nguyên thư để loại trừ. Thậm chí nếu giả định (a), còn câu hỏi **ngay ngày marker** hay **ngày kế tiếp**, và thời điểm giao tiết trong mỗi IANA timezone.
 
+## Đối chứng Q10 được mở lại: cùng 15 việc, **khác biểu thức thời gian**
+
+**Hán Quyển 10, WYG_010-70a..70b**, file `KR3g0051_010.txt` SHA-256 `48327766b9f9b1acaaac986e7f86a653d06a15e532d835dce9316ef40d8acdd5`, ghi hẳn nhãn `土王用事`, rồi **`忌`** đúng 15 hoạt động: `營建宫室 修宫室 繕城郭 築隄防 興造動土 修倉庫 修置産室 開渠穿井 安碓磑 補垣 修飾垣墻 平治道塗 破屋壊垣 栽種 破土`; sau đó `義同土府`. Đã kiểm chính các dòng chữ Hán gốc trên archive pin, không dựa vào mệnh đề Q11 đã generate. **Q11** liệt kê các đối tượng tương ứng, nhưng các mệnh đề Kị dùng `土王用事後`; §58 Q10 chỉ ghi **`補垣`**, Q11 tiêu đề **`補垣塞穴`** kèm `止忌補垣` (không tự mở rộng sang lấp hố). Ngay tên `營建宫室 / 修宫室` ở Q10 khác nét `營建宮室 / 修宮室` ở Q11. 
+
+**Hệ quả chứng cứ**: Q10 xác thực đúng nhóm công việc và một *phủ định theo mốc 土王用事*, nhưng **không giải nghĩa hoặc loại bỏ chữ 後 ở Q11**. Hai mục không được tự ép thành cùng predicate theo ngày, ngay cả khi phạm vi công việc gần khớp. Q10 còn đòi cân Phô chú/ngoại lệ, nên một danh sách trong Q10 không tự sinh phán toàn ngày. Đây là **đối chứng bổ sung**, không phải phép TRUE/FALSE độc lập cho Kị Q11.
+
+Thêm đối chứng nội bộ **Hán Q6 WYG_006-67b** có `皆自交節日數之` nhưng nó giải riêng cách đếm ngày của **氣往亡**, không phải quy tắc tổng quát về `土王用事後`; không chuyển quy ước Q6 vào Q11. Ở Q20–31, bốn dòng điều kiện xuất hiện tại **tháng 3/6/9/12, trước các tiết Lập kế tiếp**; vị trí đầu tháng giúp giới hạn ngữ cảnh mùa, **nhưng không cung cấp một ô ngày xác nhận điểm bắt đầu 後**. Diễn giải `後` là sau marker đầu kỳ, một ngày sau marker, hay sau trọn 18 ngày vẫn cần nguồn chốt ranh; không lựa một phương án bằng suy đoán.
+
 ## Dị biệt Việt–Hán Q20–31 đã kiểm lại — không tự sửa nguồn
 
 | Tháng quyển | Việt T2 | Hán WYG | Hán vế sau `忌修造動土` | Bản Việt Mẫu Thương |

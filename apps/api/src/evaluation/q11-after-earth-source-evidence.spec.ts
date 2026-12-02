@@ -17,6 +17,7 @@ import { lapBoChungCuNguonQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
 import {
   BA_MUI_GIO_CAN_DOI_CHIEU_Q11,
   BON_LAP_CAN_DOI_CHIEU_Q11,
+  DOI_CHIEU_Q10_THO_VUONG_KY_KHONG_CO_HAU,
   MUOI_LAM_KY_SAU_THO_VUONG_Q11,
   SAU_KICH_BAN_RANH_Q1_KHONG_QUYET_DINH_Q11,
 } from './q11-after-earth-source-evidence';
@@ -68,6 +69,40 @@ describe('A1 #440 — 15 after-earth Q11 book clauses and independent negative o
     expect(MUOI_LAM_KY_SAU_THO_VUONG_Q11.find((e) => e.so === 58)?.hanCheViecHan).toBe(
       '止忌補垣',
     );
+  });
+
+  it('Q10 WYG_010-70a..70b independently lists the 15 activities under 土王用事 WITHOUT 後', () => {
+    // Separate directly pinned Hán Q10 source; never import Q11 list into this expected.
+    const raw = readFileSync(
+      resolve(process.cwd(), 'src/sources/source-archive/KR3g0051_010.txt'),
+    );
+    expect(createHash('sha256').update(raw).digest('hex')).toBe(
+      '48327766b9f9b1acaaac986e7f86a653d06a15e532d835dce9316ef40d8acdd5',
+    );
+    const page = raw.toString('utf8');
+    const heading = '土王用事¶';
+    const afterHeading = page.indexOf(heading, page.indexOf('<pb:KR3g0051_WYG_010-70a>'));
+    expect(afterHeading).toBeGreaterThan(0);
+    const ending = page.indexOf('義同土府', afterHeading);
+    expect(ending).toBeGreaterThan(afterHeading);
+    const q10 = page.slice(afterHeading, ending);
+    expect(q10).toContain('忌營建宫室修宫室繕城郭築隄防興造動土修倉');
+    expect(q10).toContain('庫修置産室開渠穿井安碓磑補垣修飾垣墻平治');
+    expect(q10).toContain('道塗破屋壊垣栽種破土');
+    expect(q10).not.toContain('土王用事後');
+    expect(DOI_CHIEU_Q10_THO_VUONG_KY_KHONG_CO_HAU.danhSachViecHan).toHaveLength(15);
+    expect(DOI_CHIEU_Q10_THO_VUONG_KY_KHONG_CO_HAU.danhSachViecHan).toEqual([
+      '營建宫室', '修宫室', '繕城郭', '築隄防', '興造動土',
+      '修倉庫', '修置産室', '開渠穿井', '安碓磑', '補垣',
+      '修飾垣墻', '平治道塗', '破屋壊垣', '栽種', '破土',
+    ]);
+    // Q10 補垣 is narrower than Q11 §58 補垣塞穴; no implicit widened scope.
+    expect(DOI_CHIEU_Q10_THO_VUONG_KY_KHONG_CO_HAU.danhSachViecHan[9]).toBe('補垣');
+    expect(MUOI_LAM_KY_SAU_THO_VUONG_Q11[9]!.tenHan).toBe('補垣塞穴');
+    expect(DOI_CHIEU_Q10_THO_VUONG_KY_KHONG_CO_HAU.coChuHau).toBe(false);
+    expect(DOI_CHIEU_Q10_THO_VUONG_KY_KHONG_CO_HAU.duocPhepDongNhatHaiCau).toBe(false);
+    expect(DOI_CHIEU_Q10_THO_VUONG_KY_KHONG_CO_HAU.ketQuaQ11).toBe('CHUA_DU_CHUNG_CU');
+    expect(DOI_CHIEU_Q10_THO_VUONG_KY_KHONG_CO_HAU.duocKetLuanNgay).toBe(false);
   });
 
   it('four original month headings retain the Q28 己午 scribal conflict and two Vietnamese omissions', () => {

@@ -10,6 +10,8 @@
  * No source cell in Q1/Q5/Q11/Q20–31 yet fixes the civil-day onset of 後.
  * Therefore every book predicate remains UNKNOWN, including days outside Q1.
  * This is a source-side independent expectation for integration, NEVER a Ji emitter.
+ * Also compare Q10 WYG_010-70a..70b, which lists the same fifteen WORKS
+ * under 土王用事 without 後; this is a separate source proposition.
  */
 
 export type KetQuaHauThoVuongQ11 = 'CHUA_DU_CHUNG_CU';
@@ -83,3 +85,23 @@ export const BON_LAP_CAN_DOI_CHIEU_Q11 = Object.freeze([
 export const BA_MUI_GIO_CAN_DOI_CHIEU_Q11 = Object.freeze([
   'Asia/Ho_Chi_Minh', 'Asia/Shanghai', 'America/Los_Angeles',
 ] as const);
+
+/** Q10 WYG_010-70a..70b: an independent fifteen-activity Kị list.
+ * Q10 writes 土王用事, Q11 writes 土王用事後: **not lexical equivalents**.
+ * The Q10 labels are transcribed as written, including 宫/宮 and 補垣 scope.
+ * Never treat this comparison as proof of a Q11 civil-day onset or Ji.
+ */
+export const DOI_CHIEU_Q10_THO_VUONG_KY_KHONG_CO_HAU = Object.freeze({
+  toHan: 'WYG_010-70a..70b',
+  nhanHan: '土王用事',
+  coChuHau: false,
+  cauGiaiNghia: '義同土府',
+  danhSachViecHan: Object.freeze([
+    '營建宫室', '修宫室', '繕城郭', '築隄防', '興造動土',
+    '修倉庫', '修置産室', '開渠穿井', '安碓磑', '補垣',
+    '修飾垣墻', '平治道塗', '破屋壊垣', '栽種', '破土',
+  ]),
+  ketQuaQ11: 'CHUA_DU_CHUNG_CU',
+  duocPhepDongNhatHaiCau: false,
+  duocKetLuanNgay: false,
+} as const);
