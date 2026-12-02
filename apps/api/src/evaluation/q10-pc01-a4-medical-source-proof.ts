@@ -32,6 +32,15 @@ export type KiemChungKyRiengA4 =
   | 'KHONG_CO_NHANH_BINH_HOI_DUOC_CHUNG'
   | 'CHUA_DU_NGU_CANH_GIAO_TIET_HOAC_NHANH_KHAC';
 
+/** Source table T1 in p831/PDF838, row Ngày Bình, column Thượng.
+ * Hán Q10 WYG_010-32b..34a confirms the SAME conditional strength in prose;
+ * WYG_010-73a table cells are absent from the pinned Hán transcription.
+ * This is a rank of the ORIGINAL SOURCE BRANCH, not a scored real date.
+ */
+export type DangNhanhNguonA4 =
+  | 'THUONG_THEO_BANG_NGUON_BINH_THANG_HOI'
+  | 'CHUA_CHUNG_DUOC_DANG_BANG_NGUON_CHO_NHANH_KHAC';
+
 export interface ChungCuChuoiA4CauY {
   ngayDanSu: string;
   maMucNguon: typeof MA_CAU_Y;
@@ -41,10 +50,13 @@ export interface ChungCuChuoiA4CauY {
   kyQ11DaKhop: readonly string[];
   soMenhDeQ11ChuaKhoa: number;
   nhomNghiKyGoc: NhomNghiKyGocA4;
+  /** Source-only Q10 table branch, NOT an independently certified date grade. */
+  dangNhanhTheoBangNguon: DangNhanhNguonA4;
+  nguonBangDangNhanh: 'T1:831/PDF838; HAN:WYG_010-32b..34a';
   /** The Hợi/Ping clause preserves only its OWN medical Ji contribution. */
   phamViKyRieng: KiemChungKyRiengA4;
   kyBinhTuThanDuocGiaiRieng: false;
-  /** Neither the six grades nor the PC04/05 exceptions are day-closed. */
+  /** Six-grade table class is evidenced; full Q10 day/exception closure is NOT. */
   sauDangCanCatHung: 'CHUA_CO_ORACLE_GAN_DANG_CHO_NGAY_VA_VIEC';
   ngoaiLeGapDucVanKy: 'CHUA_CO_ORACLE_TOAN_BO_NGOAI_LE';
   chuyenKyKhac: 'CHUA_KHOA_CHUYEN_KY_THEO_DUNG_VIEC';
@@ -175,6 +187,11 @@ export function docChuoiChungCuA4PC01CauY(
     kyQ11DaKhop,
     soMenhDeQ11ChuaKhoa: ready.soMenhDeGocChuaDinhNguonTrongNgay,
     nhomNghiKyGoc,
+    dangNhanhTheoBangNguon:
+      binh.phepCan === 'BINH_NHAT_THANG_HOI_DA_KHOA_PHEP_RIENG'
+        ? 'THUONG_THEO_BANG_NGUON_BINH_THANG_HOI'
+        : 'CHUA_CHUNG_DUOC_DANG_BANG_NGUON_CHO_NHANH_KHAC',
+    nguonBangDangNhanh: 'T1:831/PDF838; HAN:WYG_010-32b..34a',
     phamViKyRieng,
     kyBinhTuThanDuocGiaiRieng: false,
     sauDangCanCatHung: 'CHUA_CO_ORACLE_GAN_DANG_CHO_NGAY_VA_VIEC',

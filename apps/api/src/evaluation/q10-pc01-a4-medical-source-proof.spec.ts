@@ -4,6 +4,9 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { DungSuService } from '../activities/activities.service';
 import { TinhLichService } from '../calendar/calendar.service';
+import { congNgayDanSu } from '../calendar/civil-date';
+import { DiaChi } from '../calendar/domain/earthly-branch';
+import { ThapNhiTruc } from '../calendar/domain/twelve-officer';
 import { TinhThoVuongService } from '../calendar/earth-reign.service';
 import { TinhTietKhiService } from '../calendar/solar-term.service';
 import { TinhYeuToNgayService } from '../factors/factors.service';
@@ -12,6 +15,21 @@ import { docChuoiChungCuA4PC01CauY } from './q10-pc01-a4-medical-source-proof';
 
 interface FixtureA4 {
   nguonHan: Record<string, string>;
+  oracleDieuKienTheoLoaiNgay: {
+    nguonViet: string;
+    chuVietTrongO: string;
+    nhanhNguon: {
+      chiThang: string;
+      truc: string;
+      catThan: readonly string[];
+      hang: string;
+      cot: string;
+    };
+    q11NghiRieng: readonly string[];
+    q11KyRieng: readonly string[];
+    nguonDoiChung: string;
+    duocKetLuanNgay: false;
+  };
   doiChung: readonly {
     loaiCanChung: string;
     ngayDanSu: string | null;
@@ -53,12 +71,18 @@ describe('A4 #443: Q10 PC01 / Q11 §36 source-only chain, independent original w
     expect(createHash('sha256').update(q11).digest('hex')).toBe(
       fixture.nguonHan.quyen11Sha256,
     );
-    const text10 = q10.toString('utf8').replace(/[¶\s]/g, '');
-    const text11 = q11.toString('utf8').replace(/[¶\s]/g, '');
+    // The six-grade phrase spans WYG_010-33b→34a. Strip only folio
+    // metadata and original line separators, NOT actual source glyphs.
+    const compact = (source: Buffer) =>
+      source.toString('utf8').replace(/<pb:[^>]+>/g, '').replace(/[¶\s]/g, '');
+    const text10 = compact(q10);
+    const text11 = compact(q11);
     for (const key of [
       'q10Pc01',
       'q10BinhHoi',
       'q10CanKy',
+      'q10NhanhHoiThangHang',
+      'q10DangTren',
       'q10SauDangNgoaiTru',
       'q10PC04NgoaiLe',
       'q10PC05NgoaiLe',
@@ -70,6 +94,58 @@ describe('A4 #443: Q10 PC01 / Q11 §36 source-only chain, independent original w
     expect(q10.toString('utf8')).toContain('<pb:KR3g0051_WYG_010-32a>');
     expect(q11.toString('utf8')).toContain('<pb:KR3g0051_WYG_011-16b>');
   });
+
+  it('locks an independent original table grade for a Hợi/Bình class, not a date', () => {
+    // Literal transcription read from the user-provided PDF scan, T1 in831/PDF838.
+    // Never derive this expected source table cell from the implementation.
+    const o = fixture.oracleDieuKienTheoLoaiNgay;
+    expect(o.nguonViet).toContain('trang in 831/PDF 838');
+    expect(o.chuVietTrongO).toBe('Tháng Hợi: ngày Tương - Thời đức Lục hợp');
+    expect(o.nhanhNguon).toEqual({
+      chiThang: '亥',
+      truc: '平日',
+      catThan: ['時徳', '六合'],
+      hang: 'NGAY_BINH',
+      cot: 'THUONG',
+    });
+    expect(o.q11NghiRieng).toEqual(['時徳']);
+    expect(o.q11KyRieng).toEqual(['平日', '死神']);
+    expect(o.nguonDoiChung).toBe(
+      'CHUNG_DUOC_QUAN_HE_THEO_LOAI_NGAY_CHUA_CHUNG_DUOC_NGAY_DAN_SU',
+    );
+    expect(o.duocKetLuanNgay).toBe(false);
+  });
+
+  it('compares original grade with shared day context but never publishes a verdict', () => {
+    // Dates merely exercise the EXISTING date bundle. They are not original-book
+    // day oracles; the classification expectation is from the PDF table ABOVE.
+    let matched = 0;
+    for (let i = 0; i < 35; i++) {
+      const b = day(congNgayDanSu('2026-11-06', i));
+      const r = docChuoiChungCuA4PC01CauY(b);
+      const sourceDay = b.q10.ngay;
+      const matchesOriginalTableClass =
+        sourceDay.tietKhiDoiChiThangTrongNgay.length === 0 &&
+        sourceDay.chiThangTaiGiuaNgay === DiaChi.HOI &&
+        sourceDay.trucTaiGiuaNgay === ThapNhiTruc.BINH;
+      if (matchesOriginalTableClass) {
+        matched++;
+        expect(r.dangNhanhTheoBangNguon).toBe('THUONG_THEO_BANG_NGUON_BINH_THANG_HOI');
+        expect(r.phamViKyRieng).toBe('BINH_HOI_GIU_KY_CAU_Y_DO_BINH_TU_THAN');
+        expect(r.kyQ11DaKhop).toContain('平日');
+        expect(r.kyQ11DaKhop).toContain('死神');
+      } else {
+        expect(r.dangNhanhTheoBangNguon).toBe(
+          'CHUA_CHUNG_DUOC_DANG_BANG_NGUON_CHO_NHANH_KHAC',
+        );
+      }
+      expect(r.sauDangCanCatHung).toBe('CHUA_CO_ORACLE_GAN_DANG_CHO_NGAY_VA_VIEC');
+      expect(r.phoChu).toBe('CHUA_DU_CHUNG_CU');
+      expect(r.duocPhepPhoChu).toBe(false);
+      expect(r.duocKetLuanNgay).toBe(false);
+    }
+    expect(matched).toBeGreaterThan(0);
+  }, 90000);
 
   it('keeps three required counterfactual types BLOCKED without independent civil-day oracles', () => {
     expect(fixture.doiChung.map((c) => c.loaiCanChung)).toEqual([

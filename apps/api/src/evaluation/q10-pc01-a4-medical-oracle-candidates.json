@@ -8,6 +8,8 @@
     "q10Pc01": "凡鋪註萬年書通書先依用事次第察其所宜忌之日於某日下註宜某事某日下註忌某事次按宜忌較量其吉凶之輕重以定去取",
     "q10BinhHoi": "亥月又值時德六合止忌安撫邊境選將訓兵出師求醫療病餘皆不忌",
     "q10CanKy": "故止忌軍事療病餘皆不忌",
+    "q10NhanhHoiThangHang": "亥月值相日又值時德六合即不與德願併其吉已足勝凶",
+    "q10DangTren": "其上吉足勝凶從宜不從忌",
     "q10SauDangNgoaiTru": "除建破等日條例簡易及專忌之日無庸分别外餘分為六等",
     "q10PC04NgoaiLe": "凡吉足勝凶從宜不從忌者如遇徳猶忌之事則仍註",
     "q10PC05NgoaiLe": "凡吉凶相抵不註宜亦不註忌者如遇徳猶忌之事則",
@@ -20,12 +22,33 @@
     "sha256PdfGocDaMoTrucTiep": "60908370f63cbb0e7c8d14a3a977053198e0aa8d0d732ef7f553e0df56d9829d",
     "q10BinhTuThanTrangIn": [790, 791, 792, 793, 794],
     "q10Pc01TrangIn": 835,
+    "q10BangSauDangTrangIn": 831,
+    "q10BangSauDangTrangPdf": 838,
     "q11CauYTrangIn": 853,
     "doLechPdfTrangIn": 7,
     "q10BinhHoiDienNghia": "Tháng Hợi ngày Tương trực có Thời đức, Lục hợp; chỉ kị phủ dụ biên cảnh, kén tướng luyện quân, xuất quân, cầu thầy chữa bệnh.",
     "q11CauYNhanToNghi": ["Thời đức", "Thiên hậu", "ngày Phá"],
     "q11CauYNhanToKi": ["ngày Bình", "ngày Thu", "Tử thần"],
     "saiKhacThuTu": "Hán Q11 ghi 平日→死神→收日; bản Việt in p853 ghi ngày Bình→ngày Thu→Tử thần. Không sửa lại thứ tự nguyên bản hay coi khác vị trí là thay đổi tác động."
+  },
+  "oracleDieuKienTheoLoaiNgay": {
+    "phamVi": "QUAN_HE_NGUON_KHI_HOI_BINH_DUNG_VIEC_36_KHONG_CHUNG_NGAY_DUONG_LICH",
+    "nguonViet": "Tập I trang in 831/PDF 838, Biểu thứ tự các bậc nghi và kị, hàng Ngày Bình, cột Thượng",
+    "chuVietTrongO": "Tháng Hợi: ngày Tương - Thời đức Lục hợp",
+    "nhanhNguon": {
+      "chiThang": "亥",
+      "truc": "平日",
+      "catThan": ["時徳", "六合"],
+      "hang": "NGAY_BINH",
+      "cot": "THUONG"
+    },
+    "nguonHanDienGiai": "WYG_010-32b..34a: 亥月值相日又值時德六合; 其吉已足勝凶; 其上吉足勝凶從宜不從忌",
+    "q11NghiRieng": ["時徳"],
+    "q11KyRieng": ["平日", "死神"],
+    "ngoaiLeQ10": "止忌軍事療病: riêng cầu y/chữa bệnh vẫn giữ Kị Bình/Tử Thần",
+    "bangHan73a": "CHUA_DOC_DUOC_O_BANG_TRONG_TRANSCRIPTION_HAN_Q10_WYG_010_73A",
+    "nguonDoiChung": "CHUNG_DUOC_QUAN_HE_THEO_LOAI_NGAY_CHUA_CHUNG_DUOC_NGAY_DAN_SU",
+    "duocKetLuanNgay": false
   },
   "doiChung": [
     {

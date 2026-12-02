@@ -14,6 +14,7 @@
 **Bản Việt**: mở lại **ảnh chính file người dùng đính kèm**, Tập I, PDF **979 trang**, SHA256 **`60908370f63cbb0e7c8d14a3a977053198e0aa8d0d732ef7f553e0df56d9829d`**.
 
 - Trang **in 790–794**, PDF **797–801**: mục **Ngày Bình – Tử Thần**. In **791/PDF798** ghi tháng Hợi ngày Tương trực có Thời Đức và Lục Hợp, chỉ giữ Kị quân sự/chữa bệnh; in **792/PDF799** giải thích cát đã đủ thắng hung nhưng vẫn Kị quân sự/chữa bệnh; in **793–794/PDF800–801** giải thích và nêu sáu bậc.
+- Trang **in 831/PDF838**, **Biểu thứ tự các bậc nghi và kị**: nhìn trực tiếp hàng **Ngày Bình**, cột **Thượng**, ô **“Tháng Hợi: ngày Tương – Thời đức – Lục hợp”**. Đây là **oracle bảng nguồn độc lập** cho *đẳng của tổ hợp loại ngày*, không phải oracle ngày dương lịch. Hán Q10 WYG_010-32b..34a xác nhận bằng văn xuôi `亥月值相日又值時德六合...其吉已足勝凶` và `其上吉足勝凶從宜不從忌`. **Sai khác phương tiện nguồn**: Hán archive WYG_010-72b..73a có nhan đề `宜忌等第表` nhưng **không chép các ô bảng**; không giả đây là bản đối chiếu từng ô Hán–Việt.
 - Trang **in 835/PDF842**, tiêu đề **Điều lệ Phụ chú**: trước tra Nghi/Kị theo thứ bậc công việc, sau so sánh cát–hung nặng nhẹ rồi mới quyết ghi/bỏ; hai câu kế tiếp giữ Kị việc **gặp Đức vẫn Kị** cả trong trường hợp cát thắng hoặc cát–hung chống nhau.
 - Trang **in 853/PDF860**, đề mục **Cầu thầy, chữa bệnh**: Nghi có **Thời Đức**; Kị có **ngày Bình** và **Tử thần**, cùng các yếu tố khác. Bản Việt còn có **ngày Phá** trong hàng Nghi; điều đó KHÔNG cho phép đánh đồng với phép sáu đẳng chung mà Q10 Hán đã loại trừ ngày Phá.
 
@@ -24,7 +25,7 @@
 | Bước | Đầu vào cần chứng thực | Hệ quả được phép rút ra | Nếu thiếu |
 | --- | --- | --- | --- |
 | **1. Q11 §§36** | Một bundle ngày dân sự, múi giờ `Asia/Ho_Chi_Minh`, đúng định danh `Q11:SECTION_36/求醫療病`, toàn bộ Nghi/Kị nguyên chữ đã xác nhận ngày | Đếm **mệnh đề Nghi/Kị gốc đã khớp**, phân loại CHỈ NGHI / NGHI+KỊ / CHỈ KỊ / KHÔNG KHỚP | `CHUA_DU_CHUNG_CU_Q11`; KHÔNG coi UNKNOWN là Kị không khớp |
-| **2. Nặng nhẹ Q10** | Chứng ngày có nguồn độc lập cho bậc/sự thắng chống của cát–hung, Đức và loại trừ ngày Kiến/Phá/Chuyên Kị | Chỉ khi có chứng mới xét `從宜不從忌`, `從宜亦從忌`, `從忌不從宜`, hoặc `諸事皆忌` | `CHUA_CO_ORACLE_GAN_DANG_CHO_NGAY_VA_VIEC`; tuyệt đối không gán bậc bằng tổng số thần |
+| **2. Nặng nhẹ Q10** | Bảng Việt T1 in831/PDF838 và giải thích Hán WYG_010-32b..34a: **đúng nhánh Bình tháng Hợi** thuộc **Thượng** (*cát đủ thắng hung*) | Ghi **chứng thư loại ngày** `THUONG_THEO_BANG_NGUON_BINH_THANG_HOI`, không cộng số sao, không nâng thành chứng nhận ngày dân sự khi thiếu oracle lịch độc lập và các ngoại lệ | Nếu sai tháng, khác Trực hoặc giao Jie, không áp hàng này; kết luận ngày vẫn `CHUA_CO_ORACLE_GAN_DANG_CHO_NGAY_VA_VIEC` |
 | **3. Ngoại lệ riêng** | Tháng Hợi + Trực Bình **trọn ngày không đổi chi tháng tại Jie**, và Q11 Kị `平日/死神` cùng ngày; kiểm các Chuyên Kị, PC04/05/06 đúng tên việc | Nguyên thư Q10 **chỉ** cho Kị của Bình/Tử Thần **vẫn giữ** với `求醫療病`, dù nhiều việc khác được miễn chính hai Kị này | Không giải Kị theo nhánh khác, không đưa Chuyên Kị của châm cứu `針刺` sang chữa bệnh |
 | **4. Phô chú PC01** | Hoàn tất các khoản Q10 liên quan (kể cả PC02–31, điều kiện `遇徳猶忌`, `專忌` và `諸事皆忌`), không còn thiếu ngữ cảnh | Mới có thể phát *Nên/Kị/không chú* đúng việc | **Luôn `CHUA_DU_CHUNG_CU`** ở chứng thư A4 này |
 
@@ -37,8 +38,8 @@ Fixture độc lập với hàm tính ở `apps/api/src/evaluation/q10-pc01-a4-m
 | Loại phải chứng | Hiện có bằng chứng nào? | Thiếu gì để đóng thành ngày thật? |
 | --- | --- | --- |
 | **Chỉ Nghi Q11** | Q11 §36 có 15 Nghi gốc và bảng Kị gốc để loại trừ | Một ngày có oracle ngoài implementation chứng ít nhất một Nghi khớp, tất cả Kị Q11 không khớp, không UNKNOWN; cần cân Q10 |
-| **Đồng thời Nghi + Kị** | Điều kiện Hợi + Bình trong Q10 cho `時德/時徳` đi cùng `平日/死神` của Q11 §36 | Ngày dương lịch nguồn độc lập và ngữ cảnh Jie, toàn mệnh đề Q11/các khoản Q10 |
-| **Kị không được giải** | Hán Q10 và Việt T1 cùng **giữ Kị chữa bệnh** trong nhánh Hợi + Bình | Ngày dương lịch nguồn độc lập, tất cả Kị khác/Chuyên Kị và ngoại lệ; **không** gọi quy tắc này là mọi Chuyên Kị |
+| **Đồng thời Nghi + Kị** | **Oracle theo LOẠI NGÀY đã có**: bảng Việt in831/PDF838 xác nhận Hợi + Bình là **Thượng**, Q10 Hán WYG_010-32b nêu Thời Đức/Lục Hợp; Q11 §36 ghi Nghi `時徳` và Kị `平日/死神` | **Vẫn BLOCKED ở mức ngày dương lịch**: một ngày thật có chứng thư lịch/ngữ cảnh Jie độc lập, toàn mệnh đề Q11/các khoản Q10 |
+| **Kị không được giải** | **Oracle theo LOẠI NGÀY đã có**: Q10 Hán WYG_010-32a..33b và Việt in791–792 tuy cùng **Thượng** vẫn giữ Kị chữa bệnh Bình/Tử Thần | **Vẫn BLOCKED ở mức ngày dương lịch**: nguồn lịch độc lập, tất cả Kị khác/Chuyên Kị và ngoại lệ; **không** tự gọi quy tắc này là mọi Chuyên Kị |
 
 **Phản ví dụ không được tự hòa giải:**
 
@@ -48,9 +49,9 @@ Fixture độc lập với hàm tính ở `apps/api/src/evaluation/q10-pc01-a4-m
 
 ## 4. Code và kiểm chứng đã CHUẨN BỊ, chưa chạy
 
-- `q10-pc01-a4-medical-source-proof.ts`: **read-only** nhận cùng `BoChungCuQ10Q11TheoNgay`, kiểm một factor pass, đúng §36, nhóm Nghi/Kị từ 73 chứng thư Q11; đọc chính bridge Bình/Hợi hiện hữu, không tái tính lịch, không mở resolver thứ hai. Trả `duocPhepPhoChu:false`, `duocKetLuanNgay:false` mọi nhánh.
-- `q10-pc01-a4-medical-oracle-candidates.json`: dữ kiện đối chứng **chép từ nguyên thư** và blocker từng ngày cần tìm, không lấy expected từ implementation.
-- `q10-pc01-a4-medical-source-proof.spec.ts`: đã viết kiểm Hán gốc SHA/đoạn chữ độc lập, ba case `BLOCKED`, two-day source-only smoke và mutation xoá một Kị, giả mạo một factor pass / sai định danh. **Đây CHƯA phải ba test oracle ngày độc lập.**
+- `q10-pc01-a4-medical-source-proof.ts`: **read-only** nhận cùng `BoChungCuQ10Q11TheoNgay`, kiểm một factor pass, đúng §36, nhóm Nghi/Kị từ 73 chứng thư Q11; đọc chính bridge Bình/Hợi hiện hữu, không tái tính lịch, không mở resolver thứ hai. **Mới bổ sung chứng chỉ điều kiện `dangNhanhTheoBangNguon=THUONG_THEO_BANG_NGUON_BINH_THANG_HOI` khi đúng Hợi/Bình ổn định**, từ bảng gốc in831/PDF838 và Hán WYG_010-32b..34a; nhánh khác UNKNOWN. Không đụng `sauDangCanCatHung` cho ngày thật, trả `duocPhepPhoChu:false`, `duocKetLuanNgay:false` mọi nhánh.
+- `q10-pc01-a4-medical-oracle-candidates.json`: có **oracle bảng độc lập theo loại ngày** với đúng hàng/cột và chuỗi Hán, **riêng ba ca ngày thật tiếp tục BLOCKED**; không lấy expected từ implementation.
+- `q10-pc01-a4-medical-source-proof.spec.ts`: đã viết kiểm Hán gốc SHA/đoạn chữ độc lập, hàng bảng gốc nguồn Việt, vòng ngày **chỉ là crosscheck điều kiện** với một bundle (không là oracle lịch độc lập), ba ca `BLOCKED`, chống giả Kị/nhánh tháng/Trực/factor pass. **Đây CHƯA phải ba test oracle ngày độc lập.**
 
 **Kết quả thực thi theo chỉ đạo issue/owner:** `pnpm install` **NOT_RUN**, `format:check` **NOT_RUN**, `lint` **NOT_RUN**, `typecheck` **NOT_RUN**, focused tests **NOT_RUN**, full tests **NOT_RUN**, build **NOT_RUN**, CI **NOT_RUN** (GitHub Actions giữ `disabled_manually`), deploy **NOT_RUN**. Không được tuyên bố PASS.
 
