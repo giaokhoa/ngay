@@ -12,7 +12,8 @@ Thực thi chung trong **q10-dai-thoi-ham-tri-original-ji-waiver.ts**, áp vào 
 Đối chứng lịch dân sự Asia/Ho_Chi_Minh:
 
 - **10/02/2026**, Dần/Trừ/Quan Nhật Q5: §27 **大時**, §36 **大時**, §§66–67 **咸池** được phép bỏ từng lá. §§20–22 quân sự vẫn giữ **大時**. Không gặp hai Đức Q5 cũng áp dụng đúng nguồn.
-- **17/04/2026**, Thìn/Chấp/Lục Hợp Q4: §27 Q11 thô có **大時, 四廢**; Q10 bỏ riêng **大時**, **giữ 四廢**.
+- **17/04/2026**, Thìn/Chấp/Lục Hợp Q4: §27 Q11 thô có **大時, 四廢**; nhưng **Q10 Phô chú khoản 29 WYG_010-76b ưu tiên cao hơn**: gặp 四廢 vẫn luận Tử/Bại, **KHÔNG được bỏ 大時**, giữ **cả 大時 lẫn 四廢**.
+- **01/06/2026** và **10/11/2026**, Tị/Hợi Trực Trừ + Quan Nhật Q5 khớp nhưng **Tuế Bạc 嵗薄** Q4 cũng khớp: khoản Phô chú 29 chặn phép bỏ `大時`. Q11 §27 vốn chỉ có `大時`, phải **giữ chính `大時`** dù không có thêm lá `四廢`.
 - **08/01/2026**, Sửu/Chấp/Lục Hại Q4 nhưng không gặp hai Đức Q5: không được bỏ **大時**.
 
 Đã nối vào ba API nguồn một ngày/khoảng/phân trang và UI J2/J4 với kết quả Kị nguồn còn lại sau đúng các điều khoản đã chạy. Toàn bộ phép phân định sáu bậc Q10 và chọn ngày/giờ hoàn chỉnh **vẫn chưa đủ căn cứ**.

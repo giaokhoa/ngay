@@ -270,22 +270,37 @@ describe('Q10 original KiepSat one-factor source Ji ledger (not final whole-day 
       army.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyConSauRiengNgoaiLeKiepSat.map((x) => x.chuHan),
     ).toContain('大時');
   });
-  it('2026-04-17 §27 Thìn/Chấp/Lục Hợp waives only 大時, original 四廢 survives', () => {
+  it('2026-04-17 §27 Q10 PC29 四廢 VETO even matching 六 合: keep both 大時 and 四廢', () => {
     const b = day('2026-04-17'),
       q = tinhNhanhSauDangGiaDinhQ10TheoNgay(b, 'Q11:SECTION_27');
     expect(q.ngoaiLeDaiThoiHamTriQ10TheoViec.ketQuaLucHopQ4Q11).toBe('KHOP_DIEU_KIEN');
+    expect(q.ngoaiLeDaiThoiHamTriQ10TheoViec.baNgoaiLeTuBaiQ5Q4).toEqual(['四廢']);
+    expect(q.ngoaiLeDaiThoiHamTriQ10TheoViec.ketQuaNguonNgayPC29).toBe('KHOP_DIEU_KIEN');
+
     expect(q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyNguonQ11DaKhop.map((x) => x.chuHan)).toEqual([
       '大時',
       '四廢',
     ]);
-    expect(q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyBoRiengTheoQ10.map((x) => x.chuHan)).toEqual([
-      '大時',
-    ]);
+    expect(q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyBoRiengTheoQ10.map((x) => x.chuHan)).toEqual([]);
     expect(
       q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyConSauRiengNgoaiLeKiepSat.map((x) => x.chuHan),
-    ).toEqual(['四廢']);
+    ).toEqual(['大時', '四廢']);
   });
 
+  it('2026-06-01 §27: PC29 嵗薄 blocks the otherwise Q5 官日-approved 大時 waiver', () => {
+    const b = day('2026-06-01'),
+      q = tinhNhanhSauDangGiaDinhQ10TheoNgay(b, 'Q11:SECTION_27');
+    expect(q.ngoaiLeDaiThoiHamTriQ10TheoViec.baNgoaiLeTuBaiQ5Q4).toEqual(['嵗薄']);
+    expect(q.ngoaiLeDaiThoiHamTriQ10TheoViec.ketQuaNguonNgayPC29).toBe('KHOP_DIEU_KIEN');
+    expect(q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyNguonQ11DaKhop.map((x) => x.chuHan)).toEqual([
+      '大時',
+    ]);
+    expect(q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyBoRiengTheoQ10).toEqual([]);
+    expect(
+      q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyConSauRiengNgoaiLeKiepSat.map((x) => x.chuHan),
+    ).toEqual(['大時']);
+    expect(q.duocKetLuanNgay).toBe(false);
+  });
   it('31/01/2026 §32 解 除: Q10 Q5 two Đức Hợp waive 死氣; army/medical retain Ji', () => {
     const b = day('2026-01-31'),
       q = tinhNhanhSauDangGiaDinhQ10TheoNgay(b, 'Q11:SECTION_32');

@@ -25,6 +25,9 @@ describe('Q10 大時(大敗)(咸池) WYG_010-52b..53b, original Q5 官日 and Q1
       const e = q.ngoaiLeDaiThoiHamTriQ10TheoViec;
       expect(e.trangThaiNguon).toBe('TRU_NGAY_QUAN_NHAT_BON_THANG_MANH');
       expect(e.ketQuaQuanNhatQ5).toBe('KHOP_DIEU_KIEN');
+      expect(e.ketQuaNguonNgayPC29).toBe('KHONG_KHOP_DIEU_KIEN');
+      expect(e.baNgoaiLeTuBaiQ5Q4).toEqual([]);
+
       expect(e.coMotTrongHaiDucQ5Khop).toBe(false);
       expect(e.chuHanKyNguon).toBe(raw);
       expect(e.duocBoRiengKyDaiThoiHamTriQ11).toBe(true);
@@ -41,7 +44,7 @@ describe('Q10 大時(大敗)(咸池) WYG_010-52b..53b, original Q5 官日 and Q1
       ).toContain('大時');
     }
   });
-  it('17/04/2026 Thìn/Chấp/Lục Hợp without Đức: waive only 大時, preserve 四廢 original Q11', () => {
+  it('17/04/2026 Thìn/Chấp/Lục Hợp but Q10 PC29 四廢 overrides: retain BOTH 大時 and 四廢', () => {
     const b = day('2026-04-17'),
       q = tinhNhanhSauDangGiaDinhQ10TheoNgay(b, 'Q11:SECTION_27');
     expect(q.ngoaiLeDaiThoiHamTriQ10TheoViec.trangThaiNguon).toBe(
@@ -49,16 +52,40 @@ describe('Q10 大時(大敗)(咸池) WYG_010-52b..53b, original Q5 官日 and Q1
     );
     expect(q.ngoaiLeDaiThoiHamTriQ10TheoViec.ketQuaLucHopQ4Q11).toBe('KHOP_DIEU_KIEN');
     expect(q.ngoaiLeDaiThoiHamTriQ10TheoViec.coMotTrongHaiDucQ5Khop).toBe(false);
+    expect(q.ngoaiLeDaiThoiHamTriQ10TheoViec.maNgoaiLePhoChu29Q10).toBe('Q10:PHO_CHU_29');
+    expect(q.ngoaiLeDaiThoiHamTriQ10TheoViec.baNgoaiLeTuBaiQ5Q4).toEqual(['四廢']);
+    expect(q.ngoaiLeDaiThoiHamTriQ10TheoViec.ketQuaNguonNgayPC29).toBe('KHOP_DIEU_KIEN');
+    expect(q.ngoaiLeDaiThoiHamTriQ10TheoViec.duocBoRiengKyDaiThoiHamTriQ11).toBe(false);
     expect(q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyNguonQ11DaKhop.map((x) => x.chuHan)).toEqual([
       '大時',
       '四廢',
     ]);
-    expect(q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyBoRiengTheoQ10.map((x) => x.chuHan)).toEqual([
-      '大時',
-    ]);
+    expect(q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyBoRiengTheoQ10.map((x) => x.chuHan)).toEqual([]);
     expect(
       q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyConSauRiengNgoaiLeKiepSat.map((x) => x.chuHan),
-    ).toEqual(['四廢']);
+    ).toEqual(['大時', '四廢']);
+  });
+  it('01/06 and 10/11/2026: 嵗薄 Q4 overrides otherwise waived Q5 官日 / 大時, without even a separate 四廢 Ji', () => {
+    for (const date of ['2026-06-01', '2026-11-10']) {
+      const b = day(date);
+      const q = tinhNhanhSauDangGiaDinhQ10TheoNgay(b, 'Q11:SECTION_27');
+      const e = q.ngoaiLeDaiThoiHamTriQ10TheoViec;
+      expect(e.trangThaiNguon).toBe('TRU_NGAY_QUAN_NHAT_BON_THANG_MANH');
+      expect(e.ketQuaQuanNhatQ5).toBe('KHOP_DIEU_KIEN');
+      expect(e.baNgoaiLeTuBaiQ5Q4).toEqual(['嵗薄']);
+      expect(e.ketQuaNguonNgayPC29).toBe('KHOP_DIEU_KIEN');
+      expect(e.duocBoRiengKyDaiThoiHamTriQ11).toBe(false);
+      expect(q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyNguonQ11DaKhop.map((x) => x.chuHan)).toContain(
+        '大時',
+      );
+      expect(
+        q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyBoRiengTheoQ10.map((x) => x.chuHan),
+      ).not.toContain('大時');
+      expect(
+        q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyConSauRiengNgoaiLeKiepSat.map((x) => x.chuHan),
+      ).toContain('大時');
+      expect(q.duocKetLuanNgay).toBe(false);
+    }
   });
   it('2026-01-08 Sửu/Chấp has Lục Hại but no two 德 Q5: no Q10 大時 waiver', () => {
     const b = day('2026-01-08'),

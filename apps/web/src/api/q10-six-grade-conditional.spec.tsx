@@ -275,6 +275,10 @@ const valid: PhepCanSauDangGiaDinhQ10Api = {
     nguyetDucQ5: 'KHONG_KHOP_DIEU_KIEN',
     coMotTrongHaiDucQ5Khop: false,
     trangThaiNguon: 'KHONG_THUOC_NHOM_GIAM_KY_THEO_Q10',
+    maNgoaiLePhoChu29Q10: 'Q10:PHO_CHU_29',
+    baNgoaiLeTuBaiQ5Q4: [],
+    ketQuaNguonNgayPC29: 'KHONG_KHOP_DIEU_KIEN',
+    duocBoDaiThoiKhiGapPC29: false,
     ketQuaKyGocQ11: 'KHONG_CO_LA_KY_DAI_THOI',
     phepDieuChinh: 'KHONG_DU_DIEU_KIEN_BO_KY',
     duocBoRiengKyDaiThoiHamTriQ11: false,
@@ -1630,6 +1634,20 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
     const html = renderToStaticMarkup(<ChungCuPhepCanSauDangQ10TheoViec chungCu={q} />);
     expect(html).toContain('Đại Thời / Hàm Trì');
     expect(html).toContain('大時');
+    // Hostile / stale source payload: never delete DaiThoi when Q10 PC29 has
+    // source-certified 四廢 or 嵗薄. The original source ledger must agree too.
+    const forgedPC29 = structuredClone(q);
+    Object.assign(forgedPC29.ngoaiLeDaiThoiHamTriQ10TheoViec, {
+      baNgoaiLeTuBaiQ5Q4: ['四廢'],
+      ketQuaNguonNgayPC29: 'KHOP_DIEU_KIEN',
+    });
+    expect(check(forgedPC29)).toBe(false);
+    const mismatchedPC29 = structuredClone(q);
+    Object.assign(mismatchedPC29.ngoaiLeDaiThoiHamTriQ10TheoViec, {
+      baNgoaiLeTuBaiQ5Q4: ['嵗薄'],
+      ketQuaNguonNgayPC29: 'KHONG_KHOP_DIEU_KIEN',
+    });
+    expect(check(mismatchedPC29)).toBe(false);
     const wrongQuan = structuredClone(q);
     wrongQuan.ngoaiLeDaiThoiHamTriQ10TheoViec.ketQuaQuanNhatQ5 = 'KHONG_KHOP_DIEU_KIEN';
     expect(check(wrongQuan)).toBe(false);

@@ -157,9 +157,14 @@ Khi merge thay đổi capability: cập nhật ngay **một** file status này (
 ## 26. Q10 Đại Thời / Hàm Trì: Quan Nhật gốc Q5, Lục Hợp và ngoại lệ quân sự (02/12/2026)
 
 - Hán WYG_010-52a..53b, Việt Tập I in 811–812/PDF818–819: Đại Thời/Đại Bại Kị **大時** ở các việc chung, đồng vị trí Q4 với **Hàm Trì 咸池** nhưng riêng đánh cá/đi thuyền Q11 §§66/67. Dần/Thân/Tị/Hợi **Trực Trừ + Quan Nhật hiệu đính Q5** hoặc Thìn/Tuất **Trực Chấp + Lục Hợp Q4**: ngoài quân sự §§20–22 được bỏ riêng lá Kị gốc không cần Đức. Sửu/Mùi Chấp + Lục Hại chỉ được bỏ khi gặp một trong hai Đức; nhóm Tý/Ngọ/Mão/Dậu Thu **không được biến cơ chế Phô chú trung hòa thành phép xóa Kị**.
-- **10/02/2026** §27/36 **大時** và §66/67 **咸池** được bỏ riêng, quân sự vẫn giữ. **17/04/2026** §27 bỏ **大時**, giữ **四廢**; **08/01/2026** Sửu/Chấp gặp Lục Hại nhưng thiếu hai Đức, giữ **大時**. API/UI dùng cùng sổ Q10/Q11, ngày/giờ cuối cùng chưa được chọn. Xem research/q10-dai-thoi-ham-tri-original-ji-waiver.md.
+- **10/02/2026** §27/36 **大時** và §66/67 **咸池** được bỏ riêng, quân sự vẫn giữ. **17/04/2026** §27 có **四廢**, do ưu tiên khoản Phô chú **29** giữ nguyên **大時 và 四廢**, KHÔNG được bỏ 大時; **08/01/2026** Sửu/Chấp gặp Lục Hại nhưng thiếu hai Đức, giữ **大時**. API/UI dùng cùng sổ Q10/Q11, ngày/giờ cuối cùng chưa được chọn. Xem research/q10-dai-thoi-ham-tri-original-ji-waiver.md.
 
 ## 27. Q10 Tử Khí bốn Đức, tháng Thìn/Tuất gặp Nguyệt Yếm vẫn Kị (02/12/2026)
 
 - Đối chiếu chính **Hán WYG_010-55a..56a** và **Việt Tập I in tr.814/PDF821**: chỉ bốn Đức 天徳, 月徳, 天徳合, 月徳合 có thể hóa giải riêng lá Kị **死氣** trong công việc khác quân sự và chữa bệnh. Thiên Xá/Thiên Nguyện không thay Đức. **Thìn/Tuất gặp 月厭**, dù có Đức **vẫn Kị**, không xóa bất kỳ lá Kị Q11 nào; nguồn Đức Hợp Q5 và Nguyệt Yếm Q11 §9 đều đối chéo cùng ngày.
 - Ngày thực **31/01/2026 §32 Giải trừ** có Thiên Đức Hợp + Nguyệt Đức Hợp, Q11 gốc Kị 死氣; Q10 cho bỏ riêng 死氣. Cùng ngày các mục quân sự/y tế giữ nguyên. **28/04/2026 §32** có cả Thiên Đức/Nguyệt Đức và Nguyệt Yếm, giữ **月厭** và **死氣**. Nối cùng sổ Kị Q10/Q11, API/UI ba đường, vẫn không công bố ngày/giờ tốt. Xem research/q10-tu-khi-four-virtues-yem-waiver.md.
+
+## 28. Sửa ưu tiên PC29 Tứ Phế/Tuế Bạc/Trục Trận trước khi hóa giải Đại Thời (02/12/2026)
+
+- Hán Q10 WYG_010-76b, khoản Phô chú **29**: `凡天吏大時不以死敗論者遇四廢嵗薄逐陣仍以死敗論`. Điều khoản này ưu tiên hơn ngoại lệ tháng/Trực/Quan Nhật/Lục Hợp của 大時 ở WYG_010-52a..53b. Dùng nguồn Q5 `四廢` (mùa×CanChi), Q4 `嵗薄/逐陣` (tháng×CanChi), và chứng thư Q11 §9 `四廢` cùng một ngày; nếu một trong ba khớp hoặc giao tiết không khóa thì không xóa `大時/咸池`. Chỉ sửa sổ Kị đúng lá, không tự phán đoán sáu bậc cát–hung.
+- Đính chính lỗi ở commit 3587c05: **17/04/2026, §27 Giá thú** Q11 gốc có `大時` và `四廢`; dù Trực Chấp, Lục Hợp đúng nguồn, nay **giữ cả hai**. Trước khi sửa đã loại sai `大時`. Giao diện và ba API phải phản ánh rõ lý do PC29 chặn.

@@ -77,12 +77,19 @@ export function lapBangKyQ11SauNgoaiLeKiepSatQ10(
       daiThoi.ngayDanSu !== evidence.ngayDanSu ||
       daiThoi.muiGio !== evidence.muiGio ||
       daiThoi.maNguon !== 'Q10:WYG_010-52a..53b' ||
+      daiThoi.maNgoaiLePhoChu29Q10 !== 'Q10:PHO_CHU_29' ||
+      daiThoi.duocBoDaiThoiKhiGapPC29 !== false ||
+      (daiThoi.ketQuaNguonNgayPC29 === 'KHOP_DIEU_KIEN' && !daiThoi.baNgoaiLeTuBaiQ5Q4.length) ||
+      (daiThoi.ketQuaNguonNgayPC29 === 'KHONG_KHOP_DIEU_KIEN' &&
+        daiThoi.baNgoaiLeTuBaiQ5Q4.length !== 0) ||
       daiThoi.duocPhepBoKyKhac !== false ||
       daiThoi.duocPhepPhoChu !== false ||
       daiThoi.duocKetLuanNgay !== false ||
       (daiThoi.duocBoRiengKyDaiThoiHamTriQ11 &&
         (daiThoi.phepDieuChinh !== 'BO_RIENG_DAI_THOI_HAM_TRI' ||
           daiThoi.ketQuaKyGocQ11 !== 'DONG_YEU_TO_KY_KHOP' ||
+          daiThoi.ketQuaNguonNgayPC29 !== 'KHONG_KHOP_DIEU_KIEN' ||
+          daiThoi.baNgoaiLeTuBaiQ5Q4.length !== 0 ||
           ![
             'TRU_NGAY_QUAN_NHAT_BON_THANG_MANH',
             'CHAP_NGAY_LUC_HOP_THANG_THIN_TUAT',

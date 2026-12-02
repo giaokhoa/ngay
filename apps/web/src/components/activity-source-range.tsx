@@ -350,6 +350,14 @@ export function TraChungCuTheoViecTrongKhoang() {
                   </strong>
                 )}
                 {row.chungCuNguon.phepCanSauDangGiaDinhQ10TheoViec?.ngoaiLeDaiThoiHamTriQ10TheoViec
+                  ?.ketQuaKyGocQ11 === 'DONG_YEU_TO_KY_KHOP' &&
+                  row.chungCuNguon.phepCanSauDangGiaDinhQ10TheoViec?.ngoaiLeDaiThoiHamTriQ10TheoViec
+                    ?.ketQuaNguonNgayPC29 === 'KHOP_DIEU_KIEN' && (
+                    <strong>
+                      {' · Q10 khoản 29: Tứ Phế/Tuế Bạc/Trục Trận chặn miễn Kị 大時/咸池.'}
+                    </strong>
+                  )}
+                {row.chungCuNguon.phepCanSauDangGiaDinhQ10TheoViec?.ngoaiLeDaiThoiHamTriQ10TheoViec
                   ?.duocBoRiengKyDaiThoiHamTriQ11 && (
                   <strong>
                     {
@@ -524,6 +532,12 @@ export function TraChungCuTheoViecTrongKhoang() {
                     {' · Q10 bỏ riêng 死氣 theo Đức Q5; Kị khác vẫn giữ, chưa chọn ngày.'}
                   </strong>
                 )}
+                {row.phepCanSauDangGiaDinhQ10TheoViec?.ngoaiLeDaiThoiHamTriQ10TheoViec
+                  ?.ketQuaKyGocQ11 === 'DONG_YEU_TO_KY_KHOP' &&
+                  row.phepCanSauDangGiaDinhQ10TheoViec?.ngoaiLeDaiThoiHamTriQ10TheoViec
+                    ?.ketQuaNguonNgayPC29 === 'KHOP_DIEU_KIEN' && (
+                    <strong>{' · Q10 khoản 29 chặn bỏ 大時/咸池 khi gặp 四廢/嵗薄/逐陣.'}</strong>
+                  )}
                 {row.phepCanSauDangGiaDinhQ10TheoViec?.ngoaiLeDaiThoiHamTriQ10TheoViec
                   ?.duocBoRiengKyDaiThoiHamTriQ11 && (
                   <strong>{' · Q10 bỏ riêng 大時/咸池, chưa đủ chọn ngày.'}</strong>

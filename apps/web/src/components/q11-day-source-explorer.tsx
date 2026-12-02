@@ -293,6 +293,19 @@ export function ChungCuPhepCanSauDangQ10TheoViec({
           cho việc quân sự hoặc chữa bệnh, dù có Đức.
         </p>
       )}
+      {chungCu.ngoaiLeDaiThoiHamTriQ10TheoViec.ketQuaKyGocQ11 === 'DONG_YEU_TO_KY_KHOP' &&
+        chungCu.ngoaiLeDaiThoiHamTriQ10TheoViec.ketQuaNguonNgayPC29 === 'KHOP_DIEU_KIEN' && (
+          <p>
+            <strong>Q10 Phô chú khoản 29:</strong> dù có Quan Nhật/Lục Hợp/Đức, ngày gặp{' '}
+            <span lang="zh-Hant">
+              {chungCu.ngoaiLeDaiThoiHamTriQ10TheoViec.baNgoaiLeTuBaiQ5Q4.join(', ')}
+            </span>
+            , nên vẫn phải luận Tử/Bại theo Hán WYG_010-76b;
+            <strong> không được bỏ Kị </strong>
+            <span lang="zh-Hant">{chungCu.ngoaiLeDaiThoiHamTriQ10TheoViec.chuHanKyNguon}</span>.
+            Không kết luận ngày tốt.
+          </p>
+        )}
       {chungCu.ngoaiLeDaiThoiHamTriQ10TheoViec.duocBoRiengKyDaiThoiHamTriQ11 && (
         <p>
           <strong>Q10 Đại Thời / Hàm Trì:</strong> nguồn Hán WYG_010-52b–53b và Việt Tập I in

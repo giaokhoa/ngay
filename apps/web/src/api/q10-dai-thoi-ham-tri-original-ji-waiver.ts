@@ -25,6 +25,11 @@ export interface NgoaiLeDaiThoiHamTriQ10Api {
     | 'CHAP_NGAY_LUC_HAI_SUU_MUI_KHONG_DUC'
     | 'THU_NGAY_TY_NGO_MAO_DAU_KHONG_DUOC_BO_KY'
     | 'KHONG_THUOC_NHOM_GIAM_KY_THEO_Q10';
+  /** Source month-day Q5 四廢 plus Q4 嵗薄/逐陣, original Q10 PC29 WYG_010-76b. */
+  maNgoaiLePhoChu29Q10: 'Q10:PHO_CHU_29';
+  baNgoaiLeTuBaiQ5Q4: readonly ('四廢' | '嵗薄' | '逐陣')[];
+  ketQuaNguonNgayPC29: 'KHOP_DIEU_KIEN' | 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
+  duocBoDaiThoiKhiGapPC29: false;
   ketQuaKyGocQ11:
     'KHONG_CO_LA_KY_DAI_THOI' | 'DONG_YEU_TO_KY_KHOP' | 'KY_KHONG_KHOP' | 'KY_CHUA_KHOA';
   phepDieuChinh: 'KHONG_DU_DIEU_KIEN_BO_KY' | 'GIU_KY_QUAN_SU' | 'BO_RIENG_DAI_THOI_HAM_TRI';
@@ -49,6 +54,16 @@ export function kiemTraDaiThoiHamTriNguonQ10(
     p.maNguon !== 'Q10:WYG_010-52a..53b' ||
     !Array.isArray(p.trangViet) ||
     p.trangViet.join(',') !== '811,812' ||
+    p.maNgoaiLePhoChu29Q10 !== 'Q10:PHO_CHU_29' ||
+    p.duocBoDaiThoiKhiGapPC29 !== false ||
+    !Array.isArray(p.baNgoaiLeTuBaiQ5Q4) ||
+    !['KHOP_DIEU_KIEN', 'KHONG_KHOP_DIEU_KIEN', 'CHUA_DU_CHUNG_CU'].includes(
+      p.ketQuaNguonNgayPC29,
+    ) ||
+    p.baNgoaiLeTuBaiQ5Q4.some((x) => !['四廢', '嵗薄', '逐陣'].includes(x)) ||
+    new Set(p.baNgoaiLeTuBaiQ5Q4).size !== p.baNgoaiLeTuBaiQ5Q4.length ||
+    (p.ketQuaNguonNgayPC29 === 'KHOP_DIEU_KIEN' && p.baNgoaiLeTuBaiQ5Q4.length === 0) ||
+    (p.ketQuaNguonNgayPC29 === 'KHONG_KHOP_DIEU_KIEN' && p.baNgoaiLeTuBaiQ5Q4.length !== 0) ||
     p.duocPhepBoKyKhac !== false ||
     p.duocPhepPhoChu !== false ||
     p.duocKetLuanNgay !== false ||
@@ -98,7 +113,12 @@ export function kiemTraDaiThoiHamTriNguonQ10(
     'CHAP_NGAY_LUC_HOP_THANG_THIN_TUAT',
     'CHAP_NGAY_LUC_HAI_SUU_MUI_GAP_HAI_DUC',
   ].includes(p.trangThaiNguon);
-  const matched = allowed && p.ketQuaKyGocQ11 === 'DONG_YEU_TO_KY_KHOP' && p.chuHanKyNguon !== null;
+  // Clause 29 controls the subsequent 大時 waiver even for a source-matched
+  // 官日 or 六合, and an UNKNOWN civil-day exception must fail closed.
+  const pc29Clear =
+    p.ketQuaNguonNgayPC29 === 'KHONG_KHOP_DIEU_KIEN' && p.baNgoaiLeTuBaiQ5Q4.length === 0;
+  const matched =
+    pc29Clear && allowed && p.ketQuaKyGocQ11 === 'DONG_YEU_TO_KY_KHOP' && p.chuHanKyNguon !== null;
   const waive = matched && !MILITARY.has(id);
   const result = waive
     ? 'BO_RIENG_DAI_THOI_HAM_TRI'

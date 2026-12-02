@@ -4,6 +4,7 @@ import { MaYeuTo } from '../factors/domain/factor-code';
 import { doiChieuQuanNhatKhongDaoQ5 } from '../factors/q5-official-day-source';
 import { HAN_CORPUS_MANIFEST } from '../sources/han-source-manifest';
 import { layNguyenVanHanMucQ11 } from '../sources/hiep-ky-q11-han-clause-ledger';
+import { doiChieuUngVienNguonPC29PC31TheoNgay } from './q10-pc29-pc31-source-candidates';
 import type { BoChungCuQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
 
 /** Q10 大時(大敗)(咸池) WYG_010-52a..53b, Viet T1 pp811–812.
@@ -36,6 +37,13 @@ export interface NgoaiLeDaiThoiHamTriQ10 {
     | 'CHAP_NGAY_LUC_HAI_SUU_MUI_KHONG_DUC'
     | 'THU_NGAY_TY_NGO_MAO_DAU_KHONG_DUOC_BO_KY'
     | 'KHONG_THUOC_NHOM_GIAM_KY_THEO_Q10';
+  /** Q10 鋪註條例 #29 WYG_010-76b overrides 大時 source Ji exemption
+   * on 四廢/嵗薄/逐陣, not the whole-day six-grade oracle.
+   */
+  maNgoaiLePhoChu29Q10: 'Q10:PHO_CHU_29';
+  baNgoaiLeTuBaiQ5Q4: readonly ('四廢' | '嵗薄' | '逐陣')[];
+  ketQuaNguonNgayPC29: 'KHOP_DIEU_KIEN' | 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
+  duocBoDaiThoiKhiGapPC29: false;
   ketQuaKyGocQ11:
     'KHONG_CO_LA_KY_DAI_THOI' | 'DONG_YEU_TO_KY_KHOP' | 'KY_KHONG_KHOP' | 'KY_CHUA_KHOA';
   phepDieuChinh: 'KHONG_DU_DIEU_KIEN_BO_KY' | 'GIU_KY_QUAN_SU' | 'BO_RIENG_DAI_THOI_HAM_TRI';
@@ -122,7 +130,17 @@ export function apDungDaiThoiHamTriNguonQ10(
     [DiaChi.SUU, DiaChi.MUI].includes(month) &&
     truc === ThapNhiTruc.CHAP &&
     hai === 'KHOP_DIEU_KIEN';
-  const eligible = meng || hopDay || (haiDay && virtue);
+  // Original Q10 PC29 WYG_010-76b: if Q5 四廢 or Q4 嵗薄/逐陣
+  // occurs, even an otherwise exempt 大時 is STILL considered dead/defeated.
+  // Source fact membership only; final whole-day rank remains UNKNOWN.
+  const pc29 = doiChieuUngVienNguonPC29PC31TheoNgay(
+    day.ngayDanSu,
+    month,
+    day.chiNgay,
+    changing,
+  ).pc29;
+  const pc29Blocks = pc29.ketQuaNgoaiLeCaNgay !== 'KHONG_KHOP_DIEU_KIEN';
+  const eligible = (meng || hopDay || (haiDay && virtue)) && !pc29Blocks;
   const sectionJi = cert.cacMenhDeKy.filter((x) => x.chuHan === '大時' || x.chuHan === '咸池');
   if (
     sectionJi.length > 1 ||
@@ -135,6 +153,21 @@ export function apDungDaiThoiHamTriNguonQ10(
   )
     throw new Error('Q10 Đại Thời: nguồn Q11 大時/咸池 bị đánh tráo');
   const raw = sectionJi[0];
+  if (
+    !changing &&
+    raw?.ketQuaDieuKien === 'KHOP_DIEU_KIEN' &&
+    !pc29.haiTienDeTaiGiuaNgay.includes('大時')
+  )
+    throw new Error('Q10 PC29: chứng thư 大時 Q11 trái Q6 cùng ngày');
+  const tuPhe = q9?.cacMenhDeKy.filter((x) => x.chuHan === '四廢') ?? [];
+  if (tuPhe.length !== 1 || tuPhe[0]!.loai !== 'YEU_TO' || tuPhe[0]!.maYeuTo !== MaYeuTo.TU_PHE)
+    throw new Error('Q10 PC29: thiếu lá 四廢 chứng thư Q11 §9');
+  if (
+    !changing &&
+    (tuPhe[0]!.ketQuaDieuKien === 'KHOP_DIEU_KIEN') !== pc29.baNgoaiLeTaiGiuaNgay.includes('四廢')
+  )
+    throw new Error('Q10 PC29: Q5 四廢 và Q11 §9 không khớp');
+
   if (raw && !original.kyHan.includes(raw.chuHan))
     throw new Error('Q10 Đại Thời: chữ Kị Q11 không ở nguyên thư đúng việc');
   const status: NgoaiLeDaiThoiHamTriQ10['ketQuaKyGocQ11'] = !raw
@@ -177,6 +210,10 @@ export function apDungDaiThoiHamTriNguonQ10(
     nguyetDucQ5: nguyet,
     coMotTrongHaiDucQ5Khop: virtue,
     trangThaiNguon: group,
+    maNgoaiLePhoChu29Q10: 'Q10:PHO_CHU_29',
+    baNgoaiLeTuBaiQ5Q4: pc29.baNgoaiLeTaiGiuaNgay,
+    ketQuaNguonNgayPC29: pc29.ketQuaNgoaiLeCaNgay,
+    duocBoDaiThoiKhiGapPC29: false,
     ketQuaKyGocQ11: status,
     phepDieuChinh: !matched
       ? 'KHONG_DU_DIEU_KIEN_BO_KY'
