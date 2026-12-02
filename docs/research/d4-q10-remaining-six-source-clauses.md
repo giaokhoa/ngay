@@ -18,14 +18,14 @@ mệnh đề đã có oracle cát/hung cuối.
 
 ## Sáu khoản và giới hạn biên dịch
 
-| Khoản Q10 | Hán WYG_010 | Việt T1        | Phạm vi nguồn và trở ngại                                                                                                                                          |
-| --------- | ----------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **PC01**  | 73b         | 835            | Tra Nghi/Kị **Q11 theo việc** → cân **cát–hung** → quyết định ghi Nghi/Kị **sau cân**. Không đảo thứ tự hoặc coi một token là phán quyết                           |
-| **PC23**  | 76a         | **Lược khoản** | Cụm Khai thị + lập khế ước (§51/§52) → khai kho xuất hàng (§54); ngoại lệ **專忌** vẫn giữ Kị. Hán không nói đủ AND/OR để chạy; không mượn bản Việt PC22 làm chứng |
-| **PC28**  | 76b         | 837            | 四忌/Tứ Kị và 四窮/Tứ Cùng liên quan **§72 安葬**; 鳴吠 và 鳴吠對 liên quan không chú Nghi **§71 破土, §73 啓攢**; không suy phép tổ hợp hoặc xóa Nghi trên lịch   |
-| **PC29**  | 76b         | 837            | 天吏 và 大時 không phải luôn luận chết/bại, nhưng gặp 四廢, 嵗薄, 逐陣 phải giữ nghĩa; thiếu oracle phân loại, không sửa Kị                                        |
-| **PC30**  | 77a         | 837            | Ngày 嵗薄/逐陣 liên quan phép đối chiếu Kị 月厭; chưa có bảng ngày và thứ tự phép cân để tự xóa Kị                                                                 |
-| **PC31**  | 77a         | 837            | Tám cặp tháng–Can Chi và câu 徳合與赦願所㑹之辰諸事不忌; cần tháng âm và chứng đan xen Đức hợp/Xá/Nguyện theo nguồn, không kết luận “mọi việc không Kị” từ chữ gốc |
+| Khoản Q10 | Hán WYG_010 | Việt T1        | Phạm vi nguồn và trở ngại                                                                                                                                               |
+| --------- | ----------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **PC01**  | 73b         | 835            | Tra Nghi/Kị **Q11 theo việc** → cân **cát–hung** → quyết định ghi Nghi/Kị **sau cân**. Không đảo thứ tự hoặc coi một token là phán quyết                                |
+| **PC23**  | 76a         | **Lược khoản** | Cụm Khai thị + lập khế ước (§51/§52) → khai kho xuất hàng (§54); ngoại lệ **專忌** vẫn giữ Kị. Hán không nói đủ AND/OR để chạy; không mượn bản Việt PC22 làm chứng      |
+| **PC28**  | 76b         | 837            | 四忌/Tứ Kị và 四窮/Tứ Cùng liên quan **§72 安葬**; 鳴吠 và 鳴吠對 liên quan không chú Nghi **§71 破土, §73 啓攢**; không suy phép tổ hợp hoặc xóa Nghi trên lịch        |
+| **PC29**  | 76b         | 837            | 天吏 và 大時 không phải luôn luận chết/bại, nhưng gặp 四廢, 嵗薄, 逐陣 phải giữ nghĩa; thiếu oracle phân loại, không sửa Kị                                             |
+| **PC30**  | 77a         | 837            | **Sai khác Việt–Hán: Hán 月厭 (Nguyệt Yếm), Việt in Nguyệt kiến**. BI_CHAN_NGUON, không có phép xóa Kị (xem [hồ sơ](d4-q10-pc30-bilingual-nguyet-kien-yem-conflict.md)) |
+| **PC31**  | 77a         | 837            | Tám cặp tháng–Can Chi và câu 徳合與赦願所㑹之辰諸事不忌; cần tháng âm và chứng đan xen Đức hợp/Xá/Nguyện theo nguồn, không kết luận “mọi việc không Kị” từ chữ gốc      |
 
 **PC23 nguyên Hán:**
 凡吉凶相抵不註忌開市立劵交易亦不註忌開倉庫出貨財如遇專忌之日則仍註忌.

@@ -42,6 +42,12 @@ describe('Q10 鋪註條例 — inventory exact Việt T1 p835–837 / Hán WYG_0
         expect(muc.thamChieu.map((ref) => ref.loaiNguon)).toEqual(['HAN_BAN']);
         expect(muc.saiKhacIds).toEqual(['Q10_PHO_CHU_PC23_VIET_OMISSION']);
         expect(muc.lyDoChan).toContain('bản Việt Tập I p837 lược');
+      } else if (muc.ma === 'Q10:PHO_CHU_30') {
+        expect(muc.trangThai).toBe('BI_CHAN_NGUON');
+        expect(muc.thamChieu.map((ref) => ref.loaiNguon)).toEqual(['BAN_VIET', 'HAN_BAN']);
+        expect(muc.saiKhacIds).toEqual(['Q10_PHO_CHU_PC30_VIET_NGUYET_KIEN_HAN_NGUYET_YEM']);
+        expect(muc.lyDoChan).toContain('Nguyệt kiến');
+        expect(muc.lyDoChan).toContain('Nguyệt Yếm');
       } else if (muc.ma === 'Q10:PHO_CHU_31') {
         expect(muc.trangThai).toBe('BI_CHAN_NGUON');
         expect(muc.thamChieu.map((x) => x.loaiNguon)).toEqual(['BAN_VIET', 'HAN_BAN']);
@@ -72,6 +78,23 @@ describe('Q10 鋪註條例 — inventory exact Việt T1 p835–837 / Hán WYG_0
     expect(pc23.thamChieu).toHaveLength(1);
     expect(pc23.thamChieu[0]?.ghiChu).toBe('WYG_010-76a');
     expect(kiemTraDanhMucNguonHiepKy([pc23])).toEqual([]);
+  });
+
+  it('PC30 Hán 月厭 is not the Vietnamese p837 Nguyệt kiến; source admission stays blocked', () => {
+    expect(theoSo(30)).toMatchObject({
+      ma: 'Q10:PHO_CHU_30',
+      so: 30,
+      trangViet: 837,
+      trangHan: ['77a'],
+      saiKhacIds: ['Q10_PHO_CHU_PC30_VIET_NGUYET_KIEN_HAN_NGUYET_YEM'],
+      nguyenVanHan: '凡嵗薄逐陣日所宜事照月厭所忌刪所忌仍從本日',
+    });
+    const source = MUC_NGUON_PHO_CHU_Q10[29]!;
+    expect(source.trangThai).toBe('BI_CHAN_NGUON');
+    expect(source.thamChieu.map((x) => x.loaiNguon)).toEqual(['BAN_VIET', 'HAN_BAN']);
+    expect(source.lyDoChan).toContain('Nguyệt kiến');
+    expect(source.lyDoChan).toContain('Nguyệt Yếm');
+    expect(source.maOracleTests).toBeUndefined();
   });
 
   it('không làm mất hai ngoại lệ giữ Kị sau khi cát thắng hoặc cân bằng', () => {

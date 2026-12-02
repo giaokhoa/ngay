@@ -5,7 +5,7 @@
 ## Chứng cứ phân tầng
 
 - **PC29, Hán 76b / Việt Tập I p837:** `凡天吏大時不以死敗論者遇四廢嵗薄逐陣仍以死敗論`. Có các danh từ Thiên Lại, Đại Thời, Tứ Phế, Tuế Bạc, Trục Trận; **không** thể suy rằng một yếu tố riêng đủ đổi phân loại tử/bại. Không có đầu ra phán Kị.
-- **PC30, Hán 77a / Việt Tập I p837:** `凡嵗薄逐陣日所宜事照月厭所忌刪所忌仍從本日`. Bảng Q4 `NGAY_TUE_BAC_TRUC_TRAN_Q4` (WYG_010-48b) có **8 tổ hợp** chi tháng theo tiết khí × Can Chi ngày. Bộ so khớp thuần túy chỉ phát hiện hàng nguồn **tại giữa ngày**; gặp tiết khí đổi tháng không chứng nhận cả ngày. Không xóa Kị.
+- **PC30, Hán 77a / Việt Tập I p837 — HAI CHỨNG BẢN KHÁC TÊN Kị:** Hán 月厭 Nguyệt Yếm, Việt **Nguyệt kiến** theo ảnh, xem [hồ sơ](d4-q10-pc30-bilingual-nguyet-kien-yem-conflict.md). Registry BI_CHAN_NGUON. Câu Hán ghim: `凡嵗薄逐陣日所宜事照月厭所忌刪所忌仍從本日`. Bảng Q4 `NGAY_TUE_BAC_TRUC_TRAN_Q4` (WYG_010-48b) có **8 tổ hợp** chi tháng theo tiết khí × Can Chi ngày. Bộ so khớp thuần túy chỉ phát hiện hàng nguồn **tại giữa ngày**; gặp tiết khí đổi tháng không chứng nhận cả ngày. Không xóa Kị.
 - **PC31, Hán 77a / Việt Tập I p837:** `二月甲戌四月丙申六月甲子七月戊申八月庚辰九月辛夘十月甲子十二月甲子徳合與赦願所㑹之辰諸事不忌`. Tách giữ nguyên **tám cụm**, kể cả chữ gốc `夘` và ba lần `甲子`. Chỉ đối chiếu **Can Chi ngày**; kết quả có thể chứa nhiều _tháng ứng viên_, không phải kết luận trùng ngày gốc. Không cấp quyền “mọi việc không Kị”.
 
 ## Lý do chưa thể kết luận

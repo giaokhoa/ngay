@@ -4,13 +4,16 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   layNguyenVanHanQ10,
   HAN_PC23_NGUYEN_THU_GOC,
+  HAN_PC30_NGUYEN_THU_GOC,
   HAN_PC31_NGUYEN_THU_GOC,
   kiemTraSaiKhacPhoChuPC23,
+  kiemTraSaiKhacPhoChuPC30,
   kiemTraSaiKhacPhoChuPC31,
 } from '../api/book';
 import {
   TraNguyenVanHanQ10,
   ChungCuSaiKhacPhoChuPC23,
+  ChungCuSaiKhacPhoChuPC30,
   ChungCuSaiKhacPhoChuPC31,
 } from './q10-han-source-explorer';
 
@@ -26,6 +29,22 @@ const pc23Discrepancy = {
   trangInVietDaKhaoSat: [836, 837],
   trangPdfVietDaKhaoSat: [843, 844],
   chinhSach: 'KHONG_KICH_HOAT_PC23_KHI_CHUA_CO_ORACLE',
+  duocPhepPhoChu: false,
+  duocKetLuanNgay: false,
+} as const;
+
+const pc30Discrepancy = {
+  ma: 'Q10_PHO_CHU_PC30_VIET_NGUYET_KIEN_HAN_NGUYET_YEM',
+  loai: 'VIET_HAN_NOI_DUNG',
+  quyen: 10,
+  anchorHan: 'KR3g0051_WYG_010-77a',
+  banViet: 'IN_NGUYET_KIEN_KHONG_PHAI_NGUYET_YEM',
+  tenKyViet: 'Nguyệt kiến',
+  tenKyHan: '月厭',
+  tapVietKhaoSat: 1,
+  trangInVietDaKhaoSat: [837],
+  trangPdfVietDaKhaoSat: [844],
+  chinhSach: 'GIU_SAI_KHAC_PC30_KHONG_XOA_KY',
   duocPhepPhoChu: false,
   duocKetLuanNgay: false,
 } as const;
@@ -51,15 +70,27 @@ const original = (id: string) => ({
   quyen: 10,
   maKhoan: id,
   so: Number(id.slice(-2)),
-  trangHan: [id.endsWith('31') ? 'WYG_010-77a' : 'WYG_010-76a'],
-  nguyenVanHan: id.endsWith('31') ? HAN_PC31_NGUYEN_THU_GOC : HAN_PC23_NGUYEN_THU_GOC,
+  trangHan: [id.endsWith('31') || id.endsWith('30') ? 'WYG_010-77a' : 'WYG_010-76a'],
+  nguyenVanHan: id.endsWith('31')
+    ? HAN_PC31_NGUYEN_THU_GOC
+    : id.endsWith('30')
+      ? HAN_PC30_NGUYEN_THU_GOC
+      : HAN_PC23_NGUYEN_THU_GOC,
   trangVietDinhVi: id.endsWith('23') ? null : 837,
   tinhTrangBanViet: id.endsWith('23')
     ? 'BI_LUOC_KHOAN_PC23'
-    : id.endsWith('31')
-      ? 'BI_LUOC_CAP_THANG_BAY_PC31'
-      : 'DA_DINH_VI_CHUA_DU_ORACLE',
-  chiTietSaiKhac: id.endsWith('23') ? pc23Discrepancy : id.endsWith('31') ? pc31Discrepancy : null,
+    : id.endsWith('30')
+      ? 'KHAC_DANH_XUNG_NGUYET_KIEN_NGUYET_YEM_PC30'
+      : id.endsWith('31')
+        ? 'BI_LUOC_CAP_THANG_BAY_PC31'
+        : 'DA_DINH_VI_CHUA_DU_ORACLE',
+  chiTietSaiKhac: id.endsWith('23')
+    ? pc23Discrepancy
+    : id.endsWith('30')
+      ? pc30Discrepancy
+      : id.endsWith('31')
+        ? pc31Discrepancy
+        : null,
   phamVi: 'NGUYEN_VAN_HAN_Q10_CHUA_ORACLE_PHO_CHU_31_KHOAN',
   duocPhepPhoChu: false,
   duocKetLuanNgay: false,
@@ -71,6 +102,7 @@ describe('D8 original Hán 31 Q10 clauses: ONE source reader, no 31 date engines
     expect(html).toContain('Đọc nguyên văn 31 khoản Phô chú Quyển 10');
     expect(html).toContain('Chọn một trong 31 khoản');
     expect(html).toContain('Khoản 23 · Thiếu câu Việt');
+    expect(html).toContain('Khoản 30 · Việt Nguyệt Kiến / Hán Nguyệt Yếm');
     expect(html).toContain('Khoản 31 · Việt thiếu tháng bảy');
     expect(html.match(/<option/g)).toHaveLength(32);
     expect(html).not.toContain('type="date"');
@@ -126,6 +158,57 @@ describe('D8 original Hán 31 Q10 clauses: ONE source reader, no 31 date engines
       fetcher.mockResolvedValueOnce({ ok: true, json: async () => fake });
       await expect(layNguyenVanHanQ10('Q10:PHO_CHU_23')).rejects.toThrow('chưa phô chú');
     }
+  });
+});
+
+describe('D8 Q10 PC30 bilingual conflict 月厭 vs Nguyệt kiến, anti-forgery and no Ji waiver', () => {
+  it('exact original Hán and book source conflict accepted in existing API reader', async () => {
+    const fetcher = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => original('Q10:PHO_CHU_30'),
+    });
+    vi.stubGlobal('fetch', fetcher);
+    const got = await layNguyenVanHanQ10('Q10:PHO_CHU_30');
+    expect(got.nguyenVanHan).toBe(HAN_PC30_NGUYEN_THU_GOC);
+    expect(got.tinhTrangBanViet).toBe('KHAC_DANH_XUNG_NGUYET_KIEN_NGUYET_YEM_PC30');
+    expect(got.chiTietSaiKhac).toEqual(pc30Discrepancy);
+    expect(kiemTraSaiKhacPhoChuPC30(got.chiTietSaiKhac)).toBe(true);
+    expect(got.duocPhepPhoChu).toBe(false);
+    expect(got.duocKetLuanNgay).toBe(false);
+  });
+
+  it('forged Vietnamese agreement, swapped glyphs, fake source or Ji waiver are rejected', async () => {
+    const fetcher = vi.fn();
+    vi.stubGlobal('fetch', fetcher);
+    const good = original('Q10:PHO_CHU_30');
+    const fakes = [
+      { ...good, chiTietSaiKhac: null },
+      { ...good, chiTietSaiKhac: { ...pc30Discrepancy, tenKyViet: 'Nguyệt yếm' } },
+      { ...good, chiTietSaiKhac: { ...pc30Discrepancy, tenKyHan: '月建' } },
+      { ...good, chiTietSaiKhac: { ...pc30Discrepancy, chinhSach: 'DUOC_XOA_KY' } },
+      { ...good, chiTietSaiKhac: { ...pc30Discrepancy, trangPdfVietDaKhaoSat: [843] } },
+      { ...good, chiTietSaiKhac: { ...pc30Discrepancy, duocPhepPhoChu: true } },
+      { ...good, chiTietSaiKhac: { ...pc30Discrepancy, duocKetLuanNgay: true } },
+      { ...good, tinhTrangBanViet: 'DA_DINH_VI_CHUA_DU_ORACLE' },
+      { ...good, nguyenVanHan: HAN_PC30_NGUYEN_THU_GOC.replace('月厭', '月建') },
+      { ...good, duocPhepPhoChu: true },
+      { ...good, duocKetLuanNgay: true },
+    ];
+    for (const fake of fakes) {
+      fetcher.mockResolvedValueOnce({ ok: true, json: async () => fake });
+      await expect(layNguyenVanHanQ10('Q10:PHO_CHU_30')).rejects.toThrow('chưa phô chú');
+    }
+  });
+
+  it('renders both distinct factors and explicit no-day/no-Ji-waiver', () => {
+    const html = renderToStaticMarkup(<ChungCuSaiKhacPhoChuPC30 saiKhac={pc30Discrepancy} />);
+    expect(html).toContain('Nguyệt Kiến không phải Nguyệt Yếm');
+    expect(html).toContain('月厭');
+    expect(html).toContain('Nguyệt kiến');
+    expect(html).toContain('837');
+    expect(html).toContain('844');
+    expect(html).toContain('không dùng PC30 để xóa Kị hoặc kết luận ngày');
+    expect(html).not.toContain('Ngày tốt');
   });
 });
 

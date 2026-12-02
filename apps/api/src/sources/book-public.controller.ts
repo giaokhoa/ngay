@@ -134,6 +134,25 @@ export class SachHiepKyController {
     if (!goc || goc.ma !== dieule.ma) throw new Error('Nguồn Phô chú Q10 không khớp registry');
     const thieuBanViet = dieule.banDichViet === 'BI_LUOC_KHOAN';
     const thieuCapPC31 = dieule.so === 31;
+    const khacDanhXungPC30 = dieule.so === 30;
+    const saiKhacPC30 = khacDanhXungPC30
+      ? laySaiKhacNguonHan('Q10_PHO_CHU_PC30_VIET_NGUYET_KIEN_HAN_NGUYET_YEM')
+      : undefined;
+    if (
+      khacDanhXungPC30 &&
+      (!saiKhacPC30 ||
+        saiKhacPC30.loai !== 'VIET_HAN_NOI_DUNG' ||
+        saiKhacPC30.quyen !== 10 ||
+        saiKhacPC30.anchorHan !== 'KR3g0051_WYG_010-77a' ||
+        dieule.saiKhacIds?.length !== 1 ||
+        dieule.saiKhacIds[0] !== saiKhacPC30.ma ||
+        goc.trangThai !== 'BI_CHAN_NGUON' ||
+        goc.saiKhacIds?.[0] !== saiKhacPC30.ma ||
+        dieule.nguyenVanHan !== '凡嵗薄逐陣日所宜事照月厭所忌刪所忌仍從本日' ||
+        dieule.trangViet !== 837 ||
+        dieule.trangHan.join(',') !== '77a')
+    )
+      throw new Error('Q10 PC30 mất cổng sai khác Nguyệt kiến (Việt) / 月厭 (Hán)');
     const saiKhacPC31 = thieuCapPC31
       ? laySaiKhacNguonHan('Q10_PHO_CHU_PC31_VIET_THIEU_THANG_BAY_MAU_THAN')
       : undefined;
@@ -182,9 +201,11 @@ export class SachHiepKyController {
       trangVietDinhVi: thieuBanViet ? null : dieule.trangViet,
       tinhTrangBanViet: thieuBanViet
         ? ('BI_LUOC_KHOAN_PC23' as const)
-        : thieuCapPC31
-          ? ('BI_LUOC_CAP_THANG_BAY_PC31' as const)
-          : ('DA_DINH_VI_CHUA_DU_ORACLE' as const),
+        : khacDanhXungPC30
+          ? ('KHAC_DANH_XUNG_NGUYET_KIEN_NGUYET_YEM_PC30' as const)
+          : thieuCapPC31
+            ? ('BI_LUOC_CAP_THANG_BAY_PC31' as const)
+            : ('DA_DINH_VI_CHUA_DU_ORACLE' as const),
       // Machine-checkable source discrepancy with NO translated clause.
       // The two pages are lookup anchors only, not a Vietnamese rule ref.
       chiTietSaiKhac: discrepancy
@@ -201,24 +222,40 @@ export class SachHiepKyController {
             duocPhepPhoChu: false as const,
             duocKetLuanNgay: false as const,
           }
-        : saiKhacPC31
+        : saiKhacPC30
           ? {
-              ma: saiKhacPC31.ma,
-              loai: saiKhacPC31.loai,
+              ma: saiKhacPC30.ma,
+              loai: saiKhacPC30.loai,
               quyen: 10 as const,
-              anchorHan: saiKhacPC31.anchorHan,
-              banViet: 'BAY_CAP_THIEU_THANG_BAY_MAU_THAN' as const,
+              anchorHan: saiKhacPC30.anchorHan,
+              banViet: 'IN_NGUYET_KIEN_KHONG_PHAI_NGUYET_YEM' as const,
+              tenKyViet: 'Nguyệt kiến' as const,
+              tenKyHan: '月厭' as const,
               tapVietKhaoSat: 1 as const,
-              trangInVietDaKhaoSat: [837, 838] as const,
-              trangPdfVietDaKhaoSat: [844, 845] as const,
-              capThieuChinhXac: '七月戊申' as const,
-              soCapHan: 8 as const,
-              soCapViet: 7 as const,
-              chinhSach: 'KHONG_TU_THEM_CAP_VIET_HOAC_TUYEN_BO_PHO_CHU_PC31' as const,
+              trangInVietDaKhaoSat: [837] as const,
+              trangPdfVietDaKhaoSat: [844] as const,
+              chinhSach: 'GIU_SAI_KHAC_PC30_KHONG_XOA_KY' as const,
               duocPhepPhoChu: false as const,
               duocKetLuanNgay: false as const,
             }
-          : null,
+          : saiKhacPC31
+            ? {
+                ma: saiKhacPC31.ma,
+                loai: saiKhacPC31.loai,
+                quyen: 10 as const,
+                anchorHan: saiKhacPC31.anchorHan,
+                banViet: 'BAY_CAP_THIEU_THANG_BAY_MAU_THAN' as const,
+                tapVietKhaoSat: 1 as const,
+                trangInVietDaKhaoSat: [837, 838] as const,
+                trangPdfVietDaKhaoSat: [844, 845] as const,
+                capThieuChinhXac: '七月戊申' as const,
+                soCapHan: 8 as const,
+                soCapViet: 7 as const,
+                chinhSach: 'KHONG_TU_THEM_CAP_VIET_HOAC_TUYEN_BO_PHO_CHU_PC31' as const,
+                duocPhepPhoChu: false as const,
+                duocKetLuanNgay: false as const,
+              }
+            : null,
       phamVi: 'NGUYEN_VAN_HAN_Q10_CHUA_ORACLE_PHO_CHU_31_KHOAN' as const,
       duocPhepPhoChu: false as const,
       duocKetLuanNgay: false as const,
