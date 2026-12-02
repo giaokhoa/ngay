@@ -282,11 +282,34 @@ const valid: PhepCanSauDangGiaDinhQ10Api = {
     duocPhepPhoChu: false,
     duocKetLuanNgay: false,
   },
+  ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec: {
+    ngayDanSu: day,
+    muiGio: zone,
+    maMucNguonQ11: id,
+    maNguon: 'Q10:WYG_010-55a..56a',
+    trangViet: [814],
+    chiThangTheoTiet: 'HOI',
+    ducQ5: [
+      { chuHanQ11: '天徳', maYeuToQ5: 'THIEN_DUC', ketQuaNguon: 'KHONG_KHOP_DIEU_KIEN' },
+      { chuHanQ11: '月徳', maYeuToQ5: 'NGUYET_DUC', ketQuaNguon: 'KHONG_KHOP_DIEU_KIEN' },
+      { chuHanQ11: '天徳合', maYeuToQ5: 'THIEN_DUC_HOP', ketQuaNguon: 'KHONG_KHOP_DIEU_KIEN' },
+      { chuHanQ11: '月徳合', maYeuToQ5: 'NGUYET_DUC_HOP', ketQuaNguon: 'KHONG_KHOP_DIEU_KIEN' },
+    ],
+    coBonDucNguonKhop: false,
+    ketQuaNguyetYemQ11: 'KHONG_KHOP_DIEU_KIEN',
+    trangThaiNgoaiLe: 'KHONG_PHAM_NGUYET_YEM_THEO_Q10',
+    ketQuaKyTuKhiQ11: 'MUC_KHONG_CO_KY_TU_KHI',
+    phepDieuChinh: 'KHONG_DU_CAN_CU_BO_KY',
+    duocBoRiengKyTuKhiQ11: false,
+    duocPhepBoKyKhac: false,
+    duocPhepPhoChu: false,
+    duocKetLuanNgay: false,
+  },
   bangKyQ11SauNgoaiLeKiepSatQ10: {
     ngayDanSu: day,
     muiGio: zone,
     maMucNguonQ11: id,
-    maNguon: 'Q10:WYG_010-39a..53b+Q11:ORIGINAL_JI',
+    maNguon: 'Q10:WYG_010-39a..56a+Q11:ORIGINAL_JI',
     soMenhDeKyGocQ11: 3,
     cacKyNguonQ11DaKhop: [
       { thuTuMenhDeKyQ11: 0, chuHan: '劫煞', loaiNguonQ11: 'YEU_TO', maYeuToQ11: 'KIEP_SAT' },
@@ -424,6 +447,12 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
         chiThangTheoTiet: 'NGO',
         trucTaiGiuaNgay: 'THU',
       },
+      ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec: {
+        ...valid.ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec,
+        ngayDanSu: '2028-07-05',
+        maMucNguonQ11: id,
+        chiThangTheoTiet: 'NGO',
+      },
       ngoaiLeDaiThoiHamTriQ10TheoViec: {
         ...valid.ngoaiLeDaiThoiHamTriQ10TheoViec,
         ngayDanSu: '2028-07-05',
@@ -533,6 +562,12 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
         maMucNguonQ11: ritId,
         chiThangTheoTiet: 'THAN',
         trucTaiGiuaNgay: 'MAN',
+      },
+      ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec: {
+        ...valid.ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec,
+        ngayDanSu: ritDay,
+        maMucNguonQ11: ritId,
+        chiThangTheoTiet: 'THAN',
       },
       ngoaiLeDaiThoiHamTriQ10TheoViec: {
         ...valid.ngoaiLeDaiThoiHamTriQ10TheoViec,
@@ -674,6 +709,12 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
         maMucNguonQ11: bloodUse,
         chiThangTheoTiet: 'MAO',
         trucTaiGiuaNgay: 'BE',
+      },
+      ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec: {
+        ...valid.ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec,
+        ngayDanSu: bloodDate,
+        maMucNguonQ11: bloodUse,
+        chiThangTheoTiet: 'MAO',
       },
       ngoaiLeDaiThoiHamTriQ10TheoViec: {
         ...valid.ngoaiLeDaiThoiHamTriQ10TheoViec,
@@ -817,6 +858,12 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
         chiThangTheoTiet: 'DAN',
         trucTaiGiuaNgay: 'THU',
       },
+      ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec: {
+        ...valid.ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec,
+        ngayDanSu: iso,
+        maMucNguonQ11: use,
+        chiThangTheoTiet: 'DAN',
+      },
       ngoaiLeDaiThoiHamTriQ10TheoViec: {
         ...valid.ngoaiLeDaiThoiHamTriQ10TheoViec,
         ngayDanSu: iso,
@@ -919,6 +966,10 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
         ...trade.ngoaiLeNguyetHinhTiBinhQ10TheoViec,
         maMucNguonQ11: militaryUse,
       },
+      ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec: {
+        ...trade.ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec,
+        maMucNguonQ11: militaryUse,
+      },
       ngoaiLeDaiThoiHamTriQ10TheoViec: {
         ...trade.ngoaiLeDaiThoiHamTriQ10TheoViec,
         maMucNguonQ11: militaryUse,
@@ -987,6 +1038,12 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
         maMucNguonQ11: id,
         chiThangTheoTiet: 'DAN',
         trucTaiGiuaNgay: 'KHAI',
+      },
+      ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec: {
+        ...valid.ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec,
+        ngayDanSu: iso,
+        maMucNguonQ11: id,
+        chiThangTheoTiet: 'DAN',
       },
       ngoaiLeDaiThoiHamTriQ10TheoViec: {
         ...valid.ngoaiLeDaiThoiHamTriQ10TheoViec,
@@ -1089,6 +1146,10 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
         ...trade.ngoaiLeNguyetHinhTiBinhQ10TheoViec,
         maMucNguonQ11: armyUse,
       },
+      ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec: {
+        ...trade.ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec,
+        maMucNguonQ11: armyUse,
+      },
       ngoaiLeDaiThoiHamTriQ10TheoViec: {
         ...trade.ngoaiLeDaiThoiHamTriQ10TheoViec,
         maMucNguonQ11: armyUse,
@@ -1147,6 +1208,12 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
         maMucNguonQ11: id,
         chiThangTheoTiet: 'DAU',
         trucTaiGiuaNgay: 'NGUY',
+      },
+      ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec: {
+        ...valid.ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec,
+        ngayDanSu: iso,
+        maMucNguonQ11: id,
+        chiThangTheoTiet: 'DAU',
       },
       ngoaiLeDaiThoiHamTriQ10TheoViec: {
         ...valid.ngoaiLeDaiThoiHamTriQ10TheoViec,
@@ -1242,6 +1309,10 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
         ...q.ngoaiLeNguyetHinhTiBinhQ10TheoViec,
         maMucNguonQ11: armyUse,
       },
+      ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec: {
+        ...q.ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec,
+        maMucNguonQ11: armyUse,
+      },
       ngoaiLeDaiThoiHamTriQ10TheoViec: {
         ...q.ngoaiLeDaiThoiHamTriQ10TheoViec,
         maMucNguonQ11: armyUse,
@@ -1305,6 +1376,7 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
       q.ngoaiLeNguyetHaiHaiDucQ10TheoViec,
       q.ngoaiLeYemDoiChieuDieuQ10TheoViec,
       q.ngoaiLeDaiThoiHamTriQ10TheoViec,
+      q.ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec,
     ])
       Object.assign(x, { ngayDanSu: iso, chiThangTheoTiet: 'MAO', trucTaiGiuaNgay: 'TRU' });
     Object.assign(q.ngoaiLeTaiSatDucQ10TheoViec, {
@@ -1357,6 +1429,7 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
       military.ngoaiLeNguyetHaiHaiDucQ10TheoViec,
       military.ngoaiLeYemDoiChieuDieuQ10TheoViec,
       military.ngoaiLeDaiThoiHamTriQ10TheoViec,
+      military.ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec,
       military.bangKyQ11SauNgoaiLeKiepSatQ10,
     ])
       Object.assign(x, { maMucNguonQ11: armyUse });
@@ -1398,6 +1471,7 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
       q.ngoaiLeNguyetHaiHaiDucQ10TheoViec,
       q.ngoaiLeYemDoiChieuDieuQ10TheoViec,
       q.ngoaiLeDaiThoiHamTriQ10TheoViec,
+      q.ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec,
     ])
       Object.assign(cert, { ngayDanSu: date, maMucNguonQ11: marriageUse, chiThangTheoTiet: 'MAO' });
     Object.assign(q.ngoaiLeTaiSatDucQ10TheoViec, {
@@ -1456,6 +1530,7 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
       fish.ngoaiLeNguyetHaiHaiDucQ10TheoViec,
       fish.ngoaiLeYemDoiChieuDieuQ10TheoViec,
       fish.ngoaiLeDaiThoiHamTriQ10TheoViec,
+      fish.ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec,
       fish.bangKyQ11SauNgoaiLeKiepSatQ10,
     ])
       Object.assign(cert, { maMucNguonQ11: fishId });
@@ -1514,6 +1589,7 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
       q.ngoaiLeNguyetHaiHaiDucQ10TheoViec,
       q.ngoaiLeYemDoiChieuDieuQ10TheoViec,
       q.ngoaiLeDaiThoiHamTriQ10TheoViec,
+      q.ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec,
       q.bangKyQ11SauNgoaiLeKiepSatQ10,
     ])
       Object.assign(cert, {
@@ -1571,6 +1647,7 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
       fish.ngoaiLeNguyetHaiHaiDucQ10TheoViec,
       fish.ngoaiLeYemDoiChieuDieuQ10TheoViec,
       fish.ngoaiLeDaiThoiHamTriQ10TheoViec,
+      fish.ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec,
       fish.bangKyQ11SauNgoaiLeKiepSatQ10,
     ])
       Object.assign(cert, { maMucNguonQ11: fishUse });
@@ -1593,6 +1670,72 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
       cacKyConSauRiengNgoaiLeKiepSat: [],
     });
     expect(check(fish, fishUse)).toBe(true);
+  });
+
+  it('31/01/2026 §32 Q10 死氣: source Q5 two Đức Hợp waive only original Death Qi Ji', () => {
+    const iso = '2026-01-31',
+      use = 'Q11:SECTION_32';
+    const q = structuredClone(valid);
+    Object.assign(q, { ngayDanSu: iso, maMucNguonQ11: use, soMenhDeKyNguonKhop: 1 });
+    for (const branch of q.cacNhanhGiaDinh) Object.assign(branch, { soMenhDeKyGocKhop: 1 });
+    for (const source of [
+      q.loaiTru,
+      q.thuNhatChuDaoTheoViec,
+      q.manNhatChuDaoTheoViec,
+      q.beNhatChuDaoTheoViec,
+      q.ngoaiLeKyKiepSatThuQ10TheoViec,
+      q.ngoaiLeTaiSatDucQ10TheoViec,
+      q.ngoaiLeNguyetSatDucNguyenQ10TheoViec,
+      q.ngoaiLeNguyetHinhTiBinhQ10TheoViec,
+      q.ngoaiLeNguyetHaiHaiDucQ10TheoViec,
+      q.ngoaiLeYemDoiChieuDieuQ10TheoViec,
+      q.ngoaiLeDaiThoiHamTriQ10TheoViec,
+      q.ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec,
+      q.bangKyQ11SauNgoaiLeKiepSatQ10,
+    ])
+      Object.assign(source, { ngayDanSu: iso, maMucNguonQ11: use, chiThangTheoTiet: 'SUU' });
+    Object.assign(q.ngoaiLeTaiSatDucQ10TheoViec, {
+      trangThaiNgay: 'KHONG_THUOC_KHAI_HAY_MAN_THEO_THANG',
+    });
+    Object.assign(q.ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec, {
+      ducQ5: q.ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec.ducQ5.map((x) => ({
+        ...x,
+        ketQuaNguon: ['天徳合', '月徳合'].includes(x.chuHanQ11)
+          ? 'KHOP_DIEU_KIEN'
+          : 'KHONG_KHOP_DIEU_KIEN',
+      })),
+      coBonDucNguonKhop: true,
+      ketQuaKyTuKhiQ11: 'TU_KHI_KHOP_GOC',
+      phepDieuChinh: 'BO_RIENG_KY_TU_KHI',
+      duocBoRiengKyTuKhiQ11: true,
+    });
+    const ji = {
+      thuTuMenhDeKyQ11: 0,
+      chuHan: '死氣',
+      loaiNguonQ11: 'YEU_TO',
+      maYeuToQ11: 'TU_KHI',
+    };
+    Object.assign(q.bangKyQ11SauNgoaiLeKiepSatQ10, {
+      cacKyNguonQ11DaKhop: [ji],
+      cacKyBoRiengTheoQ10: [ji],
+      cacKyConSauRiengNgoaiLeKiepSat: [],
+      soKyKhopGocQ11: 1,
+      soKyDaBoRiengTheoQ10: 1,
+      soKyKhopConSauRiengNgoaiLeKiepSat: 0,
+    });
+    const check = (row: PhepCanSauDangGiaDinhQ10Api) =>
+      kiemTraPhepCanSauDangGiaDinhQ10TheoViec(row, iso, zone, use);
+    expect(check(q)).toBe(true);
+    const html = renderToStaticMarkup(<ChungCuPhepCanSauDangQ10TheoViec chungCu={q} />);
+    expect(html).toContain('Tử Khí');
+    expect(html).toContain('死氣');
+    expect(html).toContain('天徳合');
+    const forged = structuredClone(q);
+    forged.ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec.coBonDucNguonKhop = false;
+    expect(check(forged)).toBe(false);
+    const falseJi = structuredClone(q);
+    falseJi.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyBoRiengTheoQ10[0]!.maYeuToQ11 = 'NGUYET_YEM';
+    expect(check(falseJi)).toBe(false);
   });
 
   it('source UNKNOWN still remains unknown; no branch can be announced as the actual grade', () => {

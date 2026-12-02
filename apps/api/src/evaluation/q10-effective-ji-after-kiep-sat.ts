@@ -7,6 +7,7 @@ import type { NgoaiLeNguyetHinhTiBinhQ10 } from './q10-nguyet-hinh-ti-binh-virtu
 import type { NgoaiLeNguyetHaiHaiDucQ10 } from './q10-nguyet-hai-hai-duc-source-waiver';
 import type { NgoaiLeYemDoiChieuDieuQ10 } from './q10-yem-doi-chieu-dieu-five-virtues-waiver';
 import type { NgoaiLeDaiThoiHamTriQ10 } from './q10-dai-thoi-ham-tri-original-ji-waiver';
+import type { NgoaiLeTuKhiBonDucNguyetYemQ10 } from './q10-tu-khi-virtue-yem-source-waiver';
 
 /**
  * A REAL source-authorized difference between Q11 RAW matched Ji and
@@ -27,7 +28,7 @@ export interface BangKyQ11SauMotNgoaiLeKiepSatQ10 {
   ngayDanSu: string;
   muiGio: string;
   maMucNguonQ11: string;
-  maNguon: 'Q10:WYG_010-39a..53b+Q11:ORIGINAL_JI';
+  maNguon: 'Q10:WYG_010-39a..56a+Q11:ORIGINAL_JI';
   soMenhDeKyGocQ11: number;
   cacKyNguonQ11DaKhop: readonly DongKySauMotNgoaiLeNguonQ10[];
   cacKyBoRiengTheoQ10: readonly DongKySauMotNgoaiLeNguonQ10[];
@@ -51,7 +52,25 @@ export function lapBangKyQ11SauNgoaiLeKiepSatQ10(
   nguyetHai?: Readonly<NgoaiLeNguyetHaiHaiDucQ10>,
   yemDoi?: Readonly<NgoaiLeYemDoiChieuDieuQ10>,
   daiThoi?: Readonly<NgoaiLeDaiThoiHamTriQ10>,
+  tuKhi?: Readonly<NgoaiLeTuKhiBonDucNguyetYemQ10>,
 ): Readonly<BangKyQ11SauMotNgoaiLeKiepSatQ10> {
+  const nguonTuKhiGia =
+    tuKhi !== undefined &&
+    (tuKhi.maMucNguonQ11 !== evidence.maMucNguonQ11 ||
+      tuKhi.ngayDanSu !== evidence.ngayDanSu ||
+      tuKhi.muiGio !== evidence.muiGio ||
+      tuKhi.maNguon !== 'Q10:WYG_010-55a..56a' ||
+      tuKhi.duocPhepBoKyKhac !== false ||
+      tuKhi.duocPhepPhoChu !== false ||
+      tuKhi.duocKetLuanNgay !== false ||
+      (tuKhi.duocBoRiengKyTuKhiQ11 &&
+        (tuKhi.phepDieuChinh !== 'BO_RIENG_KY_TU_KHI' ||
+          tuKhi.ketQuaKyTuKhiQ11 !== 'TU_KHI_KHOP_GOC' ||
+          !tuKhi.coBonDucNguonKhop ||
+          tuKhi.trangThaiNgoaiLe !== 'KHONG_PHAM_NGUYET_YEM_THEO_Q10' ||
+          ['Q11:SECTION_20', 'Q11:SECTION_21', 'Q11:SECTION_22', 'Q11:SECTION_36'].includes(
+            tuKhi.maMucNguonQ11,
+          ))));
   const nguonDaiThoiGia =
     daiThoi !== undefined &&
     (daiThoi.maMucNguonQ11 !== evidence.maMucNguonQ11 ||
@@ -127,6 +146,7 @@ export function lapBangKyQ11SauNgoaiLeKiepSatQ10(
       (evidence.phepDieuChinh === 'KHONG_CON_KY_BOI_RIENG_KIEP_SAT_CHO_VIEC_NAY') ||
     evidence.kyKiepSatVanGiuTheoQ10 !==
       (evidence.phepDieuChinh === 'GIU_NGUYEN_KY_KIEP_SAT_CHO_QUAN_SU_Y_TE') ||
+    nguonTuKhiGia ||
     nguonDaiThoiGia ||
     nguonYemDoiGia ||
     nguonHaiGia ||
@@ -241,6 +261,11 @@ export function lapBangKyQ11SauNgoaiLeKiepSatQ10(
   );
   if (daiThoi?.duocBoRiengKyDaiThoiHamTriQ11 && matchedDaiThoi.length !== 1)
     throw new Error('Q10: không thể bỏ 大時/咸池 khi thiếu đúng lá Kị Q11 nguồn');
+  const matchedTuKhi = positive.filter(
+    (r) => r.chuHan === '死氣' && r.loaiNguonQ11 === 'YEU_TO' && r.maYeuToQ11 === MaYeuTo.TU_KHI,
+  );
+  if (tuKhi?.duocBoRiengKyTuKhiQ11 && matchedTuKhi.length !== 1)
+    throw new Error('Q10: không thể bỏ 死氣 khi thiếu lá Kị Tử Khí gốc Q11');
   const removed = [
     ...(evidence.duocBoRiengKyKiepSatQ11 ? matchedKiEp : []),
     ...(evidence.duocBoRiengKyThuNhatQ11 ? matchedThu : []),
@@ -250,6 +275,7 @@ export function lapBangKyQ11SauNgoaiLeKiepSatQ10(
     ...(nguyetHai?.duocBoRiengKyNguyetHaiQ11 ? matchedHai : []),
     ...(yemDoi?.duocBoRiengKyYemDoiChieuDieuQ11 ? matchingYem : []),
     ...(daiThoi?.duocBoRiengKyDaiThoiHamTriQ11 ? matchedDaiThoi : []),
+    ...(tuKhi?.duocBoRiengKyTuKhiQ11 ? matchedTuKhi : []),
   ].sort((a, b) => a.thuTuMenhDeKyQ11 - b.thuTuMenhDeKyQ11);
   const retained = positive.filter(
     (r) => !removed.some((x) => x.thuTuMenhDeKyQ11 === r.thuTuMenhDeKyQ11),
@@ -266,7 +292,7 @@ export function lapBangKyQ11SauNgoaiLeKiepSatQ10(
     ngayDanSu: evidence.ngayDanSu,
     muiGio: evidence.muiGio,
     maMucNguonQ11: evidence.maMucNguonQ11,
-    maNguon: 'Q10:WYG_010-39a..53b+Q11:ORIGINAL_JI',
+    maNguon: 'Q10:WYG_010-39a..56a+Q11:ORIGINAL_JI',
     soMenhDeKyGocQ11: cert.soMenhDeKyGoc,
     cacKyNguonQ11DaKhop: asRows(positive),
     cacKyBoRiengTheoQ10: asRows(removed),

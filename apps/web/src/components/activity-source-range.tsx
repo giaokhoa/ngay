@@ -343,6 +343,12 @@ export function TraChungCuTheoViecTrongKhoang() {
                     {' lá Kị Q11 gốc khớp chưa cân hết.'}
                   </strong>
                 )}
+                {row.chungCuNguon.phepCanSauDangGiaDinhQ10TheoViec
+                  ?.ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec?.duocBoRiengKyTuKhiQ11 && (
+                  <strong>
+                    {' · Q10: bỏ riêng Tử Khí 死氣 khi có bốn Đức Q5, không phạm Nguyệt Yếm.'}
+                  </strong>
+                )}
                 {row.chungCuNguon.phepCanSauDangGiaDinhQ10TheoViec?.ngoaiLeDaiThoiHamTriQ10TheoViec
                   ?.duocBoRiengKyDaiThoiHamTriQ11 && (
                   <strong>
@@ -510,6 +516,12 @@ export function TraChungCuTheoViecTrongKhoang() {
                         .soKyKhopConSauRiengNgoaiLeKiepSat
                     }
                     {' Kị nguồn Q11 khớp.'}
+                  </strong>
+                )}
+                {row.phepCanSauDangGiaDinhQ10TheoViec?.ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec
+                  ?.duocBoRiengKyTuKhiQ11 && (
+                  <strong>
+                    {' · Q10 bỏ riêng 死氣 theo Đức Q5; Kị khác vẫn giữ, chưa chọn ngày.'}
                   </strong>
                 )}
                 {row.phepCanSauDangGiaDinhQ10TheoViec?.ngoaiLeDaiThoiHamTriQ10TheoViec

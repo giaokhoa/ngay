@@ -94,6 +94,7 @@ describe('Q10 original KiepSat one-factor source Ji ledger (not final whole-day 
             q.ngoaiLeNguyetHaiHaiDucQ10TheoViec,
             q.ngoaiLeYemDoiChieuDieuQ10TheoViec,
             q.ngoaiLeDaiThoiHamTriQ10TheoViec,
+            q.ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec,
           );
           expect(ledger).toEqual(same);
           expect(ledger.soKyKhopGocQ11 - ledger.soKyDaBoRiengTheoQ10).toBe(
@@ -117,7 +118,8 @@ describe('Q10 original KiepSat one-factor source Ji ledger (not final whole-day 
                 q.ngoaiLeNguyetHinhTiBinhQ10TheoViec.duocBoRiengKyNguyetHinhQ11 ||
                 q.ngoaiLeNguyetHaiHaiDucQ10TheoViec.duocBoRiengKyNguyetHaiQ11 ||
                 q.ngoaiLeYemDoiChieuDieuQ10TheoViec.duocBoRiengKyYemDoiChieuDieuQ11 ||
-                q.ngoaiLeDaiThoiHamTriQ10TheoViec.duocBoRiengKyDaiThoiHamTriQ11,
+                q.ngoaiLeDaiThoiHamTriQ10TheoViec.duocBoRiengKyDaiThoiHamTriQ11 ||
+                q.ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec.duocBoRiengKyTuKhiQ11,
             ).toBe(true);
           } else kept++;
           if (ledger.cacKyChuaKhoaNguonQ11.length) unknown++;
@@ -282,6 +284,39 @@ describe('Q10 original KiepSat one-factor source Ji ledger (not final whole-day 
     expect(
       q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyConSauRiengNgoaiLeKiepSat.map((x) => x.chuHan),
     ).toEqual(['四廢']);
+  });
+
+  it('31/01/2026 §32 解 除: Q10 Q5 two Đức Hợp waive 死氣; army/medical retain Ji', () => {
+    const b = day('2026-01-31'),
+      q = tinhNhanhSauDangGiaDinhQ10TheoNgay(b, 'Q11:SECTION_32');
+    expect(q.ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec.duocBoRiengKyTuKhiQ11).toBe(true);
+    expect(q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyNguonQ11DaKhop.map((x) => x.chuHan)).toEqual([
+      '死氣',
+    ]);
+    expect(q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyBoRiengTheoQ10.map((x) => x.chuHan)).toEqual([
+      '死氣',
+    ]);
+    expect(q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyConSauRiengNgoaiLeKiepSat).toEqual([]);
+    for (const n of [20, 21, 22, 36]) {
+      const another = tinhNhanhSauDangGiaDinhQ10TheoNgay(b, 'Q11:SECTION_' + n);
+      expect(
+        another.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyConSauRiengNgoaiLeKiepSat.map((x) => x.chuHan),
+      ).toContain('死氣');
+    }
+  });
+  it('28/04/2026 §32: 辰月月厭 overrides 天德/月德, 死氣 must remain original Ji', () => {
+    const b = day('2026-04-28'),
+      q = tinhNhanhSauDangGiaDinhQ10TheoNgay(b, 'Q11:SECTION_32');
+    expect(q.ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec.trangThaiNgoaiLe).toBe(
+      'THIN_TUAT_GAP_NGUYET_YEM_VAN_KY',
+    );
+    expect(q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyNguonQ11DaKhop.map((x) => x.chuHan)).toEqual([
+      '月厭',
+      '死氣',
+    ]);
+    expect(
+      q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyConSauRiengNgoaiLeKiepSat.map((x) => x.chuHan),
+    ).toEqual(['月厭', '死氣']);
   });
 
   it('fake Q10 deletion or mismatched Q11 Ji source/section fail closed', () => {

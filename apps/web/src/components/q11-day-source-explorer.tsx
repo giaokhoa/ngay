@@ -233,6 +233,66 @@ export function ChungCuPhepCanSauDangQ10TheoViec({
           Việt Tập I tr.797–798; Hán WYG_010-37a–38a.
         </p>
       )}
+      {chungCu.ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec.duocBoRiengKyTuKhiQ11 && (
+        <p>
+          <strong>Q10 Tử Khí:</strong> bốn Đức Q5 đã chứng minh được phép bỏ riêng lá Kị gốc{' '}
+          <span lang="zh-Hant"> 死氣 </span> của đúng việc này theo Hán WYG_010-55b và Việt Tập I
+          tr.814. Đức khớp:
+          <span lang="zh-Hant">
+            {' ' +
+              chungCu.ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec.ducQ5
+                .filter((x) => x.ketQuaNguon === 'KHOP_DIEU_KIEN')
+                .map((x) => x.chuHanQ11)
+                .join(', ')}
+          </span>
+          . Thiên Xá/Thiên Nguyện không thay thế bốn Đức. Không xóa các lá Kị Q11 khác hoặc kết luận
+          ngày tốt.
+        </p>
+      )}
+      {chungCu.ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec.phepDieuChinh ===
+        'GIU_KY_NGUYET_YEM_DU_CO_DUC' && (
+        <p>
+          <strong>Q10 Tử Khí:</strong> tháng Thìn/Tuất đã gặp
+          <span lang="zh-Hant"> 月厭 </span>; theo WYG_010-55b, dù gặp bốn Đức vẫn giữ Kị{' '}
+          <span lang="zh-Hant">死氣</span>.
+        </p>
+      )}
+      {chungCu.ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec.phepDieuChinh === 'GIU_KY_QUAN_SU_Y_TE' && (
+        <p>
+          <strong>Q10 Tử Khí:</strong> vẫn giữ Kị <span lang="zh-Hant">死氣</span>
+          cho việc quân sự hoặc chữa bệnh, dù có Đức.
+        </p>
+      )}
+      {chungCu.ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec.duocBoRiengKyTuKhiQ11 && (
+        <p>
+          <strong>Q10 Tử Khí:</strong> bốn Đức Q5 đã chứng minh được phép bỏ riêng lá Kị gốc{' '}
+          <span lang="zh-Hant">死氣</span> của đúng việc này theo Hán WYG_010-55b và Việt Tập I
+          tr.814. Đức khớp:
+          <span lang="zh-Hant">
+            {' ' +
+              chungCu.ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec.ducQ5
+                .filter((x) => x.ketQuaNguon === 'KHOP_DIEU_KIEN')
+                .map((x) => x.chuHanQ11)
+                .join(', ')}
+          </span>
+          . Thiên Xá/Thiên Nguyện không thay thế bốn Đức. Không xóa các lá Kị Q11 khác hoặc kết luận
+          ngày tốt.
+        </p>
+      )}
+      {chungCu.ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec.phepDieuChinh ===
+        'GIU_KY_NGUYET_YEM_DU_CO_DUC' && (
+        <p>
+          <strong>Q10 Tử Khí:</strong> tháng Thìn/Tuất đã gặp
+          <span lang="zh-Hant"> 月厭 </span>; theo WYG_010-55b, dù gặp bốn Đức vẫn giữ Kị{' '}
+          <span lang="zh-Hant">死氣</span>.
+        </p>
+      )}
+      {chungCu.ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec.phepDieuChinh === 'GIU_KY_QUAN_SU_Y_TE' && (
+        <p>
+          <strong>Q10 Tử Khí:</strong> vẫn giữ Kị <span lang="zh-Hant">死氣</span>
+          cho việc quân sự hoặc chữa bệnh, dù có Đức.
+        </p>
+      )}
       {chungCu.ngoaiLeDaiThoiHamTriQ10TheoViec.duocBoRiengKyDaiThoiHamTriQ11 && (
         <p>
           <strong>Q10 Đại Thời / Hàm Trì:</strong> nguồn Hán WYG_010-52b–53b và Việt Tập I in
@@ -392,7 +452,7 @@ export function ChungCuPhepCanSauDangQ10TheoViec({
             {chungCu.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyBoRiengTheoQ10
               .map((r) => r.chuHan)
               .join(', ')}{' '}
-            theo Hán Q10 WYG_010-39a–53b. Còn{' '}
+            theo Hán Q10 WYG_010-39a–56a. Còn{' '}
             {chungCu.bangKyQ11SauNgoaiLeKiepSatQ10.soKyKhopConSauRiengNgoaiLeKiepSat}
             lá Kị nguồn đang khớp, chưa xử lý hết các ngoại lệ Q10:
           </p>

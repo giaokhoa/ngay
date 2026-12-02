@@ -22,6 +22,10 @@ import {
   apDungDaiThoiHamTriNguonQ10,
   type NgoaiLeDaiThoiHamTriQ10,
 } from './q10-dai-thoi-ham-tri-original-ji-waiver';
+import {
+  apDungTuKhiBonDucNguyetYemQ10,
+  type NgoaiLeTuKhiBonDucNguyetYemQ10,
+} from './q10-tu-khi-virtue-yem-source-waiver';
 import type { BoChungCuQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
 import {
   lapBangKyQ11SauNgoaiLeKiepSatQ10,
@@ -102,6 +106,7 @@ export interface PhepCanSauDangGiaDinhQ10TheoNgay {
   ngoaiLeNguyetHaiHaiDucQ10TheoViec: Readonly<NgoaiLeNguyetHaiHaiDucQ10>;
   ngoaiLeYemDoiChieuDieuQ10TheoViec: Readonly<NgoaiLeYemDoiChieuDieuQ10>;
   ngoaiLeDaiThoiHamTriQ10TheoViec: Readonly<NgoaiLeDaiThoiHamTriQ10>;
+  ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec: Readonly<NgoaiLeTuKhiBonDucNguyetYemQ10>;
   /** Q11 matched Ji provenance after ONLY the certified Q10 KiepSat source exception. */
   bangKyQ11SauNgoaiLeKiepSatQ10: Readonly<BangKyQ11SauMotNgoaiLeKiepSatQ10>;
   trangThaiPhepCan:
@@ -161,6 +166,7 @@ export function tinhNhanhSauDangGiaDinhQ10TheoNgay(
   const ngoaiLeNguyetHaiHaiDucQ10TheoViec = apDungNgoaiLeNguyetHaiHaiDucQ10(b, maMucNguonQ11);
   const ngoaiLeYemDoiChieuDieuQ10TheoViec = apDungYemDoiChieuDieuGapDucXaQ10(b, maMucNguonQ11);
   const ngoaiLeDaiThoiHamTriQ10TheoViec = apDungDaiThoiHamTriNguonQ10(b, maMucNguonQ11);
+  const ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec = apDungTuKhiBonDucNguyetYemQ10(b, maMucNguonQ11);
   if (
     ngoaiLeKyKiepSatThuQ10TheoViec.duocBoRiengKyKiepSatQ11 &&
     (thuNhatChuDaoTheoViec.nhanToChuDao !== '劫煞' ||
@@ -209,6 +215,7 @@ export function tinhNhanhSauDangGiaDinhQ10TheoNgay(
     ngoaiLeNguyetHaiHaiDucQ10TheoViec,
     ngoaiLeYemDoiChieuDieuQ10TheoViec,
     ngoaiLeDaiThoiHamTriQ10TheoViec,
+    ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec,
   );
   const yi = cert.cacMenhDeNen.filter((r) => r.ketQuaDieuKien === 'KHOP_DIEU_KIEN').length;
   const ji = cert.cacMenhDeKy.filter((r) => r.ketQuaDieuKien === 'KHOP_DIEU_KIEN').length;
@@ -263,6 +270,7 @@ export function tinhNhanhSauDangGiaDinhQ10TheoNgay(
     ngoaiLeNguyetHaiHaiDucQ10TheoViec,
     ngoaiLeYemDoiChieuDieuQ10TheoViec,
     ngoaiLeDaiThoiHamTriQ10TheoViec,
+    ngoaiLeTuKhiBonDucNguyetYemQ10TheoViec,
     bangKyQ11SauNgoaiLeKiepSatQ10,
     trangThaiPhepCan: blocked
       ? 'KHONG_THU_DUONG_SAU_DANG_DO_LOAI_TRU_NGUON'

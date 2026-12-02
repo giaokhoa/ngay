@@ -1,4 +1,8 @@
 import {
+  kiemTraTuKhiBonDucNguyetYemNguonQ10,
+  type NgoaiLeTuKhiBonDucNguyetYemQ10Api,
+} from './q10-tu-khi-virtue-yem-source-waiver';
+import {
   kiemTraDaiThoiHamTriNguonQ10,
   type NgoaiLeDaiThoiHamTriQ10Api,
 } from './q10-dai-thoi-ham-tri-original-ji-waiver';
@@ -37,7 +41,7 @@ export interface BangKyQ11SauNgoaiLeKiepSatQ10Api {
   ngayDanSu: string;
   muiGio: string;
   maMucNguonQ11: string;
-  maNguon: 'Q10:WYG_010-39a..53b+Q11:ORIGINAL_JI';
+  maNguon: 'Q10:WYG_010-39a..56a+Q11:ORIGINAL_JI';
   soMenhDeKyGocQ11: number;
   cacKyNguonQ11DaKhop: readonly DongKyQ11SauMotNgoaiLeQ10Api[];
   cacKyBoRiengTheoQ10: readonly DongKyQ11SauMotNgoaiLeQ10Api[];
@@ -85,10 +89,11 @@ export function kiemTraBangKyQ11SauNgoaiLeKiepSatQ10(
   nguyetHai?: NgoaiLeNguyetHaiHaiDucQ10Api,
   yemDoi?: NgoaiLeYemDoiChieuDieuQ10Api,
   daiThoi?: NgoaiLeDaiThoiHamTriQ10Api,
+  tuKhi?: NgoaiLeTuKhiBonDucNguyetYemQ10Api,
 ): boolean {
   if (
     !p ||
-    p.maNguon !== 'Q10:WYG_010-39a..53b+Q11:ORIGINAL_JI' ||
+    p.maNguon !== 'Q10:WYG_010-39a..56a+Q11:ORIGINAL_JI' ||
     p.ngayDanSu !== date ||
     p.muiGio !== zone ||
     p.maMucNguonQ11 !== use ||
@@ -114,13 +119,15 @@ export function kiemTraBangKyQ11SauNgoaiLeKiepSatQ10(
         (nguyetHinh?.duocBoRiengKyNguyetHinhQ11 ? 1 : 0) +
         (nguyetHai?.duocBoRiengKyNguyetHaiQ11 ? 1 : 0) +
         (yemDoi?.duocBoRiengKyYemDoiChieuDieuQ11 ? 1 : 0) +
-        (daiThoi?.duocBoRiengKyDaiThoiHamTriQ11 ? 1 : 0) ||
+        (daiThoi?.duocBoRiengKyDaiThoiHamTriQ11 ? 1 : 0) +
+        (tuKhi?.duocBoRiengKyTuKhiQ11 ? 1 : 0) ||
     (taiSat !== undefined && !kiemTraTaiSatDucQ10TheoViec(taiSat, date, zone, use)) ||
     (nguyetSat !== undefined && !kiemTraNguyetSatDucNguyenNguonQ10(nguyetSat, date, zone, use)) ||
     (nguyetHinh !== undefined && !kiemTraNguyetHinhTiBinhNguonQ10(nguyetHinh, date, zone, use)) ||
     (nguyetHai !== undefined && !kiemTraNguyetHaiHaiDucNguonQ10(nguyetHai, date, zone, use)) ||
     (yemDoi !== undefined && !kiemTraYemDoiChieuDieuNguonQ10(yemDoi, date, zone, use)) ||
     (daiThoi !== undefined && !kiemTraDaiThoiHamTriNguonQ10(daiThoi, date, zone, use)) ||
+    (tuKhi !== undefined && !kiemTraTuKhiBonDucNguyetYemNguonQ10(tuKhi, date, zone, use)) ||
     p.soKyKhopConSauRiengNgoaiLeKiepSat !== p.soKyKhopGocQ11 - p.soKyDaBoRiengTheoQ10 ||
     p.cacKyNguonQ11DaKhop.length + p.cacKyChuaKhoaNguonQ11.length > p.soMenhDeKyGocQ11 ||
     p.daCanHetNgoaiLeKyQ10 !== false ||
@@ -137,6 +144,8 @@ export function kiemTraBangKyQ11SauNgoaiLeKiepSatQ10(
   // For this original Q11 factor, both its Hán glyph and its canonical
   // factor code must agree. A corrupted surviving row must NOT masquerade
   // as another source factor after the Q10 Kiếp Sát exception.
+  if (p.cacKyNguonQ11DaKhop.some((r) => (r.chuHan === '死氣') !== (r.maYeuToQ11 === 'TU_KHI')))
+    return false;
   if (
     p.cacKyNguonQ11DaKhop.some(
       (r) => (r.chuHan === '大時' || r.chuHan === '咸池') !== (r.maYeuToQ11 === 'DAI_THOI'),
@@ -169,6 +178,7 @@ export function kiemTraBangKyQ11SauNgoaiLeKiepSatQ10(
           (r.chuHan === '月害' && r.loaiNguonQ11 === 'YEU_TO' && r.maYeuToQ11 === 'NGUYET_HAI') ||
           (r.chuHan === '厭對' && r.loaiNguonQ11 === 'YEU_TO' && r.maYeuToQ11 === 'YEM_DOI') ||
           (r.chuHan === '招搖' && r.loaiNguonQ11 === 'YEU_TO' && r.maYeuToQ11 === 'CHIEU_DIEU') ||
+          (r.chuHan === '死氣' && r.loaiNguonQ11 === 'YEU_TO' && r.maYeuToQ11 === 'TU_KHI') ||
           ((r.chuHan === '大時' || r.chuHan === '咸池') &&
             r.loaiNguonQ11 === 'YEU_TO' &&
             r.maYeuToQ11 === 'DAI_THOI')
@@ -190,7 +200,9 @@ export function kiemTraBangKyQ11SauNgoaiLeKiepSatQ10(
     p.cacKyBoRiengTheoQ10.some((r) => r.chuHan === '厭對' || r.chuHan === '招搖') !==
       (yemDoi?.duocBoRiengKyYemDoiChieuDieuQ11 === true) ||
     p.cacKyBoRiengTheoQ10.some((r) => r.chuHan === '大時' || r.chuHan === '咸池') !==
-      (daiThoi?.duocBoRiengKyDaiThoiHamTriQ11 === true)
+      (daiThoi?.duocBoRiengKyDaiThoiHamTriQ11 === true) ||
+    p.cacKyBoRiengTheoQ10.some((r) => r.chuHan === '死氣') !==
+      (tuKhi?.duocBoRiengKyTuKhiQ11 === true)
   )
     return false;
   for (const [idx, key] of removed) {
