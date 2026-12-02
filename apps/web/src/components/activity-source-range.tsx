@@ -314,6 +314,16 @@ export function TraChungCuTheoViecTrongKhoang() {
                     </p>
                   </details>
                 )}
+                {row.chungCuNguon.khongChuNenQ10TheoViec
+                  ?.filter((r) => r.trangThai === 'KHONG_DUOC_CHU_NEN_THEO_Q10')
+                  .map((r) => (
+                    <strong key={r.maKhoanQ10 + ':' + r.viecConHan}>
+                      {' · '}
+                      {r.maKhoanQ10}: Không ghi Nên
+                      {r.viecConHan ? ' cho ' + r.viecConHan : ' cho việc này'}. Không phải Kị toàn
+                      ngày.
+                    </strong>
+                  ))}
                 <strong>Chưa đủ chứng cứ kết luận</strong>
               </li>
             ))}
@@ -357,6 +367,16 @@ export function TraChungCuTheoViecTrongKhoang() {
                   Dấu vết Nên gốc khớp: {row.soDieuKienNenNguonKhop} · Kị gốc khớp:{' '}
                   {row.soDieuKienKyNguonKhop}
                 </span>
+                {row.khongChuNenQ10TheoViec
+                  ?.filter((r) => r.trangThai === 'KHONG_DUOC_CHU_NEN_THEO_Q10')
+                  .map((r) => (
+                    <strong key={r.maKhoanQ10 + ':' + r.viecConHan}>
+                      {' · '}
+                      {r.maKhoanQ10}: Không ghi Nên
+                      {r.viecConHan ? ' cho ' + r.viecConHan : ' cho việc này'}
+                      {' (không đồng nghĩa Kị/ngày xấu).'}
+                    </strong>
+                  ))}
                 {row.canBinhThangHoiQ10?.soKyNguonDuocGiaiRieng ? (
                   <span>
                     {' · Q10 Bình tháng Hợi: '}

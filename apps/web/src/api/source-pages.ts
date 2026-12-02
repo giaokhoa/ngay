@@ -41,6 +41,7 @@ export interface TrangChungCuNguonQ11Api {
         daKhoaCanCatHungVaNgoaiLeQ10: false;
         duocQuyetDinhChuNenKy: false;
       };
+      khongChuNenQ10TheoViec?: readonly import('./source-range').VetKhongChuNenQ10Api[];
       soDieuKienNenNguonKhop: number;
       soDieuKienKyNguonKhop: number;
       lyDoChan: readonly string[];

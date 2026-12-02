@@ -1,3 +1,4 @@
+import { xetKhongChuNenQ10TheoNgay } from './q10-no-yi-day-annotations';
 import { doiChieuThuTuMauThuongQ10TheoNgay } from './q10-q5-mau-thuong-relative-source';
 import { lapChungCuPhuChuThoVuongQ20Q31 } from './q11-after-earth-four-month-month-table';
 import { phuDinhVoLocNgoaiMuoUngVienQ5Q9 } from './q11-q5-q9-vo-loc-candidate-negative';
@@ -140,6 +141,10 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
   ) {
     throw new Error('Q10/Q11 mất cổng chỉ-chứng-cứ, không thể cấp phán quyết');
   }
+  // The entire hard no-Yi day restriction must be reproducible from the
+  // already source-proved Q10/Q11 pair, including exact subactivity scope.
+  if (JSON.stringify(bundle.khongChuNenQ10) !== JSON.stringify(xetKhongChuNenQ10TheoNgay(bundle)))
+    throw new Error('Q10 PC08/09/10/11/27: chứng cứ không chú Nên bị giả');
   if (
     q10.ngay.ngayDanSu !== ngayAm.ngayDanSu ||
     q10.ngay.ngayDanSu !== thoVuong.ngayDanSu ||

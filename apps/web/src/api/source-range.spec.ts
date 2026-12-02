@@ -111,6 +111,28 @@ describe('D5 J1↔J2 one common Q11 source-date range API', () => {
     }
   });
 
+  it('accepts an actual Q10 no-Yi restriction only for this source-use, rejects false book decisions', async () => {
+    const result = sourceResult();
+    const record = {
+      maKhoanQ10: 'Q10:PHO_CHU_16',
+      maMucNguonQ11: id,
+      viecConHan: null,
+      trangThai: 'KHONG_DUOC_CHU_NEN_THEO_Q10',
+      hanChe: 'CHI_KHONG_CHU_NEN_KHONG_SUY_KY',
+      duocKetLuanNgay: false,
+    };
+    Object.assign(result.theoNgay[1]!, { khongChuNenQ10TheoViec: [record] });
+    mockFetch(result);
+    const value = await layChungCuNguonQ11TheoKhoang(id, from, to);
+    expect(value.theoNgay[1]!.khongChuNenQ10TheoViec?.[0]?.trangThai).toBe(
+      'KHONG_DUOC_CHU_NEN_THEO_Q10',
+    );
+    expect(value.ngayDaDuocChon).toHaveLength(0);
+    Object.assign(record, { duocKetLuanNgay: true });
+    mockFetch(result);
+    await expect(layChungCuNguonQ11TheoKhoang(id, from, to)).rejects.toThrow('giả kết luận');
+  });
+
   it('transport errors do not silently become blocked/approved dates', async () => {
     vi.stubGlobal(
       'fetch',

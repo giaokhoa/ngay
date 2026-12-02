@@ -61,3 +61,8 @@ Khi merge thay đổi capability: cập nhật ngay **một** file status này (
 - Focused regression J1/J2/J8, deep link và chống giả chứng cứ PASS. `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm build` PASS; web Vitest toàn bộ **38 file / 230 test PASS** (có test đối chiếu pin SHA với manifest API); API source-focused **3 file / 17 test PASS**. Bộ API toàn phần chỉ chạy một phần, không công bố PASS. Không sửa API nghiệp vụ/Q10, không chạy GitHub CI, không gọi đây là oracle chọn ngày.
 - Smoke trên artifact build bằng hai server API/Web riêng (không Docker): 7 URL gồm lịch, chọn ngày, tra cứu, proxy health/calendar/registry **HTTP 200**; 3 URL ngày không tồn tại/múi giờ sai/mục Q11 ngoài 73 mục **HTTP 400**. Trang nguồn Q11 ngày nhuận `2028-02-29`, `America/Los_Angeles` trả đúng fingerprint Q10/Q11, `CHUA_KHOA_NGUON`, `CHUA_KET_LUAN` và không chọn ngày. Đây không phải browser E2E, deployment hay oracle full-day.
 - Vẫn thiếu: Q10 31 khoản quyết định toàn ngày, điều kiện Q11 còn UNKNOWN, giờ Q32 đầy đủ, chọn ngày theo sách, chuyên sâu, Docker/e2e và xác nhận phát hành.
+
+## 8. Q10 ghi chú Nên theo việc trên ngày thật (02/12/2026)
+
+- Bộ luận Q10 thực thi 6 khoản PC08/09/10/11/16/27, 13 trường hợp theo mục/việc con dựa trên Can Chi ngày và Trực Khai. Xem tài liệu đối chiếu docs/research/q10-six-source-backed-no-yi-on-real-days.md. Nối chung vào Q10/Q11 day bundle, ba API Q11 và trang /chon-ngay, không tạo máy lịch thứ hai.
+- Kết quả KHONG_DUOC_CHU_NEN_THEO_Q10 áp dụng hẹp, không phải ngày Kị hay ngày không tốt. Kết luận phô chú ngày vẫn thiếu oracle Q10 và Q11; Q32 giờ không đổi.

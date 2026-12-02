@@ -1,3 +1,7 @@
+import type {
+  VetKhongChuNenQ10TheoNgay,
+  KetQuaKhongChuNenQ10TheoNgay,
+} from '../evaluation/q10-no-yi-day-annotations';
 import type { ChungCuUuTienMauThuongQ10 } from '../evaluation/q10-q5-mau-thuong-relative-source';
 import type { ChungCuBonYeuToQ5PC31 } from '../evaluation/q10-pc31-four-factor-source-presence';
 import type { ChungCuPhuChuThoVuongQ20Q31 } from '../evaluation/q11-after-earth-four-month-month-table';
@@ -55,6 +59,8 @@ export interface MucChungCuNguonCongKhaiQ11 {
 }
 
 export interface ChiTietChungCuMucCongKhaiQ11 extends MucChungCuNguonCongKhaiQ11 {
+  /** Q10 no-Yi prohibition for this use/sub-use; NOT a whole-day Ji. */
+  khongChuNenQ10TheoViec: readonly VetKhongChuNenQ10TheoNgay[];
   nenNguonTungRule: readonly DauVetDieuKienNguonQ11[];
   kyNguonTungRule: readonly DauVetDieuKienNguonQ11[];
   menhDeCoPhamVi: readonly ChungCuMenhDeCoPhamViNguonQ11[];
@@ -88,6 +94,8 @@ export interface MucNguonCoCauPhamViQ11 {
 }
 
 export interface ChungCuNgayNguonQ11CongKhai {
+  /** Executed Q10 08/09/10/11/27 no-Yi restrictions for this date, not a day verdict. */
+  khongChuNenQ10: Readonly<KetQuaKhongChuNenQ10TheoNgay>;
   /** Source coverage, not Q10 balanced or approved Yi/Ji. */
   trangThaiNguonNgayPC01: Readonly<TomTatNguonNgayPC01>;
   ngayDanSu: string;
@@ -162,6 +170,7 @@ export interface ChungCuNguonQ11TheoKhoangCongKhai {
     soDieuKienKyNguonKhop: number;
     lyDoChan: readonly string[];
     kyChuyenBietKhongHoaGiaiQ10: readonly VetKyGiuNguyenTheoViecQ10[];
+    khongChuNenQ10TheoViec: readonly VetKhongChuNenQ10TheoNgay[];
     canBinhThangHoiQ10: TinhTrangDuNguonTheoMucQ10Q11['canBinhThangHoiQ10'];
     duocKetLuanNgay: false;
   }[];
@@ -169,6 +178,8 @@ export interface ChungCuNguonQ11TheoKhoangCongKhai {
 
 /** Each Q11 count is a raw independently matched clause, NOT a date verdict. */
 export interface DauVetNguonQ11TheoNgay {
+  /** Source-backed actual Q10 no-Yi restrictions for the chosen activity. */
+  khongChuNenQ10TheoViec: readonly VetKhongChuNenQ10TheoNgay[];
   /** Source predicates for THIS activity, not for all 73 sections. */
   trangThaiMucDaChonPC01: Readonly<TrangThaiMucDaChonPC01>;
   trangThaiNguonNgayPC01: Readonly<TomTatNguonNgayPC01>;
@@ -260,6 +271,7 @@ export class ChungCuNguonQ11CongKhaiController {
         soDieuKienKyNguonKhop: row.mucNguon.kyCoChungCu.length,
         lyDoChan: gate.congNguon.lyDoChan,
         kyChuyenBietKhongHoaGiaiQ10: byUse.kyChuyenBietKhongHoaGiaiTheoNgay[i]!.chungCu,
+        khongChuNenQ10TheoViec: byUse.khongChuNenQ10TheoNgay[i]!.quyTac,
         canBinhThangHoiQ10: gate.congNguon.canBinhThangHoiQ10,
         duocKetLuanNgay: false as const,
       };
@@ -351,6 +363,7 @@ export class ChungCuNguonQ11CongKhaiController {
       soDieuKienNenNguonKhop: chiTiet.soDieuKienNenNguon,
       soDieuKienKyNguonKhop: chiTiet.soDieuKienKyNguon,
       lyDoChan: chiTiet.lyDoChuaDuKetLuan,
+      khongChuNenQ10TheoViec: chiTiet.khongChuNenQ10TheoViec,
       duocKetLuanNgay: false,
     };
   }
@@ -545,6 +558,9 @@ export class ChungCuNguonQ11CongKhaiController {
         soDieuKienNenNguon: detail.nenCoChungCu.length,
         soDieuKienKyNguon: detail.kyCoChungCu.length,
         duocKetLuanNgay: false,
+        khongChuNenQ10TheoViec: data.theoNgay[0]!.khongChuNenQ10.cacQuyTac.filter(
+          (row) => row.maMucNguonQ11 === detail.maMucNguon,
+        ),
         nenNguonTungRule: detail.nenCoChungCu,
         kyNguonTungRule: detail.kyCoChungCu,
         menhDeCoPhamVi: detail.menhDeCoPhamVi,
@@ -567,6 +583,7 @@ export class ChungCuNguonQ11CongKhaiController {
 
     return {
       trangThaiNguonNgayPC01: pc01,
+      khongChuNenQ10: data.theoNgay[0]!.khongChuNenQ10,
       ngayDanSu: ngayQuery,
       muiGio,
       phamVi: 'CHUNG_CU_NGUON_GOC_Q11_CHUA_PHO_CHU_Q10',

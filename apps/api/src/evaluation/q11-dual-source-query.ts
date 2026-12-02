@@ -1,3 +1,7 @@
+import type {
+  KetQuaKhongChuNenQ10TheoNgay,
+  VetKhongChuNenQ10TheoNgay,
+} from './q10-no-yi-day-annotations';
 import type { ChungCuUuTienMauThuongQ10 } from './q10-q5-mau-thuong-relative-source';
 import type { ChungCuBonYeuToQ5PC31 } from './q10-pc31-four-factor-source-presence';
 import type { ChungCuBinhThangHoiQ10 } from './q10-ping-hai-month-balanced-source-day';
@@ -33,6 +37,8 @@ import { kiemKeRuleNguonQ11 } from './q11-source-coverage-audit';
  */
 export interface ChungCuNguonTheoNgayQ11 {
   ngayDanSu: NgayDanSu;
+  /** Actual Q10 no-Yi annotation restrictions, never a good/bad day. */
+  khongChuNenQ10: Readonly<KetQuaKhongChuNenQ10TheoNgay>;
   /** At least one independently source-verified Q11 original Yi rule matched. */
   maMucCoChungCuNenNguon: readonly string[];
   /** At least one independently source-verified Q11 original Ji rule matched. */
@@ -80,6 +86,11 @@ export interface ChungCuNguonTheoNgayQ11 {
 export interface ChungCuNguonTheoViecQ11 {
   maMucNguon: string;
   tenHan: string;
+  /** Actual Q10 restrictions for this use, preserving subactivity scope. */
+  khongChuNenQ10TheoNgay: readonly {
+    ngayDanSu: NgayDanSu;
+    quyTac: readonly VetKhongChuNenQ10TheoNgay[];
+  }[];
   /** Dates with at least one matching raw source-positive Yi witness. */
   ngayCoChungCuNenNguon: readonly NgayDanSu[];
   /** Dates with at least one matching raw source-positive Ji witness. */
@@ -200,6 +211,7 @@ export function traChungCuHaiChieuQ11(
 
   const theoNgay: ChungCuNguonTheoNgayQ11[] = bundles.map((bundle, i) => ({
     ngayDanSu: ngayDanSu[i]!,
+    khongChuNenQ10: bundle.khongChuNenQ10,
     maMucCoChungCuNenNguon: bundle.q11.maMucCoNenChungCu,
     maMucCoChungCuKyNguon: bundle.q11.maMucCoKyChungCu,
     chiTietMucCoChungCuNguon: bundle.q11.theoMuc.filter(
@@ -235,6 +247,10 @@ export function traChungCuHaiChieuQ11(
     ? {
         maMucNguon: muc.maMucNguon,
         tenHan: muc.tenHan,
+        khongChuNenQ10TheoNgay: theoNgay.map((row) => ({
+          ngayDanSu: row.ngayDanSu,
+          quyTac: row.khongChuNenQ10.cacQuyTac.filter((q) => q.maMucNguonQ11 === muc.maMucNguon),
+        })),
         ngayCoChungCuNenNguon: theoNgay
           .filter((row) => row.maMucCoChungCuNenNguon.includes(muc.maMucNguon))
           .map((row) => row.ngayDanSu),

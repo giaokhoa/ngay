@@ -1,4 +1,8 @@
 import {
+  xetKhongChuNenQ10TheoNgay,
+  type KetQuaKhongChuNenQ10TheoNgay,
+} from './q10-no-yi-day-annotations';
+import {
   lapChungCuPhuChuThoVuongQ20Q31,
   type ChungCuPhuChuThoVuongQ20Q31,
 } from './q11-after-earth-four-month-month-table';
@@ -133,6 +137,8 @@ import {
 } from './q11-native-fact-witness';
 
 export interface BoChungCuQ10Q11TheoNgay {
+  /** Direct Q10 PC08/09/10/11/27 no-Yi annotations on actual days, not full Yi/Ji. */
+  khongChuNenQ10: Readonly<KetQuaKhongChuNenQ10TheoNgay>;
   /** Q4/Q6 calendar + date-dependent Q10 guards; NOT Q10 annotated Yi/Ji. */
   q10: ChungCuPhoChuQ10TuNgay;
   /** All 73 source sections, with POSITIVE original-rule witnesses only. */
@@ -350,7 +356,16 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
   }
   const lienHePhamViQ10Q11 = doiChieuQuanHePhamViQ10Q11({ canChiNgay }, q11Scope.menhDeCoPhamVi);
   const lienHeNgayCanChiQ10Q11 = doiChieuPC09PC11TheoNgayNguonQ10Q11({ canChiNgay });
+  const khongChuNenQ10 = xetKhongChuNenQ10TheoNgay({
+    q10,
+    lienHePhamViQ10Q11,
+    lienHeNgayCanChiQ10Q11,
+    bonYeuToNguonQ5ChoPC31,
+    soLanTinhYeuToNgay: 1,
+    phamVi: 'D4_SOURCE_EVIDENCE_ONLY_NO_Q10_BALANCE_OR_DATE_VERDICT',
+  });
   const sourceBundle: BoChungCuQ10Q11TheoNgay = {
+    khongChuNenQ10,
     q10,
     q11,
     bonYeuToNguonQ5ChoPC31,
