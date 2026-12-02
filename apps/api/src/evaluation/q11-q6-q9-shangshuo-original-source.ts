@@ -32,6 +32,70 @@ const Q9_THUONG_SOC: Readonly<Record<ThienCan, Readonly<CanChi>>> = Object.freez
   [ThienCan.QUY]: { can: ThienCan.DINH, chi: DiaChi.TI },
 });
 
+/**
+ * Original Q9 WYG_009-33a..33b gives EXACTLY TEN possible annual stems
+ * and their corresponding 上朔 day CanChi. This is a mathematically
+ * exhaustive NECESSARY day CanChi condition independent of the unknown
+ * Jan/Feb 年干 rollover. It does NOT select a historical year stem.
+ *
+ * Q11 §2 parenthetical "(又忌禄空上朔等日/...)" contains unbounded 等日,
+ * so a source-negative named 上朔 NEVER resolves that whole Ji parent.
+ */
+export interface PhuDinhThuongSocBatKeCanNamQ6Q9 {
+  chuHan: '上朔';
+  nguonHanQ6: 'WYG_006-70b..71a';
+  nguonHanQ9: 'WYG_009-33a..33b';
+  canChiNgay: Readonly<CanChi>;
+  soCanNamTrongBangGoc: 10;
+  /** 0 or 1 because all TEN original Q9 target CanChi rows are distinct;
+   * a matching annual stem is a candidate, NOT the decided year stem.
+   */
+  canNamCoTheKhop: ThienCan | null;
+  ketQuaCanChiCanThiet: 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
+  phamVi: 'CHI_PHU_DINH_CAN_CHI_NGOAI_MUOI_CAN_NAM_Q9_KHONG_DINH_MOC_NAM_HAY_CHU_KY_Q11';
+  duocQuyetDinhCanNamGoc: false;
+  duocKetLuanMenhDeKyQ11Muc02: false;
+  duocPhepPhoChu: false;
+  duocKetLuanNgay: false;
+}
+
+/** No chronology assumption of ANY kind: all ten Q9 stem cases are
+ * enumerated before a negative could be asserted. Even for March–Dec
+ * it is ONLY one necessary operand, not a new final date decision.
+ */
+export function phuDinhThuongSocNgoaiMuoiCanNamQ6Q9(
+  canChiNgay: Readonly<CanChi>,
+): Readonly<PhuDinhThuongSocBatKeCanNamQ6Q9> {
+  const rows = THIEN_CAN_THEO_THU_TU.map((stem) => ({
+    stem,
+    pair: Q9_THUONG_SOC[stem],
+  }));
+  const distinct = new Set(rows.map(({ pair }) => pair.can + '/' + pair.chi));
+  if (rows.length !== 10 || distinct.size !== 10) {
+    throw new Error('Q6/Q9 上朔: mười Can năm không còn mười Can Chi ngày độc lập gốc');
+  }
+  const candidates = rows.filter(
+    ({ pair }) => pair.can === canChiNgay.can && pair.chi === canChiNgay.chi,
+  );
+  if (candidates.length > 1) {
+    throw new Error('Q6/Q9 上朔: ngày Can Chi ghép mơ hồ với hai Can năm gốc');
+  }
+  return {
+    chuHan: '上朔',
+    nguonHanQ6: 'WYG_006-70b..71a',
+    nguonHanQ9: 'WYG_009-33a..33b',
+    canChiNgay: { ...canChiNgay },
+    soCanNamTrongBangGoc: 10,
+    canNamCoTheKhop: candidates[0]?.stem ?? null,
+    ketQuaCanChiCanThiet: candidates.length === 0 ? 'KHONG_KHOP_DIEU_KIEN' : 'CHUA_DU_CHUNG_CU',
+    phamVi: 'CHI_PHU_DINH_CAN_CHI_NGOAI_MUOI_CAN_NAM_Q9_KHONG_DINH_MOC_NAM_HAY_CHU_KY_Q11',
+    duocQuyetDinhCanNamGoc: false,
+    duocKetLuanMenhDeKyQ11Muc02: false,
+    duocPhepPhoChu: false,
+    duocKetLuanNgay: false,
+  };
+}
+
 export interface ChungCuThuongSocQ6Q9Nguon {
   ngayDanSu: NgayDanSu;
   muiGio: string;
@@ -41,6 +105,11 @@ export interface ChungCuThuongSocQ6Q9Nguon {
   nguonHanQ9: 'WYG_009-33a..33b';
   chuHan: '上朔';
   canChiNgay: Readonly<CanChi>;
+  /** Necessarily false for any day not in Q9's TEN day CanChi pairs,
+   * including Jan/Feb. This must NEVER be used to mark the unresolved
+   * overall Jan/Feb 上朔 year-stem/source Ji predicate as FALSE.
+   */
+  phuDinhNgoaiMuoiCanNam: Readonly<PhuDinhThuongSocBatKeCanNamQ6Q9>;
   canNamTheoLapXuan: ThienCan | null;
   canChiThuongSocTuBangQ9: Readonly<CanChi> | null;
   ketQuaDieuKien: 'KHOP_DIEU_KIEN' | 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
@@ -97,6 +166,7 @@ export function lapChungCuThuongSocQ6Q9TheoNgay(
     nguonHanQ9: 'WYG_009-33a..33b',
     chuHan: '上朔',
     canChiNgay: { ...canChiNgay },
+    phuDinhNgoaiMuoiCanNam: phuDinhThuongSocNgoaiMuoiCanNamQ6Q9(canChiNgay),
     phamViCanNam: 'CHI_KHOA_THANG_3_DEN_12_GIU_UNKNOWN_THANG_1_2',
     phuChuGocQ11Muc02: 'CHUA_DU_CHUNG_CU',
     duocPhepPhoChu: false,
@@ -107,9 +177,11 @@ export function lapChungCuThuongSocQ6Q9TheoNgay(
   // convention for those dates from this local proof. Never infer FALSE.
   // The Q6/Q9 source does not independently establish which
   // annual-stem boundary governs 上朔 in every early-year civil date.
-  // Not even a NEGATIVE named-star result is permitted in Jan or Feb.
-  // This deliberately wider unknown interval exceeds both usual
-  // Lập Xuân and new-year shifts. It is an engineering guard only.
+  // Not even a NEGATIVE FULL named-star result is permitted in Jan/Feb
+  // because exact source annual-stem epoch remains unresolved. A SEPARATE
+  // strict 10-row ALL-YEAR-STEM necessary-negative can still rule out
+  // a dayCanChi IMPOSSIBLE under ANY of the original ten stem entries.
+  // This wider unresolved epoch interval is an engineering guard only.
   if (nam < 1900 || nam > 2100 || thang <= 2) {
     return {
       ...baseline,

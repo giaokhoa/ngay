@@ -1,7 +1,10 @@
 import { doiChieuThuTuMauThuongQ10TheoNgay } from './q10-q5-mau-thuong-relative-source';
 import { lapChungCuPhuChuThoVuongQ20Q31 } from './q11-after-earth-four-month-month-table';
 import { phuDinhVoLocNgoaiMuoUngVienQ5Q9 } from './q11-q5-q9-vo-loc-candidate-negative';
-import { lapChungCuThuongSocQ6Q9TheoNgay } from './q11-q6-q9-shangshuo-original-source';
+import {
+  lapChungCuThuongSocQ6Q9TheoNgay,
+  phuDinhThuongSocNgoaiMuoiCanNamQ6Q9,
+} from './q11-q6-q9-shangshuo-original-source';
 import { doiChieuBonYeuToNguonQ5ChoPC31 } from './q10-pc31-four-factor-source-presence';
 import { doiChieuHaiCanNamGiaDinhThuongSocQ6Q9 } from './q11-q6-q9-shangshuo-epoch-counterfactual';
 import { phuDinhKySocHuyenVongNgoaiPhaNguonQ10Q11 } from './q11-q10-lunar-phase-negative';
@@ -182,6 +185,10 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
     originalThuongSoc.nguonHanQ9 !== 'WYG_009-33a..33b' ||
     originalThuongSoc.canChiNgay.can !== canChiNgay.can ||
     originalThuongSoc.canChiNgay.chi !== canChiNgay.chi ||
+    JSON.stringify(originalThuongSoc.phuDinhNgoaiMuoiCanNam) !==
+      JSON.stringify(phuDinhThuongSocNgoaiMuoiCanNamQ6Q9(canChiNgay)) ||
+    originalThuongSoc.phuDinhNgoaiMuoiCanNam.duocQuyetDinhCanNamGoc !== false ||
+    originalThuongSoc.phuDinhNgoaiMuoiCanNam.duocKetLuanMenhDeKyQ11Muc02 !== false ||
     originalThuongSoc.phuChuGocQ11Muc02 !== 'CHUA_DU_CHUNG_CU' ||
     originalThuongSoc.duocPhepPhoChu !== false ||
     originalThuongSoc.duocKetLuanNgay !== false ||
