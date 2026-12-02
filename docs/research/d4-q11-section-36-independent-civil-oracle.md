@@ -30,6 +30,19 @@ Không thay đổi `q10-q11-source-day-bundle.ts`, `q10-q11-source-consistency.t
   Hai vế không được gộp. Đã đối chiếu cả hai ảnh với Hán WYG tương ứng;
   **không thấy quy định thời điểm UTC hoặc cách xác định ngày theo múi giờ**.
 
+### Tìm bổ sung trong corpus Hán đã pin
+
+Đã tìm trên toàn bộ `apps/api/src/sources/source-archive/KR3g0051_*.txt`
+với các cụm `定朔`, `平朔`, `定望`, `朔弦`, `朔望`,
+`日月同度`, `上弦`, `下弦`, `朢日`, `望日`. Các vị trí
+liên quan trực tiếp chỉ thấy tại Q10 (hai dòng mục lục/đoạn
+`WYG_010-71a..71b`) và Q11 `WYG_011-16b`; không thấy
+bảng timestamp hay mệnh đề gán mỗi pha vào một ngày dân sự.
+Đây là **tìm có giới hạn bằng từ khóa**, không chứng minh toàn tác phẩm
+không có phép lịch tương đương diễn đạt bằng cách khác. Corpus Kanripo
+này còn thiếu bản Q14 theo `docs/source-catalog.md`. Không dùng
+kết quả tìm âm tính để giả định một phép gán ngày đã xác minh.
+
 ## 2. Kết luận được và chưa được
 
 Q10 giải thích **hình học** của Sóc, hai Huyền và Vọng. Sách tại các vị trí
