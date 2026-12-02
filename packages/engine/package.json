@@ -1,0 +1,21 @@
+{
+  "name": "@ngay/engine",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Bộ phép tính nền Hiệp Kỷ Biện Phương Thư, thuần TypeScript",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "demo": "pnpm run build && node dist/demo.js"
+  }
+}

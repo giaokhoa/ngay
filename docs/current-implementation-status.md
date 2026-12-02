@@ -174,3 +174,9 @@ Khi merge thay đổi capability: cập nhật ngay **một** file status này (
 - Đã mở bản scan Việt T1 **trang in 84–87/PDF85–88** và đối chiếu Hán Q1 mục `五行生旺`: mười Can có vị trí Trường sinh riêng, Can dương tiến / Can âm lùi trong **12 giai đoạn**. Code `calendar/q1-five-elements-life-cycle.ts` tính bằng phép vòng và hướng, **không** lập mảng tra 120 ô. Ba hàng bảng nguyên thư Dần, Tị, Hợi cùng mười vị trí Trường sinh là oracle, còn lại là tính toán.
 - Quyển 1 còn phân biệt **Thổ theo Thể sinh tại Thân** và **Mậu/Kỷ theo Dụng ký sinh ở Dần/Dậu**: hai phép tính xuất riêng, không lấy trạng thái một phép thay trạng thái phép kia. Bộ lịch ngày/tháng và giao diện hiện nhận giai đoạn của **Can ngày tại Chi ngày**; chỉ là dữ kiện lịch pháp, tuyệt đối không dùng nó làm nhãn ngày tốt/xấu hoặc cấp sáu bậc Q10.
 - Đây là một module lõi được tính thật của Q1, **không** đồng nghĩa đã hiểu hết Q1–Q36 hay đã xong chương Nghĩa lệ.
+
+## Bản thử tách lõi `@ngay/engine` — nhánh riêng (02/12/2026)
+
+- `packages/engine`: **pure TypeScript, zero runtime dependencies**, không dùng NestJS/Web/DB; các phép lõi Q1 Ngũ Hổ, Ngũ Thử, 12 sinh vượng theo Can; Q4 12 Trực, Nguyệt Yếm, Địa Hỏa, Yếm Đối, Lục Nghi, Chiêu Diêu. Cả hai nhóm thần vị trí giống nhau nhưng không gộp Nên/Kị.
+- Đã đọc ảnh bản Việt T1 trang in **84–87, 102–104, 303, 347, 353** và đối chiếu Hán Q4 `WYG_004-3b,47a,49a,50b–51b`. Các cặp gốc/đồ hình sách là oracle của package. Demo: `pnpm --filter @ngay/engine demo`.
+- Chưa nối backend cũ, chưa tự suy chi tháng theo tiết khí và chưa luận Q10/Q11: `duocKetLuanNenKi=false` cho mọi đầu ra. Đây là **prototype trên nhánh review**, không tăng % full-oracle của 36 quyển và không đổi khả năng chọn ngày sản phẩm.
