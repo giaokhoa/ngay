@@ -133,3 +133,8 @@ Khi merge thay đổi capability: cập nhật ngay **một** file status này (
 
 - Hán Q10 WYG_010-40b..41b, Việt Tập I in 800–801: Trực Khai tháng Dần/Thân/Tị/Hợi hoặc Trực Mãn tháng Thìn/Tuất/Sửu/Mùi khi gặp Đức Q5 天徳, 月徳, 天徳合, 月徳合 thì cho bỏ riêng Kị 災煞 ngoài §§20–22/36 quân sự/chữa bệnh; Thiên Xá/Nguyện không được thay Đức. Đã tích hợp vào một sổ nguồn Kị Q11 và UI/API ba đường ngày/khoảng/trang.
 - 07/02/2026 §51 Khai thị: Đức Q5 Thiên Đức Hợp khớp, Q11 thô có 災煞 và 四耗; phép nguồn Q10 bỏ 災煞, giữ 四耗. Không kết luận ngày tốt hoặc giờ tốt. Xem research/q10-tai-sat-virtue-source-waiver.md.
+
+## 22. Q10 Nguyệt Sát / Nguyệt Hư — Nguyệt Đức / Thiên Nguyện (02/12/2026)
+
+- Hán Q10 WYG_010-41b..42b, Việt Tập I in 801/PDF808: Trực Nguy tháng Mão/Dậu gặp **月徳 hoặc 天願** thì bỏ riêng Kị **月煞** khỏi việc ngoài bốn nhóm quân sự/y tế; §§20–22/36 vẫn giữ, phạm vi việc con chưa khóa không gán bừa. Thiên Nguyện Q5 được đối chéo chứng thư Q11 §9 và bảng Q5 PC31 một lượt nguồn.
+- Ngày thật **28/09/2028 §51 Khai thị** có Thiên Nguyện khớp và Kị 月煞 gốc khớp; được bỏ riêng theo nguyên thư; mục quân sự cùng ngày vẫn giữ 月煞. **27/09/2026** không có Đức/Nguyện khớp nên không xóa. Bộ luận/sổ Kị Q10 duy nhất và UI ngày/khoảng/trang, chưa phán quyết tốt/xấu. Xem research/q10-nguyet-sat-nguyet-duc-thien-nguyen-waiver.md.

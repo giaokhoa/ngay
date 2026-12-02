@@ -2,6 +2,7 @@ import { MaYeuTo } from '../factors/domain/factor-code';
 import type { ChungNhanTronMenhDeNguonQ11 } from './q11-original-section-closure';
 import type { NgoaiLeKiepSatThuTheoViecQ10 } from './q10-kiep-sat-thu-source-exception';
 import type { NgoaiLeTaiSatDucQ10 } from './q10-tai-sat-virtue-source-waiver';
+import type { NgoaiLeNguyetSatDucNguyenQ10 } from './q10-nguyet-sat-nguyet-duc-thien-nguyen-waiver';
 
 /**
  * A REAL source-authorized difference between Q11 RAW matched Ji and
@@ -22,7 +23,7 @@ export interface BangKyQ11SauMotNgoaiLeKiepSatQ10 {
   ngayDanSu: string;
   muiGio: string;
   maMucNguonQ11: string;
-  maNguon: 'Q10:WYG_010-39a..41b+Q11:ORIGINAL_JI';
+  maNguon: 'Q10:WYG_010-39a..42b+Q11:ORIGINAL_JI';
   soMenhDeKyGocQ11: number;
   cacKyNguonQ11DaKhop: readonly DongKySauMotNgoaiLeNguonQ10[];
   cacKyBoRiengTheoQ10: readonly DongKySauMotNgoaiLeNguonQ10[];
@@ -41,6 +42,7 @@ export function lapBangKyQ11SauNgoaiLeKiepSatQ10(
   cert: Readonly<ChungNhanTronMenhDeNguonQ11>,
   evidence: Readonly<NgoaiLeKiepSatThuTheoViecQ10>,
   taiSat?: Readonly<NgoaiLeTaiSatDucQ10>,
+  nguyetSat?: Readonly<NgoaiLeNguyetSatDucNguyenQ10>,
 ): Readonly<BangKyQ11SauMotNgoaiLeKiepSatQ10> {
   if (
     cert.maMucNguon !== evidence.maMucNguonQ11 ||
@@ -55,6 +57,18 @@ export function lapBangKyQ11SauNgoaiLeKiepSatQ10(
       (evidence.phepDieuChinh === 'KHONG_CON_KY_BOI_RIENG_KIEP_SAT_CHO_VIEC_NAY') ||
     evidence.kyKiepSatVanGiuTheoQ10 !==
       (evidence.phepDieuChinh === 'GIU_NGUYEN_KY_KIEP_SAT_CHO_QUAN_SU_Y_TE') ||
+    (nguyetSat !== undefined &&
+      (nguyetSat.maMucNguonQ11 !== evidence.maMucNguonQ11 ||
+        nguyetSat.ngayDanSu !== evidence.ngayDanSu ||
+        nguyetSat.muiGio !== evidence.muiGio ||
+        nguyetSat.maNguon !== 'Q10:WYG_010-41b..42b' ||
+        nguyetSat.duocPhepBoKyKhac !== false ||
+        nguyetSat.duocPhepPhoChu !== false ||
+        nguyetSat.duocKetLuanNgay !== false ||
+        (nguyetSat.duocBoRiengKyNguyetSatQ11 &&
+          (nguyetSat.phepDieuChinh !== 'BO_RIENG_KY_NGUYET_SAT' ||
+            nguyetSat.ketQuaKyNguyetSatQ11 !== 'NGUYET_SAT_KHOP_GOC' ||
+            !nguyetSat.coDucHoacNguyenNguonKhop)))) ||
     (taiSat !== undefined &&
       (taiSat.maMucNguonQ11 !== evidence.maMucNguonQ11 ||
         taiSat.ngayDanSu !== evidence.ngayDanSu ||
@@ -105,10 +119,17 @@ export function lapBangKyQ11SauNgoaiLeKiepSatQ10(
   );
   if (taiSat?.duocBoRiengKyTaiSatQ11 && matchedTai.length !== 1)
     throw new Error('Q10: không được bỏ 災煞 nếu thiếu đúng lá Kị Tai Sát Q11');
+  const matchedNguyet = positive.filter(
+    (r) =>
+      r.chuHan === '月煞' && r.loaiNguonQ11 === 'YEU_TO' && r.maYeuToQ11 === MaYeuTo.NGUYET_SAT,
+  );
+  if (nguyetSat?.duocBoRiengKyNguyetSatQ11 && matchedNguyet.length !== 1)
+    throw new Error('Q10: không thể bỏ 月煞 khi thiếu lá Kị Nguyệt Sát gốc Q11');
   const removed = [
     ...(evidence.duocBoRiengKyKiepSatQ11 ? matchedKiEp : []),
     ...(evidence.duocBoRiengKyThuNhatQ11 ? matchedThu : []),
     ...(taiSat?.duocBoRiengKyTaiSatQ11 ? matchedTai : []),
+    ...(nguyetSat?.duocBoRiengKyNguyetSatQ11 ? matchedNguyet : []),
   ].sort((a, b) => a.thuTuMenhDeKyQ11 - b.thuTuMenhDeKyQ11);
   const retained = positive.filter(
     (r) => !removed.some((x) => x.thuTuMenhDeKyQ11 === r.thuTuMenhDeKyQ11),
@@ -125,7 +146,7 @@ export function lapBangKyQ11SauNgoaiLeKiepSatQ10(
     ngayDanSu: evidence.ngayDanSu,
     muiGio: evidence.muiGio,
     maMucNguonQ11: evidence.maMucNguonQ11,
-    maNguon: 'Q10:WYG_010-39a..41b+Q11:ORIGINAL_JI',
+    maNguon: 'Q10:WYG_010-39a..42b+Q11:ORIGINAL_JI',
     soMenhDeKyGocQ11: cert.soMenhDeKyGoc,
     cacKyNguonQ11DaKhop: asRows(positive),
     cacKyBoRiengTheoQ10: asRows(removed),

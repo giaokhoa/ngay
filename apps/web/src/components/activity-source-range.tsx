@@ -343,6 +343,14 @@ export function TraChungCuTheoViecTrongKhoang() {
                     {' lá Kị Q11 gốc khớp chưa cân hết.'}
                   </strong>
                 )}
+                {row.chungCuNguon.phepCanSauDangGiaDinhQ10TheoViec
+                  ?.ngoaiLeNguyetSatDucNguyenQ10TheoViec?.duocBoRiengKyNguyetSatQ11 && (
+                  <strong>
+                    {
+                      ' · Q10: đã bỏ riêng Nguyệt Sát 月煞 theo Nguyệt Đức/Thiên Nguyện, Kị khác không bị xóa.'
+                    }
+                  </strong>
+                )}
                 {row.chungCuNguon.phepCanSauDangGiaDinhQ10TheoViec?.ngoaiLeTaiSatDucQ10TheoViec
                   ?.duocBoRiengKyTaiSatQ11 && (
                   <strong>
@@ -477,6 +485,10 @@ export function TraChungCuTheoViecTrongKhoang() {
                     }
                     {' Kị nguồn Q11 khớp.'}
                   </strong>
+                )}
+                {row.phepCanSauDangGiaDinhQ10TheoViec?.ngoaiLeNguyetSatDucNguyenQ10TheoViec
+                  ?.duocBoRiengKyNguyetSatQ11 && (
+                  <strong>{' · Q10 bỏ riêng 月煞 theo Đức/Nguyện Q5, chưa được chọn ngày.'}</strong>
                 )}
                 {row.phepCanSauDangGiaDinhQ10TheoViec?.ngoaiLeTaiSatDucQ10TheoViec
                   ?.duocBoRiengKyTaiSatQ11 && (

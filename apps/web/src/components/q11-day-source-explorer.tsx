@@ -233,6 +233,33 @@ export function ChungCuPhepCanSauDangQ10TheoViec({
           Việt Tập I tr.797–798; Hán WYG_010-37a–38a.
         </p>
       )}
+      {chungCu.ngoaiLeNguyetSatDucNguyenQ10TheoViec.duocBoRiengKyNguyetSatQ11 && (
+        <p>
+          <strong>Q10 Nguyệt Sát: ngoại lệ Nguyệt Đức/Thiên Nguyện đã chứng trên ngày thật.</strong>{' '}
+          Quyển 10 WYG_010-42a, Việt Tập I in tr.801 ghi Trực Nguy tháng Mão/Dậu gặp Nguyệt Đức hoặc
+          Thiên Nguyện thì Kị <span lang="zh-Hant">月煞</span> chỉ giữ ở quân sự/chữa bệnh. Chứng
+          thư Q5 khớp:{' '}
+          <span lang="zh-Hant">
+            {[
+              chungCu.ngoaiLeNguyetSatDucNguyenQ10TheoViec.nguyetDucQ5 === 'KHOP_DIEU_KIEN'
+                ? '月徳'
+                : null,
+              chungCu.ngoaiLeNguyetSatDucNguyenQ10TheoViec.thienNguyenQ5 === 'KHOP_DIEU_KIEN'
+                ? '天願'
+                : null,
+            ]
+              .filter(Boolean)
+              .join(', ')}
+          </span>
+          . Chỉ bỏ riêng <span lang="zh-Hant">月煞</span>, không xóa Kị khác hay kết luận ngày tốt.
+        </p>
+      )}
+      {chungCu.ngoaiLeNguyetSatDucNguyenQ10TheoViec.phepDieuChinh === 'GIU_KY_QUAN_SU_Y_TE' && (
+        <p>
+          <strong>Q10 Nguyệt Sát:</strong> đã gặp Đức/Nguyện Q5 nhưng vẫn giữ Kị{' '}
+          <span lang="zh-Hant">月煞</span> trong nhóm quân sự hoặc chữa bệnh.
+        </p>
+      )}
       {chungCu.ngoaiLeTaiSatDucQ10TheoViec.duocBoRiengKyTaiSatQ11 && (
         <p>
           <strong>Q10 Tai Sát (災煞): đã áp dụng ngoại lệ theo Đức Q5 cho đúng việc.</strong> Nguyên
@@ -266,7 +293,7 @@ export function ChungCuPhepCanSauDangQ10TheoViec({
             {chungCu.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyBoRiengTheoQ10
               .map((r) => r.chuHan)
               .join(', ')}{' '}
-            theo Hán Q10 WYG_010-39a–41b. Còn{' '}
+            theo Hán Q10 WYG_010-39a–42b. Còn{' '}
             {chungCu.bangKyQ11SauNgoaiLeKiepSatQ10.soKyKhopConSauRiengNgoaiLeKiepSat}
             lá Kị nguồn đang khớp, chưa xử lý hết các ngoại lệ Q10:
           </p>

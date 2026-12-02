@@ -85,7 +85,12 @@ describe('Q10 original KiepSat one-factor source Ji ledger (not final whole-day 
           const ledger = q.bangKyQ11SauNgoaiLeKiepSatQ10;
           const r = q.ngoaiLeKyKiepSatThuQ10TheoViec;
           const orig = b.q11.theoMuc[section - 1]!.chungNhanTronMenhDeNguon!;
-          const same = lapBangKyQ11SauNgoaiLeKiepSatQ10(orig, r, q.ngoaiLeTaiSatDucQ10TheoViec);
+          const same = lapBangKyQ11SauNgoaiLeKiepSatQ10(
+            orig,
+            r,
+            q.ngoaiLeTaiSatDucQ10TheoViec,
+            q.ngoaiLeNguyetSatDucNguyenQ10TheoViec,
+          );
           expect(ledger).toEqual(same);
           expect(ledger.soKyKhopGocQ11 - ledger.soKyDaBoRiengTheoQ10).toBe(
             ledger.soKyKhopConSauRiengNgoaiLeKiepSat,
@@ -136,6 +141,31 @@ describe('Q10 original KiepSat one-factor source Ji ledger (not final whole-day 
       source.cacMenhDeKy.filter((x) => x.ketQuaDieuKien === 'KHOP_DIEU_KIEN').map((x) => x.chuHan),
     ).toEqual(['災煞', '四耗']);
   });
+  it('28/09/2028 Q10 §51 can remove only 月煞 on real 天願 Q5 day; §20 military retains 月煞', () => {
+    const b = day('2028-09-28');
+    const trade = tinhNhanhSauDangGiaDinhQ10TheoNgay(b, 'Q11:SECTION_51');
+    expect(trade.ngoaiLeNguyetSatDucNguyenQ10TheoViec.duocBoRiengKyNguyetSatQ11).toBe(true);
+    expect(trade.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyNguonQ11DaKhop.map((x) => x.chuHan)).toEqual([
+      '月煞',
+    ]);
+    expect(trade.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyBoRiengTheoQ10.map((x) => x.chuHan)).toEqual([
+      '月煞',
+    ]);
+    expect(trade.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyConSauRiengNgoaiLeKiepSat).toEqual([]);
+    expect(trade.duocKetLuanNgay).toBe(false);
+    for (const n of [20, 21, 22, 36]) {
+      const army = tinhNhanhSauDangGiaDinhQ10TheoNgay(b, 'Q11:SECTION_' + n);
+      expect(army.ngoaiLeNguyetSatDucNguyenQ10TheoViec.duocBoRiengKyNguyetSatQ11).toBe(false);
+      expect(
+        army.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyConSauRiengNgoaiLeKiepSat.map((x) => x.chuHan),
+      ).toContain('月煞');
+    }
+    const raw = b.q11.theoMuc[50]!.chungNhanTronMenhDeNguon!;
+    expect(raw.cacMenhDeKy.filter((x) => x.chuHan === '月煞')[0]!.ketQuaDieuKien).toBe(
+      'KHOP_DIEU_KIEN',
+    );
+  });
+
   it('fake Q10 deletion or mismatched Q11 Ji source/section fail closed', () => {
     const b = day('2026-02-06');
     const p = tinhNhanhSauDangGiaDinhQ10TheoNgay(b, 'Q11:SECTION_51');
