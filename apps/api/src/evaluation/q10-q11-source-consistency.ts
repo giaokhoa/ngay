@@ -5,7 +5,10 @@ import { lapChungCuThuongSocQ6Q9TheoNgay } from './q11-q6-q9-shangshuo-original-
 import { doiChieuBonYeuToNguonQ5ChoPC31 } from './q10-pc31-four-factor-source-presence';
 import { doiChieuHaiCanNamGiaDinhThuongSocQ6Q9 } from './q11-q6-q9-shangshuo-epoch-counterfactual';
 import { phuDinhKySocHuyenVongNgoaiPhaNguonQ10Q11 } from './q11-q10-lunar-phase-negative';
-import { phuDinhPhucXaNgoaiKhoangNguonQ12 } from './q11-q12-fu-she-negative';
+import {
+  phuDinhPhucXaNgoaiKhoangNguonQ12,
+  ngayCanhThuBaTinhTuHaChiNguonQ12,
+} from './q11-q12-fu-she-negative';
 import { lapGioiHanNguonBatTuongQ4TheoNgay } from '../factors/q4-bat-tuong-12-original-han-months';
 import {
   xetRanhSauThoVuongNguonQ5,
@@ -15,7 +18,7 @@ import { CanChi } from '../calendar/domain/sexagenary-cycle';
 import { TinhLichService } from '../calendar/calendar.service';
 import { tinhCanChiNgay } from '../calendar/sexagenary-day';
 import { ThienCan } from '../calendar/domain/heavenly-stem';
-import { soSanhNgayDanSu } from '../calendar/civil-date';
+import { congNgayDanSu, soSanhNgayDanSu } from '../calendar/civil-date';
 import { QUY_TAC_NHAP_HOC } from '../activities/nhap-hoc-rules';
 import { QUY_TAC_TAM_GOI } from '../activities/tam-goi-rules';
 import { QUY_TAC_SUA_SANG_DUONG_SA } from '../activities/sua-sang-duong-sa-rules';
@@ -317,6 +320,19 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
     seasonalSource.phamVi !== 'CHI_PHU_DINH_NGOAI_MOI_KHOANG_Q12_KHONG_XAC_NHAN_NGAY_PHUC_XA' ||
     seasonalSource.nguonChuThichViet !== 'T1_Q12_870_PDF877_CHU_THICH_THIEN_CHU' ||
     seasonalSource.tinhTrangChuThichHaiXa !== 'CHU_THICH_VIET_KHAC_CHINH_VAN_HAN_CHUA_PHAN_XU' ||
+    seasonalSource.chuNguonCanhThuBa !== '夏至後三庚為初伏' ||
+    seasonalSource.nguonRanTruocPhuc !==
+      'CHUAN_CANH_THU_BA_SOM_NHAT_TRU_MOT_NGAY_CHI_PHU_DINH_TRUOC' ||
+    seasonalSource.baUngVienNgayCanhThuBa.length !== 3 ||
+    seasonalSource.baUngVienNgayCanhThuBa.some((d, i) => {
+      const expected = ngayCanhThuBaTinhTuHaChiNguonQ12(
+        congNgayDanSu(seasonalSource.ngayHaChiNguon, i - 1),
+      );
+      return d !== expected;
+    }) ||
+    seasonalSource.ngayCanhThuBaSomNhat !== [...seasonalSource.baUngVienNgayCanhThuBa].sort()[0] ||
+    seasonalSource.khoangCoThePhuc.tuNgay !==
+      congNgayDanSu(seasonalSource.ngayCanhThuBaSomNhat, -1) ||
     seasonalSource.canNgay !== originalCan ||
     seasonalSource.ketQuaCanMauCanThietChoXa !==
       (canMauCanThietChoXa
