@@ -157,6 +157,20 @@ gắn adapter vào source viewer/query chung khi source gates cho phép;
 không tự sửa `q10-q11-source-day-bundle`, consistency/readiness,
 API, evaluator Q10 hay route legacy.
 
+**Adapter M4 thực sự dùng chung một bundle:**
+`apps/api/src/evaluation/q11-a2-source-day-adapter.ts` có một entrypoint
+`lapChungCuA2TuKernelQ10Q11(bundle)` gộp cùng lúc manifest 73 mục,
+phụ chú §2 và witness tổ hợp §6/§9/§12. Nhận đúng
+`BoChungCuQ10Q11TheoNgay` mà service chung đã tính; kiểm đồng nhất
+ngày, múi giờ, số lần tính factor, mã nguồn, các flag chưa được phép.
+Kết quả trả về một object chỉ đọc `A2_Q11_73_SOURCE_SUBSET` chứa
+mọi chứng cứ, không có `ngayTot`, `chuNen` hay `chuKy`. Đây là
+**contract để tích hợp có kiểm soát** sau review, không phải connector
+đã được nối production. `q11-a2-source-day-adapter.spec.ts` có
+fixture **một ngày + 31 ngày/trang + băng tháng + 12 Jie × 3 IANA**,
+chống tráo chứng cứ và khẳng định một lượt factor/ngày. Không sửa
+kernel, engine, controller hoặc bất cứ route nào.
+
 **Các mức cam kết:**
 
 | Phạm vi                                                          | Kết luận                                                         |
