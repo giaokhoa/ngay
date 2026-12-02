@@ -1,0 +1,64 @@
+{
+  "maIssue": 443,
+  "phamVi": "Q10 PC01 / Q11 SECTION_36 求醫療病 / Asia/Ho_Chi_Minh",
+  "docLapVoiImplementation": true,
+  "nguonHan": {
+    "quyen10Sha256": "48327766b9f9b1acaaac986e7f86a653d06a15e532d835dce9316ef40d8acdd5",
+    "quyen11Sha256": "b81db33eba341b0de0e2cc36b704db8e6d89200fb8182b6cb85e69df619df1be",
+    "q10Pc01": "凡鋪註萬年書通書先依用事次第察其所宜忌之日於某日下註宜某事某日下註忌某事次按宜忌較量其吉凶之輕重以定去取",
+    "q10BinhHoi": "亥月又值時德六合止忌安撫邊境選將訓兵出師求醫療病餘皆不忌",
+    "q10CanKy": "故止忌軍事療病餘皆不忌",
+    "q10SauDangNgoaiTru": "除建破等日條例簡易及專忌之日無庸分别外餘分為六等",
+    "q10PC04NgoaiLe": "凡吉足勝凶從宜不從忌者如遇徳猶忌之事則仍註",
+    "q10PC05NgoaiLe": "凡吉凶相抵不註宜亦不註忌者如遇徳猶忌之事則",
+    "q11TieuDe": "求醫療病",
+    "q11NghiDau": "宜天徳月徳天徳合月徳合天赦月恩四相時徳天",
+    "q11KyDau": "忌月建平日死神收日滿日閉日"
+  },
+  "nguonViet": {
+    "tap": 1,
+    "sha256PdfGocDaMoTrucTiep": "60908370f63cbb0e7c8d14a3a977053198e0aa8d0d732ef7f553e0df56d9829d",
+    "q10BinhTuThanTrangIn": [790, 791, 792, 793, 794],
+    "q10Pc01TrangIn": 835,
+    "q11CauYTrangIn": 853,
+    "doLechPdfTrangIn": 7,
+    "q10BinhHoiDienNghia": "Tháng Hợi ngày Tương trực có Thời đức, Lục hợp; chỉ kị phủ dụ biên cảnh, kén tướng luyện quân, xuất quân, cầu thầy chữa bệnh.",
+    "q11CauYNhanToNghi": ["Thời đức", "Thiên hậu", "ngày Phá"],
+    "q11CauYNhanToKi": ["ngày Bình", "ngày Thu", "Tử thần"],
+    "saiKhacThuTu": "Hán Q11 ghi 平日→死神→收日; bản Việt in p853 ghi ngày Bình→ngày Thu→Tử thần. Không sửa lại thứ tự nguyên bản hay coi khác vị trí là thay đổi tác động."
+  },
+  "doiChung": [
+    {
+      "loaiCanChung": "CHI_NGHI_Q11",
+      "ngayDanSu": null,
+      "trangThaiOracleNgay": "BLOCKED",
+      "thieu": [
+        "Ngày dân sự được một oracle lịch/ngày độc lập xác nhận đủ toàn bộ điều kiện Q11 §36 và không có Kị Q11 nào khớp",
+        "Đẳng nặng nhẹ Q10, Đức, Chuyên Kị và PC02–31 cùng ngày"
+      ],
+      "ketLuanPhoChu": "CHUA_DU_CHUNG_CU"
+    },
+    {
+      "loaiCanChung": "DONG_THOI_NGHI_KY_Q11",
+      "ngayDanSu": null,
+      "trangThaiOracleNgay": "BLOCKED",
+      "loiGiaiCoDieuKien": "Hán Q10 WYG_010-32a và Việt p791–792: Hợi + Bình kèm Thời Đức/Lục Hợp; Q11 §36 có Nghi 時徳 và Kị 平日/死神. Đủ chứng điều kiện ngữ nghĩa nhưng chưa phải chứng thư ngày dương lịch hay phô chú.",
+      "thieu": [
+        "Ngày dân sự cụ thể không giao tiết được bảng gốc độc lập xác nhận hội đủ điều kiện",
+        "Kiểm đủ mọi mệnh đề Q11 và cân sáu đẳng/PC04–05/Chuyên Kị theo đúng ngày"
+      ],
+      "ketLuanPhoChu": "CHUA_DU_CHUNG_CU"
+    },
+    {
+      "loaiCanChung": "KY_NGUON_BINH_HOI_KHONG_DUOC_GIAI",
+      "ngayDanSu": null,
+      "trangThaiOracleNgay": "BLOCKED",
+      "loiGiaiCoDieuKien": "Hán WYG_010-32a..33b và Việt p791–793: tháng Hợi + Trực Bình vẫn giữ Kị cầu y/chữa bệnh của Bình/Tử Thần; đây là Kị nguồn không được giải ở nhánh này, KHÔNG mặc nhiên là Chuyên Kị.",
+      "thieu": [
+        "Ngày dân sự cụ thể có chứng thư lịch độc lập tháng Hợi + Trực Bình không giao tiết",
+        "Toàn bộ Nghi/Kị Q11 §36, ngoại lệ Q10 và điều kiện PC02–31"
+      ],
+      "ketLuanPhoChu": "CHUA_DU_CHUNG_CU"
+    }
+  ]
+}
