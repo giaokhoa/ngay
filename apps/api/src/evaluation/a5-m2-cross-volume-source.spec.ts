@@ -108,6 +108,11 @@ describe('A5 M2: §2/Q11, §36/Q10, Q12 and Q32 book semantics are different sco
     expect(q32).toContain('甲子日十二時');
     expect(q32).toContain('五不遇');
     expect(q32).toContain('時由日筦選時必根扵日作日表');
+    // Kanripo source is missing an entire 壬子 row and writes 巳亥 for 己亥;
+    // independent Việt T2 original tables retain the disputed rows.
+    expect(q32).not.toContain('壬子日十二時');
+    expect(q32).toContain('巳亥日十二時');
+    expect(q32).not.toContain('己亥日十二時');
     // Exact Q32 60×12 coverage is a separate narrow source-only contract.
   });
 });
