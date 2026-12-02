@@ -2,6 +2,7 @@ import { doiChieuThuTuMauThuongQ10TheoNgay } from './q10-q5-mau-thuong-relative-
 import { lapChungCuPhuChuThoVuongQ20Q31 } from './q11-after-earth-four-month-month-table';
 import { phuDinhVoLocNgoaiMuoUngVienQ5Q9 } from './q11-q5-q9-vo-loc-candidate-negative';
 import { lapChungCuThuongSocQ6Q9TheoNgay } from './q11-q6-q9-shangshuo-original-source';
+import { doiChieuBonYeuToNguonQ5ChoPC31 } from './q10-pc31-four-factor-source-presence';
 import { doiChieuHaiCanNamGiaDinhThuongSocQ6Q9 } from './q11-q6-q9-shangshuo-epoch-counterfactual';
 import { phuDinhKySocHuyenVongNgoaiPhaNguonQ10Q11 } from './q11-q10-lunar-phase-negative';
 import { phuDinhPhucXaNgoaiKhoangNguonQ12 } from './q11-q12-fu-she-negative';
@@ -211,6 +212,23 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
         expectedShangShadow.duocKetLuanNgay !== false))
   ) {
     throw new Error('Q6/Q9 上朔 bị giả hai giả thuyết Can năm hoặc nâng UNKNOWN tháng 1–2');
+  }
+  // Independent replay of the four Q5 originals from ONE authenticated
+  // day factor snapshot. A forged negative Tian-Duc-Hop in a quẻ month
+  // and all forged Q10 PC31 Ji waivers fail closed.
+  const expectedPC31Q5 = doiChieuBonYeuToNguonQ5ChoPC31(
+    q10.ngay.chiThangTaiGiuaNgay,
+    canChiNgay,
+    giaoTiet,
+    factors,
+  );
+  if (
+    JSON.stringify(bundle.bonYeuToNguonQ5ChoPC31) !== JSON.stringify(expectedPC31Q5) ||
+    expectedPC31Q5.duocXacNhanDongHoiTheoQ10 !== false ||
+    expectedPC31Q5.duocBoTatCaKy !== false ||
+    expectedPC31Q5.duocKetLuanNgay !== false
+  ) {
+    throw new Error('Q10 PC31/Q5 forged directional TianDucHop or forged Ji waiver');
   }
   const expectedBatTuongQ4 = lapGioiHanNguonBatTuongQ4TheoNgay(
     q10.ngay.chiThangTaiGiuaNgay,

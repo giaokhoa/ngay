@@ -15,6 +15,10 @@ import {
   type ChungCuHaiCanNamGiaDinhThuongSocQ6Q9,
 } from './q11-q6-q9-shangshuo-epoch-counterfactual';
 import {
+  doiChieuBonYeuToNguonQ5ChoPC31,
+  type ChungCuBonYeuToQ5PC31,
+} from './q10-pc31-four-factor-source-presence';
+import {
   phuDinhKySocHuyenVongNgoaiPhaNguonQ10Q11,
   type ChungCuPhaTrangQ10Q11AmTinh,
 } from './q11-q10-lunar-phase-negative';
@@ -127,6 +131,10 @@ export interface BoChungCuQ10Q11TheoNgay {
   q11: ChiMucChungCuNguonQ11;
   /** PC01, PC23, PC28–31 finish Q10 TEXT/partial-source inventory; never day verdicts. */
   nguonSauKhoanConLaiQ10: Readonly<ChungCuSauKhoanQ10ConLai>;
+  /** Q10 PC31 four independent Q5 factors, from ONE Q10/Q11 snapshot.
+   * Missing directional month/day cells must be UNKNOWN, not false.
+   */
+  bonYeuToNguonQ5ChoPC31: Readonly<ChungCuBonYeuToQ5PC31>;
   /** PC21: two-source grouped Hán clause, 14 lexical destinations but 13 Q11 sections. */
   nhomXayDungPC21: Readonly<ChungCuPC21XayDungTheoNgay>;
   /** PC04/05/06: opposite balance preconditions, 8 Q11 scope names, exceptions unresolved. */
@@ -270,6 +278,12 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
   if (ranhMauThuongQ5.dangThoVuongQ1 !== dangThoVuong) {
     throw new Error('Q1/Q5 không thống nhất mốc Thổ Vượng tại ngày nguồn');
   }
+  const bonYeuToNguonQ5ChoPC31 = doiChieuBonYeuToNguonQ5ChoPC31(
+    q10.ngay.chiThangTaiGiuaNgay,
+    canChiNgay,
+    q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0,
+    sourceFactors,
+  );
   const thuTuMauThuongQ10 = doiChieuThuTuMauThuongQ10TheoNgay(
     ngayDanSu,
     q10.ngay.chiThangTaiGiuaNgay,
@@ -327,6 +341,7 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
   const sourceBundle: BoChungCuQ10Q11TheoNgay = {
     q10,
     q11,
+    bonYeuToNguonQ5ChoPC31,
     lienHePhamViQ10Q11,
     lienHeNgayCanChiQ10Q11,
     khoangTietNguonQ11,
