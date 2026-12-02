@@ -71,13 +71,59 @@ Các dòng `Sau Thổ vượng dụng sự: Kị tu tạo, động thổ` của 
 
 ## Gate, tiến độ và blockers không được lách
 
-| Tiêu chí issue #440                                                               | Trạng thái                                                                                                                                                                                                         |
-| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Hai bản Việt exact + đối chiếu Hán Q11 và Q20–31, 15 trang/tựa/scope              | **EVIDENCE_REVIEWED** (Hán là phiên bản transcription pin; chưa có Hán scan user-upload)                                                                                                                           |
-| 15 Kị `後` có phép TRUE/FALSE dựa trên ranh thời gian từ nguyên thư               | **BLOCKED**: không đủ điểm bắt đầu/kết thúc `後`                                                                                                                                                                   |
-| Oracle ngày **độc lập từ nguyên thư** cho 4 Lập × 3 múi giờ, kể cả ngày giao tiết | **BLOCKED**: chưa có ô/câu chứng ngày và quy ước phút giao tiết                                                                                                                                                    |
-| Chặn tạo Kị giả, giữ UNKNOWN Q11, Q10 chưa complete                               | **14/14 focused PASS** trên working tree trước commit cuối                                                                                                                                                         |
-| Focused tests/typecheck/lint/build/CI                                             | **Focused 14 PASS; API typecheck PASS; ESLint A1 PASS; Prettier A1 PASS**. Full test/build & GitHub CI **NOT_RUN** tại thời điểm ghi chú; GitHub Actions vẫn disabled_manually. Xem xác nhận commit cuối trong PR. |
-| Reviewer nghiệm thu, merge và đóng issue                                          | **NOT_DONE**; PR **Draft**, issue **OPEN**                                                                                                                                                                         |
+| Tiêu chí issue #440                                                               | Trạng thái                                                                                                                                                                                               |
+| --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hai bản Việt exact + đối chiếu Hán Q11 và Q20–31, 15 trang/tựa/scope              | **EVIDENCE_REVIEWED** (Hán là phiên bản transcription pin; chưa có Hán scan user-upload)                                                                                                                 |
+| 15 Kị `後` có phép TRUE/FALSE dựa trên ranh thời gian từ nguyên thư               | **BLOCKED**: không đủ điểm bắt đầu/kết thúc `後`                                                                                                                                                         |
+| Oracle ngày **độc lập từ nguyên thư** cho 4 Lập × 3 múi giờ, kể cả ngày giao tiết | **BLOCKED**: chưa có ô/câu chứng ngày và quy ước phút giao tiết                                                                                                                                          |
+| Chặn tạo Kị giả, giữ UNKNOWN Q11, Q10 chưa complete                               | **15/15 focused PASS** sau khi kiểm trực tiếp pinned Hán                                                                                                                                                 |
+| Focused tests/typecheck/lint/build/CI                                             | **Focused 15 PASS; API typecheck PASS; ESLint A1 PASS; Prettier A1 PASS; full build PASS ở commit trước**; full API suite chưa hoàn tất; GitHub CI disabled_manually. Trạng thái commit cuối ghi tại PR. |
+| Reviewer nghiệm thu, merge và đóng issue                                          | **NOT_DONE**; PR **Draft**, issue **OPEN**                                                                                                                                                               |
 
 **Bước tiếp theo cần bằng chứng**: định nghĩa nguyên thư về `土王用事日` và tương quan `後` trong lịch ngày, bao gồm phép xác lập ngày đầu/sau mốc với ngày giao tiết; ghép cùng đối chứng bản Việt/Hán và ít nhất một ô ngày nguồn độc lập thực sự phân biệt hai cách tính. Chỉ sau đó có thể phân loại TRUE/FALSE, đưa oracle vào compiler chung bằng người tích hợp phê duyệt và chạy kiểm chứng trên commit để reviewer nghiệm thu. **Không gỡ UNKNOWN chỉ để đủ chỉ tiêu 15/15.**
+
+## Exhaustive lexical audit for this term across the pinned Hán corpus (02/12/2026)
+
+This is a **new independent source search** for issue #440, not an automatically inferred calendar rule. The corpus was cloned separately and checked out at Kanripo revision `8b5522eb0299afbd575f1cb556e972c71c40c42a`. It contains **36 text files: prefatory `000` plus 35 volumes; Quyển 14 is missing**, because file `014` is actually Quyển 15. The missing Quyển 14 was checked separately from the exact pinned Wikisource raw revision **627109**, SHA-256 `0db8d3d973392758282bfb49b98e71de30447114d8a8bf06ff54ebeaf01c3c8e` (no occurrences of `土王`, `土旺`, or `用事後`). No files are added to Git from the book.
+
+For textual counting, remove only page-break tags `<pb:...>`, `¶` and whitespace. The test corpus is **NOT** the Q11 app-generated 73-clause ledger and is not derived from `THO_VUONG` implementation.
+
+| Original lexeme                               | Pinned volumes/folio witnesses                                                                                                      | Exact normalized matches |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | -----------------------: |
+| `土王用事後`                                  | Q11 WYG_011-17a–25b: **15** Q11 separate Kị; Q22 WYG_021-2b, Q25 WYG_024-2b, Q28 WYG_027-2a, Q31 WYG_030-2b: **4** month-head notes |                   **19** |
+| `土王後`                                      | Q5 WYG_005-26b: **2**; Q10 WYG_010-11a: **1**                                                                                       |                    **3** |
+| `土王用事` (including those followed by `後`) | Q1 WYG_001-29b: **1**; Q10 WYG_010-7a/70a: **2**; Q11: **15**; Q22/25/28/31: **4**; Q35 WYG_034-49a: **1**                          |                   **23** |
+| `土旺一十八日`                                | Q33 WYG_032-18a, section `論正五行生旺取用` in spatial/use-of-slope context                                                         |                    **1** |
+| `土王用事日` / `土王日`                       | Exact contiguous lexemes absent from this pinned Hán transcription + Q14 fallback                                                   |                **0 / 0** |
+
+**Additional internal context:** Q1 WYG_001-29b states `餘十八日為土王用事` and Q1 WYG_001-31b gives the four pre-Lập periods; this **strengthens the 18-day interval definition**, not the meaning of `後` on its first day. Q33 WYG_032-18a discusses `四墓扵四季之下各旺一十八日`, then a separate five-element mountain/slope use case `木山春旺除土旺一十八日之外`; this text **does not provide a Q11 civil-date onset**. Q35 WYG_034-49a says `猶土王用事忌動土之義`, an analogy for earthworks and still **without `後`**. Both were reread from the pinned Hán transcription, **not claimed to have been verified against new exact Vietnamese pages**. In Q6 WYG_006-67b the phrase `皆自交節日數之` explicitly tells how to count `氣往亡`; it cannot be transferred silently to Q11 `土王用事後`.
+
+**Three materially different date hypotheses remain unadjudicated by the primary sources**. Let `L` be the local civil day containing each Lập and `S = L−18 days`, defined here only as the project's Q1 convention. These are **counterfactual models**, not `expected` original-book outputs:
+
+| Relative date                                     | A: from `S` inclusive to `L` exclusive | B: after `S` day until `L` exclusive | C: after the **whole** 18-day period ends (assuming any later day) | What Q11 actually proves |
+| ------------------------------------------------- | -------------------------------------- | ------------------------------------ | ------------------------------------------------------------------ | ------------------------ |
+| `L−19`                                            | False                                  | False                                | False                                                              | **UNKNOWN**              |
+| `L−18` (first Q1 day)                             | True                                   | False                                | False                                                              | **UNKNOWN**              |
+| `L−17`                                            | True                                   | True                                 | False                                                              | **UNKNOWN**              |
+| `L−1` (last Q1 day)                               | True                                   | True                                 | False                                                              | **UNKNOWN**              |
+| `L` (ingress)                                     | False                                  | False                                | True                                                               | **UNKNOWN**              |
+| `L+1` (Q11 candidate **outside** the Q1 interval) | False                                  | False                                | True                                                               | **UNKNOWN**              |
+
+Model C would not typically produce a qualifying date **within** the four annotated monthly periods before the Lập, unlike A/B. This is a **contextual tension**, not a conclusive contradiction without a day cell or explicit `後`-boundary definition. Crucially, even choosing between A and B requires a source rule about including the `土王用事` marker day; the original text checked does not state one. The UTC instant-to-local-day convention is a **project calendar convention**, not a quotation from the 18th-century source.
+
+**Repeatable offline forensic audit**, new A1-scoped script:
+`apps/api/src/evaluation/a1-q11-after-earth-corpus-audit.py`. It checks **all 36 file SHA-256**, the exact Kanripo commit if the source checkout includes a `.git` directory, pinned Wikisource Q14 raw SHA, and the source-specific count/glyph invariants. It fails closed for a changed book byte, misplaced marker or altered 己/巳. Reproduction:
+
+```bash
+git clone https://github.com/kanripo/KR3g0051.git /tmp/hk-a1-corpus
+git -C /tmp/hk-a1-corpus checkout 8b5522eb0299afbd575f1cb556e972c71c40c42a
+# Canonical pinned Q14 Wikisource raw oldid=627109
+curl -L --fail -sS 'https://zh.wikisource.org/w/index.php?title=%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29/%E5%8D%B714&oldid=627109&action=raw' -o /tmp/hk-a1-q14-wiki.txt
+# expected SHA-256 0db8d3d973392758282bfb49b98e71de30447114d8a8bf06ff54ebeaf01c3c8e.
+python3 apps/api/src/evaluation/a1-q11-after-earth-corpus-audit.py \
+  /tmp/hk-a1-corpus /tmp/hk-a1-q14-wiki.txt
+```
+
+**Observed local audit:** original corpus passed; synthetic replacement `土王用事後`→`土王用事中` in Q11 caused `SOURCE_AUDIT_FAIL: Wrong exact Hán source SHA`, exit 1. The focused A1 spec also reads raw Q5 and Q11 plus four original month files, verifying exactly **10 raw vs 15 normalized** Q11 matches. This is a **coverage/integrity proof about written text**, not an independent year-and-timezone-specific calendar oracle. Even with no day lexeme found, a source could conceivably define a day formula in different words: **absence of the literal substring is not a proof of semantic impossibility**.
+
+**Updated acceptance:** original text coverage for these expressions is materially stronger and source-tamper regression is reproducible. The issue's core DoD about **day-specific onset of `後` remains unfulfilled**, so **15 UNKNOWN cannot be replaced with 15 TRUE/FALSE**, the shared compiler must stay unchanged without integrator approval, and neither Draft PR nor issue can be closed.

@@ -123,6 +123,55 @@ describe('A1 #440 — 15 after-earth Q11 book clauses and independent negative o
     expect(DOI_CHIEU_Q10_THO_VUONG_KY_KHONG_CO_HAU.duocKetLuanNgay).toBe(false);
   });
 
+  it('raw Hán after-earth text is 15 across page breaks, Q5 differs, all four headers have exact independent bytes', () => {
+    const read = (id: string, expectedSha: string) => {
+      const raw = readFileSync(
+        resolve(process.cwd(), 'src/sources/source-archive/KR3g0051_' + id + '.txt'),
+      );
+      expect(createHash('sha256').update(raw).digest('hex')).toBe(expectedSha);
+      return raw.toString('utf8').replace(/<pb:[^>]+>|[\s¶]/g, '');
+    };
+    // Q11 has only ten contiguous matches BEFORE restoring book folio breaks.
+    const q11Raw = readFileSync(
+      resolve(process.cwd(), 'src/sources/source-archive/KR3g0051_011.txt'),
+      'utf8',
+    );
+    expect(q11Raw.match(/土王用事後/g)).toHaveLength(10);
+    const q11 = read('011', 'b81db33eba341b0de0e2cc36b704db8e6d89200fb8182b6cb85e69df619df1be');
+    expect(q11.match(/土王用事後/g)).toHaveLength(15);
+    // Q5 spells 巳午, whereas Q10/Q28 use 己午; this is NOT a source
+    // license to silently correct one witness or to emit a day oracle.
+    const q5 = read('005', '93e4a01b085403bd50da4f1efdd107bab4e39a3b1e2247acb958e87dc51eb9c4');
+    expect(q5).toContain('如遇土王後則以巳午為之');
+    expect(q5).toContain('土王後巳午');
+    for (const [id, sha, expectedHan] of [
+      [
+        '021',
+        'c6811132942bd838528140f73d9f70722216141702e54b11ee248daab3851f31',
+        '土王用事後忌修造動土巳午日添母倉',
+      ],
+      [
+        '024',
+        '96b95ad5b6711753a1e54d1acff7605cba63409333bbf84980da3b84642a7bfe',
+        '土王用事後忌修造動土巳午日添母倉',
+      ],
+      [
+        '027',
+        'fe897ecabf590ea4717ab419a07fe46df590b729110df4151f9feaa7337d0637',
+        '土王用事後忌修造動土己午日添母倉',
+      ],
+      [
+        '030',
+        'f8cf5e238118df08e96adc1b247a016866b9db312d4e3e66bf73653eb4614394',
+        '土王用事後忌修造動土巳午日添母倉',
+      ],
+    ] as const) {
+      const monthly = read(id, sha);
+      expect(monthly).toContain(expectedHan);
+      expect(monthly.match(/土王用事後/g)).toHaveLength(1);
+    }
+  });
+
   it('four original month headings retain the Q28 己午 scribal conflict and two Vietnamese omissions', () => {
     // Hand-entered from Việt T2 PDF 368,453,538,625 and Hán WYG 021/024/027/030.
     expect(
