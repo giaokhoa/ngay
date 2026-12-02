@@ -2,6 +2,7 @@ import { doiChieuThuTuMauThuongQ10TheoNgay } from './q10-q5-mau-thuong-relative-
 import { lapChungCuPhuChuThoVuongQ20Q31 } from './q11-after-earth-four-month-month-table';
 import { phuDinhVoLocNgoaiMuoUngVienQ5Q9 } from './q11-q5-q9-vo-loc-candidate-negative';
 import { lapChungCuThuongSocQ6Q9TheoNgay } from './q11-q6-q9-shangshuo-original-source';
+import { doiChieuHaiCanNamGiaDinhThuongSocQ6Q9 } from './q11-q6-q9-shangshuo-epoch-counterfactual';
 import { phuDinhKySocHuyenVongNgoaiPhaNguonQ10Q11 } from './q11-q10-lunar-phase-negative';
 import { phuDinhPhucXaNgoaiKhoangNguonQ12 } from './q11-q12-fu-she-negative';
 import { lapGioiHanNguonBatTuongQ4TheoNgay } from '../factors/q4-bat-tuong-12-original-han-months';
@@ -193,6 +194,23 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
       )
   ) {
     throw new Error('Q6/Q9 上朔 bị giả Can năm theo Lập Xuân hoặc kết quả ngày');
+  }
+  // Jan/Feb counterfactual is *never* an authorized year-stem decision:
+  // reconstruct it from independent date + CanChi instead of trusting a
+  // user-supplied source witness. March–Dec must expose precisely null.
+  const expectedShangShadow = doiChieuHaiCanNamGiaDinhThuongSocQ6Q9(
+    q10.ngay.ngayDanSu,
+    q10.ngay.muiGio,
+    canChiNgay,
+  );
+  if (
+    JSON.stringify(bundle.giaDinhRanhCanNamThuongSocQ6Q9) !== JSON.stringify(expectedShangShadow) ||
+    (expectedShangShadow !== null &&
+      (originalThuongSoc.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU' ||
+        expectedShangShadow.duocQuyetDinhCanNamGoc !== false ||
+        expectedShangShadow.duocKetLuanNgay !== false))
+  ) {
+    throw new Error('Q6/Q9 上朔 bị giả hai giả thuyết Can năm hoặc nâng UNKNOWN tháng 1–2');
   }
   const expectedBatTuongQ4 = lapGioiHanNguonBatTuongQ4TheoNgay(
     q10.ngay.chiThangTaiGiuaNgay,

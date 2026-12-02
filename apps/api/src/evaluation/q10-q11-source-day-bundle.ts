@@ -11,6 +11,10 @@ import {
   type ChungCuThuongSocQ6Q9Nguon,
 } from './q11-q6-q9-shangshuo-original-source';
 import {
+  doiChieuHaiCanNamGiaDinhThuongSocQ6Q9,
+  type ChungCuHaiCanNamGiaDinhThuongSocQ6Q9,
+} from './q11-q6-q9-shangshuo-epoch-counterfactual';
+import {
   phuDinhKySocHuyenVongNgoaiPhaNguonQ10Q11,
   type ChungCuPhaTrangQ10Q11AmTinh,
 } from './q11-q10-lunar-phase-negative';
@@ -167,6 +171,8 @@ export interface BoChungCuQ10Q11TheoNgay {
   voLocUngVienQ5Q9: Readonly<ChungCuUngVienVoLocQ5Q9AmTinh>;
   /** Q6/Q9 上朔 is a source-level 10-year-stem/day table, NEVER Q11 §2 complete. */
   thuongSocQ6Q9: Readonly<ChungCuThuongSocQ6Q9Nguon>;
+  /** Two Jan–Feb year-stem counterfactuals, NEVER the original rollover date. */
+  giaDinhRanhCanNamThuongSocQ6Q9: Readonly<ChungCuHaiCanNamGiaDinhThuongSocQ6Q9> | null;
   /** Q10/Q11 lunar-phase source-only nonmatch, never an all-day health decision. */
   phuDinhKyPhaQ10: Readonly<ChungCuPhaTrangQ10Q11AmTinh>;
   /** Q11 §27 disputed Q4 source cells, not a source-approved positive Yi. */
@@ -292,6 +298,11 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
   const phuDinhKyPhaQ10 = phuDinhKySocHuyenVongNgoaiPhaNguonQ10Q11(ngayDanSu, muiGio);
   const voLocUngVienQ5Q9 = phuDinhVoLocNgoaiMuoUngVienQ5Q9(ngayDanSu, muiGio, canChiNgay);
   const thuongSocQ6Q9 = lapChungCuThuongSocQ6Q9TheoNgay(ngayDanSu, muiGio, canChiNgay, lich);
+  const giaDinhRanhCanNamThuongSocQ6Q9 = doiChieuHaiCanNamGiaDinhThuongSocQ6Q9(
+    ngayDanSu,
+    muiGio,
+    canChiNgay,
+  );
   const q11 = lapChiMucChungCuNguonQ11(
     nguonQuyTac,
     sourceFactors,
@@ -324,6 +335,7 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
     phuChuThoVuongNguyetBieu,
     phuDinhKyPhaQ10,
     thuongSocQ6Q9,
+    giaDinhRanhCanNamThuongSocQ6Q9,
     voLocUngVienQ5Q9,
     gioiHanBatTuongQ4,
     ranhMauThuongQ5,
