@@ -5,11 +5,11 @@ import type { BoChungCuQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
 import type { MenhDeDaDoiChieuGocQ11 } from './q11-original-section-closure';
 
 type KetQua = MenhDeDaDoiChieuGocQ11['ketQuaDieuKien'];
-export type NhanToChuyenKyKhacQ10 = '歸忌' | '土符' | '地囊';
+export type NhanToChuyenKyKhacQ10 = '歸忌' | '土符' | '地囊' | '往亡';
 
 /**
  * Q10 explicitly preserves these source-specific taboos when 德合赦願 are
- * present (WYG_010-62a..63a; Việt T1 printed p821–822).
+ * present (WYG_010-62a..64a; Việt T1 printed p821–822).
  * These source predicates are NOT post-balance book Ji or day verdicts.
  */
 export interface VetChuyenKyKhacKhongHoaGiaiQ10 {
@@ -17,8 +17,8 @@ export interface VetChuyenKyKhacKhongHoaGiaiQ10 {
   tenHan: string;
   nhanToKy: NhanToChuyenKyKhacQ10;
   ketQuaMenhDeQ11: KetQua;
-  trangVietQ10: 821 | 822;
-  folioHanQ10: '62a..62b' | '63a';
+  trangVietQ10: 821 | 822 | 823;
+  folioHanQ10: '62a..62b' | '63a' | '63b..64a';
   /** §58's Q11 original 止忌補垣 prohibits only 補垣, NOT 塞穴. */
   viecConHan: '補垣' | null;
   phamVi: 'KY_NGUON_CHUYEN_BIET_CHI_THEO_VIEC_CHUA_PHO_CHU';
@@ -30,8 +30,8 @@ export interface VetChuyenKyKhacKhongHoaGiaiQ10 {
 
 export interface ChungCuChuyenKyKhacQ10TheoNgay {
   ngayDanSu: string;
-  phamVi: 'Q10_32_CHUYEN_KY_NGUON_Q11_KHONG_HOA_GIAI_CHUA_PHO_CHU';
-  /** TWO Quy-Ki uses; fifteen Tho-Phu uses; fifteen Dia-Nang uses. */
+  phamVi: 'Q10_50_CHUYEN_KY_NGUON_Q11_KHONG_HOA_GIAI_CHUA_PHO_CHU';
+  /** 2 Quy Ki + 30 Tho Phu/Dia Nang + 18 Wang Wang original Q11 uses. */
   cacChuyenKyTheoViec: readonly VetChuyenKyKhacKhongHoaGiaiQ10[];
   soKhopNguon: number;
   soKhongKhopNguon: number;
@@ -41,6 +41,8 @@ export interface ChungCuChuyenKyKhacQ10TheoNgay {
 }
 
 const MUC_DAT = [40, 41, 42, 43, 44, 46, 55, 56, 57, 58, 60, 61, 62, 68, 71] as const;
+
+const MUC_VANG_VONG = [4, 5, 6, 9, 12, 19, 20, 21, 22, 23, 24, 27, 28, 29, 36, 64, 65, 66] as const;
 
 const NHOM_KY = [
   { han: '歸忌', code: MaYeuTo.QUY_KY, sections: [29, 30], viet: 822, folio: '63a' },
@@ -57,6 +59,13 @@ const NHOM_KY = [
     sections: MUC_DAT,
     viet: 821,
     folio: '62a..62b',
+  },
+  {
+    han: '往亡',
+    code: MaYeuTo.VANG_VONG,
+    sections: MUC_VANG_VONG,
+    viet: 822,
+    folio: '63b..64a',
   },
 ] as const;
 
@@ -91,10 +100,12 @@ function kiemNguon(): void {
   if (
     q10?.sha256 !== '48327766b9f9b1acaaac986e7f86a653d06a15e532d835dce9316ef40d8acdd5' ||
     q11?.sha256 !== 'b81db33eba341b0de0e2cc36b704db8e6d89200fb8182b6cb85e69df619df1be' ||
-    NHOM_KY.length !== 3 ||
+    NHOM_KY.length !== 4 ||
     NHOM_KY[0].sections.join(',') !== '29,30' ||
     NHOM_KY[1].sections.join(',') !== MUC_DAT.join(',') ||
     NHOM_KY[2].sections.join(',') !== MUC_DAT.join(',') ||
+    NHOM_KY[3].sections.join(',') !== MUC_VANG_VONG.join(',') ||
+    MUC_VANG_VONG.length !== 18 ||
     MUC_DAT.length !== 15 ||
     CAC_VIEC_DAT_GOC !==
       '營建宮室修宫室繕城郭築隄防興造動土修倉庫修置産室開渠穿井安碓磑補垣修飾垣墻平治道塗破屋壞垣栽種破土' ||
@@ -154,8 +165,8 @@ export function lapChungCuChuyenKyKhacKhongHoaGiaiQ10TheoNgay(
         tenHan: q11.tenHan,
         nhanToKy: group.han,
         ketQuaMenhDeQ11: matched[0].ketQuaDieuKien,
-        trangVietQ10: group.viet as 821 | 822,
-        folioHanQ10: group.folio as '62a..62b' | '63a',
+        trangVietQ10: group.viet as 821 | 822 | 823,
+        folioHanQ10: group.folio as '62a..62b' | '63a' | '63b..64a',
         viecConHan: section === 58 ? '補垣' : null,
         phamVi: 'KY_NGUON_CHUYEN_BIET_CHI_THEO_VIEC_CHUA_PHO_CHU',
         gapDucHopXaNguyenVanKy: true,
@@ -164,10 +175,10 @@ export function lapChungCuChuyenKyKhacKhongHoaGiaiQ10TheoNgay(
         duocKetLuanNgay: false,
       });
     }
-  if (rows.length !== 32) throw new Error('Q10 Chuyên Kị: phải đủ 32 chứng thư nguồn theo việc');
+  if (rows.length !== 50) throw new Error('Q10 Chuyên Kị: phải đủ 50 chứng thư nguồn theo việc');
   return {
     ngayDanSu: b.q10.ngay.ngayDanSu,
-    phamVi: 'Q10_32_CHUYEN_KY_NGUON_Q11_KHONG_HOA_GIAI_CHUA_PHO_CHU',
+    phamVi: 'Q10_50_CHUYEN_KY_NGUON_Q11_KHONG_HOA_GIAI_CHUA_PHO_CHU',
     cacChuyenKyTheoViec: rows,
     soKhopNguon: rows.filter((x) => x.ketQuaMenhDeQ11 === 'KHOP_DIEU_KIEN').length,
     soKhongKhopNguon: rows.filter((x) => x.ketQuaMenhDeQ11 === 'KHONG_KHOP_DIEU_KIEN').length,

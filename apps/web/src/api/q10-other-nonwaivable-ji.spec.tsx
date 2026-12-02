@@ -36,14 +36,22 @@ const move: VetChuyenKyKhacQ10Api = {
   folioHanQ10: '63a',
 };
 
-describe('Q10 32 independent nonwaivable Ji source/use + Q10 six-grade actual non-cancellation', () => {
+const moveWang: VetChuyenKyKhacQ10Api = {
+  ...move,
+  nhanToKy: '往亡',
+  folioHanQ10: '63b..64a',
+};
+const movement = [move, moveWang];
+
+describe('Q10 50 independent nonwaivable Ji source/use + Q10 six-grade actual non-cancellation', () => {
   it('movement Quy-Ki is source matched only for Q11 §29/30', () => {
-    expect(kiemTraKyChuyenBietBoSungQ10TheoViec([move], 'Q11:SECTION_29')).toBe(true);
-    expect(kiemTraKyChuyenBietBoSungQ10TheoViec([move], 'Q11:SECTION_51')).toBe(false);
+    expect(kiemTraKyChuyenBietBoSungQ10TheoViec(movement, 'Q11:SECTION_29')).toBe(true);
+    expect(kiemTraKyChuyenBietBoSungQ10TheoViec(movement, 'Q11:SECTION_51')).toBe(false);
     const html = renderToStaticMarkup(
-      <ChungCuKyKhongHoaGiaiBoSungQ10TheoViec chungCu={[move]} maMucNguon="Q11:SECTION_29" />,
+      <ChungCuKyKhongHoaGiaiBoSungQ10TheoViec chungCu={movement} maMucNguon="Q11:SECTION_29" />,
     );
     expect(html).toContain('歸忌');
+    expect(html).toContain('往亡');
     expect(html).toContain('Hợp');
     expect(html).not.toContain('ngày tốt nhất');
   });
@@ -86,7 +94,7 @@ describe('Q10 32 independent nonwaivable Ji source/use + Q10 six-grade actual no
     // A site querying the combined §58 heading must NOT classify it
     // as a specialized-Ji "whole-use" six-grade exclusion.
     const grade: LoaiTruSauDangTheoViecQ10Api = {
-      maNguon: 'Q10:WYG_010-33b..34a+62a..63a',
+      maNguon: 'Q10:WYG_010-33b..34a+62a..64a',
       ngayDanSu: '2026-03-04',
       muiGio: 'Asia/Ho_Chi_Minh',
       maMucNguonQ11: 'Q11:SECTION_58',

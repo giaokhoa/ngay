@@ -159,7 +159,7 @@ export interface BoChungCuQ10Q11TheoNgay {
   ngoaiLeGiuKyPC04PC06: Readonly<ChungCuPC04PC06NgoaiLeNguonTheoNgay>;
   /** Verified, narrow Q10 nonwaivable taboos for 7 Q11×factor edges, NOT a day verdict. */
   kyChuyenBietKhongHoaGiaiQ10: Readonly<ChungCuKyKhongHoaGiaiQ10TheoNgay>;
-  /** 32 original other Q10 special-Ji witnesses: 2 Quy-Ki + 15x2 earthwork; only §58 wall repair sub-use. */
+  /** 50 original other Q10 special-Ji witnesses: 2 Quy-Ki + 15x2 earthwork; only §58 wall repair sub-use. */
   kyChuyenBietBoSungQ10: Readonly<ChungCuChuyenKyKhacQ10TheoNgay>;
   /** Actual Hợi-month 平日(死神) scoped Yi/Ji precedence from Q10 (not whole-day balance). */
   binhThangHoiCanKyQ10: Readonly<ChungCuBinhThangHoiQ10>;

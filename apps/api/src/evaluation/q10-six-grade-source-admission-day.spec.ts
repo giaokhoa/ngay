@@ -17,7 +17,7 @@ const activities = new DungSuService();
 const day = (iso: string, zone = 'Asia/Ho_Chi_Minh') =>
   lapBoChungCuNguonQ10Q11TheoNgay(iso, zone, calendar, factors, activities);
 
-describe('Q10 six grades actual original exclusions before weighing (WYG_010-33b..34a+62b..63a)', () => {
+describe('Q10 six grades actual original exclusions before weighing (WYG_010-33b..34a+62a..64a)', () => {
   it('separate 兵禁, 大煞, 血忌 verified original source Ji cannot be canceled by a generic six-grade route', () => {
     const cases = [
       { iso: '2026-01-06', id: 'Q11:SECTION_20', factor: '兵禁' },
@@ -28,7 +28,7 @@ describe('Q10 six grades actual original exclusions before weighing (WYG_010-33b
     for (const { iso, id, factor } of cases) {
       const b = day(iso);
       const result = xetLoaiTruSauDangQ10TheoViec(b, id);
-      expect(result.maNguon).toBe('Q10:WYG_010-33b..34a+62a..63a');
+      expect(result.maNguon).toBe('Q10:WYG_010-33b..34a+62a..64a');
       expect(result.ngayDanSu).toBe(iso);
       expect(result.lyDoLoTrinhSauDangBiChan).toContain('KY_CHUYEN_BIET_GAP_DUC_VAN_KY');
       expect(result.nhanToKyChuyenBietTrungNgay).toContain(factor);

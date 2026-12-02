@@ -16,7 +16,7 @@ import type { BoChungCuQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
  * by using the generic six-grade scale. It never rates or rejects a day.
  */
 export interface LoaiTruSauDangNguonQ10TheoViec {
-  maNguon: 'Q10:WYG_010-33b..34a+62a..63a';
+  maNguon: 'Q10:WYG_010-33b..34a+62a..64a';
   ngayDanSu: string;
   muiGio: string;
   maMucNguonQ11: string;
@@ -24,7 +24,9 @@ export interface LoaiTruSauDangNguonQ10TheoViec {
     'NGAY_KIEN_PHA_NGOAI_SAU_DANG' | 'KY_CHUYEN_BIET_GAP_DUC_VAN_KY'
   )[];
   /** Specific original Q10 source factors, never a blanket Ji for this day. */
-  nhanToKyChuyenBietTrungNgay: readonly ('兵禁' | '大煞' | '血忌' | '歸忌' | '土符' | '地囊')[];
+  nhanToKyChuyenBietTrungNgay: readonly (
+    '兵禁' | '大煞' | '血忌' | '歸忌' | '土符' | '地囊' | '往亡'
+  )[];
   /** Section §58 explicitly scopes the source Ji to 補垣 only.
    * NEVER classify the whole §58 heading or 塞穴 as a special Ji.
    */
@@ -131,7 +133,7 @@ export function xetLoaiTruSauDangQ10TheoViec(
     reasons.push('KY_CHUYEN_BIET_GAP_DUC_VAN_KY');
 
   return {
-    maNguon: 'Q10:WYG_010-33b..34a+62a..63a',
+    maNguon: 'Q10:WYG_010-33b..34a+62a..64a',
     ngayDanSu: day.ngayDanSu,
     muiGio: day.muiGio,
     maMucNguonQ11,

@@ -38,8 +38,8 @@ const quyKyMonth: Readonly<Record<DiaChi, DiaChi>> = {
   TY: DiaChi.DAN,
   SUU: DiaChi.TY,
 };
-describe('Q10 original 32 more specialized nonwaivable source taboos by day and use', () => {
-  it('pins the exact Hán Q10 62a..63a and 15 earthwork scopes, not 土府 or §58 塞穴', () => {
+describe('Q10 original 50 more specialized nonwaivable source taboos by day and use', () => {
+  it('pins the exact Hán Q10 62a..64a and 15 earthwork scopes, not 土府 or §58 塞穴', () => {
     const book = readFileSync(
       resolve(process.cwd(), 'src/sources/source-archive/KR3g0051_010.txt'),
     );
@@ -50,9 +50,11 @@ describe('Q10 original 32 more specialized nonwaivable source taboos by day and 
     expect(original).toContain('土符　地囊¶\n　忌營建宮室修宫室繕城郭築隄防興造動土修倉');
     expect(original).toContain('<pb:KR3g0051_WYG_010-62b>¶\n　與德合赦願併猶忌');
     expect(original).toContain('歸忌¶\n　忌般移逺廻¶\n　與德合赦願併猶忌');
+    expect(original).toContain('徃亡　氣徃亡');
+    expect(original).toContain('忌上册進表章頒詔詔命公卿招賢宣政事');
     const b = day('2026-01-06');
     const proof = b.kyChuyenBietBoSungQ10;
-    expect(proof.cacChuyenKyTheoViec).toHaveLength(32);
+    expect(proof.cacChuyenKyTheoViec).toHaveLength(50);
     expect(
       proof.cacChuyenKyTheoViec.map((x) => x.nhanToKy).filter((x) => x === '歸忌'),
     ).toHaveLength(2);
@@ -69,6 +71,18 @@ describe('Q10 original 32 more specialized nonwaivable source taboos by day and 
         ),
       ).toBe(true);
     }
+    expect(
+      proof.cacChuyenKyTheoViec
+        .filter((x) => x.nhanToKy === '往亡')
+        .map((x) => Number(x.maMucNguonQ11.slice(-2))),
+    ).toEqual([4, 5, 6, 9, 12, 19, 20, 21, 22, 23, 24, 27, 28, 29, 36, 64, 65, 66]);
+    // Original Q10 §9 招賢 / §12 宣政事 are taboo; §8 施恩封拜
+    // is explicitly removed in the author's correction, WYG_010-64a.
+    expect(
+      proof.cacChuyenKyTheoViec.some(
+        (x) => x.nhanToKy === '往亡' && x.maMucNguonQ11 === 'Q11:SECTION_08',
+      ),
+    ).toBe(false);
     expect(proof.cacChuyenKyTheoViec.some((x) => String(x.nhanToKy) === '土府')).toBe(false);
     expect(proof.cacChuyenKyTheoViec.some((x) => String(x.viecConHan) === '塞穴')).toBe(false);
     expect(proof.duocKetLuanNgay).toBe(false);
@@ -82,8 +96,8 @@ describe('Q10 original 32 more specialized nonwaivable source taboos by day and 
         b = day(date);
       const proof = b.kyChuyenBietBoSungQ10;
       expect(proof).toEqual(lapChungCuChuyenKyKhacKhongHoaGiaiQ10TheoNgay(b));
-      expect(proof.cacChuyenKyTheoViec).toHaveLength(32);
-      expect(proof.soKhopNguon + proof.soKhongKhopNguon + proof.soChuaDuNguon).toBe(32);
+      expect(proof.cacChuyenKyTheoViec).toHaveLength(50);
+      expect(proof.soKhopNguon + proof.soKhongKhopNguon + proof.soChuaDuNguon).toBe(50);
       const uncertain = b.q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0;
       const expectedQuy = uncertain
         ? 'CHUA_DU_CHUNG_CU'
@@ -130,7 +144,7 @@ describe('Q10 original 32 more specialized nonwaivable source taboos by day and 
         const date = tinhNgayDanSuTaiMuiGio(terms.tinhThoiDiemTietKhi(2026, term), zone);
         const b = day(date, zone);
         expect(b.q10.ngay.tietKhiDoiChiThangTrongNgay).toContain(term);
-        expect(b.kyChuyenBietBoSungQ10.soChuaDuNguon).toBe(32);
+        expect(b.kyChuyenBietBoSungQ10.soChuaDuNguon).toBe(50);
         expect(b.kyChuyenBietBoSungQ10.soKhopNguon).toBe(0);
         expect(b.kyChuyenBietBoSungQ10.duocKetLuanNgay).toBe(false);
         expect(b.soLanTinhYeuToNgay).toBe(1);

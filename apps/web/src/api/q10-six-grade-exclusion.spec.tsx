@@ -8,7 +8,7 @@ import {
 import { ChungCuLoaiTruSauDangQ10TheoViec } from '../components/q11-day-source-explorer';
 
 const original: LoaiTruSauDangTheoViecQ10Api = {
-  maNguon: 'Q10:WYG_010-33b..34a+62a..63a',
+  maNguon: 'Q10:WYG_010-33b..34a+62a..64a',
   ngayDanSu: '2026-01-06',
   muiGio: 'Asia/Ho_Chi_Minh',
   maMucNguonQ11: 'Q11:SECTION_22',

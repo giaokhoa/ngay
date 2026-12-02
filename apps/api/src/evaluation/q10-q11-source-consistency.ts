@@ -926,11 +926,11 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
   ) {
     throw new Error('Q10 PC08/09/11 giả chữ Hán hoặc phạm vi việc con lược Nên');
   }
-  // Q10 WYG_010-62a..63a: independent anti-forgery for 32 more
+  // Q10 WYG_010-62a..63a: independent anti-forgery for 50 more
   // source-scoped non-waivable Ji predicates. Especially §58 is 補垣 ONLY.
   const extraSpecial = lapChungCuChuyenKyKhacKhongHoaGiaiQ10TheoNgay(bundle);
   if (JSON.stringify(bundle.kyChuyenBietBoSungQ10) !== JSON.stringify(extraSpecial)) {
-    throw new Error('Q10: giả 32 chứng thư Quy Kị/Thổ Phù/Địa Nang hoặc việc con §58');
+    throw new Error('Q10: giả 50 chứng thư Quy Kị/Thổ Phù/Địa Nang hoặc việc con §58');
   }
   // Only after ALL independently sourced Q10 and Q11 predicates were
   // checked above do we replay the assembled no-Yi annotation restrictions.

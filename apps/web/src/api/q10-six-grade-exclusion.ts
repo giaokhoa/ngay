@@ -4,14 +4,16 @@
  * of the old legacy TOT labels.
  */
 export interface LoaiTruSauDangTheoViecQ10Api {
-  maNguon: 'Q10:WYG_010-33b..34a+62a..63a';
+  maNguon: 'Q10:WYG_010-33b..34a+62a..64a';
   ngayDanSu: string;
   muiGio: string;
   maMucNguonQ11: string;
   lyDoLoTrinhSauDangBiChan: readonly (
     'NGAY_KIEN_PHA_NGOAI_SAU_DANG' | 'KY_CHUYEN_BIET_GAP_DUC_VAN_KY'
   )[];
-  nhanToKyChuyenBietTrungNgay: readonly ('兵禁' | '大煞' | '血忌' | '歸忌' | '土符' | '地囊')[];
+  nhanToKyChuyenBietTrungNgay: readonly (
+    '兵禁' | '大煞' | '血忌' | '歸忌' | '土符' | '地囊' | '往亡'
+  )[];
   chuyenKyChiViecCon: readonly { nhanToKy: '土符' | '地囊'; viecConHan: '補垣' }[];
   trangThai: 'DA_CHUNG_MINH_NGOAI_DUONG_CAN_SAU_DANG' | 'CHUA_DU_CHUNG_CU_DUOC_DUNG_SAU_DANG';
   duocPhepDungSauDang: false;
@@ -27,7 +29,7 @@ export function kiemTraLoaiTruSauDangQ10TheoViec(
 ): boolean {
   if (
     !row ||
-    row.maNguon !== 'Q10:WYG_010-33b..34a+62a..63a' ||
+    row.maNguon !== 'Q10:WYG_010-33b..34a+62a..64a' ||
     row.ngayDanSu !== ngayDanSu ||
     row.muiGio !== muiGio ||
     row.maMucNguonQ11 !== maMucNguonQ11 ||
@@ -51,9 +53,9 @@ export function kiemTraLoaiTruSauDangQ10TheoViec(
   const specials = row.nhanToKyChuyenBietTrungNgay;
   const scoped = row.chuyenKyChiViecCon;
   if (
-    specials.length > 2 ||
+    specials.length > 4 ||
     new Set(specials).size !== specials.length ||
-    specials.some((x) => !['兵禁', '大煞', '血忌', '歸忌', '土符', '地囊'].includes(x)) ||
+    specials.some((x) => !['兵禁', '大煞', '血忌', '歸忌', '土符', '地囊', '往亡'].includes(x)) ||
     specials.length > 0 !==
       row.lyDoLoTrinhSauDangBiChan.includes('KY_CHUYEN_BIET_GAP_DUC_VAN_KY') ||
     scoped.length > 2 ||
@@ -62,19 +64,24 @@ export function kiemTraLoaiTruSauDangQ10TheoViec(
     (scoped.length > 0 && maMucNguonQ11 !== 'Q11:SECTION_58')
   )
     return false;
+  const wang = new Set(
+    [4, 5, 6, 9, 12, 19, 20, 21, 22, 23, 24, 27, 28, 29, 36, 64, 65, 66].map(
+      (n) => 'Q11:SECTION_' + String(n).padStart(2, '0'),
+    ),
+  );
   const earth = new Set(
     [40, 41, 42, 43, 44, 46, 55, 56, 57, 60, 61, 62, 68, 71].map(
       (n) => 'Q11:SECTION_' + String(n).padStart(2, '0'),
     ),
   );
-  const allowed = ['Q11:SECTION_20', 'Q11:SECTION_21', 'Q11:SECTION_22'].includes(maMucNguonQ11)
-    ? ['兵禁', '大煞']
-    : maMucNguonQ11 === 'Q11:SECTION_38'
-      ? ['血忌']
-      : ['Q11:SECTION_29', 'Q11:SECTION_30'].includes(maMucNguonQ11)
-        ? ['歸忌']
-        : earth.has(maMucNguonQ11)
-          ? ['土符', '地囊']
-          : [];
+  const allowed = [
+    ...(['Q11:SECTION_20', 'Q11:SECTION_21', 'Q11:SECTION_22'].includes(maMucNguonQ11)
+      ? ['兵禁', '大煞']
+      : []),
+    ...(maMucNguonQ11 === 'Q11:SECTION_38' ? ['血忌'] : []),
+    ...(['Q11:SECTION_29', 'Q11:SECTION_30'].includes(maMucNguonQ11) ? ['歸忌'] : []),
+    ...(earth.has(maMucNguonQ11) ? ['土符', '地囊'] : []),
+    ...(wang.has(maMucNguonQ11) ? ['往亡'] : []),
+  ];
   return specials.every((factor) => allowed.includes(factor));
 }
