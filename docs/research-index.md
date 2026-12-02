@@ -32,6 +32,8 @@
 
 > **D4 Q10 PC29–31 — ỨNG VIÊN NGUỒN, KHÔNG CHỌN NGÀY:** [Bảng Q4 Tuế Bạc/Trục Trận, tám cụm Hán PC31 theo Can Chi ngày, không giả tháng âm](research/d4-q10-pc29-pc31-source-day-candidates.md). 60 Can Chi, 8 hàng Q4, 365 ngày; chưa có tháng âm/tháng nhuận hoặc oracle Đức Hợp–Xá–Nguyện, không xóa Kị hoặc tuyên bố mọi việc không Kị.
 
+> **D4/Q6–Q9 THƯỢNG SÓC — PHỦ ĐỊNH BẤT BIẾN 50/60 CAN CHI (02/12/2026):** [Đọc lại Việt I Q6 in556–557/PDF563–564 và đủ bảng 10 năm Hán Q9 WYG_009-33a](research/d4-q6-q9-shangshuo-q9-all-year-stems-necessary-negative.md). Khi Can Chi ngày nằm ngoài cả mười cặp Q9, xác nhận sao Thượng Sóc KHÔNG KHỚP, kể cả Jan–Feb chưa rõ mốc năm; mười cặp khả dĩ giữ UNKNOWN. Không cấp Kị Q11 §2 hay chọn ngày; #390 vẫn mở.
+
 > **D4/Q6–Q9 THƯỢNG SÓC — HAI GIẢ THUYẾT CAN NĂM THÁNG 1–2 KHÔNG PHÁN NGÀY:** [Ảnh T1 Q6 in556–557/PDF563–564 và Hán Q6 WYG_006-70b/Q9 WYG_009-33a](research/d4-q6-q9-shangshuo-year-stem-epoch-counterfactual.md). Giữ hai Can năm giả định liền kề, kiểm mọi Jan–Feb 201 năm ×3 IANA, 731 ngày, Jie, anti-tamper; giữ chính thức UNKNOWN, #390 vẫn mở, không nhập ngày Kị.
 
 > **D4 Q12 TAM PHỤC — TRƯỚC CANH THỨ BA SAU HẠ CHÍ KHÔNG THỂ LÀ PHỤC:** [Việt T1 in870/PDF877 và Hán Q12 WYG_012-10b xác nhận nếu Hạ chí gặp Canh thì tính Canh đầu](research/d4-q12-sanfu-third-geng-earliest-onset-negative-q11-33.md). Thử ba ngày sát Hạ chí và bảo vệ một ngày trước Canh thứ ba sớm nhất; chỉ phủ định Q11 §33 trước ranh đó, còn Phục/Xã tranh chấp giữ UNKNOWN. Không chọn ngày, Q10 0/31.

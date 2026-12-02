@@ -55,6 +55,13 @@ const stems: readonly ThienCan[] = [
   ThienCan.QUY,
 ];
 
+const invariantExpected = (date: string) => {
+  const today = tinhCanChiNgay(date);
+  return exactQ9.some(([can, chi]) => can === today.can && chi === today.chi)
+    ? UNKNOWN
+    : 'KHONG_KHOP_DIEU_KIEN';
+};
+
 function independentHypothesis(year: number, date: string) {
   const index = (((year - 1984) % 10) + 10) % 10;
   const expectedDay = exactQ9[index]!;
@@ -109,7 +116,7 @@ describe('Q6/Q9 上朔: Jan–Feb two adjacent year-stem counterfactuals, never 
     });
   });
 
-  it('201 years × 3 IANA × all Jan/Feb days: each hypothetical Q9 row independently matches original ten-row table; actual status always UNKNOWN', () => {
+  it('201 years × 3 IANA × Jan/Feb: both year hypotheses remain UNKNOWN; Q9 source can refute only outside all ten rows', () => {
     let different = 0,
       bothMiss = 0,
       previousHit = 0,
@@ -146,7 +153,7 @@ describe('Q6/Q9 上朔: Jan–Feb two adjacent year-stem counterfactuals, never 
     expect(currentHit).toBeGreaterThan(250);
   }, 90000);
 
-  it('731 actual 2026+leap 2028 days: 119 Jan/Feb UNKNOWN, March–December null; original Q11 §2 never upgrades', () => {
+  it('731 actual 2026+leap 2028 days: 119 Jan/Feb epoch unknown, Q9 invariant-negative only; Q11 §2 stays blocked', () => {
     let seenShadow = 0,
       notInWindow = 0;
     for (const [start, count] of [
@@ -165,7 +172,7 @@ describe('Q6/Q9 上朔: Jan–Feb two adjacent year-stem counterfactuals, never 
         expect(bundle.quanHeCauPhucCauTuPC12.thuongSocNguon).toBe(bundle.thuongSocQ6Q9);
         if (expected) {
           seenShadow++;
-          expect(bundle.thuongSocQ6Q9.ketQuaDieuKien).toBe(UNKNOWN);
+          expect(bundle.thuongSocQ6Q9.ketQuaDieuKien).toBe(invariantExpected(date));
         } else {
           notInWindow++;
         }
@@ -180,7 +187,7 @@ describe('Q6/Q9 上朔: Jan–Feb two adjacent year-stem counterfactuals, never 
     expect(notInWindow).toBe(612);
   }, 90000);
 
-  it('12 Lập Xuân ×3 IANA ×3 adjacent civil dates retain UNKNOWN and both hypotheses remain separate', () => {
+  it('12 Lập Xuân ×3 IANA ×3 adjacent dates: only Q9 invariant-negative, both year hypotheses remain separate', () => {
     for (const year of [2000, 2001, 2002, 2010, 2016, 2024, 2025, 2026, 2027, 2028, 2029, 2030]) {
       for (const tz of zones) {
         const near = tinhNgayDanSuTaiMuiGio(solar.tinhThoiDiemTietKhi(year, TietKhi.LAP_XUAN), tz);
@@ -188,7 +195,7 @@ describe('Q6/Q9 上朔: Jan–Feb two adjacent year-stem counterfactuals, never 
           const date = congNgayDanSu(near, delta);
           const b = day(date, tz);
           expect(b.giaDinhRanhCanNamThuongSocQ6Q9).not.toBeNull();
-          expect(b.thuongSocQ6Q9.ketQuaDieuKien).toBe(UNKNOWN);
+          expect(b.thuongSocQ6Q9.ketQuaDieuKien).toBe(invariantExpected(date));
           expect(
             b.q11.theoMuc[1]!.chungNhanTronMenhDeNguon!.cacMenhDeKy.at(-1)!.ketQuaDieuKien,
           ).toBe(UNKNOWN);
@@ -207,7 +214,7 @@ describe('Q6/Q9 上朔: Jan–Feb two adjacent year-stem counterfactuals, never 
       expect(source.ngayDanSu).toBe(date);
       expect(source.phuChuQ11Muc02).toBe(UNKNOWN);
       expect(source.duocKetLuanNgay).toBe(false);
-      expect(b.thuongSocQ6Q9.ketQuaDieuKien).toBe(UNKNOWN);
+      expect(b.thuongSocQ6Q9.ketQuaDieuKien).toBe(invariantExpected(date));
       expect(b.q11.theoMuc[1]!.chungNhanTronMenhDeNguon!.cacMenhDeKy.at(-1)!.ketQuaDieuKien).toBe(
         UNKNOWN,
       );

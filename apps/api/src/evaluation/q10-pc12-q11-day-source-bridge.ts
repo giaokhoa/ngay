@@ -90,7 +90,8 @@ export function doiChieuPC12CauPhucCauTuTheoNgayNguon(
     bundle.thuongSocQ6Q9.ngayDanSu !== bundle.q10.ngay.ngayDanSu ||
     bundle.thuongSocQ6Q9.muiGio !== bundle.q10.ngay.muiGio ||
     bundle.thuongSocQ6Q9.maNguon !== 'Q6_Q9_THUONG_SOC_YEAR_DAY' ||
-    bundle.thuongSocQ6Q9.phamViCanNam !== 'CHI_KHOA_THANG_3_DEN_12_GIU_UNKNOWN_THANG_1_2' ||
+    bundle.thuongSocQ6Q9.phamViCanNam !==
+      'CHI_KHOA_CAN_NAM_THANG_3_12_CHI_PHU_DINH_NGOAI_10_CAN_CHI_Q9' ||
     bundle.voLocUngVienQ5Q9.ngayDanSu !== bundle.q10.ngay.ngayDanSu ||
     bundle.voLocUngVienQ5Q9.muiGio !== bundle.q10.ngay.muiGio ||
     bundle.voLocUngVienQ5Q9.maNguon !== 'Q5_Q9_VO_LOC_10_CAN_CHI_CAN_THIET' ||

@@ -1,5 +1,7 @@
 # D4/PC01 — Chứng thư riêng `上朔` từ Q6 + bảng Q9, **không** mở phụ chú Q11 §2
 
+> **CẬP NHẬT 02/12/2026 (supersedes phần Jan–Feb UNKNOWN tuyệt đối dưới đây):** [Nguồn Q9 đủ 10 Can năm chứng 50/60 Can Chi không thể là Thượng Sóc](d4-q6-q9-shangshuo-q9-all-year-stems-necessary-negative.md) bất kể mốc đổi Can năm. Chỉ những ngày _ngoài cả mười cặp_ mới được phủ định; 10/60 trường hợp có thể trùng vẫn UNKNOWN, mốc Can năm vẫn chưa giải. Các mô tả “mọi Jan–Feb UNKNOWN” bên dưới phản ánh phiên bản trước bước này, **không còn là trạng thái phần mềm hiện tại**. Không mở Q11 §2 hay Q10.
+
 **Đối chiếu trực tiếp 01/12/2026. Trạng thái: một toán hạng chứng cứ nguồn, KHÔNG là Kị ngày tốt/xấu hoặc phép phô chú.**
 
 ## Văn bản gốc, bảng ngày, cách hiểu năm

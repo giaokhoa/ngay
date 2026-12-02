@@ -1,5 +1,7 @@
 # Q6/Q9 上朔 — hai giả thuyết Can năm liền kề, không tự phân xử mốc năm
 
+> **CẬP NHẬT 02/12/2026:** Hai giả thuyết _riêng lẻ_ vẫn không đủ kết luận mốc năm hoặc ngày nằm trong bảng, nhưng [phép phủ định độc lập trên đủ cả mười Can năm Hán Q9](d4-q6-q9-shangshuo-q9-all-year-stems-necessary-negative.md) đã chứng 50/60 Can Chi ngày không thể là Thượng Sóc bất kể năm. Phần “kết quả chính thức không đổi, mọi Jan–Feb UNKNOWN” dưới đây là **lịch sử trước bước nguồn mới**, không áp dụng cho 50/60 Can Chi ngoài bảng. Q11 §2 và Q10 vẫn UNKNOWN.
+
 **02/12/2026. Issue #390 REMAINS OPEN; đây là một đối chiếu PHẢN VÍ DỤ nguồn, không phải lịch ngày Thượng Sóc hay bằng chứng đổi Can năm.**
 
 ## Nguồn Việt gốc mở lại, không mượn lời giải lịch hiện đại

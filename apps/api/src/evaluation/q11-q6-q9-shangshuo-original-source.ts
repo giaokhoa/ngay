@@ -32,6 +32,22 @@ const Q9_THUONG_SOC: Readonly<Record<ThienCan, Readonly<CanChi>>> = Object.freez
   [ThienCan.QUY]: { can: ThienCan.DINH, chi: DiaChi.TI },
 });
 
+/**
+ * Q9 lists ten original year-stems mapped to exactly TEN day-CanChi.
+ * A day outside ALL ten candidates cannot be Shangshuo in ANY possible
+ * year-stem convention (even early-year). This is a necessary negative
+ * ONLY, not a calendar Ji, and never resolves the missing Q11 等日 note.
+ */
+export function phuDinhThuongSocNgoaiMuoiCanChiQ9(
+  canChiNgay: Readonly<CanChi>,
+): 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU' {
+  const matched = THIEN_CAN_THEO_THU_TU.some((canNam) => {
+    const sourceDay = Q9_THUONG_SOC[canNam];
+    return sourceDay.can === canChiNgay.can && sourceDay.chi === canChiNgay.chi;
+  });
+  return matched ? 'CHUA_DU_CHUNG_CU' : 'KHONG_KHOP_DIEU_KIEN';
+}
+
 export interface ChungCuThuongSocQ6Q9Nguon {
   ngayDanSu: NgayDanSu;
   muiGio: string;
@@ -43,15 +59,18 @@ export interface ChungCuThuongSocQ6Q9Nguon {
   canChiNgay: Readonly<CanChi>;
   canNamTheoLapXuan: ThienCan | null;
   canChiThuongSocTuBangQ9: Readonly<CanChi> | null;
+  /** Source-negative under ALL 10 original possible year-stems. */
+  phuDinhBatBienCanNam: 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
   ketQuaDieuKien: 'KHOP_DIEU_KIEN' | 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
   /** The Q11 §2 note includes 禄空 and 等日; this one operand NEVER closes it. */
   /**
    * Original Q6/Q9 gives a YEAR STEM but does not explicitly pin every
    * NEW-YEAR convention. January/February are a conservative SOURCE
    * UNCERTAINTY region (not a rule of the book); even a Lập Xuân-based
-   * calendar year may differ from a lunar/Gregorian year there.
+   * calendar year may differ from a lunar/Gregorian year there. A day
+   * OUTSIDE ALL TEN original Q9 candidates is nevertheless impossible.
    */
-  phamViCanNam: 'CHI_KHOA_THANG_3_DEN_12_GIU_UNKNOWN_THANG_1_2';
+  phamViCanNam: 'CHI_KHOA_CAN_NAM_THANG_3_12_CHI_PHU_DINH_NGOAI_10_CAN_CHI_Q9';
   phuChuGocQ11Muc02: 'CHUA_DU_CHUNG_CU';
   duocPhepPhoChu: false;
   duocKetLuanNgay: false;
@@ -69,8 +88,10 @@ export function layBangThuongSocQ9GhimNguon(): Readonly<Record<ThienCan, Readonl
 }
 
 /**
- * First hold January and February UNKNOWN for unresolved source year
- * conventions; only March–December are eligible for a source-day match.
+ * January and February do NOT have a source-certified annual-stem epoch.
+ * They can only be source-negative when their exact day CanChi is not in
+ * ANY of the ten original Q9 source pairs. Otherwise remain UNKNOWN.
+ * March–December use the original existing source-year check.
  *
  * Map the *same* local-civil day and shared solar-term Lập Xuân instant to
  * a year stem. On any civil day that CONTAINS Lập Xuân, return UNKNOWN even
@@ -97,25 +118,29 @@ export function lapChungCuThuongSocQ6Q9TheoNgay(
     nguonHanQ9: 'WYG_009-33a..33b',
     chuHan: '上朔',
     canChiNgay: { ...canChiNgay },
-    phamViCanNam: 'CHI_KHOA_THANG_3_DEN_12_GIU_UNKNOWN_THANG_1_2',
+    phuDinhBatBienCanNam: phuDinhThuongSocNgoaiMuoiCanChiQ9(canChiNgay),
+    phamViCanNam: 'CHI_KHOA_CAN_NAM_THANG_3_12_CHI_PHU_DINH_NGOAI_10_CAN_CHI_Q9',
     phuChuGocQ11Muc02: 'CHUA_DU_CHUNG_CU',
     duocPhepPhoChu: false,
     duocKetLuanNgay: false,
   } as const;
 
-  // Out-of-range, original source cannot establish that astronomy/year
-  // convention for those dates from this local proof. Never infer FALSE.
-  // The Q6/Q9 source does not independently establish which
-  // annual-stem boundary governs 上朔 in every early-year civil date.
-  // Not even a NEGATIVE named-star result is permitted in Jan or Feb.
-  // This deliberately wider unknown interval exceeds both usual
-  // Lập Xuân and new-year shifts. It is an engineering guard only.
-  if (nam < 1900 || nam > 2100 || thang <= 2) {
+  // Unsupported years remain UNKNOWN. The 10-entry Q9 source day table
+  // can refute an impossible day CanChi WITHOUT selecting an annual stem.
+  if (nam < 1900 || nam > 2100) {
     return {
       ...baseline,
       canNamTheoLapXuan: null,
       canChiThuongSocTuBangQ9: null,
       ketQuaDieuKien: 'CHUA_DU_CHUNG_CU',
+    };
+  }
+  if (thang <= 2) {
+    return {
+      ...baseline,
+      canNamTheoLapXuan: null,
+      canChiThuongSocTuBangQ9: null,
+      ketQuaDieuKien: baseline.phuDinhBatBienCanNam,
     };
   }
   const noon = taoThoiDiemGiuaNgayTaiMuiGio(ngayDanSu, muiGio);

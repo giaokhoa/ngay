@@ -1,7 +1,10 @@
 import { doiChieuThuTuMauThuongQ10TheoNgay } from './q10-q5-mau-thuong-relative-source';
 import { lapChungCuPhuChuThoVuongQ20Q31 } from './q11-after-earth-four-month-month-table';
 import { phuDinhVoLocNgoaiMuoUngVienQ5Q9 } from './q11-q5-q9-vo-loc-candidate-negative';
-import { lapChungCuThuongSocQ6Q9TheoNgay } from './q11-q6-q9-shangshuo-original-source';
+import {
+  lapChungCuThuongSocQ6Q9TheoNgay,
+  phuDinhThuongSocNgoaiMuoiCanChiQ9,
+} from './q11-q6-q9-shangshuo-original-source';
 import { doiChieuBonYeuToNguonQ5ChoPC31 } from './q10-pc31-four-factor-source-presence';
 import { doiChieuHaiCanNamGiaDinhThuongSocQ6Q9 } from './q11-q6-q9-shangshuo-epoch-counterfactual';
 import { phuDinhKySocHuyenVongNgoaiPhaNguonQ10Q11 } from './q11-q10-lunar-phase-negative';
@@ -18,7 +21,7 @@ import { CanChi } from '../calendar/domain/sexagenary-cycle';
 import { TinhLichService } from '../calendar/calendar.service';
 import { tinhCanChiNgay } from '../calendar/sexagenary-day';
 import { ThienCan } from '../calendar/domain/heavenly-stem';
-import { congNgayDanSu, soSanhNgayDanSu } from '../calendar/civil-date';
+import { congNgayDanSu, phanTichNgayDanSu, soSanhNgayDanSu } from '../calendar/civil-date';
 import { QUY_TAC_NHAP_HOC } from '../activities/nhap-hoc-rules';
 import { QUY_TAC_TAM_GOI } from '../activities/tam-goi-rules';
 import { QUY_TAC_SUA_SANG_DUONG_SA } from '../activities/sua-sang-duong-sa-rules';
@@ -176,7 +179,8 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
     originalThuongSoc.muiGio !== q10.ngay.muiGio ||
     originalThuongSoc.maNguon !== 'Q6_Q9_THUONG_SOC_YEAR_DAY' ||
     originalThuongSoc.chuHan !== '上朔' ||
-    originalThuongSoc.phamViCanNam !== 'CHI_KHOA_THANG_3_DEN_12_GIU_UNKNOWN_THANG_1_2' ||
+    originalThuongSoc.phamViCanNam !==
+      'CHI_KHOA_CAN_NAM_THANG_3_12_CHI_PHU_DINH_NGOAI_10_CAN_CHI_Q9' ||
     originalThuongSoc.nguonViet !== 'T1_Q6_556_557' ||
     originalThuongSoc.nguonHanQ6 !== 'WYG_006-70b..71a' ||
     originalThuongSoc.nguonHanQ9 !== 'WYG_009-33a..33b' ||
@@ -190,6 +194,18 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
     )
   ) {
     throw new Error('Q6/Q9 上朔 bị giả source operand, năm ngày hoặc cấp phép Q10');
+  }
+  // Canonical year-independent negative under ALL ten year stems.
+  const invariantQ9 = phuDinhThuongSocNgoaiMuoiCanChiQ9(canChiNgay);
+  const { nam: yearQ9, thang: monthQ9 } = phanTichNgayDanSu(q10.ngay.ngayDanSu);
+  if (
+    originalThuongSoc.phuDinhBatBienCanNam !== invariantQ9 ||
+    (yearQ9 >= 1900 &&
+      yearQ9 <= 2100 &&
+      monthQ9 <= 2 &&
+      originalThuongSoc.ketQuaDieuKien !== invariantQ9)
+  ) {
+    throw new Error('Q6/Q9 上朔 giả phủ định bất biến 10 Can năm');
   }
   // Re-evaluate the 10-entry original Hán Q9 table using the authenticated
   // calendar's SAME Lập Xuân instant, never a second factor calculation.
@@ -213,7 +229,7 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
   if (
     JSON.stringify(bundle.giaDinhRanhCanNamThuongSocQ6Q9) !== JSON.stringify(expectedShangShadow) ||
     (expectedShangShadow !== null &&
-      (originalThuongSoc.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU' ||
+      (originalThuongSoc.ketQuaDieuKien !== invariantQ9 ||
         expectedShangShadow.duocQuyetDinhCanNamGoc !== false ||
         expectedShangShadow.duocKetLuanNgay !== false))
   ) {

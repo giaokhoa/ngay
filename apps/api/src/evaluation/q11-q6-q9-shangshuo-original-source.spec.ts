@@ -50,6 +50,11 @@ const ten = [
   [ThienCan.QUY, ThienCan.DINH, DiaChi.TI],
 ] as const;
 
+const invariantExpected = (date: string) => {
+  const day = calendar.tinhCanChiNgay(date);
+  return ten.some(([, can, chi]) => can === day.can && chi === day.chi) ? UNKNOWN : FALSE;
+};
+
 describe('Q6/Q9 上朔 independent SOURCE operand for Q11 §2 note, never a final Ji', () => {
   it('pins exact unmodified Q9/Q6/Q10/Q11 Hán bytes, table/meaning/§2 等日 source gap and two Vietnamese scan pages', () => {
     for (const [file, sha] of [
@@ -165,7 +170,7 @@ describe('Q6/Q9 上朔 independent SOURCE operand for Q11 §2 note, never a fina
         const sourceYearNotPinnedByQ6Q9 = Number(date.slice(5, 7)) <= 2;
         const sourcePair = ten.find(([can]) => can === annual.can)!;
         const expected = sourceYearNotPinnedByQ6Q9
-          ? UNKNOWN
+          ? invariantExpected(date)
           : actualDay.can === sourcePair[1] && actualDay.chi === sourcePair[2]
             ? TRUE
             : FALSE;
@@ -186,10 +191,11 @@ describe('Q6/Q9 上朔 independent SOURCE operand for Q11 §2 note, never a fina
     }
     expect(found).toBeGreaterThan(8);
     expect(absent).toBeGreaterThan(590);
-    expect(unknown).toBe(119);
+    expect(unknown).toBeGreaterThan(0);
+    expect(unknown).toBeLessThan(30);
   }, 90000);
 
-  it('12 Lập Xuân ×3 IANA dates: early-year source year convention unresolved, all ±1 dates UNKNOWN; March/December stable', () => {
+  it('12 Lập Xuân ×3 IANA dates: only year-invariant negative allowed ±1; March/December stable', () => {
     for (const year of [2000, 2001, 2002, 2010, 2016, 2024, 2025, 2026, 2027, 2028, 2029, 2030])
       for (const timezone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {
         const t = calendar.tinhThoiDiemTietKhi(year, TietKhi.LAP_XUAN);
@@ -203,8 +209,11 @@ describe('Q6/Q9 上朔 independent SOURCE operand for Q11 §2 note, never a fina
             calendar,
           );
           expect(proof.canNamTheoLapXuan).toBeNull();
-          expect(proof.ketQuaDieuKien).toBe(UNKNOWN);
-          expect(proof.phamViCanNam).toBe('CHI_KHOA_THANG_3_DEN_12_GIU_UNKNOWN_THANG_1_2');
+          expect(proof.ketQuaDieuKien).toBe(invariantExpected(date));
+          expect(proof.phuDinhBatBienCanNam).toBe(invariantExpected(date));
+          expect(proof.phamViCanNam).toBe(
+            'CHI_KHOA_CAN_NAM_THANG_3_12_CHI_PHU_DINH_NGOAI_10_CAN_CHI_Q9',
+          );
           expect(proof.phuChuGocQ11Muc02).toBe(UNKNOWN);
           expect(proof.duocPhepPhoChu).toBe(false);
         }
@@ -230,7 +239,7 @@ describe('Q6/Q9 上朔 independent SOURCE operand for Q11 §2 note, never a fina
       const date = congNgayDanSu('2028-02-01', i);
       const b = lapBoChungCuNguonQ10Q11TheoNgay(date, zone, calendar, { tinh: spy }, rules);
       expect(b.quanHeCauPhucCauTuPC12.thuongSocNguon).toBe(b.thuongSocQ6Q9);
-      expect(b.thuongSocQ6Q9.ketQuaDieuKien).toBe(UNKNOWN);
+      expect(b.thuongSocQ6Q9.ketQuaDieuKien).toBe(invariantExpected(date));
       const q11Note = b.q11.theoMuc[1]!.chungNhanTronMenhDeNguon!.cacMenhDeKy.at(-1)!;
       expect(q11Note.loai).toBe('CHUA_KHOA');
       if (q11Note.loai !== 'CHUA_KHOA') throw new Error('Q11 §2 note not source UNKNOWN');
@@ -306,7 +315,7 @@ describe('Q6/Q9 上朔 independent SOURCE operand for Q11 §2 note, never a fina
     }
   }, 90000);
 
-  it('January and February UNKNOWN for all 3 IANA zones even on dates not containing Lập Xuân', () => {
+  it('January/February all 3 IANA zones: 10/60 eligible Q9 pairs UNKNOWN, every other day source-negative', () => {
     for (const year of [2026, 2028]) {
       for (const timezone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland']) {
         const days = year === 2028 ? 60 : 59;
@@ -318,7 +327,8 @@ describe('Q6/Q9 上朔 independent SOURCE operand for Q11 §2 note, never a fina
             calendar.tinhCanChiNgay(date),
             calendar,
           );
-          expect(proof.ketQuaDieuKien).toBe(UNKNOWN);
+          expect(proof.ketQuaDieuKien).toBe(invariantExpected(date));
+          expect(proof.phuDinhBatBienCanNam).toBe(invariantExpected(date));
           expect(proof.canNamTheoLapXuan).toBeNull();
           expect(proof.canChiThuongSocTuBangQ9).toBeNull();
           expect(proof.duocPhepPhoChu).toBe(false);
