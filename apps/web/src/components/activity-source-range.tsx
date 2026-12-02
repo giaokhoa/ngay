@@ -344,6 +344,12 @@ export function TraChungCuTheoViecTrongKhoang() {
                   </strong>
                 )}
                 {row.chungCuNguon.phepCanSauDangGiaDinhQ10TheoViec
+                  ?.ngoaiLeNguyetHaiHaiDucQ10TheoViec?.duocBoRiengKyNguyetHaiQ11 && (
+                  <strong>
+                    {' · Q10: bỏ riêng Nguyệt Hại 月害 nhờ hai Đức và Thủ Nhật/Đại Thời gốc.'}
+                  </strong>
+                )}
+                {row.chungCuNguon.phepCanSauDangGiaDinhQ10TheoViec
                   ?.ngoaiLeNguyetHinhTiBinhQ10TheoViec?.duocBoRiengKyNguyetHinhQ11 && (
                   <strong>
                     {' · Q10: bỏ riêng Nguyệt Hình 月刑 nhờ Đức/Nguyện Q5, giữ Kị khác.'}
@@ -491,6 +497,10 @@ export function TraChungCuTheoViecTrongKhoang() {
                     }
                     {' Kị nguồn Q11 khớp.'}
                   </strong>
+                )}
+                {row.phepCanSauDangGiaDinhQ10TheoViec?.ngoaiLeNguyetHaiHaiDucQ10TheoViec
+                  ?.duocBoRiengKyNguyetHaiQ11 && (
+                  <strong>{' · Q10 bỏ riêng 月害 theo nguồn Q5/Q11, chưa chọn được ngày.'}</strong>
                 )}
                 {row.phepCanSauDangGiaDinhQ10TheoViec?.ngoaiLeNguyetHinhTiBinhQ10TheoViec
                   ?.duocBoRiengKyNguyetHinhQ11 && (

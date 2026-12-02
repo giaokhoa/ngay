@@ -233,6 +233,34 @@ export function ChungCuPhepCanSauDangQ10TheoViec({
           Việt Tập I tr.797–798; Hán WYG_010-37a–38a.
         </p>
       )}
+      {chungCu.ngoaiLeNguyetHaiHaiDucQ10TheoViec.duocBoRiengKyNguyetHaiQ11 && (
+        <p>
+          <strong>Q10 Nguyệt Hại:</strong> đúng tháng Mão/Dậu Trực Trừ có Thủ Nhật nguyên nguồn Q5,
+          hoặc tháng Sửu/Mùi Trực Chấp có Đại Thời Q11, và gặp một trong hai Đức
+          <span lang="zh-Hant"> 天徳 / 月徳</span>. Quyển 10 WYG_010-45b–46a (Việt Tập I in tr.805)
+          cho bỏ riêng lá Kị <span lang="zh-Hant">月害</span> của đúng việc này. Hai Đức đã khớp
+          nguồn:{' '}
+          <span lang="zh-Hant">
+            {[
+              chungCu.ngoaiLeNguyetHaiHaiDucQ10TheoViec.thienDucQ5 === 'KHOP_DIEU_KIEN'
+                ? '天徳'
+                : null,
+              chungCu.ngoaiLeNguyetHaiHaiDucQ10TheoViec.nguyetDucQ5 === 'KHOP_DIEU_KIEN'
+                ? '月徳'
+                : null,
+            ]
+              .filter(Boolean)
+              .join(', ')}
+          </span>
+          . Không xóa các lá Kị nguồn khác, không kết luận ngày tốt.
+        </p>
+      )}
+      {chungCu.ngoaiLeNguyetHaiHaiDucQ10TheoViec.phepDieuChinh === 'GIU_KY_QUAN_SU_Y_TE' && (
+        <p>
+          <strong>Q10 Nguyệt Hại:</strong> dù có Đức và đúng Thủ Nhật/Đại Thời, nhóm quân sự/chữa
+          bệnh vẫn giữ lá Kị <span lang="zh-Hant">月害</span>.
+        </p>
+      )}
       {chungCu.ngoaiLeNguyetHinhTiBinhQ10TheoViec.duocBoRiengKyNguyetHinhQ11 && (
         <p>
           <strong>Q10 Nguyệt Hình:</strong> Trực Bình tháng Tị gặp Đức/Nguyện Q5 đã chứng, nên nguồn
@@ -323,7 +351,7 @@ export function ChungCuPhepCanSauDangQ10TheoViec({
             {chungCu.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyBoRiengTheoQ10
               .map((r) => r.chuHan)
               .join(', ')}{' '}
-            theo Hán Q10 WYG_010-39a–44b. Còn{' '}
+            theo Hán Q10 WYG_010-39a–46a. Còn{' '}
             {chungCu.bangKyQ11SauNgoaiLeKiepSatQ10.soKyKhopConSauRiengNgoaiLeKiepSat}
             lá Kị nguồn đang khớp, chưa xử lý hết các ngoại lệ Q10:
           </p>

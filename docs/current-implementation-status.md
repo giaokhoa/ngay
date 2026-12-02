@@ -143,3 +143,8 @@ Khi merge thay đổi capability: cập nhật ngay **một** file status này (
 
 - Hán Q10 WYG_010-43b..44b, Việt Tập I in 802–803: tháng Tị Trực Bình, có Tướng Nhật–Lục Hợp và gặp 月徳, 天徳合 hoặc 天願 nguồn Q5 thì chỉ giữ Kị 月刑 ở §§20–22/36 quân sự/chữa bệnh; các việc khác được bỏ riêng 月刑 nếu Q11 gốc chứng minh lá Kị này khớp. Không dùng quy tắc để tự bỏ 平日, không tự miễn Kị khác, và không công bố ngày/giờ tốt.
 - **22/05/2026, §51 Khai thị**: Q11 có Kị 平日 và 月刑; Thiên Đức Hợp Q5 khớp; Q10 bỏ riêng **月刑** nhưng giữ **平日**. Các mục quân/y giữ 月刑. Xem research/q10-nguyet-hinh-ti-binh-virtue-waiver.md.
+
+## 24. Q10 Nguyệt Hại: hai Đức, Thủ Nhật hiệu đính Q5 và Đại Thời Q11 (02/12/2026)
+
+- Hán Q10 WYG_010-45b..46a, Việt Tập I in 804–805/PDF811–812: tháng Mão/Dậu Trực Trừ cùng **守日 (Thủ Nhật)** hoặc Sửu/Mùi Trực Chấp cùng **大時 (Đại Thời)**, gặp Thiên Đức/Nguyệt Đức Q5, có thể bỏ riêng Kị **月害** ở việc ngoài §§20–22/36; không gặp Đức thì giữ. Đã bổ sung cả **bảng Thủ Nhật hiệu đính Q5** và **chứng thư Đại Thời Q11 §9**, chứ không chỉ nhìn tháng/Trực; không xóa Kị khác.
+- **31/03/2026 §51 Khai thị:** đúng Q5 Thủ Nhật + Nguyệt Đức, bỏ riêng 月害; §20 quân sự giữ 月害. **19/03/2026** không gặp hai Đức, không bỏ. **08/01/2026** Chấp + Đại Thời mà không gặp Đức, giữ 月害/大時/小耗. Cùng sổ Kị Q10/Q11 và ba API/giao diện; chưa phán đoán ngày/giờ tốt. Xem research/q10-nguyet-hai-two-virtues-guard-day-waiver.md.

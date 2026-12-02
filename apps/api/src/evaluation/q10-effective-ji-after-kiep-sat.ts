@@ -4,6 +4,7 @@ import type { NgoaiLeKiepSatThuTheoViecQ10 } from './q10-kiep-sat-thu-source-exc
 import type { NgoaiLeTaiSatDucQ10 } from './q10-tai-sat-virtue-source-waiver';
 import type { NgoaiLeNguyetSatDucNguyenQ10 } from './q10-nguyet-sat-nguyet-duc-thien-nguyen-waiver';
 import type { NgoaiLeNguyetHinhTiBinhQ10 } from './q10-nguyet-hinh-ti-binh-virtue-waiver';
+import type { NgoaiLeNguyetHaiHaiDucQ10 } from './q10-nguyet-hai-hai-duc-source-waiver';
 
 /**
  * A REAL source-authorized difference between Q11 RAW matched Ji and
@@ -24,7 +25,7 @@ export interface BangKyQ11SauMotNgoaiLeKiepSatQ10 {
   ngayDanSu: string;
   muiGio: string;
   maMucNguonQ11: string;
-  maNguon: 'Q10:WYG_010-39a..44b+Q11:ORIGINAL_JI';
+  maNguon: 'Q10:WYG_010-39a..46a+Q11:ORIGINAL_JI';
   soMenhDeKyGocQ11: number;
   cacKyNguonQ11DaKhop: readonly DongKySauMotNgoaiLeNguonQ10[];
   cacKyBoRiengTheoQ10: readonly DongKySauMotNgoaiLeNguonQ10[];
@@ -45,7 +46,28 @@ export function lapBangKyQ11SauNgoaiLeKiepSatQ10(
   taiSat?: Readonly<NgoaiLeTaiSatDucQ10>,
   nguyetSat?: Readonly<NgoaiLeNguyetSatDucNguyenQ10>,
   nguyetHinh?: Readonly<NgoaiLeNguyetHinhTiBinhQ10>,
+  nguyetHai?: Readonly<NgoaiLeNguyetHaiHaiDucQ10>,
 ): Readonly<BangKyQ11SauMotNgoaiLeKiepSatQ10> {
+  const nguonHaiGia =
+    nguyetHai !== undefined &&
+    (nguyetHai.maMucNguonQ11 !== evidence.maMucNguonQ11 ||
+      nguyetHai.ngayDanSu !== evidence.ngayDanSu ||
+      nguyetHai.muiGio !== evidence.muiGio ||
+      nguyetHai.maNguon !== 'Q10:WYG_010-45b..46a' ||
+      nguyetHai.duocPhepBoKyKhac !== false ||
+      nguyetHai.duocPhepPhoChu !== false ||
+      nguyetHai.duocKetLuanNgay !== false ||
+      (nguyetHai.duocBoRiengKyNguyetHaiQ11 &&
+        (nguyetHai.phepDieuChinh !== 'BO_RIENG_KY_NGUYET_HAI' ||
+          nguyetHai.ketQuaKyNguyetHaiQ11 !== 'NGUYET_HAI_KHOP_GOC' ||
+          nguyetHai.coMotTrongHaiDucKhop !== true ||
+          !(
+            (nguyetHai.trangThaiNgay === 'MAO_DAU_TRU_THU_NHAT' &&
+              nguyetHai.ketQuaThuNhatQ5 === 'KHOP_DIEU_KIEN') ||
+            (nguyetHai.trangThaiNgay === 'SUU_MUI_CHAP_DAI_THOI' &&
+              nguyetHai.ketQuaDaiThoiQ11 === 'KHOP_DIEU_KIEN')
+          ))));
+
   if (
     cert.maMucNguon !== evidence.maMucNguonQ11 ||
     cert.daKhoaVanBanHaiChungBan !== true ||
@@ -59,6 +81,7 @@ export function lapBangKyQ11SauNgoaiLeKiepSatQ10(
       (evidence.phepDieuChinh === 'KHONG_CON_KY_BOI_RIENG_KIEP_SAT_CHO_VIEC_NAY') ||
     evidence.kyKiepSatVanGiuTheoQ10 !==
       (evidence.phepDieuChinh === 'GIU_NGUYEN_KY_KIEP_SAT_CHO_QUAN_SU_Y_TE') ||
+    nguonHaiGia ||
     (nguyetHinh !== undefined &&
       (nguyetHinh.maMucNguonQ11 !== evidence.maMucNguonQ11 ||
         nguyetHinh.ngayDanSu !== evidence.ngayDanSu ||
@@ -145,12 +168,19 @@ export function lapBangKyQ11SauNgoaiLeKiepSatQ10(
   );
   if (nguyetHinh?.duocBoRiengKyNguyetHinhQ11 && matchedHinh.length !== 1)
     throw new Error('Q10: không thể bỏ 月刑 khi thiếu đúng lá Kị Nguyệt Hình gốc Q11');
+  const matchedHai = positive.filter(
+    (r) =>
+      r.chuHan === '月害' && r.loaiNguonQ11 === 'YEU_TO' && r.maYeuToQ11 === MaYeuTo.NGUYET_HAI,
+  );
+  if (nguyetHai?.duocBoRiengKyNguyetHaiQ11 && matchedHai.length !== 1)
+    throw new Error('Q10: không thể bỏ 月害 khi thiếu lá Kị Nguyệt Hại gốc Q11');
   const removed = [
     ...(evidence.duocBoRiengKyKiepSatQ11 ? matchedKiEp : []),
     ...(evidence.duocBoRiengKyThuNhatQ11 ? matchedThu : []),
     ...(taiSat?.duocBoRiengKyTaiSatQ11 ? matchedTai : []),
     ...(nguyetSat?.duocBoRiengKyNguyetSatQ11 ? matchedNguyet : []),
     ...(nguyetHinh?.duocBoRiengKyNguyetHinhQ11 ? matchedHinh : []),
+    ...(nguyetHai?.duocBoRiengKyNguyetHaiQ11 ? matchedHai : []),
   ].sort((a, b) => a.thuTuMenhDeKyQ11 - b.thuTuMenhDeKyQ11);
   const retained = positive.filter(
     (r) => !removed.some((x) => x.thuTuMenhDeKyQ11 === r.thuTuMenhDeKyQ11),
@@ -167,7 +197,7 @@ export function lapBangKyQ11SauNgoaiLeKiepSatQ10(
     ngayDanSu: evidence.ngayDanSu,
     muiGio: evidence.muiGio,
     maMucNguonQ11: evidence.maMucNguonQ11,
-    maNguon: 'Q10:WYG_010-39a..44b+Q11:ORIGINAL_JI',
+    maNguon: 'Q10:WYG_010-39a..46a+Q11:ORIGINAL_JI',
     soMenhDeKyGocQ11: cert.soMenhDeKyGoc,
     cacKyNguonQ11DaKhop: asRows(positive),
     cacKyBoRiengTheoQ10: asRows(removed),

@@ -91,6 +91,7 @@ describe('Q10 original KiepSat one-factor source Ji ledger (not final whole-day 
             q.ngoaiLeTaiSatDucQ10TheoViec,
             q.ngoaiLeNguyetSatDucNguyenQ10TheoViec,
             q.ngoaiLeNguyetHinhTiBinhQ10TheoViec,
+            q.ngoaiLeNguyetHaiHaiDucQ10TheoViec,
           );
           expect(ledger).toEqual(same);
           expect(ledger.soKyKhopGocQ11 - ledger.soKyDaBoRiengTheoQ10).toBe(
@@ -111,7 +112,8 @@ describe('Q10 original KiepSat one-factor source Ji ledger (not final whole-day 
                 r.duocBoRiengKyThuNhatQ11 ||
                 q.ngoaiLeTaiSatDucQ10TheoViec.duocBoRiengKyTaiSatQ11 ||
                 q.ngoaiLeNguyetSatDucNguyenQ10TheoViec.duocBoRiengKyNguyetSatQ11 ||
-                q.ngoaiLeNguyetHinhTiBinhQ10TheoViec.duocBoRiengKyNguyetHinhQ11,
+                q.ngoaiLeNguyetHinhTiBinhQ10TheoViec.duocBoRiengKyNguyetHinhQ11 ||
+                q.ngoaiLeNguyetHaiHaiDucQ10TheoViec.duocBoRiengKyNguyetHaiQ11,
             ).toBe(true);
           } else kept++;
           if (ledger.cacKyChuaKhoaNguonQ11.length) unknown++;
@@ -190,6 +192,26 @@ describe('Q10 original KiepSat one-factor source Ji ledger (not final whole-day 
     ).toContain('月刑');
     expect(q.duocKetLuanNgay).toBe(false);
   });
+  it('2026-03-31 §51: Q5 author-corrected 守日 and 月徳 waive only 月害, not military §20', () => {
+    const b = day('2026-03-31');
+    const q = tinhNhanhSauDangGiaDinhQ10TheoNgay(b, 'Q11:SECTION_51');
+    expect(q.ngoaiLeNguyetHaiHaiDucQ10TheoViec.ketQuaThuNhatQ5).toBe('KHOP_DIEU_KIEN');
+    expect(q.ngoaiLeNguyetHaiHaiDucQ10TheoViec.duocBoRiengKyNguyetHaiQ11).toBe(true);
+    expect(q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyNguonQ11DaKhop.map((x) => x.chuHan)).toEqual([
+      '月害',
+    ]);
+    expect(q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyBoRiengTheoQ10.map((x) => x.chuHan)).toEqual([
+      '月害',
+    ]);
+    expect(q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyConSauRiengNgoaiLeKiepSat).toEqual([]);
+    const army = tinhNhanhSauDangGiaDinhQ10TheoNgay(b, 'Q11:SECTION_20');
+    expect(army.ngoaiLeNguyetHaiHaiDucQ10TheoViec.phepDieuChinh).toBe('GIU_KY_QUAN_SU_Y_TE');
+    expect(
+      army.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyConSauRiengNgoaiLeKiepSat.map((x) => x.chuHan),
+    ).toContain('月害');
+    expect(q.duocKetLuanNgay).toBe(false);
+  });
+
   it('fake Q10 deletion or mismatched Q11 Ji source/section fail closed', () => {
     const b = day('2026-02-06');
     const p = tinhNhanhSauDangGiaDinhQ10TheoNgay(b, 'Q11:SECTION_51');
