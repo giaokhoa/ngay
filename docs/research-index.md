@@ -32,6 +32,8 @@
 
 > **D4 Q10 PC29–31 — ỨNG VIÊN NGUỒN, KHÔNG CHỌN NGÀY:** [Bảng Q4 Tuế Bạc/Trục Trận, tám cụm Hán PC31 theo Can Chi ngày, không giả tháng âm](research/d4-q10-pc29-pc31-source-day-candidates.md). 60 Can Chi, 8 hàng Q4, 365 ngày; chưa có tháng âm/tháng nhuận hoặc oracle Đức Hợp–Xá–Nguyện, không xóa Kị hoặc tuyên bố mọi việc không Kị.
 
+> **D4 Q10 PC31 — PHỦ ĐỊNH ĐIỀU KIỆN CẦN CAN CHI NGÀY:** [T1 Q10 in837/PDF844 và Hán WYG_010-77a, tám cặp Hán/bảy cặp Việt](research/d4-q10-pc31-day-can-chi-necessary-negative-bilingual.md). 54/60 ngày Can Chi không thể nằm trong tám cặp Hán, 55/60 không có cặp Việt; Mậu Thân Hán vẫn UNKNOWN, Việt thiếu. Không giải tháng nguồn/Đức Hợp Xá Nguyện, không xóa Kị/cho ngày tốt, Q10 0/31 full-day.
+
 > **D4 Q10 SÁU KHOẢN CÒN LẠI PC01/23/28–31: HOÀN TẤT 31/31 NGUỒN, KHÔNG CHỌN NGÀY:** [Quyển 10 Hán WYG_010-73b..77a; Việt T1 p835–837 ngoại trừ PC23](research/d4-q10-remaining-six-source-clauses.md). PC01 thứ tự tra–cân–ghi; PC23 bị lược Việt, giữ 專忌; PC28 Tứ Kị/Tứ Cùng/鳴吠/鳴吠對 với Q11 §71–73; PC29/30 chết–bại và 月厭; PC31 có tám cặp tháng–CanChi chữ Hán 九月辛夘 và kết 德合/赦願. 720 tháng–CanChi, 365 ngày, 36 Jie×3 IANA, một factor pass. **31/31 chứng cứ nguồn, 0/31 oracle chọn ngày cuối**.
 
 > **D4 Q10 PC21 HAI NGUỒN XÂY DỰNG — 14 TÊN ĐÍCH/13 MỤC Q11:** [Hán WYG_010-75b–76a/Việt p836](research/d4-q10-pc21-construction-group-source-day.md). §44 修造動土 + §45 豎柱上梁 là cụm nguồn chưa khóa AND/OR; 14 đích Hán có 開渠/穿井 cùng §56. Tổng 15 Q11 heading nguyên thư; hai mục §47/§48 có 0 Nghi, giữ alias/glyph khác và Kị Thổ Vượng SAU UNKNOWN. 720 tháng–CanChi, 365 ngày, 36 Jie×3 IANA; **không bỏ Kị/chọn ngày, Q10 0/31**.

@@ -90,6 +90,20 @@ export interface UngVienNgayPC29PC31 {
     cacCapChiTrungCanChiNgay: readonly string[];
     /** Verified Vietnamese p837 has SEVEN rows, omitting Hán 七月戊申. */
     cacCapChiTrungCanChiNgayTrongCaHaiBan: readonly string[];
+    /** A day NOT among the six distinct Hán source CanChi cannot satisfy
+     * the eight month/day tuples, regardless of month/leap ambiguity.
+     * A day IN the set stays UNKNOWN: its MONTH and 德合赦願 are unproved.
+     * This is a NECESSARY negative for PC31 alone, never a Ji verdict.
+     */
+    ketQuaCanChiCanThietHan: 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
+    /** Separate printed Vietnamese SEVEN-pair list omits 七月戊申.
+     * In particular 戊申 is source-UNKNOWN for Hán, source-negative for
+     * the printed seven pairs, NOT an agreed exception/reconciliation.
+     */
+    ketQuaCanChiCanThietViet: 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
+    nguonCanChiHan: 'Q10:WYG_010-77a';
+    nguonCanChiViet: 'T1_Q10_IN837_PDF844';
+    phamViLoaiTru: 'CHI_LOAI_TRU_CAN_CHI_NGOAI_DANH_SACH_PC31_KHONG_PHAI_PHEP_CAN_HOAC_PHO_CHU';
     saiKhacVietHan: 'VIET_7_CAP_THIEU_THANG_BAY_MAU_THAN_HAN_8_CAP';
     vanTuNguyenBan: '九月辛夘';
     thangAm: 'CHUA_CO_CHUNG_CU_THANG_AM_VA_THANG_NHUAN';
@@ -248,6 +262,17 @@ export function doiChieuUngVienNguonPC29PC31TheoNgay(
       cacCapChiTrungCanChiNgayTrongCaHaiBan: cacCapChiTrungCanChiNgay.filter((han) =>
         CAP_NGAY_PC31_BAN_VIET.some((v) => v.doiChieuHan === han),
       ),
+      ketQuaCanChiCanThietHan: cacCapChiTrungCanChiNgay.length
+        ? 'CHUA_DU_CHUNG_CU'
+        : 'KHONG_KHOP_DIEU_KIEN',
+      ketQuaCanChiCanThietViet: cacCapChiTrungCanChiNgay.some((han) =>
+        CAP_NGAY_PC31_BAN_VIET.some((v) => v.doiChieuHan === han),
+      )
+        ? 'CHUA_DU_CHUNG_CU'
+        : 'KHONG_KHOP_DIEU_KIEN',
+      nguonCanChiHan: 'Q10:WYG_010-77a',
+      nguonCanChiViet: 'T1_Q10_IN837_PDF844',
+      phamViLoaiTru: 'CHI_LOAI_TRU_CAN_CHI_NGOAI_DANH_SACH_PC31_KHONG_PHAI_PHEP_CAN_HOAC_PHO_CHU',
       saiKhacVietHan: 'VIET_7_CAP_THIEU_THANG_BAY_MAU_THAN_HAN_8_CAP',
       vanTuNguyenBan: '九月辛夘',
       thangAm: 'CHUA_CO_CHUNG_CU_THANG_AM_VA_THANG_NHUAN',
