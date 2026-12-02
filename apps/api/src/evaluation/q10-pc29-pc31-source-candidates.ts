@@ -4,6 +4,8 @@ import { DiaChi } from '../calendar/domain/earthly-branch';
 import { ThienCan } from '../calendar/domain/heavenly-stem';
 import { tinhCanChiNgay } from '../calendar/sexagenary-day';
 import { DINH_NGHIA_TU_PHE } from '../factors/q5-wedding-blocker-definitions';
+import { DINH_NGHIA_BLOCKER_CUOI_HOI_QUYEN_6 } from '../factors/q6-wedding-blocker-definitions';
+import { MaYeuTo } from '../factors/domain/factor-code';
 import {
   tinhThangAmTuSocDongChi,
   type LichThangAmNguon,
@@ -39,6 +41,16 @@ export interface UngVienNgayPC29PC31 {
   ngayDanSu: NgayDanSu;
   canChiNgay: Readonly<{ can: ThienCan; chi: DiaChi }>;
   pc29: {
+    /** Q6 大時/天吏 are two independently placed PREMISES of the original
+     * Q10 wording. A calendar hit does NOT prove the '不以死敗論者' exception
+     * condition or a final post-balancing activity verdict.
+     */
+    haiTienDeTaiGiuaNgay: readonly ('天吏' | '大時')[];
+    nguonTienDeQ6: 'Q6:WYG_006-20b,24b';
+    ketQuaTienDeCaNgay: 'CHUA_DU_CHUNG_CU' | 'KHOP_DIEU_KIEN' | 'KHONG_KHOP_DIEU_KIEN';
+    /** Source co-occurrence only, NOT adjudication of Q10 PC29 死敗. */
+    coGiaoTienDeVaNgoaiLeTaiGiuaNgay: boolean;
+    ketQuaGiaoHaiTapCaNgay: 'CHUA_DU_CHUNG_CU' | 'KHOP_DIEU_KIEN' | 'KHONG_KHOP_DIEU_KIEN';
     /** Q5 四廢 season×CanChi and Q4 歲薄/逐陣 month×CanChi, at local NOON only. */
     baNgoaiLeTaiGiuaNgay: readonly ('四廢' | '嵗薄' | '逐陣')[];
     nguonTuPheQ5: 'Q5:WYG_005-42a';
@@ -95,6 +107,20 @@ export function doiChieuUngVienNguonPC29PC31TheoNgay(
       item.chiNgay === canChiNgay.chi,
   );
   if (dongBangQ4.length > 1) throw new Error('Q10 PC30: trùng dòng nguồn Tuế Bạc/Trục Trận Q4');
+  // Original Q6 WYG_006-20b 大時 and 24b 天吏: two different 4-仲
+  // month cycles. Compare their SOURCE branch positions directly from
+  // the already-oracled Q6 definitions; no second factor pass.
+  const haiTienDeTaiGiuaNgay: ('天吏' | '大時')[] = [];
+  for (const [ma, han] of [
+    [MaYeuTo.THIEN_LAI, '天吏'],
+    [MaYeuTo.DAI_THOI, '大時'],
+  ] as const) {
+    const q6 = DINH_NGHIA_BLOCKER_CUOI_HOI_QUYEN_6.filter((x) => x.ma === ma);
+    if (q6.length !== 1 || q6[0]!.chiNgayTheoChiThang[chiThangTheoTietTaiGiuaNgay]?.length !== 1)
+      throw new Error('Q10 PC29: thiếu bảng Q6 天吏/大時 độc lập');
+    if (q6[0]!.chiNgayTheoChiThang[chiThangTheoTietTaiGiuaNgay]?.[0] === canChiNgay.chi)
+      haiTienDeTaiGiuaNgay.push(han);
+  }
   // Q10 PC29 WYG_010-76b names THREE exceptions to the 天吏/大時
   // death/defeat discussion: 四廢 (Q5) and 歲薄/逐陣 (Q4). Reuse the
   // original source arrays, not an additional factor pass or Q10 evaluator.
@@ -118,6 +144,18 @@ export function doiChieuUngVienNguonPC29PC31TheoNgay(
     : baNgoaiLeTaiGiuaNgay.length
       ? ('KHOP_DIEU_KIEN' as const)
       : ('KHONG_KHOP_DIEU_KIEN' as const);
+  const coGiaoTienDeVaNgoaiLeTaiGiuaNgay =
+    haiTienDeTaiGiuaNgay.length > 0 && baNgoaiLeTaiGiuaNgay.length > 0;
+  const ketQuaTienDeCaNgay = coGiaoTietDoiThang
+    ? ('CHUA_DU_CHUNG_CU' as const)
+    : haiTienDeTaiGiuaNgay.length
+      ? ('KHOP_DIEU_KIEN' as const)
+      : ('KHONG_KHOP_DIEU_KIEN' as const);
+  const ketQuaGiaoHaiTapCaNgay = coGiaoTietDoiThang
+    ? ('CHUA_DU_CHUNG_CU' as const)
+    : coGiaoTienDeVaNgoaiLeTaiGiuaNgay
+      ? ('KHOP_DIEU_KIEN' as const)
+      : ('KHONG_KHOP_DIEU_KIEN' as const);
 
   const cacCapChiTrungCanChiNgay = CAP_PC31.filter(
     (pair) => pair.can === canChiNgay.can && pair.chi === canChiNgay.chi,
@@ -133,6 +171,11 @@ export function doiChieuUngVienNguonPC29PC31TheoNgay(
     ngayDanSu,
     canChiNgay,
     pc29: {
+      haiTienDeTaiGiuaNgay,
+      nguonTienDeQ6: 'Q6:WYG_006-20b,24b',
+      ketQuaTienDeCaNgay,
+      coGiaoTienDeVaNgoaiLeTaiGiuaNgay,
+      ketQuaGiaoHaiTapCaNgay,
       baNgoaiLeTaiGiuaNgay,
       nguonTuPheQ5: 'Q5:WYG_005-42a',
       nguonTueBacTrucTranQ4: 'Q4:WYG_010-48b',

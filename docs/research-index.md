@@ -26,7 +26,7 @@
 
 > **D5 J1/J2 CHUNG CHỨNG CỨ NGUỒN (CHƯA CHỌN NGÀY):** [Tra một việc Q11 trong khoảng 1–31 ngày và mở từng ngày lịch](research/d5-shared-source-range-j1-j2.md). Một kernel hai chiều, 73 mục; mỗi ngày 1 factor pass, giữ UNKNOWN khi 0 Nghi nguồn, không DOB, không xếp hạng. 6 API + 7 web tests. **D4/D5 gate CHƯA ĐẠT**, Q10 oracle 0/31.
 
-> **D4 Q10 PC29 — BA NGOẠI LỆ CÓ VỊ TRÍ NGÀY, CHƯA KẾT LUẬN TỬ/BẠI:** [Tứ Phế Q5 + Tuế Bạc/Trục Trận Q4 đúng ba tên khoản 29](research/d4-q10-pc29-three-original-exceptions-day.md). 12×60 Can Chi, 365+366 ngày, 12 Jie×3 IANA, cùng bundle Q10/Q11 một factor pass; giao tiết UNKNOWN; không bỏ Kị, Q10 0/31.
+> **D4 Q10 PC29 — HAI TIỀN ĐỀ Q6 + BA NGOẠI LỆ Q4/Q5 ĐÃ CÓ TOÁN HẠNG NGÀY, CHƯA KẾT LUẬN TỬ/BẠI:** [Tứ Phế Q5 + Tuế Bạc/Trục Trận Q4 đúng ba tên khoản 29](research/d4-q10-pc29-three-original-exceptions-day.md). 12×60 Can Chi, 365+366 ngày, 12 Jie×3 IANA, cùng bundle Q10/Q11 một factor pass; giao tiết UNKNOWN; không bỏ Kị, Q10 0/31.
 
 > **D4 Q10 PC29–31 — ỨNG VIÊN NGUỒN, KHÔNG CHỌN NGÀY:** [Bảng Q4 Tuế Bạc/Trục Trận, tám cụm Hán PC31 theo Can Chi ngày, không giả tháng âm](research/d4-q10-pc29-pc31-source-day-candidates.md). 60 Can Chi, 8 hàng Q4, 365 ngày; chưa có tháng âm/tháng nhuận hoặc oracle Đức Hợp–Xá–Nguyện, không xóa Kị hoặc tuyên bố mọi việc không Kị.
 
