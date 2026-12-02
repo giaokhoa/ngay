@@ -1,3 +1,4 @@
+import type { DongKyQ11SauMotNgoaiLeQ10Api } from './q10-effective-ji-after-kiep-sat';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import {
@@ -138,6 +139,8 @@ const valid: PhepCanSauDangGiaDinhQ10Api = {
     trucTaiGiuaNgay: 'KHAI',
     trangThaiNgay: 'KHONG_THUOC_THU_THANG_DAN_THAN',
     ketQuaKyKiepSatNguonQ11: 'MUC_KHONG_CO_KY_KIEP_SAT',
+    ketQuaKyThuNhatNguonQ11: 'MUC_KHONG_CO_KY_THU',
+    duocBoRiengKyThuNhatQ11: false,
     phepDieuChinh: 'CHUA_CO_DIEU_KIEN_XET_NGOAI_LE',
     duocBoRiengKyKiepSatQ11: false,
     kyKiepSatVanGiuTheoQ10: false,
@@ -514,7 +517,7 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
     expect(html).toContain('châm cứu');
   });
 
-  it('06/02/2026 Q10 genuinely removes ONLY a Kiếp Sát Ji of §51, not other Kị or military Ji', () => {
+  it('06/02/2026 Q10 removes both 收日 and 劫煞 for §51, keeps military Kiếp Sát', () => {
     const iso = '2026-02-06',
       use = 'Q11:SECTION_51';
     const trade: PhepCanSauDangGiaDinhQ10Api = {
@@ -523,12 +526,17 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
       bangKyQ11SauNgoaiLeKiepSatQ10: {
         ...valid.bangKyQ11SauNgoaiLeKiepSatQ10,
         ngayDanSu: iso,
-        cacKyBoRiengTheoQ10: [valid.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyNguonQ11DaKhop[0]!],
-        cacKyConSauRiengNgoaiLeKiepSat: [
-          valid.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyNguonQ11DaKhop[1]!,
+        cacKyNguonQ11DaKhop: [
+          { thuTuMenhDeKyQ11: 0, chuHan: '收日', loaiNguonQ11: 'TRUC', maYeuToQ11: null },
+          { thuTuMenhDeKyQ11: 1, chuHan: '劫煞', loaiNguonQ11: 'YEU_TO', maYeuToQ11: 'KIEP_SAT' },
         ],
-        soKyDaBoRiengTheoQ10: 1,
-        soKyKhopConSauRiengNgoaiLeKiepSat: 1,
+        cacKyBoRiengTheoQ10: [
+          { thuTuMenhDeKyQ11: 0, chuHan: '收日', loaiNguonQ11: 'TRUC', maYeuToQ11: null },
+          { thuTuMenhDeKyQ11: 1, chuHan: '劫煞', loaiNguonQ11: 'YEU_TO', maYeuToQ11: 'KIEP_SAT' },
+        ],
+        cacKyConSauRiengNgoaiLeKiepSat: [],
+        soKyDaBoRiengTheoQ10: 2,
+        soKyKhopConSauRiengNgoaiLeKiepSat: 0,
       },
       loaiTru: { ...valid.loaiTru, ngayDanSu: iso },
       thuNhatChuDaoTheoViec: {
@@ -560,6 +568,8 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
         trucTaiGiuaNgay: 'THU',
         trangThaiNgay: 'DA_CHUNG_MINH_THU_THANG_DAN_THAN_LUC_HOP',
         ketQuaKyKiepSatNguonQ11: 'KY_KIEP_SAT_KHOP_GOC',
+        ketQuaKyThuNhatNguonQ11: 'KY_THU_KHOP_GOC',
+        duocBoRiengKyThuNhatQ11: true,
         phepDieuChinh: 'KHONG_CON_KY_BOI_RIENG_KIEP_SAT_CHO_VIEC_NAY',
         duocBoRiengKyKiepSatQ11: true,
       },
@@ -590,9 +600,14 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
       ...trade,
       maMucNguonQ11: militaryUse,
       bangKyQ11SauNgoaiLeKiepSatQ10: {
-        ...valid.bangKyQ11SauNgoaiLeKiepSatQ10,
-        ngayDanSu: iso,
+        ...trade.bangKyQ11SauNgoaiLeKiepSatQ10,
         maMucNguonQ11: militaryUse,
+        cacKyBoRiengTheoQ10: [trade.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyNguonQ11DaKhop[0]!],
+        cacKyConSauRiengNgoaiLeKiepSat: [
+          trade.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyNguonQ11DaKhop[1]!,
+        ],
+        soKyDaBoRiengTheoQ10: 1,
+        soKyKhopConSauRiengNgoaiLeKiepSat: 1,
       },
       loaiTru: { ...trade.loaiTru, maMucNguonQ11: militaryUse },
       thuNhatChuDaoTheoViec: { ...trade.thuNhatChuDaoTheoViec, maMucNguonQ11: militaryUse },
@@ -610,16 +625,24 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
     const html = renderToStaticMarkup(<ChungCuPhepCanSauDangQ10TheoViec chungCu={trade} />);
     expect(html).toContain('Kiếp Sát');
     expect(html).toContain('không còn Kị bởi riêng Kiếp Sát');
-    expect(html).toContain('không xóa các Kị khác');
-    expect(html).toContain('Danh sách Kị nguồn sau đúng một ngoại lệ Q10');
-    expect(html).toContain('月煞');
+    expect(html).toContain('Không xóa Kị ngoài hai lá đã chứng minh');
+    expect(html).toContain('Danh sách Kị nguồn sau đúng điều khoản Thu–Kiếp Sát Q10');
+    expect(html).toContain('收日');
     expect(html).toContain('còn');
     expect(html).toContain('chưa xử lý hết các ngoại lệ Q10');
     const wrongDrop = structuredClone(trade);
     wrongDrop.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyBoRiengTheoQ10[0]!.chuHan = '月煞';
     expect(checkTrade(wrongDrop)).toBe(false);
     const wrongOther = structuredClone(trade);
-    wrongOther.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyConSauRiengNgoaiLeKiepSat[0]!.chuHan = '劫煞';
+    (
+      wrongOther.bangKyQ11SauNgoaiLeKiepSatQ10
+        .cacKyConSauRiengNgoaiLeKiepSat as DongKyQ11SauMotNgoaiLeQ10Api[]
+    ).push({
+      thuTuMenhDeKyQ11: 0,
+      chuHan: '收日',
+      loaiNguonQ11: 'TRUC',
+      maYeuToQ11: null,
+    });
     expect(checkTrade(wrongOther)).toBe(false);
   });
 

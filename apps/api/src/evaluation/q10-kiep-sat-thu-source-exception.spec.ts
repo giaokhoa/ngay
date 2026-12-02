@@ -36,6 +36,7 @@ describe('Q10: exact source-authorized 剎劫 Ji exception in Dần/Thân months
       '寅申月又值六合',
       '止忌安撫邊境選將訓兵出師求醫療病餘皆不忌',
       '寅申月又值六合生則不絶合則不刼',
+      '止忌軍事療病餘皆不忌而收日更不足言矣',
     ])
       expect(han).toContain(h);
     expect(han).toContain('<pb:KR3g0051_WYG_010-39a>');
@@ -51,6 +52,8 @@ describe('Q10: exact source-authorized 剎劫 Ji exception in Dần/Thân months
     expect(trader.ketQuaKyKiepSatNguonQ11).toBe('KY_KIEP_SAT_KHOP_GOC');
     expect(trader.phepDieuChinh).toBe('KHONG_CON_KY_BOI_RIENG_KIEP_SAT_CHO_VIEC_NAY');
     expect(trader.duocBoRiengKyKiepSatQ11).toBe(true);
+    expect(trader.ketQuaKyThuNhatNguonQ11).toBe('KY_THU_KHOP_GOC');
+    expect(trader.duocBoRiengKyThuNhatQ11).toBe(true);
     expect(trader.duocPhepBoKyKhac).toBe(false);
     expect(trader.duocPhepPhoChu).toBe(false);
     expect(trader.duocKetLuanNgay).toBe(false);
@@ -67,11 +70,14 @@ describe('Q10: exact source-authorized 剎劫 Ji exception in Dần/Thân months
       expect(military.phepDieuChinh).toBe('GIU_NGUYEN_KY_KIEP_SAT_CHO_QUAN_SU_Y_TE');
       expect(military.duocBoRiengKyKiepSatQ11).toBe(false);
       expect(military.kyKiepSatVanGiuTheoQ10).toBe(true);
+      expect(military.ketQuaKyThuNhatNguonQ11).toBe('KY_THU_KHOP_GOC');
+      expect(military.duocBoRiengKyThuNhatQ11).toBe(true);
     }
     const scoped = dieuChinhKyKiepSatNgayThuNguonQ10(b, 'Q11:SECTION_58');
     expect(scoped.ketQuaKyKiepSatNguonQ11).toBe('KY_KIEP_SAT_KHOP_GOC');
     expect(scoped.phepDieuChinh).toBe('CHUA_KHOA_PHAM_VI_VIEC_CON');
     expect(scoped.duocBoRiengKyKiepSatQ11).toBe(false);
+    expect(scoped.duocBoRiengKyThuNhatQ11).toBe(false);
     const ritual = dieuChinhKyKiepSatNgayThuNguonQ10(b, 'Q11:SECTION_01');
     expect(ritual.ketQuaKyKiepSatNguonQ11).toBe('MUC_KHONG_CO_KY_KIEP_SAT');
     expect(ritual.duocBoRiengKyKiepSatQ11).toBe(false);

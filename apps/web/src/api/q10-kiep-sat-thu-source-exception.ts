@@ -25,6 +25,9 @@ export interface NgoaiLeKiepSatThuQ10Api {
     | 'GIU_NGUYEN_KY_KIEP_SAT_CHO_QUAN_SU_Y_TE'
     | 'CHUA_KHOA_PHAM_VI_VIEC_CON'
     | 'KHONG_CON_KY_BOI_RIENG_KIEP_SAT_CHO_VIEC_NAY';
+  ketQuaKyThuNhatNguonQ11:
+    'MUC_KHONG_CO_KY_THU' | 'KY_THU_KHOP_GOC' | 'KY_THU_KHONG_KHOP_GOC' | 'KY_THU_CHUA_KHOA';
+  duocBoRiengKyThuNhatQ11: boolean;
   duocBoRiengKyKiepSatQ11: boolean;
   kyKiepSatVanGiuTheoQ10: boolean;
   duocPhepBoKyKhac: false;
@@ -65,6 +68,16 @@ export function kiemTraKiepSatThuNgoaiLeQ10(
   )
     return false;
 
+  if (
+    ![
+      'MUC_KHONG_CO_KY_THU',
+      'KY_THU_KHOP_GOC',
+      'KY_THU_KHONG_KHOP_GOC',
+      'KY_THU_CHUA_KHOA',
+    ].includes(p.ketQuaKyThuNhatNguonQ11) ||
+    (p.duocBoRiengKyThuNhatQ11 && (!eligible || p.ketQuaKyThuNhatNguonQ11 !== 'KY_THU_KHOP_GOC'))
+  )
+    return false;
   const sourceMatch = p.ketQuaKyKiepSatNguonQ11 === 'KY_KIEP_SAT_KHOP_GOC';
   const scope = p.phepDieuChinh;
   const keep = eligible && sourceMatch && RETAINED.has(use);

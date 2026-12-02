@@ -234,24 +234,32 @@ export function ChungCuPhepCanSauDangQ10TheoViec({
         </p>
       )}
       {chungCu.bangKyQ11SauNgoaiLeKiepSatQ10.soKyDaBoRiengTheoQ10 > 0 && (
-        <section aria-label="Kị Q11 gốc sau một ngoại lệ Q10 Kiếp Sát">
-          <strong>Danh sách Kị nguồn sau đúng một ngoại lệ Q10</strong>
+        <section aria-label="Kị Q11 sau phép luận Q10 tháng Dần Thân ngày Thu">
+          <strong>Danh sách Kị nguồn sau đúng điều khoản Thu–Kiếp Sát Q10</strong>
           <p>
             Ban đầu Q11 có {chungCu.bangKyQ11SauNgoaiLeKiepSatQ10.soKyKhopGocQ11} lá Kị khớp. Q10 bỏ
-            riêng {chungCu.bangKyQ11SauNgoaiLeKiepSatQ10.soKyDaBoRiengTheoQ10} lá
-            <span lang="zh-Hant"> 劫煞 </span>
-            của đúng việc này. Còn{' '}
+            riêng {chungCu.bangKyQ11SauNgoaiLeKiepSatQ10.soKyDaBoRiengTheoQ10} lá:{' '}
+            {chungCu.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyBoRiengTheoQ10
+              .map((r) => r.chuHan)
+              .join(', ')}{' '}
+            theo Hán Q10 WYG_010-39a–40a. Còn{' '}
             {chungCu.bangKyQ11SauNgoaiLeKiepSatQ10.soKyKhopConSauRiengNgoaiLeKiepSat}
             lá Kị nguồn đang khớp, chưa xử lý hết các ngoại lệ Q10:
           </p>
-          <ul>
-            {chungCu.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyConSauRiengNgoaiLeKiepSat.map((r) => (
-              <li key={r.thuTuMenhDeKyQ11}>
-                <span lang="zh-Hant">{r.chuHan}</span>
-                {' · mệnh đề Kị Q11 thứ ' + (r.thuTuMenhDeKyQ11 + 1)}
-              </li>
-            ))}
-          </ul>
+          {chungCu.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyConSauRiengNgoaiLeKiepSat.length > 0 ? (
+            <ul>
+              {chungCu.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyConSauRiengNgoaiLeKiepSat.map((r) => (
+                <li key={r.thuTuMenhDeKyQ11}>
+                  <span lang="zh-Hant">{r.chuHan}</span>
+                  {' · mệnh đề Kị Q11 thứ ' + (r.thuTuMenhDeKyQ11 + 1)}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>
+              Không còn lá Kị Q11 đã khớp sau điều khoản này; vẫn KHÔNG có nghĩa đã được chú Nên.
+            </p>
+          )}
           {chungCu.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyChuaKhoaNguonQ11.length > 0 && (
             <p>
               {chungCu.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyChuaKhoaNguonQ11.length} lá Kị nguồn Q11
@@ -266,8 +274,9 @@ export function ChungCuPhepCanSauDangQ10TheoViec({
           <strong>Q10 Kiếp Sát — ngoại lệ đã chứng minh cho đúng việc này:</strong> nguồn Q11 ghi Kị{' '}
           <span lang="zh-Hant">劫煞</span> nhưng tháng Dần/Thân ngày Thu, Q10 ghi các việc ngoài bốn
           nhóm quân sự/chữa bệnh
-          <strong> không còn Kị bởi riêng Kiếp Sát</strong>. Đây là điều chỉnh một nhân tố Kị,{' '}
-          <strong>không xóa các Kị khác</strong>
+          <strong> không còn Kị bởi riêng Kiếp Sát</strong>. Hán Q10 còn ghi
+          <span lang="zh-Hant"> 而收日更不足言矣</span> nên lá Kị của Trực Thu được xét bỏ riêng khi
+          đúng nguồn. <strong>Không xóa Kị ngoài hai lá đã chứng minh</strong>
           hoặc cho phép kết luận ngày tốt. Việt Tập I tr.798–799; Hán WYG_010-39a–40a.
         </p>
       )}

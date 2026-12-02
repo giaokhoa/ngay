@@ -327,13 +327,18 @@ export function TraChungCuTheoViecTrongKhoang() {
                     .{' Chưa kết luận tốt/xấu.'}
                   </span>
                 )}
-                {row.chungCuNguon.phepCanSauDangGiaDinhQ10TheoViec?.bangKyQ11SauNgoaiLeKiepSatQ10
-                  ?.soKyDaBoRiengTheoQ10 === 1 && (
+                {(row.chungCuNguon.phepCanSauDangGiaDinhQ10TheoViec?.bangKyQ11SauNgoaiLeKiepSatQ10
+                  ?.soKyDaBoRiengTheoQ10 ?? 0) > 0 && (
                   <strong>
-                    {' · Q10: bỏ 1 Kị Kiếp Sát; còn '}
+                    {' · Q10 bỏ '}
                     {
                       row.chungCuNguon.phepCanSauDangGiaDinhQ10TheoViec
-                        .bangKyQ11SauNgoaiLeKiepSatQ10.soKyKhopConSauRiengNgoaiLeKiepSat
+                        ?.bangKyQ11SauNgoaiLeKiepSatQ10.soKyDaBoRiengTheoQ10
+                    }
+                    {' lá Kị gốc đúng nguồn; còn '}
+                    {
+                      row.chungCuNguon.phepCanSauDangGiaDinhQ10TheoViec
+                        ?.bangKyQ11SauNgoaiLeKiepSatQ10.soKyKhopConSauRiengNgoaiLeKiepSat
                     }
                     {' lá Kị Q11 gốc khớp chưa cân hết.'}
                   </strong>
@@ -341,7 +346,7 @@ export function TraChungCuTheoViecTrongKhoang() {
                 {row.chungCuNguon.phepCanSauDangGiaDinhQ10TheoViec?.ngoaiLeKyKiepSatThuQ10TheoViec
                   ?.duocBoRiengKyKiepSatQ11 && (
                   <strong>
-                    {' · Q10: riêng Kiếp Sát không còn Kị cho việc này; các Kị khác chưa xét xong.'}
+                    {' · Q10: điều khoản Thu–Kiếp Sát đã áp dụng, chưa thể chọn ngày.'}
                   </strong>
                 )}
                 {row.chungCuNguon.phepCanSauDangGiaDinhQ10TheoViec?.beNhatChuDaoTheoViec
@@ -451,12 +456,17 @@ export function TraChungCuTheoViecTrongKhoang() {
                     .{' Không phải kết luận ngày xấu.'}
                   </span>
                 )}
-                {row.phepCanSauDangGiaDinhQ10TheoViec?.bangKyQ11SauNgoaiLeKiepSatQ10
-                  ?.soKyDaBoRiengTheoQ10 === 1 && (
+                {(row.phepCanSauDangGiaDinhQ10TheoViec?.bangKyQ11SauNgoaiLeKiepSatQ10
+                  ?.soKyDaBoRiengTheoQ10 ?? 0) > 0 && (
                   <strong>
-                    {' · Sau Q10: đã bỏ riêng 1 Kị Kiếp Sát, còn '}
+                    {' · Q10 bỏ '}
                     {
-                      row.phepCanSauDangGiaDinhQ10TheoViec.bangKyQ11SauNgoaiLeKiepSatQ10
+                      row.phepCanSauDangGiaDinhQ10TheoViec?.bangKyQ11SauNgoaiLeKiepSatQ10
+                        .soKyDaBoRiengTheoQ10
+                    }
+                    {' lá Kị đúng nguồn, còn '}
+                    {
+                      row.phepCanSauDangGiaDinhQ10TheoViec?.bangKyQ11SauNgoaiLeKiepSatQ10
                         .soKyKhopConSauRiengNgoaiLeKiepSat
                     }
                     {' Kị nguồn Q11 khớp.'}
@@ -465,7 +475,7 @@ export function TraChungCuTheoViecTrongKhoang() {
                 {row.phepCanSauDangGiaDinhQ10TheoViec?.ngoaiLeKyKiepSatThuQ10TheoViec
                   ?.duocBoRiengKyKiepSatQ11 && (
                   <strong>
-                    {' · Q10: bỏ riêng Kị Kiếp Sát theo nguyên thư, không xóa các Kị khác.'}
+                    {' · Q10: điều khoản Thu–Kiếp Sát đã áp dụng; các khoản khác chưa khóa.'}
                   </strong>
                 )}
                 {row.phepCanSauDangGiaDinhQ10TheoViec?.beNhatChuDaoTheoViec

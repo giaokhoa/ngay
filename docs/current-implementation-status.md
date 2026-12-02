@@ -121,5 +121,10 @@ Khi merge thay đổi capability: cập nhật ngay **một** file status này (
 
 ## 19. Kị Q11 thực sự còn sau ngoại lệ nguồn Q10 Kiếp Sát (02/12/2026)
 
-- Đã chuyển từ cờ ngoài lệ sang **sổ lá Kị Q11 gốc có vị trí Hán** trước/sau ngoại lệ Kiếp Sát của Q10 WYG_010-39a..40a: tại 06/02/2026 §51, **bỏ duy nhất 劫煞** theo phép nguồn, giữ toàn bộ Kị khác khớp; §§20/21/22/36 giữ nguyên Kị, §58 chưa xóa vì phạm vi con. Mệnh đề Q11 gốc không bị sửa; Kị UNKNOWN vẫn UNKNOWN, các ngoại lệ Q10 khác chưa được cân. API một ngày/khoảng/trang và UI J2/J4 đọc cùng sổ. Xem research/q10-kiep-sat-real-ji-ledger-after-exception.md.
+- Đã chuyển từ cờ ngoài lệ sang **sổ lá Kị Q11 gốc có vị trí Hán** trước/sau ngoại lệ Kiếp Sát của Q10 WYG_010-39a..40a: tại 06/02/2026 §51, **bỏ cả 收日 và 劫煞** theo nguyên thư; §§20/21/22/36 **bỏ 收日 nhưng giữ 劫煞**, §58 chưa xóa vì phạm vi con. Mệnh đề Q11 gốc không bị sửa; Kị UNKNOWN vẫn UNKNOWN, các ngoại lệ Q10 khác chưa được cân. API một ngày/khoảng/trang và UI J2/J4 đọc cùng sổ. Xem research/q10-kiep-sat-real-ji-ledger-after-exception.md.
 - Cổng phô chú toàn ngày vẫn khóa, chưa coi danh sách sau **một ngoại lệ** là Kị cuối của ngày; không đưa ra ngày hoặc giờ đã chọn.
+
+## 20. Sửa đúng lời bình Quyển 10: Trực Thu và Kiếp Sát là hai lá Kị riêng (02/12/2026)
+
+- Đối chiếu lại **Việt Tập I trang in 799/PDF 806** với **Hán WYG_010-40a**, câu **其吉已足勝凶故止忌軍事療病餘皆不忌而收日更不足言矣**. Q11 thô có hai chứng thư độc lập: **收日 thuộc TRUC:THU** và **劫煞 thuộc YEU_TO:KIEP_SAT**. Chỉ bỏ từng lá khi chứng thư Q11 nguồn của đúng ngày/việc khớp và đủ điều kiện gốc Dần/Thân–Thu; không sửa Q11 gốc, không tự xóa lá chưa xác minh hoặc Kị khác.
+- **06/02/2026 §51 Khai thị**: bỏ **cả 收日 lẫn 劫煞**, không còn lá Kị Q11 khớp sau riêng điều khoản này. **§§20–22 và 36 quân sự/chữa bệnh**: bỏ **收日**, vẫn giữ **劫煞**. **§58** có việc con chưa khóa, không được xóa toàn mục. Không mặc nhiên kết luận Nên, ngày tốt hoặc giờ tốt vì 31 điều khoản Q10, phân cấp sáu bậc và các Kị nguồn khác chưa hoàn tất. Cả ba API nguồn và giao diện hiển thị chính các lá đã bỏ/còn lại.

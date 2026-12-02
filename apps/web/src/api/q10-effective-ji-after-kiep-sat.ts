@@ -76,7 +76,8 @@ export function kiemTraBangKyQ11SauNgoaiLeKiepSatQ10(
     p.soKyKhopGocQ11 !== soMenhDeKyGocKhop ||
     p.soKyDaBoRiengTheoQ10 !== p.cacKyBoRiengTheoQ10.length ||
     p.soKyKhopConSauRiengNgoaiLeKiepSat !== p.cacKyConSauRiengNgoaiLeKiepSat.length ||
-    p.soKyDaBoRiengTheoQ10 !== (evidence.duocBoRiengKyKiepSatQ11 ? 1 : 0) ||
+    p.soKyDaBoRiengTheoQ10 !==
+      (evidence.duocBoRiengKyKiepSatQ11 ? 1 : 0) + (evidence.duocBoRiengKyThuNhatQ11 ? 1 : 0) ||
     p.soKyKhopConSauRiengNgoaiLeKiepSat !== p.soKyKhopGocQ11 - p.soKyDaBoRiengTheoQ10 ||
     p.cacKyNguonQ11DaKhop.length + p.cacKyChuaKhoaNguonQ11.length > p.soMenhDeKyGocQ11 ||
     p.daCanHetNgoaiLeKyQ10 !== false ||
@@ -97,8 +98,17 @@ export function kiemTraBangKyQ11SauNgoaiLeKiepSatQ10(
     return false;
   if (
     p.cacKyBoRiengTheoQ10.some(
-      (r) => r.chuHan !== '劫煞' || r.loaiNguonQ11 !== 'YEU_TO' || r.maYeuToQ11 !== 'KIEP_SAT',
+      (r) =>
+        !(
+          (r.chuHan === '劫煞' && r.loaiNguonQ11 === 'YEU_TO' && r.maYeuToQ11 === 'KIEP_SAT') ||
+          (r.chuHan === '收日' && r.loaiNguonQ11 === 'TRUC' && r.maYeuToQ11 === null)
+        ),
     )
+  )
+    return false;
+  if (
+    p.cacKyBoRiengTheoQ10.some((r) => r.chuHan === '劫煞') !== evidence.duocBoRiengKyKiepSatQ11 ||
+    p.cacKyBoRiengTheoQ10.some((r) => r.chuHan === '收日') !== evidence.duocBoRiengKyThuNhatQ11
   )
     return false;
   for (const [idx, key] of removed) {

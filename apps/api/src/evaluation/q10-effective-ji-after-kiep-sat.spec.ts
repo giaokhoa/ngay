@@ -17,20 +17,21 @@ const day = (d: string, tz = 'Asia/Ho_Chi_Minh') =>
   lapBoChungCuNguonQ10Q11TheoNgay(d, tz, calendar, factors, activities);
 
 describe('Q10 original KiepSat one-factor source Ji ledger (not final whole-day Ji)', () => {
-  it('06/02/2026 §51: removes only proven 劫煞, preserves ALL other matched original Ji with their clause positions', () => {
+  it('06/02/2026 §51: removes source-proven 劫煞 AND 收日, preserves all unrelated original Ji with clause positions', () => {
     const b = day('2026-02-06');
     const p = tinhNhanhSauDangGiaDinhQ10TheoNgay(b, 'Q11:SECTION_51');
     const proof = p.bangKyQ11SauNgoaiLeKiepSatQ10;
     const orig = b.q11.theoMuc[50]!.chungNhanTronMenhDeNguon!;
     const sourceBefore = structuredClone(orig);
     expect(p.ngoaiLeKyKiepSatThuQ10TheoViec.duocBoRiengKyKiepSatQ11).toBe(true);
-    expect(proof.soKyDaBoRiengTheoQ10).toBe(1);
+    expect(proof.soKyDaBoRiengTheoQ10).toBe(2);
     expect(proof.cacKyBoRiengTheoQ10).toEqual([
+      expect.objectContaining({ chuHan: '收日', loaiNguonQ11: 'TRUC', maYeuToQ11: null }),
       expect.objectContaining({ chuHan: '劫煞', loaiNguonQ11: 'YEU_TO', maYeuToQ11: 'KIEP_SAT' }),
     ]);
     expect(proof.soKyKhopGocQ11).toBeGreaterThan(1);
-    expect(proof.soKyKhopConSauRiengNgoaiLeKiepSat).toBe(proof.soKyKhopGocQ11 - 1);
-    expect(proof.cacKyConSauRiengNgoaiLeKiepSat).toHaveLength(proof.soKyKhopGocQ11 - 1);
+    expect(proof.soKyKhopConSauRiengNgoaiLeKiepSat).toBe(proof.soKyKhopGocQ11 - 2);
+    expect(proof.cacKyConSauRiengNgoaiLeKiepSat).toHaveLength(proof.soKyKhopGocQ11 - 2);
     expect(proof.cacKyConSauRiengNgoaiLeKiepSat.every((x) => x.chuHan !== '劫煞')).toBe(true);
     expect(proof.cacKyNguonQ11DaKhop).toHaveLength(proof.soKyKhopGocQ11);
     expect(proof.daCanHetNgoaiLeKyQ10).toBe(false);
@@ -47,19 +48,24 @@ describe('Q10 original KiepSat one-factor source Ji ledger (not final whole-day 
       })),
     ).toEqual(actual);
     expect(proof.cacKyConSauRiengNgoaiLeKiepSat.map((x) => x.thuTuMenhDeKyQ11)).toEqual(
-      proof.cacKyNguonQ11DaKhop.filter((x) => x.chuHan !== '劫煞').map((x) => x.thuTuMenhDeKyQ11),
+      proof.cacKyNguonQ11DaKhop
+        .filter((x) => x.chuHan !== '劫煞' && x.chuHan !== '收日')
+        .map((x) => x.thuTuMenhDeKyQ11),
     );
   });
-  it('06/02/2026 §§20/21/22/36: despite same day KiepSat Ji, Q10 author preserves it; §58 scoped UNKNOWN', () => {
+  it('06/02/2026 §§20/21/22/36: preserve military/medical Kiếp Sát, remove Thu-day Ji only; §58 scoped UNKNOWN', () => {
     const b = day('2026-02-06');
     for (const id of [20, 21, 22, 36, 58]) {
       const section = 'Q11:SECTION_' + String(id).padStart(2, '0');
       const q = tinhNhanhSauDangGiaDinhQ10TheoNgay(b, section);
       const e = q.bangKyQ11SauNgoaiLeKiepSatQ10;
       const raw = b.q11.theoMuc[id - 1]!.chungNhanTronMenhDeNguon!;
-      expect(e.cacKyBoRiengTheoQ10).toEqual([]);
-      expect(e.cacKyConSauRiengNgoaiLeKiepSat).toEqual(e.cacKyNguonQ11DaKhop);
-      expect(e.soKyKhopConSauRiengNgoaiLeKiepSat).toBe(e.soKyKhopGocQ11);
+      const byThu = id !== 58;
+      expect(e.cacKyBoRiengTheoQ10.map((x) => x.chuHan)).toEqual(byThu ? ['收日'] : []);
+      expect(e.cacKyConSauRiengNgoaiLeKiepSat.map((x) => x.chuHan)).toEqual(
+        e.cacKyNguonQ11DaKhop.filter((x) => !byThu || x.chuHan !== '收日').map((x) => x.chuHan),
+      );
+      expect(e.soKyKhopConSauRiengNgoaiLeKiepSat).toBe(e.soKyKhopGocQ11 - (byThu ? 1 : 0));
       expect(e.cacKyNguonQ11DaKhop.map((x) => x.chuHan)).toContain('劫煞');
       expect(e.soMenhDeKyGocQ11).toBe(raw.cacMenhDeKy.length);
       expect(e.duocKetLuanNgay).toBe(false);
@@ -94,7 +100,7 @@ describe('Q10 original KiepSat one-factor source Ji ledger (not final whole-day 
           expect(ledger.duocPhepPhoChu).toBe(false);
           if (ledger.soKyDaBoRiengTheoQ10) {
             deleted++;
-            expect(r.duocBoRiengKyKiepSatQ11).toBe(true);
+            expect(r.duocBoRiengKyKiepSatQ11 || r.duocBoRiengKyThuNhatQ11).toBe(true);
           } else kept++;
           if (ledger.cacKyChuaKhoaNguonQ11.length) unknown++;
         }

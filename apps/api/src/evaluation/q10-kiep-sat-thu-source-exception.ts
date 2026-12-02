@@ -36,7 +36,14 @@ export interface NgoaiLeKiepSatThuTheoViecQ10 {
     | 'GIU_NGUYEN_KY_KIEP_SAT_CHO_QUAN_SU_Y_TE'
     | 'CHUA_KHOA_PHAM_VI_VIEC_CON'
     | 'KHONG_CON_KY_BOI_RIENG_KIEP_SAT_CHO_VIEC_NAY';
-  /** This is an actual narrow Q10 source permission for exactly ONE Ji factor. */
+  /** Hán commentary WYG_010-40a explicitly says 而收日更不足言矣.
+   * This is an independent source Ji leaf (TRUC:THU), not 劫煞.
+   */
+  ketQuaKyThuNhatNguonQ11:
+    'MUC_KHONG_CO_KY_THU' | 'KY_THU_KHOP_GOC' | 'KY_THU_KHONG_KHOP_GOC' | 'KY_THU_CHUA_KHOA';
+  duocBoRiengKyThuNhatQ11: boolean;
+  /** Real narrow source permission for KiepSat alone (separate from Thu). */
+
   duocBoRiengKyKiepSatQ11: boolean;
   /** A real Kị factor remains for exactly 4 original Q11 work headings. */
   kyKiepSatVanGiuTheoQ10: boolean;
@@ -111,6 +118,30 @@ export function dieuChinhKyKiepSatNgayThuNguonQ10(
   if (eligible && sourceStatus === 'KY_KIEP_SAT_KHOP_GOC' && day.chiNgay === undefined)
     throw new Error('Q10 Kiếp Sát: không có Chi ngày gốc Q4');
 
+  // The same Hán author's reasoning, WYG_010-40a:
+  // 其吉已足勝凶故止忌軍事療病餘皆不忌而收日更不足言矣.
+  // The Q11 original 收日 is a TRUC Ji leaf, NOT a Kiếp Sát factor.
+  // Scope it to exactly a stable 寅/申 month 收 civil day and avoid sub-use
+  // uncertainty. Its source Ji is not silently erased from Q11 provenance.
+  const rawThu = cert.cacMenhDeKy.filter((r) => r.chuHan === '收日');
+  if (
+    rawThu.length > 1 ||
+    rawThu.some(
+      (r) =>
+        r.loai !== 'TRUC' ||
+        r.truc !== ThapNhiTruc.THU ||
+        !['KHOP_DIEU_KIEN', 'KHONG_KHOP_DIEU_KIEN', 'CHUA_DU_CHUNG_CU'].includes(r.ketQuaDieuKien),
+    )
+  )
+    throw new Error('Q10 Kiếp Sát: lá Kị 收日 Q11 không đúng nguyên văn Trực Thu');
+  const thuSource: NgoaiLeKiepSatThuTheoViecQ10['ketQuaKyThuNhatNguonQ11'] = !rawThu.length
+    ? 'MUC_KHONG_CO_KY_THU'
+    : rawThu[0]!.ketQuaDieuKien === 'KHOP_DIEU_KIEN'
+      ? 'KY_THU_KHOP_GOC'
+      : rawThu[0]!.ketQuaDieuKien === 'KHONG_KHOP_DIEU_KIEN'
+        ? 'KY_THU_KHONG_KHOP_GOC'
+        : 'KY_THU_CHUA_KHOA';
+
   const retains = CAN_KIEP_SAT.includes(maMucNguonQ11 as (typeof CAN_KIEP_SAT)[number]);
   const restricted = Boolean(row.menhDeCoPhamVi?.length);
   const adjust: NgoaiLeKiepSatThuTheoViecQ10['phepDieuChinh'] = !eligible
@@ -138,6 +169,8 @@ export function dieuChinhKyKiepSatNgayThuNguonQ10(
         : 'KHONG_THUOC_THU_THANG_DAN_THAN',
     ketQuaKyKiepSatNguonQ11: sourceStatus,
     phepDieuChinh: adjust,
+    ketQuaKyThuNhatNguonQ11: thuSource,
+    duocBoRiengKyThuNhatQ11: eligible && !restricted && thuSource === 'KY_THU_KHOP_GOC',
     duocBoRiengKyKiepSatQ11: adjust === 'KHONG_CON_KY_BOI_RIENG_KIEP_SAT_CHO_VIEC_NAY',
     kyKiepSatVanGiuTheoQ10: adjust === 'GIU_NGUYEN_KY_KIEP_SAT_CHO_QUAN_SU_Y_TE',
     duocPhepBoKyKhac: false,

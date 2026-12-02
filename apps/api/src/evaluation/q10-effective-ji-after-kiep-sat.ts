@@ -4,9 +4,9 @@ import type { NgoaiLeKiepSatThuTheoViecQ10 } from './q10-kiep-sat-thu-source-exc
 
 /**
  * A REAL source-authorized difference between Q11 RAW matched Ji and
- * the resulting Ji after ONE narrow original Q10 Kiếp Sát exception.
+ * the resulting Ji after the original Q10 Kiếp Sát/Thu-day scoped exception.
  *
- * IMPORTANT: "remain" means remain after THIS ONE exception, not final
+ * IMPORTANT: "remain" means remain after THIS ONE original Q10 Thu/ Kiếp Sát provision, not final
  * Q10 annotated Ji. Other Q10 waivers, priority and full-day weights
  * are unresolved. Never mutate the Q11 certificate itself.
  */
@@ -30,7 +30,7 @@ export interface BangKyQ11SauMotNgoaiLeKiepSatQ10 {
   soKyKhopGocQ11: number;
   soKyDaBoRiengTheoQ10: number;
   soKyKhopConSauRiengNgoaiLeKiepSat: number;
-  /** Remaining raw Ji leaves have NOT yet undergone every Q10 rule. */
+  /** Remaining raw Ji leaves have NOT undergone the OTHER Q10 rules. */
   daCanHetNgoaiLeKyQ10: false;
   duocPhepPhoChu: false;
   duocKetLuanNgay: false;
@@ -52,7 +52,10 @@ export function lapBangKyQ11SauNgoaiLeKiepSatQ10(
     evidence.duocBoRiengKyKiepSatQ11 !==
       (evidence.phepDieuChinh === 'KHONG_CON_KY_BOI_RIENG_KIEP_SAT_CHO_VIEC_NAY') ||
     evidence.kyKiepSatVanGiuTheoQ10 !==
-      (evidence.phepDieuChinh === 'GIU_NGUYEN_KY_KIEP_SAT_CHO_QUAN_SU_Y_TE')
+      (evidence.phepDieuChinh === 'GIU_NGUYEN_KY_KIEP_SAT_CHO_QUAN_SU_Y_TE') ||
+    (evidence.duocBoRiengKyThuNhatQ11 &&
+      (evidence.trangThaiNgay !== 'DA_CHUNG_MINH_THU_THANG_DAN_THAN_LUC_HOP' ||
+        evidence.ketQuaKyThuNhatNguonQ11 !== 'KY_THU_KHOP_GOC'))
   )
     throw new Error('Q10: không thể giảm lá Kị Q11 nếu chứng thư nguyên gốc/trạng thái giả');
 
@@ -78,7 +81,15 @@ export function lapBangKyQ11SauNgoaiLeKiepSatQ10(
     if (matchedKiEp.length !== 1 || evidence.ketQuaKyKiepSatNguonQ11 !== 'KY_KIEP_SAT_KHOP_GOC')
       throw new Error('Q10: không được bỏ Kị Kiếp Sát khi thiếu đúng lá Q11 nguồn');
   }
-  const removed = evidence.duocBoRiengKyKiepSatQ11 ? matchedKiEp : [];
+  const matchedThu = positive.filter(
+    (r) => r.chuHan === '收日' && r.loaiNguonQ11 === 'TRUC' && r.maYeuToQ11 === null,
+  );
+  if (evidence.duocBoRiengKyThuNhatQ11 && matchedThu.length !== 1)
+    throw new Error('Q10: không thể bỏ 收日 nếu thiếu lá Kị Trực Thu gốc Q11');
+  const removed = [
+    ...(evidence.duocBoRiengKyKiepSatQ11 ? matchedKiEp : []),
+    ...(evidence.duocBoRiengKyThuNhatQ11 ? matchedThu : []),
+  ].sort((a, b) => a.thuTuMenhDeKyQ11 - b.thuTuMenhDeKyQ11);
   const retained = positive.filter(
     (r) => !removed.some((x) => x.thuTuMenhDeKyQ11 === r.thuTuMenhDeKyQ11),
   );
