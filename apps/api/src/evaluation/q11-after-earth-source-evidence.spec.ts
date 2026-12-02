@@ -1,0 +1,153 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+import { DungSuService } from '../activities/activities.service';
+import { TinhLichService } from '../calendar/calendar.service';
+import { congNgayDanSu } from '../calendar/civil-date';
+import { tinhNgayDanSuTaiMuiGio } from '../calendar/civil-date-timezone';
+import { TietKhi } from '../calendar/domain/solar-term';
+import { TinhThoVuongService } from '../calendar/earth-reign.service';
+import { TinhTietKhiService } from '../calendar/solar-term.service';
+import { TinhYeuToNgayService } from '../factors/factors.service';
+import { BON_THANG_CO_GHI_CHU_THO_VUONG_HAU_NGUYET_BIEU } from './q11-after-earth-four-month-month-table';
+import { layNguyenVanHanMucQ11 } from '../sources/hiep-ky-q11-han-clause-ledger';
+import { lapBoChungCuNguonQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
+import {
+  BA_MUI_GIO_CAN_DOI_CHIEU_Q11,
+  BON_LAP_CAN_DOI_CHIEU_Q11,
+  MUOI_LAM_KY_SAU_THO_VUONG_Q11,
+  SAU_KICH_BAN_RANH_Q1_KHONG_QUYET_DINH_Q11,
+} from './q11-after-earth-source-evidence';
+
+/**
+ * Expected = transcribed book evidence and explicit epistemic UNKNOWN.
+ * Do NOT replace the unresolved 後 with the Q1 interval calculated below.
+ * Q1 calendar check is a separate technical invariant, not a Q11-day oracle.
+ * This spec is staged for later authorized verification; NOT_RUN initially.
+ */
+const sourceIds = [40, 41, 42, 43, 44, 46, 55, 56, 57, 58, 60, 61, 62, 68, 71];
+const lapTerms = [
+  TietKhi.LAP_XUAN, TietKhi.LAP_HA, TietKhi.LAP_THU, TietKhi.LAP_DONG,
+] as const;
+const solar = new TinhTietKhiService();
+const calendar = new TinhLichService(solar, new TinhThoVuongService(solar));
+const factors = new TinhYeuToNgayService();
+const rules = new DungSuService();
+
+describe('A1 #440 — 15 after-earth Q11 book clauses and independent negative oracle', () => {
+  it('pin exact original Hán file and preserve 15 book clauses including scoped tails', () => {
+    const data = readFileSync(resolve(process.cwd(), 'src/sources/source-archive/KR3g0051_011.txt'));
+    expect(createHash('sha256').update(data).digest('hex')).toBe(
+      'b81db33eba341b0de0e2cc36b704db8e6d89200fb8182b6cb85e69df619df1be',
+    );
+    expect(MUOI_LAM_KY_SAU_THO_VUONG_Q11.map((e) => e.so)).toEqual(sourceIds);
+    expect(new Set(MUOI_LAM_KY_SAU_THO_VUONG_Q11.map((e) => e.maMucNguon)).size).toBe(15);
+    for (const source of MUOI_LAM_KY_SAU_THO_VUONG_Q11) {
+      const original = layNguyenVanHanMucQ11(source.maMucNguon)!;
+      expect(original.so).toBe(source.so);
+      expect(original.tieuDeHan).toBe(source.tenHan);
+      expect(original.trangHanMoDau).toBe(source.toHanMoDau);
+      expect(original.kyHan).toContain(source.chuHanDieuKien);
+      expect(original.nenHan ?? '').not.toContain(source.chuHanDieuKien);
+      const position = original.kyHan.indexOf(source.chuHanDieuKien);
+      expect(position).toBeGreaterThan(0);
+      // Preserve the Hán restricted scope of §56/§58, do not merge it.
+      expect(original.kyHan.slice(position + source.chuHanDieuKien.length)).toBe(
+        source.hanCheViecHan ?? '',
+      );
+      expect(source.trangVietPdf).toEqual(source.trangVietIn.map((n) => n + 7));
+      expect(source.ketQuaTheoNgay).toBe('CHUA_DU_CHUNG_CU');
+      expect(source.duocPhepPhatKyQ11).toBe(false);
+      expect(source.duocKetLuanNgay).toBe(false);
+    }
+    expect(MUOI_LAM_KY_SAU_THO_VUONG_Q11.find((e) => e.so === 56)?.hanCheViecHan).toBe(
+      '壬日止忌開渠卯日止忌穿井',
+    );
+    expect(MUOI_LAM_KY_SAU_THO_VUONG_Q11.find((e) => e.so === 58)?.hanCheViecHan).toBe(
+      '止忌補垣',
+    );
+  });
+
+  it('four original month headings retain the Q28 己午 scribal conflict and two Vietnamese omissions', () => {
+    // Hand-entered from Việt T2 PDF 368,453,538,625 and Hán WYG 021/024/027/030.
+    expect(
+      BON_THANG_CO_GHI_CHU_THO_VUONG_HAU_NGUYET_BIEU.map((e) => [
+        e.soThang, e.vietTrangIn, e.vietTrangPdf, e.han,
+        e.mauThuongBanHan, e.mauThuongBanViet,
+      ]),
+    ).toEqual([
+      [3, 367, 368, 'WYG_021-2b', '巳午', 'Tị, Ngọ'],
+      [6, 451, 453, 'WYG_024-2b', '巳午', 'Tị, Ngọ'],
+      [9, 535, 538, 'WYG_027-2a', '己午', null],
+      [12, 622, 625, 'WYG_030-2b', '巳午', null],
+    ]);
+    expect(
+      BON_THANG_CO_GHI_CHU_THO_VUONG_HAU_NGUYET_BIEU.map((e) => e.chuHan),
+    ).toEqual([
+      '土王用事後忌修造動土巳午日添母倉',
+      '土王用事後忌修造動土巳午日添母倉',
+      '土王用事後忌修造動土己午日添母倉',
+      '土王用事後忌修造動土巳午日添母倉',
+    ]);
+  });
+
+  it('4 Lập × 3 IANA zones × 6 positions: Q1 interval does NOT adjudicate any of the 15 Q11 Ji', () => {
+    expect(BON_LAP_CAN_DOI_CHIEU_Q11).toEqual([
+      'LAP_XUAN', 'LAP_HA', 'LAP_THU', 'LAP_DONG',
+    ]);
+    expect(BA_MUI_GIO_CAN_DOI_CHIEU_Q11).toEqual([
+      'Asia/Ho_Chi_Minh', 'Asia/Shanghai', 'America/Los_Angeles',
+    ]);
+    expect(SAU_KICH_BAN_RANH_Q1_KHONG_QUYET_DINH_Q11.map((v) => v.lechNgayTuLap)).toEqual([
+      -19, -18, -17, -1, 0, 1,
+    ]);
+
+    let totalDates = 0;
+    let totalUnknown = 0;
+    let withinQ1 = 0;
+    let outsideQ1 = 0;
+    for (const zone of BA_MUI_GIO_CAN_DOI_CHIEU_Q11) {
+      for (const term of lapTerms) {
+        const lapDate = tinhNgayDanSuTaiMuiGio(solar.tinhThoiDiemTietKhi(2026, term), zone);
+        for (const expected of SAU_KICH_BAN_RANH_Q1_KHONG_QUYET_DINH_Q11) {
+          const date = congNgayDanSu(lapDate, expected.lechNgayTuLap);
+          const bundle = lapBoChungCuNguonQ10Q11TheoNgay(
+            date, zone, calendar, factors, rules,
+          );
+          totalDates++;
+          expect(bundle.thoVuong.dangThoVuong).toBe(expected.dangThoVuongQ1);
+          if (expected.dangThoVuongQ1) withinQ1++;
+          else outsideQ1++;
+          expect(bundle.soLanTinhYeuToNgay).toBe(1);
+          expect(bundle.nguonSauKhoanConLaiQ10.pc31.duocPhepTuyenBoMoiViecKhongKy).toBe(false);
+          for (const source of MUOI_LAM_KY_SAU_THO_VUONG_Q11) {
+            const cert = bundle.q11.theoMuc[source.so - 1]!.chungNhanTronMenhDeNguon!;
+            const after = cert.cacMenhDeKy.filter((item) => item.chuHan === '土王用事後');
+            expect(after).toHaveLength(1);
+            expect(after[0]!.ketQuaDieuKien).toBe(expected.ketQuaQ11);
+            expect(cert.daKhoaToanBoMucQ11TrongNgay).toBe(false);
+            expect(cert.duocKetLuanNgay).toBe(false);
+            totalUnknown++;
+          }
+        }
+      }
+    }
+    expect(totalDates).toBe(72);
+    expect(totalUnknown).toBe(1080);
+    expect(withinQ1).toBe(36);
+    expect(outsideQ1).toBe(36);
+  });
+
+  it('two contrasting Q1 facts must NOT be promoted to either Q11 TRUE or FALSE', () => {
+    expect(SAU_KICH_BAN_RANH_Q1_KHONG_QUYET_DINH_Q11[1]).toMatchObject({
+      nhan: 'DAU_KY', dangThoVuongQ1: true, ketQuaQ11: 'CHUA_DU_CHUNG_CU',
+    });
+    expect(SAU_KICH_BAN_RANH_Q1_KHONG_QUYET_DINH_Q11[5]).toMatchObject({
+      nhan: 'SAU_LAP', dangThoVuongQ1: false, ketQuaQ11: 'CHUA_DU_CHUNG_CU',
+    });
+    // This is a counterexample to "Q1 false -> Q11 Ji false", not proof
+    // that 後 starts or ends on either sampled civil date.
+  });
+});
