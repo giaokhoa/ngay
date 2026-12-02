@@ -93,6 +93,7 @@ describe('Q10 original KiepSat one-factor source Ji ledger (not final whole-day 
             q.ngoaiLeNguyetHinhTiBinhQ10TheoViec,
             q.ngoaiLeNguyetHaiHaiDucQ10TheoViec,
             q.ngoaiLeYemDoiChieuDieuQ10TheoViec,
+            q.ngoaiLeDaiThoiHamTriQ10TheoViec,
           );
           expect(ledger).toEqual(same);
           expect(ledger.soKyKhopGocQ11 - ledger.soKyDaBoRiengTheoQ10).toBe(
@@ -115,7 +116,8 @@ describe('Q10 original KiepSat one-factor source Ji ledger (not final whole-day 
                 q.ngoaiLeNguyetSatDucNguyenQ10TheoViec.duocBoRiengKyNguyetSatQ11 ||
                 q.ngoaiLeNguyetHinhTiBinhQ10TheoViec.duocBoRiengKyNguyetHinhQ11 ||
                 q.ngoaiLeNguyetHaiHaiDucQ10TheoViec.duocBoRiengKyNguyetHaiQ11 ||
-                q.ngoaiLeYemDoiChieuDieuQ10TheoViec.duocBoRiengKyYemDoiChieuDieuQ11,
+                q.ngoaiLeYemDoiChieuDieuQ10TheoViec.duocBoRiengKyYemDoiChieuDieuQ11 ||
+                q.ngoaiLeDaiThoiHamTriQ10TheoViec.duocBoRiengKyDaiThoiHamTriQ11,
             ).toBe(true);
           } else kept++;
           if (ledger.cacKyChuaKhoaNguonQ11.length) unknown++;
@@ -244,6 +246,42 @@ describe('Q10 original KiepSat one-factor source Ji ledger (not final whole-day 
         q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyConSauRiengNgoaiLeKiepSat.map((x) => x.chuHan),
       ).toContain(n === 27 ? '厭對' : '招搖');
     }
+  });
+
+  it('2026-02-10 Q10 大時/咸池 after original Q5 官日: §27/36/66 waived, §20 military retains', () => {
+    const b = day('2026-02-10');
+    for (const [id, ji] of [
+      ['Q11:SECTION_27', '大時'],
+      ['Q11:SECTION_36', '大時'],
+      ['Q11:SECTION_66', '咸池'],
+      ['Q11:SECTION_67', '咸池'],
+    ] as const) {
+      const q = tinhNhanhSauDangGiaDinhQ10TheoNgay(b, id);
+      expect(q.ngoaiLeDaiThoiHamTriQ10TheoViec.duocBoRiengKyDaiThoiHamTriQ11).toBe(true);
+      expect(q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyBoRiengTheoQ10.map((x) => x.chuHan)).toContain(
+        ji,
+      );
+    }
+    const army = tinhNhanhSauDangGiaDinhQ10TheoNgay(b, 'Q11:SECTION_20');
+    expect(army.ngoaiLeDaiThoiHamTriQ10TheoViec.phepDieuChinh).toBe('GIU_KY_QUAN_SU');
+    expect(
+      army.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyConSauRiengNgoaiLeKiepSat.map((x) => x.chuHan),
+    ).toContain('大時');
+  });
+  it('2026-04-17 §27 Thìn/Chấp/Lục Hợp waives only 大時, original 四廢 survives', () => {
+    const b = day('2026-04-17'),
+      q = tinhNhanhSauDangGiaDinhQ10TheoNgay(b, 'Q11:SECTION_27');
+    expect(q.ngoaiLeDaiThoiHamTriQ10TheoViec.ketQuaLucHopQ4Q11).toBe('KHOP_DIEU_KIEN');
+    expect(q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyNguonQ11DaKhop.map((x) => x.chuHan)).toEqual([
+      '大時',
+      '四廢',
+    ]);
+    expect(q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyBoRiengTheoQ10.map((x) => x.chuHan)).toEqual([
+      '大時',
+    ]);
+    expect(
+      q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyConSauRiengNgoaiLeKiepSat.map((x) => x.chuHan),
+    ).toEqual(['四廢']);
   });
 
   it('fake Q10 deletion or mismatched Q11 Ji source/section fail closed', () => {

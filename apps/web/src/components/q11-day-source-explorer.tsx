@@ -233,6 +233,25 @@ export function ChungCuPhepCanSauDangQ10TheoViec({
           Việt Tập I tr.797–798; Hán WYG_010-37a–38a.
         </p>
       )}
+      {chungCu.ngoaiLeDaiThoiHamTriQ10TheoViec.duocBoRiengKyDaiThoiHamTriQ11 && (
+        <p>
+          <strong>Q10 Đại Thời / Hàm Trì:</strong> nguồn Hán WYG_010-52b–53b và Việt Tập I in
+          tr.811–812 cho bỏ riêng Kị
+          <span lang="zh-Hant">
+            {' ' + chungCu.ngoaiLeDaiThoiHamTriQ10TheoViec.chuHanKyNguon}
+          </span>{' '}
+          theo đúng ngày và việc này. Trực Trừ ở tháng Dần/Thân/Tị/Hợi cần Quan Nhật Q5; Trực Chấp ở
+          tháng Thìn/Tuất cần Lục Hợp Q4; Chấp tháng Sửu/Mùi cần Lục Hại và một trong hai Đức. Các
+          Kị khác vẫn còn, đặc biệt việc đánh cá có thể Kị riêng Thiên Xá/Thiên Đức. Chưa được kết
+          luận ngày tốt.
+        </p>
+      )}
+      {chungCu.ngoaiLeDaiThoiHamTriQ10TheoViec.phepDieuChinh === 'GIU_KY_QUAN_SU' && (
+        <p>
+          <strong>Q10 Đại Thời:</strong> điều kiện nguồn ngày khớp, nhưng Kị{' '}
+          <span lang="zh-Hant">大時</span> vẫn giữ ở việc quân sự.
+        </p>
+      )}
       {chungCu.ngoaiLeYemDoiChieuDieuQ10TheoViec.duocBoRiengKyYemDoiChieuDieuQ11 && (
         <p>
           <strong>Q10 Yếm Đối / Chiêu Dao:</strong> Quyển 10 WYG_010-51b–52a cho phép bỏ riêng lá Kị
@@ -373,7 +392,7 @@ export function ChungCuPhepCanSauDangQ10TheoViec({
             {chungCu.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyBoRiengTheoQ10
               .map((r) => r.chuHan)
               .join(', ')}{' '}
-            theo Hán Q10 WYG_010-39a–52a. Còn{' '}
+            theo Hán Q10 WYG_010-39a–53b. Còn{' '}
             {chungCu.bangKyQ11SauNgoaiLeKiepSatQ10.soKyKhopConSauRiengNgoaiLeKiepSat}
             lá Kị nguồn đang khớp, chưa xử lý hết các ngoại lệ Q10:
           </p>

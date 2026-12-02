@@ -343,6 +343,14 @@ export function TraChungCuTheoViecTrongKhoang() {
                     {' lá Kị Q11 gốc khớp chưa cân hết.'}
                   </strong>
                 )}
+                {row.chungCuNguon.phepCanSauDangGiaDinhQ10TheoViec?.ngoaiLeDaiThoiHamTriQ10TheoViec
+                  ?.duocBoRiengKyDaiThoiHamTriQ11 && (
+                  <strong>
+                    {
+                      ' · Q10: bỏ riêng Đại Thời/Hàm Trì đúng Quan Nhật/Lục Hợp/hai Đức nguồn; giữ Kị khác.'
+                    }
+                  </strong>
+                )}
                 {row.chungCuNguon.phepCanSauDangGiaDinhQ10TheoViec
                   ?.ngoaiLeYemDoiChieuDieuQ10TheoViec?.duocBoRiengKyYemDoiChieuDieuQ11 && (
                   <strong>
@@ -503,6 +511,10 @@ export function TraChungCuTheoViecTrongKhoang() {
                     }
                     {' Kị nguồn Q11 khớp.'}
                   </strong>
+                )}
+                {row.phepCanSauDangGiaDinhQ10TheoViec?.ngoaiLeDaiThoiHamTriQ10TheoViec
+                  ?.duocBoRiengKyDaiThoiHamTriQ11 && (
+                  <strong>{' · Q10 bỏ riêng 大時/咸池, chưa đủ chọn ngày.'}</strong>
                 )}
                 {row.phepCanSauDangGiaDinhQ10TheoViec?.ngoaiLeYemDoiChieuDieuQ10TheoViec
                   ?.duocBoRiengKyYemDoiChieuDieuQ11 && (
