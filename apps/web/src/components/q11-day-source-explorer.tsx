@@ -233,16 +233,40 @@ export function ChungCuPhepCanSauDangQ10TheoViec({
           Việt Tập I tr.797–798; Hán WYG_010-37a–38a.
         </p>
       )}
+      {chungCu.ngoaiLeTaiSatDucQ10TheoViec.duocBoRiengKyTaiSatQ11 && (
+        <p>
+          <strong>Q10 Tai Sát (災煞): đã áp dụng ngoại lệ theo Đức Q5 cho đúng việc.</strong> Nguyên
+          thư Q10 WYG_010-41a / Việt Tập I in tr.800 quy định sau khi đúng Trực Khai tháng
+          Dần/Thân/Tị/Hợi hoặc Trực Mãn tháng Thìn/Tuất/Sửu/Mùi gặp một trong bốn Đức, chỉ bỏ riêng
+          Kị
+          <span lang="zh-Hant"> 災煞</span> ngoài nhóm quân sự/chữa bệnh. Nguồn Đức thực khớp:{' '}
+          <span lang="zh-Hant">
+            {chungCu.ngoaiLeTaiSatDucQ10TheoViec.ducNguonQ5
+              .filter((x) => x.ketQuaNguon === 'KHOP_DIEU_KIEN')
+              .map((x) => x.chuHanQ11)
+              .join(', ')}
+          </span>
+          . Các Kị khác, kể cả <span lang="zh-Hant">四耗</span> khi có, vẫn nguyên; chưa được kết
+          luận ngày tốt.
+        </p>
+      )}
+      {chungCu.ngoaiLeTaiSatDucQ10TheoViec.phepDieuChinh === 'GIU_KY_QUAN_SU_Y_TE' && (
+        <p>
+          <strong>Q10 Tai Sát:</strong> mặc dù Đức Q5 khớp, Kị
+          <span lang="zh-Hant"> 災煞</span> vẫn giữ ở công việc quân sự hoặc cầu y chữa bệnh. Không
+          được xóa Kị theo ngoại lệ dành cho việc khác.
+        </p>
+      )}
       {chungCu.bangKyQ11SauNgoaiLeKiepSatQ10.soKyDaBoRiengTheoQ10 > 0 && (
         <section aria-label="Kị Q11 sau phép luận Q10 tháng Dần Thân ngày Thu">
-          <strong>Danh sách Kị nguồn sau đúng điều khoản Thu–Kiếp Sát Q10</strong>
+          <strong>Danh sách Kị nguồn sau các điều khoản Q10 đã chứng minh</strong>
           <p>
             Ban đầu Q11 có {chungCu.bangKyQ11SauNgoaiLeKiepSatQ10.soKyKhopGocQ11} lá Kị khớp. Q10 bỏ
             riêng {chungCu.bangKyQ11SauNgoaiLeKiepSatQ10.soKyDaBoRiengTheoQ10} lá:{' '}
             {chungCu.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyBoRiengTheoQ10
               .map((r) => r.chuHan)
               .join(', ')}{' '}
-            theo Hán Q10 WYG_010-39a–40a. Còn{' '}
+            theo Hán Q10 WYG_010-39a–41b. Còn{' '}
             {chungCu.bangKyQ11SauNgoaiLeKiepSatQ10.soKyKhopConSauRiengNgoaiLeKiepSat}
             lá Kị nguồn đang khớp, chưa xử lý hết các ngoại lệ Q10:
           </p>

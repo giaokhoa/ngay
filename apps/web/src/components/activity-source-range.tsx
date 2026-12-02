@@ -343,6 +343,12 @@ export function TraChungCuTheoViecTrongKhoang() {
                     {' lá Kị Q11 gốc khớp chưa cân hết.'}
                   </strong>
                 )}
+                {row.chungCuNguon.phepCanSauDangGiaDinhQ10TheoViec?.ngoaiLeTaiSatDucQ10TheoViec
+                  ?.duocBoRiengKyTaiSatQ11 && (
+                  <strong>
+                    {' · Q10: bỏ riêng Tai Sát 災煞 đúng việc nhờ Đức Q5; Kị khác vẫn giữ.'}
+                  </strong>
+                )}
                 {row.chungCuNguon.phepCanSauDangGiaDinhQ10TheoViec?.ngoaiLeKyKiepSatThuQ10TheoViec
                   ?.duocBoRiengKyKiepSatQ11 && (
                   <strong>
@@ -470,6 +476,12 @@ export function TraChungCuTheoViecTrongKhoang() {
                         .soKyKhopConSauRiengNgoaiLeKiepSat
                     }
                     {' Kị nguồn Q11 khớp.'}
+                  </strong>
+                )}
+                {row.phepCanSauDangGiaDinhQ10TheoViec?.ngoaiLeTaiSatDucQ10TheoViec
+                  ?.duocBoRiengKyTaiSatQ11 && (
+                  <strong>
+                    {' · Q10: Đức Q5 cho phép bỏ riêng Tai Sát 災煞, không xóa Kị khác.'}
                   </strong>
                 )}
                 {row.phepCanSauDangGiaDinhQ10TheoViec?.ngoaiLeKyKiepSatThuQ10TheoViec

@@ -1,3 +1,7 @@
+import {
+  dieuChinhTaiSatGapDucQ10TheoViec,
+  type NgoaiLeTaiSatDucQ10,
+} from './q10-tai-sat-virtue-source-waiver';
 import type { BoChungCuQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
 import {
   lapBangKyQ11SauNgoaiLeKiepSatQ10,
@@ -72,6 +76,7 @@ export interface PhepCanSauDangGiaDinhQ10TheoNgay {
   beNhatChuDaoTheoViec: Readonly<ChungCuBeNhatNguonQ10>;
   /** Executed Q10 刼煞 exception on 2 申/寅 months 收: factor Ji may truly cease for this use. */
   ngoaiLeKyKiepSatThuQ10TheoViec: Readonly<NgoaiLeKiepSatThuTheoViecQ10>;
+  ngoaiLeTaiSatDucQ10TheoViec: Readonly<NgoaiLeTaiSatDucQ10>;
   /** Q11 matched Ji provenance after ONLY the certified Q10 KiepSat source exception. */
   bangKyQ11SauNgoaiLeKiepSatQ10: Readonly<BangKyQ11SauMotNgoaiLeKiepSatQ10>;
   trangThaiPhepCan:
@@ -125,6 +130,7 @@ export function tinhNhanhSauDangGiaDinhQ10TheoNgay(
   const manNhatChuDaoTheoViec = doiChieuManNhatQ10TheoViec(b, maMucNguonQ11);
   const beNhatChuDaoTheoViec = doiChieuBeNhatNguonQ10TheoViec(b, maMucNguonQ11);
   const ngoaiLeKyKiepSatThuQ10TheoViec = dieuChinhKyKiepSatNgayThuNguonQ10(b, maMucNguonQ11);
+  const ngoaiLeTaiSatDucQ10TheoViec = dieuChinhTaiSatGapDucQ10TheoViec(b, maMucNguonQ11);
   if (
     ngoaiLeKyKiepSatThuQ10TheoViec.duocBoRiengKyKiepSatQ11 &&
     (thuNhatChuDaoTheoViec.nhanToChuDao !== '劫煞' ||
@@ -167,6 +173,7 @@ export function tinhNhanhSauDangGiaDinhQ10TheoNgay(
   const bangKyQ11SauNgoaiLeKiepSatQ10 = lapBangKyQ11SauNgoaiLeKiepSatQ10(
     cert,
     ngoaiLeKyKiepSatThuQ10TheoViec,
+    ngoaiLeTaiSatDucQ10TheoViec,
   );
   const yi = cert.cacMenhDeNen.filter((r) => r.ketQuaDieuKien === 'KHOP_DIEU_KIEN').length;
   const ji = cert.cacMenhDeKy.filter((r) => r.ketQuaDieuKien === 'KHOP_DIEU_KIEN').length;
@@ -215,6 +222,7 @@ export function tinhNhanhSauDangGiaDinhQ10TheoNgay(
     manNhatChuDaoTheoViec,
     beNhatChuDaoTheoViec,
     ngoaiLeKyKiepSatThuQ10TheoViec,
+    ngoaiLeTaiSatDucQ10TheoViec,
     bangKyQ11SauNgoaiLeKiepSatQ10,
     trangThaiPhepCan: blocked
       ? 'KHONG_THU_DUONG_SAU_DANG_DO_LOAI_TRU_NGUON'

@@ -85,7 +85,7 @@ describe('Q10 original KiepSat one-factor source Ji ledger (not final whole-day 
           const ledger = q.bangKyQ11SauNgoaiLeKiepSatQ10;
           const r = q.ngoaiLeKyKiepSatThuQ10TheoViec;
           const orig = b.q11.theoMuc[section - 1]!.chungNhanTronMenhDeNguon!;
-          const same = lapBangKyQ11SauNgoaiLeKiepSatQ10(orig, r);
+          const same = lapBangKyQ11SauNgoaiLeKiepSatQ10(orig, r, q.ngoaiLeTaiSatDucQ10TheoViec);
           expect(ledger).toEqual(same);
           expect(ledger.soKyKhopGocQ11 - ledger.soKyDaBoRiengTheoQ10).toBe(
             ledger.soKyKhopConSauRiengNgoaiLeKiepSat,
@@ -100,7 +100,11 @@ describe('Q10 original KiepSat one-factor source Ji ledger (not final whole-day 
           expect(ledger.duocPhepPhoChu).toBe(false);
           if (ledger.soKyDaBoRiengTheoQ10) {
             deleted++;
-            expect(r.duocBoRiengKyKiepSatQ11 || r.duocBoRiengKyThuNhatQ11).toBe(true);
+            expect(
+              r.duocBoRiengKyKiepSatQ11 ||
+                r.duocBoRiengKyThuNhatQ11 ||
+                q.ngoaiLeTaiSatDucQ10TheoViec.duocBoRiengKyTaiSatQ11,
+            ).toBe(true);
           } else kept++;
           if (ledger.cacKyChuaKhoaNguonQ11.length) unknown++;
         }
@@ -110,6 +114,28 @@ describe('Q10 original KiepSat one-factor source Ji ledger (not final whole-day 
     expect(kept).toBeGreaterThan(0);
     expect(unknown).toBeGreaterThan(0);
   }, 50000);
+  it('07/02/2026 §51: removes ONLY TaiSat 災煞, retains 四耗; military/medical keep TaiSat', () => {
+    const b = day('2026-02-07');
+    const trade = tinhNhanhSauDangGiaDinhQ10TheoNgay(b, 'Q11:SECTION_51');
+    const ledger = trade.bangKyQ11SauNgoaiLeKiepSatQ10;
+    expect(trade.ngoaiLeTaiSatDucQ10TheoViec.duocBoRiengKyTaiSatQ11).toBe(true);
+    expect(ledger.cacKyNguonQ11DaKhop.map((x) => x.chuHan)).toEqual(['災煞', '四耗']);
+    expect(ledger.cacKyBoRiengTheoQ10.map((x) => x.chuHan)).toEqual(['災煞']);
+    expect(ledger.cacKyConSauRiengNgoaiLeKiepSat.map((x) => x.chuHan)).toEqual(['四耗']);
+    expect(ledger.daCanHetNgoaiLeKyQ10).toBe(false);
+    expect(trade.duocKetLuanNgay).toBe(false);
+    for (const n of [20, 21, 22, 36]) {
+      const q = tinhNhanhSauDangGiaDinhQ10TheoNgay(b, 'Q11:SECTION_' + n);
+      expect(q.ngoaiLeTaiSatDucQ10TheoViec.duocBoRiengKyTaiSatQ11).toBe(false);
+      expect(
+        q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyConSauRiengNgoaiLeKiepSat.map((x) => x.chuHan),
+      ).toContain('災煞');
+    }
+    const source = b.q11.theoMuc[50]!.chungNhanTronMenhDeNguon!;
+    expect(
+      source.cacMenhDeKy.filter((x) => x.ketQuaDieuKien === 'KHOP_DIEU_KIEN').map((x) => x.chuHan),
+    ).toEqual(['災煞', '四耗']);
+  });
   it('fake Q10 deletion or mismatched Q11 Ji source/section fail closed', () => {
     const b = day('2026-02-06');
     const p = tinhNhanhSauDangGiaDinhQ10TheoNgay(b, 'Q11:SECTION_51');

@@ -1,4 +1,8 @@
 import {
+  kiemTraTaiSatDucQ10TheoViec,
+  type NgoaiLeTaiSatDucQ10Api,
+} from './q10-tai-sat-virtue-source-waiver';
+import {
   kiemTraBangKyQ11SauNgoaiLeKiepSatQ10,
   type BangKyQ11SauNgoaiLeKiepSatQ10Api,
 } from './q10-effective-ji-after-kiep-sat';
@@ -55,6 +59,7 @@ export interface PhepCanSauDangGiaDinhQ10Api {
   manNhatChuDaoTheoViec: ManNhatQ10Api;
   beNhatChuDaoTheoViec: BeNhatNguonQ10Api;
   ngoaiLeKyKiepSatThuQ10TheoViec: NgoaiLeKiepSatThuQ10Api;
+  ngoaiLeTaiSatDucQ10TheoViec: NgoaiLeTaiSatDucQ10Api;
   bangKyQ11SauNgoaiLeKiepSatQ10: BangKyQ11SauNgoaiLeKiepSatQ10Api;
   trangThaiPhepCan:
     | 'KHONG_THU_DUONG_SAU_DANG_DO_LOAI_TRU_NGUON'
@@ -138,6 +143,13 @@ export function kiemTraPhepCanSauDangGiaDinhQ10TheoViec(
       muiGio,
       maMucNguonQ11,
       row.soMenhDeKyNguonKhop,
+      row.ngoaiLeTaiSatDucQ10TheoViec,
+    ) ||
+    !kiemTraTaiSatDucQ10TheoViec(
+      row.ngoaiLeTaiSatDucQ10TheoViec,
+      ngayDanSu,
+      muiGio,
+      maMucNguonQ11,
     ) ||
     !kiemTraKiepSatThuNgoaiLeQ10(
       row.ngoaiLeKyKiepSatThuQ10TheoViec,

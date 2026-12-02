@@ -128,3 +128,8 @@ Khi merge thay đổi capability: cập nhật ngay **một** file status này (
 
 - Đối chiếu lại **Việt Tập I trang in 799/PDF 806** với **Hán WYG_010-40a**, câu **其吉已足勝凶故止忌軍事療病餘皆不忌而收日更不足言矣**. Q11 thô có hai chứng thư độc lập: **收日 thuộc TRUC:THU** và **劫煞 thuộc YEU_TO:KIEP_SAT**. Chỉ bỏ từng lá khi chứng thư Q11 nguồn của đúng ngày/việc khớp và đủ điều kiện gốc Dần/Thân–Thu; không sửa Q11 gốc, không tự xóa lá chưa xác minh hoặc Kị khác.
 - **06/02/2026 §51 Khai thị**: bỏ **cả 收日 lẫn 劫煞**, không còn lá Kị Q11 khớp sau riêng điều khoản này. **§§20–22 và 36 quân sự/chữa bệnh**: bỏ **收日**, vẫn giữ **劫煞**. **§58** có việc con chưa khóa, không được xóa toàn mục. Không mặc nhiên kết luận Nên, ngày tốt hoặc giờ tốt vì 31 điều khoản Q10, phân cấp sáu bậc và các Kị nguồn khác chưa hoàn tất. Cả ba API nguồn và giao diện hiển thị chính các lá đã bỏ/còn lại.
+
+## 21. Q10 Tai Sát gặp Đức — một lá Kị gốc được bỏ theo việc (02/12/2026)
+
+- Hán Q10 WYG_010-40b..41b, Việt Tập I in 800–801: Trực Khai tháng Dần/Thân/Tị/Hợi hoặc Trực Mãn tháng Thìn/Tuất/Sửu/Mùi khi gặp Đức Q5 天徳, 月徳, 天徳合, 月徳合 thì cho bỏ riêng Kị 災煞 ngoài §§20–22/36 quân sự/chữa bệnh; Thiên Xá/Nguyện không được thay Đức. Đã tích hợp vào một sổ nguồn Kị Q11 và UI/API ba đường ngày/khoảng/trang.
+- 07/02/2026 §51 Khai thị: Đức Q5 Thiên Đức Hợp khớp, Q11 thô có 災煞 và 四耗; phép nguồn Q10 bỏ 災煞, giữ 四耗. Không kết luận ngày tốt hoặc giờ tốt. Xem research/q10-tai-sat-virtue-source-waiver.md.
