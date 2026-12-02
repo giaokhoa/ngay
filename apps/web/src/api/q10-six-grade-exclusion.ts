@@ -12,7 +12,7 @@ export interface LoaiTruSauDangTheoViecQ10Api {
     'NGAY_KIEN_PHA_NGOAI_SAU_DANG' | 'KY_CHUYEN_BIET_GAP_DUC_VAN_KY'
   )[];
   nhanToKyChuyenBietTrungNgay: readonly (
-    '兵禁' | '大煞' | '血忌' | '歸忌' | '土符' | '地囊' | '往亡'
+    '兵禁' | '大煞' | '血忌' | '歸忌' | '土符' | '地囊' | '往亡' | '天狗'
   )[];
   chuyenKyChiViecCon: readonly { nhanToKy: '土符' | '地囊'; viecConHan: '補垣' }[];
   trangThai: 'DA_CHUNG_MINH_NGOAI_DUONG_CAN_SAU_DANG' | 'CHUA_DU_CHUNG_CU_DUOC_DUNG_SAU_DANG';
@@ -55,7 +55,9 @@ export function kiemTraLoaiTruSauDangQ10TheoViec(
   if (
     specials.length > 4 ||
     new Set(specials).size !== specials.length ||
-    specials.some((x) => !['兵禁', '大煞', '血忌', '歸忌', '土符', '地囊', '往亡'].includes(x)) ||
+    specials.some(
+      (x) => !['兵禁', '大煞', '血忌', '歸忌', '土符', '地囊', '往亡', '天狗'].includes(x),
+    ) ||
     specials.length > 0 !==
       row.lyDoLoTrinhSauDangBiChan.includes('KY_CHUYEN_BIET_GAP_DUC_VAN_KY') ||
     scoped.length > 2 ||
@@ -79,6 +81,7 @@ export function kiemTraLoaiTruSauDangQ10TheoViec(
       ? ['兵禁', '大煞']
       : []),
     ...(maMucNguonQ11 === 'Q11:SECTION_38' ? ['血忌'] : []),
+    ...(maMucNguonQ11 === 'Q11:SECTION_01' ? ['天狗'] : []),
     ...(['Q11:SECTION_29', 'Q11:SECTION_30'].includes(maMucNguonQ11) ? ['歸忌'] : []),
     ...(earth.has(maMucNguonQ11) ? ['土符', '地囊'] : []),
     ...(wang.has(maMucNguonQ11) ? ['往亡'] : []),

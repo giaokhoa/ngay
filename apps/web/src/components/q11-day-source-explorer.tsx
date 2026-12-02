@@ -170,6 +170,38 @@ export function ChungCuPhepCanSauDangQ10TheoViec({
           phải kết luận Nên/Kị toàn ngày.
         </p>
       )}
+      {chungCu.manNhatChuDaoTheoViec.trangThai !== 'KHONG_PHAI_NGAY_MAN' && (
+        <p>
+          <strong>
+            Q10 Mãn nhật (滿日), tháng tiết {chungCu.manNhatChuDaoTheoViec.chiThangTheoTiet}:
+          </strong>{' '}
+          {chungCu.manNhatChuDaoTheoViec.nhanToCanXet ? (
+            <>
+              Nhân tố nguồn cần xét{' '}
+              <span lang="zh-Hant">{chungCu.manNhatChuDaoTheoViec.nhanToCanXet}</span>.
+              {chungCu.manNhatChuDaoTheoViec.ketQuaNguonTheoViec === 'KHOP_KY_Q11'
+                ? ' Lá Kị nguyên thư Q11 khớp đúng việc.'
+                : chungCu.manNhatChuDaoTheoViec.ketQuaNguonTheoViec ===
+                    'Q11_KHONG_CO_NHAN_TO_KY_NAY'
+                  ? ' Mục Q11 không chứa lá Kị gốc với nhân tố này.'
+                  : ' Chưa có căn cứ quyết định Nên/Kị từ nhân tố này.'}
+            </>
+          ) : (
+            'Ngày giao tiết: chưa đủ căn cứ dùng một tháng cho trọn ngày.'
+          )}
+          {chungCu.manNhatChuDaoTheoViec.kyTeTuThienCauGapDucVanKy && (
+            <>
+              {' '}
+              <strong>
+                Thiên Cẩu <span lang="zh-Hant">天狗</span> — riêng cúng tế (Q11 §1) vẫn Kị dù gặp
+                Đức.
+              </strong>{' '}
+              Không thể dùng phép cân chung để xóa Chuyên Kị cúng tế.
+            </>
+          )}{' '}
+          Việt Tập I tr.796–797, Hán WYG_010-36b–37a. Không phải phán quyết toàn ngày.
+        </p>
+      )}
       {blocked ? (
         <p>
           Ngày hoặc đúng công việc đã thuộc diện loại trừ phép cân sáu bậc chung. Không tính các

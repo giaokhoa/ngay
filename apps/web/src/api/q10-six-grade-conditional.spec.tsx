@@ -93,6 +93,23 @@ const valid: PhepCanSauDangGiaDinhQ10Api = {
     duocPhepGhiNenKy: false,
     duocKetLuanNgay: false,
   },
+  manNhatChuDaoTheoViec: {
+    ngayDanSu: day,
+    muiGio: zone,
+    maMucNguonQ11: id,
+    maNguon: 'Q10:WYG_010-36b..37a',
+    trangViet: [796, 797],
+    chiThangTheoTiet: 'HOI',
+    trucTaiGiuaNgay: 'KHAI',
+    trangThai: 'KHONG_PHAI_NGAY_MAN',
+    nhanToCanXet: null,
+    ketQuaNguonTheoViec: 'KHONG_CO_NHAN_TO_DIEU_KIEN',
+    kyTeTuThienCauGapDucVanKy: false,
+    chungCuThienCauQ11: 'KHONG_THUOC_VIEC_TE_TU_HOAC_KHONG_PHAI_MAN_THAN',
+    duocPhepBoKyTeTu: false,
+    duocPhepPhoChu: false,
+    duocKetLuanNgay: false,
+  },
   trangThaiPhepCan: 'CHI_MO_PHONG_DIEU_KIEN_DO_CHUA_XAC_DINH_DANG_VA_DUC',
   cacNhanhGiaDinh: labels.flatMap(([bac, han, a, b]) =>
     [a, b].map((meaning, i) => ({
@@ -187,6 +204,7 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
       ...valid,
       ngayDanSu: '2028-07-05',
       loaiTru: { ...valid.loaiTru, ngayDanSu: '2028-07-05' },
+      manNhatChuDaoTheoViec: { ...valid.manNhatChuDaoTheoViec, ngayDanSu: '2028-07-05' },
       thuNhatChuDaoTheoViec: {
         ...valid.thuNhatChuDaoTheoViec,
         ngayDanSu: '2028-07-05',
@@ -233,6 +251,87 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
         false,
       );
     }
+  });
+
+  it('Shen Mãn 2026-08-16 has nonwaivable TianGou ONLY for ritual §1, no six-grade cancellation', () => {
+    const ritDay = '2026-08-16',
+      ritId = 'Q11:SECTION_01';
+    const ritual: PhepCanSauDangGiaDinhQ10Api = {
+      ...valid,
+      ngayDanSu: ritDay,
+      maMucNguonQ11: ritId,
+      loaiTru: {
+        ...valid.loaiTru,
+        ngayDanSu: ritDay,
+        maMucNguonQ11: ritId,
+        nhanToKyChuyenBietTrungNgay: ['天狗'],
+        lyDoLoTrinhSauDangBiChan: ['KY_CHUYEN_BIET_GAP_DUC_VAN_KY'],
+        trangThai: 'DA_CHUNG_MINH_NGOAI_DUONG_CAN_SAU_DANG',
+      },
+      thuNhatChuDaoTheoViec: {
+        ...valid.thuNhatChuDaoTheoViec,
+        ngayDanSu: ritDay,
+        maMucNguonQ11: ritId,
+        chiThangTheoTiet: 'THAN',
+        trucTaiGiuaNgay: 'MAN',
+      },
+      manNhatChuDaoTheoViec: {
+        ...valid.manNhatChuDaoTheoViec,
+        ngayDanSu: ritDay,
+        maMucNguonQ11: ritId,
+        chiThangTheoTiet: 'THAN',
+        trucTaiGiuaNgay: 'MAN',
+        trangThai: 'MAN_CO_THU_NHAT_GOC_CHUA_KHOA_DU',
+        nhanToCanXet: '守日',
+        ketQuaNguonTheoViec: 'CHUA_CO_ORACLE_NEN_GOC_DU_THANG',
+        kyTeTuThienCauGapDucVanKy: true,
+        chungCuThienCauQ11: 'KHOP_KY_GOC',
+      },
+      trangThaiPhepCan: 'KHONG_THU_DUONG_SAU_DANG_DO_LOAI_TRU_NGUON',
+      cacNhanhGiaDinh: [],
+    };
+    expect(kiemTraPhepCanSauDangGiaDinhQ10TheoViec(ritual, ritDay, zone, ritId)).toBe(true);
+    expect(
+      kiemTraPhepCanSauDangGiaDinhQ10TheoViec(
+        {
+          ...ritual,
+          loaiTru: { ...ritual.loaiTru, nhanToKyChuyenBietTrungNgay: [] },
+        },
+        ritDay,
+        zone,
+        ritId,
+      ),
+    ).toBe(false);
+    expect(
+      kiemTraPhepCanSauDangGiaDinhQ10TheoViec(
+        {
+          ...ritual,
+          manNhatChuDaoTheoViec: {
+            ...ritual.manNhatChuDaoTheoViec,
+            kyTeTuThienCauGapDucVanKy: false,
+          },
+        },
+        ritDay,
+        zone,
+        ritId,
+      ),
+    ).toBe(false);
+    expect(
+      kiemTraPhepCanSauDangGiaDinhQ10TheoViec(
+        {
+          ...ritual,
+          maMucNguonQ11: id,
+        },
+        ritDay,
+        zone,
+        id,
+      ),
+    ).toBe(false);
+    const html = renderToStaticMarkup(<ChungCuPhepCanSauDangQ10TheoViec chungCu={ritual} />);
+    expect(html).toContain('Mãn nhật');
+    expect(html).toContain('天狗');
+    expect(html).toContain('cúng tế');
+    expect(html).toContain('Không thể dùng phép cân chung');
   });
 
   it('source UNKNOWN still remains unknown; no branch can be announced as the actual grade', () => {

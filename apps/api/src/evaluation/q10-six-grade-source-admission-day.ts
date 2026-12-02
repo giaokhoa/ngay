@@ -1,3 +1,4 @@
+import { doiChieuManNhatQ10TheoViec } from './q10-man-day-original-priority';
 import { lapChungCuChuyenKyKhacKhongHoaGiaiQ10TheoNgay } from './q10-other-nonwaivable-ji-source-day';
 import { ThapNhiTruc } from '../calendar/domain/twelve-officer';
 import type { BoChungCuQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
@@ -25,7 +26,7 @@ export interface LoaiTruSauDangNguonQ10TheoViec {
   )[];
   /** Specific original Q10 source factors, never a blanket Ji for this day. */
   nhanToKyChuyenBietTrungNgay: readonly (
-    '兵禁' | '大煞' | '血忌' | '歸忌' | '土符' | '地囊' | '往亡'
+    '兵禁' | '大煞' | '血忌' | '歸忌' | '土符' | '地囊' | '往亡' | '天狗'
   )[];
   /** Section §58 explicitly scopes the source Ji to 補垣 only.
    * NEVER classify the whole §58 heading or 塞穴 as a special Ji.
@@ -122,6 +123,19 @@ export function xetLoaiTruSauDangQ10TheoViec(
   if (boSungChiViecCon.length && maMucNguonQ11 !== 'Q11:SECTION_58') {
     throw new Error('Q10 sáu đẳng: giả Chuyên Kị vá tường sang việc khác');
   }
+  // Q10 滿日 WYG_010-36b: 申月又為天狗忌祭祀與德合併猶忌.
+  // The original Q11 §1 and the independent Q4 TianGou 申月戌日
+  // certificate must BOTH agree; no borrowed taboo for other Q11 uses.
+  const fullDay = doiChieuManNhatQ10TheoViec(b, maMucNguonQ11);
+  const teTuThienCau = fullDay.kyTeTuThienCauGapDucVanKy;
+  if (
+    teTuThienCau &&
+    (maMucNguonQ11 !== 'Q11:SECTION_01' ||
+      fullDay.chungCuThienCauQ11 !== 'KHOP_KY_GOC' ||
+      fullDay.trangThai !== 'MAN_CO_THU_NHAT_GOC_CHUA_KHOA_DU')
+  )
+    throw new Error('Q10 sáu đẳng: giả Kị Thiên Cẩu tế tự theo Mãn nhật tháng Thân');
+
   const positive = specialized.bonNhomViecVaBayDieuKien.filter(
     (row) => row.maMucNguon === maMucNguonQ11 && row.ketQuaMenhDeQ11 === 'KHOP_DIEU_KIEN',
   );
@@ -129,7 +143,7 @@ export function xetLoaiTruSauDangQ10TheoViec(
   if (exclusion.ketQuaLoaiTru === 'DA_CHUNG_MINH_NGOAI_SAU_DANG_DO_KIEN_PHA') {
     reasons.push('NGAY_KIEN_PHA_NGOAI_SAU_DANG');
   }
-  if (positive.length > 0 || boSungTheoViec.length > 0)
+  if (positive.length > 0 || boSungTheoViec.length > 0 || teTuThienCau)
     reasons.push('KY_CHUYEN_BIET_GAP_DUC_VAN_KY');
 
   return {
@@ -141,6 +155,7 @@ export function xetLoaiTruSauDangQ10TheoViec(
     nhanToKyChuyenBietTrungNgay: [
       ...positive.map((row) => row.nhanToKy),
       ...boSungTheoViec.map((row) => row.nhanToKy),
+      ...(teTuThienCau ? (['天狗'] as const) : []),
     ],
     chuyenKyChiViecCon: boSungChiViecCon.map((row) => ({
       nhanToKy: row.nhanToKy as '土符' | '地囊',

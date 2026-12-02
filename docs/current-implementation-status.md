@@ -103,3 +103,8 @@ Khi merge thay đổi capability: cập nhật ngay **một** file status này (
 
 - Trực tiếp Việt Tập I **in 795/PDF 802**, Hán Q10 **WYG_010-35a**: Trực Thu tháng Tý/Ngọ khi có **月德合** hoặc tháng Dậu khi có **月德** thì theo mệnh đề nguồn cấm đồng thời chú Nên cho việc Kị và chú Kị cho việc Nên. Đã đọc lại bảng Nguyệt Đức Q5 **in 395/PDF402** và Nguyệt Đức Hợp Q5 **in 400/PDF407**. Kết quả Q5 được kiểm trên chứng thư ngày thật của Q11 §9; riêng 月德合 xác nhận chéo Q10 PC31, không tính lại factor.
 - **05/07/2028** Trực Thu tháng Ngọ có **月德合 khớp** nên _kích hoạt quy tắc nguồn_, **10/06/2026** không khớp nên không kích hoạt; cả hai không được công bố Nên/Kị cuối. Tháng Mão vẫn ưu tiên Nguyệt Hình, không mượn ngoại lệ Đại Thời. Xem research/q10-thu-day-month-priority.md.
+
+## 16. Q10 Mãn nhật theo 12 tháng và Thiên Cẩu tế tự (02/12/2026)
+
+- Đọc trực tiếp Việt Tập I in **796–797/PDF803–804**, Hán Q10 **WYG_010-36b..37a**. Mãn Dần/Thân theo Thủ nhật (守日), Tý/Ngọ/Mão/Dậu theo Tướng nhật (相日) còn ngoại lệ Đức, Thìn/Tuất/Sửu/Mùi theo Tai Sát (災煞), Tị/Hợi theo Nguyệt Yểm (月厭), đối đúng lá Q11 theo việc. Hán chép **己亥**, Việt Tị/Hợi, không tự đổi glyph nguồn.
+- **16/08 và 28/08/2026** đều tháng Thân + Mãn + Tuất: Q4/Q11 §1 chứng minh 天狗 Kị tế tự dù gặp Đức; đưa vào cổng loại trừ trước sáu bậc **riêng Q11 §1**. Cùng API/UI ngày/khoảng/trang, không suy cả ngày xấu hay ngày giờ đã chọn. Xem research/q10-man-day-original-12-month-source.md.

@@ -327,6 +327,14 @@ export function TraChungCuTheoViecTrongKhoang() {
                     .{' Chưa kết luận tốt/xấu.'}
                   </span>
                 )}
+                {row.chungCuNguon.phepCanSauDangGiaDinhQ10TheoViec?.manNhatChuDaoTheoViec
+                  ?.kyTeTuThienCauGapDucVanKy && (
+                  <strong>
+                    {
+                      ' · Mãn tháng Thân: 天狗 Kị riêng cúng tế dù có Đức. Không xóa Kị bằng cân sáu bậc.'
+                    }
+                  </strong>
+                )}
                 {row.chungCuNguon.phepCanSauDangGiaDinhQ10TheoViec?.thuNhatChuDaoTheoViec
                   ?.nhanToChuDao && (
                   <span>
@@ -419,6 +427,12 @@ export function TraChungCuTheoViecTrongKhoang() {
                       : ' do Kiến/Phá'}
                     .{' Không phải kết luận ngày xấu.'}
                   </span>
+                )}
+                {row.phepCanSauDangGiaDinhQ10TheoViec?.manNhatChuDaoTheoViec
+                  ?.kyTeTuThienCauGapDucVanKy && (
+                  <strong>
+                    {' · Mãn tháng Thân: 天狗 Kị cúng tế dù gặp Đức; không phô chú cả ngày.'}
+                  </strong>
                 )}
                 {row.phepCanSauDangGiaDinhQ10TheoViec?.thuNhatChuDaoTheoViec?.nhanToChuDao && (
                   <span>
