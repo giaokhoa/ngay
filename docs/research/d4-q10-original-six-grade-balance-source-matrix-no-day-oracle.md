@@ -1,5 +1,7 @@
 # D4 Q10: sáu đẳng cát–hung từ chữ Hán gốc 33b–34a — bảng phạm vi và hậu quả nguồn, CHƯA là phép cân ngày
 
+> **BỔ SUNG 02/12/2026:** [Loại trừ phạm vi sáu đẳng theo Trực Kiến/Phá Q4 khi cả ngày không có giao tiết](d4-q10-six-grade-q4-kien-pha-explicit-exclusion-day-witness.md) nay có chứng theo ngày nhưng không phân bất cứ ngày nào vào một đẳng. Mọi Trực khác và ngày giao tiết vẫn UNKNOWN do `等日` và `專忌`, #388 còn Q10 0/31 oracle toàn ngày.
+
 **02/12/2026 — nguồn Hán Quyển 10 được đối chiếu byte và cả thứ tự. Mục này không tự suy ra một ngày dân sự thuộc đẳng nào. Q10 0/31 phép phô chú toàn ngày hoàn chỉnh.**
 
 ## Đọc nguyên bản và phạm vi

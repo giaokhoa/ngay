@@ -4,6 +4,8 @@ import { layNguyenVanHanMucQ11 } from '../sources/hiep-ky-q11-han-clause-ledger'
 import { LoaiNguon } from '../sources/source-reference';
 import {
   lapChungCuSauDangNguonQ10,
+  doiChieuLoaiTruKienPhaSauDangQ10,
+  type ChungCuLoaiTruSauDangKienPhaQ10,
   type ChungCuSauDangCanBangGocQ10,
 } from './q10-six-grade-original-balance-source';
 import { DiaChi } from '../calendar/domain/earthly-branch';
@@ -35,6 +37,10 @@ export interface ChungCuSauKhoanQ10ConLai {
      * lexicon, NEVER an actual grade for this source-day or source Q11 use.
      */
     sauDangLoiDanNguon: Readonly<ChungCuSauDangCanBangGocQ10>;
+    /** Day-scoped proof of explicit Q10 建/破 exclusion only; all
+     * other officer types and Jie remain UNKNOWN due 等日/專忌.
+     */
+    loaiTruSauDangKienPha: Readonly<ChungCuLoaiTruSauDangKienPhaQ10>;
     thuTu: readonly [
       'TRA_DUNG_SU_NEN_KY_GOC_Q11',
       'CAN_CAT_HUNG_THEO_VIEC_Q10',
@@ -424,6 +430,12 @@ export function doiChieuSauKhoanNguonConLaiQ10TheoNgay(
       soMucQ11ChungNhan: 73,
       trangThaiNguonTheoNgay: trangThaiPC01,
       sauDangLoiDanNguon: lapChungCuSauDangNguonQ10(),
+      loaiTruSauDangKienPha: doiChieuLoaiTruKienPhaSauDangQ10(
+        b.q10.ngay.chiThangTaiGiuaNgay,
+        b.q10.ngay.chiNgay,
+        b.q10.ngay.trucTaiGiuaNgay,
+        b.q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0,
+      ),
       thuTu: [
         'TRA_DUNG_SU_NEN_KY_GOC_Q11',
         'CAN_CAT_HUNG_THEO_VIEC_Q10',
