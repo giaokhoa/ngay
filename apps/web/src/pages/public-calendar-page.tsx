@@ -11,7 +11,7 @@ import {
 } from '../api/book';
 import { TraChungCuNguonQ11TheoNgay } from '../components/q11-day-source-explorer';
 import { TraNguyenVanHanQ11 } from '../components/q11-han-source-explorer';
-import { TraNguyenVanHanQ10 } from '../components/q10-han-source-explorer';
+import { TraLoiDanSauDangQ10, TraNguyenVanHanQ10 } from '../components/q10-han-source-explorer';
 import { TraBangTuongChuQ33 } from '../components/q33-source-explorer';
 import { TraChungCuTheoViecTrongKhoang } from '../components/activity-source-range';
 import {
@@ -504,10 +504,16 @@ export function TrangTraCuu() {
                 <h2>{ten}</h2>
                 <p>{moTa}</p>
                 {nhom?.ma === 'NGHI_KI' && (
-                  <details className="lk-q11-index">
-                    <summary>Đọc 31 khoản Phô chú nguyên thư Quyển 10</summary>
-                    <TraNguyenVanHanQ10 />
-                  </details>
+                  <>
+                    <details className="lk-q11-index">
+                      <summary>Đọc 31 khoản Phô chú nguyên thư Quyển 10</summary>
+                      <TraNguyenVanHanQ10 />
+                    </details>
+                    <details className="lk-q11-index">
+                      <summary>Đọc sáu đẳng cát–hung và Chuyên Kị nguyên bản Hán</summary>
+                      <TraLoiDanSauDangQ10 />
+                    </details>
+                  </>
                 )}
                 {nhom?.ma === 'DUNG_SU' && (
                   <details

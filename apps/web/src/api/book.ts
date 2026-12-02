@@ -246,6 +246,133 @@ export function kiemTraSaiKhacPhoChuPC31(row: unknown): row is SaiKhacPhoChuPC31
   );
 }
 
+/** Human-readable gloss of ORIGINAL Hán source consequences only.
+ * These are NOT instructions for a calendar date or activity.
+ */
+export const NGHIA_CHU_SAU_DANG_Q10 = {
+  TU_NEN_KHONG_TU_KY: 'Theo Nên, không theo Kị',
+  TU_NEN_LAN_TU_KY: 'Theo Nên và Kị cùng lúc',
+  TU_KY_KHONG_TU_NEN: 'Theo Kị, không theo Nên',
+  MOI_VIEC_DEU_KY: 'Mọi việc đều Kị',
+  CHUA_CO_CA_MENH_DE_RIENG_KHI_KHONG_GAP_DUC:
+    'Câu Hán gốc không ghi trường hợp riêng; không tự bổ sung',
+} as const;
+
+/** Read-only original Hán Q10 six-grade preamble. NEVER a selected-day response. */
+export interface LoiDanSauDangQ10Api {
+  quyen: 10;
+  maNguon: 'Q10:COMMENTARY_SIX_GRADES_WYG_010-33b..34a';
+  trangHan: readonly ['WYG_010-33b', 'WYG_010-34a'];
+  nguyenVanHan: string;
+  phamVi: 'NGUYEN_VAN_HAN_SAU_DANG_CHUA_DU_ORACLE_NGAY';
+  duocPhepPhoChu: false;
+  duocKetLuanNgay: false;
+  chungCu: {
+    ngoaiPhamViNguonHan: '除建破等日條例簡易及專忌之日無庸分别';
+    ketQuaPhanDangTrongNgay: 'CHUA_CO_ORACLE_XAC_DINH_MOT_TRONG_SAU_DANG';
+    ketQuaDucNgayTheoNguon: 'CHUA_CO_ORACLE_DUC_AP_DUNG_CHO_SAU_DANG';
+    chuaKhoaToanBoChuyenKyTheoViec: true;
+    duocPhepPhoChu: false;
+    duocKetLuanNgay: false;
+    cauNguonNghiepVu: readonly {
+      bac: string;
+      chuHanChinhXac: string;
+      khiGapDuc: keyof typeof NGHIA_CHU_SAU_DANG_Q10;
+      khiKhongGapDuc: keyof typeof NGHIA_CHU_SAU_DANG_Q10;
+      phamVi: 'CHI_GIAI_NGHIA_CHU_NGUON_Q10_KHONG_LUAN_NGAY';
+      duocPhepGanDangChoNgay: false;
+      duocPhepPhoChu: false;
+    }[];
+    haiViDuChuyenKyTheoViec: readonly {
+      chuHanYeuTo: '土府' | '血支';
+      trangHan: 'WYG_010-27a' | 'WYG_010-37b';
+      cauHanNguyenVan: string;
+      cacViecHan: readonly string[];
+      loai: 'VI_DU_HAN_Q10_THEO_VIEC_CHUA_PHAI_ORACLE_NGAY';
+      duocPhepGhiKy: false;
+      duocPhepBoQuaCanBang: false;
+      duocKetLuanNgay: false;
+    }[];
+  };
+}
+
+const BACH_SAU_DANG_GOC_Q10 = [
+  'THUONG_GI_THANG_HUNG',
+  'THUONG_THU_GI_DU_SUC_CHONG_HUNG',
+  'TRUNG_GI_KHONG_DU_SUC_CHONG_HUNG',
+  'TRUNG_THU_HUNG_THANG_GI',
+  'HA_HUNG_LAI_GAP_HUNG',
+  'HA_NHAT_HUNG_CHONG_DAI_HUNG',
+] as const;
+
+/** Fixed two-column source semantics in the same order as original Q10.
+ * This is a check on the text ledger, never a live day-tier calculation.
+ */
+const NGHIA_THEO_BAC_SAU_DANG_Q10 = [
+  ['TU_NEN_KHONG_TU_KY', 'TU_NEN_KHONG_TU_KY'],
+  ['TU_NEN_KHONG_TU_KY', 'TU_NEN_LAN_TU_KY'],
+  ['TU_NEN_KHONG_TU_KY', 'TU_KY_KHONG_TU_NEN'],
+  ['TU_NEN_LAN_TU_KY', 'TU_KY_KHONG_TU_NEN'],
+  ['TU_KY_KHONG_TU_NEN', 'MOI_VIEC_DEU_KY'],
+  ['MOI_VIEC_DEU_KY', 'CHUA_CO_CA_MENH_DE_RIENG_KHI_KHONG_GAP_DUC'],
+] as const;
+
+/** Reject any injected permission or invented actual grade before public rendering. */
+export async function layLoiDanSauDangQ10(signal?: AbortSignal): Promise<LoiDanSauDangQ10Api> {
+  const response = await fetch('/book/volumes/10/six-grade-commentary', { signal });
+  if (!response.ok)
+    throw new Error('Không tải được lời dẫn sáu đẳng Q10 (HTTP ' + response.status + ')');
+  const data = (await response.json()) as LoiDanSauDangQ10Api;
+  const source = data?.chungCu;
+  if (
+    data?.quyen !== 10 ||
+    data.maNguon !== 'Q10:COMMENTARY_SIX_GRADES_WYG_010-33b..34a' ||
+    JSON.stringify(data.trangHan) !== JSON.stringify(['WYG_010-33b', 'WYG_010-34a']) ||
+    data.phamVi !== 'NGUYEN_VAN_HAN_SAU_DANG_CHUA_DU_ORACLE_NGAY' ||
+    !data.nguyenVanHan?.startsWith('除建破等日條例簡易及專忌之日無庸分别外餘分為六等') ||
+    !data.nguyenVanHan?.includes('最下凶叠大凶遇德仍諸事皆忌') ||
+    data.duocPhepPhoChu !== false ||
+    data.duocKetLuanNgay !== false ||
+    source?.ngoaiPhamViNguonHan !== '除建破等日條例簡易及專忌之日無庸分别' ||
+    source.ketQuaPhanDangTrongNgay !== 'CHUA_CO_ORACLE_XAC_DINH_MOT_TRONG_SAU_DANG' ||
+    source.ketQuaDucNgayTheoNguon !== 'CHUA_CO_ORACLE_DUC_AP_DUNG_CHO_SAU_DANG' ||
+    source.chuaKhoaToanBoChuyenKyTheoViec !== true ||
+    source.duocPhepPhoChu !== false ||
+    source.duocKetLuanNgay !== false ||
+    !Array.isArray(source.cauNguonNghiepVu) ||
+    source.cauNguonNghiepVu.length !== 6 ||
+    source.cauNguonNghiepVu.some(
+      (row, i) =>
+        row.bac !== BACH_SAU_DANG_GOC_Q10[i] ||
+        !data.nguyenVanHan.includes(row.chuHanChinhXac) ||
+        !Object.prototype.hasOwnProperty.call(NGHIA_CHU_SAU_DANG_Q10, row.khiGapDuc) ||
+        !Object.prototype.hasOwnProperty.call(NGHIA_CHU_SAU_DANG_Q10, row.khiKhongGapDuc) ||
+        row.khiGapDuc !== NGHIA_THEO_BAC_SAU_DANG_Q10[i]?.[0] ||
+        row.khiKhongGapDuc !== NGHIA_THEO_BAC_SAU_DANG_Q10[i]?.[1] ||
+        row.phamVi !== 'CHI_GIAI_NGHIA_CHU_NGUON_Q10_KHONG_LUAN_NGAY' ||
+        row.duocPhepGanDangChoNgay !== false ||
+        row.duocPhepPhoChu !== false,
+    ) ||
+    !Array.isArray(source.haiViDuChuyenKyTheoViec) ||
+    source.haiViDuChuyenKyTheoViec.length !== 2 ||
+    source.haiViDuChuyenKyTheoViec.some(
+      (row, i) =>
+        row.chuHanYeuTo !== (i === 0 ? '土府' : '血支') ||
+        row.trangHan !== (i === 0 ? 'WYG_010-27a' : 'WYG_010-37b') ||
+        !row.cauHanNguyenVan?.startsWith('又為' + row.chuHanYeuTo + '專忌') ||
+        !Array.isArray(row.cacViecHan) ||
+        row.cacViecHan.join('') !==
+          row.cauHanNguyenVan.slice(('又為' + row.chuHanYeuTo + '專忌').length) ||
+        row.loai !== 'VI_DU_HAN_Q10_THEO_VIEC_CHUA_PHAI_ORACLE_NGAY' ||
+        row.duocPhepGhiKy !== false ||
+        row.duocPhepBoQuaCanBang !== false ||
+        row.duocKetLuanNgay !== false,
+    )
+  )
+    throw new Error('Lời dẫn sáu đẳng Q10 sai nguồn hoặc giả quyền phán ngày');
+  return data;
+}
+
 /** Verbatim pinned Hán Q10 30 凡 + final exception; NOT runnable annotation rules. */
 export interface NguyenVanHanQ10Api {
   quyen: 10;

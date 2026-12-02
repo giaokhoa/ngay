@@ -36,6 +36,8 @@
 
 > **D4 Q6/Q9 上朔 — 50/60 NGÀY CHẮC CHẮN NGOÀI CẢ MƯỜI CAN NĂM:** [Q9 WYG_009-33a/b mười Can năm→mười cặp Can Chi ngày, Q6 WYG_006-70b/71a](research/d4-q6-q9-shangshuo-universal-ten-year-stem-day-pair-negative.md). Dù chưa biết mốc Can năm, mọi cặp ngày ngoài 10 cặp Hán Q9 đều phủ định điều kiện cần 上朔. Nhưng Q11 §2 vẫn có 等日, tháng 1–2 vẫn UNKNOWN về Can năm, không cấp Kị/phô chú. #390 còn OPEN.
 
+> **D8 Q10 ĐỌC SÁU ĐẲNG VÀ CHUYÊN KỊ NGUYÊN HÁN TRÊN WEB (02/12/2026):** [GET read-only lời dẫn WYG_010-33b..34a và hai ví dụ Thổ Phủ/Huyết Chi WYG_010-27a/37b](research/d8-q10-six-grade-han-commentary-public-reader.md). Hiện trực tiếp ở trang Tra cứu cùng 31 khoản Q10, có cảnh báo chưa có oracle ngày, không hỏi DOB, không sửa kết luận hoặc tự chấm ngày. Bộ nguồn sáu đẳng và hai ví dụ được dùng chung với PC01. **Q10 0/31 full-day**, #388 vẫn OPEN.
+
 > **D4 Q10 專忌 CHUYÊN KỊ — HAI VÍ DỤ RIÊNG VIỆC TỪ HÁN NGUYÊN THƯ (02/12/2026):** [Thổ Phủ WYG_010-27a 15 cụm xây dựng; Huyết Chi WYG_010-37b chỉ 針刺](research/d4-q10-two-explicit-special-taboo-scoped-han-examples.md). Hai đoạn `又為...專忌...` là chứng thư chữ nguồn, **không phải** 2 phép quyết định ngày hoặc danh mục đầy đủ mọi Chuyên Kị. Gắn vào PC01 sáu đẳng để chống nhầm Kị riêng việc thành Kị chung; Q10 full-day vẫn 0/31.
 
 > **D4 Q10 SÁU ĐẲNG — PHẠM VI LOẠI TRỪ TRỰC KIẾN/PHÁ THEO Q4 (02/12/2026):** [Nguyên chữ Hán WYG_010-33b..34a và chứng Trực Q4](research/d4-q10-six-grade-q4-kien-pha-explicit-exclusion-day-witness.md). Ngày KHÔNG giao tiết và Trực Kiến/Phá được chứng nằm ngoài phép sáu đẳng; các Trực khác hoặc ngày đổi tháng vẫn UNKNOWN vì nguyên văn còn `等日`, `專忌`. Cùng PC01 Q10/Q11 một factor pass; không gán đẳng/ngày tốt, Q10 0/31 toàn ngày.
