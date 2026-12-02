@@ -4,6 +4,10 @@
 
 # Research Index
 
+> **A3 #442 M3 — Q9/Q12/Q11 §33 SOURCE-ONLY NGÀY:** [Đối Q12 in870/PDF877 + Hán WYG_012-10b, Q9 WYG_009-33a..34b](research/a3-q9-q12-shared-day-context-gate.md). Read-only typed adapter lấy **bundle Q10/Q11 thực**, ba mốc Tam Phục, Hai Xã hòa 2026, Tứ Ly Q9 quanh Đông chí, 12 Jie ×3 IANA; không dùng Canh/Mậu để tự ghi Kị. **VERIFIED_SUBSET, NOT_PRODUCTION_WIRED, NOT_RUN**.
+
+> **A3 #442 M4 — Q32 HOUR SOURCE-ONLY:** [Ảnh Việt T2 in667/PDF670, in671/PDF674, in677/PDF680, in683/PDF686; Hán WYG_031-1a..45a](research/a3-q32-iana-hour-source-admission-gate.md). Typed IANA/giờ Tý/leap-day gate, 60 hàng/720 ô **chỉ nguồn hẹp**, Nhâm Tý thiếu Hán, Kỷ Hợi sai header Hán, Quý Đăng Thiên Môn/Tứ Đại Cát vẫn UNKNOWN; **không chọn giờ, NOT_PRODUCTION_WIRED, NOT_RUN**.
+
 > **D6 PARITY REGISTRY Q11 THẬT VỚI 38 ROUTES:** [Dùng 73 mục gốc API và 38 URL frontend, không phải fixture giả](research/d6-real-backend-q11-catalog-parity.md). 3 test, 35 mục chưa vertical vẫn source-only; chưa migrate evaluator và **D6 Gate CHƯA ĐẠT**.
 
 > **D7 Q3 HOÀNG PHAN / 豹尾 — ALIAS VÀ SAI KHÁC NGUỒN:** [4 tam hợp, Hán WYG_003-36b..38a, Việt T1 p254–256](research/d7-q3-huangfan-baowei-source-aliases.md). Hán 豹尾, bản Việt in CẨU VĨ; Hán 38a ghi 己 thay vì 巳, giữ nguyên hai nguồn. 6 tests; chặn đếm lặp tên cùng ô Q3, không luận ngày. **D7 Gate CHƯA ĐẠT**.
