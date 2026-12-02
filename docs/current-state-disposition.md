@@ -1,3 +1,5 @@
+> **HỒ SƠ LỊCH SỬ / KHÔNG CÒN LÀ AUDIT HIỆN HÀNH.** Snapshot 29/11/2026, trước các thay đổi D2–D9 ngày 30/11–02/12; không dùng bảng dưới đây để phán tiến độ hiện tại. Xem [audit code 02/12/2026](current-implementation-status.md) và [roadmap hiện hành](implementation-roadmap.md).
+
 # Ngày: audit hiện trạng và cách xử lý code đã làm
 
 **Snapshot:** `main@f50d806` (2026-11-29). Không phải kế hoạch xóa 38

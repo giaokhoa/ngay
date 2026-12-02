@@ -4,7 +4,8 @@
 > Chỉ **một** hệ thống dùng _Hiệp Kỷ Biện Phương Thư_, 36 quyển liên kết;
 > không thêm sách khác, không tạo một engine/page/API theo quyển hoặc
 > theo từng mục Q11. Roadmap thực thi bắt buộc:
-> [docs/implementation-roadmap.md](docs/implementation-roadmap.md).
+> [docs/implementation-roadmap.md](docs/implementation-roadmap.md),
+> trạng thái code đã kiểm [docs/current-implementation-status.md](docs/current-implementation-status.md).
 > Thiết kế [docs/system-blueprint.md](docs/system-blueprint.md),
 > quyết định [ADR 0014](docs/decisions/0014-product-first-complete-system.md).
 > **Đóng băng mở Q11 vertical mới**. Mọi PR nghiệp vụ phải nêu capability,
@@ -24,6 +25,7 @@ Xây dựng ứng dụng xem ngày tốt/xấu dựa trên hệ thống quy tắ
 4. Đọc docs/research-workflow.md nếu task liên quan công thức, thần sát, nghi kị hoặc dụng sự.
 5. Đọc docs/testing.md trước khi thêm logic.
 6. Kiểm tra docs/decisions/ để không mở lại quyết định đã chốt nếu không có lý do mới.
+7. Đọc docs/current-implementation-status.md; **mở code/test đúng commit đang dùng** trước khi báo cáo xong/chưa xong, không suy từ issues CLOSED hoặc roadmap lịch sử.
 
 ## Quy ước đặt tên
 

@@ -10,7 +10,7 @@
 > **Kiến trúc nghiệp vụ chốt theo nguồn (2026-11-29):** xem
 > [ADR 0013 — Book-led core flows](decisions/0013-book-led-core-flows.md),
 > [đối chiếu tổng luận Việt–Hán](research/t1-tong-luan-system-design.md)
-> và [kế hoạch migration](book-led-migration-plan.md).
+> và [roadmap hiện hành](implementation-roadmap.md).
 > Các module bên dưới là ranh giới kỹ thuật được **giữ lại**, không phải
 > các luồng sản phẩm. Bổ sung Q11 vertical riêng lẻ đang **tạm dừng**.
 
