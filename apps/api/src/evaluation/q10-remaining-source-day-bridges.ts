@@ -2,6 +2,10 @@ import { DANH_MUC_73_DUNG_SU_Q11 } from '../sources/hiep-ky-q11-73-sections';
 import { DIEU_LE_PHO_CHU_Q10, MUC_NGUON_PHO_CHU_Q10 } from '../sources/hiep-ky-q10-pho-chu';
 import { layNguyenVanHanMucQ11 } from '../sources/hiep-ky-q11-han-clause-ledger';
 import { LoaiNguon } from '../sources/source-reference';
+import {
+  lapChungCuSauDangNguonQ10,
+  type ChungCuSauDangCanBangGocQ10,
+} from './q10-six-grade-original-balance-source';
 import { DiaChi } from '../calendar/domain/earthly-branch';
 import { DINH_NGHIA_TU_KY, DINH_NGHIA_TU_CUNG } from '../factors/q5-wedding-blocker-definitions';
 import {
@@ -27,6 +31,10 @@ export interface ChungCuSauKhoanQ10ConLai {
     /** This 73 means all 73 ORIGINAL Q11 source texts, NOT 73 daily proofs. */
     soMucQ11ChungNhan: 73;
     trangThaiNguonTheoNgay: Readonly<TrangThaiNguonNgayPC01>;
+    /** Independent Q10 six-grade original authorial precondition/result
+     * lexicon, NEVER an actual grade for this source-day or source Q11 use.
+     */
+    sauDangLoiDanNguon: Readonly<ChungCuSauDangCanBangGocQ10>;
     thuTu: readonly [
       'TRA_DUNG_SU_NEN_KY_GOC_Q11',
       'CAN_CAT_HUNG_THEO_VIEC_Q10',
@@ -415,6 +423,7 @@ export function doiChieuSauKhoanNguonConLaiQ10TheoNgay(
       soMucQ11Nguon: 73,
       soMucQ11ChungNhan: 73,
       trangThaiNguonTheoNgay: trangThaiPC01,
+      sauDangLoiDanNguon: lapChungCuSauDangNguonQ10(),
       thuTu: [
         'TRA_DUNG_SU_NEN_KY_GOC_Q11',
         'CAN_CAT_HUNG_THEO_VIEC_Q10',
