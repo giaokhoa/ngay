@@ -1,6 +1,6 @@
 > **D9 43 ROUTES CHỈ TẢI KHI MỞ:** [Route.lazy cho 38 nghiệp vụ + 5 điều hướng, giữ nguồn/nghiệp vụ nguyên vẹn và kiểm AST module/export thực](research/d9-lazy-43-routes-source-safe-build.md). Giảm JS entry Vite 511,91→329,34 kB; gzip 152,28→103,55 kB; không phải LCP thực đo, không phải oracle chọn ngày. **D9 PARTIAL / D4 0/31**.
 
-> **A3 #442 Q11 §36 — ORACLE RANH NGÀY CÓ GIỚI HẠN, CHƯA NGHIỆM THU:** [Đối chiếu Q10 `朔弦朢` WYG_010-71a với Q11 `朔弦望` WYG_011-16a..16b; tách `每月十五日`](research/d4-q11-section-36-independent-civil-oracle.md). Oracle IANA từ timestamp **giả lập được ghi tay**, không import ephemeris nguồn chung, kiểm 4 pha/4 múi giờ/ranh ngày/năm 1900–2100; nguồn Hán có SHA, ảnh Việt p829/p853 **chưa mở lại**. Dù ngày thiên văn trùng vẫn `CHUA_DU_CHUNG_CU` nguyên thư, `duocKetLuanNgay=false`. **PR Draft, NOT_RUN tests, blocker source + review, Q10 0/31**.
+> **A3 #442 Q11 §36 — ORACLE RANH NGÀY CÓ GIỚI HẠN, CHƯA NGHIỆM THU:** [Đối chiếu Q10 `朔弦朢` WYG_010-71a với Q11 `朔弦望` WYG_011-16a..16b; tách `每月十五日`](research/d4-q11-section-36-independent-civil-oracle.md). Oracle IANA từ timestamp **giả lập được ghi tay**, không import ephemeris nguồn chung, kiểm 4 pha/4 múi giờ/ranh ngày/năm 1900–2100; nguồn Hán có SHA; **đã mở đúng ảnh Việt T1 PDF836/PDF860**, đủ 979 trang, SHA canonical khớp. Dù ngày thiên văn trùng vẫn `CHUA_DU_CHUNG_CU` nguyên thư, `duocKetLuanNgay=false`. **PR Draft, NOT_RUN tests, blocker quy ước ngày theo nguyên thư + review, Q10 0/31**.
 
 # Research Index
 

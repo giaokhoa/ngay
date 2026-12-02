@@ -62,7 +62,12 @@ function chuyenMocSangNgay(moc: MocPhaDocLap, formatter: Intl.DateTimeFormat): s
     throw new RangeError('Moc oracle phai la UTC ISO-8601');
   }
   const instant = new Date(moc.thoiDiemUtc);
-  if (!Number.isFinite(instant.getTime())) throw new RangeError('Moc UTC khong hop le');
+  const expectedUtc = moc.thoiDiemUtc.includes('.')
+    ? moc.thoiDiemUtc
+    : moc.thoiDiemUtc.replace('Z', '.000Z');
+  if (!Number.isFinite(instant.getTime()) || instant.toISOString() !== expectedUtc) {
+    throw new RangeError('Moc UTC khong hop le');
+  }
   const parts = formatter.formatToParts(instant);
   const part = (kind: Intl.DateTimeFormatPartTypes): string => {
     const value = parts.find((item) => item.type === kind)?.value;
@@ -107,16 +112,31 @@ export function doiChieuNgayPhaDocLap(
     (moc) => Math.abs(chiSoNgay(moc.ngayTaiMuiGio) - dayNumber) <= BA_NGAY,
   );
   const exact = nearby.some((moc) => moc.ngayTaiMuiGio === ngayDanSu);
-  const supported = Number(ngayDanSu.slice(0, 4)) >= 1900 &&
-    Number(ngayDanSu.slice(0, 4)) <= 2100;
-  const complete = daKiemDocLapDuMoc && supported && mapped.length > 0;
-  const trangThaiThienVan: TinhTrangSieuPhu = !complete
-    ? 'KHONG_DU_MOC'
-    : exact
-      ? 'CO_PHA_TRONG_NGAY'
-      : nearby.length
-        ? 'GAN_PHA_TRONG_BA_NGAY'
-        : 'NGOAI_SIEU_KHOANG';
+  const supported =
+    Number(ngayDanSu.slice(0, 4)) >= 1900 && Number(ngayDanSu.slice(0, 4)) <= 2100;
+  // A completeness flag alone or one nearby sample can never certify absence.
+  // Require two distinct phase events bracketing this date for EACH of four
+  // angles, all within a generously bounded 40-civil-day span.
+  const complete =
+    daKiemDocLapDuMoc &&
+    supported &&
+    GOC_HOP_LE.every((angle) => {
+      const offsets = mapped
+        .filter((moc) => moc.phaDo === angle)
+        .map((moc) => chiSoNgay(moc.ngayTaiMuiGio) - dayNumber);
+      return (
+        offsets.length >= 2 &&
+        offsets.some((offset) => offset <= 0 && offset >= -40) &&
+        offsets.some((offset) => offset >= 0 && offset <= 40)
+      );
+    });
+  const trangThaiThienVan: TinhTrangSieuPhu = exact
+    ? 'CO_PHA_TRONG_NGAY'
+    : nearby.length
+      ? 'GAN_PHA_TRONG_BA_NGAY'
+      : complete
+        ? 'NGOAI_SIEU_KHOANG'
+        : 'KHONG_DU_MOC';
   return {
     ngayDanSu,
     muiGio,

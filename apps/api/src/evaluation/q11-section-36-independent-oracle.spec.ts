@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { tinhNgayDanSuTaiMuiGio } from '../calendar/civil-date-timezone';
-import { doiChieuNgayPhaDocLap, MocPhaDocLap } from './q11-section-36-independent-oracle';
+import { doiChieuNgayPhaDocLap, type MocPhaDocLap } from './q11-section-36-independent-oracle';
 
 const CHUA_DU = 'CHUA_DU_CHUNG_CU';
 const KHONG_KHOP = 'KHONG_KHOP_DIEU_KIEN';
@@ -103,7 +103,7 @@ describe('A3 Q11 §36 — independent UTC→civil-day oracle, not a source-posit
     }
   });
 
-  it('±3 LOCAL dates are inclusive; ±4 are conditional negatives, not true original Ji', () => {
+  it('±3 local dates overlap; ±4 with a single event stays UNKNOWN (incomplete)', () => {
     const mocPha = [{ phaDo: 0, thoiDiemUtc: UTC }] as const;
     const nearVietnam = ['2026-11-27', '2026-11-28', '2026-11-29', '2026-11-30',
       '2026-12-01', '2026-12-02', '2026-12-03'];
@@ -114,12 +114,49 @@ describe('A3 Q11 §36 — independent UTC→civil-day oracle, not a source-posit
     }
     for (const date of ['2026-11-26', '2026-12-04']) {
       const result = doiChieuNgayPhaDocLap(date, 'Asia/Ho_Chi_Minh', mocPha, true);
-      expect(result.trangThaiThienVan).toBe('NGOAI_SIEU_KHOANG');
-      expect(result.ketQuaSieuPhu).toBe(KHONG_KHOP);
+      // One supplied instant proves nothing about missing other phases.
+      expect(result.trangThaiThienVan).toBe('KHONG_DU_MOC');
+      expect(result.ketQuaSieuPhu).toBe(CHUA_DU);
       expect(result.ketQuaNguyenThu).toBe(CHUA_DU);
     }
     const sameUtc = doiChieuNgayPhaDocLap('2026-11-29', 'America/Los_Angeles', mocPha, true);
     expect(sameUtc.trangThaiThienVan).toBe('CO_PHA_TRONG_NGAY');
+  });
+
+  it('conditional negative requires bracketing records for ALL four phase angles', () => {
+    // Synthetic dates only. They are NOT astronomical phase observations or
+    // dates transcribed from the book; the test exercises completeness logic.
+    const all: readonly MocPhaDocLap[] = [
+      { phaDo: 0, thoiDiemUtc: '2026-11-11T12:00:00.000Z' },
+      { phaDo: 0, thoiDiemUtc: '2026-12-11T12:00:00.000Z' },
+      { phaDo: 90, thoiDiemUtc: '2026-11-18T12:00:00.000Z' },
+      { phaDo: 90, thoiDiemUtc: '2026-12-18T12:00:00.000Z' },
+      { phaDo: 180, thoiDiemUtc: '2026-11-26T12:00:00.000Z' },
+      { phaDo: 180, thoiDiemUtc: '2026-12-26T12:00:00.000Z' },
+      { phaDo: 270, thoiDiemUtc: '2026-11-04T12:00:00.000Z' },
+      { phaDo: 270, thoiDiemUtc: '2026-12-04T12:00:00.000Z' },
+    ];
+    const query = '2026-11-30';
+    const established = doiChieuNgayPhaDocLap(query, 'UTC', all, true);
+    expect(established.phaTrongSieuKhoang).toEqual([]);
+    expect(established.trangThaiThienVan).toBe('NGOAI_SIEU_KHOANG');
+    expect(established.ketQuaSieuPhu).toBe(KHONG_KHOP);
+    expect(established.ketQuaNguyenThu).toBe(CHUA_DU);
+    expect(established.duocKetLuanNgay).toBe(false);
+
+    for (const incomplete of [
+      all.slice(1),
+      all.filter((event) => event.phaDo !== 90),
+      all.filter((event) => event.phaDo !== 180),
+      all.filter((event) => event.phaDo !== 270),
+    ]) {
+      const insufficient = doiChieuNgayPhaDocLap(query, 'UTC', incomplete, true);
+      expect(insufficient.trangThaiThienVan).toBe('KHONG_DU_MOC');
+      expect(insufficient.ketQuaSieuPhu).toBe(CHUA_DU);
+    }
+    expect(doiChieuNgayPhaDocLap(query, 'UTC', all, false).ketQuaSieuPhu).toBe(CHUA_DU);
+    expect(doiChieuNgayPhaDocLap('2200-11-30', 'UTC', all, true).ketQuaSieuPhu)
+      .toBe(CHUA_DU);
   });
 
   it('without an independent complete phase-event witness, absence is UNKNOWN', () => {
@@ -143,10 +180,10 @@ describe('A3 Q11 §36 — independent UTC→civil-day oracle, not a source-posit
     expect(doiChieuNgayPhaDocLap(date, 'Asia/Ho_Chi_Minh', fixture, false).ketQuaSieuPhu)
       .toBe(CHUA_DU);
     expect(doiChieuNgayPhaDocLap(date, 'America/Los_Angeles', fixture, true).ketQuaSieuPhu)
-      .toBe(KHONG_KHOP);
+      .toBe(CHUA_DU);
     expect(doiChieuNgayPhaDocLap(date, 'Asia/Ho_Chi_Minh', [
       { phaDo: 270, thoiDiemUtc: '2026-11-28T23:59:59.000Z' },
-    ], true).ketQuaSieuPhu).toBe(KHONG_KHOP);
+    ], true).ketQuaSieuPhu).toBe(CHUA_DU);
     const changedAngle = doiChieuNgayPhaDocLap(date, 'Asia/Ho_Chi_Minh', [
       { phaDo: 90, thoiDiemUtc: UTC },
     ], true);
