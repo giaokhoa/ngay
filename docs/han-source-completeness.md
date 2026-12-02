@@ -83,7 +83,7 @@ Machine-readable manifest + SHA-256 từng file nằm ở:
 |    14 | 年表一      | CHUA_IMPLEMENT  | exact T2 p5; 甲子→癸酉, Wikisource fallback; spatial year table                                                 |
 | 15–19 | 年表二–六   | CHUA_IMPLEMENT  | exact T2 p56/107/158/209/260; cùng Q14 phủ 60/60 Can-Chi; 3 己→巳 transcription errors source-locked            |
 | 20–31 | 月表一–十二 | ORACLE_MOT_PHAN | exact T2 12/12 structure verified; month boundary/Trực/factor oracle subset, chưa claim 720-row full oracle     |
-|    32 | 日表        | ORACLE_MOT_PHAN | exact T2 3/3 mục verified; 60-day hour vectors partial, Quý Đăng/Tứ Đại Cát blocked                             |
+|    32 | 日表        | ORACLE_MOT_PHAN | exact T2 3/3 mục verified; 60/60 hàng, 720/720 ô Thần giờ/Ngũ Bất Ngộ hẹp; Quý Đăng/Tứ Đại Cát blocked          |
 |    33 | 利用一      | ORACLE_MOT_PHAN | exact T2 14 mục = 15 heading Hán; 論用盤針+羅經圖 gộp; 相主 oracle partial                                      |
 |    34 | 利用二      | ORACLE_MOT_PHAN | exact T2 10 mục ↔ 12 Hán heading; 時刻方位圖 omitted; 用時法 oracle partial                                     |
 |    35 | 附錄        | CHUA_IMPLEMENT  | exact T2 13 mục ↔ 16 Hán heading; 百忌/祀竈/洗頭 gộp; 竒門三元 omitted                                          |
@@ -206,7 +206,7 @@ Không phát hiện discrepancy Việt/Hán trong scope đã production. **Secti
 
 ### Q32–34
 
-- Q32: `docs/research/q32-full-inventory.md`, exact T2 **3/3 mục** khớp Hán; 60-day hour table có oracle subset, `貴登天門` và `四大吉時` blocked theo location/time model.
+- Q32: `docs/research/q32-full-inventory.md`, exact T2 **3/3 mục** khớp Hán; bảng Thần giờ/Ngũ Bất Ngộ có nguồn hẹp **60/60 hàng, 720/720 ô**; Hán thiếu hàng `壬子`, có dị bản. Đây không là oracle chọn giờ. `貴登天門` và `四大吉時` còn blocked theo location/time model.
 - Q33: `docs/research/q33-full-inventory.md`, exact T2 **14 mục ↔ 15 heading Hán**; mục 13 gộp `論用盤針 + 羅經圖`; `相主` là production subset.
 - Q34: `docs/research/q34-full-inventory.md`, exact T2 **10 mục ↔ 12 heading Hán**; `月吉/月凶` gộp và `時刻方位圖` bị lược. `用時法` là production subset, solar/spatial layer blocked.
 

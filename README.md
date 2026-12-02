@@ -7,7 +7,8 @@
 > trang Vạn niên lịch Trung Quốc nhưng chỉ dùng Việt/Hán của _Hiệp Kỷ_
 > cho mọi phép luận. Xem [thiết kế tổng thể](docs/system-blueprint.md),
 > [ADR 0014](docs/decisions/0014-product-first-complete-system.md),
-> [roadmap active](docs/implementation-roadmap.md) và
+> [roadmap hiện hành](docs/implementation-roadmap.md),
+> [kiểm toán code 02/12/2026](docs/current-implementation-status.md) và
 > [ma trận nguồn 36 quyển](docs/source-to-system-matrix.md).
 > **Không mở thêm Q11 vertical/page/endpoint khi chưa có kernel chung.**
 
@@ -149,7 +150,8 @@ Tài liệu bắt buộc:
 - docs/source-policy.md
 - docs/research-workflow.md
 - docs/testing.md
-- docs/roadmap.md
+- docs/implementation-roadmap.md
+- docs/current-implementation-status.md
 - docs/research-index.md
 - docs/decisions/
 

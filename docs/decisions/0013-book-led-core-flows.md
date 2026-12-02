@@ -195,7 +195,7 @@ sửa theo nguồn, phải có release note và fixture chỉ rõ lý do.
 
 ## 5. Phân kỳ triển khai và tiêu chuẩn hoàn thành
 
-Xem `docs/book-led-migration-plan.md`.
+Xem `docs/implementation-roadmap.md` (hiện hành); bản kế hoạch migration lịch sử nằm trong Git history.
 
 Quyết định tức thời:
 
@@ -219,7 +219,7 @@ Quyết định tức thời:
   migration, oracle regressions và review source riêng.
 
 Thay thế **cách lấy Phase 5 “Activity Coverage” làm trục tiến độ**
-trong `docs/roadmap.md`; không thay thế ADR 0003, 0008 hay ranh giới
+trong roadmap Phase 0–6 lịch sử (Git history); không thay thế ADR 0003, 0008 hay ranh giới
 module hiện hành, mà đặt chúng trong định hướng tổng thể của sách.
 
 ## 7. Nguồn ưu tiên
