@@ -1,4 +1,8 @@
 import { DiaChi } from '../calendar/domain/earthly-branch';
+import {
+  layHaiViDuChuyenKyTheoViecQ10,
+  type ViDuChuyenKyRiengViecGocQ10,
+} from './q10-scoped-special-taboo-source';
 import { ThapNhiTruc } from '../calendar/domain/twelve-officer';
 import { tinhThapNhiTruc } from '../calendar/twelve-officer';
 
@@ -52,6 +56,11 @@ export interface ChungCuSauDangCanBangGocQ10 {
   trangHan: readonly ['33b', '34a'];
   /** These excluded cases cannot be smuggled into a generic six-grade rule. */
   ngoaiPhamViNguonHan: '除建破等日條例簡易及專忌之日無庸分别';
+  /** Only TWO expressly named source examples, scoped by action.
+   * This is not an exhaustive list or a civil-day special-taboo oracle.
+   */
+  haiViDuChuyenKyTheoViec: readonly Readonly<ViDuChuyenKyRiengViecGocQ10>[];
+  chuaKhoaToanBoChuyenKyTheoViec: true;
   cauKhungSauDangHan: '餘分為六等';
   /** No source permission to classify an actual day as one of these six. */
   ketQuaPhanDangTrongNgay: 'CHUA_CO_ORACLE_XAC_DINH_MOT_TRONG_SAU_DANG';
@@ -201,6 +210,8 @@ export function lapChungCuSauDangNguonQ10(): Readonly<ChungCuSauDangCanBangGocQ1
     maNguon: 'Q10:COMMENTARY_SIX_GRADES_WYG_010-33b..34a',
     trangHan: ['33b', '34a'],
     ngoaiPhamViNguonHan: preamble,
+    haiViDuChuyenKyTheoViec: layHaiViDuChuyenKyTheoViecQ10(),
+    chuaKhoaToanBoChuyenKyTheoViec: true,
     cauKhungSauDangHan: six,
     ketQuaPhanDangTrongNgay: 'CHUA_CO_ORACLE_XAC_DINH_MOT_TRONG_SAU_DANG',
     ketQuaDucNgayTheoNguon: 'CHUA_CO_ORACLE_DUC_AP_DUNG_CHO_SAU_DANG',
