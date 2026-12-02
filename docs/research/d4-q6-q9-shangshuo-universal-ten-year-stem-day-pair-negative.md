@@ -31,7 +31,7 @@ Tập mười cặp đích Can Chi của Hán Q9 là **10 phần tử khác nhau
 
 - Pin checksum của Hán Q6, Q9, Q11, kiểm toàn bộ mười cặp bằng bản chép **độc lập** trong test, không dùng bảng từ code để làm đáp án giả.
 - Tất cả 60 Can Chi hợp lệ và 12×60 tổ hợp: chính xác **50 phủ định / 10 ứng viên mỗi chu kỳ**.
-- **731 ngày dân sự thật 2026 và 2028 nhuận**: chứng thư tập-mười có thể phủ định riêng yếu tố ở ngày thường nhưng ghi chú §2, tháng 1–2, và phép Phô chú vẫn không phát quyết định.
+- **731 ngày dân sự thật 2026 và 2028 nhuận** được kiểm trực tiếp trên bảng mười Can (không chạy lại 73 mục Q11 cho từng ngày); toàn bộ tháng 1–2 được kiểm riêng chứng thư Q6/Q9 nhẹ, còn 29 ngày qua kernel Q10/Q11 đầy đủ, mỗi ngày một lượt factor: chứng thư tập-mười có thể phủ định riêng yếu tố ở ngày thường nhưng ghi chú §2, tháng 1–2, và phép Phô chú vẫn không phát quyết định.
 - **201 năm 1900–2100 ×3 IANA ×5 ngày sát Lập Xuân/tháng 1–2 = 3.015 trường hợp**: mốc đổi năm vẫn UNKNOWN cả trước, trong và sau Lập Xuân, bất kể chứng phủ định tập-mười.
 - 29 lượt tra nguồn cùng một factor pass/ngày, anti-forgery sửa năm giả, cặp gốc, phạm vi, trạng thái §2 và quyền phán ngày đều bị từ chối.
 
