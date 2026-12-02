@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 import { Link } from 'react-router';
 
 import { layChungCuNguonQ11TheoNgay } from '../api/book';
+import type { VetKyKhongHoaGiaiQ10Api } from '../api/q10-scoped-nonwaivable-ji';
 import {
   taoDuongDanTraNguonTheoViecTrongNgay,
   xacNhanMucNguonTuDuongDan,
@@ -24,6 +25,50 @@ import type {
   ThuTuMauThuongQ10Api,
   PhuChuThoVuongNguyetBieuApi,
 } from '../api/book';
+
+/**
+ * Per-activity Q10 exception witness — source evidence, NOT final Yi/Ji.
+ * In particular 血忌 for 針刺 is a historical source statement, not clinical advice.
+ */
+export function ChungCuKyChuyenBietKhongHoaGiaiQ10({
+  chungCu,
+}: {
+  chungCu: readonly VetKyKhongHoaGiaiQ10Api[] | undefined;
+}) {
+  if (!chungCu?.length) return null;
+  return (
+    <section
+      className="lk-whole-source-q11"
+      aria-label="Kị chuyên biệt Quyển 10 không tự hóa giải khi gặp Đức"
+    >
+      <strong>Quyển 10 — Kị chuyên biệt gặp Đức vẫn giữ theo nguồn gốc</strong>
+      <p>
+        Quyển 10 nói rõ các Kị sau không được tự xóa chỉ vì xuất hiện Đức/Hợp. Từng điều kiện ngày
+        được đối chiếu với Quyển 11; đây không phải kết luận ngày tốt, ngày xấu hay tư vấn y tế.
+      </p>
+      <ul>
+        {chungCu.map((item) => (
+          <li key={item.maMucNguon + ':' + item.nhanToKy}>
+            <span lang="zh-Hant">{item.nhanToKy}</span> · {item.tenHan} ({item.maMucNguon})
+            {' · Hán WYG_010-' + item.folioQ10 + ', Việt Tập I tr. ' + item.trangVietQ10 + ': '}
+            <span lang="zh-Hant">{item.chuHanQ10}</span>
+            {' — '}
+            {item.ketQuaMenhDeQ11 === 'KHOP_DIEU_KIEN'
+              ? 'Nhân tố Kị gốc trùng ngày; không được tự hóa giải bằng Đức'
+              : item.ketQuaMenhDeQ11 === 'KHONG_KHOP_DIEU_KIEN'
+                ? 'Không trùng nhân tố này; chưa đủ chứng cứ luận cả ngày'
+                : 'Chưa đủ chứng cứ xác định nhân tố cho toàn ngày'}
+            {item.nhanToKy === '大煞' ? ' (nguồn ghi Xá/Nguyện không đồng hội với Đại Sát).' : '.'}
+          </li>
+        ))}
+      </ul>
+      <p>
+        <strong>Vẫn chưa khóa phép cân toàn bộ Q10.</strong> Không dùng chứng cứ này để chọn hoặc
+        loại ngày.
+      </p>
+    </section>
+  );
+}
 
 type MucNguonQ11 = { maMucNguon: string; tieuDeHan: string };
 
@@ -793,6 +838,13 @@ export function TraChungCuNguonQ11TheoNgay({
               chungCu={ketQua.bonYeuToNguonQ5ChoPC31}
               ngayDanSu={ketQua.ngayDanSu}
               muiGio={ketQua.muiGio}
+            />
+            <ChungCuKyChuyenBietKhongHoaGiaiQ10
+              chungCu={
+                ketQua.chiTietMucDaChon
+                  ? ketQua.chiTietMucDaChon.kyChuyenBietKhongHoaGiaiQ10
+                  : ketQua.kyChuyenBietKhongHoaGiaiQ10?.bonNhomViecVaBayDieuKien
+              }
             />
             {ketQua.maKhoanQ10BiChanNguon.length > 0 && (
               <p>

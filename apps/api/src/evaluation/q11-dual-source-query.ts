@@ -1,5 +1,9 @@
 import type { ChungCuUuTienMauThuongQ10 } from './q10-q5-mau-thuong-relative-source';
 import type { ChungCuBonYeuToQ5PC31 } from './q10-pc31-four-factor-source-presence';
+import type {
+  ChungCuKyKhongHoaGiaiQ10TheoNgay,
+  VetKyGiuNguyenTheoViecQ10,
+} from './q10-scoped-nonwaivable-ji-source-day';
 import type { ChungCuPhuChuThoVuongQ20Q31 } from './q11-after-earth-four-month-month-table';
 import { GioiHanNguonBatTuongQ4TheoNgay } from '../factors/q4-bat-tuong-12-original-han-months';
 import {
@@ -54,6 +58,8 @@ export interface ChungCuNguonTheoNgayQ11 {
   phuChuThoVuongNguyetBieu: Readonly<ChungCuPhuChuThoVuongQ20Q31>;
   /** Source-only Q10 PC31 × Q5 four separately attested factors; no waiver. */
   bonYeuToNguonQ5ChoPC31: Readonly<ChungCuBonYeuToQ5PC31>;
+  /** Original Q10 scoped taboos: cannot cancel the matching source Ji merely by virtue. */
+  kyChuyenBietKhongHoaGiaiQ10: Readonly<ChungCuKyKhongHoaGiaiQ10TheoNgay>;
   /** Q10 PC01: all 73 source TEXTS exist, fewer source PREDICATES resolve on the day. */
   trangThaiNguonNgayPC01: Readonly<TomTatNguonNgayPC01>;
   /** Whole original Q11 section source certificates; Q10 remains UNVERIFIED. */
@@ -97,6 +103,11 @@ export interface ChungCuNguonTheoViecQ11 {
     lienHeNguonQ10: readonly QuanHeNguonCoPhamViQ10Q11[];
   }[];
   /** Exact same Q11 full-source certificates as date→activity view. */
+  /** Q10 source-specific Kị non-waiver per matching original Q11 activity. */
+  kyChuyenBietKhongHoaGiaiTheoNgay: readonly {
+    ngayDanSu: NgayDanSu;
+    chungCu: readonly VetKyGiuNguyenTheoViecQ10[];
+  }[];
   /** Same temporal operands as date→source, no second calendar or factor computation. */
   khoangTietNguonTheoNgay: readonly {
     ngayDanSu: NgayDanSu;
@@ -200,6 +211,7 @@ export function traChungCuHaiChieuQ11(
     thuTuMauThuongQ10: bundle.thuTuMauThuongQ10,
     phuChuThoVuongNguyetBieu: bundle.phuChuThoVuongNguyetBieu,
     bonYeuToNguonQ5ChoPC31: bundle.bonYeuToNguonQ5ChoPC31,
+    kyChuyenBietKhongHoaGiaiQ10: bundle.kyChuyenBietKhongHoaGiaiQ10,
     trangThaiNguonNgayPC01: tomTatNguonNgayPC01(
       bundle.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay,
     ),
@@ -235,6 +247,12 @@ export function traChungCuHaiChieuQ11(
           if (!congNguon) throw new Error('Mục Q11 mất cổng kiểm chứng nguồn');
           return { ngayDanSu: ngayDanSu[i]!, congNguon };
         }),
+        kyChuyenBietKhongHoaGiaiTheoNgay: bundles.map((bundle, i) => ({
+          ngayDanSu: ngayDanSu[i]!,
+          chungCu: bundle.kyChuyenBietKhongHoaGiaiQ10.bonNhomViecVaBayDieuKien.filter(
+            (row) => row.maMucNguon === muc.maMucNguon,
+          ),
+        })),
         khoangTietNguonTheoNgay: bundles.map((bundle, i) => ({
           ngayDanSu: ngayDanSu[i]!,
           chungCu:

@@ -1,6 +1,14 @@
 import { kiemTraOutcomeNguonQ11ChuaDuKetLuan } from './book-outcome';
 import { kiemTraQ5PC31NguonNgay } from './q10-pc31-q5-source';
 import type { ChungCuQ5PC31NguonNgayApi } from './q10-pc31-q5-source';
+import {
+  kiemTraKyKhongHoaGiaiQ10,
+  kiemTraKyKhongHoaGiaiTheoViecQ10,
+} from './q10-scoped-nonwaivable-ji';
+import type {
+  ChungCuKyKhongHoaGiaiQ10Api,
+  VetKyKhongHoaGiaiQ10Api,
+} from './q10-scoped-nonwaivable-ji';
 import type { KetQuaLuanSachTheoMucApi } from './book-outcome';
 import { xacNhanDanhMucQ11TuApi } from './canonical-legacy-crosswalk';
 
@@ -1528,6 +1536,8 @@ export interface ChungCuNgayQ11Api {
    * but if supplied must validate source identities and false permissions.
    */
   bonYeuToNguonQ5ChoPC31?: ChungCuQ5PC31NguonNgayApi;
+  /** Original Q10 retained specialized Ji by activity, still NOT a day verdict. */
+  kyChuyenBietKhongHoaGiaiQ10?: ChungCuKyKhongHoaGiaiQ10Api;
   chiTietMucDaChon:
     | (MucChungCuTheoNgayQ11Api & {
         nenNguonTungRule: readonly ChungCuNguonRuleCongKhaiQ11Api[];
@@ -1541,6 +1551,7 @@ export interface ChungCuNgayQ11Api {
         thuTuMauThuongQ10?: ThuTuMauThuongQ10Api | null;
         lienHeNguonQ10TheoViecCon: readonly QuanHeNguonPhamViQ10Q11Api[];
         lienHeKhongChuNenPC09PC11: readonly QuanHeCanChiNguonPC09PC11Api[];
+        kyChuyenBietKhongHoaGiaiQ10?: readonly VetKyKhongHoaGiaiQ10Api[];
         chungNhanTronMenhDeNguon: ChungNhanTronMenhDeNguonQ11Api | null;
         soRuleChuaDuNguon: number;
         soRuleChuaDuPhuongPhap: number;
@@ -2903,6 +2914,14 @@ export async function layChungCuNguonQ11TheoNgay(
       !kiemTraPhuChuThoVuongNguyetBieuQ20Q31(result.phuChuThoVuongNguyetBieu)) ||
     (result.bonYeuToNguonQ5ChoPC31 !== undefined &&
       !kiemTraQ5PC31NguonNgay(result.bonYeuToNguonQ5ChoPC31, ngayDanSu, muiGio)) ||
+    (result.kyChuyenBietKhongHoaGiaiQ10 !== undefined &&
+      !kiemTraKyKhongHoaGiaiQ10(result.kyChuyenBietKhongHoaGiaiQ10, ngayDanSu)) ||
+    (result.chiTietMucDaChon?.kyChuyenBietKhongHoaGiaiQ10 !== undefined &&
+      !kiemTraKyKhongHoaGiaiTheoViecQ10(
+        result.chiTietMucDaChon.kyChuyenBietKhongHoaGiaiQ10,
+        result.chiTietMucDaChon.maMucNguon,
+        result.kyChuyenBietKhongHoaGiaiQ10,
+      )) ||
     !Array.isArray(result.mucCoChungCuTungRule) ||
     !Array.isArray(result.lienHeNgayCanChiQ10Q11) ||
     !kiemTraQuanHePC09PC11(result.lienHeNgayCanChiQ10Q11) ||

@@ -330,6 +330,18 @@ export function TraChungCuTheoViecTrongKhoang() {
                   Dấu vết Nên gốc khớp: {row.soDieuKienNenNguonKhop} · Kị gốc khớp:{' '}
                   {row.soDieuKienKyNguonKhop}
                 </span>
+                {row.kyChuyenBietKhongHoaGiaiQ10?.map((chungCu) => (
+                  <span key={chungCu.nhanToKy}>
+                    {' · Q10 '}
+                    {chungCu.nhanToKy}
+                    {': '}
+                    {chungCu.ketQuaMenhDeQ11 === 'KHOP_DIEU_KIEN'
+                      ? 'Kị chuyên biệt gốc khớp, gặp Đức vẫn giữ (chưa cân toàn ngày)'
+                      : chungCu.ketQuaMenhDeQ11 === 'KHONG_KHOP_DIEU_KIEN'
+                        ? 'không khớp Kị riêng này (không suy ngày tốt)'
+                        : 'chưa xác định được nhân tố trọn ngày'}
+                  </span>
+                ))}
                 <strong>Chưa đủ chứng cứ kết luận</strong>
               </li>
             ))}
