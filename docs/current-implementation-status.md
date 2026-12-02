@@ -138,3 +138,8 @@ Khi merge thay đổi capability: cập nhật ngay **một** file status này (
 
 - Hán Q10 WYG_010-41b..42b, Việt Tập I in 801/PDF808: Trực Nguy tháng Mão/Dậu gặp **月徳 hoặc 天願** thì bỏ riêng Kị **月煞** khỏi việc ngoài bốn nhóm quân sự/y tế; §§20–22/36 vẫn giữ, phạm vi việc con chưa khóa không gán bừa. Thiên Nguyện Q5 được đối chéo chứng thư Q11 §9 và bảng Q5 PC31 một lượt nguồn.
 - Ngày thật **28/09/2028 §51 Khai thị** có Thiên Nguyện khớp và Kị 月煞 gốc khớp; được bỏ riêng theo nguyên thư; mục quân sự cùng ngày vẫn giữ 月煞. **27/09/2026** không có Đức/Nguyện khớp nên không xóa. Bộ luận/sổ Kị Q10 duy nhất và UI ngày/khoảng/trang, chưa phán quyết tốt/xấu. Xem research/q10-nguyet-sat-nguyet-duc-thien-nguyen-waiver.md.
+
+## 23. Q10 Nguyệt Hình tháng Tị – Trực Bình, Đức/Nguyện (02/12/2026)
+
+- Hán Q10 WYG_010-43b..44b, Việt Tập I in 802–803: tháng Tị Trực Bình, có Tướng Nhật–Lục Hợp và gặp 月徳, 天徳合 hoặc 天願 nguồn Q5 thì chỉ giữ Kị 月刑 ở §§20–22/36 quân sự/chữa bệnh; các việc khác được bỏ riêng 月刑 nếu Q11 gốc chứng minh lá Kị này khớp. Không dùng quy tắc để tự bỏ 平日, không tự miễn Kị khác, và không công bố ngày/giờ tốt.
+- **22/05/2026, §51 Khai thị**: Q11 có Kị 平日 và 月刑; Thiên Đức Hợp Q5 khớp; Q10 bỏ riêng **月刑** nhưng giữ **平日**. Các mục quân/y giữ 月刑. Xem research/q10-nguyet-hinh-ti-binh-virtue-waiver.md.

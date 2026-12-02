@@ -90,6 +90,7 @@ describe('Q10 original KiepSat one-factor source Ji ledger (not final whole-day 
             r,
             q.ngoaiLeTaiSatDucQ10TheoViec,
             q.ngoaiLeNguyetSatDucNguyenQ10TheoViec,
+            q.ngoaiLeNguyetHinhTiBinhQ10TheoViec,
           );
           expect(ledger).toEqual(same);
           expect(ledger.soKyKhopGocQ11 - ledger.soKyDaBoRiengTheoQ10).toBe(
@@ -108,7 +109,9 @@ describe('Q10 original KiepSat one-factor source Ji ledger (not final whole-day 
             expect(
               r.duocBoRiengKyKiepSatQ11 ||
                 r.duocBoRiengKyThuNhatQ11 ||
-                q.ngoaiLeTaiSatDucQ10TheoViec.duocBoRiengKyTaiSatQ11,
+                q.ngoaiLeTaiSatDucQ10TheoViec.duocBoRiengKyTaiSatQ11 ||
+                q.ngoaiLeNguyetSatDucNguyenQ10TheoViec.duocBoRiengKyNguyetSatQ11 ||
+                q.ngoaiLeNguyetHinhTiBinhQ10TheoViec.duocBoRiengKyNguyetHinhQ11,
             ).toBe(true);
           } else kept++;
           if (ledger.cacKyChuaKhoaNguonQ11.length) unknown++;
@@ -166,6 +169,27 @@ describe('Q10 original KiepSat one-factor source Ji ledger (not final whole-day 
     );
   });
 
+  it('22/05/2026 §51: drops only 月刑 after Q5 天徳合; keeps 平日 and military §20 月刑', () => {
+    const b = day('2026-05-22');
+    const q = tinhNhanhSauDangGiaDinhQ10TheoNgay(b, 'Q11:SECTION_51');
+    expect(q.ngoaiLeNguyetHinhTiBinhQ10TheoViec.duocBoRiengKyNguyetHinhQ11).toBe(true);
+    expect(q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyNguonQ11DaKhop.map((x) => x.chuHan)).toEqual([
+      '平日',
+      '月刑',
+    ]);
+    expect(q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyBoRiengTheoQ10.map((x) => x.chuHan)).toEqual([
+      '月刑',
+    ]);
+    expect(
+      q.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyConSauRiengNgoaiLeKiepSat.map((x) => x.chuHan),
+    ).toEqual(['平日']);
+    const army = tinhNhanhSauDangGiaDinhQ10TheoNgay(b, 'Q11:SECTION_20');
+    expect(army.ngoaiLeNguyetHinhTiBinhQ10TheoViec.phepDieuChinh).toBe('GIU_KY_QUAN_SU_Y_TE');
+    expect(
+      army.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyConSauRiengNgoaiLeKiepSat.map((x) => x.chuHan),
+    ).toContain('月刑');
+    expect(q.duocKetLuanNgay).toBe(false);
+  });
   it('fake Q10 deletion or mismatched Q11 Ji source/section fail closed', () => {
     const b = day('2026-02-06');
     const p = tinhNhanhSauDangGiaDinhQ10TheoNgay(b, 'Q11:SECTION_51');

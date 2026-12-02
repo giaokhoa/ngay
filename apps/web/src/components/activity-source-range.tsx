@@ -344,6 +344,12 @@ export function TraChungCuTheoViecTrongKhoang() {
                   </strong>
                 )}
                 {row.chungCuNguon.phepCanSauDangGiaDinhQ10TheoViec
+                  ?.ngoaiLeNguyetHinhTiBinhQ10TheoViec?.duocBoRiengKyNguyetHinhQ11 && (
+                  <strong>
+                    {' · Q10: bỏ riêng Nguyệt Hình 月刑 nhờ Đức/Nguyện Q5, giữ Kị khác.'}
+                  </strong>
+                )}
+                {row.chungCuNguon.phepCanSauDangGiaDinhQ10TheoViec
                   ?.ngoaiLeNguyetSatDucNguyenQ10TheoViec?.duocBoRiengKyNguyetSatQ11 && (
                   <strong>
                     {
@@ -484,6 +490,12 @@ export function TraChungCuTheoViecTrongKhoang() {
                         .soKyKhopConSauRiengNgoaiLeKiepSat
                     }
                     {' Kị nguồn Q11 khớp.'}
+                  </strong>
+                )}
+                {row.phepCanSauDangGiaDinhQ10TheoViec?.ngoaiLeNguyetHinhTiBinhQ10TheoViec
+                  ?.duocBoRiengKyNguyetHinhQ11 && (
+                  <strong>
+                    {' · Q10 bỏ riêng 月刑 theo Đức/Nguyện Q5, chưa đủ quyền chọn ngày.'}
                   </strong>
                 )}
                 {row.phepCanSauDangGiaDinhQ10TheoViec?.ngoaiLeNguyetSatDucNguyenQ10TheoViec

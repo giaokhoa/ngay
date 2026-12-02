@@ -1,4 +1,8 @@
 import {
+  kiemTraNguyetHinhTiBinhNguonQ10,
+  type NgoaiLeNguyetHinhTiBinhQ10Api,
+} from './q10-nguyet-hinh-ti-binh-virtue-waiver';
+import {
   kiemTraNguyetSatDucNguyenNguonQ10,
   type NgoaiLeNguyetSatDucNguyenQ10Api,
 } from './q10-nguyet-sat-nguyet-duc-thien-nguyen-waiver';
@@ -21,7 +25,7 @@ export interface BangKyQ11SauNgoaiLeKiepSatQ10Api {
   ngayDanSu: string;
   muiGio: string;
   maMucNguonQ11: string;
-  maNguon: 'Q10:WYG_010-39a..42b+Q11:ORIGINAL_JI';
+  maNguon: 'Q10:WYG_010-39a..44b+Q11:ORIGINAL_JI';
   soMenhDeKyGocQ11: number;
   cacKyNguonQ11DaKhop: readonly DongKyQ11SauMotNgoaiLeQ10Api[];
   cacKyBoRiengTheoQ10: readonly DongKyQ11SauMotNgoaiLeQ10Api[];
@@ -65,10 +69,11 @@ export function kiemTraBangKyQ11SauNgoaiLeKiepSatQ10(
   soMenhDeKyGocKhop: number,
   taiSat?: NgoaiLeTaiSatDucQ10Api,
   nguyetSat?: NgoaiLeNguyetSatDucNguyenQ10Api,
+  nguyetHinh?: NgoaiLeNguyetHinhTiBinhQ10Api,
 ): boolean {
   if (
     !p ||
-    p.maNguon !== 'Q10:WYG_010-39a..42b+Q11:ORIGINAL_JI' ||
+    p.maNguon !== 'Q10:WYG_010-39a..44b+Q11:ORIGINAL_JI' ||
     p.ngayDanSu !== date ||
     p.muiGio !== zone ||
     p.maMucNguonQ11 !== use ||
@@ -90,9 +95,11 @@ export function kiemTraBangKyQ11SauNgoaiLeKiepSatQ10(
       (evidence.duocBoRiengKyKiepSatQ11 ? 1 : 0) +
         (evidence.duocBoRiengKyThuNhatQ11 ? 1 : 0) +
         (taiSat?.duocBoRiengKyTaiSatQ11 ? 1 : 0) +
-        (nguyetSat?.duocBoRiengKyNguyetSatQ11 ? 1 : 0) ||
+        (nguyetSat?.duocBoRiengKyNguyetSatQ11 ? 1 : 0) +
+        (nguyetHinh?.duocBoRiengKyNguyetHinhQ11 ? 1 : 0) ||
     (taiSat !== undefined && !kiemTraTaiSatDucQ10TheoViec(taiSat, date, zone, use)) ||
     (nguyetSat !== undefined && !kiemTraNguyetSatDucNguyenNguonQ10(nguyetSat, date, zone, use)) ||
+    (nguyetHinh !== undefined && !kiemTraNguyetHinhTiBinhNguonQ10(nguyetHinh, date, zone, use)) ||
     p.soKyKhopConSauRiengNgoaiLeKiepSat !== p.soKyKhopGocQ11 - p.soKyDaBoRiengTheoQ10 ||
     p.cacKyNguonQ11DaKhop.length + p.cacKyChuaKhoaNguonQ11.length > p.soMenhDeKyGocQ11 ||
     p.daCanHetNgoaiLeKyQ10 !== false ||
@@ -109,6 +116,8 @@ export function kiemTraBangKyQ11SauNgoaiLeKiepSatQ10(
   // For this original Q11 factor, both its Hán glyph and its canonical
   // factor code must agree. A corrupted surviving row must NOT masquerade
   // as another source factor after the Q10 Kiếp Sát exception.
+  if (p.cacKyNguonQ11DaKhop.some((r) => (r.chuHan === '月刑') !== (r.maYeuToQ11 === 'NGUYET_HINH')))
+    return false;
   if (p.cacKyNguonQ11DaKhop.some((r) => (r.chuHan === '月煞') !== (r.maYeuToQ11 === 'NGUYET_SAT')))
     return false;
   if (p.cacKyNguonQ11DaKhop.some((r) => (r.chuHan === '災煞') !== (r.maYeuToQ11 === 'TAI_SAT')))
@@ -122,7 +131,8 @@ export function kiemTraBangKyQ11SauNgoaiLeKiepSatQ10(
           (r.chuHan === '劫煞' && r.loaiNguonQ11 === 'YEU_TO' && r.maYeuToQ11 === 'KIEP_SAT') ||
           (r.chuHan === '收日' && r.loaiNguonQ11 === 'TRUC' && r.maYeuToQ11 === null) ||
           (r.chuHan === '災煞' && r.loaiNguonQ11 === 'YEU_TO' && r.maYeuToQ11 === 'TAI_SAT') ||
-          (r.chuHan === '月煞' && r.loaiNguonQ11 === 'YEU_TO' && r.maYeuToQ11 === 'NGUYET_SAT')
+          (r.chuHan === '月煞' && r.loaiNguonQ11 === 'YEU_TO' && r.maYeuToQ11 === 'NGUYET_SAT') ||
+          (r.chuHan === '月刑' && r.loaiNguonQ11 === 'YEU_TO' && r.maYeuToQ11 === 'NGUYET_HINH')
         ),
     )
   )
@@ -133,7 +143,9 @@ export function kiemTraBangKyQ11SauNgoaiLeKiepSatQ10(
     p.cacKyBoRiengTheoQ10.some((r) => r.chuHan === '災煞') !==
       (taiSat?.duocBoRiengKyTaiSatQ11 === true) ||
     p.cacKyBoRiengTheoQ10.some((r) => r.chuHan === '月煞') !==
-      (nguyetSat?.duocBoRiengKyNguyetSatQ11 === true)
+      (nguyetSat?.duocBoRiengKyNguyetSatQ11 === true) ||
+    p.cacKyBoRiengTheoQ10.some((r) => r.chuHan === '月刑') !==
+      (nguyetHinh?.duocBoRiengKyNguyetHinhQ11 === true)
   )
     return false;
   for (const [idx, key] of removed) {
