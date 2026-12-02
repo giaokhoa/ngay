@@ -1,3 +1,4 @@
+import { doiChieuBeNhatNguonQ10TheoViec } from './q10-be-day-original-priority';
 import { doiChieuManNhatQ10TheoViec } from './q10-man-day-original-priority';
 import { lapChungCuChuyenKyKhacKhongHoaGiaiQ10TheoNgay } from './q10-other-nonwaivable-ji-source-day';
 import { ThapNhiTruc } from '../calendar/domain/twelve-officer';
@@ -26,7 +27,7 @@ export interface LoaiTruSauDangNguonQ10TheoViec {
   )[];
   /** Specific original Q10 source factors, never a blanket Ji for this day. */
   nhanToKyChuyenBietTrungNgay: readonly (
-    '兵禁' | '大煞' | '血忌' | '歸忌' | '土符' | '地囊' | '往亡' | '天狗'
+    '兵禁' | '大煞' | '血忌' | '歸忌' | '土符' | '地囊' | '往亡' | '天狗' | '血支'
   )[];
   /** Section §58 explicitly scopes the source Ji to 補垣 only.
    * NEVER classify the whole §58 heading or 塞穴 as a special Ji.
@@ -136,6 +137,16 @@ export function xetLoaiTruSauDangQ10TheoViec(
   )
     throw new Error('Q10 sáu đẳng: giả Kị Thiên Cẩu tế tự theo Mãn nhật tháng Thân');
 
+  // Q10 閉日(血支/) WYG_010-37b 專忌針刺: Q11 §38
+  // must prove the dedicated Ji from Q4 before canceling any generic grade.
+  const closedDay = doiChieuBeNhatNguonQ10TheoViec(b, maMucNguonQ11);
+  const huyetChi = closedDay.kyHuyetChiChuyenKham;
+  if (
+    huyetChi &&
+    (maMucNguonQ11 !== 'Q11:SECTION_38' || closedDay.chungCuHuyetChiQ11 !== 'KHOP_KY_GOC')
+  )
+    throw new Error('Q10 sáu đẳng: giả Chuyên Kị 血支 châm cứu của Trực Bế');
+
   const positive = specialized.bonNhomViecVaBayDieuKien.filter(
     (row) => row.maMucNguon === maMucNguonQ11 && row.ketQuaMenhDeQ11 === 'KHOP_DIEU_KIEN',
   );
@@ -143,7 +154,7 @@ export function xetLoaiTruSauDangQ10TheoViec(
   if (exclusion.ketQuaLoaiTru === 'DA_CHUNG_MINH_NGOAI_SAU_DANG_DO_KIEN_PHA') {
     reasons.push('NGAY_KIEN_PHA_NGOAI_SAU_DANG');
   }
-  if (positive.length > 0 || boSungTheoViec.length > 0 || teTuThienCau)
+  if (positive.length > 0 || boSungTheoViec.length > 0 || teTuThienCau || huyetChi)
     reasons.push('KY_CHUYEN_BIET_GAP_DUC_VAN_KY');
 
   return {
@@ -156,6 +167,7 @@ export function xetLoaiTruSauDangQ10TheoViec(
       ...positive.map((row) => row.nhanToKy),
       ...boSungTheoViec.map((row) => row.nhanToKy),
       ...(teTuThienCau ? (['天狗'] as const) : []),
+      ...(huyetChi ? (['血支'] as const) : []),
     ],
     chuyenKyChiViecCon: boSungChiViecCon.map((row) => ({
       nhanToKy: row.nhanToKy as '土符' | '地囊',

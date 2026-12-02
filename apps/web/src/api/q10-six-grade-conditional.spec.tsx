@@ -110,6 +110,24 @@ const valid: PhepCanSauDangGiaDinhQ10Api = {
     duocPhepPhoChu: false,
     duocKetLuanNgay: false,
   },
+  beNhatChuDaoTheoViec: {
+    ngayDanSu: day,
+    muiGio: zone,
+    maMucNguonQ11: id,
+    maNguon: 'Q10:WYG_010-37a..38a',
+    trangViet: [797, 798],
+    chiThangTheoTiet: 'HOI',
+    trucTaiGiuaNgay: 'KHAI',
+    trangThai: 'KHONG_PHAI_NGAY_BE',
+    nhanToCanXet: null,
+    ketQuaNguonTheoViec: 'KHONG_CO_NHAN_TO_DIEU_KIEN',
+    kyHuyetChiChuyenKham: false,
+    chungCuHuyetChiQ11: 'KHONG_THUOC_CHAM_CUU_HOAC_KHONG_PHAI_BE',
+    duocPhepBoKyHuyetChi: false,
+    daKhoaDucNgoaiLe: false,
+    duocPhepPhoChu: false,
+    duocKetLuanNgay: false,
+  },
   trangThaiPhepCan: 'CHI_MO_PHONG_DIEU_KIEN_DO_CHUA_XAC_DINH_DANG_VA_DUC',
   cacNhanhGiaDinh: labels.flatMap(([bac, han, a, b]) =>
     [a, b].map((meaning, i) => ({
@@ -205,6 +223,7 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
       ngayDanSu: '2028-07-05',
       loaiTru: { ...valid.loaiTru, ngayDanSu: '2028-07-05' },
       manNhatChuDaoTheoViec: { ...valid.manNhatChuDaoTheoViec, ngayDanSu: '2028-07-05' },
+      beNhatChuDaoTheoViec: { ...valid.beNhatChuDaoTheoViec, ngayDanSu: '2028-07-05' },
       thuNhatChuDaoTheoViec: {
         ...valid.thuNhatChuDaoTheoViec,
         ngayDanSu: '2028-07-05',
@@ -275,6 +294,13 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
         chiThangTheoTiet: 'THAN',
         trucTaiGiuaNgay: 'MAN',
       },
+      beNhatChuDaoTheoViec: {
+        ...valid.beNhatChuDaoTheoViec,
+        ngayDanSu: ritDay,
+        maMucNguonQ11: ritId,
+        chiThangTheoTiet: 'THAN',
+        trucTaiGiuaNgay: 'MAN',
+      },
       manNhatChuDaoTheoViec: {
         ...valid.manNhatChuDaoTheoViec,
         ngayDanSu: ritDay,
@@ -332,6 +358,86 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
     expect(html).toContain('天狗');
     expect(html).toContain('cúng tế');
     expect(html).toContain('Không thể dùng phép cân chung');
+  });
+
+  it('Bế day 2026-03-17 §38 血支 original special Ji blocks generic Q10 grades only for acupuncture', () => {
+    const bloodDate = '2026-03-17',
+      bloodUse = 'Q11:SECTION_38';
+    const bleeding: PhepCanSauDangGiaDinhQ10Api = {
+      ...valid,
+      ngayDanSu: bloodDate,
+      maMucNguonQ11: bloodUse,
+      loaiTru: {
+        ...valid.loaiTru,
+        ngayDanSu: bloodDate,
+        maMucNguonQ11: bloodUse,
+        nhanToKyChuyenBietTrungNgay: ['血支'],
+        lyDoLoTrinhSauDangBiChan: ['KY_CHUYEN_BIET_GAP_DUC_VAN_KY'],
+        trangThai: 'DA_CHUNG_MINH_NGOAI_DUONG_CAN_SAU_DANG',
+      },
+      thuNhatChuDaoTheoViec: {
+        ...valid.thuNhatChuDaoTheoViec,
+        ngayDanSu: bloodDate,
+        maMucNguonQ11: bloodUse,
+        chiThangTheoTiet: 'MAO',
+        trucTaiGiuaNgay: 'BE',
+      },
+      manNhatChuDaoTheoViec: {
+        ...valid.manNhatChuDaoTheoViec,
+        ngayDanSu: bloodDate,
+        maMucNguonQ11: bloodUse,
+        chiThangTheoTiet: 'MAO',
+        trucTaiGiuaNgay: 'BE',
+      },
+      beNhatChuDaoTheoViec: {
+        ...valid.beNhatChuDaoTheoViec,
+        ngayDanSu: bloodDate,
+        maMucNguonQ11: bloodUse,
+        chiThangTheoTiet: 'MAO',
+        trucTaiGiuaNgay: 'BE',
+        trangThai: 'BE_THEO_VUONG_NHAT_CHUA_KHOA_DUC',
+        nhanToCanXet: '王日',
+        ketQuaNguonTheoViec: 'CHUA_CO_ORACLE_DUC_GHEP_NEN_KY',
+        kyHuyetChiChuyenKham: true,
+        chungCuHuyetChiQ11: 'KHOP_KY_GOC',
+      },
+      trangThaiPhepCan: 'KHONG_THU_DUONG_SAU_DANG_DO_LOAI_TRU_NGUON',
+      cacNhanhGiaDinh: [],
+    };
+    const checkBlood = (x: PhepCanSauDangGiaDinhQ10Api) =>
+      kiemTraPhepCanSauDangGiaDinhQ10TheoViec(x, bloodDate, zone, bloodUse);
+    expect(checkBlood(bleeding)).toBe(true);
+    expect(
+      checkBlood({
+        ...bleeding,
+        loaiTru: {
+          ...bleeding.loaiTru,
+          nhanToKyChuyenBietTrungNgay: [],
+        },
+      }),
+    ).toBe(false);
+    expect(
+      checkBlood({
+        ...bleeding,
+        beNhatChuDaoTheoViec: {
+          ...bleeding.beNhatChuDaoTheoViec,
+          duocPhepBoKyHuyetChi: true as false,
+        },
+      }),
+    ).toBe(false);
+    expect(
+      checkBlood({
+        ...bleeding,
+        beNhatChuDaoTheoViec: {
+          ...bleeding.beNhatChuDaoTheoViec,
+          maMucNguonQ11: 'Q11:SECTION_51',
+        },
+      }),
+    ).toBe(false);
+    const html = renderToStaticMarkup(<ChungCuPhepCanSauDangQ10TheoViec chungCu={bleeding} />);
+    expect(html).toContain('Bế nhật');
+    expect(html).toContain('血支');
+    expect(html).toContain('châm cứu');
   });
 
   it('source UNKNOWN still remains unknown; no branch can be announced as the actual grade', () => {

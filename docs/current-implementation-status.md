@@ -108,3 +108,8 @@ Khi merge thay đổi capability: cập nhật ngay **một** file status này (
 
 - Đọc trực tiếp Việt Tập I in **796–797/PDF803–804**, Hán Q10 **WYG_010-36b..37a**. Mãn Dần/Thân theo Thủ nhật (守日), Tý/Ngọ/Mão/Dậu theo Tướng nhật (相日) còn ngoại lệ Đức, Thìn/Tuất/Sửu/Mùi theo Tai Sát (災煞), Tị/Hợi theo Nguyệt Yểm (月厭), đối đúng lá Q11 theo việc. Hán chép **己亥**, Việt Tị/Hợi, không tự đổi glyph nguồn.
 - **16/08 và 28/08/2026** đều tháng Thân + Mãn + Tuất: Q4/Q11 §1 chứng minh 天狗 Kị tế tự dù gặp Đức; đưa vào cổng loại trừ trước sáu bậc **riêng Q11 §1**. Cùng API/UI ngày/khoảng/trang, không suy cả ngày xấu hay ngày giờ đã chọn. Xem research/q10-man-day-original-12-month-source.md.
+
+## 17. Q10 Bế nhật — nguồn theo 12 tháng, giữ Kị Huyết Chi châm cứu (02/12/2026)
+
+- Đã trực tiếp đối Việt Tập I **in 797–798/PDF 804–805**, Hán Q10 **WYG_010-37a..38a**: Bế tháng Tý/Ngọ/Mão/Dậu theo Vương nhật (王日), Thìn/Tuất/Sửu/Mùi theo Quan nhật–Thiên Lại (官日天吏) còn ngoại lệ Đức, Dần/Thân/Tị/Hợi theo Nguyệt Sát (月煞) với đúng lá Kị Q11 của việc. Giao tiết không kết luận trọn ngày.
+- **17/03/2026, Q11 §38 Châm thích**: **血支 Huyết Chi khớp**, **血忌 Huyết Kị không khớp**. Q4 Bế–Huyết Chi đã chứng nên **khóa không cho cân sáu bậc xóa Kị chuyên biệt châm cứu**, không gán sang §51 hoặc phán quyết cả ngày. Cùng API/UI ngày, khoảng, trang. Xem research/q10-be-day-original-month-source.md.

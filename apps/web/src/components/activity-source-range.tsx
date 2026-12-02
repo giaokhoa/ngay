@@ -327,6 +327,12 @@ export function TraChungCuTheoViecTrongKhoang() {
                     .{' Chưa kết luận tốt/xấu.'}
                   </span>
                 )}
+                {row.chungCuNguon.phepCanSauDangGiaDinhQ10TheoViec?.beNhatChuDaoTheoViec
+                  ?.kyHuyetChiChuyenKham && (
+                  <strong>
+                    {' · Q10 Bế: 血支 chuyên Kị châm cứu; không bỏ bằng cân sáu bậc.'}
+                  </strong>
+                )}
                 {row.chungCuNguon.phepCanSauDangGiaDinhQ10TheoViec?.manNhatChuDaoTheoViec
                   ?.kyTeTuThienCauGapDucVanKy && (
                   <strong>
@@ -427,6 +433,10 @@ export function TraChungCuTheoViecTrongKhoang() {
                       : ' do Kiến/Phá'}
                     .{' Không phải kết luận ngày xấu.'}
                   </span>
+                )}
+                {row.phepCanSauDangGiaDinhQ10TheoViec?.beNhatChuDaoTheoViec
+                  ?.kyHuyetChiChuyenKham && (
+                  <strong>{' · Bế nhật: 血支 chuyên Kị châm cứu, không Kị toàn ngày.'}</strong>
                 )}
                 {row.phepCanSauDangGiaDinhQ10TheoViec?.manNhatChuDaoTheoViec
                   ?.kyTeTuThienCauGapDucVanKy && (

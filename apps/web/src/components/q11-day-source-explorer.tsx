@@ -202,6 +202,37 @@ export function ChungCuPhepCanSauDangQ10TheoViec({
           Việt Tập I tr.796–797, Hán WYG_010-36b–37a. Không phải phán quyết toàn ngày.
         </p>
       )}
+      {chungCu.beNhatChuDaoTheoViec.trangThai !== 'KHONG_PHAI_NGAY_BE' && (
+        <p>
+          <strong>
+            Q10 Bế nhật (閉日), tháng tiết {chungCu.beNhatChuDaoTheoViec.chiThangTheoTiet}:
+          </strong>{' '}
+          {chungCu.beNhatChuDaoTheoViec.nhanToCanXet ? (
+            <>
+              Nhân tố gốc cần xét{' '}
+              <span lang="zh-Hant">{chungCu.beNhatChuDaoTheoViec.nhanToCanXet}</span>.
+              {chungCu.beNhatChuDaoTheoViec.ketQuaNguonTheoViec === 'KHOP_KY_Q11'
+                ? ' Lá Kị Q11 khớp đúng công việc.'
+                : chungCu.beNhatChuDaoTheoViec.ketQuaNguonTheoViec === 'Q11_KHONG_CO_NHAN_TO_KY_NAY'
+                  ? ' Công việc này không có lá Kị gốc với nhân tố đó.'
+                  : ' Ngoại lệ Đức hoặc việc cụ thể chưa đủ nguồn để kết luận.'}
+            </>
+          ) : (
+            'Ngày giao tiết: chưa đủ căn cứ xét cả ngày theo một tháng.'
+          )}
+          {chungCu.beNhatChuDaoTheoViec.kyHuyetChiChuyenKham && (
+            <>
+              {' '}
+              <strong>
+                Huyết Chi <span lang="zh-Hant">血支</span> là Chuyên Kị châm cứu (Q11 §38), không
+                được xóa bằng cân sáu bậc.
+              </strong>{' '}
+              Đây không phải Kị mọi công việc hoặc mọi ngày.
+            </>
+          )}{' '}
+          Việt Tập I tr.797–798; Hán WYG_010-37a–38a.
+        </p>
+      )}
       {blocked ? (
         <p>
           Ngày hoặc đúng công việc đã thuộc diện loại trừ phép cân sáu bậc chung. Không tính các
