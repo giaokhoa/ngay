@@ -1,3 +1,7 @@
+import {
+  xetLoaiTruSauDangQ10TheoViec,
+  type LoaiTruSauDangNguonQ10TheoViec,
+} from './q10-six-grade-source-admission-day';
 import type {
   KetQuaKhongChuNenQ10TheoNgay,
   VetKhongChuNenQ10TheoNgay,
@@ -87,6 +91,11 @@ export interface ChungCuNguonTheoViecQ11 {
   maMucNguon: string;
   tenHan: string;
   /** Actual Q10 restrictions for this use, preserving subactivity scope. */
+  /** Executed Q10 six-grade EXCLUSION on one original work, never eligibility. */
+  loaiTruSauDangQ10TheoNgay: readonly {
+    ngayDanSu: NgayDanSu;
+    chungCu: Readonly<LoaiTruSauDangNguonQ10TheoViec>;
+  }[];
   khongChuNenQ10TheoNgay: readonly {
     ngayDanSu: NgayDanSu;
     quyTac: readonly VetKhongChuNenQ10TheoNgay[];
@@ -247,6 +256,10 @@ export function traChungCuHaiChieuQ11(
     ? {
         maMucNguon: muc.maMucNguon,
         tenHan: muc.tenHan,
+        loaiTruSauDangQ10TheoNgay: bundles.map((bundle, i) => ({
+          ngayDanSu: ngayDanSu[i]!,
+          chungCu: xetLoaiTruSauDangQ10TheoViec(bundle, muc.maMucNguon),
+        })),
         khongChuNenQ10TheoNgay: theoNgay.map((row) => ({
           ngayDanSu: row.ngayDanSu,
           quyTac: row.khongChuNenQ10.cacQuyTac.filter((q) => q.maMucNguonQ11 === muc.maMucNguon),

@@ -1,3 +1,4 @@
+import type { LoaiTruSauDangNguonQ10TheoViec } from '../evaluation/q10-six-grade-source-admission-day';
 import type {
   VetKhongChuNenQ10TheoNgay,
   KetQuaKhongChuNenQ10TheoNgay,
@@ -59,6 +60,8 @@ export interface MucChungCuNguonCongKhaiQ11 {
 }
 
 export interface ChiTietChungCuMucCongKhaiQ11 extends MucChungCuNguonCongKhaiQ11 {
+  /** Q10 source-certified special-Ji/Jian-Po SIX-GRADE EXCLUSION, not a verdict. */
+  loaiTruSauDangQ10TheoViec: Readonly<LoaiTruSauDangNguonQ10TheoViec>;
   /** Q10 no-Yi prohibition for this use/sub-use; NOT a whole-day Ji. */
   khongChuNenQ10TheoViec: readonly VetKhongChuNenQ10TheoNgay[];
   nenNguonTungRule: readonly DauVetDieuKienNguonQ11[];
@@ -170,6 +173,7 @@ export interface ChungCuNguonQ11TheoKhoangCongKhai {
     soDieuKienKyNguonKhop: number;
     lyDoChan: readonly string[];
     kyChuyenBietKhongHoaGiaiQ10: readonly VetKyGiuNguyenTheoViecQ10[];
+    loaiTruSauDangQ10TheoViec: Readonly<LoaiTruSauDangNguonQ10TheoViec>;
     khongChuNenQ10TheoViec: readonly VetKhongChuNenQ10TheoNgay[];
     canBinhThangHoiQ10: TinhTrangDuNguonTheoMucQ10Q11['canBinhThangHoiQ10'];
     duocKetLuanNgay: false;
@@ -180,6 +184,7 @@ export interface ChungCuNguonQ11TheoKhoangCongKhai {
 export interface DauVetNguonQ11TheoNgay {
   /** Source-backed actual Q10 no-Yi restrictions for the chosen activity. */
   khongChuNenQ10TheoViec: readonly VetKhongChuNenQ10TheoNgay[];
+  loaiTruSauDangQ10TheoViec: Readonly<LoaiTruSauDangNguonQ10TheoViec>;
   /** Source predicates for THIS activity, not for all 73 sections. */
   trangThaiMucDaChonPC01: Readonly<TrangThaiMucDaChonPC01>;
   trangThaiNguonNgayPC01: Readonly<TomTatNguonNgayPC01>;
@@ -271,6 +276,7 @@ export class ChungCuNguonQ11CongKhaiController {
         soDieuKienKyNguonKhop: row.mucNguon.kyCoChungCu.length,
         lyDoChan: gate.congNguon.lyDoChan,
         kyChuyenBietKhongHoaGiaiQ10: byUse.kyChuyenBietKhongHoaGiaiTheoNgay[i]!.chungCu,
+        loaiTruSauDangQ10TheoViec: byUse.loaiTruSauDangQ10TheoNgay[i]!.chungCu,
         khongChuNenQ10TheoViec: byUse.khongChuNenQ10TheoNgay[i]!.quyTac,
         canBinhThangHoiQ10: gate.congNguon.canBinhThangHoiQ10,
         duocKetLuanNgay: false as const,
@@ -364,6 +370,7 @@ export class ChungCuNguonQ11CongKhaiController {
       soDieuKienKyNguonKhop: chiTiet.soDieuKienKyNguon,
       lyDoChan: chiTiet.lyDoChuaDuKetLuan,
       khongChuNenQ10TheoViec: chiTiet.khongChuNenQ10TheoViec,
+      loaiTruSauDangQ10TheoViec: chiTiet.loaiTruSauDangQ10TheoViec,
       duocKetLuanNgay: false,
     };
   }
@@ -558,6 +565,7 @@ export class ChungCuNguonQ11CongKhaiController {
         soDieuKienNenNguon: detail.nenCoChungCu.length,
         soDieuKienKyNguon: detail.kyCoChungCu.length,
         duocKetLuanNgay: false,
+        loaiTruSauDangQ10TheoViec: data.theoViec.loaiTruSauDangQ10TheoNgay[0]!.chungCu,
         khongChuNenQ10TheoViec: data.theoNgay[0]!.khongChuNenQ10.cacQuyTac.filter(
           (row) => row.maMucNguonQ11 === detail.maMucNguon,
         ),

@@ -5,6 +5,10 @@ import { Link } from 'react-router';
 import { layChungCuNguonQ11TheoNgay } from '../api/book';
 import type { VetKyKhongHoaGiaiQ10Api } from '../api/q10-scoped-nonwaivable-ji';
 import type { BinhHoiQ10Api } from '../api/q10-ping-hai-month';
+import {
+  kiemTraLoaiTruSauDangQ10TheoViec,
+  type LoaiTruSauDangTheoViecQ10Api,
+} from '../api/q10-six-grade-exclusion';
 import { kiemTraKhongChuNenQ10TheoViec, type VetKhongChuNenQ10Api } from '../api/source-range';
 import {
   taoDuongDanLichTheoNgay,
@@ -29,6 +33,45 @@ import type {
   ThuTuMauThuongQ10Api,
   PhuChuThoVuongNguyetBieuApi,
 } from '../api/book';
+
+/** Q10's six-grade route MUST NOT erase proven specialised Ji or 建/破. */
+export function ChungCuLoaiTruSauDangQ10TheoViec({
+  chungCu,
+}: {
+  chungCu: LoaiTruSauDangTheoViecQ10Api | undefined;
+}) {
+  if (!chungCu) return null;
+  if (
+    !kiemTraLoaiTruSauDangQ10TheoViec(
+      chungCu,
+      chungCu.ngayDanSu,
+      chungCu.muiGio,
+      chungCu.maMucNguonQ11,
+    )
+  )
+    return <p role="alert">Chứng thư loại trừ sáu bậc Q10 không hợp lệ.</p>;
+  if (chungCu.trangThai !== 'DA_CHUNG_MINH_NGOAI_DUONG_CAN_SAU_DANG') return null;
+  return (
+    <section className="lk-whole-source-q11" aria-label="Q10 loại trừ đường cân sáu bậc theo việc">
+      <strong>Q10 — không được dùng bảng cân sáu bậc thông thường ở trường hợp này</strong>
+      <p>
+        Việt Tập I tr.793–794, Hán WYG_010-33b–34a.
+        {chungCu.lyDoLoTrinhSauDangBiChan.includes('NGAY_KIEN_PHA_NGOAI_SAU_DANG')
+          ? ' Trực Kiến/Phá đã được kiểm cho cả ngày.'
+          : ''}
+        {chungCu.nhanToKyChuyenBietTrungNgay.length > 0
+          ? ' Chuyên Kị nguồn riêng ' +
+            chungCu.nhanToKyChuyenBietTrungNgay.join(', ') +
+            ' thuộc đúng công việc này; sách không cho tự xóa bằng Đức/Hợp.'
+          : ''}
+      </p>
+      <p>
+        Không phải kết luận ngày xấu hay ngày tốt. Chưa có phép xác định sáu bậc và ngoại lệ đủ
+        sách.
+      </p>
+    </section>
+  );
+}
 
 /**
  * Q10 genuinely prohibits the *Yi annotation* for an original Q11 use.
@@ -1051,6 +1094,9 @@ export function TraChungCuNguonQ11TheoNgay({
                     <code>{ketQua.ketQuaLuanSachTheoMuc.ruleRevision}</code>.
                   </p>
                 )}
+                <ChungCuLoaiTruSauDangQ10TheoViec
+                  chungCu={ketQua.chiTietMucDaChon.loaiTruSauDangQ10TheoViec}
+                />
                 <ChungCuKhongChuNenQ10TheoViec
                   chungCu={ketQua.chiTietMucDaChon.khongChuNenQ10TheoViec}
                   maMucNguon={ketQua.chiTietMucDaChon.maMucNguon}

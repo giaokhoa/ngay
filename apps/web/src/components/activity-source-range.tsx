@@ -314,6 +314,19 @@ export function TraChungCuTheoViecTrongKhoang() {
                     </p>
                   </details>
                 )}
+                {row.chungCuNguon.loaiTruSauDangQ10TheoViec?.trangThai ===
+                  'DA_CHUNG_MINH_NGOAI_DUONG_CAN_SAU_DANG' && (
+                  <span>
+                    {' · Q10: Không áp dụng cân sáu bậc thông thường'}
+                    {row.chungCuNguon.loaiTruSauDangQ10TheoViec.nhanToKyChuyenBietTrungNgay.length
+                      ? ' vì Chuyên Kị ' +
+                        row.chungCuNguon.loaiTruSauDangQ10TheoViec.nhanToKyChuyenBietTrungNgay.join(
+                          ', ',
+                        )
+                      : ' do ngày Kiến/Phá'}
+                    .{' Chưa kết luận tốt/xấu.'}
+                  </span>
+                )}
                 {row.chungCuNguon.khongChuNenQ10TheoViec
                   ?.filter((r) => r.trangThai === 'KHONG_DUOC_CHU_NEN_THEO_Q10')
                   .map((r) => (
@@ -367,6 +380,17 @@ export function TraChungCuTheoViecTrongKhoang() {
                   Dấu vết Nên gốc khớp: {row.soDieuKienNenNguonKhop} · Kị gốc khớp:{' '}
                   {row.soDieuKienKyNguonKhop}
                 </span>
+                {row.loaiTruSauDangQ10TheoViec?.trangThai ===
+                  'DA_CHUNG_MINH_NGOAI_DUONG_CAN_SAU_DANG' && (
+                  <span>
+                    {' · Q10: Không dùng bảng cân sáu bậc thông thường'}
+                    {row.loaiTruSauDangQ10TheoViec.nhanToKyChuyenBietTrungNgay.length
+                      ? ' vì Chuyên Kị ' +
+                        row.loaiTruSauDangQ10TheoViec.nhanToKyChuyenBietTrungNgay.join(', ')
+                      : ' do Kiến/Phá'}
+                    .{' Không phải kết luận ngày xấu.'}
+                  </span>
+                )}
                 {row.khongChuNenQ10TheoViec
                   ?.filter((r) => r.trangThai === 'KHONG_DUOC_CHU_NEN_THEO_Q10')
                   .map((r) => (

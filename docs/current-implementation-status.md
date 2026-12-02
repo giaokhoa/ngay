@@ -66,3 +66,8 @@ Khi merge thay đổi capability: cập nhật ngay **một** file status này (
 
 - Bộ luận Q10 thực thi 7 khoản PC08/09/10/11/16/26/27, 14 trường hợp theo mục/việc con dựa trên Can Chi ngày, Nguyệt Yếm, Trực Khai và chứng cứ ba yếu tố Thổ phủ/Thổ phù/Địa nang Q11 §58. Đã trực tiếp đối chiếu ảnh scan Việt I tr.837 và 859 cùng Hán Q10 76b, Q11 22a. Xem docs/research/q10-seven-source-backed-no-yi-on-real-days.md. Nối chung vào Q10/Q11 day bundle, ba API Q11, trang /chon-ngay và màn tra chứng thư một ngày; client khóa 14 cặp khoản/mục/việc con nguồn, không tạo máy lịch thứ hai.
 - Kết quả KHONG_DUOC_CHU_NEN_THEO_Q10 áp dụng hẹp, không phải ngày Kị hay ngày không tốt. Kết luận phô chú ngày vẫn thiếu oracle Q10 và Q11; Q32 giờ không đổi.
+
+## 9. Q10 sáu bậc: điều kiện loại trừ thực thi theo ngày và việc (02/12/2026)
+
+- Đã mở trực tiếp Việt Tập I in 793–794/PDF 800–801, đối Hán Q10 WYG_010-33b..34a: trước sáu bậc phải bỏ ngày Kiến/Phá và ngày Chuyên Kị. q10-six-grade-source-admission-day.ts thực thi điều kiện loại trừ, dùng Trực Q4 cùng bảy cặp Chuyên Kị Q10/Q11 đã chứng (Hán Q10 62b–63a, Việt in 821–822). Kết quả có cùng trong J2 dải/trang và J4 theo việc; không mượn Chuyên Kị của việc khác. Xem research/q10-six-grade-real-day-admission.md.
+- Đây là tính đầu vào của bộ cân, KHÔNG là phép phân sáu bậc đầy đủ. Tất cả nhánh vẫn duocPhepDungSauDang=false, duocKetLuanNgay=false; các trường hợp khác giữ CHUA_DU_CHUNG_CU_DUOC_DUNG_SAU_DANG. Không làm thay đổi 0/31 oracle toàn ngày Q10 hay quyền chọn ngày.

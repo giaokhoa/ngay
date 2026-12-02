@@ -1,4 +1,8 @@
 import { kiemTraOutcomeNguonQ11ChuaDuKetLuan } from './book-outcome';
+import {
+  kiemTraLoaiTruSauDangQ10TheoViec,
+  type LoaiTruSauDangTheoViecQ10Api,
+} from './q10-six-grade-exclusion';
 import { kiemTraKhongChuNenQ10TheoViec, type VetKhongChuNenQ10Api } from './source-range';
 import { kiemTraQ5PC31NguonNgay } from './q10-pc31-q5-source';
 import type { ChungCuQ5PC31NguonNgayApi } from './q10-pc31-q5-source';
@@ -1558,6 +1562,7 @@ export interface ChungCuNgayQ11Api {
         lienHeKhongChuNenPC09PC11: readonly QuanHeCanChiNguonPC09PC11Api[];
         /** Q10 actual source-backed no-Yi by original use/subuse, never a day Ji. */
         khongChuNenQ10TheoViec?: readonly VetKhongChuNenQ10Api[];
+        loaiTruSauDangQ10TheoViec?: LoaiTruSauDangTheoViecQ10Api;
         kyChuyenBietKhongHoaGiaiQ10?: readonly VetKyKhongHoaGiaiQ10Api[];
         canBinhThangHoiQ10?: CanBinhHoiTheoViecApi;
         chungNhanTronMenhDeNguon: ChungNhanTronMenhDeNguonQ11Api | null;
@@ -3002,6 +3007,13 @@ export async function layChungCuNguonQ11TheoNgay(
           result.mucDaKhoaTronNguonQ11.some(
             (x) => x.maMucNguon === result.chiTietMucDaChon!.maMucNguon,
           ))) ||
+    (result.chiTietMucDaChon?.loaiTruSauDangQ10TheoViec !== undefined &&
+      !kiemTraLoaiTruSauDangQ10TheoViec(
+        result.chiTietMucDaChon.loaiTruSauDangQ10TheoViec,
+        ngayDanSu,
+        muiGio,
+        result.chiTietMucDaChon.maMucNguon,
+      )) ||
     (result.chiTietMucDaChon?.khongChuNenQ10TheoViec !== undefined &&
       !kiemTraKhongChuNenQ10TheoViec(
         result.chiTietMucDaChon.khongChuNenQ10TheoViec,

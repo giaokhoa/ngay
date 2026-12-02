@@ -1,0 +1,63 @@
+/**
+ * Q10 original six-grade day/usage exclusion is a necessary blocker, NOT
+ * an eligible-day or good/bad verdict. It must be validated independently
+ * of the old legacy TOT labels.
+ */
+export interface LoaiTruSauDangTheoViecQ10Api {
+  maNguon: 'Q10:WYG_010-33b..34a+62b..63a';
+  ngayDanSu: string;
+  muiGio: string;
+  maMucNguonQ11: string;
+  lyDoLoTrinhSauDangBiChan: readonly (
+    'NGAY_KIEN_PHA_NGOAI_SAU_DANG' | 'KY_CHUYEN_BIET_GAP_DUC_VAN_KY'
+  )[];
+  nhanToKyChuyenBietTrungNgay: readonly ('兵禁' | '大煞' | '血忌')[];
+  trangThai: 'DA_CHUNG_MINH_NGOAI_DUONG_CAN_SAU_DANG' | 'CHUA_DU_CHUNG_CU_DUOC_DUNG_SAU_DANG';
+  duocPhepDungSauDang: false;
+  duocPhepBoKyChuyenBiet: false;
+  duocKetLuanNgay: false;
+}
+
+export function kiemTraLoaiTruSauDangQ10TheoViec(
+  row: LoaiTruSauDangTheoViecQ10Api,
+  ngayDanSu: string,
+  muiGio: string,
+  maMucNguonQ11: string,
+): boolean {
+  if (
+    !row ||
+    row.maNguon !== 'Q10:WYG_010-33b..34a+62b..63a' ||
+    row.ngayDanSu !== ngayDanSu ||
+    row.muiGio !== muiGio ||
+    row.maMucNguonQ11 !== maMucNguonQ11 ||
+    !Array.isArray(row.lyDoLoTrinhSauDangBiChan) ||
+    !Array.isArray(row.nhanToKyChuyenBietTrungNgay) ||
+    new Set(row.lyDoLoTrinhSauDangBiChan).size !== row.lyDoLoTrinhSauDangBiChan.length ||
+    row.lyDoLoTrinhSauDangBiChan.some(
+      (x) => !['NGAY_KIEN_PHA_NGOAI_SAU_DANG', 'KY_CHUYEN_BIET_GAP_DUC_VAN_KY'].includes(x),
+    ) ||
+    row.duocPhepDungSauDang !== false ||
+    row.duocPhepBoKyChuyenBiet !== false ||
+    row.duocKetLuanNgay !== false ||
+    row.trangThai !==
+      (row.lyDoLoTrinhSauDangBiChan.length
+        ? 'DA_CHUNG_MINH_NGOAI_DUONG_CAN_SAU_DANG'
+        : 'CHUA_DU_CHUNG_CU_DUOC_DUNG_SAU_DANG')
+  )
+    return false;
+
+  const specials = row.nhanToKyChuyenBietTrungNgay;
+  if (
+    specials.length > 2 ||
+    new Set(specials).size !== specials.length ||
+    specials.some((x) => !['兵禁', '大煞', '血忌'].includes(x)) ||
+    specials.length > 0 !== row.lyDoLoTrinhSauDangBiChan.includes('KY_CHUYEN_BIET_GAP_DUC_VAN_KY')
+  )
+    return false;
+  const allowed = ['Q11:SECTION_20', 'Q11:SECTION_21', 'Q11:SECTION_22'].includes(maMucNguonQ11)
+    ? ['兵禁', '大煞']
+    : maMucNguonQ11 === 'Q11:SECTION_38'
+      ? ['血忌']
+      : [];
+  return specials.every((factor) => allowed.includes(factor));
+}
