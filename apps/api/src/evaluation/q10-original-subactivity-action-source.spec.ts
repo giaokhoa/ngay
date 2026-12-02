@@ -205,7 +205,7 @@ describe('D4 Q10 PC08/09/11: five exact ORIGINAL Hán subactivity annotation ver
     const forged = {
       maKhoan: 'Q10:PHO_CHU_07',
       maMucNguon: 'Q11:SECTION_02',
-      lyDo: 'LUOC_CHU_NEN_KHI_KY_NGUON',
+      lyDo: 'LUOC_CHU_NEN_KHI_KY_NGUON' as const,
       viecConDichHan: '' as never,
     };
     expect(timChuThaoTacNguonQ10(forged)).toBeNull();
