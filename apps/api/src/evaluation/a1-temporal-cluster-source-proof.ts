@@ -312,3 +312,97 @@ export function traChungCuMucTheoNgayA1(
     nghi: proof.cacNghiMauThuong.find((row) => row.so === so) ?? null,
   } as const;
 }
+
+/**
+ * M4 source-only activity→dates lookup. This is the reverse VIEW of a
+ * caller-provided list of A1 proofs, not a second factor/calendar evaluation.
+ * Preserve UNKNOWN dates rather than filtering them out. No book Yi/Ji is
+ * emitted, and no date-selection candidate is approved by this function.
+ *
+ * The range must be chronologically increasing, unique and in ONE IANA
+ * zone. This prevents a mixed-zone date from silently masquerading as an
+ * independent original-book day oracle during source review.
+ */
+export interface DongChungCuMucTheoNgayA1 {
+  ngayDanSu: string;
+  muiGio: string;
+  maMucNguon: string;
+  soMuc: number;
+  ky: ChungCuKySauThoVuongA1 | null;
+  nghi: ChungCuNghiMauThuongA1 | null;
+  q1Ranh: ChungCuCumThoVuongMauThuongA1['q1Ranh'];
+  q5MocSauThoVuong: 'CHUA_DU_CHUNG_CU';
+  q11MocSauThoVuong: 'CHUA_DU_CHUNG_CU';
+  phamVi: 'A1_SOURCE_CLUSTER_PROOF_ONLY_NOT_Q10_BALANCE';
+  duocKetLuanNgay: false;
+}
+
+export function traChungCuCacNgayTheoMucA1(
+  chungCuTheoNgay: readonly Readonly<ChungCuCumThoVuongMauThuongA1>[],
+  so: number,
+): readonly Readonly<DongChungCuMucTheoNgayA1>[] {
+  if (
+    chungCuTheoNgay.length === 0 ||
+    !Number.isInteger(so) ||
+    (!MUOI_LAM_KY_SAU_THO_VUONG_Q11.some((entry) => entry.so === so) &&
+      !BON_NGHI_MAU_THUONG_Q11.some((entry) => entry.so === so))
+  ) {
+    throw new Error('A1: thiếu dãy ngày hoặc ID mục Q11 không thuộc cụm 15 Kị + 4 Nghi');
+  }
+  const zone = chungCuTheoNgay[0]!.muiGio;
+  let truoc: string | null = null;
+  return chungCuTheoNgay.map((proof) => {
+    if (
+      !proof.ngayDanSu ||
+      !proof.muiGio ||
+      proof.muiGio !== zone ||
+      (truoc !== null && soSanhNgayDanSu(truoc, proof.ngayDanSu) >= 0) ||
+      proof.soLanTinhYeuToNgay !== 1 ||
+      proof.phamVi !== 'A1_SOURCE_CLUSTER_PROOF_ONLY_NOT_Q10_BALANCE' ||
+      proof.duocKetLuanNgay !== false ||
+      proof.q5MocSauThoVuong !== 'CHUA_DU_CHUNG_CU' ||
+      proof.q11MocSauThoVuong !== 'CHUA_DU_CHUNG_CU'
+    ) {
+      throw new Error(
+        'A1: nguồn truy vấn ngược không cùng timezone, tăng ngày hoặc đủ phép ngày giả',
+      );
+    }
+    const matched = traChungCuMucTheoNgayA1(proof, so);
+    // ID provenance MUST come from the original per-day source record:
+    // never synthesize a book section and pretend it is a source witness.
+    const maMucNguon = matched.ky?.maMucNguon ?? matched.nghi?.maMucNguon;
+    if (
+      !maMucNguon ||
+      maMucNguon !== 'Q11:SECTION_' + String(so).padStart(2, '0') ||
+      (matched.ky && matched.ky.maMucNguon !== maMucNguon) ||
+      (matched.nghi && matched.nghi.maMucNguon !== maMucNguon) ||
+      (matched.ky && matched.ky.chuHanMenhDe !== '土王用事後') ||
+      (matched.nghi && matched.nghi.chuHanMenhDe !== '母倉') ||
+      (!matched.ky && !matched.nghi) ||
+      (matched.ky &&
+        (matched.ky.duocPhatKy !== false ||
+          matched.ky.duocKetLuanNgay !== false ||
+          matched.ky.ketQuaKyNguonQ11 !== 'CHUA_DU_CHUNG_CU')) ||
+      (matched.nghi &&
+        (matched.nghi.duocPhatNghi !== false ||
+          matched.nghi.duocKetLuanNgay !== false ||
+          !['KHONG_KHOP_DIEU_KIEN', 'CHUA_DU_CHUNG_CU'].includes(matched.nghi.ketQuaNghiNguonQ11)))
+    ) {
+      throw new Error('A1: truy vấn ngược từ chứng thư đã bị đổi mệnh đề Nghi/Kị');
+    }
+    truoc = proof.ngayDanSu;
+    return {
+      ngayDanSu: proof.ngayDanSu,
+      muiGio: zone,
+      maMucNguon,
+      soMuc: so,
+      ky: matched.ky,
+      nghi: matched.nghi,
+      q1Ranh: proof.q1Ranh,
+      q5MocSauThoVuong: proof.q5MocSauThoVuong,
+      q11MocSauThoVuong: proof.q11MocSauThoVuong,
+      phamVi: proof.phamVi,
+      duocKetLuanNgay: false,
+    } as const;
+  });
+}

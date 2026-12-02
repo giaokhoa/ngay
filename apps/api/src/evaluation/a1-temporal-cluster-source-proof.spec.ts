@@ -12,6 +12,7 @@ import { lapBoChungCuNguonQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
 import {
   lapChungCuCumThoVuongMauThuongA1,
   traChungCuMucTheoNgayA1,
+  traChungCuCacNgayTheoMucA1,
 } from './a1-temporal-cluster-source-proof';
 import { BON_THANG_CO_GHI_CHU_THO_VUONG_HAU_NGUYET_BIEU } from './q11-after-earth-four-month-month-table';
 import { NGUON_MAU_THUONG_Q5 } from '../factors/q5-mau-thuong-after-earth-source';
@@ -192,13 +193,21 @@ describe('A1 M2–M4 original Q1/Q5/Q11/Q20–31 temporal source proof from one 
         return { date, proof };
       });
       expect(spy).toHaveBeenCalledTimes(29);
+      const proofs = rows.map((x) => x.proof);
       for (const section of [53, 68, 69, 70]) {
         const forward = rows.map(({ proof }) => traChungCuMucTheoNgayA1(proof, section).nghi);
         const reverse = rows.map(({ proof }) =>
           proof.cacNghiMauThuong.find((x) => x.so === section)!,
         );
         expect(forward).toEqual(reverse);
-        for (let i = 0; i < rows.length; i++) expect(forward[i]).toBe(reverse[i]);
+        const readBack = traChungCuCacNgayTheoMucA1(proofs, section);
+        expect(readBack).toHaveLength(29);
+        for (let i = 0; i < rows.length; i++) {
+          expect(forward[i]).toBe(reverse[i]);
+          expect(readBack[i]!.nghi).toBe(forward[i]);
+          expect(readBack[i]!.ngayDanSu).toBe(rows[i]!.date);
+          expect(readBack[i]!.duocKetLuanNgay).toBe(false);
+        }
       }
       for (const section of [40, 44, 56, 58, 68, 71]) {
         const forward = rows.map(({ proof }) => traChungCuMucTheoNgayA1(proof, section).ky);
@@ -206,6 +215,7 @@ describe('A1 M2–M4 original Q1/Q5/Q11/Q20–31 temporal source proof from one 
         for (let i = 0; i < rows.length; i++) {
           expect(forward[i]).toBe(reverse[i]);
           expect(forward[i]!.ketQuaKyNguonQ11).toBe('CHUA_DU_CHUNG_CU');
+          expect(traChungCuCacNgayTheoMucA1(proofs, section)[i]!.ky).toBe(forward[i]);
         }
       }
       expect(rows.every((row) => row.proof.duocKetLuanNgay === false)).toBe(true);
@@ -214,6 +224,54 @@ describe('A1 M2–M4 original Q1/Q5/Q11/Q20–31 temporal source proof from one 
       spy.mockRestore();
     }
   }, 120000);
+
+  it('reverse view refuses duplicate, unsorted, mixed-zone days and forged original Yi/Ji verdicts', () => {
+    const first = lapChungCuCumThoVuongMauThuongA1(bundle('2026-11-29'));
+    const next = lapChungCuCumThoVuongMauThuongA1(bundle('2026-11-30'));
+    const sh = lapChungCuCumThoVuongMauThuongA1(bundle('2026-11-30', 'Asia/Shanghai'));
+    expect(() => traChungCuCacNgayTheoMucA1([], 68)).toThrow();
+    expect(() => traChungCuCacNgayTheoMucA1([first], 999)).toThrow();
+    expect(() => traChungCuCacNgayTheoMucA1([first, first], 68)).toThrow();
+    expect(() => traChungCuCacNgayTheoMucA1([next, first], 68)).toThrow();
+    expect(() => traChungCuCacNgayTheoMucA1([first, sh], 68)).toThrow();
+    const bidirectional = traChungCuCacNgayTheoMucA1([first, next], 68);
+    expect(bidirectional.map((row) => row.nghi?.ketQuaNghiNguonQ11)).toEqual([
+      'KHONG_KHOP_DIEU_KIEN',
+      'CHUA_DU_CHUNG_CU',
+    ]);
+    expect(bidirectional.every((row) => row.ky?.ketQuaKyNguonQ11 === 'CHUA_DU_CHUNG_CU')).toBe(
+      true,
+    );
+    expect(bidirectional[0]!.nghi).toBe(first.cacNghiMauThuong.find((x) => x.so === 68));
+    expect(bidirectional[1]!.ky).toBe(next.cacKy.find((x) => x.so === 68));
+
+    const forged = lapChungCuCumThoVuongMauThuongA1(bundle('2026-11-30'));
+    Object.assign(
+      forged.cacNghiMauThuong.find((x) => x.so === 68)!,
+      {
+        ketQuaNghiNguonQ11: 'KHOP_DIEU_KIEN',
+      },
+    );
+    expect(() => traChungCuCacNgayTheoMucA1([first, forged], 68)).toThrow();
+
+    const forgedId = lapChungCuCumThoVuongMauThuongA1(bundle('2026-11-30'));
+    Object.assign(
+      forgedId.cacNghiMauThuong.find((x) => x.so === 68)!,
+      {
+        maMucNguon: 'Q11:SECTION_69',
+      },
+    );
+    expect(() => traChungCuCacNgayTheoMucA1([first, forgedId], 68)).toThrow();
+
+    const forgedSource = lapChungCuCumThoVuongMauThuongA1(bundle('2026-11-30'));
+    Object.assign(
+      forgedSource.cacKy.find((x) => x.so === 68)!,
+      {
+        chuHanMenhDe: '土王用事中',
+      },
+    );
+    expect(() => traChungCuCacNgayTheoMucA1([first, forgedSource], 68)).toThrow();
+  });
 
   it('§56 Q10_PC08 source Can Nhâm / Chi Mão conditions can be TRUE/FALSE independently but AFTER stays UNKNOWN', () => {
     const examples: Record<'壬日止忌開渠' | '卯日止忌穿井', string> = {
