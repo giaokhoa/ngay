@@ -25,6 +25,41 @@ const tuPheQ5 = [
   [DiaChi.THAN, DiaChi.DAU, DiaChi.TUAT, ThienCan.GIAP, DiaChi.DAN, ThienCan.AT, DiaChi.MAO],
   [DiaChi.HOI, DiaChi.TY, DiaChi.SUU, ThienCan.BINH, DiaChi.NGO, ThienCan.DINH, DiaChi.TI],
 ] as const;
+// Independent Hán Q6 WYG_006-20b,24b; four 仲 cycles are different:
+const daiThoiQ6: Readonly<Record<DiaChi, DiaChi>> = {
+  [DiaChi.DAN]: DiaChi.MAO,
+  [DiaChi.MAO]: DiaChi.TY,
+  [DiaChi.THIN]: DiaChi.DAU,
+  [DiaChi.TI]: DiaChi.NGO,
+  [DiaChi.NGO]: DiaChi.MAO,
+  [DiaChi.MUI]: DiaChi.TY,
+  [DiaChi.THAN]: DiaChi.DAU,
+  [DiaChi.DAU]: DiaChi.NGO,
+  [DiaChi.TUAT]: DiaChi.MAO,
+  [DiaChi.HOI]: DiaChi.TY,
+  [DiaChi.TY]: DiaChi.DAU,
+  [DiaChi.SUU]: DiaChi.NGO,
+};
+const thienLaiQ6: Readonly<Record<DiaChi, DiaChi>> = {
+  [DiaChi.DAN]: DiaChi.DAU,
+  [DiaChi.MAO]: DiaChi.NGO,
+  [DiaChi.THIN]: DiaChi.MAO,
+  [DiaChi.TI]: DiaChi.TY,
+  [DiaChi.NGO]: DiaChi.DAU,
+  [DiaChi.MUI]: DiaChi.NGO,
+  [DiaChi.THAN]: DiaChi.MAO,
+  [DiaChi.DAU]: DiaChi.TY,
+  [DiaChi.TUAT]: DiaChi.DAU,
+  [DiaChi.HOI]: DiaChi.NGO,
+  [DiaChi.TY]: DiaChi.MAO,
+  [DiaChi.SUU]: DiaChi.TY,
+};
+function premises(month: DiaChi, day: DiaChi): ('天吏' | '大時')[] {
+  return [
+    ...(thienLaiQ6[month] === day ? (['天吏'] as const) : []),
+    ...(daiThoiQ6[month] === day ? (['大時'] as const) : []),
+  ];
+}
 const tueBacTrucTranQ4: readonly [DiaChi, ThienCan, DiaChi, '嵗薄' | '逐陣'][] = [
   [DiaChi.TI, ThienCan.BINH, DiaChi.NGO, '嵗薄'],
   [DiaChi.TI, ThienCan.MAU, DiaChi.NGO, '嵗薄'],
@@ -70,6 +105,7 @@ const jie = [
 
 describe('Q10 PC29 source exceptions: Q5 四廢 + Q4 嵗薄/逐陣, never a final 死敗', () => {
   it('pins Hán original Q5/Q10 exact source bytes and PC29 exception names', () => {
+    const q6 = readFileSync(resolve(process.cwd(), 'src/sources/source-archive/KR3g0051_006.txt'));
     const q5 = readFileSync(resolve(process.cwd(), 'src/sources/source-archive/KR3g0051_005.txt'));
     const q10 = readFileSync(resolve(process.cwd(), 'src/sources/source-archive/KR3g0051_010.txt'));
     expect(createHash('sha256').update(q5).digest('hex')).toBe(
@@ -78,21 +114,42 @@ describe('Q10 PC29 source exceptions: Q5 四廢 + Q4 嵗薄/逐陣, never a fina
     expect(createHash('sha256').update(q10).digest('hex')).toBe(
       '48327766b9f9b1acaaac986e7f86a653d06a15e532d835dce9316ef40d8acdd5',
     );
+    expect(createHash('sha256').update(q6).digest('hex')).toBe(
+      'f7920ffe391d73acc3fd259e7d3454f58f4a906678e68d3497b24466f53a734a',
+    );
     const a = q5.toString('utf8').replace(/[¶\s\u3000]/g, '');
     const b = q10.toString('utf8').replace(/[¶\s\u3000]/g, '');
     expect(a).toContain('歴例曰春庚申辛酉夏壬子癸亥秋甲寅乙卯冬丙午丁巳');
     expect(b).toContain('凡天吏大時不以死敗論者遇四廢嵗薄逐陣仍以死敗論');
+    const c = q6.toString('utf8').replace(/[¶\s\u3000]/g, '');
+    expect(c).toContain('大時者正月起夘逆行四仲');
+    expect(c).toContain('天吏者正月起酉逆行四仲');
     expect(b).toContain('WYG_010-48b');
   });
 
   it('12 real source month positions × 60 CanChi: exact independent three-exception membership', () => {
     const positives = new Set<string>();
+    const seenPremises = new Set<string>();
+    let seenIntersections = 0;
     for (const month of DIA_CHI_THEO_THU_TU) {
       for (let n = 0; n < 60; n++) {
         const date = congNgayDanSu('1949-10-01', n);
         const { can, chi } = tinhCanChiNgay(date);
         const expected = oracle(month, can, chi);
+        const expectedPremises = premises(month, chi);
         const r = doiChieuUngVienNguonPC29PC31TheoNgay(date, month, chi, false);
+        expect(r.pc29.haiTienDeTaiGiuaNgay).toEqual(expectedPremises);
+        expect(r.pc29.nguonTienDeQ6).toBe('Q6:WYG_006-20b,24b');
+        expect(r.pc29.ketQuaTienDeCaNgay).toBe(
+          expectedPremises.length ? 'KHOP_DIEU_KIEN' : 'KHONG_KHOP_DIEU_KIEN',
+        );
+        const intersection = expectedPremises.length > 0 && expected.length > 0;
+        expect(r.pc29.coGiaoTienDeVaNgoaiLeTaiGiuaNgay).toBe(intersection);
+        expect(r.pc29.ketQuaGiaoHaiTapCaNgay).toBe(
+          intersection ? 'KHOP_DIEU_KIEN' : 'KHONG_KHOP_DIEU_KIEN',
+        );
+        if (intersection) seenIntersections++;
+        expectedPremises.forEach((name) => seenPremises.add(name));
         expect(r.pc29.baNgoaiLeTaiGiuaNgay).toEqual(expected);
         expect(r.pc29.ketQuaNgoaiLeCaNgay).toBe(
           expected.length ? 'KHOP_DIEU_KIEN' : 'KHONG_KHOP_DIEU_KIEN',
@@ -108,6 +165,8 @@ describe('Q10 PC29 source exceptions: Q5 四廢 + Q4 嵗薄/逐陣, never a fina
       }
     }
     expect([...positives].sort()).toEqual(['四廢', '嵗薄', '逐陣'].sort());
+    expect([...seenPremises].sort()).toEqual(['天吏', '大時'].sort());
+    expect(seenIntersections).toBeGreaterThan(0);
   });
 
   it('month-changing Jie always UNKNOWN for whole civil day even if noon is an exception or a miss', () => {
@@ -124,6 +183,9 @@ describe('Q10 PC29 source exceptions: Q5 四廢 + Q4 嵗薄/逐陣, never a fina
       )!;
       const r = doiChieuUngVienNguonPC29PC31TheoNgay(date, month, chi, true);
       expect(r.pc29.baNgoaiLeTaiGiuaNgay).toEqual(oracle(month, can, chi));
+      expect(r.pc29.haiTienDeTaiGiuaNgay).toEqual(premises(month, chi));
+      expect(r.pc29.ketQuaTienDeCaNgay).toBe('CHUA_DU_CHUNG_CU');
+      expect(r.pc29.ketQuaGiaoHaiTapCaNgay).toBe('CHUA_DU_CHUNG_CU');
       expect(r.pc29.ketQuaNgoaiLeCaNgay).toBe('CHUA_DU_CHUNG_CU');
       expect(r.pc29.duocThayDoiPhanLoai).toBe(false);
     }
@@ -140,8 +202,27 @@ describe('Q10 PC29 source exceptions: Q5 四廢 + Q4 嵗薄/逐陣, never a fina
         const b = shared(date, 'Asia/Ho_Chi_Minh');
         const p = b.nguonSauKhoanConLaiQ10.ungVienPC29PC31.pc29;
         const info = b.q10.ngay;
-        expect(p.baNgoaiLeTaiGiuaNgay).toEqual(
-          oracle(info.chiThangTaiGiuaNgay, tinhCanChiNgay(date).can, info.chiNgay),
+        const month = info.chiThangTaiGiuaNgay;
+        const expectedPremises = premises(month, info.chiNgay);
+        const expectedExceptions = oracle(month, tinhCanChiNgay(date).can, info.chiNgay);
+        expect(p.haiTienDeTaiGiuaNgay).toEqual(expectedPremises);
+        expect(p.baNgoaiLeTaiGiuaNgay).toEqual(expectedExceptions);
+        expect(p.coGiaoTienDeVaNgoaiLeTaiGiuaNgay).toBe(
+          expectedPremises.length > 0 && expectedExceptions.length > 0,
+        );
+        expect(p.ketQuaTienDeCaNgay).toBe(
+          info.tietKhiDoiChiThangTrongNgay.length
+            ? 'CHUA_DU_CHUNG_CU'
+            : expectedPremises.length
+              ? 'KHOP_DIEU_KIEN'
+              : 'KHONG_KHOP_DIEU_KIEN',
+        );
+        expect(p.ketQuaGiaoHaiTapCaNgay).toBe(
+          info.tietKhiDoiChiThangTrongNgay.length
+            ? 'CHUA_DU_CHUNG_CU'
+            : expectedPremises.length && expectedExceptions.length
+              ? 'KHOP_DIEU_KIEN'
+              : 'KHONG_KHOP_DIEU_KIEN',
         );
         expect(p.ketQuaNgoaiLeCaNgay).toBe(
           info.tietKhiDoiChiThangTrongNgay.length
@@ -166,6 +247,12 @@ describe('Q10 PC29 source exceptions: Q5 四廢 + Q4 嵗薄/逐陣, never a fina
         const b = shared(date, zone);
         expect(b.q10.ngay.tietKhiDoiChiThangTrongNgay).toContain(term);
         expect(b.nguonSauKhoanConLaiQ10.ungVienPC29PC31.pc29.ketQuaNgoaiLeCaNgay).toBe(
+          'CHUA_DU_CHUNG_CU',
+        );
+        expect(b.nguonSauKhoanConLaiQ10.ungVienPC29PC31.pc29.ketQuaTienDeCaNgay).toBe(
+          'CHUA_DU_CHUNG_CU',
+        );
+        expect(b.nguonSauKhoanConLaiQ10.ungVienPC29PC31.pc29.ketQuaGiaoHaiTapCaNgay).toBe(
           'CHUA_DU_CHUNG_CU',
         );
         expect(b.nguonSauKhoanConLaiQ10.ungVienPC29PC31.pc29.duocThayDoiPhanLoai).toBe(false);

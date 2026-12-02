@@ -294,6 +294,36 @@ describe('D4 Q10 final six source-bridges: 31/31 texts, 0/31 Q10 final annotatio
     }
   });
 
+  it('PC29 two Q6 premises, 3 exceptions, conjunction and fake classification cannot be forged', () => {
+    const date = '2026-11-29';
+    const original = day(date);
+    const sex = calendar.tinhCanChiNgay(date);
+    const checkedFactors = factors.tinh({
+      chiThang: original.q10.ngay.chiThangTaiGiuaNgay,
+      canNgay: sex.can,
+      chiNgay: sex.chi,
+      dangThoVuong: original.thoVuong.dangThoVuong,
+    });
+    const p = original.nguonSauKhoanConLaiQ10.ungVienPC29PC31.pc29;
+    const attacks: readonly Record<string, unknown>[] = [
+      { haiTienDeTaiGiuaNgay: p.haiTienDeTaiGiuaNgay.length ? [] : ['天吏'] },
+      { nguonTienDeQ6: 'Q6:NOT_A_SOURCE' },
+      { ketQuaTienDeCaNgay: 'CHUA_DU_CHUNG_CU' },
+      { coGiaoTienDeVaNgoaiLeTaiGiuaNgay: !p.coGiaoTienDeVaNgoaiLeTaiGiuaNgay },
+      { ketQuaGiaoHaiTapCaNgay: 'CHUA_DU_CHUNG_CU' },
+      { duocThayDoiPhanLoai: true },
+    ];
+    for (const attack of attacks) {
+      const forged = structuredClone(original);
+      Object.assign(forged.nguonSauKhoanConLaiQ10.ungVienPC29PC31.pc29, attack);
+      expect(() => kiemTraTinhNhatQuanNguonQ10Q11(forged, sex, checkedFactors)).toThrow(
+        'Q10 PC01/23/28–31',
+      );
+    }
+    expect(p.duocThayDoiPhanLoai).toBe(false);
+    expect(original.nguonSauKhoanConLaiQ10.duocKetLuanNgay).toBe(false);
+  });
+
   it('one factor pass and shared anti-forgery gate reject PC31 all-Ji waiver and faux Vietnamese PC23', () => {
     const spy = vi.fn((...args: Parameters<TinhYeuToNgayService['tinh']>) => factors.tinh(...args));
     const b = lapBoChungCuNguonQ10Q11TheoNgay(
