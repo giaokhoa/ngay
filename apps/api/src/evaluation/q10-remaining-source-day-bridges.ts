@@ -2,6 +2,8 @@ import { DANH_MUC_73_DUNG_SU_Q11 } from '../sources/hiep-ky-q11-73-sections';
 import { DIEU_LE_PHO_CHU_Q10, MUC_NGUON_PHO_CHU_Q10 } from '../sources/hiep-ky-q10-pho-chu';
 import { layNguyenVanHanMucQ11 } from '../sources/hiep-ky-q11-han-clause-ledger';
 import { LoaiNguon } from '../sources/source-reference';
+import { DiaChi } from '../calendar/domain/earthly-branch';
+import { DINH_NGHIA_TU_KY, DINH_NGHIA_TU_CUNG } from '../factors/q5-wedding-blocker-definitions';
 import {
   doiChieuUngVienNguonPC29PC31TheoNgay,
   UngVienNgayPC29PC31,
@@ -53,6 +55,36 @@ export interface ChungCuSauKhoanQ10ConLai {
     haiDichKhongNen: readonly ['Q11:SECTION_71', 'Q11:SECTION_73'];
     kyHan: readonly ['四忌', '四窮'];
     nghiHan: readonly ['鳴吠', '鳴吠對'];
+    /** Fixed branch across ALL four ORIGINAL Q5 seasons: 四忌 is ALWAYS
+     * 子 (Tý) and 四窮 is ALWAYS 亥 (Hợi). Outside BOTH day branches,
+     * neither original §72 source Ji factor can exist, including a Jie day
+     * when its exact SEASON is not stable. Necessary-negative ONLY.
+     */
+    ketQuaChiCanThietKyAnTang: 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
+    /** Actual source conditions on the canonical Q11 §72 KỊ row (not an
+     * independently re-run day evaluator, and NOT the Q10 annotated Ji).
+     */
+    haiKyNguonQ11Muc72: readonly [
+      Readonly<{ chuHan: '四忌'; ketQua: SourceResult }>,
+      Readonly<{ chuHan: '四窮'; ketQua: SourceResult }>,
+    ];
+    /** Without either 四忌 or 四窮, the PC28 Ki-side trigger cannot
+     * match under ANY possible and/or reading of the original clause.
+     * Otherwise still UNKNOWN; no positive Ji or postbalance ruling.
+     */
+    ketQuaCanThietKyAnTang: 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
+    /** §71 has TWO distinct original Q5 MingFei Yi subfactors; §73 only
+     * MingFeiDoi. Re-use and cross-check their same canonical day proof.
+     */
+    haiNghiNguonQ11Muc71: readonly [
+      Readonly<{ chuHan: '鳴吠'; ketQua: SourceResult }>,
+      Readonly<{ chuHan: '鳴吠對'; ketQua: SourceResult }>,
+    ];
+    nghiNguonQ11Muc73: Readonly<{ chuHan: '鳴吠對'; ketQua: SourceResult }>;
+    /** Both fixed Q5 source Yi absent ⇒ source PC28 phrase 如遇… cannot
+     * apply. If either exists/UNKNOWN, keep UNKNOWN, never cancel Yi.
+     */
+    ketQuaCanThietNghiPhaThoCaiTang: 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
     nguPhapToHop: 'CHUA_CO_ORACLE_NGU_PHAP_TO_HOP_PC28';
     kyAnTangSauCan: 'CHUA_CO_ORACLE_KY_DA_PHEP_CHU_Q10';
     duocPhepBoChuNen: false;
@@ -318,6 +350,61 @@ export function doiChieuSauKhoanNguonConLaiQ10TheoNgay(
       daKhoaVanBanHaiChungBan: true,
     });
   }
+  // Q10 PC28 WYG_010-76b / Việt printed p837 PDF844.
+  // The independently verified Q5 四忌/四窮 four-season source tables
+  // have CONSTANT BRANCHES, even across a changing solar-month Jie:
+  // 四忌 always 子 (Tý), 四窮 always 亥 (Hợi). A day with neither
+  // branch cannot carry either source factor, regardless of the unknown
+  // current season. This is a necessary-negative, not a Q10 Ji decision.
+  const tuKy = Object.values(DINH_NGHIA_TU_KY.canChiNgayTheoMua);
+  const tuCung = Object.values(DINH_NGHIA_TU_CUNG.canChiNgayTheoMua);
+  if (
+    tuKy.length !== 4 ||
+    tuCung.length !== 4 ||
+    tuKy.some((row) => row.chi !== DiaChi.TY) ||
+    tuCung.some((row) => row.chi !== DiaChi.HOI) ||
+    DINH_NGHIA_TU_KY.nguon.length !== 2 ||
+    DINH_NGHIA_TU_CUNG.nguon.length !== 2 ||
+    !DINH_NGHIA_TU_KY.nguon.every((r) => r.quyen === 5 && r.tenGoc === '四忌' && r.daXacMinh) ||
+    !DINH_NGHIA_TU_CUNG.nguon.every((r) => r.quyen === 5 && r.tenGoc === '四窮' && r.daXacMinh)
+  )
+    throw new Error('Q10 PC28: bốn mùa Q5 Tứ Kị/Tứ Cùng không cùng Chi gốc');
+  const dayChi = b.q10.ngay.chiNgay;
+  const chiCanThietKy = dayChi === DiaChi.TY || dayChi === DiaChi.HOI;
+  const token = <T extends string>(
+    target: (typeof rows)[number],
+    side: 'nghiNguon' | 'kyNguon',
+    glyph: T,
+  ): Readonly<{ chuHan: T; ketQua: SourceResult }> => {
+    const hit = target[side].filter((r) => r.chuHan === glyph);
+    if (hit.length !== 1) {
+      throw new Error('Q10 PC28: thiếu hoặc trùng mệnh đề Q11 gốc ' + glyph);
+    }
+    return { chuHan: glyph, ketQua: hit[0]!.ketQua };
+  };
+  const row71 = rows.find((x) => x.maMucNguon === 'Q11:SECTION_71')!;
+  const row72 = rows.find((x) => x.maMucNguon === 'Q11:SECTION_72')!;
+  const row73 = rows.find((x) => x.maMucNguon === 'Q11:SECTION_73')!;
+  const ki72a = token(row72, 'kyNguon', '四忌');
+  const ki72b = token(row72, 'kyNguon', '四窮');
+  const nghi71a = token(row71, 'nghiNguon', '鳴吠');
+  const nghi71b = token(row71, 'nghiNguon', '鳴吠對');
+  const nghi73 = token(row73, 'nghiNguon', '鳴吠對');
+  if (
+    (dayChi !== DiaChi.TY && ki72a.ketQua === 'KHOP_DIEU_KIEN') ||
+    (dayChi !== DiaChi.HOI && ki72b.ketQua === 'KHOP_DIEU_KIEN') ||
+    nghi71b.ketQua !== nghi73.ketQua
+  )
+    throw new Error('Q10 PC28: Q5/Q11 mâu thuẫn Chi ngày hoặc hai Phi đối cùng nguồn');
+  // A nonmatch of BOTH original operands is sufficient to refute a
+  // grouped trigger; without a separately established Q10 AND/OR
+  // grammar, the converse (even both true) is NEVER sufficient.
+  const kyImpossible =
+    !chiCanThietKy ||
+    (ki72a.ketQua === 'KHONG_KHOP_DIEU_KIEN' && ki72b.ketQua === 'KHONG_KHOP_DIEU_KIEN');
+  const mingFeiImpossible =
+    nghi71a.ketQua === 'KHONG_KHOP_DIEU_KIEN' && nghi71b.ketQua === 'KHONG_KHOP_DIEU_KIEN';
+
   return {
     ngayDanSu: b.q10.ngay.ngayDanSu,
     phamVi: 'SIX_Q10_SOURCE_CLAUSES_ONLY_NOT_SIX_FINAL_DATE_ORACLES',
@@ -356,6 +443,14 @@ export function doiChieuSauKhoanNguonConLaiQ10TheoNgay(
       haiDichKhongNen: ['Q11:SECTION_71', 'Q11:SECTION_73'],
       kyHan: ['四忌', '四窮'],
       nghiHan: ['鳴吠', '鳴吠對'],
+      ketQuaChiCanThietKyAnTang: chiCanThietKy ? 'CHUA_DU_CHUNG_CU' : 'KHONG_KHOP_DIEU_KIEN',
+      haiKyNguonQ11Muc72: [ki72a, ki72b],
+      ketQuaCanThietKyAnTang: kyImpossible ? 'KHONG_KHOP_DIEU_KIEN' : 'CHUA_DU_CHUNG_CU',
+      haiNghiNguonQ11Muc71: [nghi71a, nghi71b],
+      nghiNguonQ11Muc73: nghi73,
+      ketQuaCanThietNghiPhaThoCaiTang: mingFeiImpossible
+        ? 'KHONG_KHOP_DIEU_KIEN'
+        : 'CHUA_DU_CHUNG_CU',
       nguPhapToHop: 'CHUA_CO_ORACLE_NGU_PHAP_TO_HOP_PC28',
       kyAnTangSauCan: 'CHUA_CO_ORACLE_KY_DA_PHEP_CHU_Q10',
       duocPhepBoChuNen: false,
