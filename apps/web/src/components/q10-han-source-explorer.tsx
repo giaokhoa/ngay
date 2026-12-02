@@ -1,13 +1,120 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 
-import { layNguyenVanHanQ10 } from '../api/book';
+import { NGHIA_CHU_SAU_DANG_Q10, layLoiDanSauDangQ10, layNguyenVanHanQ10 } from '../api/book';
 import type {
   NguyenVanHanQ10Api,
+  LoiDanSauDangQ10Api,
   SaiKhacPhoChuPC23Api,
   SaiKhacPhoChuPC30Api,
   SaiKhacPhoChuPC31Api,
 } from '../api/book';
+
+const NHAN_BAC_SAU_DANG_Q10 = [
+  'Thượng cát thắng hung',
+  'Thượng thứ cát đủ chống hung',
+  'Trung cát không chống nổi hung',
+  'Trung thứ hung thắng cát',
+  'Hạ hung lại gặp hung',
+  'Hạ nhất hung chồng đại hung',
+] as const;
+
+/**
+ * Public, read-only Q10 METHOD source: six grades and TWO narrow Hán
+ * examples of 專忌. Never accept a date or infer any usable Ji.
+ * A click fetches source text once; no background calculation or DOB.
+ */
+export function TraLoiDanSauDangQ10() {
+  const [nguon, setNguon] = useState<LoiDanSauDangQ10Api | null>(null);
+  const [loi, setLoi] = useState<string | null>(null);
+  const [dangTai, setDangTai] = useState(false);
+  const activeRequest = useRef<AbortController | null>(null);
+
+  useEffect(() => () => activeRequest.current?.abort(), []);
+
+  async function docLoiDan() {
+    activeRequest.current?.abort();
+    const controller = new AbortController();
+    activeRequest.current = controller;
+    setDangTai(true);
+    setNguon(null);
+    setLoi(null);
+    try {
+      const source = await layLoiDanSauDangQ10(controller.signal);
+      if (!controller.signal.aborted) setNguon(source);
+    } catch (error) {
+      if (!controller.signal.aborted) {
+        setLoi(error instanceof Error ? error.message : 'Không tải được lời dẫn gốc Q10');
+      }
+    } finally {
+      if (!controller.signal.aborted) setDangTai(false);
+    }
+  }
+
+  return (
+    <section className="lk-han-source-reader" aria-labelledby="lk-q10-six-grade-heading">
+      <h4 id="lk-q10-six-grade-heading">Đọc sáu đẳng cát–hung nguyên bản Hán Q10</h4>
+      <p>
+        Lời dẫn Hán WYG_010-33b–34a giải thích sáu đẳng và ngoại lệ Kiến/Phá, Chuyên Kị.
+        <strong> Chưa biết ngày nào thật sự thuộc một đẳng; không phải bảng chọn ngày.</strong>
+        Bản Việt lời nói đầu không được coi là bản dịch trực tiếp của đúng đoạn Hán này.
+      </p>
+      <button type="button" onClick={docLoiDan} disabled={dangTai}>
+        {dangTai ? 'Đang đọc nguồn…' : 'Đọc lời dẫn và ví dụ Chuyên Kị'}
+      </button>
+      <div aria-live="polite">
+        {loi && <p role="alert">{loi}</p>}
+        {nguon && (
+          <div className="lk-q11-han-source-result">
+            <h5>Nguyên thư Hán Quyển 10 · WYG_010-33b–34a</h5>
+            <p lang="zh-Hant" className="lk-q11-han-original-paragraph">
+              {nguon.nguyenVanHan}
+            </p>
+            <p>
+              Sáu đẳng bên dưới là ý nghĩa chữ gốc nếu đã biết đẳng, không phải sáu mức được tính
+              cho ngày cụ thể. Ngày Kiến/Phá và Chuyên Kị có phạm vi riêng; các trường hợp khác còn
+              chữ <span lang="zh-Hant">等日</span>.
+            </p>
+            <ol>
+              {nguon.chungCu.cauNguonNghiepVu.map((row, index) => (
+                <li key={row.bac}>
+                  <strong>
+                    Đẳng {index + 1} · {NHAN_BAC_SAU_DANG_Q10[index]}
+                  </strong>
+                  <p lang="zh-Hant">{row.chuHanChinhXac}</p>
+                  <p>
+                    Nếu gặp Đức, giả định đã chứng đúng đẳng:{' '}
+                    {NGHIA_CHU_SAU_DANG_Q10[row.khiGapDuc]}.
+                  </p>
+                  <p>
+                    Nếu không gặp Đức, giả định đã chứng đúng đẳng:{' '}
+                    {NGHIA_CHU_SAU_DANG_Q10[row.khiKhongGapDuc]}.
+                  </p>
+                </li>
+              ))}
+            </ol>
+            <h5>Hai ví dụ Hán Chuyên Kị theo phạm vi việc</h5>
+            <ul>
+              {nguon.chungCu.haiViDuChuyenKyTheoViec.map((row) => (
+                <li key={row.chuHanYeuTo}>
+                  <strong lang="zh-Hant">{row.chuHanYeuTo}</strong>
+                  {' · '}
+                  {row.trangHan}
+                  <p lang="zh-Hant">{row.cauHanNguyenVan}</p>
+                  <p>{row.cacViecHan.length} cụm chữ việc nguồn, không phải Kị chung mọi việc.</p>
+                </li>
+              ))}
+            </ul>
+            <p>
+              <strong>Chưa có oracle cân cát–hung trọn ngày Quyển 10 (0/31 khoản).</strong>
+              Không ghi Nên/Kị, không xếp hạng ngày/giờ hoặc hướng theo chứng thư này.
+            </p>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
 
 /** Safe replay of the ONE actual Q10 PC23 bilingual omission. No fabricated Vietnamese rule. */
 export function ChungCuSaiKhacPhoChuPC23({ saiKhac }: { saiKhac: SaiKhacPhoChuPC23Api }) {

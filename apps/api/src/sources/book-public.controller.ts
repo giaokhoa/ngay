@@ -32,6 +32,10 @@ import { MENH_DE_TU_PHUONG_Q33, kiemTraMenhDeTuPhuongQ33 } from './hiep-ky-q33-d
 import { taoPhienBanKhoNguonHiepKy } from './hiep-ky-source-build-revision';
 import { layDauHieuNguPhapHanMucQ11 } from '../evaluation/q11-original-grammar-ledger';
 import {
+  LOI_DAN_SAU_DANG_Q10_HAN,
+  lapChungCuSauDangNguonQ10,
+} from '../evaluation/q10-six-grade-original-balance-source';
+import {
   HO_SO_36_QUYEN_HIEP_KY,
   NHOM_QUYEN_HIEP_KY,
   PHIEN_BAN_NGUON_HIEP_KY,
@@ -122,6 +126,32 @@ export class SachHiepKyController {
       soMucCoVertical: DANH_MUC_73_DUNG_SU_Q11.filter((item) => item.coVerticalHienTai).length,
       soMucChuaCoVertical: DANH_MUC_73_DUNG_SU_Q11.filter((item) => !item.coVerticalHienTai).length,
       muc: DANH_MUC_73_DUNG_SU_Q11,
+    };
+  }
+
+  /** Original Q10 WYG_010-33b..34a methodological introduction.
+   * Read-only SOURCE text, NOT a day grading API and NOT the 31 PC clauses.
+   */
+  @Get('volumes/10/six-grade-commentary')
+  loiDanSauDangQ10() {
+    const nguon = lapChungCuSauDangNguonQ10();
+    if (
+      nguon.cauNguonNghiepVu.length !== 6 ||
+      nguon.haiViDuChuyenKyTheoViec.length !== 2 ||
+      nguon.duocPhepPhoChu !== false ||
+      nguon.duocKetLuanNgay !== false
+    ) {
+      throw new Error('Q10 sáu đẳng gốc chưa bảo toàn ranh nguồn / kết luận ngày');
+    }
+    return {
+      quyen: 10 as const,
+      maNguon: nguon.maNguon,
+      trangHan: ['WYG_010-33b', 'WYG_010-34a'] as const,
+      nguyenVanHan: LOI_DAN_SAU_DANG_Q10_HAN,
+      chungCu: nguon,
+      phamVi: 'NGUYEN_VAN_HAN_SAU_DANG_CHUA_DU_ORACLE_NGAY' as const,
+      duocPhepPhoChu: false as const,
+      duocKetLuanNgay: false as const,
     };
   }
 
