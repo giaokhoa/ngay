@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 
 import { layNguyenVanHanQ11 } from '../api/book';
+import { CongYeuCauTraNguon } from '../api/source-reader-request-gate';
 import type { NguyenVanHanQ11Api } from '../api/book';
 import { xacNhanMucNguonTuDuongDan } from '../api/source-deep-links';
 
@@ -25,27 +26,28 @@ export function TraNguyenVanHanQ11({
   const [source, setSource] = useState<NguyenVanHanQ11Api | null>(null);
   const [loi, setLoi] = useState<string | null>(null);
   const [dangTai, setDangTai] = useState(false);
-  const controller = useRef<AbortController | null>(null);
+  const [gate] = useState(() => new CongYeuCauTraNguon());
 
-  useEffect(() => () => controller.current?.abort(), []);
+  useEffect(() => () => gate.huyYeuCauCu(), [gate]);
 
   async function traNguyenVan(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    controller.current?.abort();
-    const abort = new AbortController();
-    controller.current = abort;
+    const signal = gate.moYeuCau();
     setDangTai(true);
     setSource(null);
     setLoi(null);
     try {
-      const result = await layNguyenVanHanQ11(maMucNguon, abort.signal);
-      if (!abort.signal.aborted) setSource(result);
+      const result = await layNguyenVanHanQ11(maMucNguon, signal);
+      if (gate.conHieuLuc(signal)) setSource(result);
     } catch (error) {
-      if (!abort.signal.aborted) {
+      if (gate.conHieuLuc(signal)) {
         setLoi(error instanceof Error ? error.message : 'Không tải được nguyên văn Hán');
       }
     } finally {
-      if (!abort.signal.aborted) setDangTai(false);
+      if (gate.conHieuLuc(signal)) {
+        setDangTai(false);
+        gate.ketThuc(signal);
+      }
     }
   }
 
@@ -64,6 +66,8 @@ export function TraNguyenVanHanQ11({
           required
           value={maMucNguon}
           onChange={(event) => {
+            gate.huyYeuCauCu();
+            setDangTai(false);
             setMucNguoiDungChon(event.target.value);
             setSource(null);
             setLoi(null);

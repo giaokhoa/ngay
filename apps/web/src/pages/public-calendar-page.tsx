@@ -14,6 +14,11 @@ import { TraNguyenVanHanQ11 } from '../components/q11-han-source-explorer';
 import { TraNguyenVanHanQ10 } from '../components/q10-han-source-explorer';
 import { TraBangTuongChuQ33 } from '../components/q33-source-explorer';
 import { TraChungCuTheoViecTrongKhoang } from '../components/activity-source-range';
+import {
+  taoDuongDanTraNguonTheoNgay,
+  taoDuongDanTraNguonTheoViecTrongNgay,
+  xacNhanNgayNguonTuDuongDan,
+} from '../api/source-deep-links';
 import { DuKienNgayLichApi, DuKienThangLichApi, layDuKienThang } from '../api/calendar';
 import { DUONG_DAN } from '../routes';
 
@@ -160,7 +165,7 @@ function BoDieuHuong({ dangO }: { dangO: 'LICH' | 'CHON_NGAY' | 'TRA_CUU' }) {
   );
 }
 
-function ChiTietNgay({ ngay }: { ngay: DuKienNgayLichApi }) {
+export function ChiTietNgay({ ngay }: { ngay: DuKienNgayLichApi }) {
   return (
     <section className="lk-detail" aria-labelledby="lk-ngay-title">
       <div className="lk-detail-title">
@@ -172,9 +177,15 @@ function ChiTietNgay({ ngay }: { ngay: DuKienNgayLichApi }) {
             {TEN_TRUC[ngay.trucTaiGiuaNgay] ?? ngay.trucTaiGiuaNgay}
           </p>
         </div>
-        <Link className="lk-soft-link" to={DUONG_DAN.CHON_NGAY}>
-          Chọn ngày cho một việc
-        </Link>
+        <div>
+          <Link className="lk-soft-link" to={taoDuongDanTraNguonTheoNgay(ngay.ngayDanSu)}>
+            Đối chiếu nguồn Q11 cho đúng ngày này
+          </Link>
+          {' · '}
+          <Link className="lk-soft-link" to={taoDuongDanTraNguonTheoViecTrongNgay(ngay.ngayDanSu)}>
+            Tra chứng cứ theo việc trong ngày này
+          </Link>
+        </div>
       </div>
       <div className="lk-facts">
         <div>
@@ -422,6 +433,7 @@ export function TrangTraCuu() {
     return () => controller.abort();
   }, [lanTaiLai]);
 
+  const ngayNguonDuongDan = xacNhanNgayNguonTuDuongDan(thamSoNguon.get('ngayDanSu') ?? '') ?? '';
   const mucNguonDuongDan = thamSoNguon.get('maMucNguon') ?? '';
   const mucNguonHopLe =
     mucQ11?.muc.find((row) => row.maMucNguon === mucNguonDuongDan)?.maMucNguon ?? '';
@@ -479,7 +491,10 @@ export function TrangTraCuu() {
                   </details>
                 )}
                 {nhom?.ma === 'DUNG_SU' && (
-                  <details className="lk-q11-index" open={Boolean(mucNguonHopLe)}>
+                  <details
+                    className="lk-q11-index"
+                    open={Boolean(mucNguonHopLe || ngayNguonDuongDan)}
+                  >
                     <summary>Tra 73 mục nội dung Q11</summary>
                     <p>
                       Đây là mục lục sách, không phải 73 công cụ độc lập hoặc 73 kết luận chọn ngày.
@@ -509,8 +524,17 @@ export function TrangTraCuu() {
                               'Đang tải kiểm kê quy tắc đã mã hóa; không phải kết luận theo ngày…'}
                           </p>
                         )}
-                        <TraNguyenVanHanQ11 muc={mucQ11.muc} maMucMacDinh={mucNguonHopLe} />
-                        <TraChungCuNguonQ11TheoNgay muc={mucQ11.muc} />
+                        <TraNguyenVanHanQ11
+                          key={mucNguonHopLe}
+                          muc={mucQ11.muc}
+                          maMucMacDinh={mucNguonHopLe}
+                        />
+                        <TraChungCuNguonQ11TheoNgay
+                          key={ngayNguonDuongDan + ':' + mucNguonHopLe}
+                          muc={mucQ11.muc}
+                          ngayMacDinh={ngayNguonDuongDan}
+                          maMucMacDinh={mucNguonHopLe}
+                        />
                         <ol>
                           {mucQ11.muc.map((muc, i) => (
                             <li key={muc.maMucNguon}>

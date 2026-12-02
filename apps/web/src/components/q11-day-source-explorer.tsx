@@ -1,7 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 
 import { layChungCuNguonQ11TheoNgay } from '../api/book';
+import { xacNhanMucNguonTuDuongDan, xacNhanNgayNguonTuDuongDan } from '../api/source-deep-links';
+import { CongYeuCauTraNguon } from '../api/source-reader-request-gate';
 import { kiemTraQ5PC31NguonNgay, type ChungCuQ5PC31NguonNgayApi } from '../api/q10-pc31-q5-source';
 import type {
   ChungCuNgayQ11Api,
@@ -652,21 +654,38 @@ export function giaiThichLyDoChanNguonQ11(ma: string): string {
  * A book-research view, never a recommended date picker. It cannot rank
  * dates and intentionally has no "select this date" CTA.
  */
-export function TraChungCuNguonQ11TheoNgay({ muc }: { muc: readonly MucNguonQ11[] }) {
-  const [ngayDanSu, setNgayDanSu] = useState('');
-  const [maMucNguon, setMaMucNguon] = useState('');
+export function TraChungCuNguonQ11TheoNgay({
+  muc,
+  ngayMacDinh,
+  maMucMacDinh,
+}: {
+  muc: readonly MucNguonQ11[];
+  /** Explicit URL intent, not an oracle or automatic source search. */
+  ngayMacDinh?: string;
+  maMucMacDinh?: string;
+}) {
+  const [ngayNguoiDungChon, setNgayNguoiDungChon] = useState<string | null>(null);
+  const [mucNguoiDungChon, setMucNguoiDungChon] = useState<string | null>(null);
+  const ngayDanSu = ngayNguoiDungChon ?? xacNhanNgayNguonTuDuongDan(ngayMacDinh ?? '') ?? '';
+  const maMucNguon = mucNguoiDungChon ?? xacNhanMucNguonTuDuongDan(maMucMacDinh ?? '', muc) ?? '';
   const [ketQua, setKetQua] = useState<ChungCuNgayQ11Api | null>(null);
   const [loi, setLoi] = useState<string | null>(null);
   const [dangTai, setDangTai] = useState(false);
-  const controller = useRef<AbortController | null>(null);
+  const [gate] = useState(() => new CongYeuCauTraNguon());
 
-  useEffect(() => () => controller.current?.abort(), []);
+  useEffect(() => () => gate.huyYeuCauCu(), [gate]);
+
+  function thayDoiInput(sua: () => void): void {
+    gate.huyYeuCauCu();
+    setDangTai(false);
+    setKetQua(null);
+    setLoi(null);
+    sua();
+  }
 
   async function traChungCu(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    controller.current?.abort();
-    const abort = new AbortController();
-    controller.current = abort;
+    const signal = gate.moYeuCau();
     setDangTai(true);
     setLoi(null);
     setKetQua(null);
@@ -675,15 +694,18 @@ export function TraChungCuNguonQ11TheoNgay({ muc }: { muc: readonly MucNguonQ11[
         ngayDanSu,
         maMucNguon || undefined,
         'Asia/Ho_Chi_Minh',
-        abort.signal,
+        signal,
       );
-      if (!abort.signal.aborted) setKetQua(got);
+      if (gate.conHieuLuc(signal)) setKetQua(got);
     } catch (error) {
-      if (!abort.signal.aborted) {
+      if (gate.conHieuLuc(signal)) {
         setLoi(error instanceof Error ? error.message : 'Không đọc được nguồn Q11');
       }
     } finally {
-      if (!abort.signal.aborted) setDangTai(false);
+      if (gate.conHieuLuc(signal)) {
+        setDangTai(false);
+        gate.ketThuc(signal);
+      }
     }
   }
 
@@ -704,8 +726,7 @@ export function TraChungCuNguonQ11TheoNgay({ muc }: { muc: readonly MucNguonQ11[
           required
           value={ngayDanSu}
           onChange={(event) => {
-            setNgayDanSu(event.target.value);
-            setKetQua(null);
+            thayDoiInput(() => setNgayNguoiDungChon(event.target.value));
           }}
         />
         <label htmlFor="muc-chung-cu-q11">Mục nguồn Quyển 11</label>
@@ -713,8 +734,7 @@ export function TraChungCuNguonQ11TheoNgay({ muc }: { muc: readonly MucNguonQ11[
           id="muc-chung-cu-q11"
           value={maMucNguon}
           onChange={(event) => {
-            setMaMucNguon(event.target.value);
-            setKetQua(null);
+            thayDoiInput(() => setMucNguoiDungChon(event.target.value));
           }}
         >
           <option value="">Toàn bộ mục có điều kiện nguồn khớp</option>
