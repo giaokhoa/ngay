@@ -1,4 +1,8 @@
 import {
+  kiemTraKyChuyenBietBoSungQ10TheoViec,
+  type VetChuyenKyKhacQ10Api,
+} from './q10-other-nonwaivable-ji';
+import {
   kiemTraLoaiTruSauDangQ10TheoViec,
   type LoaiTruSauDangTheoViecQ10Api,
 } from './q10-six-grade-exclusion';
@@ -95,6 +99,7 @@ export interface ChungCuNguonKhoangTheoViecQ11Api {
     lyDoChan: readonly string[];
     khongChuNenQ10TheoViec?: readonly VetKhongChuNenQ10Api[];
     loaiTruSauDangQ10TheoViec?: LoaiTruSauDangTheoViecQ10Api;
+    kyChuyenBietBoSungQ10TheoViec?: readonly VetChuyenKyKhacQ10Api[];
     kyChuyenBietKhongHoaGiaiQ10?: readonly VetKyKhongHoaGiaiQ10Api[];
     canBinhThangHoiQ10?: CanBinhHoiTheoViecApi;
     duocKetLuanNgay: false;
@@ -166,6 +171,8 @@ export async function layChungCuNguonQ11TheoKhoang(
         row.soDieuKienKyNguonKhop < 0 ||
         !Array.isArray(row.lyDoChan) ||
         !row.lyDoChan.includes('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE') ||
+        (row.kyChuyenBietBoSungQ10TheoViec !== undefined &&
+          !kiemTraKyChuyenBietBoSungQ10TheoViec(row.kyChuyenBietBoSungQ10TheoViec, maMucNguon)) ||
         (row.loaiTruSauDangQ10TheoViec !== undefined &&
           !kiemTraLoaiTruSauDangQ10TheoViec(
             row.loaiTruSauDangQ10TheoViec,

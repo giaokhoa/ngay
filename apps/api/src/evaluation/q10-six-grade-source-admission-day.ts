@@ -1,3 +1,4 @@
+import { lapChungCuChuyenKyKhacKhongHoaGiaiQ10TheoNgay } from './q10-other-nonwaivable-ji-source-day';
 import { ThapNhiTruc } from '../calendar/domain/twelve-officer';
 import type { BoChungCuQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
 
@@ -15,7 +16,7 @@ import type { BoChungCuQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
  * by using the generic six-grade scale. It never rates or rejects a day.
  */
 export interface LoaiTruSauDangNguonQ10TheoViec {
-  maNguon: 'Q10:WYG_010-33b..34a+62b..63a';
+  maNguon: 'Q10:WYG_010-33b..34a+62a..63a';
   ngayDanSu: string;
   muiGio: string;
   maMucNguonQ11: string;
@@ -23,7 +24,11 @@ export interface LoaiTruSauDangNguonQ10TheoViec {
     'NGAY_KIEN_PHA_NGOAI_SAU_DANG' | 'KY_CHUYEN_BIET_GAP_DUC_VAN_KY'
   )[];
   /** Specific original Q10 source factors, never a blanket Ji for this day. */
-  nhanToKyChuyenBietTrungNgay: readonly ('兵禁' | '大煞' | '血忌')[];
+  nhanToKyChuyenBietTrungNgay: readonly ('兵禁' | '大煞' | '血忌' | '歸忌' | '土符' | '地囊')[];
+  /** Section §58 explicitly scopes the source Ji to 補垣 only.
+   * NEVER classify the whole §58 heading or 塞穴 as a special Ji.
+   */
+  chuyenKyChiViecCon: readonly Readonly<{ nhanToKy: '土符' | '地囊'; viecConHan: '補垣' }>[];
   trangThai: 'DA_CHUNG_MINH_NGOAI_DUONG_CAN_SAU_DANG' | 'CHUA_DU_CHUNG_CU_DUOC_DUNG_SAU_DANG';
   /** Not a positive proof of eligibility, even if no exclusion matches. */
   duocPhepDungSauDang: false;
@@ -39,6 +44,7 @@ type Input = Pick<
   | 'q11'
   | 'nguonSauKhoanConLaiQ10'
   | 'kyChuyenBietKhongHoaGiaiQ10'
+  | 'kyChuyenBietBoSungQ10'
 >;
 
 const FACTOR_SECTION = [
@@ -102,6 +108,18 @@ export function xetLoaiTruSauDangQ10TheoViec(
   )
     throw new Error('Q10 sáu đẳng: không có chứng thư Kiến/Phá/Chuyên Kị cùng nguồn, đúng việc');
 
+  const extraProof = lapChungCuChuyenKyKhacKhongHoaGiaiQ10TheoNgay(b);
+  if (JSON.stringify(b.kyChuyenBietBoSungQ10) !== JSON.stringify(extraProof)) {
+    throw new Error('Q10 sáu đẳng: giả Chuyên Kị nguồn Quy Kị/Thổ Phù/Địa Nang');
+  }
+  const boSung = extraProof.cacChuyenKyTheoViec.filter(
+    (r) => r.maMucNguonQ11 === maMucNguonQ11 && r.ketQuaMenhDeQ11 === 'KHOP_DIEU_KIEN',
+  );
+  const boSungTheoViec = boSung.filter((r) => r.viecConHan === null);
+  const boSungChiViecCon = boSung.filter((r) => r.viecConHan === '補垣');
+  if (boSungChiViecCon.length && maMucNguonQ11 !== 'Q11:SECTION_58') {
+    throw new Error('Q10 sáu đẳng: giả Chuyên Kị vá tường sang việc khác');
+  }
   const positive = specialized.bonNhomViecVaBayDieuKien.filter(
     (row) => row.maMucNguon === maMucNguonQ11 && row.ketQuaMenhDeQ11 === 'KHOP_DIEU_KIEN',
   );
@@ -109,15 +127,23 @@ export function xetLoaiTruSauDangQ10TheoViec(
   if (exclusion.ketQuaLoaiTru === 'DA_CHUNG_MINH_NGOAI_SAU_DANG_DO_KIEN_PHA') {
     reasons.push('NGAY_KIEN_PHA_NGOAI_SAU_DANG');
   }
-  if (positive.length > 0) reasons.push('KY_CHUYEN_BIET_GAP_DUC_VAN_KY');
+  if (positive.length > 0 || boSungTheoViec.length > 0)
+    reasons.push('KY_CHUYEN_BIET_GAP_DUC_VAN_KY');
 
   return {
-    maNguon: 'Q10:WYG_010-33b..34a+62b..63a',
+    maNguon: 'Q10:WYG_010-33b..34a+62a..63a',
     ngayDanSu: day.ngayDanSu,
     muiGio: day.muiGio,
     maMucNguonQ11,
     lyDoLoTrinhSauDangBiChan: reasons,
-    nhanToKyChuyenBietTrungNgay: positive.map((row) => row.nhanToKy),
+    nhanToKyChuyenBietTrungNgay: [
+      ...positive.map((row) => row.nhanToKy),
+      ...boSungTheoViec.map((row) => row.nhanToKy),
+    ],
+    chuyenKyChiViecCon: boSungChiViecCon.map((row) => ({
+      nhanToKy: row.nhanToKy as '土符' | '地囊',
+      viecConHan: '補垣' as const,
+    })),
     trangThai:
       reasons.length > 0
         ? 'DA_CHUNG_MINH_NGOAI_DUONG_CAN_SAU_DANG'

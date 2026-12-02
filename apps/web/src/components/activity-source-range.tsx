@@ -327,6 +327,16 @@ export function TraChungCuTheoViecTrongKhoang() {
                     .{' Chưa kết luận tốt/xấu.'}
                   </span>
                 )}
+                {row.chungCuNguon.kyChuyenBietBoSungQ10TheoViec
+                  ?.filter((r) => r.ketQuaMenhDeQ11 === 'KHOP_DIEU_KIEN')
+                  .map((r) => (
+                    <span key={r.nhanToKy}>
+                      {' · Chuyên Kị Q10 '}
+                      <span lang="zh-Hant">{r.nhanToKy}</span>
+                      {r.viecConHan ? ' chỉ cho việc con ' + r.viecConHan : ' cho đúng mục Q11'}
+                      {' vẫn giữ khi gặp Đức. Không phải Kị cả ngày.'}
+                    </span>
+                  ))}
                 {row.chungCuNguon.khongChuNenQ10TheoViec
                   ?.filter((r) => r.trangThai === 'KHONG_DUOC_CHU_NEN_THEO_Q10')
                   .map((r) => (
@@ -391,6 +401,16 @@ export function TraChungCuTheoViecTrongKhoang() {
                     .{' Không phải kết luận ngày xấu.'}
                   </span>
                 )}
+                {row.kyChuyenBietBoSungQ10TheoViec
+                  ?.filter((r) => r.ketQuaMenhDeQ11 === 'KHOP_DIEU_KIEN')
+                  .map((r) => (
+                    <span key={r.nhanToKy}>
+                      {' · Chuyên Kị Q10 '}
+                      <span lang="zh-Hant">{r.nhanToKy}</span>
+                      {r.viecConHan ? ' chỉ cho việc con ' + r.viecConHan : ' theo mục Q11'}
+                      {' không tự hóa giải. Chưa cân cả ngày.'}
+                    </span>
+                  ))}
                 {row.khongChuNenQ10TheoViec
                   ?.filter((r) => r.trangThai === 'KHONG_DUOC_CHU_NEN_THEO_Q10')
                   .map((r) => (

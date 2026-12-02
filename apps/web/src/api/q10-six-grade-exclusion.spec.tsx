@@ -8,12 +8,13 @@ import {
 import { ChungCuLoaiTruSauDangQ10TheoViec } from '../components/q11-day-source-explorer';
 
 const original: LoaiTruSauDangTheoViecQ10Api = {
-  maNguon: 'Q10:WYG_010-33b..34a+62b..63a',
+  maNguon: 'Q10:WYG_010-33b..34a+62a..63a',
   ngayDanSu: '2026-01-06',
   muiGio: 'Asia/Ho_Chi_Minh',
   maMucNguonQ11: 'Q11:SECTION_22',
   lyDoLoTrinhSauDangBiChan: ['KY_CHUYEN_BIET_GAP_DUC_VAN_KY'],
   nhanToKyChuyenBietTrungNgay: ['兵禁'],
+  chuyenKyChiViecCon: [],
   trangThai: 'DA_CHUNG_MINH_NGOAI_DUONG_CAN_SAU_DANG',
   duocPhepDungSauDang: false,
   duocPhepBoKyChuyenBiet: false,

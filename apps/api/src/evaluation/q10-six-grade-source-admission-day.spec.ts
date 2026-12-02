@@ -28,7 +28,7 @@ describe('Q10 six grades actual original exclusions before weighing (WYG_010-33b
     for (const { iso, id, factor } of cases) {
       const b = day(iso);
       const result = xetLoaiTruSauDangQ10TheoViec(b, id);
-      expect(result.maNguon).toBe('Q10:WYG_010-33b..34a+62b..63a');
+      expect(result.maNguon).toBe('Q10:WYG_010-33b..34a+62a..63a');
       expect(result.ngayDanSu).toBe(iso);
       expect(result.lyDoLoTrinhSauDangBiChan).toContain('KY_CHUYEN_BIET_GAP_DUC_VAN_KY');
       expect(result.nhanToKyChuyenBietTrungNgay).toContain(factor);

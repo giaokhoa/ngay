@@ -6,6 +6,10 @@ import { layChungCuNguonQ11TheoNgay } from '../api/book';
 import type { VetKyKhongHoaGiaiQ10Api } from '../api/q10-scoped-nonwaivable-ji';
 import type { BinhHoiQ10Api } from '../api/q10-ping-hai-month';
 import {
+  kiemTraKyChuyenBietBoSungQ10TheoViec,
+  type VetChuyenKyKhacQ10Api,
+} from '../api/q10-other-nonwaivable-ji';
+import {
   kiemTraLoaiTruSauDangQ10TheoViec,
   type LoaiTruSauDangTheoViecQ10Api,
 } from '../api/q10-six-grade-exclusion';
@@ -33,6 +37,51 @@ import type {
   ThuTuMauThuongQ10Api,
   PhuChuThoVuongNguyetBieuApi,
 } from '../api/book';
+
+/** Extra original Q10 specialised Ji not waived by Đức/Hợp/Xá/Nguyện. */
+export function ChungCuKyKhongHoaGiaiBoSungQ10TheoViec({
+  chungCu,
+  maMucNguon,
+}: {
+  chungCu: readonly VetChuyenKyKhacQ10Api[] | undefined;
+  maMucNguon: string;
+}) {
+  if (chungCu === undefined) return null;
+  if (!kiemTraKyChuyenBietBoSungQ10TheoViec(chungCu, maMucNguon))
+    return <p role="alert">Chứng thư Quyển 10 sai phạm vi Chuyên Kị gốc.</p>;
+  const matched = chungCu.filter((x) => x.ketQuaMenhDeQ11 === 'KHOP_DIEU_KIEN');
+  if (!matched.length) return null;
+  return (
+    <section
+      className="lk-whole-source-q11"
+      aria-label="Kị chuyên biệt khác trong Quyển 10 theo việc"
+    >
+      <strong>Q10 — Chuyên Kị gốc không tự hóa giải chỉ vì gặp Đức/Hợp</strong>
+      <p>Đối chiếu trực tiếp Việt Tập I tr.821–822; Hán WYG_010-62a–63a và đúng mục Q11.</p>
+      <ul>
+        {matched.map((row) => (
+          <li key={row.maMucNguonQ11 + ':' + row.nhanToKy}>
+            <span lang="zh-Hant">{row.nhanToKy}</span>
+            {row.viecConHan ? (
+              <>
+                {' '}
+                — chỉ việc <span lang="zh-Hant">{row.viecConHan}</span> (vá tường), không phải lấp
+                hầm hố
+              </>
+            ) : (
+              ' — phạm vi công việc nguồn đang tra'
+            )}
+            {' · ' + row.folioHanQ10 + ' · điều kiện Kị nguồn khớp.'}
+          </li>
+        ))}
+      </ul>
+      <p>
+        Chứng thư từng nhân tố không thay thế phép cân toàn ngày Q10, không cho phép chọn hay loại
+        ngày.
+      </p>
+    </section>
+  );
+}
 
 /** Q10's six-grade route MUST NOT erase proven specialised Ji or 建/破. */
 export function ChungCuLoaiTruSauDangQ10TheoViec({
@@ -1096,6 +1145,10 @@ export function TraChungCuNguonQ11TheoNgay({
                 )}
                 <ChungCuLoaiTruSauDangQ10TheoViec
                   chungCu={ketQua.chiTietMucDaChon.loaiTruSauDangQ10TheoViec}
+                />
+                <ChungCuKyKhongHoaGiaiBoSungQ10TheoViec
+                  chungCu={ketQua.chiTietMucDaChon.kyChuyenBietBoSungQ10TheoViec}
+                  maMucNguon={ketQua.chiTietMucDaChon.maMucNguon}
                 />
                 <ChungCuKhongChuNenQ10TheoViec
                   chungCu={ketQua.chiTietMucDaChon.khongChuNenQ10TheoViec}

@@ -78,6 +78,10 @@ import {
   doiChieuBinhThangHoiQ10,
 } from './q10-ping-hai-month-balanced-source-day';
 import {
+  lapChungCuChuyenKyKhacKhongHoaGiaiQ10TheoNgay,
+  type ChungCuChuyenKyKhacQ10TheoNgay,
+} from './q10-other-nonwaivable-ji-source-day';
+import {
   type ChungCuKyKhongHoaGiaiQ10TheoNgay,
   lapChungCuKyKhongHoaGiaiQ10TheoNgay,
 } from './q10-scoped-nonwaivable-ji-source-day';
@@ -155,6 +159,8 @@ export interface BoChungCuQ10Q11TheoNgay {
   ngoaiLeGiuKyPC04PC06: Readonly<ChungCuPC04PC06NgoaiLeNguonTheoNgay>;
   /** Verified, narrow Q10 nonwaivable taboos for 7 Q11×factor edges, NOT a day verdict. */
   kyChuyenBietKhongHoaGiaiQ10: Readonly<ChungCuKyKhongHoaGiaiQ10TheoNgay>;
+  /** 32 original other Q10 special-Ji witnesses: 2 Quy-Ki + 15x2 earthwork; only §58 wall repair sub-use. */
+  kyChuyenBietBoSungQ10: Readonly<ChungCuChuyenKyKhacQ10TheoNgay>;
   /** Actual Hợi-month 平日(死神) scoped Yi/Ji precedence from Q10 (not whole-day balance). */
   binhThangHoiCanKyQ10: Readonly<ChungCuBinhThangHoiQ10>;
   /** PC18: wedding §27 to six target sections, three unresolved source exceptions. */
@@ -406,6 +412,12 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
       phamVi: 'D4_SOURCE_EVIDENCE_ONLY_NO_Q10_BALANCE_OR_DATE_VERDICT',
     }),
     binhThangHoiCanKyQ10: doiChieuBinhThangHoiQ10({
+      q10,
+      q11,
+      soLanTinhYeuToNgay: 1,
+      phamVi: 'D4_SOURCE_EVIDENCE_ONLY_NO_Q10_BALANCE_OR_DATE_VERDICT',
+    }),
+    kyChuyenBietBoSungQ10: lapChungCuChuyenKyKhacKhongHoaGiaiQ10TheoNgay({
       q10,
       q11,
       soLanTinhYeuToNgay: 1,

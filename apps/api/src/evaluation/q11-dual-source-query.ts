@@ -1,3 +1,4 @@
+import type { VetChuyenKyKhacKhongHoaGiaiQ10 } from './q10-other-nonwaivable-ji-source-day';
 import {
   xetLoaiTruSauDangQ10TheoViec,
   type LoaiTruSauDangNguonQ10TheoViec,
@@ -127,6 +128,11 @@ export interface ChungCuNguonTheoViecQ11 {
   }[];
   /** Exact same Q11 full-source certificates as date→activity view. */
   /** Q10 source-specific Kị non-waiver per matching original Q11 activity. */
+  /** 32 source-backed other non-waivable Q10 Ji; §58 limited to 補垣. */
+  kyChuyenBietBoSungTheoNgay: readonly {
+    ngayDanSu: NgayDanSu;
+    chungCu: readonly VetChuyenKyKhacKhongHoaGiaiQ10[];
+  }[];
   kyChuyenBietKhongHoaGiaiTheoNgay: readonly {
     ngayDanSu: NgayDanSu;
     chungCu: readonly VetKyGiuNguyenTheoViecQ10[];
@@ -280,6 +286,12 @@ export function traChungCuHaiChieuQ11(
           if (!congNguon) throw new Error('Mục Q11 mất cổng kiểm chứng nguồn');
           return { ngayDanSu: ngayDanSu[i]!, congNguon };
         }),
+        kyChuyenBietBoSungTheoNgay: bundles.map((bundle, i) => ({
+          ngayDanSu: ngayDanSu[i]!,
+          chungCu: bundle.kyChuyenBietBoSungQ10.cacChuyenKyTheoViec.filter(
+            (row) => row.maMucNguonQ11 === muc.maMucNguon,
+          ),
+        })),
         kyChuyenBietKhongHoaGiaiTheoNgay: bundles.map((bundle, i) => ({
           ngayDanSu: ngayDanSu[i]!,
           chungCu: bundle.kyChuyenBietKhongHoaGiaiQ10.bonNhomViecVaBayDieuKien.filter(
