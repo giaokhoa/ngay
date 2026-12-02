@@ -224,6 +224,18 @@ export function ChiTietNgay({ ngay }: { ngay: DuKienNgayLichApi }) {
   );
 }
 
+/** Only data from the current calendar month AND the current fetch attempt
+ * can leave loading state. A same-month retry must not keep showing a stale
+ * error or a stale day card while the new request is in flight.
+ */
+export function dangTaiYeuCauLichThang(
+  tai: Readonly<{ khoa: string; lanTaiLai: number }>,
+  khoa: string,
+  lanTaiLai: number,
+): boolean {
+  return tai.khoa !== khoa || tai.lanTaiLai !== lanTaiLai;
+}
+
 export function TrangLichCongKhai() {
   const { date: paramNgay } = useParams<{ date?: string }>();
   const navigate = useNavigate();
@@ -232,26 +244,33 @@ export function TrangLichCongKhai() {
   const nam = Number(ngayDangChon.slice(0, 4));
   const thang = Number(ngayDangChon.slice(5, 7));
   const khoa = `${nam}-${thang}`;
-  const [tai, setTai] = useState<{ khoa: string; data?: DuKienThangLichApi; loi?: string }>({
-    khoa: '',
-  });
+  const [tai, setTai] = useState<{
+    khoa: string;
+    lanTaiLai: number;
+    data?: DuKienThangLichApi;
+    loi?: string;
+  }>({ khoa: '', lanTaiLai: -1 });
   const [lanTaiLai, setLanTaiLai] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
     layDuKienThang(nam, thang, MUI_GIO, controller.signal)
       .then((data) => {
-        if (!controller.signal.aborted) setTai({ khoa, data });
+        if (!controller.signal.aborted) setTai({ khoa, lanTaiLai, data });
       })
       .catch((error) => {
         if (!controller.signal.aborted) {
-          setTai({ khoa, loi: error instanceof Error ? error.message : 'Không tải được lịch' });
+          setTai({
+            khoa,
+            lanTaiLai,
+            loi: error instanceof Error ? error.message : 'Không tải được lịch',
+          });
         }
       });
     return () => controller.abort();
   }, [nam, thang, khoa, lanTaiLai]);
 
-  const dangTai = tai.khoa !== khoa;
+  const dangTai = dangTaiYeuCauLichThang(tai, khoa, lanTaiLai);
   const data = !dangTai ? tai.data : undefined;
   const loi = !dangTai ? tai.loi : undefined;
   const ngayHienTai = data?.ngay.find((item) => item.ngayDanSu === ngayDangChon);

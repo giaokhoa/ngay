@@ -6,6 +6,7 @@ import {
   TrangLichCongKhai,
   TrangTraCuu,
   canChiVi,
+  dangTaiYeuCauLichThang,
   taoNgayTrongThang,
   thangKeTiep,
 } from './public-calendar-page';
@@ -47,6 +48,21 @@ describe('D3 — lịch làm điểm vào chính thay vì form ngày sinh/Q11', 
     expect(thangKeTiep(2026, 12, 1)).toEqual({ nam: 2027, thang: 1 });
     expect(thangKeTiep(2026, 11, 1)).toEqual({ nam: 2026, thang: 12 });
     expect(taoNgayTrongThang(2026, 2, 4)).toBe('2026-02-04');
+  });
+
+  it('retry cùng tháng mở ngay trạng thái đang tải, không hiện lỗi/data của lượt yêu cầu cũ', () => {
+    const daLoi = { khoa: '2026-11', lanTaiLai: 0 };
+    expect(dangTaiYeuCauLichThang(daLoi, '2026-11', 0)).toBe(false);
+    expect(dangTaiYeuCauLichThang(daLoi, '2026-11', 1)).toBe(true);
+    expect(dangTaiYeuCauLichThang({ khoa: '2026-11', lanTaiLai: 1 }, '2026-11', 1)).toBe(false);
+  });
+
+  it('chuyển tháng hoặc đảo nhanh rồi trở về vẫn cần khớp cả tháng lẫn lần request', () => {
+    const daTai = { khoa: '2028-02', lanTaiLai: 2 };
+    expect(dangTaiYeuCauLichThang(daTai, '2028-03', 2)).toBe(true);
+    expect(dangTaiYeuCauLichThang(daTai, '2028-02', 3)).toBe(true);
+    expect(dangTaiYeuCauLichThang(daTai, '2028-02', 2)).toBe(false);
+    expect(dangTaiYeuCauLichThang({ khoa: '', lanTaiLai: -1 }, '2026-11', 0)).toBe(true);
   });
 
   it('đọc đúng nhãn Can Chi thay vì phơi enum cho người dùng', () => {
