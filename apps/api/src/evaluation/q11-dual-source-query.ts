@@ -1,8 +1,9 @@
 import type { VetChuyenKyKhacKhongHoaGiaiQ10 } from './q10-other-nonwaivable-ji-source-day';
 import {
-  xetLoaiTruSauDangQ10TheoViec,
-  type LoaiTruSauDangNguonQ10TheoViec,
-} from './q10-six-grade-source-admission-day';
+  tinhNhanhSauDangGiaDinhQ10TheoNgay,
+  type PhepCanSauDangGiaDinhQ10TheoNgay,
+} from './q10-six-grade-conditional-day';
+import type { LoaiTruSauDangNguonQ10TheoViec } from './q10-six-grade-source-admission-day';
 import type {
   KetQuaKhongChuNenQ10TheoNgay,
   VetKhongChuNenQ10TheoNgay,
@@ -93,6 +94,11 @@ export interface ChungCuNguonTheoViecQ11 {
   tenHan: string;
   /** Actual Q10 restrictions for this use, preserving subactivity scope. */
   /** Executed Q10 six-grade EXCLUSION on one original work, never eligibility. */
+  /** Executed Q10 six-grade conditional 6×2 table per ORIGINAL use/day. */
+  phepCanSauDangGiaDinhQ10TheoNgay: readonly {
+    ngayDanSu: NgayDanSu;
+    chungCu: Readonly<PhepCanSauDangGiaDinhQ10TheoNgay>;
+  }[];
   loaiTruSauDangQ10TheoNgay: readonly {
     ngayDanSu: NgayDanSu;
     chungCu: Readonly<LoaiTruSauDangNguonQ10TheoViec>;
@@ -258,13 +264,20 @@ export function traChungCuHaiChieuQ11(
     trangThai: 'CHUNG_CU_TUNG_RULE_Q11_CHUA_CAN_Q10',
   }));
 
+  const giaiThichSauDang = muc
+    ? bundles.map((bundle) => tinhNhanhSauDangGiaDinhQ10TheoNgay(bundle, muc.maMucNguon))
+    : [];
   const theoViec: ChungCuNguonTheoViecQ11 | null = muc
     ? {
         maMucNguon: muc.maMucNguon,
         tenHan: muc.tenHan,
-        loaiTruSauDangQ10TheoNgay: bundles.map((bundle, i) => ({
+        phepCanSauDangGiaDinhQ10TheoNgay: giaiThichSauDang.map((row, i) => ({
           ngayDanSu: ngayDanSu[i]!,
-          chungCu: xetLoaiTruSauDangQ10TheoViec(bundle, muc.maMucNguon),
+          chungCu: row,
+        })),
+        loaiTruSauDangQ10TheoNgay: giaiThichSauDang.map((row, i) => ({
+          ngayDanSu: ngayDanSu[i]!,
+          chungCu: row.loaiTru,
         })),
         khongChuNenQ10TheoNgay: theoNgay.map((row) => ({
           ngayDanSu: row.ngayDanSu,

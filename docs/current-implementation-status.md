@@ -88,3 +88,8 @@ Khi merge thay đổi capability: cập nhật ngay **một** file status này (
 - Đã mở trực tiếp Việt Tập I in 822/PDF829 và Hán Q10 63b..64a: Hán **徃亡 氣徃亡** nhưng chỉ lá Q11 **往亡** được chứng nhận; giữ phân biệt Khí Vãng Vong. Sách xác nhận §8 thi ân phong bái **không Kị**, §§9/12 chiêu hiền/tuyên chính sự **Kị** theo Vãng Vong.
 - **§58 Thổ Phù/Địa Nang chỉ cho việc con 補垣 (vá tường), KHÔNG cho cả §58 補垣塞穴 hoặc 塞穴 (lấp hầm hố)**. Cổng sáu bậc chỉ ngăn xóa Kị đúng việc, không mượn Kị của việc khác; API và web J2/J4 giữ nguyên phạm vi. Không đổi Q10 0/31 oracle toàn ngày.
 - Bằng chứng: 365 ngày, 36 giao tiết ba IANA, SHA/nguồn Hán Q10 ghim, chống giả điều kiện và đầu ra của API một ngày/khoảng/trang; còn thiếu cân toàn bộ Q10 và bộ chọn ngày giờ.
+
+## 13. Lõi Q10 thực thi sáu bậc × Đức trên ngày dân sự Q11 (02/12/2026)
+
+- Đối chiếu Việt Tập I **in 793–794/PDF 800–801**, Hán Q10 WYG_010-33b..34a: cài **12 nhánh giả định sáu bậc × gặp/không gặp Đức**, trong đó cấp Tối hạ khi **không gặp Đức** để đúng UNKNOWN vì nguyên văn không có câu riêng. Dùng chứng thư nguyên mệnh đề Q11 của ngày/việc, loại trừ Kiến/Phá/Chuyên Kị trước phép cân, không dùng số sao làm trọng lượng. Nối ba API nguồn và giao diện J2/J4 qua **một** kernel.
+- HTTP thật: 112 ngày/việc thuộc §§19, 51, 9, 58; 93 trường hợp có bảng giả định, 19 loại trừ nguồn, 77 trọn Q11 và 35 còn UNKNOWN. **Không có ngày được xếp hạng hoặc chọn**. Chưa có oracle xác định bậc/Đức áp dụng, 0/31 Q10 oracle toàn phần không thay đổi. Xem research/q10-six-grade-conditional-on-real-day.md.

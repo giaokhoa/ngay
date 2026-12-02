@@ -1,0 +1,149 @@
+import {
+  kiemTraLoaiTruSauDangQ10TheoViec,
+  type LoaiTruSauDangTheoViecQ10Api,
+} from './q10-six-grade-exclusion';
+
+type Nghia =
+  | 'TU_NEN_KHONG_TU_KY'
+  | 'TU_NEN_LAN_TU_KY'
+  | 'TU_KY_KHONG_TU_NEN'
+  | 'MOI_VIEC_DEU_KY'
+  | 'CHUA_CO_CA_MENH_DE_RIENG_KHI_KHONG_GAP_DUC';
+type ThaoTac =
+  | 'THEO_NEN_BO_KY'
+  | 'THEO_CA_NEN_VA_KY'
+  | 'THEO_KY_BO_NEN'
+  | 'MOI_VIEC_DEU_KY'
+  | 'KHONG_CO_MENH_DE_KHONG_DUC';
+interface NhanhQ10 {
+  bac: string;
+  giaDinhGapDuc: boolean;
+  hanNguon: string;
+  nghiaQ10: Nghia;
+  thaoTacNeuDuDuKien: ThaoTac;
+  soMenhDeNenGocKhop: number;
+  soMenhDeKyGocKhop: number;
+  duocChonNhanhChoNgay: false;
+  duocPhepPhoChu: false;
+}
+
+export interface PhepCanSauDangGiaDinhQ10Api {
+  ngayDanSu: string;
+  muiGio: string;
+  maMucNguonQ11: string;
+  maNguon: 'Q10:COMMENTARY_SIX_GRADES_WYG_010-33b..34a';
+  trangViet: readonly [793, 794];
+  trangHan: readonly ['33b', '34a'];
+  soMenhDeNenNguonKhop: number;
+  soMenhDeKyNguonKhop: number;
+  soMenhDeChuaDinhNguon: number;
+  trangThaiNguonQ11:
+    'DA_CHUNG_MINH_TOAN_BO_MENH_DE_NGUON_THEO_NGAY' | 'CHUA_DU_CHUNG_CU_TOAN_BO_MENH_DE_Q11';
+  loaiTru: LoaiTruSauDangTheoViecQ10Api;
+  trangThaiPhepCan:
+    | 'KHONG_THU_DUONG_SAU_DANG_DO_LOAI_TRU_NGUON'
+    | 'CHI_MO_PHONG_DIEU_KIEN_DO_CHUA_XAC_DINH_DANG_VA_DUC';
+  cacNhanhGiaDinh: readonly NhanhQ10[];
+  daXacDinhDangThucTe: false;
+  daXacDinhDucApDung: false;
+  duocPhepPhoChu: false;
+  duocKetLuanNgay: false;
+}
+
+const SOURCE_ROWS = [
+  ['THUONG_GI_THANG_HUNG', '其上吉足勝凶從宜不從忌', 'TU_NEN_KHONG_TU_KY', 'TU_NEN_KHONG_TU_KY'],
+  [
+    'THUONG_THU_GI_DU_SUC_CHONG_HUNG',
+    '上次吉足抵凶遇德從宜不從忌不遇從宜亦從忌',
+    'TU_NEN_KHONG_TU_KY',
+    'TU_NEN_LAN_TU_KY',
+  ],
+  [
+    'TRUNG_GI_KHONG_DU_SUC_CHONG_HUNG',
+    '中等吉不抵凶遇德則吉勝從宜不從忌不遇從忌不從宜',
+    'TU_NEN_KHONG_TU_KY',
+    'TU_KY_KHONG_TU_NEN',
+  ],
+  [
+    'TRUNG_THU_HUNG_THANG_GI',
+    '中次凶勝於吉遇德始相抵從宜亦從忌不遇從忌不從宜',
+    'TU_NEN_LAN_TU_KY',
+    'TU_KY_KHONG_TU_NEN',
+  ],
+  [
+    'HA_HUNG_LAI_GAP_HUNG',
+    '其下凶又逢凶遇德從忌不從宜不遇諸事皆忌',
+    'TU_KY_KHONG_TU_NEN',
+    'MOI_VIEC_DEU_KY',
+  ],
+  [
+    'HA_NHAT_HUNG_CHONG_DAI_HUNG',
+    '最下凶叠大凶遇德仍諸事皆忌',
+    'MOI_VIEC_DEU_KY',
+    'CHUA_CO_CA_MENH_DE_RIENG_KHI_KHONG_GAP_DUC',
+  ],
+] as const;
+const MEANING: Record<Nghia, ThaoTac> = {
+  TU_NEN_KHONG_TU_KY: 'THEO_NEN_BO_KY',
+  TU_NEN_LAN_TU_KY: 'THEO_CA_NEN_VA_KY',
+  TU_KY_KHONG_TU_NEN: 'THEO_KY_BO_NEN',
+  MOI_VIEC_DEU_KY: 'MOI_VIEC_DEU_KY',
+  CHUA_CO_CA_MENH_DE_RIENG_KHI_KHONG_GAP_DUC: 'KHONG_CO_MENH_DE_KHONG_DUC',
+};
+
+export function kiemTraPhepCanSauDangGiaDinhQ10TheoViec(
+  row: PhepCanSauDangGiaDinhQ10Api,
+  ngayDanSu: string,
+  muiGio: string,
+  maMucNguonQ11: string,
+): boolean {
+  if (
+    !row ||
+    row.ngayDanSu !== ngayDanSu ||
+    row.muiGio !== muiGio ||
+    row.maMucNguonQ11 !== maMucNguonQ11 ||
+    row.maNguon !== 'Q10:COMMENTARY_SIX_GRADES_WYG_010-33b..34a' ||
+    !Array.isArray(row.trangViet) ||
+    row.trangViet.join(',') !== '793,794' ||
+    !Array.isArray(row.trangHan) ||
+    row.trangHan.join(',') !== '33b,34a' ||
+    [row.soMenhDeNenNguonKhop, row.soMenhDeKyNguonKhop, row.soMenhDeChuaDinhNguon].some(
+      (x) => !Number.isInteger(x) || x < 0,
+    ) ||
+    row.trangThaiNguonQ11 !==
+      (row.soMenhDeChuaDinhNguon === 0
+        ? 'DA_CHUNG_MINH_TOAN_BO_MENH_DE_NGUON_THEO_NGAY'
+        : 'CHUA_DU_CHUNG_CU_TOAN_BO_MENH_DE_Q11') ||
+    !kiemTraLoaiTruSauDangQ10TheoViec(row.loaiTru, ngayDanSu, muiGio, maMucNguonQ11) ||
+    row.daXacDinhDangThucTe !== false ||
+    row.daXacDinhDucApDung !== false ||
+    row.duocPhepPhoChu !== false ||
+    row.duocKetLuanNgay !== false ||
+    !Array.isArray(row.cacNhanhGiaDinh)
+  )
+    return false;
+  const blocked = row.loaiTru.trangThai === 'DA_CHUNG_MINH_NGOAI_DUONG_CAN_SAU_DANG';
+  if (
+    row.trangThaiPhepCan !==
+      (blocked
+        ? 'KHONG_THU_DUONG_SAU_DANG_DO_LOAI_TRU_NGUON'
+        : 'CHI_MO_PHONG_DIEU_KIEN_DO_CHUA_XAC_DINH_DANG_VA_DUC') ||
+    row.cacNhanhGiaDinh.length !== (blocked ? 0 : 12)
+  )
+    return false;
+  return row.cacNhanhGiaDinh.every((x, i) => {
+    const s = SOURCE_ROWS[Math.floor(i / 2)]!;
+    const meaning = s[i % 2 === 0 ? 2 : 3];
+    return (
+      x.bac === s[0] &&
+      x.hanNguon === s[1] &&
+      x.giaDinhGapDuc === (i % 2 === 0) &&
+      x.nghiaQ10 === meaning &&
+      x.thaoTacNeuDuDuKien === MEANING[meaning] &&
+      x.soMenhDeNenGocKhop === row.soMenhDeNenNguonKhop &&
+      x.soMenhDeKyGocKhop === row.soMenhDeKyNguonKhop &&
+      x.duocChonNhanhChoNgay === false &&
+      x.duocPhepPhoChu === false
+    );
+  });
+}

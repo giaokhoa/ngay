@@ -10,6 +10,10 @@ import {
   type VetChuyenKyKhacQ10Api,
 } from '../api/q10-other-nonwaivable-ji';
 import {
+  kiemTraPhepCanSauDangGiaDinhQ10TheoViec,
+  type PhepCanSauDangGiaDinhQ10Api,
+} from '../api/q10-six-grade-conditional';
+import {
   kiemTraLoaiTruSauDangQ10TheoViec,
   type LoaiTruSauDangTheoViecQ10Api,
 } from '../api/q10-six-grade-exclusion';
@@ -79,6 +83,92 @@ export function ChungCuKyKhongHoaGiaiBoSungQ10TheoViec({
         Chứng thư từng nhân tố không thay thế phép cân toàn ngày Q10, không cho phép chọn hay loại
         ngày.
       </p>
+    </section>
+  );
+}
+
+/** Execute the ORIGINAL Q10 6×2 operator with ORIGINAL Q11 matched clauses.
+ * A hypothetical source branch is never the actual grade or an auspicious date.
+ */
+export function ChungCuPhepCanSauDangQ10TheoViec({
+  chungCu,
+}: {
+  chungCu: PhepCanSauDangGiaDinhQ10Api | undefined;
+}) {
+  if (!chungCu) return null;
+  if (
+    !kiemTraPhepCanSauDangGiaDinhQ10TheoViec(
+      chungCu,
+      chungCu.ngayDanSu,
+      chungCu.muiGio,
+      chungCu.maMucNguonQ11,
+    )
+  )
+    return <p role="alert">Phép cân sáu bậc Q10 thiếu chứng thư nguồn hoặc giả quyền phô chú.</p>;
+
+  const name: Record<string, string> = {
+    THUONG_GI_THANG_HUNG: 'Thượng: cát thắng hung',
+    THUONG_THU_GI_DU_SUC_CHONG_HUNG: 'Thượng thứ: cát đủ chống hung',
+    TRUNG_GI_KHONG_DU_SUC_CHONG_HUNG: 'Trung: cát chưa chống hung',
+    TRUNG_THU_HUNG_THANG_GI: 'Trung thứ: hung thắng cát',
+    HA_HUNG_LAI_GAP_HUNG: 'Hạ: hung lại gặp hung',
+    HA_NHAT_HUNG_CHONG_DAI_HUNG: 'Tối hạ: hung chồng đại hung',
+  };
+  const operation: Record<string, string> = {
+    THEO_NEN_BO_KY: 'Theo Nên, không theo Kị',
+    THEO_CA_NEN_VA_KY: 'Theo cả Nên và Kị',
+    THEO_KY_BO_NEN: 'Theo Kị, không theo Nên',
+    MOI_VIEC_DEU_KY: 'Mọi việc đều Kị (nếu đúng cấp giả định)',
+    KHONG_CO_MENH_DE_KHONG_DUC: 'Sách không nêu nhánh không gặp Đức',
+  };
+  const blocked = chungCu.cacNhanhGiaDinh.length === 0;
+  return (
+    <section className="lk-whole-source-q11" aria-label="Q10 sáu bậc nguồn theo ngày và việc">
+      <strong>Q10 — phép cân sáu bậc đối chiếu đúng ngày và việc</strong>
+      <p>
+        Việt Tập I in tr.793–794; Hán WYG_010-33b–34a. Mệnh đề Q11 Nên gốc khớp:{' '}
+        {chungCu.soMenhDeNenNguonKhop}; Kị gốc khớp: {chungCu.soMenhDeKyNguonKhop}; chưa xác minh:{' '}
+        {chungCu.soMenhDeChuaDinhNguon}.
+      </p>
+      {blocked ? (
+        <p>
+          Ngày hoặc đúng công việc đã thuộc diện loại trừ phép cân sáu bậc chung. Không tính các
+          nhánh giả định để xóa Kị nguồn riêng.
+        </p>
+      ) : (
+        <details>
+          <summary>
+            Đối chiếu 6 bậc × gặp/không gặp Đức (chỉ là giả định, không xếp bậc ngày)
+          </summary>
+          <p>
+            Chưa có chứng thư xác định ngày thuộc bậc nào và có gặp Đức áp dụng hay không. Kết quả
+            này KHÔNG phải Nên/Kị đã phô chú hay ngày được chọn.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Bậc Q10 giả định</th>
+                <th>Giả định gặp Đức</th>
+                <th>Giả định không gặp Đức</th>
+              </tr>
+            </thead>
+            <tbody>
+              {Array.from({ length: 6 }, (_, i) => {
+                const yes = chungCu.cacNhanhGiaDinh[i * 2]!;
+                const no = chungCu.cacNhanhGiaDinh[i * 2 + 1]!;
+                return (
+                  <tr key={yes.bac}>
+                    <th scope="row">{name[yes.bac]}</th>
+                    <td>{operation[yes.thaoTacNeuDuDuKien]}</td>
+                    <td>{operation[no.thaoTacNeuDuDuKien]}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </details>
+      )}
+      <p>Chưa thể kết luận hay chọn ngày từ bảng điều kiện này.</p>
     </section>
   );
 }
@@ -1145,6 +1235,9 @@ export function TraChungCuNguonQ11TheoNgay({
                 )}
                 <ChungCuLoaiTruSauDangQ10TheoViec
                   chungCu={ketQua.chiTietMucDaChon.loaiTruSauDangQ10TheoViec}
+                />
+                <ChungCuPhepCanSauDangQ10TheoViec
+                  chungCu={ketQua.chiTietMucDaChon.phepCanSauDangGiaDinhQ10TheoViec}
                 />
                 <ChungCuKyKhongHoaGiaiBoSungQ10TheoViec
                   chungCu={ketQua.chiTietMucDaChon.kyChuyenBietBoSungQ10TheoViec}

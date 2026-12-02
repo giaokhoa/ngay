@@ -1,0 +1,165 @@
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+import {
+  kiemTraPhepCanSauDangGiaDinhQ10TheoViec,
+  type PhepCanSauDangGiaDinhQ10Api,
+} from './q10-six-grade-conditional';
+import { ChungCuPhepCanSauDangQ10TheoViec } from '../components/q11-day-source-explorer';
+
+const labels = [
+  ['THUONG_GI_THANG_HUNG', '其上吉足勝凶從宜不從忌', 'TU_NEN_KHONG_TU_KY', 'TU_NEN_KHONG_TU_KY'],
+  [
+    'THUONG_THU_GI_DU_SUC_CHONG_HUNG',
+    '上次吉足抵凶遇德從宜不從忌不遇從宜亦從忌',
+    'TU_NEN_KHONG_TU_KY',
+    'TU_NEN_LAN_TU_KY',
+  ],
+  [
+    'TRUNG_GI_KHONG_DU_SUC_CHONG_HUNG',
+    '中等吉不抵凶遇德則吉勝從宜不從忌不遇從忌不從宜',
+    'TU_NEN_KHONG_TU_KY',
+    'TU_KY_KHONG_TU_NEN',
+  ],
+  [
+    'TRUNG_THU_HUNG_THANG_GI',
+    '中次凶勝於吉遇德始相抵從宜亦從忌不遇從忌不從宜',
+    'TU_NEN_LAN_TU_KY',
+    'TU_KY_KHONG_TU_NEN',
+  ],
+  [
+    'HA_HUNG_LAI_GAP_HUNG',
+    '其下凶又逢凶遇德從忌不從宜不遇諸事皆忌',
+    'TU_KY_KHONG_TU_NEN',
+    'MOI_VIEC_DEU_KY',
+  ],
+  [
+    'HA_NHAT_HUNG_CHONG_DAI_HUNG',
+    '最下凶叠大凶遇德仍諸事皆忌',
+    'MOI_VIEC_DEU_KY',
+    'CHUA_CO_CA_MENH_DE_RIENG_KHI_KHONG_GAP_DUC',
+  ],
+] as const;
+const translate: Readonly<Record<string, string>> = {
+  TU_NEN_KHONG_TU_KY: 'THEO_NEN_BO_KY',
+  TU_NEN_LAN_TU_KY: 'THEO_CA_NEN_VA_KY',
+  TU_KY_KHONG_TU_NEN: 'THEO_KY_BO_NEN',
+  MOI_VIEC_DEU_KY: 'MOI_VIEC_DEU_KY',
+  CHUA_CO_CA_MENH_DE_RIENG_KHI_KHONG_GAP_DUC: 'KHONG_CO_MENH_DE_KHONG_DUC',
+};
+const day = '2026-11-29',
+  zone = 'Asia/Ho_Chi_Minh',
+  id = 'Q11:SECTION_51';
+const valid: PhepCanSauDangGiaDinhQ10Api = {
+  ngayDanSu: day,
+  muiGio: zone,
+  maMucNguonQ11: id,
+  maNguon: 'Q10:COMMENTARY_SIX_GRADES_WYG_010-33b..34a',
+  trangViet: [793, 794],
+  trangHan: ['33b', '34a'],
+  soMenhDeNenNguonKhop: 1,
+  soMenhDeKyNguonKhop: 2,
+  soMenhDeChuaDinhNguon: 0,
+  trangThaiNguonQ11: 'DA_CHUNG_MINH_TOAN_BO_MENH_DE_NGUON_THEO_NGAY',
+  loaiTru: {
+    maNguon: 'Q10:WYG_010-33b..34a+62a..64a',
+    ngayDanSu: day,
+    muiGio: zone,
+    maMucNguonQ11: id,
+    lyDoLoTrinhSauDangBiChan: [],
+    nhanToKyChuyenBietTrungNgay: [],
+    chuyenKyChiViecCon: [],
+    trangThai: 'CHUA_DU_CHUNG_CU_DUOC_DUNG_SAU_DANG',
+    duocPhepDungSauDang: false,
+    duocPhepBoKyChuyenBiet: false,
+    duocKetLuanNgay: false,
+  },
+  trangThaiPhepCan: 'CHI_MO_PHONG_DIEU_KIEN_DO_CHUA_XAC_DINH_DANG_VA_DUC',
+  cacNhanhGiaDinh: labels.flatMap(([bac, han, a, b]) =>
+    [a, b].map((meaning, i) => ({
+      bac,
+      hanNguon: han,
+      giaDinhGapDuc: i === 0,
+      nghiaQ10: meaning,
+      thaoTacNeuDuDuKien: translate[meaning] as 'THEO_NEN_BO_KY',
+      soMenhDeNenGocKhop: 1,
+      soMenhDeKyGocKhop: 2,
+      duocChonNhanhChoNgay: false as const,
+      duocPhepPhoChu: false as const,
+    })),
+  ),
+  daXacDinhDangThucTe: false,
+  daXacDinhDucApDung: false,
+  duocPhepPhoChu: false,
+  duocKetLuanNgay: false,
+};
+const check = (x: PhepCanSauDangGiaDinhQ10Api) =>
+  kiemTraPhepCanSauDangGiaDinhQ10TheoViec(x, day, zone, id);
+
+describe('Q10 6×2 conditional original interpretation on real day and Q11 source', () => {
+  it('renders all six semantic cases without claiming actual grade, auspicious date, or final calendar', () => {
+    expect(check(valid)).toBe(true);
+    const html = renderToStaticMarkup(<ChungCuPhepCanSauDangQ10TheoViec chungCu={valid} />);
+    expect(html).toContain('Thượng: cát thắng hung');
+    expect(html).toContain('Tối hạ: hung chồng đại hung');
+    expect(html).toContain('Giả định gặp Đức');
+    expect(html).toContain('Theo cả Nên và Kị');
+    expect(html).toContain('Sách không nêu nhánh không gặp Đức');
+    expect(html).toContain('Chưa có chứng thư xác định ngày thuộc bậc nào');
+    expect(html).not.toContain('Đã chọn ngày');
+  });
+  it('a Kiến/Phá source exclusion suppresses 12 hypothetical outputs without a day-level veto', () => {
+    const excluded: PhepCanSauDangGiaDinhQ10Api = {
+      ...valid,
+      loaiTru: {
+        ...valid.loaiTru,
+        lyDoLoTrinhSauDangBiChan: ['NGAY_KIEN_PHA_NGOAI_SAU_DANG'],
+        trangThai: 'DA_CHUNG_MINH_NGOAI_DUONG_CAN_SAU_DANG',
+      },
+      trangThaiPhepCan: 'KHONG_THU_DUONG_SAU_DANG_DO_LOAI_TRU_NGUON',
+      cacNhanhGiaDinh: [],
+    };
+    expect(check(excluded)).toBe(true);
+    const html = renderToStaticMarkup(<ChungCuPhepCanSauDangQ10TheoViec chungCu={excluded} />);
+    expect(html).toContain('thuộc diện loại trừ');
+    expect(html).not.toContain('Giả định gặp Đức');
+  });
+  it('source UNKNOWN still remains unknown; no branch can be announced as the actual grade', () => {
+    const unknown: PhepCanSauDangGiaDinhQ10Api = {
+      ...valid,
+      soMenhDeChuaDinhNguon: 3,
+      trangThaiNguonQ11: 'CHUA_DU_CHUNG_CU_TOAN_BO_MENH_DE_Q11',
+    };
+    expect(check(unknown)).toBe(true);
+    expect(renderToStaticMarkup(<ChungCuPhepCanSauDangQ10TheoViec chungCu={unknown} />)).toContain(
+      'chưa xác minh: 3',
+    );
+  });
+  it('rejects fake source text, swapped grade, forged reality, changed day/use/zone and truncated branches', () => {
+    for (const fake of [
+      { ...valid, daXacDinhDangThucTe: true as false },
+      { ...valid, daXacDinhDucApDung: true as false },
+      { ...valid, duocPhepPhoChu: true as false },
+      { ...valid, duocKetLuanNgay: true as false },
+      { ...valid, maMucNguonQ11: 'Q11:SECTION_19' },
+      { ...valid, trangHan: ['34a', '33b'] as unknown as readonly ['33b', '34a'] },
+      { ...valid, cacNhanhGiaDinh: valid.cacNhanhGiaDinh.slice(0, 10) },
+      {
+        ...valid,
+        cacNhanhGiaDinh: valid.cacNhanhGiaDinh.map((x, i) =>
+          i === 11 ? { ...x, nghiaQ10: 'TU_NEN_KHONG_TU_KY' as const } : x,
+        ),
+      },
+      {
+        ...valid,
+        cacNhanhGiaDinh: valid.cacNhanhGiaDinh.map((x, i) =>
+          i === 0 ? { ...x, duocPhepPhoChu: true as false } : x,
+        ),
+      },
+    ]) {
+      expect(check(fake)).toBe(false);
+      expect(renderToStaticMarkup(<ChungCuPhepCanSauDangQ10TheoViec chungCu={fake} />)).toContain(
+        'giả quyền phô chú',
+      );
+    }
+  });
+});

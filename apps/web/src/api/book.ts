@@ -4,6 +4,10 @@ import {
   type VetChuyenKyKhacQ10Api,
 } from './q10-other-nonwaivable-ji';
 import {
+  kiemTraPhepCanSauDangGiaDinhQ10TheoViec,
+  type PhepCanSauDangGiaDinhQ10Api,
+} from './q10-six-grade-conditional';
+import {
   kiemTraLoaiTruSauDangQ10TheoViec,
   type LoaiTruSauDangTheoViecQ10Api,
 } from './q10-six-grade-exclusion';
@@ -1567,6 +1571,7 @@ export interface ChungCuNgayQ11Api {
         /** Q10 actual source-backed no-Yi by original use/subuse, never a day Ji. */
         khongChuNenQ10TheoViec?: readonly VetKhongChuNenQ10Api[];
         loaiTruSauDangQ10TheoViec?: LoaiTruSauDangTheoViecQ10Api;
+        phepCanSauDangGiaDinhQ10TheoViec?: PhepCanSauDangGiaDinhQ10Api;
         kyChuyenBietBoSungQ10TheoViec?: readonly VetChuyenKyKhacQ10Api[];
         kyChuyenBietKhongHoaGiaiQ10?: readonly VetKyKhongHoaGiaiQ10Api[];
         canBinhThangHoiQ10?: CanBinhHoiTheoViecApi;
@@ -3015,6 +3020,17 @@ export async function layChungCuNguonQ11TheoNgay(
     (result.chiTietMucDaChon?.kyChuyenBietBoSungQ10TheoViec !== undefined &&
       !kiemTraKyChuyenBietBoSungQ10TheoViec(
         result.chiTietMucDaChon.kyChuyenBietBoSungQ10TheoViec,
+        result.chiTietMucDaChon.maMucNguon,
+      )) ||
+    (result.chiTietMucDaChon?.phepCanSauDangGiaDinhQ10TheoViec !== undefined &&
+      result.chiTietMucDaChon.loaiTruSauDangQ10TheoViec !== undefined &&
+      JSON.stringify(result.chiTietMucDaChon.phepCanSauDangGiaDinhQ10TheoViec.loaiTru) !==
+        JSON.stringify(result.chiTietMucDaChon.loaiTruSauDangQ10TheoViec)) ||
+    (result.chiTietMucDaChon?.phepCanSauDangGiaDinhQ10TheoViec !== undefined &&
+      !kiemTraPhepCanSauDangGiaDinhQ10TheoViec(
+        result.chiTietMucDaChon.phepCanSauDangGiaDinhQ10TheoViec,
+        ngayDanSu,
+        muiGio,
         result.chiTietMucDaChon.maMucNguon,
       )) ||
     (result.chiTietMucDaChon?.loaiTruSauDangQ10TheoViec !== undefined &&

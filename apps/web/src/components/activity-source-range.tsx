@@ -327,6 +327,12 @@ export function TraChungCuTheoViecTrongKhoang() {
                     .{' Chưa kết luận tốt/xấu.'}
                   </span>
                 )}
+                {row.chungCuNguon.phepCanSauDangGiaDinhQ10TheoViec?.trangThaiPhepCan ===
+                  'CHI_MO_PHONG_DIEU_KIEN_DO_CHUA_XAC_DINH_DANG_VA_DUC' && (
+                  <span>
+                    {' · Q10: Đã đối chiếu 12 nhánh giả định sáu bậc×Đức; chưa biết bậc thực.'}
+                  </span>
+                )}
                 {row.chungCuNguon.kyChuyenBietBoSungQ10TheoViec
                   ?.filter((r) => r.ketQuaMenhDeQ11 === 'KHOP_DIEU_KIEN')
                   .map((r) => (
@@ -400,6 +406,10 @@ export function TraChungCuTheoViecTrongKhoang() {
                       : ' do Kiến/Phá'}
                     .{' Không phải kết luận ngày xấu.'}
                   </span>
+                )}
+                {row.phepCanSauDangGiaDinhQ10TheoViec?.trangThaiPhepCan ===
+                  'CHI_MO_PHONG_DIEU_KIEN_DO_CHUA_XAC_DINH_DANG_VA_DUC' && (
+                  <span>{' · Q10: Đã đối chiếu 12 nhánh giả định sáu bậc×Đức; chưa xếp bậc.'}</span>
                 )}
                 {row.kyChuyenBietBoSungQ10TheoViec
                   ?.filter((r) => r.ketQuaMenhDeQ11 === 'KHOP_DIEU_KIEN')

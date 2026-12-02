@@ -1,0 +1,179 @@
+import type { BoChungCuQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
+import {
+  lapChungCuSauDangNguonQ10,
+  type BacCanCatHungNguonQ10,
+  type NghiaChuNguonQ10,
+} from './q10-six-grade-original-balance-source';
+import {
+  xetLoaiTruSauDangQ10TheoViec,
+  type LoaiTruSauDangNguonQ10TheoViec,
+} from './q10-six-grade-source-admission-day';
+
+/**
+ * Q10 Hán WYG_010-33b..34a / Việt T1 p793–794.
+ * Execute the ORIGINAL 6 × 遇德/不遇 branches against a real civil day's
+ * ORIGINAL Q11 source certificate, but NEVER claim an actual grade,
+ * day-specific virtue, final annotation, or recommended date.
+ */
+export interface NhanhCanSauDangGiaDinhQ10 {
+  bac: BacCanCatHungNguonQ10;
+  giaDinhGapDuc: boolean;
+  hanNguon: string;
+  nghiaQ10: NghiaChuNguonQ10;
+  thaoTacNeuDuDuKien:
+    | 'THEO_NEN_BO_KY'
+    | 'THEO_CA_NEN_VA_KY'
+    | 'THEO_KY_BO_NEN'
+    | 'MOI_VIEC_DEU_KY'
+    | 'KHONG_CO_MENH_DE_KHONG_DUC';
+  soMenhDeNenGocKhop: number;
+  soMenhDeKyGocKhop: number;
+  duocChonNhanhChoNgay: false;
+  duocPhepPhoChu: false;
+}
+
+export interface PhepCanSauDangGiaDinhQ10TheoNgay {
+  ngayDanSu: string;
+  muiGio: string;
+  maMucNguonQ11: string;
+  maNguon: 'Q10:COMMENTARY_SIX_GRADES_WYG_010-33b..34a';
+  trangViet: readonly [793, 794];
+  trangHan: readonly ['33b', '34a'];
+  soMenhDeNenNguonKhop: number;
+  soMenhDeKyNguonKhop: number;
+  soMenhDeChuaDinhNguon: number;
+  trangThaiNguonQ11:
+    'DA_CHUNG_MINH_TOAN_BO_MENH_DE_NGUON_THEO_NGAY' | 'CHUA_DU_CHUNG_CU_TOAN_BO_MENH_DE_Q11';
+  loaiTru: Readonly<LoaiTruSauDangNguonQ10TheoViec>;
+  trangThaiPhepCan:
+    | 'KHONG_THU_DUONG_SAU_DANG_DO_LOAI_TRU_NGUON'
+    | 'CHI_MO_PHONG_DIEU_KIEN_DO_CHUA_XAC_DINH_DANG_VA_DUC';
+  cacNhanhGiaDinh: readonly NhanhCanSauDangGiaDinhQ10[];
+  daXacDinhDangThucTe: false;
+  daXacDinhDucApDung: false;
+  duocPhepPhoChu: false;
+  duocKetLuanNgay: false;
+}
+
+const DICH_PHEP_CAN: Readonly<
+  Record<NghiaChuNguonQ10, NhanhCanSauDangGiaDinhQ10['thaoTacNeuDuDuKien']>
+> = Object.freeze({
+  TU_NEN_KHONG_TU_KY: 'THEO_NEN_BO_KY',
+  TU_NEN_LAN_TU_KY: 'THEO_CA_NEN_VA_KY',
+  TU_KY_KHONG_TU_NEN: 'THEO_KY_BO_NEN',
+  MOI_VIEC_DEU_KY: 'MOI_VIEC_DEU_KY',
+  CHUA_CO_CA_MENH_DE_RIENG_KHI_KHONG_GAP_DUC: 'KHONG_CO_MENH_DE_KHONG_DUC',
+});
+
+const THU_TU_SAU_DANG = [
+  'THUONG_GI_THANG_HUNG',
+  'THUONG_THU_GI_DU_SUC_CHONG_HUNG',
+  'TRUNG_GI_KHONG_DU_SUC_CHONG_HUNG',
+  'TRUNG_THU_HUNG_THANG_GI',
+  'HA_HUNG_LAI_GAP_HUNG',
+  'HA_NHAT_HUNG_CHONG_DAI_HUNG',
+] as const;
+
+/** No second calendar or factor pass; same day→use / use→day bundle. */
+export function tinhNhanhSauDangGiaDinhQ10TheoNgay(
+  b: Readonly<
+    Pick<
+      BoChungCuQ10Q11TheoNgay,
+      | 'q10'
+      | 'q11'
+      | 'phamVi'
+      | 'soLanTinhYeuToNgay'
+      | 'nguonSauKhoanConLaiQ10'
+      | 'kyChuyenBietKhongHoaGiaiQ10'
+      | 'kyChuyenBietBoSungQ10'
+    >
+  >,
+  maMucNguonQ11: string,
+): Readonly<PhepCanSauDangGiaDinhQ10TheoNgay> {
+  const loaiTru = xetLoaiTruSauDangQ10TheoViec(b, maMucNguonQ11);
+  const source = b.nguonSauKhoanConLaiQ10.pc01.sauDangLoiDanNguon;
+  // Validate the ENTIRE original 6-grade source matrix even on a day
+  // excluded by 建/破/專忌; the shortcut must not bypass source identity.
+  if (JSON.stringify(source) !== JSON.stringify(lapChungCuSauDangNguonQ10())) {
+    throw new Error('Q10 sáu đẳng: sai chữ nguồn hoặc thứ tự sáu cấp Q10 gốc');
+  }
+  const cert = b.q11.theoMuc.find((r) => r.maMucNguon === maMucNguonQ11)?.chungNhanTronMenhDeNguon;
+  if (
+    !cert ||
+    !cert.daKhoaVanBanHaiChungBan ||
+    cert.duocKetLuanNgay !== false ||
+    cert.maMucNguon !== maMucNguonQ11 ||
+    source.cauNguonNghiepVu.length !== 6 ||
+    source.maNguon !== 'Q10:COMMENTARY_SIX_GRADES_WYG_010-33b..34a' ||
+    source.ketQuaPhanDangTrongNgay !== 'CHUA_CO_ORACLE_XAC_DINH_MOT_TRONG_SAU_DANG' ||
+    source.ketQuaDucNgayTheoNguon !== 'CHUA_CO_ORACLE_DUC_AP_DUNG_CHO_SAU_DANG' ||
+    source.duocKetLuanNgay !== false ||
+    [...cert.cacMenhDeNen, ...cert.cacMenhDeKy].some(
+      (r) =>
+        !['KHOP_DIEU_KIEN', 'KHONG_KHOP_DIEU_KIEN', 'CHUA_DU_CHUNG_CU'].includes(r.ketQuaDieuKien),
+    )
+  )
+    throw new Error('Q10 sáu đẳng: sai nguồn gốc Q11 hoặc giả phân đẳng, Đức');
+
+  const unknown = [...cert.cacMenhDeNen, ...cert.cacMenhDeKy].filter(
+    (r) => r.ketQuaDieuKien === 'CHUA_DU_CHUNG_CU',
+  ).length;
+  if (
+    cert.daKhoaToanBoMucQ11TrongNgay !== (unknown === 0) ||
+    (cert.trangThai === 'DA_KHOA_MENH_DE_TRONG_NGAY') !== (unknown === 0)
+  )
+    throw new Error('Q10 sáu đẳng: giả trọn mệnh đề Q11');
+
+  const yi = cert.cacMenhDeNen.filter((r) => r.ketQuaDieuKien === 'KHOP_DIEU_KIEN').length;
+  const ji = cert.cacMenhDeKy.filter((r) => r.ketQuaDieuKien === 'KHOP_DIEU_KIEN').length;
+  const blocked = loaiTru.trangThai === 'DA_CHUNG_MINH_NGOAI_DUONG_CAN_SAU_DANG';
+  const branches: NhanhCanSauDangGiaDinhQ10[] = [];
+  if (!blocked)
+    for (const [i, row] of source.cauNguonNghiepVu.entries()) {
+      if (
+        row.bac !== THU_TU_SAU_DANG[i] ||
+        row.duocPhepGanDangChoNgay !== false ||
+        row.duocPhepPhoChu !== false
+      )
+        throw new Error('Q10 sáu đẳng: sai thứ tự sáu cấp Hán gốc');
+      for (const virtue of [true, false]) {
+        const meaning = virtue ? row.khiGapDuc : row.khiKhongGapDuc;
+        branches.push({
+          bac: row.bac,
+          giaDinhGapDuc: virtue,
+          hanNguon: row.chuHanChinhXac,
+          nghiaQ10: meaning,
+          thaoTacNeuDuDuKien: DICH_PHEP_CAN[meaning],
+          soMenhDeNenGocKhop: yi,
+          soMenhDeKyGocKhop: ji,
+          duocChonNhanhChoNgay: false,
+          duocPhepPhoChu: false,
+        });
+      }
+    }
+
+  return {
+    ngayDanSu: b.q10.ngay.ngayDanSu,
+    muiGio: b.q10.ngay.muiGio,
+    maMucNguonQ11,
+    maNguon: 'Q10:COMMENTARY_SIX_GRADES_WYG_010-33b..34a',
+    trangViet: [793, 794],
+    trangHan: ['33b', '34a'],
+    soMenhDeNenNguonKhop: yi,
+    soMenhDeKyNguonKhop: ji,
+    soMenhDeChuaDinhNguon: unknown,
+    trangThaiNguonQ11:
+      unknown === 0
+        ? 'DA_CHUNG_MINH_TOAN_BO_MENH_DE_NGUON_THEO_NGAY'
+        : 'CHUA_DU_CHUNG_CU_TOAN_BO_MENH_DE_Q11',
+    loaiTru,
+    trangThaiPhepCan: blocked
+      ? 'KHONG_THU_DUONG_SAU_DANG_DO_LOAI_TRU_NGUON'
+      : 'CHI_MO_PHONG_DIEU_KIEN_DO_CHUA_XAC_DINH_DANG_VA_DUC',
+    cacNhanhGiaDinh: branches,
+    daXacDinhDangThucTe: false,
+    daXacDinhDucApDung: false,
+    duocPhepPhoChu: false,
+    duocKetLuanNgay: false,
+  };
+}
