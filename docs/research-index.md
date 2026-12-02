@@ -36,6 +36,8 @@
 
 > **D4 Q6/Q9 上朔 — 50/60 NGÀY CHẮC CHẮN NGOÀI CẢ MƯỜI CAN NĂM:** [Q9 WYG_009-33a/b mười Can năm→mười cặp Can Chi ngày, Q6 WYG_006-70b/71a](research/d4-q6-q9-shangshuo-universal-ten-year-stem-day-pair-negative.md). Dù chưa biết mốc Can năm, mọi cặp ngày ngoài 10 cặp Hán Q9 đều phủ định điều kiện cần 上朔. Nhưng Q11 §2 vẫn có 等日, tháng 1–2 vẫn UNKNOWN về Can năm, không cấp Kị/phô chú. #390 còn OPEN.
 
+> **D4 Q10 SÁU ĐẲNG — PHẠM VI LOẠI TRỪ TRỰC KIẾN/PHÁ THEO Q4 (02/12/2026):** [Nguyên chữ Hán WYG_010-33b..34a và chứng Trực Q4](research/d4-q10-six-grade-q4-kien-pha-explicit-exclusion-day-witness.md). Ngày KHÔNG giao tiết và Trực Kiến/Phá được chứng nằm ngoài phép sáu đẳng; các Trực khác hoặc ngày đổi tháng vẫn UNKNOWN vì nguyên văn còn `等日`, `專忌`. Cùng PC01 Q10/Q11 một factor pass; không gán đẳng/ngày tốt, Q10 0/31 toàn ngày.
+
 > **D4 Q10 SÁU ĐẲNG CÁT–HUNG TỪ HÁN NGUYÊN BẢN:** [Nguồn WYG_010-33b..34a, sáu câu gốc và 12 tình huống gặp/không gặp Đức](research/d4-q10-original-six-grade-balance-source-matrix-no-day-oracle.md). Giữ riêng ngoại phạm vi Kiến/Phá/Chuyên Kị, sáu hậu quả chữ nguồn và không tự bổ sung mệnh đề không gặp Đức của đẳng cuối. Gắn vào PC01 của một Q10/Q11 day kernel, mọi ngày vẫn KHÔNG được tự gán đẳng/không phô chú; Q10 0/31 full-day.
 
 > **D4 Q12 TAM PHỤC — TRƯỚC CANH THỨ BA SAU HẠ CHÍ KHÔNG THỂ LÀ PHỤC:** [Việt T1 in870/PDF877 và Hán Q12 WYG_012-10b xác nhận nếu Hạ chí gặp Canh thì tính Canh đầu](research/d4-q12-sanfu-third-geng-earliest-onset-negative-q11-33.md). Thử ba ngày sát Hạ chí và bảo vệ một ngày trước Canh thứ ba sớm nhất; chỉ phủ định Q11 §33 trước ranh đó, còn Phục/Xã tranh chấp giữ UNKNOWN. Không chọn ngày, Q10 0/31.

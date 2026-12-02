@@ -1,3 +1,7 @@
+import { DiaChi } from '../calendar/domain/earthly-branch';
+import { ThapNhiTruc } from '../calendar/domain/twelve-officer';
+import { tinhThapNhiTruc } from '../calendar/twelve-officer';
+
 /**
  * Original Hán Q10 WYG_010-33b..34a: six grades after the author
  * EXPLICITLY EXCLUDES 建破 etc. and 專忌 days from this classification.
@@ -111,6 +115,54 @@ const CHU_SAU_DANG: readonly Readonly<
     khiKhongGapDuc: 'CHUA_CO_CA_MENH_DE_RIENG_KHI_KHONG_GAP_DUC',
   },
 ]);
+
+/**
+ * Source-only exclusion from Q10's six-grade commentary:
+ * 除建破等日條例簡易及專忌之日無庸分别外餘分為六等.
+ *
+ * A source-verified Q4 建/破 officer on an entire stable civil day is a
+ * SUFFICIENT reason to EXCLUDE the generic six-grade route. Other officers
+ * are UNKNOWN because 等日 and 專忌 may exclude additional cases. A day
+ * crossing a month-changing Jie is UNKNOWN even if noon shows 建/破.
+ * No day grade, Đức result, annotated Yi/Ji or final date is licensed.
+ */
+export interface ChungCuLoaiTruSauDangKienPhaQ10 {
+  nguonQ10: 'WYG_010-33b..34a';
+  nguonQ4: 'Q4:建除十二神';
+  trucTaiGiuaNgay: ThapNhiTruc;
+  coGiaoTietDoiChiThang: boolean;
+  ketQuaLoaiTru: 'DA_CHUNG_MINH_NGOAI_SAU_DANG_DO_KIEN_PHA' | 'CHUA_DU_CHUNG_CU';
+  vanConCacTruongHopEtcVaChuyenKy: true;
+  duocPhepGanDangChoNgay: false;
+  duocPhepPhoChu: false;
+  duocKetLuanNgay: false;
+}
+
+export function doiChieuLoaiTruKienPhaSauDangQ10(
+  chiThangTaiGiuaNgay: DiaChi,
+  chiNgay: DiaChi,
+  trucTaiGiuaNgay: ThapNhiTruc,
+  coGiaoTietDoiChiThang: boolean,
+): Readonly<ChungCuLoaiTruSauDangKienPhaQ10> {
+  if (trucTaiGiuaNgay !== tinhThapNhiTruc(chiThangTaiGiuaNgay, chiNgay)) {
+    throw new Error('Q10 sáu đẳng: Trực ngày trái công thức Q4 Kiến trừ');
+  }
+  return {
+    nguonQ10: 'WYG_010-33b..34a',
+    nguonQ4: 'Q4:建除十二神',
+    trucTaiGiuaNgay,
+    coGiaoTietDoiChiThang,
+    ketQuaLoaiTru:
+      !coGiaoTietDoiChiThang &&
+      (trucTaiGiuaNgay === ThapNhiTruc.KIEN || trucTaiGiuaNgay === ThapNhiTruc.PHA)
+        ? 'DA_CHUNG_MINH_NGOAI_SAU_DANG_DO_KIEN_PHA'
+        : 'CHUA_DU_CHUNG_CU',
+    vanConCacTruongHopEtcVaChuyenKy: true,
+    duocPhepGanDangChoNgay: false,
+    duocPhepPhoChu: false,
+    duocKetLuanNgay: false,
+  };
+}
 
 /** Book-source only. This function takes NO day, factor, virtue or grade
  * input because original Q10's actual source-weighting and exclusions
