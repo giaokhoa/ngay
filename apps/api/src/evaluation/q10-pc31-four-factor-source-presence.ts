@@ -36,6 +36,8 @@ export interface ChungCuBonYeuToQ5PC31 {
     tenGoc: string;
     folioHanQ5: string;
     trangVietQ5: number;
+    /** False in Q5's four 4-仲 months: only a direction, not a day stem. */
+    coPhepDocNgayNguonQ5: boolean;
     ketQuaDieuKien: KetQuaDieuKienNguon;
   }[];
   tinhTrangPhepDongHoi: 'CHUA_XAC_DINH_Y_NGHIA_DUC_HOP_CUNG_XA_NGUYEN_TU_Q10';
@@ -117,8 +119,16 @@ export function doiChieuBonYeuToNguonQ5ChoPC31(
       )
         throw new Error(`Q10 PC31: sai chứng thư Việt/Hán yếu tố ${k.ma}`);
     }
+    // Hán Q5 WYG_005-12b/13a and Việt Tập I printed pp398–399:
+    // 四仲之月天徳居四維故無合也. Four original cells describe
+    // directions, not a testable day-stem. Absence is NOT a Q5 Ji/Yi
+    // source-negative here; mirror Q11's coPhepDocNgay=false.
+    const coPhepDocNgayNguonQ5 =
+      k.ma !== MaYeuTo.THIEN_DUC_HOP || thien.canNgayTheoChiThang[chiThangTheoTiet] !== undefined;
+    if (!coPhepDocNgayNguonQ5 && matched.length !== 0)
+      throw new Error('Q10 PC31: unexpected day factor for directional TianDucHop');
     const ketQuaDieuKien: KetQuaDieuKienNguon =
-      coGiaoTietDoiThang !== false
+      coGiaoTietDoiThang !== false || !coPhepDocNgayNguonQ5
         ? 'CHUA_DU_CHUNG_CU'
         : matched.length === 1
           ? 'KHOP_DIEU_KIEN'
@@ -130,6 +140,7 @@ export function doiChieuBonYeuToNguonQ5ChoPC31(
       tenGoc: k.tenGoc,
       folioHanQ5: k.q5Folio,
       trangVietQ5: k.page,
+      coPhepDocNgayNguonQ5,
       ketQuaDieuKien,
     };
   });

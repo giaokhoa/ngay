@@ -86,11 +86,13 @@ const expectedCodes = [
 const snapshot = (month: DiaChi, can: ThienCan, chi: DiaChi) =>
   factory.tinh({ chiThang: month, canNgay: can, chiNgay: chi, dangThoVuong: false });
 
-function originalPredicate(month: DiaChi, can: ThienCan, chi: DiaChi): readonly boolean[] {
+function originalPredicate(month: DiaChi, can: ThienCan, chi: DiaChi): readonly (boolean | null)[] {
   const xa = THIEN_XA[month],
     nguyen = THIEN_NGUYEN[month];
   return [
-    THIEN_DUC_HOP[month] === can,
+    // Four 4-仲 directional months have no original day-stem cell:
+    // source-day status UNKNOWN (null), never a demonstrated negative.
+    THIEN_DUC_HOP[month] === undefined ? null : THIEN_DUC_HOP[month] === can,
     NGUYET_DUC_HOP[month] === can,
     xa[0] === can && xa[1] === chi,
     nguyen[0] === can && nguyen[1] === chi,
@@ -116,6 +118,7 @@ describe('D4 Q10 PC31 Q5 four god presence: independently proved operands but NO
 
   it('12 original solar-term months×60 sexagenary CanChi: 2880 independently transcribed factor operands, with 0 Q10 Ji waivers', () => {
     const counts = [0, 0, 0, 0];
+    let undefinedDirectionalDayCells = 0;
     for (const month of DIA_CHI_THEO_THU_TU)
       for (let i = 0; i < 60; i++) {
         const can = THIEN_CAN_THEO_THU_TU[i % 10]!;
@@ -129,17 +132,28 @@ describe('D4 Q10 PC31 Q5 four god presence: independently proved operands but NO
         const expected = originalPredicate(month, can, chi);
         expect(r.cacYeuTo.map((x) => x.ma)).toEqual(expectedCodes);
         expect(r.cacYeuTo.map((x) => x.ketQuaDieuKien)).toEqual(
-          expected.map((hit) => (hit ? 'KHOP_DIEU_KIEN' : 'KHONG_KHOP_DIEU_KIEN')),
+          expected.map((hit) =>
+            hit === null ? 'CHUA_DU_CHUNG_CU' : hit ? 'KHOP_DIEU_KIEN' : 'KHONG_KHOP_DIEU_KIEN',
+          ),
         );
         expect(r.cacYeuTo.map((x) => x.trangVietQ5)).toEqual([398, 400, 407, 411]);
+        expect(r.cacYeuTo.map((x) => x.coPhepDocNgayNguonQ5)).toEqual([
+          THIEN_DUC_HOP[month] !== undefined,
+          true,
+          true,
+          true,
+        ]);
         expect(r.duocXacNhanDongHoiTheoQ10).toBe(false);
         expect(r.duocBoTatCaKy).toBe(false);
         expect(r.duocKetLuanNgay).toBe(false);
         expected.forEach((hit, j) => {
-          if (hit) counts[j] = (counts[j] ?? 0) + 1;
+          if (hit === null) undefinedDirectionalDayCells++;
+          if (hit === true) counts[j] = (counts[j] ?? 0) + 1;
         });
       }
     expect(counts.every((n) => n > 0 && n < 720)).toBe(true);
+    // Four original blank months × 60 sexagenary days, never FALSE.
+    expect(undefinedDirectionalDayCells).toBe(240);
   });
 
   it('entire-day-changing Jie and missing Jie witness NEVER use a noon absence or presence to parse PC31', () => {
@@ -194,7 +208,9 @@ describe('D4 Q10 PC31 Q5 four god presence: independently proved operands but NO
       } else {
         const expected = originalPredicate(month, pair.can, pair.chi);
         expect(proof.cacYeuTo.map((x) => x.ketQuaDieuKien)).toEqual(
-          expected.map((hit) => (hit ? 'KHOP_DIEU_KIEN' : 'KHONG_KHOP_DIEU_KIEN')),
+          expected.map((hit) =>
+            hit === null ? 'CHUA_DU_CHUNG_CU' : hit ? 'KHOP_DIEU_KIEN' : 'KHONG_KHOP_DIEU_KIEN',
+          ),
         );
         stable++;
       }
