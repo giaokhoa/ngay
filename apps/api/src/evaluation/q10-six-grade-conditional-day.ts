@@ -87,6 +87,7 @@ export function tinhNhanhSauDangGiaDinhQ10TheoNgay(
       BoChungCuQ10Q11TheoNgay,
       | 'q10'
       | 'q11'
+      | 'bonYeuToNguonQ5ChoPC31'
       | 'phamVi'
       | 'soLanTinhYeuToNgay'
       | 'nguonSauKhoanConLaiQ10'

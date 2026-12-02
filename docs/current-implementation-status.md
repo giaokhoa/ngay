@@ -98,3 +98,8 @@ Khi merge thay đổi capability: cập nhật ngay **một** file status này (
 
 - Đối chiếu Việt Tập I **trang in 794–796/PDF 801–803**, Hán Q10 **WYG_010-34b..36a**: Trực Thu tháng **Dần/Thân/Tị/Hợi theo Kiếp Sát**, **Mão/Sửu/Tuất theo Nguyệt Hình** (Mão ưu tiên Hình thay Đại Thời), **Tý/Ngọ/Dậu theo Đại Thời với ngoại lệ Đức chưa khóa**, **Thìn/Mùi phải luận Đức riêng**. Tính trên Trực ngày/tháng tiết thật, đối lá Kị đúng việc trong chứng thư nguyên thư Q11; ngày giao tiết không suy toàn ngày. Cùng kernel Q10/Q11 và API/UI ngày/khoảng/trang. Xem research/q10-thu-day-month-priority.md.
 - Test **731 ngày 2026/2028**, 12 giao tiết × 3 IANA (36 ca) và bản Hán đã ghim; nếu mục Q11 không có nhân tố Kị này, không tự thêm. Chưa xác định bậc cát-hung cả ngày, Đức đủ dùng hoặc ngày/giờ được chọn.
+
+## 15. Q10 Thu nhật: Đức Q5 thật kích hoạt quy tắc không chú Nên/Kị chồng nhau (02/12/2026)
+
+- Trực tiếp Việt Tập I **in 795/PDF 802**, Hán Q10 **WYG_010-35a**: Trực Thu tháng Tý/Ngọ khi có **月德合** hoặc tháng Dậu khi có **月德** thì theo mệnh đề nguồn cấm đồng thời chú Nên cho việc Kị và chú Kị cho việc Nên. Đã đọc lại bảng Nguyệt Đức Q5 **in 395/PDF402** và Nguyệt Đức Hợp Q5 **in 400/PDF407**. Kết quả Q5 được kiểm trên chứng thư ngày thật của Q11 §9; riêng 月德合 xác nhận chéo Q10 PC31, không tính lại factor.
+- **05/07/2028** Trực Thu tháng Ngọ có **月德合 khớp** nên _kích hoạt quy tắc nguồn_, **10/06/2026** không khớp nên không kích hoạt; cả hai không được công bố Nên/Kị cuối. Tháng Mão vẫn ưu tiên Nguyệt Hình, không mượn ngoại lệ Đại Thời. Xem research/q10-thu-day-month-priority.md.

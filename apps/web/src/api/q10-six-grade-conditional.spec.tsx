@@ -86,6 +86,8 @@ const valid: PhepCanSauDangGiaDinhQ10Api = {
     nhanToChuDao: null,
     ketQuaNhanToTheoViec: 'KHONG_DU_DIEU_KIEN_XET_NHAN_TO',
     soLanNhanToTrongKyGocQ11: 0,
+    ducNguonQ5: null,
+    duocKichHoatQuyTacThuKhongDongChuNenKy: false,
     daXacDinhHangSauDang: false,
     daKhoaNgoaiLeDuc: false,
     duocPhepGhiNenKy: false,
@@ -178,6 +180,59 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
         },
       }),
     ).toBe(false);
+  });
+
+  it('Q10 Thu month-Ngọ Q5 certified 月德合 activates ONLY the scoped no-double-annotation source rule', () => {
+    const proof: PhepCanSauDangGiaDinhQ10Api = {
+      ...valid,
+      ngayDanSu: '2028-07-05',
+      loaiTru: { ...valid.loaiTru, ngayDanSu: '2028-07-05' },
+      thuNhatChuDaoTheoViec: {
+        ...valid.thuNhatChuDaoTheoViec,
+        ngayDanSu: '2028-07-05',
+        chiThangTheoTiet: 'NGO',
+        trucTaiGiuaNgay: 'THU',
+        trangThai: 'THU_CO_DAI_THOI_CON_DUC_NGOAI_LE',
+        nhanToChuDao: '大時',
+        ketQuaNhanToTheoViec: 'NHAN_TO_Q11_KHOP_KY_GOC',
+        soLanNhanToTrongKyGocQ11: 1,
+        ducNguonQ5: {
+          chuHanQ11: '月徳合',
+          trangVietQ5: 400,
+          maYeuToQ5: 'NGUYET_DUC_HOP',
+          ketQuaMenhDeQ5: 'KHOP_DIEU_KIEN',
+          nhanDinhQ10: 'DA_KHOA_GAP_DUC_CHO_QUY_TAC_THU_KHONG_DONG_CHU_NEN_KY',
+          duocPhepGhiNenKy: false,
+        },
+        duocKichHoatQuyTacThuKhongDongChuNenKy: true,
+      },
+    };
+    const checkYear = kiemTraPhepCanSauDangGiaDinhQ10TheoViec;
+    expect(checkYear(proof, '2028-07-05', zone, id)).toBe(true);
+    const html = renderToStaticMarkup(<ChungCuPhepCanSauDangQ10TheoViec chungCu={proof} />);
+    expect(html).toContain('Đức Q5');
+    expect(html).toContain('月徳合');
+    expect(html).toContain('đã khớp ngày này');
+    expect(html).toContain('Chưa xác định công việc cuối cùng thuộc phía Nên hay Kị');
+    expect(html).toContain('không phải kết luận Nên/Kị toàn ngày');
+    for (const fake of [
+      { ...proof.thuNhatChuDaoTheoViec, duocKichHoatQuyTacThuKhongDongChuNenKy: false },
+      {
+        ...proof.thuNhatChuDaoTheoViec,
+        ducNguonQ5: {
+          ...proof.thuNhatChuDaoTheoViec.ducNguonQ5!,
+          maYeuToQ5: 'NGUYET_DUC' as 'NGUYET_DUC_HOP',
+        },
+      },
+      {
+        ...proof.thuNhatChuDaoTheoViec,
+        ducNguonQ5: { ...proof.thuNhatChuDaoTheoViec.ducNguonQ5!, duocPhepGhiNenKy: true as false },
+      },
+    ]) {
+      expect(checkYear({ ...proof, thuNhatChuDaoTheoViec: fake }, '2028-07-05', zone, id)).toBe(
+        false,
+      );
+    }
   });
 
   it('source UNKNOWN still remains unknown; no branch can be announced as the actual grade', () => {

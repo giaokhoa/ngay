@@ -123,6 +123,41 @@ describe('Q10 收日: actual month-specific PRIORITY over generic six-grade heur
     expect(foundAbsent).toBeGreaterThanOrEqual(0);
   }, 30000);
 
+  it('REAL Q10 Thu+Ngọ 05/07/2028: YueDeHe Q5 present activates no-double-YiJi rule, never final Yi/Ji', () => {
+    const date = '2028-07-05';
+    const b = day(date);
+    const result = doiChieuNgayThuChuDaoQ10TheoViec(b, 'Q11:SECTION_51');
+    expect(result.trangThai).toBe('THU_CO_DAI_THOI_CON_DUC_NGOAI_LE');
+    expect(result.nhanToChuDao).toBe('大時');
+    expect(result.ketQuaNhanToTheoViec).toBe('NHAN_TO_Q11_KHOP_KY_GOC');
+    expect(result.ducNguonQ5).toMatchObject({
+      chuHanQ11: '月徳合',
+      trangVietQ5: 400,
+      maYeuToQ5: 'NGUYET_DUC_HOP',
+      ketQuaMenhDeQ5: 'KHOP_DIEU_KIEN',
+      nhanDinhQ10: 'DA_KHOA_GAP_DUC_CHO_QUY_TAC_THU_KHONG_DONG_CHU_NEN_KY',
+      duocPhepGhiNenKy: false,
+    });
+    expect(result.duocKichHoatQuyTacThuKhongDongChuNenKy).toBe(true);
+    expect(result.daKhoaNgoaiLeDuc).toBe(false);
+    expect(result.duocKetLuanNgay).toBe(false);
+    // No Q10 blanket waivers, even after this exact Q5 virtue is proven.
+    const ordinary = doiChieuNgayThuChuDaoQ10TheoViec(day('2026-06-10'), 'Q11:SECTION_51');
+    expect(ordinary.chiThangTheoTiet).toBe(DiaChi.NGO);
+    expect(ordinary.ducNguonQ5?.ketQuaMenhDeQ5).toBe('KHONG_KHOP_DIEU_KIEN');
+    expect(ordinary.duocKichHoatQuyTacThuKhongDongChuNenKy).toBe(false);
+    const mao = doiChieuNgayThuChuDaoQ10TheoViec(day('2026-03-15'), 'Q11:SECTION_51');
+    expect(mao.trangThai).toBe('THU_THEO_NGUYET_HINH');
+    expect(mao.ducNguonQ5).toBeNull();
+    expect(mao.duocKichHoatQuyTacThuKhongDongChuNenKy).toBe(false);
+    const wrong = structuredClone(b);
+    const pc31 = wrong.bonYeuToNguonQ5ChoPC31.cacYeuTo.find((x) => x.ma === 'NGUYET_DUC_HOP')!;
+    Object.assign(pc31, { ketQuaDieuKien: 'KHONG_KHOP_DIEU_KIEN' });
+    expect(() => doiChieuNgayThuChuDaoQ10TheoViec(wrong, 'Q11:SECTION_51')).toThrow(
+      'hai chứng thư Q5',
+    );
+  });
+
   it('non-Ji original Q11 heading does not magically acquire Ji from a Q10 month factor', () => {
     let matched = false;
     for (let i = 0; i < 75; i++) {

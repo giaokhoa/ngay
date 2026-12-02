@@ -35,6 +35,25 @@ export interface ChungCuNgayThuChuDaoQ10 {
     | 'THU_THIN_MUI_CAN_DUC_NGOAI_LE';
   nhanToChuDao: '劫煞' | '月刑' | '大時' | null;
   ketQuaNhanToTheoViec: KetQuaNhanToChuDaoThuQ10;
+  /** Q10 Thu months Tý/Ngọ expect 月德合; Dậu expects 月德.
+   * Source Q5 factor truth is independently certified through Q11 §9.
+   */
+  ducNguonQ5: null | Readonly<{
+    chuHanQ11: '月徳合' | '月徳';
+    trangVietQ5: 400 | 395;
+    maYeuToQ5: MaYeuTo.NGUYET_DUC_HOP | MaYeuTo.NGUYET_DUC;
+    ketQuaMenhDeQ5: 'KHOP_DIEU_KIEN' | 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
+    nhanDinhQ10:
+      | 'DA_KHOA_GAP_DUC_CHO_QUY_TAC_THU_KHONG_DONG_CHU_NEN_KY'
+      | 'KHONG_GAP_DUC_NGUON_THEO_NGAY_THU'
+      | 'CHUA_KHOA_DUC_THEO_NGAY_THU';
+    /** Even with confirmed Đức, cannot resolve WHICH Yi/Ji for an activity. */
+    duocPhepGhiNenKy: false;
+  }>;
+  /** Q10 says 凡所忌者則不註宜所宜者亦不註忌 when the named virtue matches.
+   * This activates the *rule*, never decides an original Q11 activity.
+   */
+  duocKichHoatQuyTacThuKhongDongChuNenKy: boolean;
   /** Original Q11 occurrence, including UNKNOWN, never inferred from its absence. */
   soLanNhanToTrongKyGocQ11: number;
   /** Dedicated Thu source precedence, not a computed final six-grade class. */
@@ -52,6 +71,7 @@ const SOURCE = {
   thuHinhSuuTuat: '丑戌月無他吉而值月刑',
   thuDaiThoi: '子午夘酉月值大時',
   thuThinMui: '辰未月與德合併止忌安撫',
+  thuDuc: '子午月與月德合併酉月與月德併凡所忌者則不註宜所宜者亦不註忌',
 } as const;
 
 function doiChieuNguon(): void {
@@ -62,7 +82,8 @@ function doiChieuNguon(): void {
     !SOURCE.thuHinh.includes('月刑') ||
     !SOURCE.thuHinhSuuTuat.includes('丑戌') ||
     !SOURCE.thuDaiThoi.includes('大時') ||
-    !SOURCE.thuThinMui.includes('與德合併')
+    !SOURCE.thuThinMui.includes('與德合併') ||
+    !SOURCE.thuDuc.includes('凡所忌者則不註宜所宜者亦不註忌')
   )
     throw new Error('Q10 ngày Thu: không đủ bản gốc Hán/Vietnamese');
 }
@@ -73,7 +94,12 @@ function doiChieuNguon(): void {
  * even a matched factor is NOT blanket Ji/permission to suppress Yi.
  */
 export function doiChieuNgayThuChuDaoQ10TheoViec(
-  b: Readonly<Pick<BoChungCuQ10Q11TheoNgay, 'q10' | 'q11' | 'phamVi' | 'soLanTinhYeuToNgay'>>,
+  b: Readonly<
+    Pick<
+      BoChungCuQ10Q11TheoNgay,
+      'q10' | 'q11' | 'bonYeuToNguonQ5ChoPC31' | 'phamVi' | 'soLanTinhYeuToNgay'
+    >
+  >,
   maMucNguonQ11: string,
 ): ReadOnlyChungCuThuQ10 {
   doiChieuNguon();
@@ -139,6 +165,68 @@ export function doiChieuNgayThuChuDaoQ10TheoViec(
         : rows[0]!.ketQuaDieuKien === 'KHONG_KHOP_DIEU_KIEN'
           ? 'NHAN_TO_Q11_KHONG_KHOP'
           : 'CHUA_DU_CHUNG_CU_Q11';
+  // Q10 source-specific virtue of Thu + 大時: only the three branches
+  // 子, 午, 酉. Mão has 月刑 priority, so no borrowed DaiThoi virtue.
+  const virtueCode: MaYeuTo.NGUYET_DUC_HOP | MaYeuTo.NGUYET_DUC | null =
+    !hasJie && tru === ThapNhiTruc.THU
+      ? [DiaChi.TY, DiaChi.NGO].includes(month)
+        ? MaYeuTo.NGUYET_DUC_HOP
+        : month === DiaChi.DAU
+          ? MaYeuTo.NGUYET_DUC
+          : null
+      : null;
+  let virtue: ChungCuNgayThuChuDaoQ10['ducNguonQ5'] = null;
+  if (virtueCode !== null) {
+    const han: '月徳合' | '月徳' = virtueCode === MaYeuTo.NGUYET_DUC_HOP ? '月徳合' : '月徳';
+    // §9's original Yi factor is a SHARED Q5 calendar predicate,
+    // not a borrowed per-activity Ji. Q5 source presence is locked.
+    const q5 = b.q11.theoMuc[8]?.chungNhanTronMenhDeNguon;
+    const factors = q5?.cacMenhDeNen.filter((x) => x.chuHan === han);
+    if (
+      !q5 ||
+      !q5.daKhoaVanBanHaiChungBan ||
+      q5.maMucNguon !== 'Q11:SECTION_09' ||
+      typeof q5.chuHanNen !== 'string' ||
+      !q5.chuHanNen.includes('月徳') ||
+      !q5.chuHanNen.includes('月徳合') ||
+      factors?.length !== 1 ||
+      factors[0]?.loai !== 'YEU_TO' ||
+      factors[0].maYeuTo !== virtueCode ||
+      !['KHOP_DIEU_KIEN', 'KHONG_KHOP_DIEU_KIEN', 'CHUA_DU_CHUNG_CU'].includes(
+        factors[0].ketQuaDieuKien,
+      )
+    )
+      throw new Error('Q10 ngày Thu: không có phép chứng Q5 Nguyệt Đức/Hợp riêng đúng tháng');
+
+    // 月徳合 is ALSO independently certified by Q5 original table in
+    // PC31 source; agreement is required before claiming the Q10 rule.
+    if (virtueCode === MaYeuTo.NGUYET_DUC_HOP) {
+      const sourceQ5 = b.bonYeuToNguonQ5ChoPC31;
+      const selected = sourceQ5.cacYeuTo.filter((x) => x.ma === MaYeuTo.NGUYET_DUC_HOP);
+      if (
+        sourceQ5.chiThangTheoTiet !== month ||
+        selected.length !== 1 ||
+        selected[0]!.ketQuaDieuKien !== factors[0].ketQuaDieuKien ||
+        selected[0]!.tenGoc !== '月德合' ||
+        selected[0]!.trangVietQ5 !== 400
+      )
+        throw new Error('Q10 ngày Thu: hai chứng thư Q5 月德合 trái nhau');
+    }
+    const ket = factors[0].ketQuaDieuKien;
+    virtue = {
+      chuHanQ11: han,
+      trangVietQ5: virtueCode === MaYeuTo.NGUYET_DUC_HOP ? 400 : 395,
+      maYeuToQ5: virtueCode,
+      ketQuaMenhDeQ5: ket,
+      nhanDinhQ10:
+        ket === 'KHOP_DIEU_KIEN'
+          ? 'DA_KHOA_GAP_DUC_CHO_QUY_TAC_THU_KHONG_DONG_CHU_NEN_KY'
+          : ket === 'KHONG_KHOP_DIEU_KIEN'
+            ? 'KHONG_GAP_DUC_NGUON_THEO_NGAY_THU'
+            : 'CHUA_KHOA_DUC_THEO_NGAY_THU',
+      duocPhepGhiNenKy: false,
+    };
+  }
   return {
     ngayDanSu: b.q10.ngay.ngayDanSu,
     muiGio: b.q10.ngay.muiGio,
@@ -152,6 +240,8 @@ export function doiChieuNgayThuChuDaoQ10TheoViec(
     nhanToChuDao: factor,
     ketQuaNhanToTheoViec: result,
     soLanNhanToTrongKyGocQ11: rows.length,
+    ducNguonQ5: virtue,
+    duocKichHoatQuyTacThuKhongDongChuNenKy: virtue?.ketQuaMenhDeQ5 === 'KHOP_DIEU_KIEN',
     daXacDinhHangSauDang: false,
     daKhoaNgoaiLeDuc: false,
     duocPhepGhiNenKy: false,

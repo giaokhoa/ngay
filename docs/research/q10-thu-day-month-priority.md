@@ -30,3 +30,17 @@ q10-thu-day-original-priority.spec.ts ghim SHA và câu Hán gốc, có **bảng
 ## Smoke API trên 12 tháng tiết năm 2026
 
 Đã chạy API build thật, kiểm cùng chứng thư ngày, việc Q11 §51 và quyền không kết luận. Mỗi tháng có một ngày Trực Thu ổn định: **12/01 Sửu → 月刑**, **06/02 Dần → 劫煞**, **15/03 Mão → 月刑**, **09/04 Thìn → ngoại lệ Đức chưa khóa**, **16/05 Tị → 劫煞**, **10/06 Ngọ → 大時**, **17/07 Mùi → ngoại lệ Đức chưa khóa**, **11/08 Thân → 劫煞**, **17/09 Dậu → 大時**, **12/10 Tuất → 月刑**, **18/11 Hợi → 劫煞**, **13/12 Tý → 大時**. 10 ngày có nhân tố Kị Q11 gốc chứng minh khớp; hai ngày Thìn/Mùi không tự gắn Kị hay miễn Kị. Ngày 12/01 đã so cùng kết quả một ngày, dải và phân trang; không ngày nào được chọn.
+
+## Khóa tiếp điều kiện Đức của Trực Thu trong nhóm Đại Thời
+
+Bản Việt gốc Tập I **in 795/PDF 802** và Hán Q10 **WYG_010-35a** ghi riêng: 子午月與月德合併酉月與月德併凡所忌者則不註宜所宜者亦不註忌不與德合併如常例.
+
+Đã mở trực tiếp **bảng tròn Nguyệt Đức Q5 trang in 395/PDF 402** và **Nguyệt Đức Hợp Q5 in 400/PDF 407**, đối Hán Q5 và các bảng chuẩn theo Can ngày/tháng tiết. Ngày Thu ổn định tháng **Tý và Ngọ** chỉ xét **月德合**, tháng **Dậu** chỉ xét **月德**; tháng **Mão** đã theo Nguyệt Hình nên KHÔNG mượn nhánh Đức của Đại Thời.
+
+Lõi mới lấy **chính mệnh đề Q5 Nguyệt Đức/Hợp nguồn trong Q11 §9** (chứng thư ngày chung, không phải mượn Kị của việc khác); với 月德合 Tý/Ngọ đối chéo thêm chứng thư độc lập Q5 của Q10 PC31 để phát hiện giả mạo nguồn. Kết quả có thể **KHOP / KHONG_KHOP / UNKNOWN** cho đúng nhân tố Đức từng ngày. Chỉ khi khớp mới ghi chứng thư **đã kích hoạt QUY TẮC Q10 cấm đồng thời chú Nên/Kị cho cùng việc**. Tuyệt đối không xóa Kị Q11, không ghi Nên, không chọn bậc sáu đẳng hoặc ngày tốt.
+
+**Ngày thực xác minh:** **05/07/2028**, tháng tiết Ngọ, Trực Thu, gặp **月德合** theo Q5 nên điều kiện áp dụng quy tắc Q10 đã chứng; mệnh đề Kị Đại Thời Q11 §51 cũng khớp nhưng **không tự giải/miễn Kị**. **10/06/2026**, cũng tháng Ngọ và Thu nhưng **月德合 không khớp**, vì vậy không được kích hoạt quy tắc riêng. Ngày Thu tháng Mão (15/03/2026) vẫn ưu tiên **月刑**, không mang chứng thư Đức của nhánh Đại Thời.
+
+Phạm vi chưa khóa: việc được phân loại Nên/Kị ra sao sau các quy tắc Q10 còn lại; riêng tháng Thìn/Mùi, ngoại lệ Đức khác vẫn chưa đủ nguồn áp dụng. Tất cả quyền phô chú và kết luận ngày vẫn FALSE.
+
+**Smoke HTTP ba luồng** sau bản build mới: 05/07/2028 §51 Q10 thực sự kích hoạt quy tắc Thu–Nguyệt Đức Hợp, dữ liệu Q5 đã đối chiếu chéo hai nguồn; 10/06/2026 §51 không có Nguyệt Đức Hợp; 17/09/2026 §51 không có Nguyệt Đức. Cả ba ngày đều được kiểm ở endpoint một ngày, khoảng ngày và trang, cùng chứng thư đúng việc, với duocKetLuanNgay=false và không có ngày được chọn.

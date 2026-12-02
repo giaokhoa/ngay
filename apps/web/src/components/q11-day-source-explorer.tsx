@@ -152,6 +152,20 @@ export function ChungCuPhepCanSauDangQ10TheoViec({
           ) : (
             'Ngày giao tiết, chưa thể xác định phép theo tháng cho cả ngày.'
           )}{' '}
+          {chungCu.thuNhatChuDaoTheoViec.ducNguonQ5 && (
+            <>
+              {' '}
+              Đức Q5{' '}
+              <span lang="zh-Hant">{chungCu.thuNhatChuDaoTheoViec.ducNguonQ5.chuHanQ11}</span> (Việt
+              tr.{chungCu.thuNhatChuDaoTheoViec.ducNguonQ5.trangVietQ5}):{' '}
+              {chungCu.thuNhatChuDaoTheoViec.ducNguonQ5.ketQuaMenhDeQ5 === 'KHOP_DIEU_KIEN'
+                ? 'đã khớp ngày này. Q10 áp dụng nguyên tắc: việc thuộc Kị không cùng chú Nên, và việc thuộc Nên không cùng chú Kị'
+                : chungCu.thuNhatChuDaoTheoViec.ducNguonQ5.ketQuaMenhDeQ5 === 'KHONG_KHOP_DIEU_KIEN'
+                  ? 'không khớp ngày này; giữ phép thông thường chưa khóa'
+                  : 'chưa xác minh trọn ngày'}
+              . Chưa xác định công việc cuối cùng thuộc phía Nên hay Kị.
+            </>
+          )}{' '}
           Việt Tập I tr.794–796; Hán WYG_010-34b–36a. Đây chỉ là chọn nhân tố phải xét trước, không
           phải kết luận Nên/Kị toàn ngày.
         </p>

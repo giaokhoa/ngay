@@ -23,6 +23,18 @@ export interface ThuNhatChuDaoQ10Api {
     | 'NGUYEN_MUC_Q11_KHONG_CO_NHAN_TO_KY_NAY'
     | 'KHONG_DU_DIEU_KIEN_XET_NHAN_TO';
   soLanNhanToTrongKyGocQ11: number;
+  ducNguonQ5: null | {
+    chuHanQ11: '月徳合' | '月徳';
+    trangVietQ5: 400 | 395;
+    maYeuToQ5: 'NGUYET_DUC_HOP' | 'NGUYET_DUC';
+    ketQuaMenhDeQ5: 'KHOP_DIEU_KIEN' | 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
+    nhanDinhQ10:
+      | 'DA_KHOA_GAP_DUC_CHO_QUY_TAC_THU_KHONG_DONG_CHU_NEN_KY'
+      | 'KHONG_GAP_DUC_NGUON_THEO_NGAY_THU'
+      | 'CHUA_KHOA_DUC_THEO_NGAY_THU';
+    duocPhepGhiNenKy: false;
+  };
+  duocKichHoatQuyTacThuKhongDongChuNenKy: boolean;
   daXacDinhHangSauDang: false;
   daKhoaNgoaiLeDuc: false;
   duocPhepGhiNenKy: false;
@@ -74,6 +86,35 @@ export function kiemTraNguonThuNhatChuDaoQ10(
   )
     return false;
 
+  const key =
+    row.trangThai === 'THU_CO_DAI_THOI_CON_DUC_NGOAI_LE'
+      ? row.chiThangTheoTiet === 'DAU'
+        ? (['月徳', 'NGUYET_DUC', 395] as const)
+        : (['月徳合', 'NGUYET_DUC_HOP', 400] as const)
+      : null;
+  const virtue = row.ducNguonQ5;
+  if (key === null) {
+    if (virtue !== null || row.duocKichHoatQuyTacThuKhongDongChuNenKy !== false) return false;
+  } else {
+    if (
+      !virtue ||
+      virtue.chuHanQ11 !== key[0] ||
+      virtue.maYeuToQ5 !== key[1] ||
+      virtue.trangVietQ5 !== key[2] ||
+      virtue.duocPhepGhiNenKy !== false ||
+      !['KHOP_DIEU_KIEN', 'KHONG_KHOP_DIEU_KIEN', 'CHUA_DU_CHUNG_CU'].includes(
+        virtue.ketQuaMenhDeQ5,
+      ) ||
+      virtue.nhanDinhQ10 !==
+        (virtue.ketQuaMenhDeQ5 === 'KHOP_DIEU_KIEN'
+          ? 'DA_KHOA_GAP_DUC_CHO_QUY_TAC_THU_KHONG_DONG_CHU_NEN_KY'
+          : virtue.ketQuaMenhDeQ5 === 'KHONG_KHOP_DIEU_KIEN'
+            ? 'KHONG_GAP_DUC_NGUON_THEO_NGAY_THU'
+            : 'CHUA_KHOA_DUC_THEO_NGAY_THU') ||
+      row.duocKichHoatQuyTacThuKhongDongChuNenKy !== (virtue.ketQuaMenhDeQ5 === 'KHOP_DIEU_KIEN')
+    )
+      return false;
+  }
   const exists = month[row.chiThangTheoTiet]!;
   let factor: ThuNhatChuDaoQ10Api['nhanToChuDao'] = null;
   if (row.trangThai === 'THU_GIAO_TIET_CHUA_CHUNG_MINH_CA_NGAY') {
