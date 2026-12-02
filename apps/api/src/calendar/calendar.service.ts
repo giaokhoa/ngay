@@ -1,9 +1,11 @@
 import { Injectable } from '@nestjs/common';
 
+import { DiaChi } from './domain/earthly-branch';
+import { ThienCan } from './domain/heavenly-stem';
+import { GiaiDoanSinhVuong, tinhSinhVuongCanTaiChi } from './q1-five-elements-life-cycle';
 import { NgayDanSu } from './civil-date';
 import { CacNgayPhucXa, laNgayPhucXa, tinhCacNgayPhucXa } from './fu-she-day';
 import { KhoangThoVuong, TinhThoVuongService } from './earth-reign.service';
-import { DiaChi } from './domain/earthly-branch';
 import { CanChi } from './domain/sexagenary-cycle';
 import { TietKhi } from './domain/solar-term';
 import { ThapNhiTruc } from './domain/twelve-officer';
@@ -19,6 +21,11 @@ export class TinhLichService {
     private readonly tinhTietKhiService: TinhTietKhiService,
     private readonly tinhThoVuongService: TinhThoVuongService,
   ) {}
+
+  /** Fundamental Q1 五行生旺, never a lucky/unlucky-day label. */
+  tinhSinhVuongCanTaiChi(can: ThienCan, chi: DiaChi): GiaiDoanSinhVuong {
+    return tinhSinhVuongCanTaiChi(can, chi);
+  }
 
   tinhCanChiNgay(ngayDanSu: NgayDanSu): CanChi {
     return tinhCanChiNgay(ngayDanSu);

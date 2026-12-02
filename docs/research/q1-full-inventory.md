@@ -20,7 +20,7 @@ Status: COMPARED / INVENTORIED / ORACLE_PARTIAL
 |   6 | 28 tú phối ngày / 二十八宿配日                                                                    | OUT_OF_SCOPE_ASTRONOMY         | chưa dùng trong 38 vertical                                                                                   |
 |   7 | Ngũ hành / 五行                                                                                   | PARTIAL_IMPLEMENTED            | quan hệ sinh/khắc được dùng ở personal-year layer; chưa có generic public five-element engine                 |
 |   8 | Ngũ hành dụng sự / 五行用事                                                                       | ORACLE_TESTED                  | nguồn Thổ Vượng: bốn kỳ 18 civil days trước bốn Lập                                                           |
-|   9 | Ngũ hành sinh vượng / 五行生旺                                                                    | REFERENCE                      | nền trạng thái sinh-vượng; không current standalone calculator                                                |
+|   9 | Ngũ hành sinh vượng / 五行生旺                                                                    | ORACLE_TESTED_FOUNDATION       | tính 12 trạng thái từ Can/Chi theo 2 hướng âm/dương; tách Ngũ hành Thể và 10 Can Dụng, đã nối lịch ngày/tháng |
 |  10 | Can Chi ngũ hành / 干支五行                                                                       | PARTIAL_IMPLEMENTED            | dùng trong các quan hệ Can/Chi/mệnh; không expose như factor riêng                                            |
 |  11 | Tam Hợp / 三合                                                                                    | IMPLEMENTED_FOUNDATION         | quan hệ tam hợp được dùng ở selected-hour/factor semantics; không đồng nhất với Q6 `TAM_HOP` monthly position |
 |  12 | Lục Hợp / 六合                                                                                    | IMPLEMENTED_FOUNDATION         | quan hệ lục hợp dùng ở hour/activity semantics; Q6 `LUC_HOP` là monthly day-factor identity riêng             |
@@ -42,7 +42,8 @@ Tương tự, `納甲` Q1 là phép gắn Can/Chi/quẻ dùng mạnh ở spatial
 - vòng Can Chi và các quan hệ nền dùng trong calendar;
 - Ngũ Thử Độn cho giờ;
 - Ngũ Hổ Độn cho tháng;
-- Thổ Vượng từ `五行用事`.
+- Thổ Vượng từ `五行用事`;
+- `五行生旺`: 12 trạng thái × Can/Chi bằng vòng tuần hoàn thực thi, kiểm độc lập hàng Dần, Tị, Hợi và phân biệt Thổ **Thể** / Mậu-Kỷ **Dụng**, API lịch ngày/tháng.
 
 Các phần còn lại là foundation/reference hoặc blocker theo domain, nên Quyển 1 vẫn `ORACLE_MOT_PHAN`, không full-volume oracle.
 

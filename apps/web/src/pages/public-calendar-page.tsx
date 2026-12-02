@@ -52,6 +52,21 @@ const TEN_CHI: Record<string, string> = {
   TUAT: 'Tuất',
   HOI: 'Hợi',
 };
+const TEN_SINH_VUONG: Record<string, string> = {
+  TRUONG_SINH: 'Trường sinh',
+  MOC_DUC: 'Mộc dục',
+  QUAN_DOI: 'Quan đới',
+  LAM_QUAN: 'Lâm quan',
+  DE_VUONG: 'Đế vượng',
+  SUY: 'Suy',
+  BENH: 'Bệnh',
+  TU: 'Tử',
+  MO: 'Mộ',
+  TUYET: 'Tuyệt',
+  THAI: 'Thai',
+  DUONG: 'Dưỡng',
+};
+
 const TEN_TRUC: Record<string, string> = {
   KIEN: 'Kiến',
   TRU: 'Trừ',
@@ -209,6 +224,12 @@ export function ChiTietNgay({ ngay }: { ngay: DuKienNgayLichApi }) {
           <strong>{canChiVi(ngay.canChiNamTaiGiuaNgay)}</strong>
         </div>
         <div>
+          <span>Ngũ hành sinh vượng (Can ngày tại Chi ngày)</span>
+          <strong>
+            {TEN_SINH_VUONG[ngay.sinhVuongCanNgayTaiChiNgay] ?? ngay.sinhVuongCanNgayTaiChiNgay}
+          </strong>
+        </div>
+        <div>
           <span>Ngày âm / tháng</span>
           <strong>{ngay.ngayAmTrongThang}</strong>
         </div>
@@ -224,8 +245,9 @@ export function ChiTietNgay({ ngay }: { ngay: DuKienNgayLichApi }) {
         <strong>Phần phô chú Nên / Kị chưa công bố</strong>
         <p>
           Các quy tắc Quyển 10–11 đang được đối chiếu và hợp nhất. Đây là thông tin lịch pháp, không
-          phải đánh giá ngày tốt hay xấu. Không có kết luận chưa kiểm chứng nào được suy ra từ Trực
-          hoặc Can Chi riêng lẻ.
+          phải đánh giá ngày tốt hay xấu. Ngũ hành sinh vượng là trạng thái tính từ Can–Chi theo Bản
+          nguyên Quyển 1, không phải điểm số chọn ngày. Không có kết luận chưa kiểm chứng nào được
+          suy ra từ Trực, Can Chi hoặc sinh vượng riêng lẻ.
         </p>
       </div>
     </section>

@@ -20,6 +20,7 @@ const DAY: DuKienNgayLichApi = {
   ngayDanSu: '2028-02-29',
   muiGio: 'Asia/Ho_Chi_Minh',
   gioThamChieu: '12:00',
+  sinhVuongCanNgayTaiChiNgay: 'TRUONG_SINH',
   canChiNgay: { can: 'GIAP', chi: 'TY' },
   canChiThangTaiGiuaNgay: { can: 'NHAM', chi: 'DAN' },
   canChiNamTaiGiuaNgay: { can: 'MAU', chi: 'THAN' },

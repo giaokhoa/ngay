@@ -9,6 +9,8 @@ export interface DuKienNgayLichApi {
   muiGio: string;
   gioThamChieu: '12:00';
   canChiNgay: CanChiLichApi;
+  /** Pure Q1 12-life-stage calculation, NOT a day quality rating. */
+  sinhVuongCanNgayTaiChiNgay: string;
   canChiNamTaiGiuaNgay: CanChiLichApi;
   canChiThangTaiGiuaNgay: CanChiLichApi;
   trucTaiGiuaNgay: string;

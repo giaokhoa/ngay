@@ -168,3 +168,9 @@ Khi merge thay đổi capability: cập nhật ngay **một** file status này (
 
 - Hán Q10 WYG_010-76b, khoản Phô chú **29**: `凡天吏大時不以死敗論者遇四廢嵗薄逐陣仍以死敗論`. Điều khoản này ưu tiên hơn ngoại lệ tháng/Trực/Quan Nhật/Lục Hợp của 大時 ở WYG_010-52a..53b. Dùng nguồn Q5 `四廢` (mùa×CanChi), Q4 `嵗薄/逐陣` (tháng×CanChi), và chứng thư Q11 §9 `四廢` cùng một ngày; nếu một trong ba khớp hoặc giao tiết không khóa thì không xóa `大時/咸池`. Chỉ sửa sổ Kị đúng lá, không tự phán đoán sáu bậc cát–hung.
 - Đính chính lỗi ở commit 3587c05: **17/04/2026, §27 Giá thú** Q11 gốc có `大時` và `四廢`; dù Trực Chấp, Lục Hợp đúng nguồn, nay **giữ cả hai**. Trước khi sửa đã loại sai `大時`. Giao diện và ba API phải phản ánh rõ lý do PC29 chặn.
+
+## 29. Lõi Bản nguyên Q1: Ngũ hành sinh vượng tính bằng công thức, không chép bảng (02/12/2026)
+
+- Đã mở bản scan Việt T1 **trang in 84–87/PDF85–88** và đối chiếu Hán Q1 mục `五行生旺`: mười Can có vị trí Trường sinh riêng, Can dương tiến / Can âm lùi trong **12 giai đoạn**. Code `calendar/q1-five-elements-life-cycle.ts` tính bằng phép vòng và hướng, **không** lập mảng tra 120 ô. Ba hàng bảng nguyên thư Dần, Tị, Hợi cùng mười vị trí Trường sinh là oracle, còn lại là tính toán.
+- Quyển 1 còn phân biệt **Thổ theo Thể sinh tại Thân** và **Mậu/Kỷ theo Dụng ký sinh ở Dần/Dậu**: hai phép tính xuất riêng, không lấy trạng thái một phép thay trạng thái phép kia. Bộ lịch ngày/tháng và giao diện hiện nhận giai đoạn của **Can ngày tại Chi ngày**; chỉ là dữ kiện lịch pháp, tuyệt đối không dùng nó làm nhãn ngày tốt/xấu hoặc cấp sáu bậc Q10.
+- Đây là một module lõi được tính thật của Q1, **không** đồng nghĩa đã hiểu hết Q1–Q36 hay đã xong chương Nghĩa lệ.

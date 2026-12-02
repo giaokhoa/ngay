@@ -22,6 +22,9 @@ describe('Calendar public facts endpoint — chỉ dữ kiện, không chọn ng
     expect(response.muiGio).toBe('Asia/Ho_Chi_Minh');
     expect(response.gioThamChieu).toBe('12:00');
     expect(response.canChiNgay).toEqual(lich.tinhCanChiNgay(date));
+    expect(response.sinhVuongCanNgayTaiChiNgay).toBe(
+      lich.tinhSinhVuongCanTaiChi(response.canChiNgay.can, response.canChiNgay.chi),
+    );
     expect(response.canChiNamTaiGiuaNgay).toEqual(lich.tinhCanChiNamTaiThoiDiem(noon));
     expect(response.canChiThangTaiGiuaNgay).toEqual(lich.tinhCanChiThangTaiThoiDiem(noon));
     expect(response.trucTaiGiuaNgay).toBeDefined();
@@ -92,6 +95,7 @@ describe('HTTP /calendar/days/:date — không có DOB và không có Q11 verdic
     expect(result.ngayDanSu).toBe('2026-11-29');
     expect(result.muiGio).toBe('Asia/Ho_Chi_Minh');
     expect(result).toHaveProperty('canChiNgay');
+    expect(result).toHaveProperty('sinhVuongCanNgayTaiChiNgay');
     expect(result).toHaveProperty('ngayAmTrongThang');
     expect(result).toHaveProperty('tietKhiTrongNgay');
     expect(result.phamVi).toBe('DU_KIEN_LICH_PHAP_CHUA_PHO_CHU');

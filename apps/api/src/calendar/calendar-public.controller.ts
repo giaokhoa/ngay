@@ -3,6 +3,7 @@ import { BadRequestException, Controller, Get, Param, Query } from '@nestjs/comm
 import { taoThoiDiemGiuaNgayTaiMuiGio } from './civil-date-timezone';
 import { NgayDanSu, phanTichNgayDanSu } from './civil-date';
 import { TinhLichService } from './calendar.service';
+import { GiaiDoanSinhVuong } from './q1-five-elements-life-cycle';
 import { CanChi } from './domain/sexagenary-cycle';
 import { ThapNhiTruc } from './domain/twelve-officer';
 import { TietKhi } from './domain/solar-term';
@@ -19,6 +20,10 @@ export interface DuKienNgayLichCongKhai {
   muiGio: string;
   gioThamChieu: '12:00';
   canChiNgay: CanChi;
+  /** Q1 Bản nguyên: phase of today's stem at today's branch, 12-stage loop.
+   * A calendar datum only; cannot be used as a Q10/Q11 Yi/Ji verdict.
+   */
+  sinhVuongCanNgayTaiChiNgay: GiaiDoanSinhVuong;
   canChiNamTaiGiuaNgay: CanChi;
   canChiThangTaiGiuaNgay: CanChi;
   trucTaiGiuaNgay: ThapNhiTruc;
@@ -117,6 +122,7 @@ export class LichCongKhaiController {
       muiGio,
       gioThamChieu: '12:00',
       canChiNgay,
+      sinhVuongCanNgayTaiChiNgay: this.lich.tinhSinhVuongCanTaiChi(canChiNgay.can, canChiNgay.chi),
       canChiNamTaiGiuaNgay,
       canChiThangTaiGiuaNgay,
       trucTaiGiuaNgay,
