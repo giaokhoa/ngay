@@ -1,5 +1,6 @@
 import { DiaChi } from '../calendar/domain/earthly-branch';
 import { ThapNhiTruc } from '../calendar/domain/twelve-officer';
+import { layNguyenVanHanMucQ11 } from '../sources/hiep-ky-q11-han-clause-ledger';
 import type { BoChungCuQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
 import { kiemTraMucDaChonTheoPC01 } from './q10-pc01-day-source-readiness';
 
@@ -78,6 +79,7 @@ export function docChuoiChungCuA4PC01CauY(
   const ngay = bo.q10.ngay.ngayDanSu;
   const section = bo.q11.theoMuc[35];
   const cert = section?.chungNhanTronMenhDeNguon;
+  const nguyenVanQ11 = layNguyenVanHanMucQ11(MA_CAU_Y);
   const binh = bo.binhThangHoiCanKyQ10;
 
   if (
@@ -89,10 +91,18 @@ export function docChuoiChungCuA4PC01CauY(
     section.maMucNguon !== MA_CAU_Y ||
     section.tenHan !== CHU_CAU_Y ||
     !cert ||
+    !nguyenVanQ11 ||
+    nguyenVanQ11.so !== 36 ||
+    nguyenVanQ11.maMucNguon !== MA_CAU_Y ||
+    nguyenVanQ11.tieuDeHan !== CHU_CAU_Y ||
+    nguyenVanQ11.trangHanMoDau !== '16a' ||
+    cert.maMucNguon !== MA_CAU_Y ||
     cert.tenHan !== CHU_CAU_Y ||
-    cert.trangHanMoDau !== '16a' ||
-    !cert.chuHanNen?.startsWith('宜') ||
-    !cert.chuHanKy.startsWith('忌') ||
+    cert.trangHanMoDau !== nguyenVanQ11.trangHanMoDau ||
+    cert.trangViet !== 853 ||
+    cert.chuHanNen !== nguyenVanQ11.nenHan ||
+    cert.chuHanKy !== nguyenVanQ11.kyHan ||
+    !cert.chuHanNen?.includes('時徳') ||
     !cert.chuHanKy.includes('平日死神') ||
     binh.ngayDanSu !== ngay ||
     binh.duocPhepKetLuanCaNgay !== false ||
@@ -162,6 +172,18 @@ export function docChuoiChungCuA4PC01CauY(
   let phamViKyRieng: KiemChungKyRiengA4 =
     'KHONG_CO_NHANH_BINH_HOI_DUOC_CHUNG';
   if (binh.phepCan === 'BINH_NHAT_THANG_HOI_DA_KHOA_PHEP_RIENG') {
+    // The Bình/Hợi bridge and the original Q11 section must agree about the
+    // *same* matched Yi/Ji atoms. Do not silently trust a tampered bundle.
+    const kyBinhQ11 = cert.cacMenhDeKy.filter((x) => x.chuHan === '平日');
+    const kyTuThanQ11 = cert.cacMenhDeKy.filter((x) => x.chuHan === '死神');
+    if (
+      kyBinhQ11.length !== 1 ||
+      kyTuThanQ11.length !== 1 ||
+      kyBinhQ11[0]?.ketQuaDieuKien !== 'KHOP_DIEU_KIEN' ||
+      kyTuThanQ11[0]?.ketQuaDieuKien !== 'KHOP_DIEU_KIEN'
+    ) {
+      throw new Error('A4 PC01: Q11 chưa chứng Kị Bình/Tử Thần cho cùng ngày');
+    }
     if (
       haiKyRieng.some(
         (x) =>

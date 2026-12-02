@@ -10,6 +10,7 @@ import { ThapNhiTruc } from '../calendar/domain/twelve-officer';
 import { TinhThoVuongService } from '../calendar/earth-reign.service';
 import { TinhTietKhiService } from '../calendar/solar-term.service';
 import { TinhYeuToNgayService } from '../factors/factors.service';
+import { layNguyenVanHanMucQ11 } from '../sources/hiep-ky-q11-han-clause-ledger';
 import { lapBoChungCuNguonQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
 import { docChuoiChungCuA4PC01CauY } from './q10-pc01-a4-medical-source-proof';
 
@@ -88,8 +89,17 @@ describe('A4 #443: Q10 PC01 / Q11 §36 source-only chain, independent original w
       'q10PC05NgoaiLe',
     ] as const)
       expect(text10).toContain(fixture.nguonHan[key]);
-    for (const key of ['q11TieuDe', 'q11NghiDau', 'q11KyDau'] as const)
+    for (const key of [
+      'q11TieuDe',
+      'q11NghiDau',
+      'q11KyDau',
+      'q11NghiToanVan',
+      'q11KyToanVan',
+    ] as const)
       expect(text11).toContain(fixture.nguonHan[key]);
+    const originalQ11Section = layNguyenVanHanMucQ11('Q11:SECTION_36');
+    expect(originalQ11Section?.nenHan).toBe(fixture.nguonHan.q11NghiToanVan);
+    expect(originalQ11Section?.kyHan).toBe(fixture.nguonHan.q11KyToanVan);
     expect(q10.toString('utf8')).toContain('<pb:KR3g0051_WYG_010-73b>');
     expect(q10.toString('utf8')).toContain('<pb:KR3g0051_WYG_010-32a>');
     expect(q11.toString('utf8')).toContain('<pb:KR3g0051_WYG_011-16b>');
@@ -199,6 +209,71 @@ describe('A4 #443: Q10 PC01 / Q11 §36 source-only chain, independent original w
       'hai Kị nguyên bản',
     );
   });
+
+  it('rejects altered Q11 §36 original Yi and Ji text even when section name and day agree', () => {
+    const b = day('2026-11-29');
+    const original = b.q11.theoMuc[35]!;
+    const cert = original.chungNhanTronMenhDeNguon!;
+    for (const forgedCert of [
+      { ...cert, chuHanNen: '宜時徳' },
+      { ...cert, chuHanKy: '忌平日死神' },
+      { ...cert, trangViet: 854 },
+    ]) {
+      const forged = {
+        ...b,
+        q11: {
+          ...b.q11,
+          theoMuc: b.q11.theoMuc.map((row, i) =>
+            i === 35 ? { ...row, chungNhanTronMenhDeNguon: forgedCert } : row,
+          ),
+        },
+      };
+      expect(() => docChuoiChungCuA4PC01CauY(forged)).toThrow(
+        'chứng thư Q10/Q11 ngày/cầu y không nhất quán',
+      );
+    }
+  });
+
+  it('rejects forged Q11 Ping/Death Spirit matches in a Hợi/Bình source-day branch', () => {
+    let witnessed: ReturnType<typeof day> | null = null;
+    for (let i = 0; i < 35; i++) {
+      const b = day(congNgayDanSu('2026-11-06', i));
+      if (b.binhThangHoiCanKyQ10.phepCan === 'BINH_NHAT_THANG_HOI_DA_KHOA_PHEP_RIENG') {
+        witnessed = b;
+        break;
+      }
+    }
+    expect(witnessed).not.toBeNull();
+    const b = witnessed!;
+    const original = b.q11.theoMuc[35]!;
+    const cert = original.chungNhanTronMenhDeNguon!;
+    for (const name of ['平日', '死神'] as const) {
+      const forged = {
+        ...b,
+        q11: {
+          ...b.q11,
+          theoMuc: b.q11.theoMuc.map((row, i) =>
+            i === 35
+              ? {
+                  ...row,
+                  chungNhanTronMenhDeNguon: {
+                    ...cert,
+                    cacMenhDeKy: cert.cacMenhDeKy.map((c) =>
+                      c.chuHan === name
+                        ? { ...c, ketQuaDieuKien: 'KHONG_KHOP_DIEU_KIEN' as const }
+                        : c,
+                    ),
+                  },
+                }
+              : row,
+          ),
+        },
+      };
+      expect(() => docChuoiChungCuA4PC01CauY(forged)).toThrow(
+        'Q11 chưa chứng Kị Bình/Tử Thần',
+      );
+    }
+  }, 90000);
 
   it('rejects a forged single-day factor pass and unrecognized source identity', () => {
     const b = day('2026-11-29');
