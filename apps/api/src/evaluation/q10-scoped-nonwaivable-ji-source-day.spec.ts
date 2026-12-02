@@ -6,7 +6,7 @@ import { DungSuService } from '../activities/activities.service';
 import { TinhLichService } from '../calendar/calendar.service';
 import { congNgayDanSu } from '../calendar/civil-date';
 import { tinhNgayDanSuTaiMuiGio } from '../calendar/civil-date-timezone';
-import { DIA_CHI_THEO_THU_TU, DiaChi } from '../calendar/domain/earthly-branch';
+import { DiaChi } from '../calendar/domain/earthly-branch';
 import { TietKhi } from '../calendar/domain/solar-term';
 import { TinhThoVuongService } from '../calendar/earth-reign.service';
 import { TinhTietKhiService } from '../calendar/solar-term.service';
