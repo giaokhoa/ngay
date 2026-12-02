@@ -5,6 +5,7 @@ import { Link } from 'react-router';
 import { layChungCuNguonQ11TheoNgay } from '../api/book';
 import type { VetKyKhongHoaGiaiQ10Api } from '../api/q10-scoped-nonwaivable-ji';
 import type { BinhHoiQ10Api } from '../api/q10-ping-hai-month';
+import { kiemTraKhongChuNenQ10TheoViec, type VetKhongChuNenQ10Api } from '../api/source-range';
 import {
   taoDuongDanLichTheoNgay,
   taoDuongDanTraNguonTheoViecTrongNgay,
@@ -28,6 +29,55 @@ import type {
   ThuTuMauThuongQ10Api,
   PhuChuThoVuongNguyetBieuApi,
 } from '../api/book';
+
+/**
+ * Q10 genuinely prohibits the *Yi annotation* for an original Q11 use.
+ * It never creates a Ji or a selected-day decision. PC26 is specific to
+ * 塞穴; its separate 補垣 Ji source is NOT carried into this component.
+ */
+export function ChungCuKhongChuNenQ10TheoViec({
+  chungCu,
+  maMucNguon,
+}: {
+  chungCu: readonly VetKhongChuNenQ10Api[] | undefined;
+  maMucNguon: string;
+}) {
+  if (chungCu === undefined) return null;
+  if (!kiemTraKhongChuNenQ10TheoViec(chungCu, maMucNguon)) {
+    return <p role="alert">Không thể hiển thị điều khoản Q10: sai phạm vi việc gốc.</p>;
+  }
+  const known = chungCu.filter((row) => row.trangThai !== 'QUY_TAC_NAY_KHONG_AP_DUNG');
+  if (known.length === 0) return null;
+  const pages: Record<string, string> = {
+    'Q10:PHO_CHU_08': '835 (Hán 74a)',
+    'Q10:PHO_CHU_09': '835 (Hán 74a)',
+    'Q10:PHO_CHU_10': '835 (Hán 74b)',
+    'Q10:PHO_CHU_11': '835 (Hán 74b)',
+    'Q10:PHO_CHU_16': '836 (Hán 75a)',
+    'Q10:PHO_CHU_26': '837 (Hán 76b)',
+    'Q10:PHO_CHU_27': '837 (Hán 76b)',
+  };
+  return (
+    <section className="lk-whole-source-q11" aria-label="Q10 không chú Nên theo từng việc">
+      <strong>Quyển 10 — hạn chế ghi Nên cho việc đang tra</strong>
+      <ul>
+        {known.map((row) => (
+          <li key={row.maKhoanQ10 + ':' + row.viecConHan}>
+            {row.maKhoanQ10} · Việt tập I tr. {pages[row.maKhoanQ10]} ·{' '}
+            {row.viecConHan ? <span lang="zh-Hant">{row.viecConHan}</span> : 'Toàn mục đang tra'}:{' '}
+            {row.trangThai === 'KHONG_DUOC_CHU_NEN_THEO_Q10'
+              ? 'Đúng điều kiện cấm ghi Nên theo khoản này.'
+              : 'Chưa đủ chứng cứ xác định điều kiện cả ngày.'}
+          </li>
+        ))}
+      </ul>
+      <p>
+        <strong>Không chú Nên không đồng nghĩa Kị hoặc ngày xấu.</strong> Phép cân đầy đủ Q10/Q11
+        chưa đủ căn cứ để chọn hay loại ngày.
+      </p>
+    </section>
+  );
+}
 
 /**
  * Per-activity Q10 exception witness — source evidence, NOT final Yi/Ji.
@@ -1001,6 +1051,10 @@ export function TraChungCuNguonQ11TheoNgay({
                     <code>{ketQua.ketQuaLuanSachTheoMuc.ruleRevision}</code>.
                   </p>
                 )}
+                <ChungCuKhongChuNenQ10TheoViec
+                  chungCu={ketQua.chiTietMucDaChon.khongChuNenQ10TheoViec}
+                  maMucNguon={ketQua.chiTietMucDaChon.maMucNguon}
+                />
                 <ChungNhanNguonTronMucQ11
                   chungNhan={ketQua.chiTietMucDaChon.chungNhanTronMenhDeNguon}
                 />

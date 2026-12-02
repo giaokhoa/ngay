@@ -12,7 +12,7 @@ import type { BoChungCuQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
  * the right to PRINT an Yi annotation for the named use/sub-use. They do
  * NOT create a Ji, decide an auspicious day or bypass Q10 weighing.
  *
- * All thirteen operations reuse the already-verified Q11 source-day bundle;
+ * All fourteen operations reuse the already-verified Q11 source-day bundle;
  * there is NO second calendar, factor service, invented grade or override.
  */
 export type TrangThaiKhongChuNenQ10 =
@@ -25,6 +25,7 @@ export interface VetKhongChuNenQ10TheoNgay {
     | 'Q10:PHO_CHU_10'
     | 'Q10:PHO_CHU_11'
     | 'Q10:PHO_CHU_16'
+    | 'Q10:PHO_CHU_26'
     | 'Q10:PHO_CHU_27';
   maMucNguonQ11: string;
   /** Section 19/34/56 contains DISTINCT uses; never ban the whole section. */
@@ -54,6 +55,7 @@ type Nguon = Pick<
   | 'lienHePhamViQ10Q11'
   | 'lienHeNgayCanChiQ10Q11'
   | 'bonYeuToNguonQ5ChoPC31'
+  | 'phamViTuongVaLoPC26'
   | 'phamVi'
   | 'soLanTinhYeuToNgay'
 >;
@@ -64,6 +66,7 @@ const HAN = {
   10: '凡酉日忌宴㑹亦不註宜慶賜賞賀',
   11: '凡丁日忌剃頭亦不註宜整容',
   16: '凡月厭忌行幸上官不註宜頒詔施恩封拜詔命公卿招賢舉正直遇宜宣政事之日則改宣為布',
+  26: '凡土府土符地囊止註忌補垣亦不註宜塞穴',
   27: '凡開日不註宜破土安葬啟攢亦不註忌遇忌則註',
 } as const;
 
@@ -94,7 +97,7 @@ export function xetKhongChuNenQ10TheoNgay(
       original?.nguyenVanHan !== text ||
       original.ma !== 'Q10:PHO_CHU_' + String(index).padStart(2, '0')
     ) {
-      throw new Error('Q10 không chú Nên: sai nguyên văn một trong sáu khoản');
+      throw new Error('Q10 không chú Nên: sai nguyên văn một trong bảy khoản');
     }
   }
   const day = b.q10.ngay;
@@ -192,6 +195,32 @@ export function xetKhongChuNenQ10TheoNgay(
     add('Q10:PHO_CHU_16', id, null, noYi16);
   }
 
+  // PC26: Thổ phủ/Thổ phù/Địa nang each triggers the original
+  // scoped "不註宜塞穴" (fill holes) restriction. Distinct "止註忌補垣"
+  // does NOT grant permission to print a Ji or any whole-section grade.
+  // Both original sources have already been verified by the shared PC26
+  // source bridge; no second month/factor/calendar calculation occurs.
+  const pc26 = b.phamViTuongVaLoPC26;
+  if (
+    pc26.maKhoan !== 'Q10:PHO_CHU_26' ||
+    pc26.ngayDanSu !== day.ngayDanSu ||
+    pc26.maMucNguonQ11 !== 'Q11:SECTION_58' ||
+    pc26.khongNenLapLo.viecCon !== '塞穴' ||
+    pc26.khongNenLapLo.duocPhepBoChuNen !== false ||
+    pc26.chiKyBoTuong.viecCon !== '補垣' ||
+    pc26.chiKyBoTuong.duocPhepGhiKy !== false ||
+    pc26.chiKyBoTuong.ketQuaYeuToKy.map((row) => row.chuHan).join(',') !== '土府,土符,地囊'
+  ) {
+    throw new Error('Q10 PC26: thiếu chứng cứ phạm vi ba yếu tố Thổ phủ/Thổ phù/Địa nang');
+  }
+  const conditions26 = pc26.chiKyBoTuong.ketQuaYeuToKy.map((row) => row.ketQua);
+  const result26: TrangThaiKhongChuNenQ10 = conditions26.includes('KHOP_DIEU_KIEN')
+    ? 'KHONG_DUOC_CHU_NEN_THEO_Q10'
+    : conditions26.includes('CHUA_DU_CHUNG_CU')
+      ? 'CHUA_DU_CHUNG_CU_CA_NGAY'
+      : 'QUY_TAC_NAY_KHONG_AP_DUNG';
+  add('Q10:PHO_CHU_26', 'Q11:SECTION_58', '塞穴', result26);
+
   const open = b.q10.ngay.nguCan.ngayKhaiPC27;
   if (open?.maKhoan !== 'Q10:PHO_CHU_27') throw new Error('Q10 PC27: mất chứng cứ Khai nhật');
   const openStatus = day.tietKhiDoiChiThangTrongNgay.length
@@ -211,8 +240,8 @@ export function xetKhongChuNenQ10TheoNgay(
   }
 
   if (
-    rows.length !== 13 ||
-    new Set(rows.map((x) => x.maKhoanQ10 + '|' + x.maMucNguonQ11 + '|' + x.viecConHan)).size !== 13
+    rows.length !== 14 ||
+    new Set(rows.map((x) => x.maKhoanQ10 + '|' + x.maMucNguonQ11 + '|' + x.viecConHan)).size !== 14
   ) {
     throw new Error('Q10 không chú Nên: thiếu hoặc nhân đôi việc con');
   }

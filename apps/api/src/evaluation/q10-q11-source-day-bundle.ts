@@ -356,11 +356,18 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
   }
   const lienHePhamViQ10Q11 = doiChieuQuanHePhamViQ10Q11({ canChiNgay }, q11Scope.menhDeCoPhamVi);
   const lienHeNgayCanChiQ10Q11 = doiChieuPC09PC11TheoNgayNguonQ10Q11({ canChiNgay });
+  const phamViTuongVaLoPC26 = doiChieuPC26BoTuongLapLoTheoNgay({
+    q10,
+    q11,
+    soLanTinhYeuToNgay: 1,
+    phamVi: 'D4_SOURCE_EVIDENCE_ONLY_NO_Q10_BALANCE_OR_DATE_VERDICT',
+  });
   const khongChuNenQ10 = xetKhongChuNenQ10TheoNgay({
     q10,
     lienHePhamViQ10Q11,
     lienHeNgayCanChiQ10Q11,
     bonYeuToNguonQ5ChoPC31,
+    phamViTuongVaLoPC26,
     soLanTinhYeuToNgay: 1,
     phamVi: 'D4_SOURCE_EVIDENCE_ONLY_NO_Q10_BALANCE_OR_DATE_VERDICT',
   });
@@ -428,12 +435,7 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
       soLanTinhYeuToNgay: 1,
       phamVi: 'D4_SOURCE_EVIDENCE_ONLY_NO_Q10_BALANCE_OR_DATE_VERDICT',
     }),
-    phamViTuongVaLoPC26: doiChieuPC26BoTuongLapLoTheoNgay({
-      q10,
-      q11,
-      soLanTinhYeuToNgay: 1,
-      phamVi: 'D4_SOURCE_EVIDENCE_ONLY_NO_Q10_BALANCE_OR_DATE_VERDICT',
-    }),
+    phamViTuongVaLoPC26,
     quanHeThuongMaiPC22: doiChieuPC22ThuongMaiTheoNgay({
       q10,
       q11,

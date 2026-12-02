@@ -1,4 +1,5 @@
 import { kiemTraOutcomeNguonQ11ChuaDuKetLuan } from './book-outcome';
+import { kiemTraKhongChuNenQ10TheoViec, type VetKhongChuNenQ10Api } from './source-range';
 import { kiemTraQ5PC31NguonNgay } from './q10-pc31-q5-source';
 import type { ChungCuQ5PC31NguonNgayApi } from './q10-pc31-q5-source';
 import {
@@ -1555,6 +1556,8 @@ export interface ChungCuNgayQ11Api {
         thuTuMauThuongQ10?: ThuTuMauThuongQ10Api | null;
         lienHeNguonQ10TheoViecCon: readonly QuanHeNguonPhamViQ10Q11Api[];
         lienHeKhongChuNenPC09PC11: readonly QuanHeCanChiNguonPC09PC11Api[];
+        /** Q10 actual source-backed no-Yi by original use/subuse, never a day Ji. */
+        khongChuNenQ10TheoViec?: readonly VetKhongChuNenQ10Api[];
         kyChuyenBietKhongHoaGiaiQ10?: readonly VetKyKhongHoaGiaiQ10Api[];
         canBinhThangHoiQ10?: CanBinhHoiTheoViecApi;
         chungNhanTronMenhDeNguon: ChungNhanTronMenhDeNguonQ11Api | null;
@@ -2999,6 +3002,11 @@ export async function layChungCuNguonQ11TheoNgay(
           result.mucDaKhoaTronNguonQ11.some(
             (x) => x.maMucNguon === result.chiTietMucDaChon!.maMucNguon,
           ))) ||
+    (result.chiTietMucDaChon?.khongChuNenQ10TheoViec !== undefined &&
+      !kiemTraKhongChuNenQ10TheoViec(
+        result.chiTietMucDaChon.khongChuNenQ10TheoViec,
+        result.chiTietMucDaChon.maMucNguon,
+      )) ||
     (result.chiTietMucDaChon &&
       (!Array.isArray(result.chiTietMucDaChon.lienHeKhongChuNenPC09PC11) ||
         JSON.stringify(result.chiTietMucDaChon.lienHeKhongChuNenPC09PC11) !==

@@ -141,10 +141,6 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
   ) {
     throw new Error('Q10/Q11 mất cổng chỉ-chứng-cứ, không thể cấp phán quyết');
   }
-  // The entire hard no-Yi day restriction must be reproducible from the
-  // already source-proved Q10/Q11 pair, including exact subactivity scope.
-  if (JSON.stringify(bundle.khongChuNenQ10) !== JSON.stringify(xetKhongChuNenQ10TheoNgay(bundle)))
-    throw new Error('Q10 PC08/09/10/11/27: chứng cứ không chú Nên bị giả');
   if (
     q10.ngay.ngayDanSu !== ngayAm.ngayDanSu ||
     q10.ngay.ngayDanSu !== thoVuong.ngayDanSu ||
@@ -929,4 +925,10 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
   ) {
     throw new Error('Q10 PC08/09/11 giả chữ Hán hoặc phạm vi việc con lược Nên');
   }
+  // Only after ALL independently sourced Q10 and Q11 predicates were
+  // checked above do we replay the assembled no-Yi annotation restrictions.
+  // This preserves the precise provenance error (PC26, Nguyệt Yếm, etc.)
+  // rather than masking it with the aggregate no-Yi consistency gate.
+  if (JSON.stringify(bundle.khongChuNenQ10) !== JSON.stringify(xetKhongChuNenQ10TheoNgay(bundle)))
+    throw new Error('Q10 PC08/09/10/11/16/26/27: chứng cứ không chú Nên bị giả');
 }

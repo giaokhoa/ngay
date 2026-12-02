@@ -10,6 +10,7 @@ export interface VetKhongChuNenQ10Api {
     | 'Q10:PHO_CHU_10'
     | 'Q10:PHO_CHU_11'
     | 'Q10:PHO_CHU_16'
+    | 'Q10:PHO_CHU_26'
     | 'Q10:PHO_CHU_27';
   maMucNguonQ11: string;
   viecConHan: string | null;
@@ -17,6 +18,58 @@ export interface VetKhongChuNenQ10Api {
     'KHONG_DUOC_CHU_NEN_THEO_Q10' | 'QUY_TAC_NAY_KHONG_AP_DUNG' | 'CHUA_DU_CHUNG_CU_CA_NGAY';
   hanChe: 'CHI_KHONG_CHU_NEN_KHONG_SUY_KY';
   duocKetLuanNgay: false;
+}
+
+/**
+ * Source-fixed Q10 no-Yi scope (14 operations, 7 clauses).
+ * Reject a forged Q10 code attached to an unrelated original Q11 use,
+ * a substituted subactivity, an omitted row or invented date grade.
+ * This does NOT certify the astronomical condition; the API's Q10/Q11
+ * kernel remains authoritative for whether a particular day matches.
+ */
+const MUC_KHONG_CHU_NEN_Q10: Readonly<
+  Record<string, readonly (readonly [VetKhongChuNenQ10Api['maKhoanQ10'], string | null])[]>
+> = {
+  'Q11:SECTION_06': [['Q10:PHO_CHU_16', null]],
+  'Q11:SECTION_08': [['Q10:PHO_CHU_16', null]],
+  'Q11:SECTION_09': [['Q10:PHO_CHU_16', null]],
+  'Q11:SECTION_10': [['Q10:PHO_CHU_16', null]],
+  'Q11:SECTION_15': [['Q10:PHO_CHU_10', '慶賜賞賀']],
+  'Q11:SECTION_19': [['Q10:PHO_CHU_09', '遣使']],
+  'Q11:SECTION_22': [['Q10:PHO_CHU_09', '出師']],
+  'Q11:SECTION_34': [['Q10:PHO_CHU_11', '整容']],
+  'Q11:SECTION_56': [
+    ['Q10:PHO_CHU_08', '開渠'],
+    ['Q10:PHO_CHU_08', '穿井'],
+  ],
+  'Q11:SECTION_58': [['Q10:PHO_CHU_26', '塞穴']],
+  'Q11:SECTION_71': [['Q10:PHO_CHU_27', null]],
+  'Q11:SECTION_72': [['Q10:PHO_CHU_27', null]],
+  'Q11:SECTION_73': [['Q10:PHO_CHU_27', null]],
+};
+
+export function kiemTraKhongChuNenQ10TheoViec(
+  records: readonly VetKhongChuNenQ10Api[],
+  maMucNguonQ11: string,
+): boolean {
+  const expected = MUC_KHONG_CHU_NEN_Q10[maMucNguonQ11] ?? [];
+  if (!Array.isArray(records) || records.length !== expected.length) return false;
+  return expected.every(([maKhoanQ10, viecConHan], i) => {
+    const row = records[i];
+    return Boolean(
+      row &&
+      row.maKhoanQ10 === maKhoanQ10 &&
+      row.maMucNguonQ11 === maMucNguonQ11 &&
+      row.viecConHan === viecConHan &&
+      [
+        'KHONG_DUOC_CHU_NEN_THEO_Q10',
+        'QUY_TAC_NAY_KHONG_AP_DUNG',
+        'CHUA_DU_CHUNG_CU_CA_NGAY',
+      ].includes(row.trangThai) &&
+      row.hanChe === 'CHI_KHONG_CHU_NEN_KHONG_SUY_KY' &&
+      row.duocKetLuanNgay === false,
+    );
+  });
 }
 
 /** Source-only activity→days projection. Never a selected-day verdict. */
@@ -109,27 +162,7 @@ export async function layChungCuNguonQ11TheoKhoang(
         !Array.isArray(row.lyDoChan) ||
         !row.lyDoChan.includes('Q10_CHUA_KHOA_DU_CAN_CAT_HUNG_VA_NGOAI_LE') ||
         (row.khongChuNenQ10TheoViec !== undefined &&
-          (!Array.isArray(row.khongChuNenQ10TheoViec) ||
-            row.khongChuNenQ10TheoViec.length > 13 ||
-            row.khongChuNenQ10TheoViec.some(
-              (r: VetKhongChuNenQ10Api) =>
-                ![
-                  'Q10:PHO_CHU_08',
-                  'Q10:PHO_CHU_09',
-                  'Q10:PHO_CHU_10',
-                  'Q10:PHO_CHU_11',
-                  'Q10:PHO_CHU_16',
-                  'Q10:PHO_CHU_27',
-                ].includes(r.maKhoanQ10) ||
-                r.maMucNguonQ11 !== maMucNguon ||
-                ![
-                  'KHONG_DUOC_CHU_NEN_THEO_Q10',
-                  'QUY_TAC_NAY_KHONG_AP_DUNG',
-                  'CHUA_DU_CHUNG_CU_CA_NGAY',
-                ].includes(r.trangThai) ||
-                r.hanChe !== 'CHI_KHONG_CHU_NEN_KHONG_SUY_KY' ||
-                r.duocKetLuanNgay !== false,
-            ))) ||
+          !kiemTraKhongChuNenQ10TheoViec(row.khongChuNenQ10TheoViec, maMucNguon)) ||
         (row.kyChuyenBietKhongHoaGiaiQ10 !== undefined &&
           !kiemTraKyKhongHoaGiaiTheoViecQ10(row.kyChuyenBietKhongHoaGiaiQ10, maMucNguon)) ||
         (row.canBinhThangHoiQ10 !== undefined &&

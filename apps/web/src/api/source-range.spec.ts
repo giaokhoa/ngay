@@ -6,9 +6,9 @@ const from = '2026-11-28';
 const to = '2026-11-30';
 const tz = 'Asia/Ho_Chi_Minh';
 
-function sourceResult() {
+function sourceResult(use = id) {
   return {
-    maMucNguon: id,
+    maMucNguon: use,
     tenHan: '開市',
     muiGio: tz,
     tuNgay: from,
@@ -112,25 +112,62 @@ describe('D5 J1↔J2 one common Q11 source-date range API', () => {
   });
 
   it('accepts an actual Q10 no-Yi restriction only for this source-use, rejects false book decisions', async () => {
-    const result = sourceResult();
+    const result = sourceResult('Q11:SECTION_58');
     const record = {
-      maKhoanQ10: 'Q10:PHO_CHU_16',
-      maMucNguonQ11: id,
-      viecConHan: null,
+      maKhoanQ10: 'Q10:PHO_CHU_26',
+      maMucNguonQ11: 'Q11:SECTION_58',
+      viecConHan: '塞穴',
       trangThai: 'KHONG_DUOC_CHU_NEN_THEO_Q10',
       hanChe: 'CHI_KHONG_CHU_NEN_KHONG_SUY_KY',
       duocKetLuanNgay: false,
     };
     Object.assign(result.theoNgay[1]!, { khongChuNenQ10TheoViec: [record] });
     mockFetch(result);
-    const value = await layChungCuNguonQ11TheoKhoang(id, from, to);
+    const value = await layChungCuNguonQ11TheoKhoang('Q11:SECTION_58', from, to);
     expect(value.theoNgay[1]!.khongChuNenQ10TheoViec?.[0]?.trangThai).toBe(
       'KHONG_DUOC_CHU_NEN_THEO_Q10',
     );
     expect(value.ngayDaDuocChon).toHaveLength(0);
     Object.assign(record, { duocKetLuanNgay: true });
     mockFetch(result);
+    await expect(layChungCuNguonQ11TheoKhoang('Q11:SECTION_58', from, to)).rejects.toThrow(
+      'giả kết luận',
+    );
+  });
+
+  it('rejects forged Q10 clause, wrong scoped subactivity, and fake Q11 use mapping', async () => {
+    const forged = sourceResult();
+    Object.assign(forged.theoNgay[0]!, {
+      khongChuNenQ10TheoViec: [
+        {
+          maKhoanQ10: 'Q10:PHO_CHU_16',
+          maMucNguonQ11: id,
+          viecConHan: null,
+          trangThai: 'KHONG_DUOC_CHU_NEN_THEO_Q10',
+          hanChe: 'CHI_KHONG_CHU_NEN_KHONG_SUY_KY',
+          duocKetLuanNgay: false,
+        },
+      ],
+    });
+    mockFetch(forged);
     await expect(layChungCuNguonQ11TheoKhoang(id, from, to)).rejects.toThrow('giả kết luận');
+    const wrongScope = sourceResult('Q11:SECTION_58');
+    Object.assign(wrongScope.theoNgay[0]!, {
+      khongChuNenQ10TheoViec: [
+        {
+          maKhoanQ10: 'Q10:PHO_CHU_26',
+          maMucNguonQ11: 'Q11:SECTION_58',
+          viecConHan: '補垣',
+          trangThai: 'KHONG_DUOC_CHU_NEN_THEO_Q10',
+          hanChe: 'CHI_KHONG_CHU_NEN_KHONG_SUY_KY',
+          duocKetLuanNgay: false,
+        },
+      ],
+    });
+    mockFetch(wrongScope);
+    await expect(layChungCuNguonQ11TheoKhoang('Q11:SECTION_58', from, to)).rejects.toThrow(
+      'giả kết luận',
+    );
   });
 
   it('transport errors do not silently become blocked/approved dates', async () => {

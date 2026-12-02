@@ -64,5 +64,5 @@ Khi merge thay đổi capability: cập nhật ngay **một** file status này (
 
 ## 8. Q10 ghi chú Nên theo việc trên ngày thật (02/12/2026)
 
-- Bộ luận Q10 thực thi 6 khoản PC08/09/10/11/16/27, 13 trường hợp theo mục/việc con dựa trên Can Chi ngày và Trực Khai. Xem tài liệu đối chiếu docs/research/q10-six-source-backed-no-yi-on-real-days.md. Nối chung vào Q10/Q11 day bundle, ba API Q11 và trang /chon-ngay, không tạo máy lịch thứ hai.
+- Bộ luận Q10 thực thi 7 khoản PC08/09/10/11/16/26/27, 14 trường hợp theo mục/việc con dựa trên Can Chi ngày, Nguyệt Yếm, Trực Khai và chứng cứ ba yếu tố Thổ phủ/Thổ phù/Địa nang Q11 §58. Đã trực tiếp đối chiếu ảnh scan Việt I tr.837 và 859 cùng Hán Q10 76b, Q11 22a. Xem docs/research/q10-seven-source-backed-no-yi-on-real-days.md. Nối chung vào Q10/Q11 day bundle, ba API Q11, trang /chon-ngay và màn tra chứng thư một ngày; client khóa 14 cặp khoản/mục/việc con nguồn, không tạo máy lịch thứ hai.
 - Kết quả KHONG_DUOC_CHU_NEN_THEO_Q10 áp dụng hẹp, không phải ngày Kị hay ngày không tốt. Kết luận phô chú ngày vẫn thiếu oracle Q10 và Q11; Q32 giờ không đổi.
