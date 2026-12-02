@@ -1,8 +1,13 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
+import { Link } from 'react-router';
 
 import { layChungCuNguonQ11TheoNgay } from '../api/book';
-import { xacNhanMucNguonTuDuongDan, xacNhanNgayNguonTuDuongDan } from '../api/source-deep-links';
+import {
+  taoDuongDanTraNguonTheoViecTrongNgay,
+  xacNhanMucNguonTuDuongDan,
+  xacNhanNgayNguonTuDuongDan,
+} from '../api/source-deep-links';
 import { CongYeuCauTraNguon } from '../api/source-reader-request-gate';
 import { kiemTraQ5PC31NguonNgay, type ChungCuQ5PC31NguonNgayApi } from '../api/q10-pc31-q5-source';
 import type {
@@ -76,6 +81,26 @@ export function ChungCuBonYeuToQ5ChoPC31({
         tốt/xấu hay chọn ngày từ bốn yếu tố riêng này.
       </p>
     </section>
+  );
+}
+
+/** Book-source navigation: exact day+optional Q11 heading, NEVER a selected date. */
+export function LienKetNguonNgayTroVeLichVaViec({
+  ngayDanSu,
+  maMucNguon,
+}: {
+  ngayDanSu: string;
+  maMucNguon?: string;
+}) {
+  return (
+    <p className="lk-muted">
+      <Link to={'/lich/' + ngayDanSu}>Xem lại dữ kiện lịch của ngày nguồn này</Link>
+      {' · '}
+      <Link to={taoDuongDanTraNguonTheoViecTrongNgay(ngayDanSu, maMucNguon)}>
+        Tra cùng ngày và mục gốc Q11 trong luồng chứng cứ theo việc
+      </Link>
+      . Chỉ chuyển ngữ cảnh tra cứu; không đánh dấu ngày đã được chọn.
+    </p>
   );
 }
 
@@ -759,6 +784,10 @@ export function TraChungCuNguonQ11TheoNgay({
               khớp;
               {ketQua.soMucChuaCoCrosswalk} mục chưa có crosswalk.
             </p>
+            <LienKetNguonNgayTroVeLichVaViec
+              ngayDanSu={ketQua.ngayDanSu}
+              maMucNguon={ketQua.chiTietMucDaChon?.maMucNguon}
+            />
             <ChungCuPhuChuThoVuongNguyetBieuQ20Q31 chungCu={ketQua.phuChuThoVuongNguyetBieu} />
             <ChungCuBonYeuToQ5ChoPC31
               chungCu={ketQua.bonYeuToNguonQ5ChoPC31}

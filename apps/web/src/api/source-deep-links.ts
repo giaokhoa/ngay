@@ -1,8 +1,10 @@
 import { DUONG_DAN } from '../routes';
 
+const MA_MUC_GOC_Q11 = /^Q11:SECTION_(?:0[1-9]|[1-6]\d|7[0-3])$/;
+
 /** Only a pinned original Q11 identity, never a date verdict or personal context. */
 export function taoDuongDanNguyenVanQ11(maMucNguon: string): string {
-  if (!/^Q11:SECTION_(?:0[1-9]|[1-6]\d|7[0-3])$/.test(maMucNguon)) {
+  if (!MA_MUC_GOC_Q11.test(maMucNguon)) {
     throw new Error('Cần mã mục nguyên thư Quyển 11 từ 01 đến 73');
   }
   return DUONG_DAN.TRA_CUU + '?' + new URLSearchParams({ maMucNguon }).toString();
@@ -13,7 +15,7 @@ export function xacNhanMucNguonTuDuongDan(
   maMucNguon: string,
   muc: readonly { maMucNguon: string }[],
 ): string | null {
-  if (!/^Q11:SECTION_(?:0[1-9]|[1-6]\d|7[0-3])$/.test(maMucNguon)) return null;
+  if (!MA_MUC_GOC_Q11.test(maMucNguon)) return null;
   return muc.some((row) => row.maMucNguon === maMucNguon) ? maMucNguon : null;
 }
 
@@ -33,17 +35,21 @@ export function taoDuongDanTraNguonTheoNgay(ngay: string, maMucNguon?: string): 
   if (!xacNhanNgayNguonTuDuongDan(ngay)) throw new Error('Ngày dân sự nguồn không hợp lệ');
   const params = new URLSearchParams({ ngayDanSu: ngay });
   if (maMucNguon !== undefined) {
-    if (!/^Q11:SECTION_(?:0[1-9]|[1-6]\d|7[0-3])$/.test(maMucNguon))
-      throw new Error('Mục nguồn phải thuộc 73 mục gốc Q11');
+    if (!MA_MUC_GOC_Q11.test(maMucNguon)) throw new Error('Mục nguồn phải thuộc 73 mục gốc Q11');
     params.set('maMucNguon', maMucNguon);
   }
   return DUONG_DAN.TRA_CUU + '?' + params.toString();
 }
 
 /** J1 day → J2 same-day *source* search; no DOB or fabricated candidate. */
-export function taoDuongDanTraNguonTheoViecTrongNgay(ngay: string): string {
+export function taoDuongDanTraNguonTheoViecTrongNgay(ngay: string, maMucNguon?: string): string {
   if (!xacNhanNgayNguonTuDuongDan(ngay)) throw new Error('Ngày dân sự nguồn không hợp lệ');
-  return (
-    DUONG_DAN.CHON_NGAY + '?' + new URLSearchParams({ tuNgay: ngay, denNgay: ngay }).toString()
-  );
+  const params = new URLSearchParams({ tuNgay: ngay, denNgay: ngay });
+  if (maMucNguon !== undefined) {
+    if (!MA_MUC_GOC_Q11.test(maMucNguon)) {
+      throw new Error('Mục nguồn phải thuộc 73 mục gốc Q11');
+    }
+    params.set('maMucNguon', maMucNguon);
+  }
+  return DUONG_DAN.CHON_NGAY + '?' + params.toString();
 }
