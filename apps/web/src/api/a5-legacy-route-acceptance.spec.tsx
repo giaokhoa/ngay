@@ -195,11 +195,4 @@ describe('A5 M4: all 38 existing URL aliases are traceable to exactly one Q11 he
       }
     }
   });
-
-  it.todo(
-    'D6 integrator defect: J1/J2/J4 links must preserve explicit IANA muiGio; source-deep-links helpers currently omit the timezone parameter entirely',
-  );
-  it.todo(
-    'D5 source-pages client must reject any forged revision SHA or unsupported trangThaiChungMinh, not merely match 64 hex and reject DA_KHOA_TRONG_PHAM_VI',
-  );
 });
