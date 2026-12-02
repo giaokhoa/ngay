@@ -233,6 +233,34 @@ export function ChungCuPhepCanSauDangQ10TheoViec({
           Việt Tập I tr.797–798; Hán WYG_010-37a–38a.
         </p>
       )}
+      {chungCu.bangKyQ11SauNgoaiLeKiepSatQ10.soKyDaBoRiengTheoQ10 > 0 && (
+        <section aria-label="Kị Q11 gốc sau một ngoại lệ Q10 Kiếp Sát">
+          <strong>Danh sách Kị nguồn sau đúng một ngoại lệ Q10</strong>
+          <p>
+            Ban đầu Q11 có {chungCu.bangKyQ11SauNgoaiLeKiepSatQ10.soKyKhopGocQ11} lá Kị khớp. Q10 bỏ
+            riêng {chungCu.bangKyQ11SauNgoaiLeKiepSatQ10.soKyDaBoRiengTheoQ10} lá
+            <span lang="zh-Hant"> 劫煞 </span>
+            của đúng việc này. Còn{' '}
+            {chungCu.bangKyQ11SauNgoaiLeKiepSatQ10.soKyKhopConSauRiengNgoaiLeKiepSat}
+            lá Kị nguồn đang khớp, chưa xử lý hết các ngoại lệ Q10:
+          </p>
+          <ul>
+            {chungCu.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyConSauRiengNgoaiLeKiepSat.map((r) => (
+              <li key={r.thuTuMenhDeKyQ11}>
+                <span lang="zh-Hant">{r.chuHan}</span>
+                {' · mệnh đề Kị Q11 thứ ' + (r.thuTuMenhDeKyQ11 + 1)}
+              </li>
+            ))}
+          </ul>
+          {chungCu.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyChuaKhoaNguonQ11.length > 0 && (
+            <p>
+              {chungCu.bangKyQ11SauNgoaiLeKiepSatQ10.cacKyChuaKhoaNguonQ11.length} lá Kị nguồn Q11
+              khác còn chưa xác định; không coi là không Kị.
+            </p>
+          )}
+          <p>Đây không phải danh sách Kị cuối sau toàn bộ Q10; chưa được quyền công bố ngày.</p>
+        </section>
+      )}
       {chungCu.ngoaiLeKyKiepSatThuQ10TheoViec.duocBoRiengKyKiepSatQ11 && (
         <p>
           <strong>Q10 Kiếp Sát — ngoại lệ đã chứng minh cho đúng việc này:</strong> nguồn Q11 ghi Kị{' '}

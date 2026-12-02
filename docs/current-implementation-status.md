@@ -118,3 +118,8 @@ Khi merge thay đổi capability: cập nhật ngay **một** file status này (
 
 - Đã đọc trực tiếp Việt Tập I **in 798–799/PDF805–806**, Hán Q10 **WYG_010-39a..40a**: Kiếp Sát tháng Dần/Thân gặp Thu và Lục Hợp, tác giả ghi **止忌** cho **§20, §21, §22, §36** nhưng **餘皆不忌** cho các việc còn lại. Đã thực thi phép **bỏ riêng đúng Kị 劫煞 của Q11 đã khớp**, không xóa mọi Kị của công việc; bốn mục quân/y giữ Kị; việc con §58 chưa tự xóa cả mục. Cùng bundle/ba API và J2/J4.
 - **06/02/2026** tháng Dần/Thu: Q11 có Kị Kiếp Sát gốc ở **§51 Khai thị** và nhóm quân/y; Q10 gốc **bỏ đúng Kị Kiếp Sát §51** nhưng giữ ở §20/21/22/36. Những Kị khác còn nguyên, không đổi quyền chọn ngày hay gán bậc. Xem research/q10-kiep-sat-thu-original-author-exception.md.
+
+## 19. Kị Q11 thực sự còn sau ngoại lệ nguồn Q10 Kiếp Sát (02/12/2026)
+
+- Đã chuyển từ cờ ngoài lệ sang **sổ lá Kị Q11 gốc có vị trí Hán** trước/sau ngoại lệ Kiếp Sát của Q10 WYG_010-39a..40a: tại 06/02/2026 §51, **bỏ duy nhất 劫煞** theo phép nguồn, giữ toàn bộ Kị khác khớp; §§20/21/22/36 giữ nguyên Kị, §58 chưa xóa vì phạm vi con. Mệnh đề Q11 gốc không bị sửa; Kị UNKNOWN vẫn UNKNOWN, các ngoại lệ Q10 khác chưa được cân. API một ngày/khoảng/trang và UI J2/J4 đọc cùng sổ. Xem research/q10-kiep-sat-real-ji-ledger-after-exception.md.
+- Cổng phô chú toàn ngày vẫn khóa, chưa coi danh sách sau **một ngoại lệ** là Kị cuối của ngày; không đưa ra ngày hoặc giờ đã chọn.

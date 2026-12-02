@@ -1,5 +1,9 @@
 import type { BoChungCuQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
 import {
+  lapBangKyQ11SauNgoaiLeKiepSatQ10,
+  type BangKyQ11SauMotNgoaiLeKiepSatQ10,
+} from './q10-effective-ji-after-kiep-sat';
+import {
   dieuChinhKyKiepSatNgayThuNguonQ10,
   type NgoaiLeKiepSatThuTheoViecQ10,
 } from './q10-kiep-sat-thu-source-exception';
@@ -68,6 +72,8 @@ export interface PhepCanSauDangGiaDinhQ10TheoNgay {
   beNhatChuDaoTheoViec: Readonly<ChungCuBeNhatNguonQ10>;
   /** Executed Q10 刼煞 exception on 2 申/寅 months 收: factor Ji may truly cease for this use. */
   ngoaiLeKyKiepSatThuQ10TheoViec: Readonly<NgoaiLeKiepSatThuTheoViecQ10>;
+  /** Q11 matched Ji provenance after ONLY the certified Q10 KiepSat source exception. */
+  bangKyQ11SauNgoaiLeKiepSatQ10: Readonly<BangKyQ11SauMotNgoaiLeKiepSatQ10>;
   trangThaiPhepCan:
     | 'KHONG_THU_DUONG_SAU_DANG_DO_LOAI_TRU_NGUON'
     | 'CHI_MO_PHONG_DIEU_KIEN_DO_CHUA_XAC_DINH_DANG_VA_DUC';
@@ -158,6 +164,10 @@ export function tinhNhanhSauDangGiaDinhQ10TheoNgay(
   )
     throw new Error('Q10 sáu đẳng: giả trọn mệnh đề Q11');
 
+  const bangKyQ11SauNgoaiLeKiepSatQ10 = lapBangKyQ11SauNgoaiLeKiepSatQ10(
+    cert,
+    ngoaiLeKyKiepSatThuQ10TheoViec,
+  );
   const yi = cert.cacMenhDeNen.filter((r) => r.ketQuaDieuKien === 'KHOP_DIEU_KIEN').length;
   const ji = cert.cacMenhDeKy.filter((r) => r.ketQuaDieuKien === 'KHOP_DIEU_KIEN').length;
   const blocked = loaiTru.trangThai === 'DA_CHUNG_MINH_NGOAI_DUONG_CAN_SAU_DANG';
@@ -205,6 +215,7 @@ export function tinhNhanhSauDangGiaDinhQ10TheoNgay(
     manNhatChuDaoTheoViec,
     beNhatChuDaoTheoViec,
     ngoaiLeKyKiepSatThuQ10TheoViec,
+    bangKyQ11SauNgoaiLeKiepSatQ10,
     trangThaiPhepCan: blocked
       ? 'KHONG_THU_DUONG_SAU_DANG_DO_LOAI_TRU_NGUON'
       : 'CHI_MO_PHONG_DIEU_KIEN_DO_CHUA_XAC_DINH_DANG_VA_DUC',

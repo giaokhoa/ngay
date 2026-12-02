@@ -1,0 +1,125 @@
+import { describe, expect, it } from 'vitest';
+import { DungSuService } from '../activities/activities.service';
+import { TinhLichService } from '../calendar/calendar.service';
+import { congNgayDanSu } from '../calendar/civil-date';
+import { TinhThoVuongService } from '../calendar/earth-reign.service';
+import { TinhTietKhiService } from '../calendar/solar-term.service';
+import { TinhYeuToNgayService } from '../factors/factors.service';
+import { lapBoChungCuNguonQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
+import { tinhNhanhSauDangGiaDinhQ10TheoNgay } from './q10-six-grade-conditional-day';
+import { lapBangKyQ11SauNgoaiLeKiepSatQ10 } from './q10-effective-ji-after-kiep-sat';
+
+const solar = new TinhTietKhiService(),
+  calendar = new TinhLichService(solar, new TinhThoVuongService(solar));
+const factors = new TinhYeuToNgayService(),
+  activities = new DungSuService();
+const day = (d: string, tz = 'Asia/Ho_Chi_Minh') =>
+  lapBoChungCuNguonQ10Q11TheoNgay(d, tz, calendar, factors, activities);
+
+describe('Q10 original KiepSat one-factor source Ji ledger (not final whole-day Ji)', () => {
+  it('06/02/2026 §51: removes only proven 劫煞, preserves ALL other matched original Ji with their clause positions', () => {
+    const b = day('2026-02-06');
+    const p = tinhNhanhSauDangGiaDinhQ10TheoNgay(b, 'Q11:SECTION_51');
+    const proof = p.bangKyQ11SauNgoaiLeKiepSatQ10;
+    const orig = b.q11.theoMuc[50]!.chungNhanTronMenhDeNguon!;
+    const sourceBefore = structuredClone(orig);
+    expect(p.ngoaiLeKyKiepSatThuQ10TheoViec.duocBoRiengKyKiepSatQ11).toBe(true);
+    expect(proof.soKyDaBoRiengTheoQ10).toBe(1);
+    expect(proof.cacKyBoRiengTheoQ10).toEqual([
+      expect.objectContaining({ chuHan: '劫煞', loaiNguonQ11: 'YEU_TO', maYeuToQ11: 'KIEP_SAT' }),
+    ]);
+    expect(proof.soKyKhopGocQ11).toBeGreaterThan(1);
+    expect(proof.soKyKhopConSauRiengNgoaiLeKiepSat).toBe(proof.soKyKhopGocQ11 - 1);
+    expect(proof.cacKyConSauRiengNgoaiLeKiepSat).toHaveLength(proof.soKyKhopGocQ11 - 1);
+    expect(proof.cacKyConSauRiengNgoaiLeKiepSat.every((x) => x.chuHan !== '劫煞')).toBe(true);
+    expect(proof.cacKyNguonQ11DaKhop).toHaveLength(proof.soKyKhopGocQ11);
+    expect(proof.daCanHetNgoaiLeKyQ10).toBe(false);
+    expect(proof.duocPhepPhoChu).toBe(false);
+    expect(proof.duocKetLuanNgay).toBe(false);
+    expect(orig).toEqual(sourceBefore); // Q11 source ledger is unaltered
+    const actual = orig.cacMenhDeKy.flatMap((x, i) =>
+      x.ketQuaDieuKien === 'KHOP_DIEU_KIEN' ? [{ chuHan: x.chuHan, thuTuMenhDeKyQ11: i }] : [],
+    );
+    expect(
+      proof.cacKyNguonQ11DaKhop.map(({ chuHan, thuTuMenhDeKyQ11 }) => ({
+        chuHan,
+        thuTuMenhDeKyQ11,
+      })),
+    ).toEqual(actual);
+    expect(proof.cacKyConSauRiengNgoaiLeKiepSat.map((x) => x.thuTuMenhDeKyQ11)).toEqual(
+      proof.cacKyNguonQ11DaKhop.filter((x) => x.chuHan !== '劫煞').map((x) => x.thuTuMenhDeKyQ11),
+    );
+  });
+  it('06/02/2026 §§20/21/22/36: despite same day KiepSat Ji, Q10 author preserves it; §58 scoped UNKNOWN', () => {
+    const b = day('2026-02-06');
+    for (const id of [20, 21, 22, 36, 58]) {
+      const section = 'Q11:SECTION_' + String(id).padStart(2, '0');
+      const q = tinhNhanhSauDangGiaDinhQ10TheoNgay(b, section);
+      const e = q.bangKyQ11SauNgoaiLeKiepSatQ10;
+      const raw = b.q11.theoMuc[id - 1]!.chungNhanTronMenhDeNguon!;
+      expect(e.cacKyBoRiengTheoQ10).toEqual([]);
+      expect(e.cacKyConSauRiengNgoaiLeKiepSat).toEqual(e.cacKyNguonQ11DaKhop);
+      expect(e.soKyKhopConSauRiengNgoaiLeKiepSat).toBe(e.soKyKhopGocQ11);
+      expect(e.cacKyNguonQ11DaKhop.map((x) => x.chuHan)).toContain('劫煞');
+      expect(e.soMenhDeKyGocQ11).toBe(raw.cacMenhDeKy.length);
+      expect(e.duocKetLuanNgay).toBe(false);
+    }
+  });
+  it('2026 first 180 days and 2 IANA: every post-Q10 list equals original matched Q11 minus exactly the *source-proven* factor', () => {
+    let deleted = 0,
+      kept = 0,
+      unknown = 0;
+    for (const zone of ['Asia/Ho_Chi_Minh', 'America/Los_Angeles'])
+      for (let i = 0; i < 180; i++) {
+        const date = congNgayDanSu('2026-01-01', i),
+          b = day(date, zone);
+        for (const section of [20, 36, 51, 58]) {
+          const id = 'Q11:SECTION_' + String(section).padStart(2, '0');
+          const q = tinhNhanhSauDangGiaDinhQ10TheoNgay(b, id);
+          const ledger = q.bangKyQ11SauNgoaiLeKiepSatQ10;
+          const r = q.ngoaiLeKyKiepSatThuQ10TheoViec;
+          const orig = b.q11.theoMuc[section - 1]!.chungNhanTronMenhDeNguon!;
+          const same = lapBangKyQ11SauNgoaiLeKiepSatQ10(orig, r);
+          expect(ledger).toEqual(same);
+          expect(ledger.soKyKhopGocQ11 - ledger.soKyDaBoRiengTheoQ10).toBe(
+            ledger.soKyKhopConSauRiengNgoaiLeKiepSat,
+          );
+          expect(ledger.cacKyNguonQ11DaKhop).toHaveLength(ledger.soKyKhopGocQ11);
+          expect(ledger.cacKyConSauRiengNgoaiLeKiepSat).toEqual(
+            ledger.cacKyNguonQ11DaKhop.filter(
+              (x) =>
+                !ledger.cacKyBoRiengTheoQ10.some((y) => y.thuTuMenhDeKyQ11 === x.thuTuMenhDeKyQ11),
+            ),
+          );
+          expect(ledger.duocPhepPhoChu).toBe(false);
+          if (ledger.soKyDaBoRiengTheoQ10) {
+            deleted++;
+            expect(r.duocBoRiengKyKiepSatQ11).toBe(true);
+          } else kept++;
+          if (ledger.cacKyChuaKhoaNguonQ11.length) unknown++;
+        }
+        expect(b.soLanTinhYeuToNgay).toBe(1);
+      }
+    expect(deleted).toBeGreaterThan(0);
+    expect(kept).toBeGreaterThan(0);
+    expect(unknown).toBeGreaterThan(0);
+  }, 50000);
+  it('fake Q10 deletion or mismatched Q11 Ji source/section fail closed', () => {
+    const b = day('2026-02-06');
+    const p = tinhNhanhSauDangGiaDinhQ10TheoNgay(b, 'Q11:SECTION_51');
+    const cert = b.q11.theoMuc[50]!.chungNhanTronMenhDeNguon!;
+    const fake = structuredClone(p.ngoaiLeKyKiepSatThuQ10TheoViec);
+    Object.assign(fake, { ketQuaKyKiepSatNguonQ11: 'KY_KIEP_SAT_KHONG_KHOP_GOC' });
+    expect(() => lapBangKyQ11SauNgoaiLeKiepSatQ10(cert, fake)).toThrow('Q10');
+    const mismatch = structuredClone(cert);
+    Object.assign(mismatch, { maMucNguon: 'Q11:SECTION_20' });
+    expect(() =>
+      lapBangKyQ11SauNgoaiLeKiepSatQ10(mismatch, p.ngoaiLeKyKiepSatThuQ10TheoViec),
+    ).toThrow('Q10');
+    const wrong = structuredClone(cert);
+    Object.assign(wrong, { soMenhDeKyGoc: 100 });
+    expect(() => lapBangKyQ11SauNgoaiLeKiepSatQ10(wrong, p.ngoaiLeKyKiepSatThuQ10TheoViec)).toThrow(
+      'Q10',
+    );
+  });
+});

@@ -1,0 +1,116 @@
+import type { NgoaiLeKiepSatThuQ10Api } from './q10-kiep-sat-thu-source-exception';
+
+/** Original Q11 source leaf identified by exact position and glyph. */
+export interface DongKyQ11SauMotNgoaiLeQ10Api {
+  thuTuMenhDeKyQ11: number;
+  chuHan: string;
+  loaiNguonQ11: string;
+  maYeuToQ11: string | null;
+}
+
+/** This is a DIFF after exactly ONE Q10 factor waiver, NOT all Q10 annotations. */
+export interface BangKyQ11SauNgoaiLeKiepSatQ10Api {
+  ngayDanSu: string;
+  muiGio: string;
+  maMucNguonQ11: string;
+  maNguon: 'Q10:WYG_010-39a..40a+Q11:ORIGINAL_JI';
+  soMenhDeKyGocQ11: number;
+  cacKyNguonQ11DaKhop: readonly DongKyQ11SauMotNgoaiLeQ10Api[];
+  cacKyBoRiengTheoQ10: readonly DongKyQ11SauMotNgoaiLeQ10Api[];
+  cacKyConSauRiengNgoaiLeKiepSat: readonly DongKyQ11SauMotNgoaiLeQ10Api[];
+  cacKyChuaKhoaNguonQ11: readonly DongKyQ11SauMotNgoaiLeQ10Api[];
+  soKyKhopGocQ11: number;
+  soKyDaBoRiengTheoQ10: number;
+  soKyKhopConSauRiengNgoaiLeKiepSat: number;
+  daCanHetNgoaiLeKyQ10: false;
+  duocPhepPhoChu: false;
+  duocKetLuanNgay: false;
+}
+
+function legitRows(rows: readonly DongKyQ11SauMotNgoaiLeQ10Api[], max: number): boolean {
+  return (
+    Array.isArray(rows) &&
+    rows.every(
+      (r, i) =>
+        r != null &&
+        Number.isInteger(r.thuTuMenhDeKyQ11) &&
+        r.thuTuMenhDeKyQ11 >= 0 &&
+        r.thuTuMenhDeKyQ11 < max &&
+        (i === 0 || r.thuTuMenhDeKyQ11 > rows[i - 1]!.thuTuMenhDeKyQ11) &&
+        typeof r.chuHan === 'string' &&
+        r.chuHan.length > 0 &&
+        typeof r.loaiNguonQ11 === 'string' &&
+        r.loaiNguonQ11.length > 0 &&
+        (r.maYeuToQ11 === null || typeof r.maYeuToQ11 === 'string'),
+    )
+  );
+}
+const rowKey = (r: DongKyQ11SauMotNgoaiLeQ10Api) =>
+  JSON.stringify([r.thuTuMenhDeKyQ11, r.chuHan, r.loaiNguonQ11, r.maYeuToQ11]);
+
+export function kiemTraBangKyQ11SauNgoaiLeKiepSatQ10(
+  p: BangKyQ11SauNgoaiLeKiepSatQ10Api,
+  evidence: NgoaiLeKiepSatThuQ10Api,
+  date: string,
+  zone: string,
+  use: string,
+  soMenhDeKyGocKhop: number,
+): boolean {
+  if (
+    !p ||
+    p.maNguon !== 'Q10:WYG_010-39a..40a+Q11:ORIGINAL_JI' ||
+    p.ngayDanSu !== date ||
+    p.muiGio !== zone ||
+    p.maMucNguonQ11 !== use ||
+    evidence.ngayDanSu !== date ||
+    evidence.muiGio !== zone ||
+    evidence.maMucNguonQ11 !== use ||
+    !Number.isInteger(p.soMenhDeKyGocQ11) ||
+    p.soMenhDeKyGocQ11 < 0 ||
+    p.soMenhDeKyGocQ11 > 128 ||
+    !legitRows(p.cacKyNguonQ11DaKhop, p.soMenhDeKyGocQ11) ||
+    !legitRows(p.cacKyBoRiengTheoQ10, p.soMenhDeKyGocQ11) ||
+    !legitRows(p.cacKyConSauRiengNgoaiLeKiepSat, p.soMenhDeKyGocQ11) ||
+    !legitRows(p.cacKyChuaKhoaNguonQ11, p.soMenhDeKyGocQ11) ||
+    p.soKyKhopGocQ11 !== p.cacKyNguonQ11DaKhop.length ||
+    p.soKyKhopGocQ11 !== soMenhDeKyGocKhop ||
+    p.soKyDaBoRiengTheoQ10 !== p.cacKyBoRiengTheoQ10.length ||
+    p.soKyKhopConSauRiengNgoaiLeKiepSat !== p.cacKyConSauRiengNgoaiLeKiepSat.length ||
+    p.soKyDaBoRiengTheoQ10 !== (evidence.duocBoRiengKyKiepSatQ11 ? 1 : 0) ||
+    p.soKyKhopConSauRiengNgoaiLeKiepSat !== p.soKyKhopGocQ11 - p.soKyDaBoRiengTheoQ10 ||
+    p.cacKyNguonQ11DaKhop.length + p.cacKyChuaKhoaNguonQ11.length > p.soMenhDeKyGocQ11 ||
+    p.daCanHetNgoaiLeKyQ10 !== false ||
+    p.duocPhepPhoChu !== false ||
+    p.duocKetLuanNgay !== false
+  )
+    return false;
+
+  const positive = new Map(p.cacKyNguonQ11DaKhop.map((r) => [r.thuTuMenhDeKyQ11, rowKey(r)]));
+  const removed = new Map(p.cacKyBoRiengTheoQ10.map((r) => [r.thuTuMenhDeKyQ11, rowKey(r)]));
+  const remaining = new Map(
+    p.cacKyConSauRiengNgoaiLeKiepSat.map((r) => [r.thuTuMenhDeKyQ11, rowKey(r)]),
+  );
+  // For this original Q11 factor, both its Hán glyph and its canonical
+  // factor code must agree. A corrupted surviving row must NOT masquerade
+  // as another source factor after the Q10 Kiếp Sát exception.
+  if (p.cacKyNguonQ11DaKhop.some((r) => (r.chuHan === '劫煞') !== (r.maYeuToQ11 === 'KIEP_SAT')))
+    return false;
+  if (
+    p.cacKyBoRiengTheoQ10.some(
+      (r) => r.chuHan !== '劫煞' || r.loaiNguonQ11 !== 'YEU_TO' || r.maYeuToQ11 !== 'KIEP_SAT',
+    )
+  )
+    return false;
+  for (const [idx, key] of removed) {
+    if (positive.get(idx) !== key || remaining.has(idx)) return false;
+  }
+  for (const [idx, key] of positive) {
+    if (removed.has(idx)) {
+      if (remaining.has(idx)) return false;
+    } else if (remaining.get(idx) !== key) return false;
+  }
+  if ([...remaining.keys()].some((idx) => !positive.has(idx) || removed.has(idx))) return false;
+  const unknownIdx = p.cacKyChuaKhoaNguonQ11.map((r) => r.thuTuMenhDeKyQ11);
+  if (unknownIdx.some((idx) => positive.has(idx))) return false;
+  return true;
+}

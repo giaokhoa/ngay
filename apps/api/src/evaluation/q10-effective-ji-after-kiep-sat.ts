@@ -1,0 +1,110 @@
+import { MaYeuTo } from '../factors/domain/factor-code';
+import type { ChungNhanTronMenhDeNguonQ11 } from './q11-original-section-closure';
+import type { NgoaiLeKiepSatThuTheoViecQ10 } from './q10-kiep-sat-thu-source-exception';
+
+/**
+ * A REAL source-authorized difference between Q11 RAW matched Ji and
+ * the resulting Ji after ONE narrow original Q10 Kiếp Sát exception.
+ *
+ * IMPORTANT: "remain" means remain after THIS ONE exception, not final
+ * Q10 annotated Ji. Other Q10 waivers, priority and full-day weights
+ * are unresolved. Never mutate the Q11 certificate itself.
+ */
+export interface DongKySauMotNgoaiLeNguonQ10 {
+  thuTuMenhDeKyQ11: number;
+  chuHan: string;
+  loaiNguonQ11: string;
+  maYeuToQ11: string | null;
+}
+
+export interface BangKyQ11SauMotNgoaiLeKiepSatQ10 {
+  ngayDanSu: string;
+  muiGio: string;
+  maMucNguonQ11: string;
+  maNguon: 'Q10:WYG_010-39a..40a+Q11:ORIGINAL_JI';
+  soMenhDeKyGocQ11: number;
+  cacKyNguonQ11DaKhop: readonly DongKySauMotNgoaiLeNguonQ10[];
+  cacKyBoRiengTheoQ10: readonly DongKySauMotNgoaiLeNguonQ10[];
+  cacKyConSauRiengNgoaiLeKiepSat: readonly DongKySauMotNgoaiLeNguonQ10[];
+  cacKyChuaKhoaNguonQ11: readonly DongKySauMotNgoaiLeNguonQ10[];
+  soKyKhopGocQ11: number;
+  soKyDaBoRiengTheoQ10: number;
+  soKyKhopConSauRiengNgoaiLeKiepSat: number;
+  /** Remaining raw Ji leaves have NOT yet undergone every Q10 rule. */
+  daCanHetNgoaiLeKyQ10: false;
+  duocPhepPhoChu: false;
+  duocKetLuanNgay: false;
+}
+
+export function lapBangKyQ11SauNgoaiLeKiepSatQ10(
+  cert: Readonly<ChungNhanTronMenhDeNguonQ11>,
+  evidence: Readonly<NgoaiLeKiepSatThuTheoViecQ10>,
+): Readonly<BangKyQ11SauMotNgoaiLeKiepSatQ10> {
+  if (
+    cert.maMucNguon !== evidence.maMucNguonQ11 ||
+    cert.daKhoaVanBanHaiChungBan !== true ||
+    cert.duocKetLuanNgay !== false ||
+    cert.soMenhDeKyGoc !== cert.cacMenhDeKy.length ||
+    evidence.maNguon !== 'Q10:WYG_010-39a..40a' ||
+    evidence.duocPhepBoKyKhac !== false ||
+    evidence.duocPhepPhoChu !== false ||
+    evidence.duocKetLuanNgay !== false ||
+    evidence.duocBoRiengKyKiepSatQ11 !==
+      (evidence.phepDieuChinh === 'KHONG_CON_KY_BOI_RIENG_KIEP_SAT_CHO_VIEC_NAY') ||
+    evidence.kyKiepSatVanGiuTheoQ10 !==
+      (evidence.phepDieuChinh === 'GIU_NGUYEN_KY_KIEP_SAT_CHO_QUAN_SU_Y_TE')
+  )
+    throw new Error('Q10: không thể giảm lá Kị Q11 nếu chứng thư nguyên gốc/trạng thái giả');
+
+  const typed = cert.cacMenhDeKy.map((r, i) => ({
+    thuTuMenhDeKyQ11: i,
+    chuHan: r.chuHan,
+    loaiNguonQ11: r.loai,
+    maYeuToQ11: r.loai === 'YEU_TO' ? r.maYeuTo : null,
+    status: r.ketQuaDieuKien,
+  }));
+  if (
+    typed.some(
+      (r) => !['KHOP_DIEU_KIEN', 'KHONG_KHOP_DIEU_KIEN', 'CHUA_DU_CHUNG_CU'].includes(r.status),
+    )
+  )
+    throw new Error('Q10: chứng thư Q11 có mệnh đề Kị giả trạng thái');
+  const positive = typed.filter((r) => r.status === 'KHOP_DIEU_KIEN');
+  const unresolved = typed.filter((r) => r.status === 'CHUA_DU_CHUNG_CU');
+  const matchedKiEp = positive.filter(
+    (r) => r.chuHan === '劫煞' && r.loaiNguonQ11 === 'YEU_TO' && r.maYeuToQ11 === MaYeuTo.KIEP_SAT,
+  );
+  if (evidence.duocBoRiengKyKiepSatQ11) {
+    if (matchedKiEp.length !== 1 || evidence.ketQuaKyKiepSatNguonQ11 !== 'KY_KIEP_SAT_KHOP_GOC')
+      throw new Error('Q10: không được bỏ Kị Kiếp Sát khi thiếu đúng lá Q11 nguồn');
+  }
+  const removed = evidence.duocBoRiengKyKiepSatQ11 ? matchedKiEp : [];
+  const retained = positive.filter(
+    (r) => !removed.some((x) => x.thuTuMenhDeKyQ11 === r.thuTuMenhDeKyQ11),
+  );
+  const asRows = (rows: typeof typed): DongKySauMotNgoaiLeNguonQ10[] =>
+    rows.map((r) => ({
+      thuTuMenhDeKyQ11: r.thuTuMenhDeKyQ11,
+      chuHan: r.chuHan,
+      loaiNguonQ11: r.loaiNguonQ11,
+      maYeuToQ11: r.maYeuToQ11,
+    }));
+
+  return {
+    ngayDanSu: evidence.ngayDanSu,
+    muiGio: evidence.muiGio,
+    maMucNguonQ11: evidence.maMucNguonQ11,
+    maNguon: 'Q10:WYG_010-39a..40a+Q11:ORIGINAL_JI',
+    soMenhDeKyGocQ11: cert.soMenhDeKyGoc,
+    cacKyNguonQ11DaKhop: asRows(positive),
+    cacKyBoRiengTheoQ10: asRows(removed),
+    cacKyConSauRiengNgoaiLeKiepSat: asRows(retained),
+    cacKyChuaKhoaNguonQ11: asRows(unresolved),
+    soKyKhopGocQ11: positive.length,
+    soKyDaBoRiengTheoQ10: removed.length,
+    soKyKhopConSauRiengNgoaiLeKiepSat: retained.length,
+    daCanHetNgoaiLeKyQ10: false,
+    duocPhepPhoChu: false,
+    duocKetLuanNgay: false,
+  };
+}
