@@ -2,6 +2,8 @@
 
 # Research Index
 
+> **A5 #444 — INDEPENDENT Q10/Q11 ORACLE / QA (DRAFT, BLOCKED):** [Dossier nguồn Việt I exact full scan + Hán Q10/Q11 pin SHA, 7 case văn bản, 3 nhánh Q10, 4 mùa × 3 IANA, mutation/parity và checklist A1–A4](research/a5-independent-oracle-dossier.md). Các vector/spec-only tại `apps/api/src/evaluation/a5-independent-source-*`; **NOT_RUN** (theo issue), không phải date-level oracle, không nâng Q10 0/31 hay quyền chọn ngày; PR #449 vẫn Draft.
+
 > **D6 PARITY REGISTRY Q11 THẬT VỚI 38 ROUTES:** [Dùng 73 mục gốc API và 38 URL frontend, không phải fixture giả](research/d6-real-backend-q11-catalog-parity.md). 3 test, 35 mục chưa vertical vẫn source-only; chưa migrate evaluator và **D6 Gate CHƯA ĐẠT**.
 
 > **D7 Q3 HOÀNG PHAN / 豹尾 — ALIAS VÀ SAI KHÁC NGUỒN:** [4 tam hợp, Hán WYG_003-36b..38a, Việt T1 p254–256](research/d7-q3-huangfan-baowei-source-aliases.md). Hán 豹尾, bản Việt in CẨU VĨ; Hán 38a ghi 己 thay vì 巳, giữ nguyên hai nguồn. 6 tests; chặn đếm lặp tên cùng ô Q3, không luận ngày. **D7 Gate CHƯA ĐẠT**.
