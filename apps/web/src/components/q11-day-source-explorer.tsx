@@ -13,6 +13,7 @@ import type {
   PhuDinhNghiMuaVuQ11Api,
   GioiHanBatTuongQ4Api,
   RanhMauThuongQ5Api,
+  ThuTuMauThuongQ10Api,
   PhuChuThoVuongNguyetBieuApi,
 } from '../api/book';
 
@@ -306,6 +307,45 @@ export function ChungCuRanhMauThuongQ5({
       <p>
         Điều kiện Nên <span lang="zh-Hant">母倉</span> của Quyển 11 chưa đủ chứng cứ. Đây không phải
         khuyến nghị ngày, cũng không phải lời kết luận ngày tốt hoặc ngày xấu.
+      </p>
+    </div>
+  );
+}
+
+/** Q10 Mother Storehouse is a relative source rank, NOT Nên or a good day.
+ * Hán Q10 p11a has 己午, Q5 has 巳午, Vietnamese p772 says Tị/Ngọ.
+ */
+export function ChungCuThuTuMauThuongQ10({
+  chungCu,
+}: {
+  chungCu: ThuTuMauThuongQ10Api | null | undefined;
+}) {
+  if (!chungCu) return null;
+  const grade = {
+    CHUA_DU_CHUNG_CU: 'Chưa đủ chứng cứ cả ngày (mùa Thu hoặc ngày đổi tiết)',
+    CHI_GIAI_TRUOC_TRONG_CAP_NGUON: 'Đúng vị trí Chi được sách gọi là cát trong cặp nguồn',
+    CHI_GIAI_SAU_TRONG_CAP_NGUON: 'Đúng vị trí Chi được sách gọi là thứ trong cặp nguồn',
+    NGOAI_CAP_CHI_NGUON: 'Chi ngày không thuộc cặp phân bậc của mùa',
+  } as const;
+  return (
+    <div className="lk-q11-seasonal-source" role="note">
+      <strong>Quyển 10: thứ tự tương đối Chi Mẫu Thương (chưa phải Nên/Kị ngày)</strong>
+      <p>
+        Việt Tập I in tr. 771–772/PDF 778–779; Hán WYG_010-10b–11a.
+        {chungCu.capChuHanTheoMua
+          ? ' Mùa ' + chungCu.muaTaiGiuaNgay + ' có cặp: '
+          : ' Mùa Thu không có thứ tự hai Chi tương tự trong lời bình; '}
+        {chungCu.capChuHanTheoMua && <span lang="zh-Hant">{chungCu.capChuHanTheoMua}</span>}
+      </p>
+      <p>
+        Đối chiếu Chi ngày {chungCu.chiNgay} tại giữa ngày: {grade[chungCu.ketQuaToaDoNguonCaNgay]}.
+        Không chuyển chữ <span lang="zh-Hant">吉</span> thành nhãn ngày tốt.
+      </p>
+      <p>
+        Dị tự nguồn: Hán Quyển 10 <span lang="zh-Hant">{chungCu.kyHanQ10}</span>, Hán Quyển 5{' '}
+        <span lang="zh-Hant">{chungCu.kyHanQ5}</span>, Việt Quyển 10 “{chungCu.chuVietQ10}”. Chưa
+        phân xử 己/巳 hoặc ranh “sau Thổ Vượng” theo ngày dân sự; không gán Nên Mẫu Thương Q11,
+        không cân cát–hung Q10.
       </p>
     </div>
   );
@@ -723,6 +763,7 @@ export function TraChungCuNguonQ11TheoNgay({ muc }: { muc: readonly MucNguonQ11[
                 <ChungCuPhuDinhNghiMuaVuQ11 chungCu={ketQua.chiTietMucDaChon.phuDinhNghiMuaVuQ11} />
                 <ChungCuGioiHanBatTuongQ4 chungCu={ketQua.chiTietMucDaChon.gioiHanBatTuongQ4} />
                 <ChungCuRanhMauThuongQ5 chungCu={ketQua.chiTietMucDaChon.ranhMauThuongQ5} />
+                <ChungCuThuTuMauThuongQ10 chungCu={ketQua.chiTietMucDaChon.thuTuMauThuongQ10} />
                 <ChungCuLienHePhamViQ10Q11
                   lienHe={ketQua.chiTietMucDaChon.lienHeNguonQ10TheoViecCon}
                 />

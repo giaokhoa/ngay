@@ -227,6 +227,8 @@
 
 > **D4 năm họ Can Chi Q5 dùng chung:** [Tứ Phế, Tứ Kị, Tứ Cùng theo mùa; Ngũ Mộ theo tháng; Bát Chuyên Can Chi cố định](research/d4-q11-q5-can-chi-families.md): +47 rule code có oracle source, 338→385/624, không tạo 5 evaluator/vertical và không cấp kết luận ngày.
 
+> **D4 Q10 MẪU THƯƠNG — CHỮ 吉/次之 LÀ THỨ TỰ TƯƠNG ĐỐI:** [Ảnh Việt T1 in771–772/PDF778–779 + Hán Q10 WYG_010-10b..11a/Q5 WYG_005-26b](research/d4-q10-mau-thuong-relative-strength-bilingual-glyph-conflict.md). Xuân Hợi>Tý, Hạ Dần>Mão, Đông Thân>Dậu; Thu/Thổ Vượng UNKNOWN, Hán Q10 己午 ≠ Q5 巳午/Việt Tị Ngọ. Một bundle/one-factor, HTTP+Web chỉ nguồn, không mở Nên/Kị; #377/#388 OPEN.
+
 > **D4 Q12 HAI XÃ — HAI CÁCH ĐỌC CHÚ THÍCH VIỆT “NĂM NGÀY”:** [Ảnh T1 in870/PDF877, Hán WYG_012-10b, 201 năm ×3 IANA](research/d4-q12-hai-xa-chu-thich-nam-ngay-hai-cach-doc.md). Shadow độc lập kiểm Mậu trong ±5 ngày và Mậu thứ năm, mọi ứng viên còn UNKNOWN tại Q11 §33; không chọn ngày Xã hoặc diễn giải thay Hán, #395 OPEN.
 
 > **D4 Q12 Hai Xã – sai khác nguồn:** [Hán Q12 + Việt Tập I p870 quy định Mậu gần hai phân; code legacy dùng Mậu thứ năm sau bốn Lập; có năm lệch 10 ngày và năm hai Mậu cùng gần](research/d4-q12-two-she-source-discrepancy.md). Shadow comparison, chưa sửa production và không cấp oracle Phục/Xã; [ADR 0015](decisions/0015-q12-she-date-source-discrepancy.md).

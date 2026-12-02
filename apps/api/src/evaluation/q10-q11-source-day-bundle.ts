@@ -26,6 +26,10 @@ import {
   ChungCuRanhSauThoVuongQ5,
   xetRanhSauThoVuongNguonQ5,
 } from '../factors/q5-mau-thuong-after-earth-source';
+import {
+  doiChieuThuTuMauThuongQ10TheoNgay,
+  type ChungCuUuTienMauThuongQ10,
+} from './q10-q5-mau-thuong-relative-source';
 import { DungSuService } from '../activities/activities.service';
 import { TinhLichService } from '../calendar/calendar.service';
 import { NgayDanSu, soSanhNgayDanSu } from '../calendar/civil-date';
@@ -169,6 +173,10 @@ export interface BoChungCuQ10Q11TheoNgay {
   gioiHanBatTuongQ4: GioiHanNguonBatTuongQ4TheoNgay | null;
   /** Q5 母倉: Q1's 18-day window is known, but 土王後 day predicate is UNKNOWN. */
   ranhMauThuongQ5: ChungCuRanhSauThoVuongQ5;
+  /** Source Q10 p771/772 ranks Hợi>Tý, Dần>Mão, Thân>Dậu ONLY as relative
+   * Mother positions; Q5 AFTER-earth, Q10 autumn discrepancy and final Yi/Ji UNKNOWN.
+   */
+  thuTuMauThuongQ10: Readonly<ChungCuUuTienMauThuongQ10>;
   /** Source of the Q11 lunar-day rule match: new moon on LOCAL civil date. */
   ngayAm: Readonly<ChungCuNgayAmQ11>;
   /** Q1 four 18-day periods, existing project civil-date convention. */
@@ -256,6 +264,13 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
   if (ranhMauThuongQ5.dangThoVuongQ1 !== dangThoVuong) {
     throw new Error('Q1/Q5 không thống nhất mốc Thổ Vượng tại ngày nguồn');
   }
+  const thuTuMauThuongQ10 = doiChieuThuTuMauThuongQ10TheoNgay(
+    ngayDanSu,
+    q10.ngay.chiThangTaiGiuaNgay,
+    canChiNgay.chi,
+    q10.ngay.tietKhiDoiChiThangTrongNgay.length > 0,
+    ranhMauThuongQ5,
+  );
   const khoangTietNguonQ11 = lapChungCuKhoangTietNguonQ11(ngayDanSu, muiGio, lich);
   const gioiHanBatTuongQ4 = lapGioiHanNguonBatTuongQ4TheoNgay(
     q10.ngay.chiThangTaiGiuaNgay,
@@ -312,6 +327,7 @@ export function lapBoChungCuNguonQ10Q11TheoNgay(
     voLocUngVienQ5Q9,
     gioiHanBatTuongQ4,
     ranhMauThuongQ5,
+    thuTuMauThuongQ10,
     ngayAm,
     thoVuong,
     soLanTinhYeuToNgay: 1,

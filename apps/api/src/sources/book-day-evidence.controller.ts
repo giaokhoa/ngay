@@ -1,3 +1,4 @@
+import type { ChungCuUuTienMauThuongQ10 } from '../evaluation/q10-q5-mau-thuong-relative-source';
 import type { ChungCuPhuChuThoVuongQ20Q31 } from '../evaluation/q11-after-earth-four-month-month-table';
 import { GioiHanNguonBatTuongQ4TheoNgay } from '../factors/q4-bat-tuong-12-original-han-months';
 import { ChungCuRanhSauThoVuongQ5 } from '../factors/q5-mau-thuong-after-earth-source';
@@ -58,6 +59,8 @@ export interface ChiTietChungCuMucCongKhaiQ11 extends MucChungCuNguonCongKhaiQ11
   gioiHanBatTuongQ4: GioiHanNguonBatTuongQ4TheoNgay | null;
   /** Q5 source-only boundary audit, only for four Mother Storehouse Q11 uses. */
   ranhMauThuongQ5: ChungCuRanhSauThoVuongQ5 | null;
+  /** Book-only original Q10 Mother Storehouse relative rank (never an actual Yi). */
+  thuTuMauThuongQ10: Readonly<ChungCuUuTienMauThuongQ10> | null;
   lienHeNguonQ10TheoViecCon: readonly QuanHeNguonCoPhamViQ10Q11[];
   lienHeKhongChuNenPC09PC11: readonly QuanHeNgayKhongChuNenQ10Q11[];
   chungNhanTronMenhDeNguon: ChungNhanTronMenhDeNguonQ11 | null;
@@ -530,6 +533,7 @@ export class ChungCuNguonQ11CongKhaiController {
         phuDinhNghiMuaVuQ11: data.theoViec.phuDinhNghiMuaVuTheoNgay[0]!.chungCu,
         gioiHanBatTuongQ4: data.theoViec.gioiHanBatTuongQ4TheoNgay[0]!.chungCu,
         ranhMauThuongQ5: data.theoViec.ranhMauThuongQ5TheoNgay[0]!.chungCu,
+        thuTuMauThuongQ10: data.theoViec.thuTuMauThuongQ10TheoNgay[0]!.chungCu,
         lienHeNguonQ10TheoViecCon: data.theoViec.lienHeNguonQ10TheoNgay[0]!.lienHeNguonQ10,
         lienHeKhongChuNenPC09PC11: data.theoViec.lienHePC09PC11TheoNgay[0]!.lienHe,
         chungNhanTronMenhDeNguon: detail.chungNhanTronMenhDeNguon,
