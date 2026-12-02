@@ -156,28 +156,28 @@ describe('A2 Q11 §2 entire (禄空上朔等日) is ONE unresolved cross-volume 
     expect(khong).toBe(50);
   }, 90000);
 
-  it('Q10 independent counterfactual EXCEPTION present/absent cannot become a positive Ji oracle', () => {
-    // These are HYPOTHETICAL Q10 source contexts, NOT certified dated outcomes.
-    // Compare the precise book exception classes and the persistent unknown.
-    const giaDinhQ10 = [
-      { coNgoaiLe: true, source: 'DIEN_THUC_NAM_THANG' },
-      { coNgoaiLe: false, source: 'DIEN_THUC_NAM_THANG' },
-      { coNgoaiLe: true, source: 'THIEN_DUC_NGUYET_DUC' },
-      { coNgoaiLe: false, source: 'THIEN_DUC_NGUYET_DUC' },
-      { coNgoaiLe: true, source: 'THAI_DUONG_THEO_TRUNG_KHI' },
-      { coNgoaiLe: false, source: 'THAI_DUONG_THEO_TRUNG_KHI' },
-    ] as const;
-    const sourceDay = timNgay((p) => p.can === ThienCan.GIAP && p.chi === DiaChi.THIN);
-    const original = lapChungCuPhuChuCauPhucA2(ngay(sourceDay));
-    for (const row of giaDinhQ10) {
-      expect(original.voLoc.cacLoaiNgoaiLeCanChungMinh).toContain(row.source);
-      // Neither "exception present" nor "absent" here is an independent
-      // year/month/virtue oracle. Don't infer either from a synthetic flag.
-      expect(typeof row.coNgoaiLe).toBe('boolean');
-      expect(original.voLoc.trangThaiToanHang).toBe('CHUA_DU_CHUNG_CU');
-      expect(original.trangThaiToanPhuChu).toBe('CHUA_DU_CHUNG_CU');
-    }
-  });
+  it('both Q5 and every Q9 annual-stem candidate FALSE still leave the whole 等日 clause UNKNOWN', () => {
+    const withoutEither = timNgay((pair) =>
+      !Q5_TEN.some(([can, chi]) => can === pair.can && chi === pair.chi) &&
+      !Q9_YEAR_STEM.some(([, can, chi]) => can === pair.can && chi === pair.chi),
+    );
+    const result = lapChungCuPhuChuCauPhucA2(ngay(withoutEither));
+    expect(result.voLoc.trangThaiToanHang).toBe('KHONG_KHOP_DIEU_KIEN');
+    expect(result.thuongSoc.trangThaiToanHang).toBe('KHONG_KHOP_DIEU_KIEN');
+    expect(result.trangThaiToanPhuChu).toBe('CHUA_DU_CHUNG_CU');
+    expect(result.daKhoaHetPhamViDangNgay).toBe(false);
+    expect(result.lyDoChuaKhoa).toContain('Q11_CHU_DANG_NGAY_CHUA_CO_TAP_DONG_KIN');
+    expect(result.duocKetLuanNgay).toBe(false);
+  }, 90000);
+
+  it('a Q9 named Thượng Sóc match still never asserts §2 Kị or Q10 annotation', () => {
+    // Original Q9: 丙-year -> 乙亥, year 2026 after February per existing source guard.
+    const matching = timNgay((pair) => pair.can === ThienCan.AT && pair.chi === DiaChi.HOI);
+    const result = lapChungCuPhuChuCauPhucA2(ngay(matching));
+    expect(result.thuongSoc.trangThaiToanHang).toBe('KHOP_DIEU_KIEN');
+    expect(result.trangThaiToanPhuChu).toBe('CHUA_DU_CHUNG_CU');
+    expect(result.duocPhepPhoChu).toBe(false);
+  }, 90000);
 
   it('Jan/Feb (including leap day) and all 12 original Jie in 3 IANA zones remain §2 UNKNOWN', () => {
     const zones = ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'];

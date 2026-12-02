@@ -19,22 +19,43 @@ SHA-256 bằng `sha256sum`, không lấy checksum từ code tính ngày:
 | Q10 | `48327766b9f9b1acaaac986e7f86a653d06a15e532d835dce9316ef40d8acdd5` | WYG_010-67a..69b; 73b..74b | `無禄日`, 4 loại ngày, phô chú PC01/04–06/12 |
 | Q11 | `b81db33eba341b0de0e2cc36b704db8e6d89200fb8182b6cb85e69df619df1be` | WYG_011-6a..6b | `祈福`, nguyên dấu ngoặc `(又忌禄空上朔等日/見鋪註條例餘倣此)` |
 
-Bản Việt đã có **địa chỉ trong catalog và hồ sơ đối chiếu trước**:
+**ĐÃ MỞ LẠI TẬP I CANONICAL CHÍNH XÁC** trong phiên người dùng: file
+PDF **979 trang**, SHA256 tính trực tiếp `60908370f63cbb0e7c8d14a3a977053198e0aa8d0d732ef7f553e0df56d9829d`
+(khớp `docs/source-catalog.md`). Đã render và đọc trực tiếp **ảnh những trang PDF dưới đây**;
+đây là nguồn đính kèm có thể kiểm tra, không phải chỉ lời kể của agent trước:
 
-- Tập I Q5 in **455–456**, full-PDF **462–463**: Vô Lộc / điền thực;
-- Tập I Q6 in **556–557**, full-PDF **563–564**: Thượng Sóc / Can năm;
-- Tập I Q10 in **828**, full-PDF **835** (nhóm Thượng Sóc–Tứ Ly–Tứ Tuyệt–Hối);
-  Điều lệ Phô chú in **835–837**, full-PDF **842–844**, đặc biệt PC12 in **836/PDF843**;
-- Tập I Q11 §2 in **844**, full-PDF **851**: Cầu phúc.
+- **Q5 in 455–456/PDF462–463:** trang in 455 ghi danh sách 10 Vô Lộc,
+  trang in 456 phân biệt Lộc rơi Tuần Không với trường hợp điền thực do
+  Thái Tuế/Nguyệt Kiến/Thái Dương, bác bỏ cách mặc định 10 ngày luôn Kị.
+  Chỗ đối chiếu Hán Q5 WYG_005-54b..55b dùng `禄` (không tự đổi thành `祿`).
+- **Q6 in 556–557/PDF563–564:** trang 556 ghi rõ `Lịch lệ` dùng
+  `can của năm`, năm dương bắt đầu đếm ở Dần, năm âm ở Sửu;
+  trang 557 diễn nghĩa, **không cho mốc đổi Can năm IANA tháng 1–2**.
+  Bảng hình 10 Can đã đối chiếu với Hán Q9 WYG_009-33a..33b.
+- **Q10 in 825–827/PDF832–834:** đầu mục `NGÀY VÔ LỘC` (p825), các
+  ngữ cảnh riêng từng cặp/Can/Chi, tiết khí/Thái Dương (p826),
+  **Quý Hợi bất biến** (p827). Hai bản đồng nhất ở việc không lấy
+  Vô Lộc làm Kị tuyệt đối theo 10 ứng viên; đây là quy tắc theo ngữ cảnh.
+- **Q10 in 828/PDF835:** đầu mục `THƯỢNG SÓC - TỨ LY - TỨ TUYỆT - NGÀY HỐI`,
+  rõ các việc không Kị, các việc khác Kị; đoạn sau phân biệt **ngày Hối**
+  với Thượng Sóc về mức hung và còn nêu `không chú là nên làm`.
+  Cùng nguồn Hán WYG_010-69a..69b.
+- **Q10 in 835–837/PDF842–844:** điều lệ Phụ chú:
+  PC01 điều kiện so sánh `cát hung (chỗ khinh trọng)`, PC04–06
+  các ngoại lệ `gặp Đức mà vẫn phải Kị`; trang 836/PDF843
+  PC12 **Cầu phúc → Cầu tự** đúng một chiều (Hán WYG_010-74b).
+- **Q11 in 844/PDF851:** 16 Nghi, 14 Kị trực tiếp của Cầu phúc
+  và một **phụ chú trong ngoặc** sau `Tứ phế`, dẫn về điều lệ phụ chú;
+  tiếp đó là Cầu tự. Hán Q11 WYG_011-6a..6b giữ nguyên
+  `(又忌禄空上朔等日/見鋪註條例餘倣此)`.
+  **Sai biệt biểu đạt:** bản Việt in dòng ngoặc có câu
+  `… Lộc không sớm ngày Thượng sóc xem ở điều về lệ phụ chú. Ngoài ra phỏng theo như thế`
+  (chữ đầu scan khó phân biệt), **không viết tường minh `等日` bằng một
+  danh sách đóng**. Bản Hán ghi rõ `等日`, không được tự rút chữ này.
 
-**Giới hạn kiểm nguồn hiện tại:** exact canonical Việt Tập I 979 trang,
-SHA-256 catalog `60908370f63cbb0e7c8d14a3a977053198e0aa8d0d732ef7f553e0df56d9829d`,
-**chưa truy cập được từ máy kết nối trong lượt A2 này**; các đường trang
-Việt trên là từ catalog/biên bản repo, **không nhận là mới mở lại**. Tệp
-PDF Tập I rút gọn (151 trang) trong phiên chat không đồng nhất với full
-scan và không có các trang PDF462–463, 563–564, 835–851. Vì thế
-**bilingual page-level revalidation = BLOCKED_SOURCE**, phải mở lại exact
-tệp canonical và xác nhận cặp câu Việt–Hán trước review.
+**Đã xử lý blocker mở nguồn Việt của A2**, nhưng việc **có nguyên văn
+để đọc** chưa chứng minh đầy đủ *độ đóng của* `等日` hoặc mốc Can năm.
+Do đó **source access = VERIFIED; whole-clause semantic oracle = UNKNOWN**.
 
 ## 2. Mười ứng viên Vô Lộc Q5/Q9 (không phải mười ngày luôn Kị)
 
@@ -58,6 +79,18 @@ Q10 WYG_010-67a..68b ghi đầy đủ các họ cần đối chiếu **ngữ c�
 6. Tam bằng thiên can với Tuế Đức/Tuế Đức Hợp (`天干三朋`);
 7. **Quý Hợi `癸亥`**: nguồn ghi `惟癸亥為干支俱盡…仍以無祿論` —
    trường hợp riêng **không bị xóa bởi các điền thực vừa nêu**.
+
+**Sai biệt tự dạng cần bảo lưu, không lặng lẽ làm sạch Hán:**
+tại Hán Q10 WYG_010-67b, nguồn ghim chép `甲巳年亥卯未月己丑日`
+và `乙庚年己酉丑月乙巳日`; bản Việt Q10 in826/PDF833 in lần lượt
+`năm Giáp, Kỷ tháng Hợi Mão Mùi ngày Kỷ sửu` và
+`năm Ất, Canh tháng Tị Dậu Sửu ngày Ất tị`.
+Hai chỗ `巳/己` là **sai khác glyph Hán trong nguồn ghim** ở vị trí
+một Can năm và một Chi tháng. Probe A2 ghi điều kiện theo bản Việt
+và logic từng nhánh nhưng **không tuyên bố chữ Hán được sửa** hoặc
+được dùng làm kết luận theo ngày; còn cần reviewer xác nhận ảnh Hán
+nguyên bản nếu định nâng oracle. Tương tự nguyên Hán Q10 ghim
+`榖雨` (không tự đổi thành `穀雨`) ở nhóm Thái Dương.
 
 Đặc biệt Q5 WYG_005-55a bác bỏ cách **luôn mặc định 10 ngày**:
 `填實則不空非不論年月而概以此十日為禄空也`.
@@ -136,9 +169,16 @@ phản ví dụ **ngữ nghĩa**, không phải công bố ngày lịch cụ th�
 - `apps/api/src/evaluation/q11-section-02-marginal-proof.spec.ts`:
   SHA và câu Hán độc lập, 10 cặp Q5 và 10 Can năm Q9 **fixture thủ công
   từ bảng sách** (không sinh expected từ implementation), ứng viên
-  có/không, Quý Hợi, các giả định **có/không** điền thực/Đức/Thái Dương
-  có gắn nhãn **counterfactual**, tháng 1–2 gồm ngày nhuận, 12 giao tiết
-  × 3 timezone IANA, anti-tamper Q11 chú gốc và PC12.
+  có/không, Quý Hợi, phản ví dụ **cả hai toán hạng âm tính**, trường hợp
+  Thượng Sóc khớp, tháng 1–2 gồm ngày nhuận, 12 giao tiết × 3 timezone
+  IANA, anti-tamper Q11 chú gốc và PC12.
+- `apps/api/src/evaluation/q11-section-02-vo-loc-q10-context-probe.ts`
+  và `.spec.ts`: bảng điều kiện Q10 **9 Chi năm/tháng + 9 ô sau tiết khí
+  + 4 tổ hợp Tuế Đức Hợp/Nguyệt Đức Hợp + 4 tổ hợp Thiên Đức Hợp/Tuế Đức
+  + 9 Tam bằng Can năm/tháng + Thiên/Nguyệt Đức + Quý Hợi**; fixture
+  nguồn riêng kiểm **có/không** từng trường hợp. Mọi đầu vào là
+  **ngữ cảnh phản thực được khai báo**, không phải Can năm/tháng hay tiết
+  khí của một ngày dân sự đã được khóa và **không** cấp quyền Kị ngày.
 - Không sửa `q10-q11-source-day-bundle.ts`,
   `q10-q11-source-consistency.ts`, `q10-q11-readiness-gate.ts`,
   không thêm API, rule tác động, source archive hay vertical mới.
@@ -147,13 +187,15 @@ phản ví dụ **ngữ nghĩa**, không phải công bố ngày lịch cụ th�
 chạy test/focused spec, lint, typecheck, build, verify, deploy và không
 bật GitHub Actions. Test được **viết**, chưa được **nghiệm thu**;
 không tuyên bố PASS. Sau khi chủ repo cho phép, reviewer cần chạy lại
-đúng tree/commit và xác nhận oracle/tình huống phản ví dụ, bên cạnh
-mở exact Việt full scan. Không gán hoàn thành DoD chỉ từ số lượng fixture.
+đúng tree/commit và xác nhận oracle/tình huống phản ví dụ, bao gồm
+hai điểm dị văn Hán `己/巳`. Bản Việt canonical **đã mở lại** và
+đã xác minh SHA trong lượt này. Không gán hoàn thành DoD chỉ từ số lượng fixture.
 
 ## 6. Điều kiện còn chặn issue
 
-1. **BLOCKED_SOURCE_VIET:** mở lại exact full scan Việt ở các trang
-   nêu trên; xác nhận văn bản và sai khác chữ `禄/祿`, nghĩa `等日`.
+1. **SOURCE_VIET_VERIFIED (không còn blocker truy cập):** đã mở exact full
+   scan Việt 979 trang, SHA khớp; đã đối chiếu các trang và ghi sai biệt
+   biểu đạt phụ chú. **Vẫn thiếu oracle ngữ nghĩa `等日`** ở mục 4.
 2. **BLOCKED_Q5_Q10_CONTEXT:** oracle theo năm/tháng/Đức/Thái Dương,
    khi có/không và Quý Hợi, với chứng thư nguồn độc lập theo ngày.
 3. **BLOCKED_Q6_EPOCH:** mốc Can năm thực của Thượng Sóc tháng 1–2,

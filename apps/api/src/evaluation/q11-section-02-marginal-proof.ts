@@ -51,7 +51,7 @@ export interface ChungCuPhuChuCauPhucA2 {
   readonly vanBan: Readonly<{
     vietQ5: 'T1_Q5_IN455_456_PDF462_463';
     vietQ6: 'T1_Q6_IN556_557_PDF563_564';
-    vietQ10: 'T1_Q10_IN828_835_837_PDF835_842_844';
+    vietQ10: 'T1_Q10_IN825_828_835_837_PDF832_835_842_844';
     vietQ11: 'T1_Q11_IN844_PDF851';
     hanQ5: 'WYG_005-54b..55b';
     hanQ6: 'WYG_006-70b..71a';
@@ -173,9 +173,8 @@ export function lapChungCuPhuChuCauPhucA2(
   const boLocMoiCanNam = thuongSoc.phuDinhNgoaiMuoiCanNam;
   const expectedBatKeNam = coCanNamQ9 ? 'CHUA_DU_CHUNG_CU' : 'KHONG_KHOP_DIEU_KIEN';
   const nguonChuaQuyetNam = nam < 1900 || nam > 2100 || thang <= 2;
-  const ngayCanNam = thuongSoc.canNamTheoLapXuan === null
-    ? null
-    : q9[thuongSoc.canNamTheoLapXuan];
+  const ngayCanNam =
+    thuongSoc.canNamTheoLapXuan === null ? null : q9[thuongSoc.canNamTheoLapXuan];
   const expectedThuongSoc = nguonChuaQuyetNam
     ? 'CHUA_DU_CHUNG_CU'
     : ngayCanNam?.can === thuongSoc.canChiNgay.can &&
@@ -224,7 +223,7 @@ export function lapChungCuPhuChuCauPhucA2(
     vanBan: Object.freeze({
       vietQ5: 'T1_Q5_IN455_456_PDF462_463',
       vietQ6: 'T1_Q6_IN556_557_PDF563_564',
-      vietQ10: 'T1_Q10_IN828_835_837_PDF835_842_844',
+      vietQ10: 'T1_Q10_IN825_828_835_837_PDF832_835_842_844',
       vietQ11: 'T1_Q11_IN844_PDF851',
       hanQ5: 'WYG_005-54b..55b',
       hanQ6: 'WYG_006-70b..71a',
