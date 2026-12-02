@@ -80,16 +80,21 @@ Khi merge thay đổi capability: cập nhật ngay **một** file status này (
 ## 11. Q11 §9 — phủ định Nghi ghép khi toàn nhóm năm yếu tố nguồn vắng (02/12/2026)
 
 - Đã mở trực tiếp **Việt Tập I in 846/PDF853**, cùng Q5 in 417/PDF424, 420/PDF427, 422/PDF429, đối chiếu Hán Q11 WYG_011-8a. Với câu Nghi ghép `又月恩四相時徳吉期天喜與驛馬天馬併者`, compiler xác định **không khớp** khi toàn năm toán hạng nhóm **trước** `與` đều vắng có chứng cứ Q5/Q4; hoặc cả hai Mã Q6 nhóm **sau** vắng. Không khẳng định phép VÀ/HOẶC, không cấp Nghi dương tính; Q11 §46 và các UNKNOWN khác giữ nguyên. Xem [bảng, mẫu nguồn và test](research/q11-edict-left-joined-source-negative.md).
-- Đối chứng độc lập 720 tổ hợp Can Chi/tháng, 365 ngày thực, 36 giao tiết ba IANA, 29 truy vấn hai chiều; HTTP thật Q11 §9 ngày **06/01/2026 Canh Thìn** trả phủ định đúng câu ghép và không kết luận. Không thay đổi quyền Q10 PC13/14, chọn ngày hay giờ.
+- Đối chứng độc lập 720 tổ hợp Can Chi/tháng, 365 ngày thực, 12 giao tiết × 3 IANA (36 ca), 29 truy vấn hai chiều; HTTP thật Q11 §9 ngày **06/01/2026 Canh Thìn** trả phủ định đúng câu ghép và không kết luận. Không thay đổi quyền Q10 PC13/14, chọn ngày hay giờ.
 
 ## 12. Q10 mở rộng Chuyên Kị theo ngày: 50 cặp theo việc (02/12/2026)
 
 - Đã mở trực tiếp Việt Tập I in 821–822/PDF828–829, đối Hán Q10 WYG_010-62a..64a và các lá Kị gốc Q11: thêm **50 cặp Chuyên Kị–việc** (Quy Kị ×2 Bàn di/Viễn hồi; Thổ Phù ×15, Địa Nang ×15 việc đất đai; Vãng Vong ×18 mục Q11). Cộng 7 cặp Binh Cấm/Đại Sát/Huyết Kị cũ là 57 **chứng thư yếu tố Kị gốc**, KHÔNG phải 57 khoản Phô chú hay 57 quyết định ngày. Xem research/q10-extra-50-original-nonwaivable-ji.md.
 - Đã mở trực tiếp Việt Tập I in 822/PDF829 và Hán Q10 63b..64a: Hán **徃亡 氣徃亡** nhưng chỉ lá Q11 **往亡** được chứng nhận; giữ phân biệt Khí Vãng Vong. Sách xác nhận §8 thi ân phong bái **không Kị**, §§9/12 chiêu hiền/tuyên chính sự **Kị** theo Vãng Vong.
 - **§58 Thổ Phù/Địa Nang chỉ cho việc con 補垣 (vá tường), KHÔNG cho cả §58 補垣塞穴 hoặc 塞穴 (lấp hầm hố)**. Cổng sáu bậc chỉ ngăn xóa Kị đúng việc, không mượn Kị của việc khác; API và web J2/J4 giữ nguyên phạm vi. Không đổi Q10 0/31 oracle toàn ngày.
-- Bằng chứng: 365 ngày, 36 giao tiết ba IANA, SHA/nguồn Hán Q10 ghim, chống giả điều kiện và đầu ra của API một ngày/khoảng/trang; còn thiếu cân toàn bộ Q10 và bộ chọn ngày giờ.
+- Bằng chứng: 365 ngày, 12 giao tiết × 3 IANA (36 ca), SHA/nguồn Hán Q10 ghim, chống giả điều kiện và đầu ra của API một ngày/khoảng/trang; còn thiếu cân toàn bộ Q10 và bộ chọn ngày giờ.
 
 ## 13. Lõi Q10 thực thi sáu bậc × Đức trên ngày dân sự Q11 (02/12/2026)
 
 - Đối chiếu Việt Tập I **in 793–794/PDF 800–801**, Hán Q10 WYG_010-33b..34a: cài **12 nhánh giả định sáu bậc × gặp/không gặp Đức**, trong đó cấp Tối hạ khi **không gặp Đức** để đúng UNKNOWN vì nguyên văn không có câu riêng. Dùng chứng thư nguyên mệnh đề Q11 của ngày/việc, loại trừ Kiến/Phá/Chuyên Kị trước phép cân, không dùng số sao làm trọng lượng. Nối ba API nguồn và giao diện J2/J4 qua **một** kernel.
 - HTTP thật: 112 ngày/việc thuộc §§19, 51, 9, 58; 93 trường hợp có bảng giả định, 19 loại trừ nguồn, 77 trọn Q11 và 35 còn UNKNOWN. **Không có ngày được xếp hạng hoặc chọn**. Chưa có oracle xác định bậc/Đức áp dụng, 0/31 Q10 oracle toàn phần không thay đổi. Xem research/q10-six-grade-conditional-on-real-day.md.
+
+## 14. Q10 Thu nhật — ưu tiên nhân tố theo tháng trên ngày thật (02/12/2026)
+
+- Đối chiếu Việt Tập I **trang in 794–796/PDF 801–803**, Hán Q10 **WYG_010-34b..36a**: Trực Thu tháng **Dần/Thân/Tị/Hợi theo Kiếp Sát**, **Mão/Sửu/Tuất theo Nguyệt Hình** (Mão ưu tiên Hình thay Đại Thời), **Tý/Ngọ/Dậu theo Đại Thời với ngoại lệ Đức chưa khóa**, **Thìn/Mùi phải luận Đức riêng**. Tính trên Trực ngày/tháng tiết thật, đối lá Kị đúng việc trong chứng thư nguyên thư Q11; ngày giao tiết không suy toàn ngày. Cùng kernel Q10/Q11 và API/UI ngày/khoảng/trang. Xem research/q10-thu-day-month-priority.md.
+- Test **731 ngày 2026/2028**, 12 giao tiết × 3 IANA (36 ca) và bản Hán đã ghim; nếu mục Q11 không có nhân tố Kị này, không tự thêm. Chưa xác định bậc cát-hung cả ngày, Đức đủ dùng hoặc ngày/giờ được chọn.

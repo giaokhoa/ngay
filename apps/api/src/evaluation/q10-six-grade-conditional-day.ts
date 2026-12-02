@@ -1,5 +1,9 @@
 import type { BoChungCuQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
 import {
+  doiChieuNgayThuChuDaoQ10TheoViec,
+  type ChungCuNgayThuChuDaoQ10,
+} from './q10-thu-day-original-priority';
+import {
   lapChungCuSauDangNguonQ10,
   type BacCanCatHungNguonQ10,
   type NghiaChuNguonQ10,
@@ -45,6 +49,8 @@ export interface PhepCanSauDangGiaDinhQ10TheoNgay {
   trangThaiNguonQ11:
     'DA_CHUNG_MINH_TOAN_BO_MENH_DE_NGUON_THEO_NGAY' | 'CHUA_DU_CHUNG_CU_TOAN_BO_MENH_DE_Q11';
   loaiTru: Readonly<LoaiTruSauDangNguonQ10TheoViec>;
+  /** Real Q10 Thu-day monthly priority, original Q11 Ji only; no final annotation. */
+  thuNhatChuDaoTheoViec: Readonly<ChungCuNgayThuChuDaoQ10>;
   trangThaiPhepCan:
     | 'KHONG_THU_DUONG_SAU_DANG_DO_LOAI_TRU_NGUON'
     | 'CHI_MO_PHONG_DIEU_KIEN_DO_CHUA_XAC_DINH_DANG_VA_DUC';
@@ -91,6 +97,7 @@ export function tinhNhanhSauDangGiaDinhQ10TheoNgay(
   maMucNguonQ11: string,
 ): Readonly<PhepCanSauDangGiaDinhQ10TheoNgay> {
   const loaiTru = xetLoaiTruSauDangQ10TheoViec(b, maMucNguonQ11);
+  const thuNhatChuDaoTheoViec = doiChieuNgayThuChuDaoQ10TheoViec(b, maMucNguonQ11);
   const source = b.nguonSauKhoanConLaiQ10.pc01.sauDangLoiDanNguon;
   // Validate the ENTIRE original 6-grade source matrix even on a day
   // excluded by 建/破/專忌; the shortcut must not bypass source identity.
@@ -167,6 +174,7 @@ export function tinhNhanhSauDangGiaDinhQ10TheoNgay(
         ? 'DA_CHUNG_MINH_TOAN_BO_MENH_DE_NGUON_THEO_NGAY'
         : 'CHUA_DU_CHUNG_CU_TOAN_BO_MENH_DE_Q11',
     loaiTru,
+    thuNhatChuDaoTheoViec,
     trangThaiPhepCan: blocked
       ? 'KHONG_THU_DUONG_SAU_DANG_DO_LOAI_TRU_NGUON'
       : 'CHI_MO_PHONG_DIEU_KIEN_DO_CHUA_XAC_DINH_DANG_VA_DUC',

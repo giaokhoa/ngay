@@ -73,6 +73,24 @@ const valid: PhepCanSauDangGiaDinhQ10Api = {
     duocPhepBoKyChuyenBiet: false,
     duocKetLuanNgay: false,
   },
+  thuNhatChuDaoTheoViec: {
+    ngayDanSu: day,
+    muiGio: zone,
+    maMucNguonQ11: id,
+    maNguon: 'Q10:WYG_010-34b..36a',
+    trangViet: [794, 795, 796],
+    trangHan: ['34b', '35a', '35b', '36a'],
+    chiThangTheoTiet: 'HOI',
+    trucTaiGiuaNgay: 'KHAI',
+    trangThai: 'KHONG_PHAI_NGAY_THU',
+    nhanToChuDao: null,
+    ketQuaNhanToTheoViec: 'KHONG_DU_DIEU_KIEN_XET_NHAN_TO',
+    soLanNhanToTrongKyGocQ11: 0,
+    daXacDinhHangSauDang: false,
+    daKhoaNgoaiLeDuc: false,
+    duocPhepGhiNenKy: false,
+    duocKetLuanNgay: false,
+  },
   trangThaiPhepCan: 'CHI_MO_PHONG_DIEU_KIEN_DO_CHUA_XAC_DINH_DANG_VA_DUC',
   cacNhanhGiaDinh: labels.flatMap(([bac, han, a, b]) =>
     [a, b].map((meaning, i) => ({
@@ -123,6 +141,45 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
     expect(html).toContain('thuộc diện loại trừ');
     expect(html).not.toContain('Giả định gặp Đức');
   });
+  it('actual Thu day month-priority picks Kiếp Sát rather than generic six-grade scoring', () => {
+    const thu: PhepCanSauDangGiaDinhQ10Api = {
+      ...valid,
+      thuNhatChuDaoTheoViec: {
+        ...valid.thuNhatChuDaoTheoViec,
+        chiThangTheoTiet: 'DAN',
+        trucTaiGiuaNgay: 'THU',
+        trangThai: 'THU_THEO_KIEP_SAT',
+        nhanToChuDao: '劫煞',
+        soLanNhanToTrongKyGocQ11: 1,
+        ketQuaNhanToTheoViec: 'NHAN_TO_Q11_KHOP_KY_GOC',
+      },
+    };
+    expect(check(thu)).toBe(true);
+    const html = renderToStaticMarkup(<ChungCuPhepCanSauDangQ10TheoViec chungCu={thu} />);
+    expect(html).toContain('Q10 Thu nhật');
+    expect(html).toContain('劫煞');
+    expect(html).toContain('mệnh đề Kị Q11 của đúng việc đã khớp');
+    expect(html).toContain('không phải kết luận Nên/Kị toàn ngày');
+    expect(
+      check({
+        ...thu,
+        thuNhatChuDaoTheoViec: {
+          ...thu.thuNhatChuDaoTheoViec,
+          chiThangTheoTiet: 'MAO',
+        },
+      }),
+    ).toBe(false);
+    expect(
+      check({
+        ...thu,
+        thuNhatChuDaoTheoViec: {
+          ...thu.thuNhatChuDaoTheoViec,
+          daKhoaNgoaiLeDuc: true as false,
+        },
+      }),
+    ).toBe(false);
+  });
+
   it('source UNKNOWN still remains unknown; no branch can be announced as the actual grade', () => {
     const unknown: PhepCanSauDangGiaDinhQ10Api = {
       ...valid,
@@ -141,6 +198,18 @@ describe('Q10 6×2 conditional original interpretation on real day and Q11 sourc
       { ...valid, duocPhepPhoChu: true as false },
       { ...valid, duocKetLuanNgay: true as false },
       { ...valid, maMucNguonQ11: 'Q11:SECTION_19' },
+      {
+        ...valid,
+        thuNhatChuDaoTheoViec: { ...valid.thuNhatChuDaoTheoViec, duocPhepGhiNenKy: true as false },
+      },
+      {
+        ...valid,
+        thuNhatChuDaoTheoViec: {
+          ...valid.thuNhatChuDaoTheoViec,
+          trangThai: 'THU_THEO_KIEP_SAT' as const,
+        },
+      },
+
       { ...valid, trangHan: ['34a', '33b'] as unknown as readonly ['33b', '34a'] },
       { ...valid, cacNhanhGiaDinh: valid.cacNhanhGiaDinh.slice(0, 10) },
       {

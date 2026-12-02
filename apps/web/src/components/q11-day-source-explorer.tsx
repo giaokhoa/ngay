@@ -130,6 +130,32 @@ export function ChungCuPhepCanSauDangQ10TheoViec({
         {chungCu.soMenhDeNenNguonKhop}; Kị gốc khớp: {chungCu.soMenhDeKyNguonKhop}; chưa xác minh:{' '}
         {chungCu.soMenhDeChuaDinhNguon}.
       </p>
+      {chungCu.thuNhatChuDaoTheoViec.trangThai !== 'KHONG_PHAI_NGAY_THU' && (
+        <p>
+          <strong>
+            Q10 Thu nhật (收日), tháng tiết {chungCu.thuNhatChuDaoTheoViec.chiThangTheoTiet}:
+          </strong>{' '}
+          {chungCu.thuNhatChuDaoTheoViec.nhanToChuDao ? (
+            <>
+              Theo nhân tố chủ đạo nguồn{' '}
+              <span lang="zh-Hant">{chungCu.thuNhatChuDaoTheoViec.nhanToChuDao}</span>;{' '}
+              {chungCu.thuNhatChuDaoTheoViec.ketQuaNhanToTheoViec === 'NHAN_TO_Q11_KHOP_KY_GOC'
+                ? 'mệnh đề Kị Q11 của đúng việc đã khớp'
+                : chungCu.thuNhatChuDaoTheoViec.ketQuaNhanToTheoViec ===
+                    'NGUYEN_MUC_Q11_KHONG_CO_NHAN_TO_KY_NAY'
+                  ? 'mục Q11 này không có Kị nguồn với nhân tố đó'
+                  : 'chưa chứng minh có Kị nguồn áp dụng cho đúng việc'}
+              .
+            </>
+          ) : chungCu.thuNhatChuDaoTheoViec.trangThai === 'THU_THIN_MUI_CAN_DUC_NGOAI_LE' ? (
+            'Nguồn quy định ngoại lệ theo Đức; chưa chứng minh Đức áp dụng trên ngày này.'
+          ) : (
+            'Ngày giao tiết, chưa thể xác định phép theo tháng cho cả ngày.'
+          )}{' '}
+          Việt Tập I tr.794–796; Hán WYG_010-34b–36a. Đây chỉ là chọn nhân tố phải xét trước, không
+          phải kết luận Nên/Kị toàn ngày.
+        </p>
+      )}
       {blocked ? (
         <p>
           Ngày hoặc đúng công việc đã thuộc diện loại trừ phép cân sáu bậc chung. Không tính các

@@ -327,6 +327,19 @@ export function TraChungCuTheoViecTrongKhoang() {
                     .{' Chưa kết luận tốt/xấu.'}
                   </span>
                 )}
+                {row.chungCuNguon.phepCanSauDangGiaDinhQ10TheoViec?.thuNhatChuDaoTheoViec
+                  ?.nhanToChuDao && (
+                  <span>
+                    {' · Q10 Thu nhật: theo nhân tố '}
+                    <span lang="zh-Hant">
+                      {
+                        row.chungCuNguon.phepCanSauDangGiaDinhQ10TheoViec.thuNhatChuDaoTheoViec
+                          .nhanToChuDao
+                      }
+                    </span>
+                    {' — chưa phô chú.'}
+                  </span>
+                )}
                 {row.chungCuNguon.phepCanSauDangGiaDinhQ10TheoViec?.trangThaiPhepCan ===
                   'CHI_MO_PHONG_DIEU_KIEN_DO_CHUA_XAC_DINH_DANG_VA_DUC' && (
                   <span>
@@ -405,6 +418,15 @@ export function TraChungCuTheoViecTrongKhoang() {
                         row.loaiTruSauDangQ10TheoViec.nhanToKyChuyenBietTrungNgay.join(', ')
                       : ' do Kiến/Phá'}
                     .{' Không phải kết luận ngày xấu.'}
+                  </span>
+                )}
+                {row.phepCanSauDangGiaDinhQ10TheoViec?.thuNhatChuDaoTheoViec?.nhanToChuDao && (
+                  <span>
+                    {' · Q10 Thu nhật: theo '}
+                    <span lang="zh-Hant">
+                      {row.phepCanSauDangGiaDinhQ10TheoViec.thuNhatChuDaoTheoViec.nhanToChuDao}
+                    </span>
+                    {' (không phải verdict).'}
                   </span>
                 )}
                 {row.phepCanSauDangGiaDinhQ10TheoViec?.trangThaiPhepCan ===
