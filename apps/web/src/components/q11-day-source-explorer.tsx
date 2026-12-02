@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 
 import { layChungCuNguonQ11TheoNgay } from '../api/book';
+import { kiemTraQ5PC31NguonNgay, type ChungCuQ5PC31NguonNgayApi } from '../api/q10-pc31-q5-source';
 import type {
   ChungCuNgayQ11Api,
   MenhDeCoPhamViQ11Api,
@@ -18,6 +19,63 @@ import type {
 } from '../api/book';
 
 type MucNguonQ11 = { maMucNguon: string; tieuDeHan: string };
+
+/**
+ * The same Q10/Q11 date kernel publishes the FOUR original Q5 factors
+ * for PC31 investigation. These are raw source predicates, NEVER the
+ * actual Q10 德合與赦願 co-occurrence, cancellation of Ji or a good date.
+ */
+export function ChungCuBonYeuToQ5ChoPC31({
+  chungCu,
+  ngayDanSu,
+  muiGio,
+}: {
+  chungCu: ChungCuQ5PC31NguonNgayApi | null | undefined;
+  ngayDanSu: string;
+  muiGio: string;
+}) {
+  if (!chungCu) return null;
+  if (!kiemTraQ5PC31NguonNgay(chungCu, ngayDanSu, muiGio)) {
+    return (
+      <p role="alert">Chứng thư Q5/PC31 sai nguồn, không thể dùng để phô chú hoặc kết luận ngày.</p>
+    );
+  }
+  const names: Record<string, string> = {
+    KHOP_DIEU_KIEN: 'Trùng Can/Chi vị trí nguồn, chưa phải Nên/Kị',
+    KHONG_KHOP_DIEU_KIEN: 'Không trùng vị trí nguồn, chưa phải Nên/Kị',
+    CHUA_DU_CHUNG_CU: 'Chưa đủ chứng cứ cho cả ngày',
+  };
+  return (
+    <section
+      className="lk-whole-source-q11"
+      aria-label="Bốn yếu tố Quyển 5 dùng nghiên cứu khoản 31 Quyển 10"
+    >
+      <strong>Q10 khoản 31 — đối chiếu bốn thần sát Q5 (chỉ chứng cứ nguồn)</strong>
+      <p>
+        Theo ngày {chungCu.ngayDanSu} tại {chungCu.muiGio}, Chi tháng theo tiết{' '}
+        {chungCu.chiThangTheoTiet}. Nguyên văn Thiên Đức Hợp Tập I in 398–399/PDF405–406 phân biệt
+        Can ngày và phương quẻ. Không diễn giải một thần sát riêng thành phép đồng hội Đức
+        Hợp/Xá/Nguyện của Q10.
+      </p>
+      <ul>
+        {chungCu.cacYeuTo.map((item) => (
+          <li key={item.ma}>
+            <span lang="zh-Hant">{item.tenGoc}</span> (Q5 Hán {item.folioHanQ5}; Việt tr.{' '}
+            {item.trangVietQ5}):{' '}
+            {item.coPhepDocNgayNguonQ5
+              ? names[item.ketQuaDieuKien]
+              : 'Tháng này chỉ có nghĩa phương quẻ: chưa có Can ngày để chứng âm tính'}
+            .
+          </li>
+        ))}
+      </ul>
+      <p>
+        <strong>Chưa có oracle đồng hội hoặc phép cân Q10.</strong> Không được xóa Kị, kết luận ngày
+        tốt/xấu hay chọn ngày từ bốn yếu tố riêng này.
+      </p>
+    </section>
+  );
+}
 
 /** Verified whole ORIGINAL Q11 source text; Q10 annotation is still CLOSED. */
 export function ChungNhanNguonTronMucQ11({
@@ -682,6 +740,11 @@ export function TraChungCuNguonQ11TheoNgay({ muc }: { muc: readonly MucNguonQ11[
               {ketQua.soMucChuaCoCrosswalk} mục chưa có crosswalk.
             </p>
             <ChungCuPhuChuThoVuongNguyetBieuQ20Q31 chungCu={ketQua.phuChuThoVuongNguyetBieu} />
+            <ChungCuBonYeuToQ5ChoPC31
+              chungCu={ketQua.bonYeuToNguonQ5ChoPC31}
+              ngayDanSu={ketQua.ngayDanSu}
+              muiGio={ketQua.muiGio}
+            />
             {ketQua.maKhoanQ10BiChanNguon.length > 0 && (
               <p>
                 Một số khoản Phô chú Q10 vẫn bị chặn nguồn; việc này không có nghĩa các khoản ấy áp

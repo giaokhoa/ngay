@@ -1,4 +1,5 @@
 import type { ChungCuUuTienMauThuongQ10 } from '../evaluation/q10-q5-mau-thuong-relative-source';
+import type { ChungCuBonYeuToQ5PC31 } from '../evaluation/q10-pc31-four-factor-source-presence';
 import type { ChungCuPhuChuThoVuongQ20Q31 } from '../evaluation/q11-after-earth-four-month-month-table';
 import { GioiHanNguonBatTuongQ4TheoNgay } from '../factors/q4-bat-tuong-12-original-han-months';
 import { ChungCuRanhSauThoVuongQ5 } from '../factors/q5-mau-thuong-after-earth-source';
@@ -118,6 +119,9 @@ export interface ChungCuNgayNguonQ11CongKhai {
   soMucChuaCoCrosswalk: number;
   /** Source-only 12 month HEADINGS, not date-specific Q11 Ji. */
   phuChuThoVuongNguyetBieu: Readonly<ChungCuPhuChuThoVuongQ20Q31>;
+  /** Day/zone-bound source-only Q10 PC31 operands, NOT full-day Yi/Ji. */
+  bonYeuToNguonQ5ChoPC31: Readonly<ChungCuBonYeuToQ5PC31> &
+    Readonly<{ ngayDanSu: string; muiGio: string }>;
   chiTietMucDaChon: ChiTietChungCuMucCongKhaiQ11 | null;
   /** Canonical three-axis outcome, NEVER inferred from raw Yi/Ji counters. */
   ketQuaLuanSachTheoMuc: KetQuaLuanHiepKy | null;
@@ -558,6 +562,11 @@ export class ChungCuNguonQ11CongKhaiController {
       mucDaKhoaTronNguonQ11,
       soMucChuaCoCrosswalk: entry.soMucChuaCoQuyTacNguon,
       phuChuThoVuongNguyetBieu: entry.phuChuThoVuongNguyetBieu,
+      bonYeuToNguonQ5ChoPC31: {
+        ...entry.bonYeuToNguonQ5ChoPC31,
+        ngayDanSu: ngayQuery,
+        muiGio,
+      },
       chiTietMucDaChon,
       ketQuaLuanSachTheoMuc,
       maKhoanQ10BiChanNguon: MUC_NGUON_PHO_CHU_Q10.filter(
