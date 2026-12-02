@@ -85,8 +85,10 @@ describe('A3 M4 Q32 source-cell bridge: no hour/date-choice verdict', () => {
   it('independent source row IDs: Kỷ Hợi and Nhâm Tý only, not fabricated Hán 60th row', () => {
     // These Gregorian dates are TECHNICAL 60-day-cycle mappings anchored by
     // project calendar on 1949-10-01 Giáp Tý. They are NOT a Q32 printed
-    // calendar-date oracle. Expected hour gods are literal from Việt T2.
-    const kyHoi = lapChungCuGioNguonHepQ32A3(new Date('1949-11-05T00:00:00.000Z'), zones[0]);
+    // calendar-date oracle. In 1949 Saigon observes UTC+08, so 23:00Z
+    // is 07:00 on the next civil date, not today's UTC+07 offset.
+    // Expected hour gods are literal from Việt T2.
+    const kyHoi = lapChungCuGioNguonHepQ32A3(new Date('1949-11-04T23:00:00.000Z'), zones[0]);
     expect(kyHoi).toMatchObject({
       canChiNgayTheoLichDanSu: { can: ThienCan.KY, chi: DiaChi.HOI },
       chiGioTheoDongHo: DiaChi.THIN,
@@ -95,7 +97,7 @@ describe('A3 M4 Q32 source-cell bridge: no hour/date-choice verdict', () => {
       thanGioNguonDaDoi: 'TU_MENH',
       nguBatNgoNguonDaDoi: false,
     });
-    const nhamTy = lapChungCuGioNguonHepQ32A3(new Date('1949-11-18T00:00:00.000Z'), zones[0]);
+    const nhamTy = lapChungCuGioNguonHepQ32A3(new Date('1949-11-17T23:00:00.000Z'), zones[0]);
     expect(nhamTy).toMatchObject({
       canChiNgayTheoLichDanSu: { can: ThienCan.NHAM, chi: DiaChi.TY },
       chiGioTheoDongHo: DiaChi.THIN,

@@ -71,8 +71,12 @@ hàng nguồn đã đối Việt và bộ 60 hàng Q32 của đường chung.
   **2026-11-29T17:30Z** ⇒ VN 30/11 00:30, cùng giờ Tý:
   không mượn nhãn ngày cũ hoặc mới để kết luận nguồn.
 - Hai hàng nguồn Việt (Can Chi ngày dân sự lấy từ lịch hiện có,
-  **không coi phép tính là bảng năm 1949 của nguyên thư**) và
-  anti-tamper source meta, UTC, IANA, số ô, cờ chọn giờ.
+  **không coi phép tính là bảng năm 1949 của nguyên thư**). **IANA
+  Asia/Ho_Chi_Minh năm 1949 có UTC+08**: để kiểm Thìn 07:00,
+  vector dùng **04/11 23:00Z → 05/11 07:00** cho Kỷ Hợi,
+  **17/11 23:00Z → 18/11 07:00** cho Nhâm Tý, không lấy UTC+07
+  hiện nay kéo ngược về năm 1949. Kèm anti-tamper source meta,
+  UTC, IANA, số ô, cờ chọn giờ.
 
 **Mục M4 có test fixture và typed gate mới; chưa kết nối public hour
 API** (file shared/outcome chưa được integrator cho sửa). Nếu thiếu

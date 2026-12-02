@@ -58,7 +58,9 @@ service đang dùng cho bundle, rồi:
    `duocKetLuanNgay=false`, `duocChonGio=false`.
 
 Chứng thư này **SOURCE_ONLY**, có thể được reviewer nối vào read-only
-bundle API sau khi phê duyệt; tuyệt đối **không sửa**
+bundle API sau khi phê duyệt; `kiemTraChungCuMocLienQuyenQ9Q12`
+đối chiếu witness với **ngày/múi giờ yêu cầu truyền riêng**, chống sửa
+cả nhãn nguồn, bốn mốc Tứ Ly và cờ quyền công bố; tuyệt đối **không sửa**
 `q10-q11-source-day-bundle.ts` hay shared source-consistency khi chưa
 có phép của integrator. Q12 negative-only đã **PRODUCTION_WIRED**
 trước PR này; adapter **không** được nhận công trạng đó.
