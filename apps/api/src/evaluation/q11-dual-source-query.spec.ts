@@ -68,6 +68,17 @@ describe('D4 book-led: ngày→chứng cứ việc và việc→ngày cùng MỘ
       for (let i = 0; i < days.length; i++) {
         const witness = result.theoViec?.ranhMauThuongQ5TheoNgay[i]?.chungCu;
         expect(witness).toEqual(result.theoNgay[i]?.ranhMauThuongQ5);
+        const rank = result.theoViec?.thuTuMauThuongQ10TheoNgay[i]?.chungCu;
+        expect(rank).toEqual(result.theoNgay[i]?.thuTuMauThuongQ10);
+        expect(rank).toMatchObject({
+          banHanQ10: 'Q10:WYG_010-10b..11a',
+          kyHanQ10: '己午',
+          kyHanQ5: '巳午',
+          chuVietQ10: 'Tị Ngọ',
+          duocPhepGhiNhanMauThuongQ11: false,
+          duocPhepCanCatHungQ10: false,
+          duocKetLuanNgay: false,
+        });
         expect(witness).toMatchObject({
           maChan: 'Q5_MAU_THUONG_THO_VUONG_HAU_CHUA_KHOA',
           ketQuaMenhDeMauThuong: 'CHUA_DU_CHUNG_CU',
@@ -85,6 +96,9 @@ describe('D4 book-led: ngày→chứng cứ việc và việc→ngày cùng MỘ
     }
     expect(
       tra(['2026-04-17'], 'Q11:SECTION_27').theoViec?.ranhMauThuongQ5TheoNgay[0]?.chungCu,
+    ).toBeNull();
+    expect(
+      tra(['2026-04-17'], 'Q11:SECTION_27').theoViec?.thuTuMauThuongQ10TheoNgay[0]?.chungCu,
     ).toBeNull();
   });
 

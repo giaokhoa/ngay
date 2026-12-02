@@ -1,3 +1,4 @@
+import { doiChieuThuTuMauThuongQ10TheoNgay } from './q10-q5-mau-thuong-relative-source';
 import { lapChungCuPhuChuThoVuongQ20Q31 } from './q11-after-earth-four-month-month-table';
 import { phuDinhVoLocNgoaiMuoUngVienQ5Q9 } from './q11-q5-q9-vo-loc-candidate-negative';
 import { lapChungCuThuongSocQ6Q9TheoNgay } from './q11-q6-q9-shangshuo-original-source';
@@ -216,6 +217,16 @@ export function kiemTraTinhNhatQuanNguonQ10Q11(
     expectedQ5.duocPhepKetLuanNgay !== false
   )
     throw new Error('Q5 Mẫu Thương bị giả ranh sau Thổ Vượng hoặc cấp phép luận ngày');
+  const expectedRank = doiChieuThuTuMauThuongQ10TheoNgay(
+    q10.ngay.ngayDanSu,
+    q10.ngay.chiThangTaiGiuaNgay,
+    canChiNgay.chi,
+    giaoTiet,
+    expectedQ5,
+  );
+  if (JSON.stringify(bundle.thuTuMauThuongQ10) !== JSON.stringify(expectedRank)) {
+    throw new Error('Q10/Q5 Mẫu Thương bị giả thứ tự Chi, chữ Hán/Việt hoặc quyền chấm Nên/Kị');
+  }
   const expectedSeasonalNecessary = phuDinhNghiMuaVuQ11TheoNguon(
     bundle.khoangTietNguonQ11,
     canChiNgay,

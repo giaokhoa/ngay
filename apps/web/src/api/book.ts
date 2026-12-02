@@ -917,6 +917,129 @@ export function kiemTraPhuChuThoVuongNguyetBieuQ20Q31(
   );
 }
 
+/** Q10 WYG_010-10b..11a: RELATIVE branch source grades, never a balanced Yi or day. */
+export interface ThuTuMauThuongQ10Api {
+  ngayDanSu: string;
+  chiThangTheoTietTaiGiuaNgay: string;
+  chiNgay: string;
+  muaTaiGiuaNgay: 'XUAN' | 'HA' | 'THU' | 'DONG';
+  maNguon: 'Q10:MAU_THUONG_THU_TU_NGUON';
+  banHanQ10: 'Q10:WYG_010-10b..11a';
+  banVietQ10: 'T1_Q10_IN771_772_PDF778_779';
+  banHanQ5: 'Q5:WYG_005-26b';
+  capChuHanTheoMua: string | null;
+  haiChiTheoThuTu: readonly [string, string] | null;
+  chuHangTaiGiuaNgay: '吉' | '次之' | null;
+  ketQuaToaDoNguonCaNgay:
+    | 'CHUA_DU_CHUNG_CU'
+    | 'CHI_GIAI_TRUOC_TRONG_CAP_NGUON'
+    | 'CHI_GIAI_SAU_TRONG_CAP_NGUON'
+    | 'NGOAI_CAP_CHI_NGUON';
+  nguonHanThuVaSauThoVuong: '至秋月之辰戌丑未日土王後之己午日則衰旺各有不同是又不可以不辨';
+  kyHanQ10: '己午';
+  kyHanQ5: '巳午';
+  chuVietQ10: 'Tị Ngọ';
+  tinhTrangSaiKhacChu: 'CHUA_PHAN_XU_KHAC_CHU_KY_HAN_Q10_VA_SI_HAN_Q5_VIET';
+  tinhTrangMauThuong: 'Q5_SAU_THO_VUONG_CHUA_KHOA_TOAN_NGAY';
+  phamVi: 'TOA_DO_THU_TU_CHI_NGUON_KHONG_PHAI_MAU_THUONG_YI_HAY_PHAN_NGAY';
+  duocPhepGhiNhanMauThuongQ11: false;
+  duocPhepCanCatHungQ10: false;
+  duocKetLuanNgay: false;
+}
+
+const CAP_NGUON_MAU_THUONG_Q10: Readonly<
+  Record<
+    string,
+    Readonly<{
+      mua: ThuTuMauThuongQ10Api['muaTaiGiuaNgay'];
+      chu: string | null;
+      cap: readonly [string, string] | null;
+    }>
+  >
+> = {
+  DAN: { mua: 'XUAN', chu: '春月亥日吉子日次之', cap: ['HOI', 'TY'] },
+  MAO: { mua: 'XUAN', chu: '春月亥日吉子日次之', cap: ['HOI', 'TY'] },
+  THIN: { mua: 'XUAN', chu: '春月亥日吉子日次之', cap: ['HOI', 'TY'] },
+  TI: { mua: 'HA', chu: '夏月寅日吉卯日次之', cap: ['DAN', 'MAO'] },
+  NGO: { mua: 'HA', chu: '夏月寅日吉卯日次之', cap: ['DAN', 'MAO'] },
+  MUI: { mua: 'HA', chu: '夏月寅日吉卯日次之', cap: ['DAN', 'MAO'] },
+  THAN: { mua: 'THU', chu: null, cap: null },
+  DAU: { mua: 'THU', chu: null, cap: null },
+  TUAT: { mua: 'THU', chu: null, cap: null },
+  HOI: { mua: 'DONG', chu: '冬月申日吉酉日次之', cap: ['THAN', 'DAU'] },
+  TY: { mua: 'DONG', chu: '冬月申日吉酉日次之', cap: ['THAN', 'DAU'] },
+  SUU: { mua: 'DONG', chu: '冬月申日吉酉日次之', cap: ['THAN', 'DAU'] },
+};
+const CHI_Q10_MOTHER = new Set(Object.keys(CAP_NGUON_MAU_THUONG_Q10));
+
+/** Independent Web source-form check; API recomputes exact sexagenary day and Jie.
+ * The four Mother Q11 headings MUST carry this proof; every other heading MUST NOT.
+ */
+export function kiemTraThuTuMauThuongQ10(
+  maMucNguon: string,
+  ngayDanSu: string,
+  rank: ThuTuMauThuongQ10Api | null,
+  after: RanhMauThuongQ5Api | null,
+  monthly: PhuChuThoVuongNguyetBieuApi | undefined,
+): boolean {
+  const inScope = ['Q11:SECTION_53', 'Q11:SECTION_68', 'Q11:SECTION_69', 'Q11:SECTION_70'].includes(
+    maMucNguon,
+  );
+  if (!inScope) return rank === null;
+  if (
+    !rank ||
+    !after ||
+    !monthly ||
+    rank.ngayDanSu !== ngayDanSu ||
+    after.ngay !== ngayDanSu ||
+    rank.maNguon !== 'Q10:MAU_THUONG_THU_TU_NGUON' ||
+    rank.banHanQ10 !== 'Q10:WYG_010-10b..11a' ||
+    rank.banVietQ10 !== 'T1_Q10_IN771_772_PDF778_779' ||
+    rank.banHanQ5 !== 'Q5:WYG_005-26b' ||
+    rank.nguonHanThuVaSauThoVuong !==
+      '至秋月之辰戌丑未日土王後之己午日則衰旺各有不同是又不可以不辨' ||
+    rank.kyHanQ10 !== '己午' ||
+    rank.kyHanQ5 !== '巳午' ||
+    rank.chuVietQ10 !== 'Tị Ngọ' ||
+    rank.tinhTrangSaiKhacChu !== 'CHUA_PHAN_XU_KHAC_CHU_KY_HAN_Q10_VA_SI_HAN_Q5_VIET' ||
+    rank.tinhTrangMauThuong !== 'Q5_SAU_THO_VUONG_CHUA_KHOA_TOAN_NGAY' ||
+    rank.phamVi !== 'TOA_DO_THU_TU_CHI_NGUON_KHONG_PHAI_MAU_THUONG_YI_HAY_PHAN_NGAY' ||
+    rank.duocPhepGhiNhanMauThuongQ11 !== false ||
+    rank.duocPhepCanCatHungQ10 !== false ||
+    rank.duocKetLuanNgay !== false ||
+    after.ketQuaMenhDeMauThuong !== 'CHUA_DU_CHUNG_CU' ||
+    rank.chiThangTheoTietTaiGiuaNgay !== monthly.chiThangTheoTiet ||
+    !CHI_Q10_MOTHER.has(rank.chiNgay)
+  )
+    return false;
+  const expected = CAP_NGUON_MAU_THUONG_Q10[rank.chiThangTheoTietTaiGiuaNgay];
+  if (
+    !expected ||
+    rank.muaTaiGiuaNgay !== expected.mua ||
+    rank.capChuHanTheoMua !== expected.chu ||
+    JSON.stringify(rank.haiChiTheoThuTu) !== JSON.stringify(expected.cap)
+  )
+    return false;
+  const grade =
+    expected.cap === null
+      ? null
+      : rank.chiNgay === expected.cap[0]
+        ? '吉'
+        : rank.chiNgay === expected.cap[1]
+          ? '次之'
+          : null;
+  if (rank.chuHangTaiGiuaNgay !== grade) return false;
+  const answer =
+    monthly.coGhiChuTrongDauThang === 'CHUA_XAC_DINH_CA_NGAY_GIAO_TIET' || expected.cap === null
+      ? 'CHUA_DU_CHUNG_CU'
+      : grade === '吉'
+        ? 'CHI_GIAI_TRUOC_TRONG_CAP_NGUON'
+        : grade === '次之'
+          ? 'CHI_GIAI_SAU_TRONG_CAP_NGUON'
+          : 'NGOAI_CAP_CHI_NGUON';
+  return rank.ketQuaToaDoNguonCaNgay === answer;
+}
+
 /** Q5 母倉: source-day-boundary reason from ONE shared Q1/Q11 bundle. */
 export interface RanhMauThuongQ5Api {
   ngay: string;
@@ -1282,6 +1405,7 @@ export interface ChungCuNgayQ11Api {
         phuDinhNghiMuaVuQ11?: PhuDinhNghiMuaVuQ11Api | null;
         gioiHanBatTuongQ4?: GioiHanBatTuongQ4Api | null;
         ranhMauThuongQ5?: RanhMauThuongQ5Api | null;
+        thuTuMauThuongQ10?: ThuTuMauThuongQ10Api | null;
         lienHeNguonQ10TheoViecCon: readonly QuanHeNguonPhamViQ10Q11Api[];
         lienHeKhongChuNenPC09PC11: readonly QuanHeCanChiNguonPC09PC11Api[];
         chungNhanTronMenhDeNguon: ChungNhanTronMenhDeNguonQ11Api | null;
@@ -2742,6 +2866,14 @@ export async function layChungCuNguonQ11TheoNgay(
         result.chiTietMucDaChon.maMucNguon,
         ngayDanSu,
         result.chiTietMucDaChon.ranhMauThuongQ5 ?? null,
+      )) ||
+    (result.chiTietMucDaChon &&
+      !kiemTraThuTuMauThuongQ10(
+        result.chiTietMucDaChon.maMucNguon,
+        ngayDanSu,
+        result.chiTietMucDaChon.thuTuMauThuongQ10 ?? null,
+        result.chiTietMucDaChon.ranhMauThuongQ5 ?? null,
+        result.phuChuThoVuongNguyetBieu,
       )) ||
     (result.chiTietMucDaChon &&
       result.chiTietMucDaChon.gioiHanBatTuongQ4 !== undefined &&

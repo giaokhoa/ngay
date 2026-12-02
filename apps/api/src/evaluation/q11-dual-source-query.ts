@@ -1,3 +1,4 @@
+import type { ChungCuUuTienMauThuongQ10 } from './q10-q5-mau-thuong-relative-source';
 import type { ChungCuPhuChuThoVuongQ20Q31 } from './q11-after-earth-four-month-month-table';
 import { GioiHanNguonBatTuongQ4TheoNgay } from '../factors/q4-bat-tuong-12-original-han-months';
 import {
@@ -46,6 +47,8 @@ export interface ChungCuNguonTheoNgayQ11 {
   gioiHanBatTuongQ4: GioiHanNguonBatTuongQ4TheoNgay | null;
   /** Q5 Mother Storehouse: Q1 fact is known, but AFTER-earth Yi stays UNKNOWN. */
   ranhMauThuongQ5: ChungCuRanhSauThoVuongQ5;
+  /** The same Q10 mother rank source, never a Q11 Yi or selected day. */
+  thuTuMauThuongQ10: Readonly<ChungCuUuTienMauThuongQ10>;
   /** Q20–31 monthly HEADER source only; never Q11 AFTER Ji or Q10 day verdict. */
   phuChuThoVuongNguyetBieu: Readonly<ChungCuPhuChuThoVuongQ20Q31>;
   /** Q10 PC01: all 73 source TEXTS exist, fewer source PREDICATES resolve on the day. */
@@ -107,6 +110,11 @@ export interface ChungCuNguonTheoViecQ11 {
   ranhMauThuongQ5TheoNgay: readonly {
     ngayDanSu: NgayDanSu;
     chungCu: ChungCuRanhSauThoVuongQ5 | null;
+  }[];
+  /** Exactly four native Mother Q11 sections; all others have NULL evidence. */
+  thuTuMauThuongQ10TheoNgay: readonly {
+    ngayDanSu: NgayDanSu;
+    chungCu: Readonly<ChungCuUuTienMauThuongQ10> | null;
   }[];
   chungNhanNguonQ11TheoNgay: readonly {
     ngayDanSu: NgayDanSu;
@@ -186,6 +194,7 @@ export function traChungCuHaiChieuQ11(
     chiTietPhuDinhNghiMuaVu: bundle.phuDinhNghiMuaVuQ11,
     gioiHanBatTuongQ4: bundle.gioiHanBatTuongQ4,
     ranhMauThuongQ5: bundle.ranhMauThuongQ5,
+    thuTuMauThuongQ10: bundle.thuTuMauThuongQ10,
     phuChuThoVuongNguyetBieu: bundle.phuChuThoVuongNguyetBieu,
     trangThaiNguonNgayPC01: tomTatNguonNgayPC01(
       bundle.nguonSauKhoanConLaiQ10.pc01.trangThaiNguonTheoNgay,
@@ -240,6 +249,12 @@ export function traChungCuHaiChieuQ11(
           ngayDanSu: ngayDanSu[i]!,
           chungCu: NGUON_MAU_THUONG_Q5.mucQ11DangChan.some((id) => id === muc.maMucNguon)
             ? bundle.ranhMauThuongQ5
+            : null,
+        })),
+        thuTuMauThuongQ10TheoNgay: bundles.map((bundle, i) => ({
+          ngayDanSu: ngayDanSu[i]!,
+          chungCu: NGUON_MAU_THUONG_Q5.mucQ11DangChan.some((id) => id === muc.maMucNguon)
+            ? bundle.thuTuMauThuongQ10
             : null,
         })),
         chungNhanNguonQ11TheoNgay: bundles.map((bundle, i) => ({

@@ -2397,6 +2397,17 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
       const book = (await response.json()) as ReturnType<
         ChungCuNguonQ11CongKhaiController['xemChungCuNgay']
       >;
+      expect(book.chiTietMucDaChon?.thuTuMauThuongQ10).toMatchObject({
+        ngayDanSu: date,
+        banHanQ10: 'Q10:WYG_010-10b..11a',
+        banVietQ10: 'T1_Q10_IN771_772_PDF778_779',
+        kyHanQ10: '己午',
+        kyHanQ5: '巳午',
+        chuVietQ10: 'Tị Ngọ',
+        duocPhepGhiNhanMauThuongQ11: false,
+        duocPhepCanCatHungQ10: false,
+        duocKetLuanNgay: false,
+      });
       expect(book.chiTietMucDaChon?.ranhMauThuongQ5).toMatchObject({
         ngay: date,
         vungRanh: region,
@@ -2424,6 +2435,7 @@ describe('GET /book/volumes/11/day-source-evidence', () => {
         ChungCuNguonQ11CongKhaiController['xemChungCuNgay']
       >;
       expect(body.chiTietMucDaChon?.ranhMauThuongQ5).toBeNull();
+      expect(body.chiTietMucDaChon?.thuTuMauThuongQ10).toBeNull();
     }
 
     // Actual Nest HTTP Q11 §27: three SOURCE-locked counterexamples
