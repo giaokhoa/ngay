@@ -34,6 +34,8 @@
 
 > **D4/Q6–Q9 THƯỢNG SÓC — HAI GIẢ THUYẾT CAN NĂM THÁNG 1–2 KHÔNG PHÁN NGÀY:** [Ảnh T1 Q6 in556–557/PDF563–564 và Hán Q6 WYG_006-70b/Q9 WYG_009-33a](research/d4-q6-q9-shangshuo-year-stem-epoch-counterfactual.md). Giữ hai Can năm giả định liền kề, kiểm mọi Jan–Feb 201 năm ×3 IANA, 731 ngày, Jie, anti-tamper; giữ chính thức UNKNOWN, #390 vẫn mở, không nhập ngày Kị.
 
+> **D4 Q10 PC08/09/11 — 5 CHỮ THAO TÁC ĐÚNG PHẠM VI VIỆC CON:** [Việt T1 in835/PDF842, Hán Q10 WYG_010-74a/74b và Q11 §19/22/34/56](research/d4-q10-pc08-pc09-pc11-exact-han-subactivity-operation-source.md). Khóa hai việc con cùng §56, hai đích PC09, dị tự 夘/卯; thêm gate chống mượn chữ thao tác các khoản PC02/03/06/07/10/13/14 (18/511 cặp đúng, 493 bác bỏ). Source-consistency tái kiểm 5 chứng thư đúng một kernel; KHÔNG cho lược Nên theo ngày, Q10 0/31 full-day.
+
 > **D5 J2 ↔ D8 ↔ J1 — ĐÚNG NGÀY + ĐÚNG MỤC NGUỒN:** [Mọi hàng kết quả chứng cứ 1–366 ngày giữ đồng thời ngày và 73 IDs Q11 khi mở chứng thư; D8 quay lại J1/J2 với cùng ngày/mục](research/d5-j2-d8-j1-exact-source-day-section-roundtrip.md). Không chọn/ngầm xếp ngày, không thêm factor pass, chống URL giả; Q10 0/31 full-day, D5 tiếp tục PARTIAL.
 
 > **D5 J1 NGÀY ĐÃ CHỌN → D8 NGUỒN Q11 / J2 CHỨNG CỨ VIỆC:** [Deep link ngày–mục Q11 và hủy HTTP cũ](research/d5-j1-calendar-source-day-deeplink-stale-response-guard.md). Một ngày dân sự qua lịch/tra cứu/chọn việc, URL có kiểm ngày nhuận + 73 IDs; reader chỉ prefill, không tự fetch. Cổng yêu cầu chung loại bỏ source response cũ ngay cả nếu proxy trả muộn; tuyệt đối không đổi Nên/Kị toàn ngày. D5 D8 vẫn PARTIAL.

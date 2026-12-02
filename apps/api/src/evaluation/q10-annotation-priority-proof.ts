@@ -56,10 +56,17 @@ export type LyDoPhoChuQ10 =
   | 'LUOC_CHU_NEN_TRUNG'
   | 'KHONG_DU_DIEU_KIEN';
 
+export type ViecConKhongChuNenQ10 = '開渠' | '穿井' | '出師' | '遣使' | '整容';
+
 export interface VetPhoChuCoNguonQ10 {
   maKhoan: string;
   maMucNguon: string;
   lyDo: LyDoPhoChuQ10;
+  /** PC08/09/11: mandatory original subactivity; a Q11 heading alone
+   * cannot distinguish paired 不註宜 operations in one source heading.
+   * Source operation presence is NOT permission to suppress any original Yi.
+   */
+  viecConDichHan?: ViecConKhongChuNenQ10;
 }
 
 export interface KetQuaPhoChuNenKyQ10 {
