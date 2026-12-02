@@ -14,8 +14,7 @@ import type { BoChungCuQ10Q11TheoNgay } from './q10-q11-source-day-bundle';
  * §2's parenthesis is ONE open-ended Q10 cross-reference; its individual
  * source operands must NEVER be treated as the truth value of the clause.
  */
-export const PHU_CHU_CAU_PHUC_Q11_GOC =
-  '(又忌禄空上朔等日/見鋪註條例餘倣此)' as const;
+export const PHU_CHU_CAU_PHUC_Q11_GOC = '(又忌禄空上朔等日/見鋪註條例餘倣此)' as const;
 
 export const CAC_LOAI_NGOAI_LE_VO_LOC_Q10 = Object.freeze([
   'THIEN_DUC_NGUYET_DUC',
@@ -69,14 +68,21 @@ export interface ChungCuPhuChuCauPhucA2 {
     quyHoiCanChiCuTan: boolean;
   }>;
   readonly thuongSoc: Readonly<{
-    trangThaiToanHang:
-      | 'KHOP_DIEU_KIEN'
-      | 'KHONG_KHOP_DIEU_KIEN'
-      | 'CHUA_DU_CHUNG_CU';
+    trangThaiToanHang: 'KHOP_DIEU_KIEN' | 'KHONG_KHOP_DIEU_KIEN' | 'CHUA_DU_CHUNG_CU';
     /** An annual-stem comparison is not a §2 Ji verdict. */
     coCanNamNguonDuocChungMinh: boolean;
     namThangMotHaiChuaQuyetMoc: boolean;
   }>;
+  /** Cross-section BOUNDARY only: 5 original 鋪註條例 clauses linked
+   * to the §2 usage and exception flow; no per-day balance is authorized.
+   */
+  readonly dieuKhoanPhoChuLienQuan: readonly Readonly<{
+    maKhoan: string;
+    trangViet: number;
+    trangHan: string;
+    chuHanNguon: string;
+    ketQuaTheoNgay: 'CHUA_DU_CHUNG_CU';
+  }>[];
   readonly nhomLienQuanQ10: readonly ['無禄日', '上朔', '四離', '四絶', '晦日'];
   /** The five named groups are NOT a closed interpretation of 等日. */
   readonly daKhoaHetPhamViDangNgay: false;
@@ -113,6 +119,25 @@ export function lapChungCuPhuChuCauPhucA2(
   const loiChu = chuyen?.cacMenhDeKy[14];
   const han = layNguyenVanHanMucQ11('Q11:SECTION_02');
   const pc12Nguon = DIEU_LE_PHO_CHU_Q10[11];
+  const cacDieuKhoan = ([1, 4, 5, 6, 12] as const).map((so) => DIEU_LE_PHO_CHU_Q10[so - 1]);
+  const chuanKhoan = [
+    '凡鋪註萬年書通書先依用事次第察其所宜忌之日於某日下註宜某事某日下註忌某事次按宜忌較量其吉凶之輕重以定去取',
+    '凡吉足勝凶從宜不從忌者如遇徳猶忌之事則仍註忌',
+    '凡吉凶相抵不註宜亦不註忌者如遇徳猶忌之事則仍註忌',
+    '凡徳合赦願月恩四相時徳等日不註忌進人口安牀經絡醖釀開市立劵交易納財開倉庫出貨財如遇徳猶忌及從忌不從宜之日則仍註忌',
+    '凡吉凶相抵不註忌祈福亦不註忌求嗣',
+  ] as const;
+  if (
+    cacDieuKhoan.some(
+      (c, i) =>
+        !c ||
+        c.so !== [1, 4, 5, 6, 12][i] ||
+        c.nguyenVanHan !== chuanKhoan[i] ||
+        c.trangViet !== ([835, 835, 835, 835, 836] as const)[i],
+    )
+  ) {
+    throw new Error('A2: Q10 PC01/04-06/12 đã khác nguyên thư dẫn chéo §2');
+  }
 
   if (
     !muiGio?.trim() ||
@@ -148,8 +173,8 @@ export function lapChungCuPhuChuCauPhucA2(
     chuyen.cacMenhDeNen.length !== 16 ||
     chuyen.soMenhDeKyGoc !== 14 ||
     chuyen.cacMenhDeKy.length !== 15 ||
-    loiChu?.maDieuKienNguon !== 'Q11:SECTION_02:PHU_CHU_Q10_CHUA_KHOA' ||
-    loiChu.loai !== 'CHUA_KHOA' ||
+    loiChu?.loai !== 'CHUA_KHOA' ||
+    loiChu.maDieuKienNguon !== 'Q11:SECTION_02:PHU_CHU_Q10_CHUA_KHOA' ||
     loiChu.ketQuaDieuKien !== 'CHUA_DU_CHUNG_CU' ||
     chuyen.duocKetLuanNgay !== false ||
     han?.kyHan?.includes(PHU_CHU_CAU_PHUC_Q11_GOC) !== true
@@ -163,9 +188,7 @@ export function lapChungCuPhuChuCauPhucA2(
     (pair) => pair.can === voLoc.canChiNgay.can && pair.chi === voLoc.canChiNgay.chi,
   );
   const expectedVoLoc =
-    nam >= 1900 && nam <= 2100 && !coUngVienQ5
-      ? 'KHONG_KHOP_DIEU_KIEN'
-      : 'CHUA_DU_CHUNG_CU';
+    nam >= 1900 && nam <= 2100 && !coUngVienQ5 ? 'KHONG_KHOP_DIEU_KIEN' : 'CHUA_DU_CHUNG_CU';
   const q9 = layBangThuongSocQ9GhimNguon();
   const coCanNamQ9 = Object.values(q9).some(
     (pair) => pair.can === voLoc.canChiNgay.can && pair.chi === voLoc.canChiNgay.chi,
@@ -173,12 +196,10 @@ export function lapChungCuPhuChuCauPhucA2(
   const boLocMoiCanNam = thuongSoc.phuDinhNgoaiMuoiCanNam;
   const expectedBatKeNam = coCanNamQ9 ? 'CHUA_DU_CHUNG_CU' : 'KHONG_KHOP_DIEU_KIEN';
   const nguonChuaQuyetNam = nam < 1900 || nam > 2100 || thang <= 2;
-  const ngayCanNam =
-    thuongSoc.canNamTheoLapXuan === null ? null : q9[thuongSoc.canNamTheoLapXuan];
+  const ngayCanNam = thuongSoc.canNamTheoLapXuan === null ? null : q9[thuongSoc.canNamTheoLapXuan];
   const expectedThuongSoc = nguonChuaQuyetNam
     ? 'CHUA_DU_CHUNG_CU'
-    : ngayCanNam?.can === thuongSoc.canChiNgay.can &&
-        ngayCanNam?.chi === thuongSoc.canChiNgay.chi
+    : ngayCanNam?.can === thuongSoc.canChiNgay.can && ngayCanNam?.chi === thuongSoc.canChiNgay.chi
       ? 'KHOP_DIEU_KIEN'
       : 'KHONG_KHOP_DIEU_KIEN';
   if (
@@ -237,13 +258,25 @@ export function lapChungCuPhuChuCauPhucA2(
       trangThaiToanHang: voLoc.ketQuaDieuKien,
       duocQuyetDinhNgoaiLe: false,
       cacLoaiNgoaiLeCanChungMinh: CAC_LOAI_NGOAI_LE_VO_LOC_Q10,
-      quyHoiCanChiCuTan: voLoc.canChiNgay.can === ThienCan.QUY && voLoc.canChiNgay.chi === DiaChi.HOI,
+      quyHoiCanChiCuTan:
+        voLoc.canChiNgay.can === ThienCan.QUY && voLoc.canChiNgay.chi === DiaChi.HOI,
     }),
     thuongSoc: Object.freeze({
       trangThaiToanHang: thuongSoc.ketQuaDieuKien,
       coCanNamNguonDuocChungMinh: !doiCanNam && thuongSoc.canNamTheoLapXuan !== null,
       namThangMotHaiChuaQuyetMoc: doiCanNam,
     }),
+    dieuKhoanPhoChuLienQuan: Object.freeze(
+      cacDieuKhoan.map((c) =>
+        Object.freeze({
+          maKhoan: c!.ma,
+          trangViet: c!.trangViet,
+          trangHan: c!.trangHan.join('..'),
+          chuHanNguon: c!.nguyenVanHan,
+          ketQuaTheoNgay: 'CHUA_DU_CHUNG_CU' as const,
+        }),
+      ),
+    ),
     nhomLienQuanQ10: Object.freeze(['無禄日', '上朔', '四離', '四絶', '晦日'] as const),
     daKhoaHetPhamViDangNgay: false,
     lyDoChuaKhoa: Object.freeze(blockers),

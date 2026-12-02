@@ -24,91 +24,101 @@ type MenhDeTheoThaiDuong = Readonly<{ ngay: CapCanChi; tietKhiSau: string }>;
 const ngay = (can: ThienCan, chi: DiaChi): CapCanChi => Object.freeze({ can, chi });
 
 /** Seven source branches by 年月 (YEAR OR MONTH branch; not an AND). */
-const DIEN_THUC_THEO_CHI: readonly MenhDeTheoChi[] = Object.freeze([
-  { ngay: ngay(ThienCan.GIAP, DiaChi.THIN), chi: DiaChi.DAN },
-  { ngay: ngay(ThienCan.AT, DiaChi.TI), chi: DiaChi.MAO },
-  { ngay: ngay(ThienCan.BINH, DiaChi.THAN), chi: DiaChi.TI },
-  { ngay: ngay(ThienCan.MAU, DiaChi.TUAT), chi: DiaChi.TI },
-  { ngay: ngay(ThienCan.DINH, DiaChi.HOI), chi: DiaChi.NGO },
-  { ngay: ngay(ThienCan.KY, DiaChi.SUU), chi: DiaChi.NGO },
-  { ngay: ngay(ThienCan.CANH, DiaChi.THIN), chi: DiaChi.THAN },
-  { ngay: ngay(ThienCan.TAN, DiaChi.TI), chi: DiaChi.DAU },
-  { ngay: ngay(ThienCan.NHAM, DiaChi.THAN), chi: DiaChi.HOI },
-].map((x) => Object.freeze(x)));
+const DIEN_THUC_THEO_CHI: readonly MenhDeTheoChi[] = Object.freeze(
+  [
+    { ngay: ngay(ThienCan.GIAP, DiaChi.THIN), chi: DiaChi.DAN },
+    { ngay: ngay(ThienCan.AT, DiaChi.TI), chi: DiaChi.MAO },
+    { ngay: ngay(ThienCan.BINH, DiaChi.THAN), chi: DiaChi.TI },
+    { ngay: ngay(ThienCan.MAU, DiaChi.TUAT), chi: DiaChi.TI },
+    { ngay: ngay(ThienCan.DINH, DiaChi.HOI), chi: DiaChi.NGO },
+    { ngay: ngay(ThienCan.KY, DiaChi.SUU), chi: DiaChi.NGO },
+    { ngay: ngay(ThienCan.CANH, DiaChi.THIN), chi: DiaChi.THAN },
+    { ngay: ngay(ThienCan.TAN, DiaChi.TI), chi: DiaChi.DAU },
+    { ngay: ngay(ThienCan.NHAM, DiaChi.THAN), chi: DiaChi.HOI },
+  ].map((x) => Object.freeze(x)),
+);
 
 /** Seven seasonal pairs; "after" is NOT a proven closed period. */
-const DIEN_THUC_THAI_DUONG: readonly MenhDeTheoThaiDuong[] = Object.freeze([
-  { ngay: ngay(ThienCan.NHAM, DiaChi.THAN), tietKhiSau: '雨水' },
-  { ngay: ngay(ThienCan.TAN, DiaChi.TI), tietKhiSau: '榖雨' },
-  { ngay: ngay(ThienCan.CANH, DiaChi.THIN), tietKhiSau: '小滿' },
-  { ngay: ngay(ThienCan.DINH, DiaChi.HOI), tietKhiSau: '大暑' },
-  { ngay: ngay(ThienCan.KY, DiaChi.SUU), tietKhiSau: '大暑' },
-  { ngay: ngay(ThienCan.BINH, DiaChi.THAN), tietKhiSau: '處暑' },
-  { ngay: ngay(ThienCan.MAU, DiaChi.TUAT), tietKhiSau: '處暑' },
-  { ngay: ngay(ThienCan.AT, DiaChi.TI), tietKhiSau: '霜降' },
-  { ngay: ngay(ThienCan.GIAP, DiaChi.THIN), tietKhiSau: '小雪' },
-].map((x) => Object.freeze(x)));
+const DIEN_THUC_THAI_DUONG: readonly MenhDeTheoThaiDuong[] = Object.freeze(
+  [
+    { ngay: ngay(ThienCan.NHAM, DiaChi.THAN), tietKhiSau: '雨水' },
+    { ngay: ngay(ThienCan.TAN, DiaChi.TI), tietKhiSau: '榖雨' },
+    { ngay: ngay(ThienCan.CANH, DiaChi.THIN), tietKhiSau: '小滿' },
+    { ngay: ngay(ThienCan.DINH, DiaChi.HOI), tietKhiSau: '大暑' },
+    { ngay: ngay(ThienCan.KY, DiaChi.SUU), tietKhiSau: '大暑' },
+    { ngay: ngay(ThienCan.BINH, DiaChi.THAN), tietKhiSau: '處暑' },
+    { ngay: ngay(ThienCan.MAU, DiaChi.TUAT), tietKhiSau: '處暑' },
+    { ngay: ngay(ThienCan.AT, DiaChi.TI), tietKhiSau: '霜降' },
+    { ngay: ngay(ThienCan.GIAP, DiaChi.THIN), tietKhiSau: '小雪' },
+  ].map((x) => Object.freeze(x)),
+);
 
 /** 歲德合月德合: year stem pair AND month branch set AND specified day. */
-const HOI_TUE_DUC_NGUYET_DUC: readonly MenhDeTheoNamThang[] = Object.freeze([
-  {
-    ngay: ngay(ThienCan.KY, DiaChi.SUU),
-    canNam: Object.freeze([ThienCan.GIAP, ThienCan.KY]),
-    chiThang: Object.freeze([DiaChi.HOI, DiaChi.MAO, DiaChi.MUI]),
-  },
-  {
-    ngay: ngay(ThienCan.AT, DiaChi.TI),
-    canNam: Object.freeze([ThienCan.AT, ThienCan.CANH]),
-    chiThang: Object.freeze([DiaChi.TI, DiaChi.DAU, DiaChi.SUU]),
-  },
-  {
-    ngay: ngay(ThienCan.TAN, DiaChi.TI),
-    canNam: Object.freeze([ThienCan.BINH, ThienCan.TAN]),
-    chiThang: Object.freeze([DiaChi.DAN, DiaChi.NGO, DiaChi.TUAT]),
-  },
-  {
-    ngay: ngay(ThienCan.DINH, DiaChi.HOI),
-    canNam: Object.freeze([ThienCan.DINH, ThienCan.NHAM]),
-    chiThang: Object.freeze([DiaChi.THAN, DiaChi.TY, DiaChi.THIN]),
-  },
-].map((x) => Object.freeze(x)));
+const HOI_TUE_DUC_NGUYET_DUC: readonly MenhDeTheoNamThang[] = Object.freeze(
+  [
+    {
+      ngay: ngay(ThienCan.KY, DiaChi.SUU),
+      canNam: Object.freeze([ThienCan.GIAP, ThienCan.KY]),
+      chiThang: Object.freeze([DiaChi.HOI, DiaChi.MAO, DiaChi.MUI]),
+    },
+    {
+      ngay: ngay(ThienCan.AT, DiaChi.TI),
+      canNam: Object.freeze([ThienCan.AT, ThienCan.CANH]),
+      chiThang: Object.freeze([DiaChi.TI, DiaChi.DAU, DiaChi.SUU]),
+    },
+    {
+      ngay: ngay(ThienCan.TAN, DiaChi.TI),
+      canNam: Object.freeze([ThienCan.BINH, ThienCan.TAN]),
+      chiThang: Object.freeze([DiaChi.DAN, DiaChi.NGO, DiaChi.TUAT]),
+    },
+    {
+      ngay: ngay(ThienCan.DINH, DiaChi.HOI),
+      canNam: Object.freeze([ThienCan.DINH, ThienCan.NHAM]),
+      chiThang: Object.freeze([DiaChi.THAN, DiaChi.TY, DiaChi.THIN]),
+    },
+  ].map((x) => Object.freeze(x)),
+);
 
 /** 天德合歲德: one month branch and one day for each source year pair. */
-const HOI_THIEN_DUC_TUE_DUC: readonly MenhDeTheoNamThang[] = Object.freeze([
-  {
-    ngay: ngay(ThienCan.CANH, DiaChi.THIN),
-    canNam: Object.freeze([ThienCan.AT, ThienCan.CANH]),
-    chiThang: Object.freeze([DiaChi.HOI]),
-  },
-  {
-    ngay: ngay(ThienCan.BINH, DiaChi.THAN),
-    canNam: Object.freeze([ThienCan.BINH, ThienCan.TAN]),
-    chiThang: Object.freeze([DiaChi.TI]),
-  },
-  {
-    ngay: ngay(ThienCan.NHAM, DiaChi.THAN),
-    canNam: Object.freeze([ThienCan.DINH, ThienCan.NHAM]),
-    chiThang: Object.freeze([DiaChi.DAN]),
-  },
-  {
-    ngay: ngay(ThienCan.MAU, DiaChi.TUAT),
-    canNam: Object.freeze([ThienCan.MAU, ThienCan.QUY]),
-    chiThang: Object.freeze([DiaChi.THAN]),
-  },
-].map((x) => Object.freeze(x)));
+const HOI_THIEN_DUC_TUE_DUC: readonly MenhDeTheoNamThang[] = Object.freeze(
+  [
+    {
+      ngay: ngay(ThienCan.CANH, DiaChi.THIN),
+      canNam: Object.freeze([ThienCan.AT, ThienCan.CANH]),
+      chiThang: Object.freeze([DiaChi.HOI]),
+    },
+    {
+      ngay: ngay(ThienCan.BINH, DiaChi.THAN),
+      canNam: Object.freeze([ThienCan.BINH, ThienCan.TAN]),
+      chiThang: Object.freeze([DiaChi.TI]),
+    },
+    {
+      ngay: ngay(ThienCan.NHAM, DiaChi.THAN),
+      canNam: Object.freeze([ThienCan.DINH, ThienCan.NHAM]),
+      chiThang: Object.freeze([DiaChi.DAN]),
+    },
+    {
+      ngay: ngay(ThienCan.MAU, DiaChi.TUAT),
+      canNam: Object.freeze([ThienCan.MAU, ThienCan.QUY]),
+      chiThang: Object.freeze([DiaChi.THAN]),
+    },
+  ].map((x) => Object.freeze(x)),
+);
 
 /** 歲德歲德合天干三朋: year OR month has the named STEM, Q10 excludes 癸亥. */
-const TAM_BANG: readonly MenhDeTheoCan[] = Object.freeze([
-  { ngay: ngay(ThienCan.GIAP, DiaChi.THIN), can: ThienCan.GIAP },
-  { ngay: ngay(ThienCan.AT, DiaChi.TI), can: ThienCan.AT },
-  { ngay: ngay(ThienCan.BINH, DiaChi.THAN), can: ThienCan.BINH },
-  { ngay: ngay(ThienCan.DINH, DiaChi.HOI), can: ThienCan.DINH },
-  { ngay: ngay(ThienCan.MAU, DiaChi.TUAT), can: ThienCan.MAU },
-  { ngay: ngay(ThienCan.KY, DiaChi.SUU), can: ThienCan.KY },
-  { ngay: ngay(ThienCan.CANH, DiaChi.THIN), can: ThienCan.CANH },
-  { ngay: ngay(ThienCan.TAN, DiaChi.TI), can: ThienCan.TAN },
-  { ngay: ngay(ThienCan.NHAM, DiaChi.THAN), can: ThienCan.NHAM },
-].map((x) => Object.freeze(x)));
+const TAM_BANG: readonly MenhDeTheoCan[] = Object.freeze(
+  [
+    { ngay: ngay(ThienCan.GIAP, DiaChi.THIN), can: ThienCan.GIAP },
+    { ngay: ngay(ThienCan.AT, DiaChi.TI), can: ThienCan.AT },
+    { ngay: ngay(ThienCan.BINH, DiaChi.THAN), can: ThienCan.BINH },
+    { ngay: ngay(ThienCan.DINH, DiaChi.HOI), can: ThienCan.DINH },
+    { ngay: ngay(ThienCan.MAU, DiaChi.TUAT), can: ThienCan.MAU },
+    { ngay: ngay(ThienCan.KY, DiaChi.SUU), can: ThienCan.KY },
+    { ngay: ngay(ThienCan.CANH, DiaChi.THIN), can: ThienCan.CANH },
+    { ngay: ngay(ThienCan.TAN, DiaChi.TI), can: ThienCan.TAN },
+    { ngay: ngay(ThienCan.NHAM, DiaChi.THAN), can: ThienCan.NHAM },
+  ].map((x) => Object.freeze(x)),
+);
 
 export type LoaiDienThucQ10A2 =
   | 'THIEN_DUC_NGUYET_DUC'
@@ -135,8 +145,7 @@ export interface DoiChieuNguCanhGiaDinhQ10A2 {
   cacNhanhKhopNeuGiaDinhDung: readonly LoaiDienThucQ10A2[];
   /** Hán pinned uses 巳/己 inconsistently with Vietnamese p826; no silent normalization. */
   saiBietChuHanViet: readonly (
-    | 'Q10_67b_HAN_甲巳_VIET_GIAP_KY'
-    | 'Q10_67b_HAN_己酉丑_VIET_TI_DAU_SUU'
+    'Q10_67b_HAN_甲巳_VIET_GIAP_KY' | 'Q10_67b_HAN_己酉丑_VIET_TI_DAU_SUU'
   )[];
   truongHopQuyHoiBatBien: boolean;
   /** Even an exception matching one assumption is NOT a Q11 §2 day-ji. */
@@ -173,9 +182,7 @@ export function doiChieuNgoaiLeVoLocQ10GiaDinhA2(
   if (
     HOI_TUE_DUC_NGUYET_DUC.some(
       (x) =>
-        khopNgay(x.ngay, c.ngay) &&
-        x.canNam.includes(c.canNam) &&
-        x.chiThang.includes(c.chiThang),
+        khopNgay(x.ngay, c.ngay) && x.canNam.includes(c.canNam) && x.chiThang.includes(c.chiThang),
     )
   ) {
     matched.push('TUE_DUC_HOP_NGUYET_DUC_HOP');
@@ -183,17 +190,13 @@ export function doiChieuNgoaiLeVoLocQ10GiaDinhA2(
   if (
     HOI_THIEN_DUC_TUE_DUC.some(
       (x) =>
-        khopNgay(x.ngay, c.ngay) &&
-        x.canNam.includes(c.canNam) &&
-        x.chiThang.includes(c.chiThang),
+        khopNgay(x.ngay, c.ngay) && x.canNam.includes(c.canNam) && x.chiThang.includes(c.chiThang),
     )
   ) {
     matched.push('THIEN_DUC_HOP_TUE_DUC');
   }
   if (
-    TAM_BANG.some(
-      (x) => khopNgay(x.ngay, c.ngay) && (x.can === c.canNam || x.can === c.canThang),
-    )
+    TAM_BANG.some((x) => khopNgay(x.ngay, c.ngay) && (x.can === c.canNam || x.can === c.canThang))
   ) {
     matched.push('TAM_BANG_CAN_NAM_HOAC_THANG');
   }

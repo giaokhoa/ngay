@@ -11,13 +11,13 @@ Q10, ngữ cảnh điền thực và mốc năm đầu năm chưa có oracle đ�
 Đã **đọc file Hán nguyên byte trong source-archive** và kiểm trực tiếp
 SHA-256 bằng `sha256sum`, không lấy checksum từ code tính ngày:
 
-| Quyển | Byte SHA-256 Hán đã đối chiếu | Folio | Điều khoản |
-| --- | --- | --- | --- |
-| Q5 | `93e4a01b085403bd50da4f1efdd107bab4e39a3b1e2247acb958e87dc51eb9c4` | WYG_005-54b..55b | `無禄`, mười ngày và `填實則不空` |
-| Q6 | `f7920ffe391d73acc3fd259e7d3454f58f4a906678e68d3497b24466f53a734a` | WYG_006-70b..71a | `上朔`, `年干`; đoạn `陽¶年` chia dòng gốc |
-| Q9 | `22a7783d06d7b63a3927b60f62f76342f80115e8e919d0e624cfdd137e975a8a` | WYG_009-33a..33b | bảng `無禄` và 10 Can năm `上朔` |
-| Q10 | `48327766b9f9b1acaaac986e7f86a653d06a15e532d835dce9316ef40d8acdd5` | WYG_010-67a..69b; 73b..74b | `無禄日`, 4 loại ngày, phô chú PC01/04–06/12 |
-| Q11 | `b81db33eba341b0de0e2cc36b704db8e6d89200fb8182b6cb85e69df619df1be` | WYG_011-6a..6b | `祈福`, nguyên dấu ngoặc `(又忌禄空上朔等日/見鋪註條例餘倣此)` |
+| Quyển | Byte SHA-256 Hán đã đối chiếu                                      | Folio                      | Điều khoản                                                     |
+| ----- | ------------------------------------------------------------------ | -------------------------- | -------------------------------------------------------------- |
+| Q5    | `93e4a01b085403bd50da4f1efdd107bab4e39a3b1e2247acb958e87dc51eb9c4` | WYG_005-54b..55b           | `無禄`, mười ngày và `填實則不空`                              |
+| Q6    | `f7920ffe391d73acc3fd259e7d3454f58f4a906678e68d3497b24466f53a734a` | WYG_006-70b..71a           | `上朔`, `年干`; đoạn `陽¶年` chia dòng gốc                     |
+| Q9    | `22a7783d06d7b63a3927b60f62f76342f80115e8e919d0e624cfdd137e975a8a` | WYG_009-33a..33b           | bảng `無禄` và 10 Can năm `上朔`                               |
+| Q10   | `48327766b9f9b1acaaac986e7f86a653d06a15e532d835dce9316ef40d8acdd5` | WYG_010-67a..69b; 73b..74b | `無禄日`, 4 loại ngày, phô chú PC01/04–06/12                   |
+| Q11   | `b81db33eba341b0de0e2cc36b704db8e6d89200fb8182b6cb85e69df619df1be` | WYG_011-6a..6b             | `祈福`, nguyên dấu ngoặc `(又忌禄空上朔等日/見鋪註條例餘倣此)` |
 
 **ĐÃ MỞ LẠI TẬP I CANONICAL CHÍNH XÁC** trong phiên người dùng: file
 PDF **979 trang**, SHA256 tính trực tiếp `60908370f63cbb0e7c8d14a3a977053198e0aa8d0d732ef7f553e0df56d9829d`
@@ -54,7 +54,7 @@ PDF **979 trang**, SHA256 tính trực tiếp `60908370f63cbb0e7c8d14a3a97705319
   danh sách đóng**. Bản Hán ghi rõ `等日`, không được tự rút chữ này.
 
 **Đã xử lý blocker mở nguồn Việt của A2**, nhưng việc **có nguyên văn
-để đọc** chưa chứng minh đầy đủ *độ đóng của* `等日` hoặc mốc Can năm.
+để đọc** chưa chứng minh đầy đủ _độ đóng của_ `等日` hoặc mốc Can năm.
 Do đó **source access = VERIFIED; whole-clause semantic oracle = UNKNOWN**.
 
 ## 2. Mười ứng viên Vô Lộc Q5/Q9 (không phải mười ngày luôn Kị)
@@ -102,17 +102,18 @@ Trường hợp Quý Hợi không cấp quyền gắn nhãn Nên/Kị cho hoạt
 
 Bảng Q9 WYG_009-33a..33b, đúng thứ tự Can năm:
 
-| Can năm | Ngày | Can năm | Ngày |
-| --- | --- | --- | --- |
-| 甲 Giáp | 癸亥 Quý Hợi | 己 Kỷ | 癸巳 Quý Tị |
-| 乙 Ất | 己巳 Kỷ Tị | 庚 Canh | 己亥 Kỷ Hợi |
-| 丙 Bính | 乙亥 Ất Hợi | 辛 Tân | 乙巳 Ất Tị |
-| 丁 Đinh | 辛巳 Tân Tị | 壬 Nhâm | 辛亥 Tân Hợi |
-| 戊 Mậu | 丁亥 Đinh Hợi | 癸 Quý | 丁巳 Đinh Tị |
+| Can năm | Ngày          | Can năm | Ngày         |
+| ------- | ------------- | ------- | ------------ |
+| 甲 Giáp | 癸亥 Quý Hợi  | 己 Kỷ   | 癸巳 Quý Tị  |
+| 乙 Ất   | 己巳 Kỷ Tị    | 庚 Canh | 己亥 Kỷ Hợi  |
+| 丙 Bính | 乙亥 Ất Hợi   | 辛 Tân  | 乙巳 Ất Tị   |
+| 丁 Đinh | 辛巳 Tân Tị   | 壬 Nhâm | 辛亥 Tân Hợi |
+| 戊 Mậu  | 丁亥 Đinh Hợi | 癸 Quý  | 丁巳 Đinh Tị |
 
 Q6 WYG_006-70b nói theo `年干` và hai cách đếm âm/dương,
 **không quy định tại đó mốc đổi Can năm trên một ngày dân sự thuộc
 tháng 1–2**. Vì vậy:
+
 - tháng **1–2**, gồm ngày Lập Xuân và ngày nhuận 29/02, giữ
   `CHUA_DU_CHUNG_CU` cho toán hạng Thượng Sóc thật, bất kể hai giả
   thuyết Can năm liền kề cùng không khớp;
@@ -142,6 +143,7 @@ các ngày khác và 31 khoản `鋪註條例`; không mở rộng bừa mọi m
 Kị §2 nhưng cũng không đóng miền bằng tập 5 do chương trình chọn.
 
 Q10 `鋪註條例` WYG_010-73b..74a:
+
 - PC01: xem Nên/Kị **theo việc**, rồi cân `吉凶輕重`;
 - PC04–06: khi Kị chuyên biệt/`遇德猶忌`, **Kị có thể vẫn được ghi**
   dù cát thắng hoặc cân; không gộp raw Kị với **Kị được chú**;
@@ -174,22 +176,25 @@ phản ví dụ **ngữ nghĩa**, không phải công bố ngày lịch cụ th�
   IANA, anti-tamper Q11 chú gốc và PC12.
 - `apps/api/src/evaluation/q11-section-02-vo-loc-q10-context-probe.ts`
   và `.spec.ts`: bảng điều kiện Q10 **9 Chi năm/tháng + 9 ô sau tiết khí
-  + 4 tổ hợp Tuế Đức Hợp/Nguyệt Đức Hợp + 4 tổ hợp Thiên Đức Hợp/Tuế Đức
-  + 9 Tam bằng Can năm/tháng + Thiên/Nguyệt Đức + Quý Hợi**; fixture
-  nguồn riêng kiểm **có/không** từng trường hợp. Mọi đầu vào là
-  **ngữ cảnh phản thực được khai báo**, không phải Can năm/tháng hay tiết
-  khí của một ngày dân sự đã được khóa và **không** cấp quyền Kị ngày.
+  - 4 tổ hợp Tuế Đức Hợp/Nguyệt Đức Hợp + 4 tổ hợp Thiên Đức Hợp/Tuế Đức
+  - 9 Tam bằng Can năm/tháng + Thiên/Nguyệt Đức + Quý Hợi**; fixture
+    nguồn riêng kiểm **có/không** từng trường hợp. Mọi đầu vào là
+    **ngữ cảnh phản thực được khai báo**, không phải Can năm/tháng hay tiết
+    khí của một ngày dân sự đã được khóa và **không** cấp quyền Kị ngày.
 - Không sửa `q10-q11-source-day-bundle.ts`,
   `q10-q11-source-consistency.ts`, `q10-q11-readiness-gate.ts`,
   không thêm API, rule tác động, source archive hay vertical mới.
 
-**Verification: NOT_RUN** — theo chỉ đạo chủ repo trong issue, không
-chạy test/focused spec, lint, typecheck, build, verify, deploy và không
-bật GitHub Actions. Test được **viết**, chưa được **nghiệm thu**;
-không tuyên bố PASS. Sau khi chủ repo cho phép, reviewer cần chạy lại
-đúng tree/commit và xác nhận oracle/tình huống phản ví dụ, bao gồm
-hai điểm dị văn Hán `己/巳`. Bản Việt canonical **đã mở lại** và
-đã xác minh SHA trong lượt này. Không gán hoàn thành DoD chỉ từ số lượng fixture.
+**ĐÍNH CHÍNH KIỂM THỬ (issue cập nhật 02/12/2026):** chủ repo chỉ cấm
+chạy `pnpm run ci` và bật GitHub Actions, **cho phép và yêu cầu test,
+format, lint, typecheck, build cục bộ**. Phần báo cáo `NOT_RUN` trong
+commit khởi đầu A2 đã không còn đúng với tiêu chí issue sau đính chính.
+Các kết quả kiểm thử mới và phạm vi M2–M4 được ghi theo commit/tree trong
+[d4-q11-a2-73-clause-manifest-workstream.md](d4-q11-a2-73-clause-manifest-workstream.md)
+và PR #446. Năm điều khoản PC01/04–06/12 có chứng thư liên kết nguyên văn
+chính xác, **không phải đã hoàn tất cân/ngoại lệ Q10**. Reviewer vẫn phải
+kiểm tra các phản ví dụ, hai dị văn Hán `己/巳` và nguồn `等日`;
+không gán hoàn thành DoD chỉ từ số lượng fixture.
 
 ## 6. Điều kiện còn chặn issue
 

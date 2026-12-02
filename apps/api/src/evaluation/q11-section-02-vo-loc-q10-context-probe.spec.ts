@@ -95,10 +95,12 @@ describe('A2 Q10 WYG_010-67a..68b: original conditional exception matrix, not da
             : [],
       );
       const otherMonth = idx === 3 ? DiaChi.MAO : DiaChi.TY;
-      expect(probe({ ngay: day, canNam: year, chiThang: otherMonth }).cacNhanhKhopNeuGiaDinhDung)
-        .not.toContain('TUE_DUC_HOP_NGUYET_DUC_HOP');
-      expect(probe({ ngay: day, chiThang: month }).cacNhanhKhopNeuGiaDinhDung)
-        .not.toContain('TUE_DUC_HOP_NGUYET_DUC_HOP');
+      expect(
+        probe({ ngay: day, canNam: year, chiThang: otherMonth }).cacNhanhKhopNeuGiaDinhDung,
+      ).not.toContain('TUE_DUC_HOP_NGUYET_DUC_HOP');
+      expect(probe({ ngay: day, chiThang: month }).cacNhanhKhopNeuGiaDinhDung).not.toContain(
+        'TUE_DUC_HOP_NGUYET_DUC_HOP',
+      );
     }
     expect(rows).toHaveLength(4);
   });
@@ -112,14 +114,13 @@ describe('A2 Q10 WYG_010-67a..68b: original conditional exception matrix, not da
     ] as const;
     for (const [can, chi, year, month] of rows) {
       const day = c(can, chi);
-      giaiThich(
-        probe({ ngay: day, canNam: year, chiThang: month }),
+      giaiThich(probe({ ngay: day, canNam: year, chiThang: month }), 'THIEN_DUC_HOP_TUE_DUC');
+      expect(probe({ ngay: day, canNam: year }).cacNhanhKhopNeuGiaDinhDung).not.toContain(
         'THIEN_DUC_HOP_TUE_DUC',
       );
-      expect(probe({ ngay: day, canNam: year }).cacNhanhKhopNeuGiaDinhDung)
-        .not.toContain('THIEN_DUC_HOP_TUE_DUC');
-      expect(probe({ ngay: day, canNam: ThienCan.GIAP, chiThang: month }).cacNhanhKhopNeuGiaDinhDung)
-        .not.toContain('THIEN_DUC_HOP_TUE_DUC');
+      expect(
+        probe({ ngay: day, canNam: ThienCan.GIAP, chiThang: month }).cacNhanhKhopNeuGiaDinhDung,
+      ).not.toContain('THIEN_DUC_HOP_TUE_DUC');
     }
   });
 
@@ -139,8 +140,9 @@ describe('A2 Q10 WYG_010-67a..68b: original conditional exception matrix, not da
       const day = c(stem, chi);
       giaiThich(probe({ ngay: day, canNam: stem }), 'TAM_BANG_CAN_NAM_HOAC_THANG');
       giaiThich(probe({ ngay: day, canThang: stem }), 'TAM_BANG_CAN_NAM_HOAC_THANG');
-      expect(probe({ ngay: day }).cacNhanhKhopNeuGiaDinhDung)
-        .not.toContain('TAM_BANG_CAN_NAM_HOAC_THANG');
+      expect(probe({ ngay: day }).cacNhanhKhopNeuGiaDinhDung).not.toContain(
+        'TAM_BANG_CAN_NAM_HOAC_THANG',
+      );
     }
     expect(rows).toHaveLength(9);
   });
@@ -148,10 +150,12 @@ describe('A2 Q10 WYG_010-67a..68b: original conditional exception matrix, not da
   it('virtue present/absent/UNKNOWN and Quý Hợi exception never become §2 Ji', () => {
     const trueFlag = probe({ coThienDucHoacNguyetDuc: true });
     giaiThich(trueFlag, 'THIEN_DUC_NGUYET_DUC');
-    expect(probe({ coThienDucHoacNguyetDuc: false }).cacNhanhKhopNeuGiaDinhDung)
-      .not.toContain('THIEN_DUC_NGUYET_DUC');
-    expect(probe({ coThienDucHoacNguyetDuc: null }).cacNhanhKhopNeuGiaDinhDung)
-      .not.toContain('THIEN_DUC_NGUYET_DUC');
+    expect(probe({ coThienDucHoacNguyetDuc: false }).cacNhanhKhopNeuGiaDinhDung).not.toContain(
+      'THIEN_DUC_NGUYET_DUC',
+    );
+    expect(probe({ coThienDucHoacNguyetDuc: null }).cacNhanhKhopNeuGiaDinhDung).not.toContain(
+      'THIEN_DUC_NGUYET_DUC',
+    );
     const special = probe({ ngay: c(ThienCan.QUY, DiaChi.HOI), coThienDucHoacNguyetDuc: true });
     expect(special.truongHopQuyHoiBatBien).toBe(true);
     giaiThich(special, 'THIEN_DUC_NGUYET_DUC');

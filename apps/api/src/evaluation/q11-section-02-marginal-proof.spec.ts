@@ -87,7 +87,7 @@ describe('A2 Q11 §2 entire (禄空上朔等日) is ONE unresolved cross-volume 
       }
       if (id === '006') {
         expect(text).toContain('<pb:KR3g0051_WYG_006-70b>');
-        expect(text).toContain('歴例曰陽¶年以年干加寅順數至亥隂年以年干加丑順數至巳');
+        expect(text).toContain('歴例曰陽¶\n年以年干加寅順數至亥隂年以年干加丑順數至巳');
       }
       if (id === '009') {
         expect(text).toContain('<pb:KR3g0051_WYG_009-33a>');
@@ -106,12 +106,9 @@ describe('A2 Q11 §2 entire (禄空上朔等日) is ONE unresolved cross-volume 
         expect(text).toContain(PHU_CHU_CAU_PHUC_Q11_GOC);
       }
     }
-    expect(layMuoNgayUngVienVoLocGocQ5Q9()).toEqual(
-      Q5_TEN.map(([can, chi]) => ({ can, chi })),
-    );
+    expect(layMuoNgayUngVienVoLocGocQ5Q9()).toEqual(Q5_TEN.map(([can, chi]) => ({ can, chi })));
     const table = layBangThuongSocQ9GhimNguon();
-    for (const [yearStem, can, chi] of Q9_YEAR_STEM)
-      expect(table[yearStem]).toEqual({ can, chi });
+    for (const [yearStem, can, chi] of Q9_YEAR_STEM) expect(table[yearStem]).toEqual({ can, chi });
     expect(CAC_LOAI_NGOAI_LE_VO_LOC_Q10).toHaveLength(7);
   });
 
@@ -129,11 +126,22 @@ describe('A2 Q11 §2 entire (禄空上朔等日) is ONE unresolved cross-volume 
       expect(witness.voLoc.trangThaiToanHang).toBe(expected);
       expect(witness.voLoc.duocQuyetDinhNgoaiLe).toBe(false);
       expect(witness.voLoc.quyHoiCanChiCuTan).toBe(
-        lich.tinhCanChiNgay(d).can === ThienCan.QUY &&
-          lich.tinhCanChiNgay(d).chi === DiaChi.HOI,
+        lich.tinhCanChiNgay(d).can === ThienCan.QUY && lich.tinhCanChiNgay(d).chi === DiaChi.HOI,
       );
       expect(witness.trangThaiToanPhuChu).toBe('CHUA_DU_CHUNG_CU');
       expect(witness.daKhoaHetPhamViDangNgay).toBe(false);
+      expect(witness.dieuKhoanPhoChuLienQuan.map((x) => x.maKhoan)).toEqual([
+        'Q10:PHO_CHU_01',
+        'Q10:PHO_CHU_04',
+        'Q10:PHO_CHU_05',
+        'Q10:PHO_CHU_06',
+        'Q10:PHO_CHU_12',
+      ]);
+      expect(
+        witness.dieuKhoanPhoChuLienQuan.every(
+          (x) => x.ketQuaTheoNgay === 'CHUA_DU_CHUNG_CU' && x.chuHanNguon.startsWith('凡'),
+        ),
+      ).toBe(true);
       expect(witness.lyDoChuaKhoa).toContain('Q11_CHU_DANG_NGAY_CHUA_CO_TAP_DONG_KIN');
       expect(witness.duocPhepPhoChu).toBe(false);
       expect(witness.duocKetLuanNgay).toBe(false);
@@ -157,9 +165,10 @@ describe('A2 Q11 §2 entire (禄空上朔等日) is ONE unresolved cross-volume 
   }, 90000);
 
   it('both Q5 and every Q9 annual-stem candidate FALSE still leave the whole 等日 clause UNKNOWN', () => {
-    const withoutEither = timNgay((pair) =>
-      !Q5_TEN.some(([can, chi]) => can === pair.can && chi === pair.chi) &&
-      !Q9_YEAR_STEM.some(([, can, chi]) => can === pair.can && chi === pair.chi),
+    const withoutEither = timNgay(
+      (pair) =>
+        !Q5_TEN.some(([can, chi]) => can === pair.can && chi === pair.chi) &&
+        !Q9_YEAR_STEM.some(([, can, chi]) => can === pair.can && chi === pair.chi),
     );
     const result = lapChungCuPhuChuCauPhucA2(ngay(withoutEither));
     expect(result.voLoc.trangThaiToanHang).toBe('KHONG_KHOP_DIEU_KIEN');
@@ -182,10 +191,18 @@ describe('A2 Q11 §2 entire (禄空上朔等日) is ONE unresolved cross-volume 
   it('Jan/Feb (including leap day) and all 12 original Jie in 3 IANA zones remain §2 UNKNOWN', () => {
     const zones = ['Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Pacific/Auckland'];
     const terms = [
-      TietKhi.LAP_XUAN, TietKhi.KINH_TRAP, TietKhi.THANH_MINH,
-      TietKhi.LAP_HA, TietKhi.MANG_CHUNG, TietKhi.TIEU_THU,
-      TietKhi.LAP_THU, TietKhi.BACH_LO, TietKhi.HAN_LO,
-      TietKhi.LAP_DONG, TietKhi.DAI_TUYET, TietKhi.TIEU_HAN,
+      TietKhi.LAP_XUAN,
+      TietKhi.KINH_TRAP,
+      TietKhi.THANH_MINH,
+      TietKhi.LAP_HA,
+      TietKhi.MANG_CHUNG,
+      TietKhi.TIEU_THU,
+      TietKhi.LAP_THU,
+      TietKhi.BACH_LO,
+      TietKhi.HAN_LO,
+      TietKhi.LAP_DONG,
+      TietKhi.DAI_TUYET,
+      TietKhi.TIEU_HAN,
     ];
     for (const zone of zones) {
       for (const date of ['2026-01-15', '2026-02-04', '2028-02-29']) {
@@ -209,8 +226,14 @@ describe('A2 Q11 §2 entire (禄空上朔等日) is ONE unresolved cross-volume 
 
   it('anti-tamper: reject a forged admitted note, Q10 balance, detached PC12 or mismatched day', () => {
     const patch: Array<(b: ReturnType<typeof ngay>) => void> = [
-      (b) => Object.assign(b.q11.theoMuc[1]!.chungNhanTronMenhDeNguon!.cacMenhDeKy[14]!, { ketQuaDieuKien: 'KHONG_KHOP_DIEU_KIEN' }),
-      (b) => Object.assign(b.q11.theoMuc[1]!.chungNhanTronMenhDeNguon!.cacMenhDeKy[14]!, { loai: 'YEU_TO' }),
+      (b) =>
+        Object.assign(b.q11.theoMuc[1]!.chungNhanTronMenhDeNguon!.cacMenhDeKy[14]!, {
+          ketQuaDieuKien: 'KHONG_KHOP_DIEU_KIEN',
+        }),
+      (b) =>
+        Object.assign(b.q11.theoMuc[1]!.chungNhanTronMenhDeNguon!.cacMenhDeKy[14]!, {
+          loai: 'YEU_TO',
+        }),
       (b) => Object.assign(b.voLocUngVienQ5Q9, { phuChuGocQ11Muc02: 'KHONG_KHOP_DIEU_KIEN' }),
       (b) => Object.assign(b.voLocUngVienQ5Q9, { ketQuaDieuKien: 'CHUA_DU_CHUNG_CU' }),
       (b) => Object.assign(b.voLocUngVienQ5Q9, { ngoaiLeDienThucTheoNamThang: 'KHOP_DIEU_KIEN' }),
